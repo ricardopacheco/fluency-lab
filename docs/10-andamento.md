@@ -6,16 +6,28 @@ Ao retomar, comece por aqui. Ao encerrar uma sessão, atualize este arquivo. As 
 
 ## Estado
 
-**Lição 1** (`content/packs/week-01/`):
-- `items.jsonl` e `REVIEW.md`: a versão que o Fable verificou. É rascunho, ainda sem as correções.
-- `verification-1.md`: o relatório da verificação. São 34 itens ok, 65 com correção e 1 para remover.
-- `frame-battery.jsonl`: 373 respostas certas e 179 erradas, para testar os moldes.
-- `handwritten.json` tem a lista `cue_pt_exclude`, com 7 frases recusadas na revisão e o motivo de cada uma.
-- `content/scripts/build_week01.py` já usa 80% A1–A2 e 20% B1 e respeita a lista de exclusão, mas **ainda não foi rodado** com ela. Na prévia, os novos itens B1 foram:
-  - *Eu quero comprar uma casa neste bairro.*
-  - *Preciso de sua autorização antes de sair do trabalho cedo.* Precisa aceitar também *permission*.
-  - *Você tem uma irmã gêmea?* Precisa aceitar também *Have you got a twin sister?*
-  - *Eu raramente como carne.*
+**Lição 1** (`content/packs/week-01/`): as correções da verificação 1 estão aplicadas. Tudo continua `draft` até a 2ª verificação.
+- **O que mudou em relação à versão verificada:** 34 itens estão iguais e 66 mudaram:
+  - 5 frases novas em português → inglês: W01-005, 006, 013, 019 e 025;
+  - 9 frases português → inglês corrigidas;
+  - 3 transformações;
+  - os 25 moldes;
+  - 24 frases-ponte, com 139 alternativas somadas.
+- **`handwritten.json`:**
+  - `cue_pt_keep` fixa 25 frases: as 20 verificadas e as 5 novas, aprovadas pelo usuário. O build só sorteia vagas abertas, então uma exclusão não embaralha mais o tema inteiro.
+  - `cue_pt_fix` guarda as correções por frase em português.
+  - `cue_pt_exclude` tem as 7 frases recusadas.
+  - Nas transformações, `extra` guarda formas a mais por passo.
+- **Moldes:**
+  - As listas fechadas ficam em `content/frames/slots.json`.
+  - Os padrões e a função `judge()`, com os três resultados, ficam em `content/scripts/frames.py`.
+  - As listas do Fable foram corrigidas onde a combinação livre aceitava erro: *a bread*, *two friend*, *a police*, *It's very raining*, *at bank*, *in USA*.
+- **Bateria** (`frame-battery.jsonl`): 400 respostas certas e 212 erradas, incluindo 60 sondas do Claude. `content/scripts/eval_frames.py` mede:
+  - certas: 399 aceitas e 1 não reconhecida, sem falso positivo das regras fixas;
+  - erradas: 42 pegas por regra fixa, 169 não reconhecidas (vão para a revisão) e 1 aceita (*experience in backend developer*);
+  - **a bateria não é cega:** foi escrita por quem conhecia os moldes.
+- **Regras fixas:** 89 no total. As 2 novas (LN-JOB-MODIFIER-AFTER e LN-ADJ-AFTER-NOUN) são ligadas à R-WO-ADJ-NOUN, que ganhou texto novo e voltou a `draft` (`content/rules/verification/changes-v0.2.2.json`).
+- **Normalizador** (`golden-set/scripts/gs_common.py`): OK = okay e % = percent.
 
 **Downloads** (`pipeline/catalog.py`, `pipeline/feeds.json` e as listas marcáveis em `pipeline/catalog/*.md`):
 - **A primeira parte está completa:** 740 arquivos, 7,7 GB, e o manifesto confere com o disco.
@@ -35,15 +47,19 @@ Ao retomar, comece por aqui. Ao encerrar uma sessão, atualize este arquivo. As 
 
 ## Próximos passos, em ordem
 
-1. **Discutir os moldes** (item 47 de [07](07-pontos-em-aberto.md)). O resumo para a conversa está abaixo.
-2. **Aplicar as correções da verificação 1:**
-   1. Comparador: OK = okay e % = percent (item 43). Regras fixas antes dos moldes, se forem aprovadas no passo 1.
-   2. Português → inglês: um mecanismo `cue_pt_fix` em `handwritten.json` (respostas a somar e a tirar, por frase em português), com as mudanças da tabela.
-   3. Transformações: gerar automaticamente a variante *Right now…* no passo `now`; aceitar *their jobs* no W01-040.
-   4. Frases-ponte: somar as alternativas da tabela, com *I'd* e *I would*, *OK* e *100 percent*.
-   5. Moldes: conforme a decisão do passo 1.
-   6. Rodar o build, conferir e mandar para a 2ª verificação os itens novos ou alterados. Isso inclui os 4 itens B1 e as 2 frases que substituem W01-005 e W01-006.
-3. **Fontes novas** (item 46): escrever o adaptador de transcrição de cada uma e marcar a seleção inicial. Os detalhes estão em `pipeline/candidates-2026-10-25.md`.
+1. **2ª verificação da lição 1.** Entram:
+   - os 66 itens novos ou alterados (a lista sai comparando `items.jsonl` com o do commit `112faa3`);
+   - o texto novo da R-WO-ADJ-NOUN, com a fonte a conferir (Cambridge Grammar, *Compound nouns*);
+   - as listas de `content/frames/slots.json`;
+   - uma **bateria cega**: outro agente escreve respostas certas e erradas sem ver os moldes, e `eval_frames.py` mede.
+
+   Pontos de atenção para o verificador:
+   - *authorization* no W01-013 (correta, mais formal; entra ou não?);
+   - a R-WO-FREQ-ADV diz "antes do verbo", mas *sometimes* também vai no começo (W01-019 aceita *Sometimes I translate…*);
+   - *fruits* ficou fora da lista FOOD (*fruit* é o normal);
+   - *very freezing* é tratado como erro (adjetivo extremo pede *really/absolutely*);
+   - conflitos de a/an são esperados, porque o molde aceita *a* e *an* e a regra fixa decide.
+2. **Fontes novas** (item 46): escrever o adaptador de transcrição de cada uma e marcar a seleção inicial. Os detalhes estão em `pipeline/candidates-2026-10-25.md`.
 
    | Fonte | Transcrição | Seleção inicial |
    |---|---|---|
@@ -52,41 +68,12 @@ Ao retomar, comece por aqui. Ao encerrar uma sessão, atualize este arquivo. As 
    | Elixir Wizards | tag `podcast:transcript` (.txt) no RSS | ~60 mais recentes com transcrição, ~3,6 GB |
    | The Joy of Why | slug + `-AAAAMMDD` | 30 mais recentes, ~2,3 GB |
 
-4. **Tabela de contrações** com a didática de pronúncia (item 44).
-5. **Lembretes extras** para o usuário decidir (ele pediu sugestões):
+3. **Tabela de contrações** com a didática de pronúncia (item 44).
+4. **Lembretes extras** para o usuário decidir (ele pediu sugestões):
    - revisão diária e auditoria semanal (preparar o pacote para o Claude);
    - backup atrasado ou com falha.
-6. **Dicas de ouro na conversa** (item 48): decidir as salvaguardas propostas em [03](03-requisitos-do-app.md#conversa). São três: cartão ao lado da conversa, biblioteca de dicas revisadas e áudio real do material local (um "YouGlish local") antes da voz sintética.
-7. **Pendentes antigos:** mínimo de material por tema (item 30), importador (item 2), dicionário híbrido, nível CEFR nos itens do conjunto de referência (item 25).
-
-## Para a discussão dos moldes (item 47)
-
-**O que é um molde:** o padrão que uma resposta pessoal precisa seguir, porque cada pessoa responde diferente. Exemplo para *What's the weather like today?*: `It's [very ]{ADJ}.`, em que `{ADJ}` é uma lacuna.
-
-**O problema hoje:** as lacunas são abertas e aceitam qualquer palavra. Por isso:
-- passam erros típicos de brasileiro: *It's very heat*, *I speak a little of English*, *I usually go in the beach*, *I'm an developer*;
-- o resto do molde é rígido demais, então muitas respostas certas são recusadas (*It's pretty cold*, *Not really*, *I'm fully remote*).
-
-Na bateria de teste, os moldes atuais recusam 226 de 373 respostas certas e aceitam 51 de 179 erradas.
-
-**A proposta do Fable:**
-1. **Listas fechadas** no lugar das lacunas abertas. Exemplo: `{WEATHER}` = cold, hot, warm, chilly, sunny, rainy… Assim *It's very heat* é recusado, porque *heat* não está na lista de clima.
-2. **Regras fixas antes de comparar.** Se uma regra fixa disparar, a resposta está errada, e o feedback já diz qual regra (*I have 38 years* → R-BE-AGE).
-
-Resultado na bateria: 1 resposta certa recusada e 5 erradas aceitas, todas do tipo *developer backend*. O valor exato dos moldes e das listas está nos apêndices A e B de `verification-1.md`.
-
-**O custo:** uma resposta certa com uma palavra fora da lista é recusada (por exemplo, *It's balmy*).
-
-**Proposta do Claude para esse custo, a discutir:** três resultados em vez de dois.
-- **Certo.**
-- **Errado:** uma regra fixa disparou, ou a resposta é um erro conhecido.
-- **Não reconhecido:** não bate com nenhum molde e nenhuma regra disparou. Não conta como erro. Vai para a revisão (IA local agora, Claude na revisão diária), e, se a resposta estiver certa, a palavra entra na lista.
-
-**Perguntas para decidir:**
-1. Listas fechadas?
-2. O resultado "não reconhecido": quanto vale na pontuação? Ou não conta?
-3. Regras fixas antes dos moldes?
-4. Uma regra fixa nova para *developer backend* / *engineer software*?
+5. **Dicas de ouro na conversa** (item 48): decidir as salvaguardas propostas em [03](03-requisitos-do-app.md#conversa). São três: cartão ao lado da conversa, biblioteca de dicas revisadas e áudio real do material local (um "YouGlish local") antes da voz sintética.
+6. **Pendentes antigos:** mínimo de material por tema (item 30), importador (item 2), dicionário híbrido, nível CEFR nos itens do conjunto de referência (item 25).
 
 ## Comandos úteis
 
@@ -95,5 +82,7 @@ python3 pipeline/catalog.py status                  # o que está marcado e o qu
 python3 pipeline/catalog.py fetch                   # baixa o que está marcado (retoma)
 python3 pipeline/catalog.py select --only <fonte> --latest N
 python3 -B content/scripts/build_week01.py          # monta a lição 1
+python3 -B content/scripts/eval_frames.py           # mede os moldes na bateria (--all lista as não reconhecidas)
+python3 -B content/scripts/eval_linters.py --scan 3000000 --report content/linters/EVAL.md   # regras fixas
 python3 reminders/make_ics.py                       # gera o .ics dos lembretes
 ```

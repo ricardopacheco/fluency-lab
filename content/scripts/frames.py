@@ -3,35 +3,68 @@
 Sintaxe:
   (a|b)    alternativas
   [x]      trecho opcional
-  {SLOT}   lacuna de um tipo (TIME, DAY, NUMBER, JOB, PLACE, ORG, THING, ADJ, NAME)
+  {SLOT}   lacuna: um padrão (TIME, DAY, NUMBER, N2, YEAR, JOB, THING, ORG_NAME,
+           PLACE_NAME) ou uma lista fechada de content/frames/slots.json
 
 Exemplo: "I [usually] (wake|get) up at {TIME}." casa com "I usually wake up at 7 a.m."
 A comparação usa o mesmo normalizador do conjunto de referência (minúsculas,
 sem pontuação, contrações sem ambiguidade expandidas).
+
+judge() dá os três resultados (docs/03, respostas pessoais): as regras fixas
+rodam antes dos moldes.
 """
 
+import json
 import re
 import sys
+from functools import lru_cache
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent.parent / "golden-set" / "scripts"))
 from gs_common import normalize  # noqa: E402
 
+SLOTS_FILE = Path(__file__).resolve().parent.parent / "frames" / "slots.json"
 NUMBER_WORDS = ("one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen "
                 "seventeen eighteen nineteen twenty thirty forty fifty sixty seventy eighty ninety hundred").split()
 DAYS = "monday tuesday wednesday thursday friday saturday sunday".split()
 _NUMBER = r"(?:\d+|(?:%s)(?:[ -](?:%s))?)" % ("|".join(NUMBER_WORDS), "|".join(NUMBER_WORDS))
-SLOTS = {
-    "TIME": r"(?:%s(?: \d{2})?(?: ?(?:am|pm|in the morning|in the afternoon|in the evening|at night))?|%s o'clock|noon|midnight|half past %s|quarter (?:past|to) %s)" % (_NUMBER, _NUMBER, _NUMBER, _NUMBER),
+# Palavras que encerram um nome próprio no molde (I work at Nubank in Campinas).
+_ORG_END = r"(?: (?:since|for|ago|in|at|on|is|am|are)\b|$)"
+_PLACE_END = r"(?: (?:since|for|ago|in|at|on|with|and|to|from|of|the|a|an|is|are|was|were|now|too|also|very|really|near|close|as|not)\b|$)"
+PATTERNS = {
+    "TIME": r"(?:%s(?: \d{2})?(?: o'clock)?(?: ?(?:am|pm|in the morning|in the afternoon|in the evening|at night))?|noon|midnight|half past %s|quarter (?:past|to) %s)" % (_NUMBER, _NUMBER, _NUMBER),
     "DAY": r"(?:%s)s?" % "|".join(DAYS),
     "NUMBER": _NUMBER,
-    "JOB": r"(?:\w+(?: \w+){0,2})",
-    "PLACE": r"(?:\w+(?: \w+){0,3})",
-    "ORG": r"(?:\w+(?: \w+){0,3})",
-    "THING": r"(?:\w+(?: \w+){0,5})",
-    "ADJ": r"(?:\w+)",
-    "NAME": r"(?:\w+(?: \w+)?)",
+    "N2": r"(?:[2-9]|[1-9]\d|two|three|four|five|six|seven|eight|nine|ten|fifteen|twenty|thirty|forty|fifty|sixty|ninety)",
+    "YEAR": r"(?:19\d\d|20\d\d)",
+    "JOB": r"(?:(?!(?:i|he|she|we|they|you|it|my|the|a|an|is|am|are|yes|no)\b)\w+(?: (?!(?:is|am|are|at|in|on|for|since|ago|and)\b)\w+){0,2})",
+    "THING": r"(?:(?!(?:since|ago|to)\b)\w+(?: (?!(?:since|ago)\b)\w+){0,7})",
+    # Nome de empresa: recusa artigo na frente e substantivo comum sem artigo (I work at bank, at police).
+    "ORG_NAME": r"(?:(?!(?:{WORKPLACE}|{INSTITUTION})%s)(?!(?:the|a|an|home|my|i|he|she|we|they|you|it)\b)\w+(?: (?!(?:since|for|ago|in|at|on|is|am|are)\b)\w+){0,3})" % _ORG_END,
+    # Nome de lugar: recusa artigo na frente e lugar que pede "the" (lives in USA, in countryside).
+    "PLACE_NAME": r"(?:(?!{THE_PLACE}%s)(?!(?:the|a|an|my|his|her|our|your|their)\b)\w+(?: (?!(?:since|for|ago|in|at|on|with|and|to|from|of|the|a|an|is|are|was|were|now|too|also|very|really|near|close)\b)\w+){0,3})" % _PLACE_END,
 }
+
+
+def load_slots(path=SLOTS_FILE):
+    """Padrões + listas fechadas, com as referências {NOME} já resolvidas."""
+    lists = json.loads(path.read_text(encoding="utf-8"))["slots"]
+    raw = dict(PATTERNS, **{name: "(?:%s)" % "|".join(items) for name, items in lists.items()})
+    resolved = {}
+
+    def resolve(name, stack=()):
+        if name in stack:
+            raise SystemExit(f"lacuna circular: {' → '.join(stack + (name,))}")
+        if name not in resolved:
+            resolved[name] = re.sub(r"\{([A-Z][A-Z0-9_]*)\}", lambda m: resolve(m.group(1), stack + (name,)), raw[name])
+        return resolved[name]
+
+    for name in raw:
+        resolve(name)
+    return resolved
+
+
+SLOTS = load_slots()
 
 
 def _translate(frame):
@@ -63,12 +96,25 @@ def _translate(frame):
     return "^" + "".join(out) + "$"
 
 
+@lru_cache(maxsize=None)
 def compile_frame(frame):
     return re.compile(_translate(frame))
 
 
 def matches(frame, answer):
     return bool(compile_frame(frame).match(" " + normalize(answer)))
+
+
+def judge(frames, answer, linter):
+    """(resultado, achados das regras fixas, conflito). Resultado: "certo",
+    "errado" (uma regra fixa disparou) ou "nao_reconhecido" (nenhum molde
+    aceitou e nenhuma regra disparou). Conflito: a regra disparou e um molde
+    também aceitou; a tentativa vai para a revisão, para achar falso positivo."""
+    hits = linter.check(answer)
+    accepted = any(matches(f, answer) for f in frames)
+    if hits:
+        return "errado", hits, accepted
+    return ("certo" if accepted else "nao_reconhecido"), [], False
 
 
 if __name__ == "__main__":
@@ -82,6 +128,13 @@ if __name__ == "__main__":
         ("I'm (a|an) {JOB}.", "I'm developer.", False),
         ("(Yes, I (like it|do)|No, I don't).", "Yes, I like it.", True),
         ("(Yes, I (like it|do)|No, I don't).", "Yes, I like.", False),
+        ("I usually have {FOOD}.", "I usually have two slices of toast.", True),
+        ("I usually have {FOOD}.", "I usually have a bread.", False),
+        ("I live with {PEOPLE}.", "I live with two friend.", False),
+        ("I work at {ORG_NAME}.", "I work at Nubank.", True),
+        ("I work at {ORG_NAME}.", "I work at bank.", False),
+        ("He lives in {PLACE_NAME}.", "He lives in Campinas.", True),
+        ("He lives in {PLACE_NAME}.", "He lives in USA.", False),
     ]
     failed = [(f, a) for f, a, ok in tests if matches(f, a) != ok]
     print("OK" if not failed else f"FALHAS: {failed}")

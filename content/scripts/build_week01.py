@@ -17,7 +17,7 @@ import zipfile
 from collections import Counter, defaultdict
 from pathlib import Path
 
-from frames import compile_frame, matches
+from frames import compile_frame, matches, normalize
 from lint import Linter
 
 ROOT = Path(__file__).resolve().parent.parent.parent
@@ -161,7 +161,10 @@ def read_pairs():
     return pairs
 
 
-def build_cue_pt(pairs, levels, to_base, linter, rules_by_regex, other_tense, rng, exclude):
+def build_cue_pt(pairs, levels, to_base, linter, rules_by_regex, other_tense, rng, exclude, keep, fixes):
+    """keep: frases já verificadas, que entram antes do sorteio (assim uma exclusão
+    não embaralha o tema inteiro). fixes: correções da verificação por frase em
+    português (cefr antes do sorteio; add/remove depois)."""
     def eligible(en):
         if not 3 <= len(en.split()) <= 10 or other_tense.search(en) or linter.check(en):
             return None
@@ -183,20 +186,33 @@ def build_cue_pt(pairs, levels, to_base, linter, rules_by_regex, other_tense, rn
         theme = theme_of(ens[0])
         if rule is None or theme is None:
             continue
-        pools[theme].append({"pt": pt, "accepted": ens, "rule": rule, "level": min(level_list, key=LEVELS.index), "rows": rows})
+        level = fixes.get(pt, {}).get("cefr") or min(level_list, key=LEVELS.index)
+        pools[theme].append({"pt": pt, "theme": theme, "accepted": ens, "rule": rule, "level": level, "rows": rows})
 
-    items, used_answers = [], []
+    groups = {g["pt"]: g for pool in pools.values() for g in pool}
+    missing = [pt for pt in keep if pt not in groups]
+    if missing:
+        raise SystemExit(f"frases fixadas que deixaram de ser elegíveis: {missing}")
+    pinned = [groups[pt] for pt in keep]
+    items, used_answers = [], [set(g["accepted"]) for g in pinned]
     for theme, quota in CUE_QUOTA.items():
-        candidates = pools[theme]
+        candidates = [g for g in pools[theme] if g["pt"] not in keep]
         rng.shuffle(candidates)
         candidates.sort(key=lambda g: -len(g["accepted"]))  # mais formas de dizer primeiro
         n_stretch = round(quota * STRETCH_SHARE)
         chosen, named, rules_seen = [], 0, Counter()
         for want_stretch, limit in ((False, quota - n_stretch), (True, quota)):
+            wanted = (STRETCH_LEVEL,) if want_stretch else BASE_LEVELS
+            for g in pinned:
+                if g["theme"] == theme and g["level"] in wanted:
+                    named += bool(NAMES.search(" ".join(g["accepted"])))
+                    rules_seen[g["rule"]] += 1
+                    chosen.append(g)
+            if len(chosen) > limit:
+                raise SystemExit(f"{theme}: frases fixadas demais para a cota de {'B1' if want_stretch else 'A1–A2'}")
             for g in candidates:
                 if len(chosen) >= limit:
                     break
-                wanted = (STRETCH_LEVEL,) if want_stretch else BASE_LEVELS
                 if g in chosen or g["level"] not in wanted:
                     continue
                 if any(set(g["accepted"]) & taken for taken in used_answers):
@@ -210,12 +226,28 @@ def build_cue_pt(pairs, levels, to_base, linter, rules_by_regex, other_tense, rn
                 rules_seen[g["rule"]] += 1
                 used_answers.append(set(g["accepted"]))
                 chosen.append(g)
+        stray = [g["pt"] for g in pinned if g["theme"] == theme and g not in chosen]
+        if stray:
+            raise SystemExit(f"{theme}: frases fixadas fora do nível da lição: {stray}")
         for g in chosen:
+            source = {"kind": "tatoeba", "license": "CC BY 2.0 FR",
+                      "en_ids": sorted({r["en_id"] for r in g["rows"] if r["en_id"]}),
+                      "pt_id": g["rows"][0]["pt_id"]}
+            accepted = g["accepted"]
+            fix = fixes.get(g["pt"])
+            if fix:
+                unknown = [a for a in fix.get("remove", []) if a not in accepted]
+                if unknown:
+                    raise SystemExit(f"cue_pt_fix: {g['pt']!r} não tem {unknown}")
+                accepted = [a for a in accepted if a not in fix.get("remove", [])]
+                seen = {normalize(a) for a in accepted}
+                for a in fix.get("add", []):
+                    if normalize(a) not in seen:  # "We're..." e "We are..." são a mesma resposta
+                        accepted.append(a)
+                        seen.add(normalize(a))
+                source["fix"] = fix["ref"]
             items.append({"type": "cue_pt", "theme": theme, "rule_ids": [g["rule"]], "cefr": g["level"],
-                          "prompt": {"pt": g["pt"]}, "accepted": g["accepted"],
-                          "source": {"kind": "tatoeba", "license": "CC BY 2.0 FR",
-                                     "en_ids": sorted({r["en_id"] for r in g["rows"] if r["en_id"]}),
-                                     "pt_id": g["rows"][0]["pt_id"]},
+                          "prompt": {"pt": g["pt"]}, "accepted": accepted, "source": source,
                           "ai_generated": False})
     return items
 
@@ -258,8 +290,11 @@ def build_transforms(pairs, levels, to_base, linter, third, config):
                           ["R-PS-3S"] + (["R-PRON-HIS-HER"] if changed and subj["third"] else []))
         for key in entry["steps"]:
             source_sentence, cue, target, rules = steps[key]
+            accepted = [target] + entry.get("extra", {}).get(key, [])  # extra: formas revisadas a dedo, por passo
+            if key == "now":  # a pista (right now) também se cumpre com o advérbio na frente
+                accepted.append(f"Right now I'm {config['ing'][verb]} {rest}.")
             items.append({"type": "transform", "theme": entry["theme"], "rule_ids": rules, "cefr": level,
-                          "prompt": {"from": source_sentence, "cue": cue}, "accepted": [target],
+                          "prompt": {"from": source_sentence, "cue": cue}, "accepted": accepted,
                           "source": {"kind": "derived", "license": "CC BY 2.0 FR", "base": base, "base_en_id": p["en_id"]},
                           "ai_generated": False})
     return items
@@ -307,8 +342,8 @@ def render_review(items):
             lines += ["| ID | Tema | PT | Aceitas | Regra | CEFR |", "|---|---|---|---|---|---|"]
             lines += [f"| {i['id']} | {i['theme']} | {i['prompt']['pt']} | {' / '.join(i['accepted'])} | {', '.join(i['rule_ids'])} | {i['cefr']} |" for i in group]
         elif kind == "transform":
-            lines += ["| ID | De | Pista | Resposta | Regra |", "|---|---|---|---|---|"]
-            lines += [f"| {i['id']} | {i['prompt']['from']} | {i['prompt']['cue']} | {i['accepted'][0]} | {', '.join(i['rule_ids'])} |" for i in group]
+            lines += ["| ID | De | Pista | Aceitas | Regra |", "|---|---|---|---|---|"]
+            lines += [f"| {i['id']} | {i['prompt']['from']} | {i['prompt']['cue']} | {' / '.join(i['accepted'])} | {', '.join(i['rule_ids'])} |" for i in group]
         elif kind == "frame":
             lines += ["| ID | Tema | Pergunta | Moldes | Exemplo | Regra |", "|---|---|---|---|---|---|"]
             lines += [f"| {i['id']} | {i['theme']} | {i['prompt']['question']} | {'<br>'.join(cell(f) for f in i['frames'])} | {i['model_answer']} | {', '.join(i['rule_ids'])} |" for i in group]
@@ -328,7 +363,10 @@ def main():
     pairs = read_pairs()
 
     exclude = {e["pt"] for e in config.get("cue_pt_exclude", [])}
-    items = (build_cue_pt(pairs, levels, to_base, linter, classifiers(third_forms), other_tense_regex(past_forms), rng, exclude)
+    keep = [e["pt"] for e in config.get("cue_pt_keep", [])]
+    fixes = {e["pt"]: e for e in config.get("cue_pt_fix", [])}
+    items = (build_cue_pt(pairs, levels, to_base, linter, classifiers(third_forms), other_tense_regex(past_forms), rng,
+                          exclude, keep, fixes)
              + build_transforms(pairs, levels, to_base, linter, third, config["transform"])
              + build_handwritten(config))
     for n, item in enumerate(items, 1):
@@ -338,6 +376,8 @@ def main():
     items = [{k: i[k] for k in order if k in i} for i in items]
 
     problems = check(items, load_rules(), linter)
+    in_lesson = {i["prompt"]["pt"] for i in items if i["type"] == "cue_pt"}
+    problems += [f"cue_pt_fix de uma frase fora da lição: {pt!r}" for pt in fixes if pt not in in_lesson]
     with open(PACK / "items.jsonl", "w", encoding="utf-8") as f:
         for item in items:
             f.write(json.dumps(item, ensure_ascii=False, separators=(",", ":")) + "\n")

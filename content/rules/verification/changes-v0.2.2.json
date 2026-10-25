@@ -1,0 +1,17 @@
+{
+ "note": "Item 47 (moldes), aprovado pelo usuário em 2026-10-25: a R-WO-ADJ-NOUN passa a cobrir o substantivo que descreve outro (backend developer, software engineer), base das regras fixas LN-JOB-MODIFIER-AFTER e LN-ADJ-AFTER-NOUN. Volta a draft até a 2ª verificação; fonte a conferir: Cambridge Grammar, Compound nouns.",
+ "changes": {
+  "R-WO-ADJ-NOUN": {
+   "set": {
+    "title": "Describing words before the noun",
+    "rule_en": "Words that describe a noun go before it. This includes adjectives and nouns used to describe another noun: a red car, a new project, a backend developer, a software engineer. After something, anything and nothing, the adjective comes after: something new.",
+    "rule_pt": "Palavras que descrevem um substantivo vão antes dele. Isso vale para adjetivos e para substantivos que descrevem outro substantivo: a red car, a new project, a backend developer, a software engineer. Depois de something, anything e nothing, o adjetivo vem depois: something new.",
+    "reminder": "a red car, a backend developer",
+    "status": "draft"
+   },
+   "add_wrong": [
+    {"wrong": "I'm a developer backend.", "right": "I'm a backend developer."}
+   ]
+  }
+ }
+}

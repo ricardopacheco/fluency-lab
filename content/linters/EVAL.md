@@ -1,4 +1,4 @@
-# Avaliação das regras fixas (87 regras)
+# Avaliação das regras fixas (89 regras)
 
 ## Testes próprios: OK
 
@@ -6,7 +6,7 @@
 ## Conjunto de referência
 
 - Falsos positivos em frases corretas: **0**
-- Frases com erro pegas: **103/143**
+- Frases com erro pegas: **104/143**
 - Pegas com tipo diferente do gabarito: 0
 
 
@@ -28,7 +28,6 @@
 - GS-178: Maria came with his husband.
 - GS-180: My brother lives with her girlfriend.
 - GS-182: The team presented his results.
-- GS-193: I have a car red.
 - GS-201: Actually, I work as a backend developer.
 - GS-204: I pretend to move abroad next year.
 - GS-206: I assisted a great talk yesterday.

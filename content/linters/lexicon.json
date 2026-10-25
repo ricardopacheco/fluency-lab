@@ -21,7 +21,11 @@
     "LANG": ["english", "portuguese", "spanish", "french", "german", "italian", "chinese", "japanese"],
     "FREQ_ADV": ["always", "usually", "often", "never", "sometimes", "rarely"],
     "PURPOSE_VERB": ["buy", "pay", "find", "meet", "learn", "study", "make", "do", "take", "see", "ask", "eat"],
-    "ING_ONLY_VERB": ["enjoy", "enjoys", "enjoyed", "enjoying", "mind", "minds", "minded", "finish", "finishes", "finished", "avoid", "avoids", "avoided"]
+    "ING_ONLY_VERB": ["enjoy", "enjoys", "enjoyed", "enjoying", "mind", "minds", "minded", "finish", "finishes", "finished", "avoid", "avoids", "avoided"],
+    "JOB_NOUN": ["developers?", "devs?", "engineers?", "programmers?", "analysts?", "designers?", "managers?", "architects?", "consultants?", "scientists?", "lawyers?", "attorneys?", "teachers?", "doctors?", "nurses?", "testers?", "administrators?", "specialists?", "technicians?", "interns?"],
+    "JOB_CLASSIFIER": ["back[- ]?end", "front[- ]?end", "full[- ]?stack", "software", "mobile", "web", "data", "devops", "cloud", "security", "senior", "junior", "criminal"],
+    "THING_NOUN": ["car", "cars", "house", "houses", "feature", "features", "project", "projects", "phone", "computer", "laptop", "bike", "book", "books", "dress", "shirt", "apartment", "office", "bag", "job"],
+    "PLAIN_ADJ": ["red", "blue", "green", "black", "white", "yellow", "gray", "grey", "brown", "pink", "new", "old", "big", "small", "beautiful", "expensive", "cheap"]
   },
   "verbs": [
     "work|works|worked|worked", "live|lives|lived|lived", "like|likes|liked|liked", "love|loves|loved|loved",

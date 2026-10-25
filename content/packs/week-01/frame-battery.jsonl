@@ -550,3 +550,63 @@
 {"id": "W01-075", "answer": "Yes, I'm disponible.", "expected": "wrong", "note": "PT false friend 'disponível' (= available)"}
 {"id": "W01-075", "answer": "Yes, I have availability at the morning.", "expected": "wrong", "note": "'at the morning' (R-PREP-TIME)"}
 {"id": "W01-075", "answer": "Yes, I'm available in the 3 pm.", "expected": "wrong", "note": "'in the' + clock time (R-PREP-TIME)"}
+{"id": "W01-063", "answer": "I usually have a bread for breakfast.", "expected": "wrong", "note": "sonda do Claude (2026-10-25)"}
+{"id": "W01-063", "answer": "I usually have a bread and coffee.", "expected": "wrong", "note": "sonda do Claude (2026-10-25)"}
+{"id": "W01-063", "answer": "I usually have a toast for breakfast.", "expected": "wrong", "note": "sonda do Claude (2026-10-25)"}
+{"id": "W01-063", "answer": "I usually have a cheese.", "expected": "wrong", "note": "sonda do Claude (2026-10-25)"}
+{"id": "W01-063", "answer": "I usually have two coffee.", "expected": "wrong", "note": "sonda do Claude (2026-10-25)"}
+{"id": "W01-063", "answer": "I usually have a piece of coffee.", "expected": "wrong", "note": "sonda do Claude (2026-10-25)"}
+{"id": "W01-063", "answer": "I usually have some an egg.", "expected": "wrong", "note": "sonda do Claude (2026-10-25)"}
+{"id": "W01-063", "answer": "I usually have a nothing.", "expected": "wrong", "note": "sonda do Claude (2026-10-25)"}
+{"id": "W01-052", "answer": "I work at a police.", "expected": "wrong", "note": "sonda do Claude (2026-10-25)"}
+{"id": "W01-052", "answer": "I work for a government.", "expected": "wrong", "note": "sonda do Claude (2026-10-25)"}
+{"id": "W01-052", "answer": "I work in a city.", "expected": "wrong", "note": "sonda do Claude (2026-10-25)"}
+{"id": "W01-052", "answer": "I work at bank.", "expected": "wrong", "note": "sonda do Claude (2026-10-25)"}
+{"id": "W01-052", "answer": "I work at police.", "expected": "wrong", "note": "sonda do Claude (2026-10-25)"}
+{"id": "W01-057", "answer": "She works at a police.", "expected": "wrong", "note": "sonda do Claude (2026-10-25)"}
+{"id": "W01-057", "answer": "She works at hospital.", "expected": "wrong", "note": "sonda do Claude (2026-10-25)"}
+{"id": "W01-070", "answer": "I am a senior developer at bank.", "expected": "wrong", "note": "sonda do Claude (2026-10-25)"}
+{"id": "W01-068", "answer": "I live with two friend.", "expected": "wrong", "note": "sonda do Claude (2026-10-25)"}
+{"id": "W01-068", "answer": "I live with a friends.", "expected": "wrong", "note": "sonda do Claude (2026-10-25)"}
+{"id": "W01-068", "answer": "I live with some dog.", "expected": "wrong", "note": "sonda do Claude (2026-10-25)"}
+{"id": "W01-068", "answer": "I live with three cat.", "expected": "wrong", "note": "sonda do Claude (2026-10-25)"}
+{"id": "W01-059", "answer": "It's very raining.", "expected": "wrong", "note": "sonda do Claude (2026-10-25)"}
+{"id": "W01-059", "answer": "It's a little snowing.", "expected": "wrong", "note": "sonda do Claude (2026-10-25)"}
+{"id": "W01-059", "answer": "Today is raining.", "expected": "wrong", "note": "sonda do Claude (2026-10-25)"}
+{"id": "W01-059", "answer": "Yes, it is, it's not cold.", "expected": "wrong", "note": "sonda do Claude (2026-10-25)"}
+{"id": "W01-059", "answer": "Yes, it is, it's hot.", "expected": "wrong", "note": "sonda do Claude (2026-10-25)"}
+{"id": "W01-059", "answer": "No, it isn't, it's very cold.", "expected": "wrong", "note": "sonda do Claude (2026-10-25)"}
+{"id": "W01-059", "answer": "It's very freezing.", "expected": "wrong", "note": "sonda do Claude (2026-10-25)"}
+{"id": "W01-058", "answer": "He lives in USA.", "expected": "wrong", "note": "sonda do Claude (2026-10-25)"}
+{"id": "W01-058", "answer": "He lives in United States.", "expected": "wrong", "note": "sonda do Claude (2026-10-25)"}
+{"id": "W01-058", "answer": "He lives in countryside.", "expected": "wrong", "note": "sonda do Claude (2026-10-25)"}
+{"id": "W01-058", "answer": "She lives in interior.", "expected": "wrong", "note": "sonda do Claude (2026-10-25)"}
+{"id": "W01-058", "answer": "He lives in capital.", "expected": "wrong", "note": "sonda do Claude (2026-10-25)"}
+{"id": "W01-066", "answer": "Yes, our office is in center.", "expected": "wrong", "note": "sonda do Claude (2026-10-25)"}
+{"id": "W01-063", "answer": "I usually have a cheese sandwich.", "expected": "correct", "note": "sonda do Claude (2026-10-25)"}
+{"id": "W01-063", "answer": "I usually have a cup of coffee and two slices of toast.", "expected": "correct", "note": "sonda do Claude (2026-10-25)"}
+{"id": "W01-063", "answer": "I usually have a coffee.", "expected": "correct", "note": "sonda do Claude (2026-10-25)"}
+{"id": "W01-063", "answer": "I usually have bread with butter and coffee.", "expected": "correct", "note": "sonda do Claude (2026-10-25)"}
+{"id": "W01-063", "answer": "I usually have scrambled eggs and orange juice.", "expected": "correct", "note": "sonda do Claude (2026-10-25)"}
+{"id": "W01-052", "answer": "I work at Bank of America.", "expected": "correct", "note": "sonda do Claude (2026-10-25)"}
+{"id": "W01-052", "answer": "I work at Google.", "expected": "correct", "note": "sonda do Claude (2026-10-25)"}
+{"id": "W01-052", "answer": "I work for the government.", "expected": "correct", "note": "sonda do Claude (2026-10-25)"}
+{"id": "W01-052", "answer": "I work for the city.", "expected": "correct", "note": "sonda do Claude (2026-10-25)"}
+{"id": "W01-057", "answer": "She works for the police.", "expected": "correct", "note": "sonda do Claude (2026-10-25)"}
+{"id": "W01-068", "answer": "I live with two friends.", "expected": "correct", "note": "sonda do Claude (2026-10-25)"}
+{"id": "W01-068", "answer": "I live with a friend.", "expected": "correct", "note": "sonda do Claude (2026-10-25)"}
+{"id": "W01-068", "answer": "I live with my wife and a dog.", "expected": "correct", "note": "sonda do Claude (2026-10-25)"}
+{"id": "W01-059", "answer": "No, it's not cold, it's warm.", "expected": "correct", "note": "sonda do Claude (2026-10-25)"}
+{"id": "W01-059", "answer": "It's raining.", "expected": "correct", "note": "sonda do Claude (2026-10-25)"}
+{"id": "W01-059", "answer": "Yes, it's cold and rainy.", "expected": "correct", "note": "sonda do Claude (2026-10-25)"}
+{"id": "W01-059", "answer": "No, it's warm and sunny.", "expected": "correct", "note": "sonda do Claude (2026-10-25)"}
+{"id": "W01-059", "answer": "Today it's raining.", "expected": "correct", "note": "sonda do Claude (2026-10-25)"}
+{"id": "W01-059", "answer": "Yes, it's absolutely freezing.", "expected": "correct", "note": "sonda do Claude (2026-10-25)"}
+{"id": "W01-058", "answer": "He lives in New York.", "expected": "correct", "note": "sonda do Claude (2026-10-25)"}
+{"id": "W01-058", "answer": "She lives in Porto Alegre.", "expected": "correct", "note": "sonda do Claude (2026-10-25)"}
+{"id": "W01-058", "answer": "She lives in the countryside.", "expected": "correct", "note": "sonda do Claude (2026-10-25)"}
+{"id": "W01-062", "answer": "I go to the gym two times a week.", "expected": "correct", "note": "sonda do Claude (2026-10-25)"}
+{"id": "W01-066", "answer": "Yes, the headquarters are in São Paulo.", "expected": "correct", "note": "sonda do Claude (2026-10-25)"}
+{"id": "W01-060", "answer": "There are eight of us on my team.", "expected": "correct", "note": "sonda do Claude (2026-10-25)"}
+{"id": "W01-065", "answer": "I usually go to my parents' on weekends.", "expected": "correct", "note": "sonda do Claude (2026-10-25)"}
+{"id": "W01-067", "answer": "I speak Portuguese and a few words of English.", "expected": "correct", "note": "sonda do Claude (2026-10-25)"}

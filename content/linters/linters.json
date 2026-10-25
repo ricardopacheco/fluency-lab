@@ -1465,6 +1465,51 @@
      "A is the first letter."
     ]
    }
+  },
+  {
+   "id": "LN-JOB-MODIFIER-AFTER",
+   "rule_id": "R-WO-ADJ-NOUN",
+   "type": "word_order",
+   "pattern": "\\b(?:a|an|the|my|his|her|our|their|your|this|that|as)\\s+(?:{JOB_NOUN})\\s+(?:{JOB_CLASSIFIER})\\b(?=\\s*[.,!?;]|\\s*$|\\s+(?:at|for|in|on|with)\\b)",
+   "tests": {
+    "hit": [
+     "I'm a developer backend.",
+     "I'm a developer backend at Nubank.",
+     "She's a lawyer criminal.",
+     "He works as an engineer software."
+    ],
+    "miss": [
+     "I'm a backend developer.",
+     "I'm a developer, backend and frontend.",
+     "I asked the developer software questions."
+    ]
+   }
+  },
+  {
+   "id": "LN-ADJ-AFTER-NOUN",
+   "rule_id": "R-WO-ADJ-NOUN",
+   "type": "word_order",
+   "pattern": "\\b(?:a|an|the|my|his|her|our|their|your|this|that)\\s+(?:{THING_NOUN})\\s+(?:{PLAIN_ADJ})(?=\\s*[.,!?;]|\\s*$)",
+   "unless": [
+    "\\b(?:(?:re)?paint|(?:re)?paints|(?:re)?painted|(?:re)?painting|buy|buys|bought|sell|sells|sold|dye|dyes|dyed|make|makes|made|making|keep|keeps|kept|leave|leaves|left|turn|turns|turned|get|gets|got|find|finds|found|want|wants|wanted|like|likes|liked|prefer|prefers|preferred|colou?r|colou?rs|colou?red|consider|considers|considered|call|calls|called)\\b"
+   ],
+   "unless_before": [
+    "\\b(?:is|are|was|were|isn't|aren't|wasn't|weren't)\\s*$"
+   ],
+   "tests": {
+    "hit": [
+     "I have a car red.",
+     "I'm working on a feature new."
+    ],
+    "miss": [
+     "I have a red car.",
+     "I painted my car black.",
+     "Is the car new?",
+     "Why is your car blue?",
+     "I think the house is big.",
+     "I wish I could buy that house cheap."
+    ]
+   }
   }
  ]
 }

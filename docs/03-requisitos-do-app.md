@@ -61,6 +61,24 @@ Um banco de frases para começar a falar e ganhar tempo, especialmente em entrev
 - **Contrações ambíguas** ficam como estão e cada item lista as duas formas: *'s* (is, has ou posse) e *'d* (would ou had).
 - A transcrição pode escrever números como palavra ou como dígito (*one hundred* ou *100*). Os itens listam as duas formas até a saída real da transcrição local ser medida.
 
+### Respostas pessoais (moldes)
+
+Uma pergunta pessoal (*What do you do?*) não tem uma resposta só. Por isso cada item tem moldes: padrões com alternativas, trechos opcionais e listas fechadas de palavras (clima, idiomas, comidas, atividades…). Exemplo: `It's [{DEG} ]{WEATHER}.` aceita *It's pretty cold* e recusa *It's very heat*, porque *heat* não está na lista de clima.
+
+A resposta passa por duas etapas, nesta ordem:
+1. **Regras fixas.** Se uma disparar, a resposta está errada e o feedback cita a regra (*I have 38 years* → R-BE-AGE). Se um molde também aceitar a resposta, a tentativa vai para a revisão, para descobrir um falso positivo da regra.
+2. **Moldes.** Se algum aceitar a resposta, ela está certa.
+
+| Resultado | Quando | O que acontece |
+|---|---|---|
+| Certo | Um molde aceitou e nenhuma regra disparou | Conta como acerto |
+| Errado | Uma regra fixa disparou | Fluxo de correção, com a regra |
+| Não reconhecido | Nenhum molde aceitou e nenhuma regra disparou | Mensagem "não reconheci", depois o fluxo de correção, com a pontuação de um erro (0 ou 50). A tentativa vai para a revisão diária. |
+
+- **Por que o não reconhecido conta como erro:** na bateria de teste, 136 das 137 respostas nesse grupo estavam erradas. Uma resposta certa fora da lista só faz o item voltar um pouco antes.
+- **Na revisão diária:** se a resposta estava certa, a forma entra na lista, depois das etapas de qualidade. A nota não é refeita, porque a fila continua sendo calculada só pelo app.
+- **As listas são dados vivos:** crescem com as respostas reais.
+
 ### Contrações: como soam
 
 Contrações são gramática e também pronúncia. Cada contração tem uma ficha didática para quem não é nativo:
