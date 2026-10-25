@@ -1,0 +1,42 @@
+# CLAUDE.md: Fluency Lab
+
+Instruções para o Claude neste projeto. A fonte da verdade das decisões é `docs/`, principalmente `docs/07-pontos-em-aberto.md`.
+
+## Acordo de trabalho: em par
+
+- O Claude propõe, com recomendação e justificativa, e o usuário decide. **Nada é implementado sem OK.**
+- Tarefas mecânicas de algo já aprovado (rodar validador, regenerar arquivos derivados) seguem direto.
+- Escolher, gerar ou mudar conteúdo de aprendizado, critérios, volumes ou organização: sempre consultar antes.
+- Ao propor números (quantidades, limites, porcentagens), dizer de onde vêm: pedido do usuário, pesquisa ou estimativa própria.
+- Sugerir nome de branch e mensagens de commit. Commits só neste repositório.
+
+## Acesso e memória
+
+- Trabalhar **só dentro desta pasta**. Não ler nem gravar fora dela.
+- **Toda memória do projeto fica aqui:** neste arquivo e em `docs/`. O projeto vai rodar em outra máquina.
+
+## Regras absolutas
+
+1. **Voz só local, por privacidade total.** Nenhum app, IA ou teste deste projeto processa a voz fora da rede de casa.
+2. **Nada pago.**
+3. **Conteúdo 100% correto.** O que o Claude escreve ou seleciona não pode ter erro. Só a IA local, na conversa, pode errar; para isso existem a revisão diária e a auditoria semanal.
+
+## Modelo de aprendizado (direção do usuário)
+
+- **Estudo contínuo, sem prazo.** As semanas servem só como régua de evolução (o que foi aprendido rápido, o que está difícil).
+- **Material do dia a dia.** Os pontos fracos (gramática, conjugação, pronúncia, demora para responder) aparecem no feedback e viram reforço, por repetição correta e com orientação linguística e de pronúncia, como num aprendizado humano natural.
+- **Meta:** fala entre C1 e C2 na CEFR. Repetição espaçada guiada pela pontuação (ver `docs/03`).
+
+## Qualidade
+
+Todo conteúdo novo passa por estas etapas antes de ficar `reviewed`:
+1. validação automática;
+2. regras fixas;
+3. verificação independente com fontes;
+4. segunda verificação.
+
+O conjunto de referência (`golden-set/`) mede os corretores.
+
+## Stack (quando construir o app)
+
+Phoenix LiveView com daisyUI, SQLite, ETS só se precisar, testes com a tag `:requires_ai`, Docker e sem login. Ver `docs/08`.

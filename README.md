@@ -23,6 +23,18 @@ Plano de estudos e web app local para praticar **fala em inglês** à exaustão,
 | [07 – Pontos em aberto](docs/07-pontos-em-aberto.md) | O que ainda falta decidir |
 | [08 – Construção do app](docs/08-construcao-do-app.md) | Phoenix + daisyUI, SQLite, testes, organização do backend |
 | [Conjunto de referência](golden-set/README.md) | 313 frases com gabarito para medir corretor e transcrição |
+| [CLAUDE.md](CLAUDE.md) | Acordo de trabalho em par, regras absolutas e memória do projeto |
+
+## Pastas
+
+| Pasta | Conteúdo |
+|---|---|
+| `content/rules/` | Biblioteca de regras (134, revisadas, com fontes) e as verificações |
+| `content/linters/` | Regras fixas, sem IA (87), e a avaliação delas |
+| `content/packs/` | Pacotes de material de prática, ainda em rascunho |
+| `content/scripts/` | Validação, regras fixas, moldes de resposta e montagem dos pacotes |
+| `pipeline/` | Fontes de dados, download e manifesto com checksums |
+| `data/` | Dados baixados. Fica fora do git; o backup vai para o Google Drive. |
 
 ## Roadmap
 

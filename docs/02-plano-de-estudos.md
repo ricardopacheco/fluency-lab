@@ -62,11 +62,14 @@ Se o dia apertar, faça só a prioridade 1 (40 min). Pular um dia não quebra na
 
 - **Segunda a sábado:** rotina completa.
 - **Domingo:** rotina leve mais a **auditoria semanal** (ver [04](04-revisao-e-confianca.md)). É quando se escolhem os alvos da semana seguinte e você repete a conversa da semana para comparar.
-- **Cada semana introduz** 1 alvo gramatical e 1 alvo de pronúncia, com conteúdo na proporção 80/20. Os alvos anteriores voltam pela repetição espaçada.
+- **O estudo é contínuo, sem prazo.** As semanas são só **linha do tempo**, uma régua para ver a evolução: o que foi aprendido rápido e o que está difícil. Não são uma estrutura de curso.
+- **O material é do dia a dia**, organizado por situações e temas. As regras de gramática e pronúncia são a orientação que aparece quando há erro.
+- **Os pontos fracos saem do feedback** (erros, demora para responder, pronúncia) e viram reforço com mais material do dia a dia que exercita aquele ponto.
+- **O ciclo natural:** repetir até a perfeição. Com a nota perfeita, a repetição espaçada afasta o item e abre espaço para conteúdo novo sobre os mesmos assuntos, com outras palavras e outros sentidos, avançando aos poucos para o inglês avançado.
 
-### Rotação inicial de alvos (8 semanas)
+### Ênfase sugerida na linha do tempo (primeiras 8 semanas)
 
-Depois das 8 semanas, o ciclo recomeça com estruturas mais complexas.
+É só uma referência de ênfase, não um currículo. O que manda é o diagnóstico pelo feedback. Depois disso, a ênfase vai para estruturas mais complexas.
 
 | Sem. | Gramática | Pronúncia |
 |---|---|---|

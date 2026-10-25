@@ -416,6 +416,14 @@
     "source": "kaikki_english",
     "url": "https://kaikki.org/dictionary/English/kaikki.org-dictionary-English.jsonl"
   },
+  "data/tier3/sbcsae_audio/SBCSAE.tar.gz": {
+    "fetched_at": "2026-10-25T02:55:00+00:00",
+    "license": "CC BY-ND 3.0 US",
+    "sha256": "d587d08bcfdb6789fde201116c857ad5b6f2b423301d1144be2689655b9a2040",
+    "size": 6186324893,
+    "source": "sbcsae_audio",
+    "url": "https://openslr.trmal.net/resources/155/SBCSAE.tar.gz"
+  },
   "data/tier4/opensubtitles_en_ptbr/en-pt_br.txt.zip": {
     "fetched_at": "2026-10-25T02:42:06+00:00",
     "license": "Sem licença formal; citar Lison & Tiedemann 2016",

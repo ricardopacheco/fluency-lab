@@ -187,6 +187,12 @@ Visões:
 
 - Fontes reais primeiro. Uma frase gerada por IA leva a marca `ai_generated` e só é usada quando não houver frase real.
 - **Todo item tem um nível CEFR** (A1–C2), definido pelo vocabulário e pela estrutura gramatical. O app escolhe o conteúdo pelo nível atual (80%) e pelo seguinte (20%).
+- **O material é organizado por situações e temas do dia a dia**, não por ponto de gramática. Cada item é marcado, por baixo, com as regras que exercita (`rule_ids`). Essa marcação serve para o diagnóstico ("muitos erros de conjugação") e para escolher o reforço: mais material do dia a dia que exercita o ponto fraco.
+- **O volume cresce pela necessidade.**
+  1. Começa com uma amostra pequena, para validar o formato.
+  2. Depois cresce em amplitude (novas situações) e em profundidade onde o feedback mostra fraqueza.
+  3. O mínimo por tema, antes de entrar no treino, vamos definir juntos.
+- **Padrão de qualidade:** o material escrito ou selecionado pelo Claude precisa estar 100% correto ([CLAUDE.md](../CLAUDE.md)).
 - **Formatura:** quando a conversa com a IA atingir o nível excelente (meta C1–C2), o app sugere passar a conversar com nativos, fora do projeto.
 - Nada entra nos drills sem o status "revisado".
 - Importar novos dados precisa ser fácil. O formato está em [07](07-pontos-em-aberto.md).

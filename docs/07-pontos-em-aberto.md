@@ -27,3 +27,8 @@
 | 23 | O que é "perto da perfeição" | **Decidido:** fala entre C1 e C2 na CEFR, que vira a base do projeto e da escolha de materiais. Ao chegar lá, o app sugere conversar com nativos, fora do projeto. |
 | 24 | Como estimar o nível CEFR da fala localmente | Proposta: descritores do *Companion Volume* + métricas locais + auditoria do Claude sobre as transcrições ([02](02-plano-de-estudos.md#a-escala-cefr-como-base)) |
 | 25 | Marcar o nível CEFR nos itens do conjunto de referência | A fazer na próxima versão (hoje há só `core`/`advanced`) |
+| 26 | Organização do estudo | **Decidido:** contínuo. As semanas são só linha do tempo, para ver a evolução; o material é do dia a dia; o diagnóstico vem do feedback. |
+| 27 | Acordo de trabalho | **Decidido:** em par. O Claude propõe com recomendação e o usuário decide antes de qualquer implementação ([CLAUDE.md](../CLAUDE.md)). |
+| 28 | Memória do projeto | **Decidido:** fica toda dentro do repositório (`CLAUDE.md` e `docs/`), porque o projeto vai rodar em outra máquina |
+| 29 | Verbos com passado igual à base (read, put, cut…) nas transformações | **Decidido:** entram quando o presente for garantido e tudo estiver correto |
+| 30 | Mínimo de material por tema antes de entrar no treino | A definir juntos, depois de validar a amostra |
