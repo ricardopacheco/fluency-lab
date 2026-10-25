@@ -1,0 +1,127 @@
+{"id": "GS-140", "has_error": false, "corrected": "I called her because I needed help.", "errors": []}
+{"id": "GS-256", "has_error": false, "corrected": "If I were you, I'd talk to the manager.", "errors": []}
+{"id": "GS-099", "has_error": true, "corrected": "I'm responsible for the backend.", "errors": [{"span": "of", "type": "preposition", "correction": "for"}]}
+{"id": "GS-181", "has_error": false, "corrected": "My brother lives with his girlfriend.", "errors": []}
+{"id": "GS-223", "has_error": false, "corrected": "I missed the bus this morning.", "errors": []}
+{"id": "GS-125", "has_error": true, "corrected": "Can you send me the link?", "errors": [{"span": "to send", "type": "verb_form", "correction": "send"}]}
+{"id": "GS-192", "has_error": false, "corrected": "I always go to the gym.", "errors": []}
+{"id": "GS-245", "has_error": false, "corrected": "We should've tested it before the release.", "errors": []}
+{"id": "GS-004", "has_error": false, "corrected": "She doesn't like long meetings.", "errors": []}
+{"id": "GS-149", "has_error": false, "corrected": "There are many people in the office today.", "errors": []}
+{"id": "GS-027", "has_error": false, "corrected": "Did you see my email?", "errors": []}
+{"id": "GS-081", "has_error": false, "corrected": "I arrived at the office at nine.", "errors": []}
+{"id": "GS-121", "has_error": true, "corrected": "He can speak three languages.", "errors": [{"span": "speaks", "type": "verb_form", "correction": "speak"}]}
+{"id": "GS-049", "has_error": false, "corrected": "I've been studying English for two years.", "errors": []}
+{"id": "GS-094", "has_error": false, "corrected": "See you at the weekend.", "errors": []}
+{"id": "GS-053", "has_error": false, "corrected": "How long have you been working here?", "errors": []}
+{"id": "GS-185", "has_error": true, "corrected": "Do you know where the meeting room is?", "errors": [{"span": "where is the meeting room", "type": "word_order", "correction": "where the meeting room is"}]}
+{"id": "GS-060", "has_error": false, "corrected": "I haven't seen him since Monday.", "errors": []}
+{"id": "GS-182", "has_error": true, "corrected": "The team presented its results.", "errors": [{"span": "his", "type": "pronoun", "correction": "its"}]}
+{"id": "GS-019", "has_error": false, "corrected": "Everybody is waiting for you.", "errors": []}
+{"id": "GS-164", "has_error": false, "corrected": "She is an engineer at Google.", "errors": []}
+{"id": "GS-239", "has_error": false, "corrected": "There's a lot of work to do.", "errors": []}
+{"id": "GS-028", "has_error": true, "corrected": "I didn't understand the question.", "errors": [{"span": "understood", "type": "verb_form", "correction": "understand"}]}
+{"id": "GS-220", "has_error": true, "corrected": "She told me that the build failed.", "errors": [{"span": "said me", "type": "word_choice", "correction": "told me"}]}
+{"id": "GS-078", "has_error": true, "corrected": "I'll see you at 3 p.m.", "errors": [{"span": "in", "type": "preposition", "correction": "at"}]}
+{"id": "GS-057", "has_error": true, "corrected": "Have you ever been to Canada?", "errors": [{"span": "went", "type": "verb_form", "correction": "been"}]}
+{"id": "GS-139", "has_error": false, "corrected": "Despite the rain, we went out.", "errors": []}
+{"id": "GS-045", "has_error": false, "corrected": "I've worked here since 2020.", "errors": []}
+{"id": "GS-102", "has_error": false, "corrected": "This book is different from the movie.", "errors": []}
+{"id": "GS-216", "has_error": true, "corrected": "Can I ask a question?", "errors": [{"span": "make", "type": "word_choice", "correction": "ask"}]}
+{"id": "GS-165", "has_error": true, "corrected": "He is an honest person.", "errors": [{"span": "a", "type": "article", "correction": "an"}]}
+{"id": "GS-117", "has_error": true, "corrected": "Let me explain.", "errors": [{"span": "to explain", "type": "verb_pattern", "correction": "explain"}]}
+{"id": "GS-236", "has_error": true, "corrected": "I don't know anything about it.", "errors": [{"span": "nothing", "type": "negation", "correction": "anything"}]}
+{"id": "GS-086", "has_error": true, "corrected": "I'm married to a teacher.", "errors": [{"span": "with", "type": "preposition", "correction": "to"}]}
+{"id": "GS-041", "has_error": false, "corrected": "She bought a new laptop.", "errors": []}
+{"id": "GS-171", "has_error": false, "corrected": "I have a lot of information about the project.", "errors": []}
+{"id": "GS-135", "has_error": false, "corrected": "I was tired, so I went to bed early.", "errors": []}
+{"id": "GS-074", "has_error": true, "corrected": "We have a meeting on Monday.", "errors": [{"span": "in Monday", "type": "preposition", "correction": "on Monday"}]}
+{"id": "GS-103", "has_error": false, "corrected": "I'm in the office until six.", "errors": []}
+{"id": "GS-035", "has_error": false, "corrected": "I was in London last year.", "errors": []}
+{"id": "GS-157", "has_error": false, "corrected": "I'm cold.", "errors": []}
+{"id": "GS-114", "has_error": true, "corrected": "I'm used to working late.", "errors": [{"span": "work", "type": "verb_pattern", "correction": "working"}]}
+{"id": "GS-160", "has_error": false, "corrected": "I'm a developer.", "errors": []}
+{"id": "GS-061", "has_error": true, "corrected": "This is the first time I have visited this city.", "errors": [{"span": "visit", "type": "verb_tense", "correction": "have visited"}]}
+{"id": "GS-178", "has_error": true, "corrected": "Maria came with her husband.", "errors": [{"span": "his", "type": "pronoun", "correction": "her"}]}
+{"id": "GS-241", "has_error": false, "corrected": "Neither of us has time today.", "errors": []}
+{"id": "GS-201", "has_error": true, "corrected": "Currently, I work as a backend developer.", "errors": [{"span": "Actually", "type": "false_friend", "correction": "Currently"}]}
+{"id": "GS-106", "has_error": true, "corrected": "I want you to review my code.", "errors": [{"span": "want that you review", "type": "verb_pattern", "correction": "want you to review"}]}
+{"id": "GS-175", "has_error": false, "corrected": "I have two children.", "errors": []}
+{"id": "GS-142", "has_error": true, "corrected": "I'll wait for you here until you finish.", "errors": [{"span": "wait", "type": "preposition", "correction": "wait for"}]}
+{"id": "GS-054", "has_error": true, "corrected": "I've been living in São Paulo since 2015.", "errors": [{"span": "I'm living", "type": "verb_tense", "correction": "I've been living"}]}
+{"id": "GS-110", "has_error": true, "corrected": "I enjoy working with data.", "errors": [{"span": "to work", "type": "verb_pattern", "correction": "working"}]}
+{"id": "GS-070", "has_error": true, "corrected": "Next week I am going to start a new project.", "errors": [{"span": "going", "type": "auxiliary", "correction": "am going"}]}
+{"id": "GS-008", "has_error": false, "corrected": "What does this word mean?", "errors": []}
+{"id": "GS-001", "has_error": true, "corrected": "He works from home on Fridays.", "errors": [{"span": "work", "type": "agreement", "correction": "works"}]}
+{"id": "GS-032", "has_error": true, "corrected": "I finished it yesterday.", "errors": [{"span": "have finished", "type": "verb_tense", "correction": "finished"}]}
+{"id": "GS-096", "has_error": true, "corrected": "I'm going to the beach on the weekend.", "errors": [{"span": "in the weekend", "type": "preposition", "correction": "on the weekend"}]}
+{"id": "GS-146", "has_error": true, "corrected": "It's very hot in Rio.", "errors": [{"span": "Is", "type": "subject", "correction": "It's"}]}
+{"id": "GS-215", "has_error": false, "corrected": "I have a question about the API.", "errors": []}
+{"id": "GS-204", "has_error": true, "corrected": "I plan to move abroad next year.", "errors": [{"span": "pretend", "type": "false_friend", "correction": "plan"}]}
+{"id": "GS-161", "has_error": true, "corrected": "Life is short.", "errors": [{"span": "The life", "type": "article", "correction": "Life"}]}
+{"id": "GS-067", "has_error": false, "corrected": "I'll call the client tomorrow.", "errors": []}
+{"id": "GS-252", "has_error": true, "corrected": "The report was written by Ana.", "errors": [{"span": "write", "type": "verb_form", "correction": "written"}]}
+{"id": "GS-013", "has_error": true, "corrected": "I don't like spicy food.", "errors": [{"span": "no like", "type": "negation", "correction": "don't like"}]}
+{"id": "GS-031", "has_error": false, "corrected": "We finished the project last month.", "errors": []}
+{"id": "GS-197", "has_error": true, "corrected": "My new laptop is better than the old one.", "errors": [{"span": "more better", "type": "comparison", "correction": "better"}]}
+{"id": "GS-129", "has_error": false, "corrected": "Could you repeat that, please?", "errors": []}
+{"id": "GS-023", "has_error": false, "corrected": "Yesterday I went to the gym.", "errors": []}
+{"id": "GS-243", "has_error": false, "corrected": "I'd rather work from home.", "errors": []}
+{"id": "GS-212", "has_error": true, "corrected": "Pull the door to open it.", "errors": [{"span": "Push", "type": "false_friend", "correction": "Pull"}]}
+{"id": "GS-154", "has_error": true, "corrected": "I am hungry.", "errors": [{"span": "have hunger", "type": "be_have", "correction": "am hungry"}]}
+{"id": "GS-176", "has_error": true, "corrected": "I need some information.", "errors": [{"span": "an information", "type": "noun_number", "correction": "some information"}]}
+{"id": "GS-120", "has_error": false, "corrected": "I stopped smoking two years ago.", "errors": []}
+{"id": "GS-085", "has_error": false, "corrected": "It depends on the client.", "errors": []}
+{"id": "GS-172", "has_error": true, "corrected": "He gave me some good advice.", "errors": [{"span": "advices", "type": "noun_number", "correction": "advice"}]}
+{"id": "GS-228", "has_error": true, "corrected": "I got sick last week.", "errors": [{"span": "stayed", "type": "word_choice", "correction": "got"}]}
+{"id": "GS-009", "has_error": true, "corrected": "Does she work on weekends?", "errors": [{"span": "works", "type": "verb_form", "correction": "work"}]}
+{"id": "GS-207", "has_error": false, "corrected": "I attended a great talk yesterday.", "errors": []}
+{"id": "GS-064", "has_error": true, "corrected": "I'll call you when I arrive.", "errors": [{"span": "will arrive", "type": "verb_tense", "correction": "arrive"}]}
+{"id": "GS-189", "has_error": true, "corrected": "I speak English very well.", "errors": [{"span": "very well English", "type": "word_order", "correction": "English very well"}]}
+{"id": "GS-227", "has_error": false, "corrected": "I'm very interested in machine learning.", "errors": []}
+{"id": "GS-232", "has_error": true, "corrected": "I need to make more money.", "errors": [{"span": "win", "type": "word_choice", "correction": "make"}]}
+{"id": "GS-036", "has_error": true, "corrected": "I lost my keys.", "errors": [{"span": "losed", "type": "verb_form", "correction": "lost"}]}
+{"id": "GS-208", "has_error": true, "corrected": "I'm going to the bookstore to buy a book.", "errors": [{"span": "library", "type": "false_friend", "correction": "bookstore"}]}
+{"id": "GS-211", "has_error": false, "corrected": "All my relatives came to the wedding.", "errors": []}
+{"id": "GS-248", "has_error": true, "corrected": "If I had known, I would have told you.", "errors": [{"span": "would have known", "type": "verb_tense", "correction": "had known"}]}
+{"id": "GS-039", "has_error": false, "corrected": "I just finished the report.", "errors": []}
+{"id": "GS-235", "has_error": false, "corrected": "I don't like it either.", "errors": []}
+{"id": "GS-109", "has_error": false, "corrected": "I look forward to hearing from you.", "errors": []}
+{"id": "GS-012", "has_error": false, "corrected": "I agree with you.", "errors": []}
+{"id": "GS-251", "has_error": false, "corrected": "I wish I had more time.", "errors": []}
+{"id": "GS-077", "has_error": false, "corrected": "I was born on March 3rd.", "errors": []}
+{"id": "GS-089", "has_error": false, "corrected": "Let's discuss the new feature.", "errors": []}
+{"id": "GS-098", "has_error": false, "corrected": "I'm thinking about changing jobs.", "errors": []}
+{"id": "GS-068", "has_error": false, "corrected": "I'm meeting the client tomorrow at ten.", "errors": []}
+{"id": "GS-073", "has_error": false, "corrected": "If it rains, we'll stay home.", "errors": []}
+{"id": "GS-150", "has_error": true, "corrected": "There is a bug in this function.", "errors": [{"span": "Has", "type": "there_be", "correction": "There is"}]}
+{"id": "GS-128", "has_error": false, "corrected": "You should rest more.", "errors": []}
+{"id": "GS-113", "has_error": false, "corrected": "She suggested that I use Docker.", "errors": []}
+{"id": "GS-124", "has_error": false, "corrected": "I have to finish this today.", "errors": []}
+{"id": "GS-255", "has_error": false, "corrected": "I used to work at night.", "errors": []}
+{"id": "GS-196", "has_error": false, "corrected": "This solution is easier.", "errors": []}
+{"id": "GS-042", "has_error": true, "corrected": "Where did you go last weekend?", "errors": [{"span": "you went", "type": "auxiliary", "correction": "did you go"}]}
+{"id": "GS-219", "has_error": false, "corrected": "I made a mistake in the query.", "errors": []}
+{"id": "GS-105", "has_error": false, "corrected": "She explained the problem to me.", "errors": []}
+{"id": "GS-093", "has_error": false, "corrected": "I need to wait for the bus.", "errors": []}
+{"id": "GS-158", "has_error": false, "corrected": "I have a cold.", "errors": []}
+{"id": "GS-131", "has_error": true, "corrected": "Would you mind sharing your screen?", "errors": [{"span": "to share", "type": "verb_pattern", "correction": "sharing"}]}
+{"id": "GS-231", "has_error": false, "corrected": "Can you lend me your charger?", "errors": []}
+{"id": "GS-132", "has_error": true, "corrected": "We don't have to use the old API.", "errors": [{"span": "don't must", "type": "negation", "correction": "don't have to"}]}
+{"id": "GS-090", "has_error": true, "corrected": "I'm very interested in AI.", "errors": [{"span": "on", "type": "preposition", "correction": "in"}]}
+{"id": "GS-024", "has_error": true, "corrected": "I didn't go to the meeting.", "errors": [{"span": "went", "type": "verb_form", "correction": "go"}]}
+{"id": "GS-145", "has_error": false, "corrected": "It's raining a lot today.", "errors": []}
+{"id": "GS-247", "has_error": false, "corrected": "If I had more time, I would learn Rust.", "errors": []}
+{"id": "GS-193", "has_error": true, "corrected": "I have a red car.", "errors": [{"span": "car red", "type": "word_order", "correction": "red car"}]}
+{"id": "GS-016", "has_error": true, "corrected": "People are very friendly here.", "errors": [{"span": "is", "type": "agreement", "correction": "are"}]}
+{"id": "GS-200", "has_error": false, "corrected": "He is taller than me.", "errors": []}
+{"id": "GS-224", "has_error": true, "corrected": "I'm bored with this task.", "errors": [{"span": "boring", "type": "word_choice", "correction": "bored"}]}
+{"id": "GS-136", "has_error": true, "corrected": "Although it was late, we kept working.", "errors": [{"span": "but we", "type": "structure", "correction": "we"}]}
+{"id": "GS-050", "has_error": true, "corrected": "I've been working with Elixir for five years.", "errors": [{"span": "It's five years that I work with Elixir", "type": "structure", "correction": "I've been working with Elixir for five years"}]}
+{"id": "GS-005", "has_error": true, "corrected": "Where do you work?", "errors": [{"span": "you", "type": "auxiliary", "correction": "do you"}]}
+{"id": "GS-168", "has_error": true, "corrected": "When I was a child, I played soccer every day.", "errors": [{"span": "child", "type": "article", "correction": "a child"}]}
+{"id": "GS-082", "has_error": true, "corrected": "I go home after work.", "errors": [{"span": "to home", "type": "preposition", "correction": "home"}]}
+{"id": "GS-020", "has_error": true, "corrected": "My sister lives in Canada.", "errors": [{"span": "live", "type": "agreement", "correction": "lives"}]}
+{"id": "GS-188", "has_error": false, "corrected": "Can you tell me what time it is?", "errors": []}
+{"id": "GS-046", "has_error": true, "corrected": "I have known him for ten years.", "errors": [{"span": "know", "type": "verb_tense", "correction": "have known"}]}
+{"id": "GS-153", "has_error": false, "corrected": "I'm 30 years old.", "errors": []}
