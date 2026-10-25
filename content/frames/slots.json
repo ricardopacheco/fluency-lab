@@ -169,9 +169,9 @@
    "africa"
   ],
   "ACTIVITY": [
-   "play (?:soccer|football|video games|games|tennis|basketball|volleyball|beach volleyball|the guitar|guitar|the piano|chess|board games|with my kids|with my dog|with my son|with my daughter|soccer with my friends|soccer with friends)",
-   "watch (?:tv|movies|a movie|series|a series|netflix|soccer|football|the game|games|youtube|something on netflix)",
-   "visit (?:my parents|my family|my friends|my in laws|my grandparents|my mom|my dad|my mother|my father|friends|family|relatives)",
+   "play (?:soccer|football|video games|games|tennis|basketball|volleyball|beach volleyball|the guitar|guitar|the piano|chess|board games|with my kids|with my dog|with my son|with my daughter)(?: with (?:my )?friends)?",
+   "watch (?:tv|movies|a movie|series|a series|netflix|soccer|football|the game|games|youtube|something on netflix)(?: with my (?:wife|husband|kids|family|girlfriend|boyfriend|son|daughter))?",
+   "visit (?:my parents|my family|my friends|my in laws|my grandparents|my mom|my dad|my mother|my father|friends|family|relatives)(?: and my (?:parents|grandparents|in laws|siblings|brother|sister|friends|family))?",
    "read(?: (?:a book|books|a lot))?",
    "cook(?: (?:for my family|something nice|a lot|lunch|dinner))?",
    "bake",
@@ -179,9 +179,7 @@
    "relax(?: at home)?",
    "rest(?: at home)?",
    "chill(?: at home)?",
-   "sleep",
-   "sleep in",
-   "sleep late",
+   "sleep(?: in| late| a lot| until late| until noon)?",
    "exercise",
    "work out",
    "run",
@@ -215,13 +213,7 @@
    "go to the supermarket",
    "go grocery shopping",
    "go shopping",
-   "go out",
-   "go out with friends",
-   "go out with my friends",
-   "go out with my wife",
-   "go out for dinner",
-   "go out for drinks",
-   "go out for lunch",
+   "go out(?: with (?:friends|my friends|my wife|my husband|my girlfriend|my boyfriend)| for (?:dinner|drinks|lunch|a beer)| to eat)?",
    "go to a bar",
    "go to bars",
    "go to restaurants",
@@ -235,7 +227,7 @@
    "go dancing",
    "go fishing",
    "go camping",
-   "travel",
+   "travel(?: with my (?:family|wife|husband|girlfriend|boyfriend|friends|kids))?",
    "take a trip",
    "take short trips",
    "hang out with friends",
@@ -272,7 +264,7 @@
    "work on a side project",
    "work on personal projects",
    "work on my side project",
-   "work a little",
+   "work(?: a little| a bit)?",
    "do some work",
    "catch up on work",
    "do nothing",
@@ -285,10 +277,8 @@
    "clean",
    "tidy up",
    "organize the house",
-   "have a barbecue",
-   "have barbecues",
-   "have lunch with my family",
-   "have lunch with my parents",
+   "have (?:a barbecue|barbecues)(?: with (?:friends|my friends|my family|the family))?",
+   "have lunch (?:with my family|with my parents|at my parents'(?: house| place)?|at my in laws'(?: house)?)",
    "have dinner with friends",
    "have brunch",
    "eat out",
@@ -449,7 +439,18 @@
    "once I give notice",
    "after my notice period",
    "after my current contract ends",
-   "after I finish my current project"
+   "after I finish my current project",
+   "in (?:early|mid|late) {MONTH}",
+   "(?:early|mid|late) {MONTH}",
+   "(?:early|mid|late) next month",
+   "on {MONTH} (?:\\d{1,2}(?:st|nd|rd|th)?|first|second|third|fourth|fifth|tenth|fifteenth|twentieth)",
+   "on the (?:\\d{1,2}(?:st|nd|rd|th)?|first|second|third|fifteenth|twentieth) of (?:{MONTH}|next month)",
+   "(?:monday|tuesday|wednesday|thursday|friday)",
+   "whenever you need",
+   "whenever you want me to",
+   "whenever you need me to",
+   "as soon as you want",
+   "whenever"
   ],
   "WHEN": [
    "in the morning",
@@ -693,7 +694,7 @@
    "(?:my|our) (?:wife|husband|partner|girlfriend|boyfriend|fiancée|fiancee|fiancé|fiance|parents|mom|mother|dad|father|mom and dad|mother and father|folks|family|kids|children|son|daughter|baby|brother|sister|brothers|sisters|siblings|grandmother|grandfather|grandma|grandpa|grandparents|aunt|uncle|cousin|cousins|stepfather|stepmother|stepdad|stepmom|roommate|roommates|flatmate|flatmates|in laws|mother in law|father in law|dog|cat|dogs|cats|pets|two kids|two children|three kids|three children|two sons|two daughters|sons|daughters|boys|girls|two boys|two girls|son and daughter|two dogs|two cats|twins|little brother|little sister|older brother|older sister|younger brother|younger sister|best friend)",
    "(?:his|her|their) (?:wife|husband|partner|kids|children|family|girlfriend|boyfriend|son|daughter|parents)",
    "a (?:roommate|flatmate|friend|dog|cat)",
-   "(?:two|three|four|some) (?:roommates|flatmates|friends|dogs|cats)",
+   "(?:two|three|four|2|3|4|some|a few|a couple of) (?:roommates|flatmates|housemates|friends|dogs|cats|kids|children|sons|daughters)",
    "friends",
    "a friend",
    "some friends",
@@ -708,7 +709,14 @@
    "the dog",
    "the cat",
    "a dog",
-   "a cat"
+   "a cat",
+   "(?:my|our) (?:wife|husband|partner|girlfriend|boyfriend|mom|dad|mother|father|parents) and (?:son|daughter|kids|children|baby|dog|cat|dogs|cats|sons|daughters)",
+   "(?:my|our) (?:2|3|4) (?:kids|children|sons|daughters|dogs|cats)",
+   "my (?:\\d+|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen) year old (?:son|daughter|kid|child|boy|girl)",
+   "roommates",
+   "flatmates",
+   "housemates",
+   "a housemate"
   ],
   "DEG": [
    "very",
@@ -738,7 +746,8 @@
    "cool"
   ],
   "W_FREEZING": [
-   "freezing"
+   "freezing",
+   "freezing cold"
   ],
   "W_WARM": [
    "hot",
@@ -787,8 +796,8 @@
   "NOT_COLD": [
    "(?:{DEG} )?{W_WARM}",
    "(?:{DEG_EXTREME} )?{W_HOT_EXTREME}",
-   "not (?:{W_COLD}|{W_FREEZING})",
-   "(?:not very|not that|not too|not really) {W_COLD}"
+   "not (?:{W_COLD}|{W_FREEZING})(?: at all)?",
+   "(?:not very|not that|not too|not really|not so) {W_COLD}"
   ],
   "W_NEUTRAL": [
    "(?:{DEG} )?{W_OTHER}",
@@ -837,14 +846,15 @@
    "(?:(?:some|two|three) )?bananas",
    "an apple",
    "(?:some )?(?:papaya|mango)",
-   "(?:(?:a|some) )?(?:yogurt|yoghurt)",
-   "(?:(?:some|a bowl of) )?(?:cereal|granola|oatmeal)",
+   "(?:(?:a|some) )?(?:yogurt|yoghurt)(?: with (?:granola|fruit|honey|banana))?",
+   "(?:(?:some|a bowl of) )?(?:cereal|granola|oatmeal)(?: with (?:milk|fruit|banana|bananas|honey|yogurt))?",
    "(?:some )?oats",
    "(?:(?:some|two|three) )?pancakes",
    "a croissant",
    "(?:(?:some|a piece of|a slice of) )?cake",
    "(?:some )?(?:cookies|crackers)",
-   "(?:some )?(?:pão de queijo|pao de queijo|tapioca|cuscuz|açaí|acai)",
+   "(?:(?:some|a|two|three) )?(?:pão de queijo|pao de queijo)",
+   "(?:some )?(?:tapioca|cuscuz|açaí|acai)",
    "a smoothie",
    "a protein shake",
    "(?:some )?(?:peanut butter|jam|butter|honey)",
@@ -853,7 +863,72 @@
    "a light breakfast",
    "the same thing every day",
    "something light",
-   "something quick"
+   "something quick",
+   "(?:a )?fruit salad",
+   "(?:two|three|a couple of) coffees"
+  ],
+  "NO_PLACE": [
+   "home",
+   "house",
+   "apartment",
+   "flat",
+   "downtown",
+   "abroad",
+   "here",
+   "there",
+   "work",
+   "campus",
+   "school",
+   "college",
+   "university",
+   "country",
+   "coast",
+   "beach",
+   "mountains",
+   "farm",
+   "hotel",
+   "office"
+  ],
+  "MONTH": [
+   "january",
+   "february",
+   "march",
+   "april",
+   "may",
+   "june",
+   "july",
+   "august",
+   "september",
+   "october",
+   "november",
+   "december"
+  ],
+  "APPROX": [
+   "about",
+   "around",
+   "only",
+   "just",
+   "more than",
+   "over",
+   "almost",
+   "nearly",
+   "roughly"
+  ],
+  "LOC": [
+   "{CITY}",
+   "{PLACE_NAME}",
+   "the {THE_PLACE}"
+  ],
+  "EMPLOYER": [
+   "(?:at|for) {ORG_NAME}",
+   "(?:at|for|in) (?:a|an) {WORKPLACE}",
+   "(?:at|for|in) the {WORKPLACE}(?: of {PLACE_NAME})?",
+   "for the {INSTITUTION}(?: of {PLACE_NAME})?",
+   "in the (?:government|federal government|state government|army|navy|air force|police|military|public sector|private sector)",
+   "at (?:the )?city hall"
+  ],
+  "TECH_LIST": [
+   "{TECH}(?: (?:and |plus |or )?{TECH}){0,6}"
   ]
  }
 }

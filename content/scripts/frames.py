@@ -5,6 +5,7 @@ Sintaxe:
   [x]      trecho opcional
   {SLOT}   lacuna: um padrão (TIME, DAY, NUMBER, N2, YEAR, JOB, THING, ORG_NAME,
            PLACE_NAME) ou uma lista fechada de content/frames/slots.json
+           (CITY, FOOD, LOC, EMPLOYER, TECH_LIST...)
 
 Exemplo: "I [usually] (wake|get) up at {TIME}." casa com "I usually wake up at 7 a.m."
 A comparação usa o mesmo normalizador do conjunto de referência (minúsculas,
@@ -32,17 +33,18 @@ _NUMBER = r"(?:\d+|(?:%s)(?:[ -](?:%s))?)" % ("|".join(NUMBER_WORDS), "|".join(N
 _ORG_END = r"(?: (?:since|for|ago|in|at|on|is|am|are)\b|$)"
 _PLACE_END = r"(?: (?:since|for|ago|in|at|on|with|and|to|from|of|the|a|an|is|are|was|were|now|too|also|very|really|near|close|as|not)\b|$)"
 PATTERNS = {
-    "TIME": r"(?:%s(?: \d{2})?(?: o'clock)?(?: ?(?:am|pm|in the morning|in the afternoon|in the evening|at night))?|noon|midnight|half past %s|quarter (?:past|to) %s)" % (_NUMBER, _NUMBER, _NUMBER),
+    "TIME": r"(?:%s(?: \d{2}| (?:oh )?(?:five|ten|fifteen|twenty|twenty five|thirty|thirty five|forty|forty five|fifty|fifty five))?(?: o'clock)?(?: ?(?:am|pm|in the morning|in the afternoon|in the evening|at night))?|noon|midnight|half past %s|quarter (?:past|to) %s)" % (_NUMBER, _NUMBER, _NUMBER),
     "DAY": r"(?:%s)s?" % "|".join(DAYS),
     "NUMBER": _NUMBER,
     "N2": r"(?:[2-9]|[1-9]\d|two|three|four|five|six|seven|eight|nine|ten|fifteen|twenty|thirty|forty|fifty|sixty|ninety)",
     "YEAR": r"(?:19\d\d|20\d\d)",
-    "JOB": r"(?:(?!(?:i|he|she|we|they|you|it|my|the|a|an|is|am|are|yes|no)\b)\w+(?: (?!(?:is|am|are|at|in|on|for|since|ago|and)\b)\w+){0,2})",
-    "THING": r"(?:(?!(?:since|ago|to)\b)\w+(?: (?!(?:since|ago)\b)\w+){0,7})",
+    "JOB": r"(?:(?!(?:i|he|she|we|they|you|it|my|the|a|an|is|am|are|yes|no)\b)(?!\d)\w+(?: (?!(?:is|am|are|at|in|on|for|since|ago|and)\b)\w+){0,2})",
+    "THING": r"(?:(?!(?:since|ago|to)\b)\w+(?: (?!(?:since|ago)\b)\w+){0,9})",
     # Nome de empresa: recusa artigo na frente e substantivo comum sem artigo (I work at bank, at police).
     "ORG_NAME": r"(?:(?!(?:{WORKPLACE}|{INSTITUTION})%s)(?!(?:the|a|an|home|my|i|he|she|we|they|you|it)\b)\w+(?: (?!(?:since|for|ago|in|at|on|is|am|are)\b)\w+){0,3})" % _ORG_END,
-    # Nome de lugar: recusa artigo na frente e lugar que pede "the" (lives in USA, in countryside).
-    "PLACE_NAME": r"(?:(?!{THE_PLACE}%s)(?!(?:the|a|an|my|his|her|our|your|their)\b)\w+(?: (?!(?:since|for|ago|in|at|on|with|and|to|from|of|the|a|an|is|are|was|were|now|too|also|very|really|near|close)\b)\w+){0,3})" % _PLACE_END,
+    # Nome de lugar: recusa artigo na frente, lugar que pede "the" (lives in USA, in countryside)
+    # e palavra comum sozinha (lives in home, in downtown).
+    "PLACE_NAME": r"(?:(?!(?:{THE_PLACE}|{NO_PLACE})%s)(?!(?:the|a|an|my|his|her|our|your|their)\b)\w+(?: (?!(?:since|for|ago|in|at|on|with|and|to|from|of|the|a|an|is|are|was|were|now|too|also|very|really|near|close)\b)\w+){0,3})" % _PLACE_END,
 }
 
 
@@ -105,12 +107,13 @@ def matches(frame, answer):
     return bool(compile_frame(frame).match(" " + normalize(answer)))
 
 
-def judge(frames, answer, linter):
+def judge(frames, answer, linter, linters_off=()):
     """(resultado, achados das regras fixas, conflito). Resultado: "certo",
     "errado" (uma regra fixa disparou) ou "nao_reconhecido" (nenhum molde
     aceitou e nenhuma regra disparou). Conflito: a regra disparou e um molde
-    também aceitou; a tentativa vai para a revisão, para achar falso positivo."""
-    hits = linter.check(answer)
+    também aceitou; a tentativa vai para a revisão, para achar falso positivo.
+    linters_off: regras fixas que não valem no item (I have 8 years, de experiência)."""
+    hits = [h for h in linter.check(answer) if h["linter"] not in linters_off]
     accepted = any(matches(f, answer) for f in frames)
     if hits:
         return "errado", hits, accepted
@@ -135,6 +138,9 @@ if __name__ == "__main__":
         ("I work at {ORG_NAME}.", "I work at bank.", False),
         ("He lives in {PLACE_NAME}.", "He lives in Campinas.", True),
         ("He lives in {PLACE_NAME}.", "He lives in USA.", False),
+        ("He lives in {PLACE_NAME}.", "He lives in home.", False),
+        ("I work {EMPLOYER}.", "I work at the army.", False),
+        ("I work {EMPLOYER}.", "I work in the army.", True),
     ]
     failed = [(f, a) for f, a, ok in tests if matches(f, a) != ok]
     print("OK" if not failed else f"FALHAS: {failed}")

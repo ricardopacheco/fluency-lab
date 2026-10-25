@@ -22,13 +22,14 @@ def load_jsonl(path):
 
 
 def main():
-    frames = {i["id"]: i["frames"] for i in load_jsonl(PACK / "items.jsonl") if i["type"] == "frame"}
+    items = {i["id"]: i for i in load_jsonl(PACK / "items.jsonl") if i["type"] == "frame"}
     path = Path(sys.argv[sys.argv.index("--battery") + 1]) if "--battery" in sys.argv else PACK / "frame-battery.jsonl"
     battery = load_jsonl(path)
     linter = Linter()
     counts, lists = Counter(), {"correct": [], "wrong": [], "unrecognized": [], "conflict": []}
     for b in battery:
-        result, hits, conflict = judge(frames[b["id"]], b["answer"], linter)
+        item = items[b["id"]]
+        result, hits, conflict = judge(item["frames"], b["answer"], linter, item.get("linters_off", ()))
         counts[(b["expected"], result)] += 1
         line = f"{b['id']}: {b['answer']}" + (f" ⟨{', '.join(h['rule_id'] for h in hits)}⟩" if hits else "")
         if b["expected"] == "correct" and result != "certo":

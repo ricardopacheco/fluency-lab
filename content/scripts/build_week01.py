@@ -303,9 +303,12 @@ def build_transforms(pairs, levels, to_base, linter, third, config):
 def build_handwritten(config):
     items = []
     for f in config["frames"]:
-        items.append({"type": "frame", "theme": f["theme"], "rule_ids": f["rule_ids"], "cefr": f["cefr"],
-                      "prompt": {"question": f["question"]}, "frames": f["frames"], "model_answer": f["model_answer"],
-                      "source": {"kind": "authored", "by": "claude"}, "ai_generated": True})
+        item = {"type": "frame", "theme": f["theme"], "rule_ids": f["rule_ids"], "cefr": f["cefr"],
+                "prompt": {"question": f["question"]}, "frames": f["frames"], "model_answer": f["model_answer"],
+                "source": {"kind": "authored", "by": "claude"}, "ai_generated": True}
+        if f.get("linters_off"):
+            item["linters_off"] = f["linters_off"]
+        items.append(item)
     for c in config["chunks"]:
         items.append({"type": "chunk", "theme": c["theme"], "rule_ids": [], "cefr": c["cefr"],
                       "prompt": {"situation_pt": c["situation_pt"]}, "accepted": c["accepted"],
@@ -321,6 +324,8 @@ def check(items, rule_ids, linter):
                 problems.append(f"{item['id']}: regra inexistente {rid}")
         for sentence in item.get("accepted", []) + ([item["model_answer"]] if "model_answer" in item else []):
             for hit in linter.check(sentence.replace("...", "")):
+                if hit["linter"] in item.get("linters_off", []):
+                    continue
                 problems.append(f"{item['id']}: regra fixa {hit['linter']} disparou em {sentence!r}")
         if item["type"] == "frame":
             for frame in item["frames"]:
@@ -372,7 +377,8 @@ def main():
     for n, item in enumerate(items, 1):
         item["id"] = f"W01-{n:03d}"
         item["status"] = "draft"
-    order = ["id", "type", "theme", "rule_ids", "cefr", "prompt", "accepted", "frames", "model_answer", "source", "ai_generated", "status"]
+    order = ["id", "type", "theme", "rule_ids", "cefr", "prompt", "accepted", "frames", "linters_off", "model_answer",
+             "source", "ai_generated", "status"]
     items = [{k: i[k] for k in order if k in i} for i in items]
 
     problems = check(items, load_rules(), linter)

@@ -1,0 +1,35 @@
+{
+ "note": "2ª verificação da lição 1 (content/packs/week-01/verification-2.md), decisões do usuário em 2026-10-25. R-WO-ADJ-NOUN volta a reviewed com a fonte do British Council (a página da Cambridge sobre compound nouns não abriu na verificação). R-WO-FREQ-ADV ganha só a frase sobre sometimes (o texto do verificador dizia que always e never não abrem a frase, o que é falso no imperativo: Always check your code) e volta a draft. R-EXPERIENCE-AS é nova, base da regra fixa LN-EXPERIENCE-IN-JOB; o Claude acrescentou with + área ou ferramenta, porque a resposta modelo do W01-069 usa experience with backend development. As duas ficam draft até a próxima verificação.",
+ "changes": {
+  "R-WO-ADJ-NOUN": {
+   "set": {
+    "examples": ["I have a red car.", "I'm a backend developer."],
+    "sources": ["https://dictionary.cambridge.org/grammar/british-grammar/adjective-phrases-position", "https://learnenglish.britishcouncil.org/grammar/english-grammar-reference/noun-modifiers"],
+    "status": "reviewed"
+   }
+  },
+  "R-WO-FREQ-ADV": {
+   "append_en": "Sometimes can also start or end the sentence: Sometimes I work late. I work late sometimes.",
+   "append_pt": "Sometimes também pode abrir ou fechar a frase: Sometimes I work late. I work late sometimes.",
+   "set": {
+    "sources": ["https://learnenglish.britishcouncil.org/free-resources/grammar/english-grammar-reference/how-often", "https://learnenglish.britishcouncil.org/grammar/english-grammar-reference/where-adverbials-go-sentence", "https://www.ldoceonline.com/dictionary/sometimes"],
+    "status": "draft"
+   }
+  }
+ },
+ "new": [
+  {
+   "id": "R-EXPERIENCE-AS",
+   "category": "grammar",
+   "title": "Experience as, in, with",
+   "cefr": "A2",
+   "rule_en": "After experience, use as + a job, or in or with + a field or tool: eight years of experience as a backend developer, experience in backend development, experience with Elixir. Not: experience in backend developer.",
+   "rule_pt": "Depois de experience, use as + uma profissão, ou in ou with + uma área ou ferramenta: eight years of experience as a backend developer, experience in backend development, experience with Elixir. E não: experience in backend developer.",
+   "reminder": "experience as a developer · in development",
+   "examples": ["I have eight years of experience as a backend developer.", "I have experience in backend development."],
+   "wrong": [{"wrong": "I have eight years of experience in backend developer.", "right": "I have eight years of experience as a backend developer."}],
+   "status": "draft",
+   "sources": ["https://www.ldoceonline.com/dictionary/experience"]
+  }
+ ]
+}

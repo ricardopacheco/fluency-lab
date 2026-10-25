@@ -1,4 +1,4 @@
-# Avaliação das regras fixas (89 regras)
+# Avaliação das regras fixas (92 regras)
 
 ## Testes próprios: OK
 

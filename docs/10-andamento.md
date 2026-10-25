@@ -6,8 +6,12 @@ Ao retomar, comece por aqui. Ao encerrar uma sessão, atualize este arquivo. As 
 
 ## Estado
 
-**Lição 1** (`content/packs/week-01/`): as correções da verificação 1 estão aplicadas. Tudo continua `draft` até a 2ª verificação.
-- **O que mudou em relação à versão verificada:** 34 itens estão iguais e 66 mudaram:
+**Lição 1** (`content/packs/week-01/`): as correções das verificações 1 e 2 estão aplicadas. Tudo continua `draft`.
+- **2ª verificação** (`verification-2.md`, Fable): dos 66 itens alterados, 37 estavam certos, 29 foram corrigidos e nenhum saiu.
+  - **Frases novas e moldes:** entraram formas a mais no W01-002, 005, 013 (*authorization*) e 019 (*sometimes* no fim), além dos 25 moldes, das listas e dos padrões dos apêndices A a C.
+  - **Listas novas em `slots.json`:** LOC, EMPLOYER, TECH_LIST, NO_PLACE, APPROX e MONTH. *at the army*, *in Nubank*, *in home*, *his/her* trocado e o Yes/No contraditório não passam mais.
+  - **Exceção no W01-069:** o item desliga a LN-HAVE-AGE (`linters_off`), porque *I have 8 years* ali é de experiência; a resposta cai em não reconhecido.
+- **O que mudou na verificação 1, em relação à versão verificada antes:** 34 itens ficaram iguais e 66 mudaram:
   - 5 frases novas em português → inglês: W01-005, 006, 013, 019 e 025;
   - 9 frases português → inglês corrigidas;
   - 3 transformações;
@@ -24,9 +28,29 @@ Ao retomar, comece por aqui. Ao encerrar uma sessão, atualize este arquivo. As 
   - As listas do Fable foram corrigidas onde a combinação livre aceitava erro: *a bread*, *two friend*, *a police*, *It's very raining*, *at bank*, *in USA*.
 - **Bateria** (`frame-battery.jsonl`): 400 respostas certas e 212 erradas, incluindo 60 sondas do Claude. `content/scripts/eval_frames.py` mede:
   - certas: 399 aceitas e 1 não reconhecida, sem falso positivo das regras fixas;
-  - erradas: 42 pegas por regra fixa, 169 não reconhecidas (vão para a revisão) e 1 aceita (*experience in backend developer*);
+  - erradas: 42 pegas por regra fixa, 170 não reconhecidas (vão para a revisão) e nenhuma aceita;
   - **a bateria não é cega:** foi escrita por quem conhecia os moldes.
-- **Regras fixas:** 89 no total. As 2 novas (LN-JOB-MODIFIER-AFTER e LN-ADJ-AFTER-NOUN) são ligadas à R-WO-ADJ-NOUN, que ganhou texto novo e voltou a `draft` (`content/rules/verification/changes-v0.2.2.json`).
+- **Bateria cega** (`frame-battery-blind.jsonl`, 402 certas e 200 erradas, escrita por um agente que não viu os moldes). Rodar com `eval_frames.py --battery content/packs/week-01/frame-battery-blind.jsonl`:
+  - certas: 157 aceitas (39%; eram 136 antes da 2ª verificação) e 245 não reconhecidas, sem falso positivo das regras fixas;
+  - erradas: 27 pegas por regra fixa, 163 não reconhecidas e **10 aceitas como certas**.
+  - **As 10 aceitas** passam pelas lacunas abertas, que o usuário decidiu manter:
+    - profissão: *I'm a medical*, *engineer of software*, *chef of kitchen*, *analyst of systems*, *backend developer pleno*;
+    - tarefa: *a relatory*;
+    - lugar: *near of my house*;
+    - motivo depois de *because*: *I concentrate me better*, *far of the office*, *I economize two hours*.
+  - A 2ª verificação fechou 4 das 10 da rodada anterior e abriu 4 novas (*near of* e as 3 do *because*). Nas respostas que o próprio Fable escreveu, ele mediu 0 erradas aceitas: a mesma lição da bateria anterior.
+  - **Para medir de novo depois de mudar os moldes, use uma bateria cega nova.** Quem já viu os erros desta não escreve mais às cegas.
+  - Foi por causa da bateria cega que o usuário mudou a decisão: o não reconhecido não conta, e a estrutura aparece depois dele ([03](03-requisitos-do-app.md#respostas-pessoais-moldes)).
+- **Regras fixas:** 92 no total, com 0 falso positivo no conjunto de referência e 0 disparo das novas no Tatoeba (`content/linters/EVAL.md`).
+  - As 3 novas da 2ª verificação:
+    - LN-FOR-BASE-VERB (*for improve*), ligada à R-VP-PURPOSE;
+    - LN-EXPERIENCE-IN-JOB (*experience in backend developer*), ligada à R-EXPERIENCE-AS;
+    - LN-SHORT-ANS-CONTRACTION (*Yes, I'm.*), ligada à P-CONTRACTIONS. Lê o texto original, antes do normalizador, e não confunde hesitação (*I'm... going*).
+  - LN-JOB-MODIFIER-AFTER e LN-ADJ-AFTER-NOUN foram ampliadas: *developer Python*, *role is developer backend*, *a project very important*.
+- **Regras** (`content/rules/verification/changes-v0.2.3.json`):
+  - R-WO-ADJ-NOUN voltou a `reviewed`, com a fonte do British Council;
+  - R-WO-FREQ-ADV ganhou a frase "*Sometimes* can also start or end the sentence" e voltou a `draft`. O texto do Fable dizia que *always* e *never* não abrem a frase, o que é falso no imperativo (*Always check your code*), e ficou de fora;
+  - R-EXPERIENCE-AS é nova e está em `draft`. O Claude acrescentou *with* + área ou ferramenta, porque a resposta modelo do W01-069 usa *experience with backend development*.
 - **Normalizador** (`golden-set/scripts/gs_common.py`): OK = okay e % = percent.
 
 **Downloads** (`pipeline/catalog.py`, `pipeline/feeds.json` e as listas marcáveis em `pipeline/catalog/*.md`):
@@ -47,19 +71,17 @@ Ao retomar, comece por aqui. Ao encerrar uma sessão, atualize este arquivo. As 
 
 ## Próximos passos, em ordem
 
-1. **2ª verificação da lição 1.** Entram:
-   - os 66 itens novos ou alterados (a lista sai comparando `items.jsonl` com o do commit `112faa3`);
-   - o texto novo da R-WO-ADJ-NOUN, com a fonte a conferir (Cambridge Grammar, *Compound nouns*);
-   - as listas de `content/frames/slots.json`;
-   - uma **bateria cega**: outro agente escreve respostas certas e erradas sem ver os moldes, e `eval_frames.py` mede.
-
-   Pontos de atenção para o verificador:
-   - *authorization* no W01-013 (correta, mais formal; entra ou não?);
-   - a R-WO-FREQ-ADV diz "antes do verbo", mas *sometimes* também vai no começo (W01-019 aceita *Sometimes I translate…*);
-   - *fruits* ficou fora da lista FOOD (*fruit* é o normal);
-   - *very freezing* é tratado como erro (adjetivo extremo pede *really/absolutely*);
-   - conflitos de a/an são esperados, porque o molde aceita *a* e *an* e a regra fixa decide.
-2. **Fontes novas** (item 46): escrever o adaptador de transcrição de cada uma e marcar a seleção inicial. Os detalhes estão em `pipeline/candidates-2026-10-25.md`.
+1. **Estrutura e bons exemplos das 25 perguntas pessoais:**
+   - **Estrutura:** um campo novo por item, mostrado depois de uma resposta não reconhecida.
+   - **Bons exemplos:** 2 ou 3 por pergunta (quantidade estimada pelo Claude). Servem de modelo quando a segunda tentativa também não é reconhecida ([03](03-requisitos-do-app.md#respostas-pessoais-moldes)).
+   - Cada exemplo precisa casar com um molde e passar pelas regras fixas.
+   - Mostrar ao usuário antes de gravar.
+2. **Verificação do que ainda está em `draft`:**
+   - a estrutura e os bons exemplos;
+   - a R-WO-FREQ-ADV (frase do *sometimes*);
+   - a R-EXPERIENCE-AS (nova).
+3. **Status da lição 1:** decidir com o usuário o que passa a `reviewed`. As frases, as transformações e as frases-ponte já passaram por duas verificações; os moldes ainda deixam passar os 10 erros da bateria cega.
+4. **Fontes novas** (item 46): escrever o adaptador de transcrição de cada uma e marcar a seleção inicial. Os detalhes estão em `pipeline/candidates-2026-10-25.md`.
 
    | Fonte | Transcrição | Seleção inicial |
    |---|---|---|
@@ -68,12 +90,12 @@ Ao retomar, comece por aqui. Ao encerrar uma sessão, atualize este arquivo. As 
    | Elixir Wizards | tag `podcast:transcript` (.txt) no RSS | ~60 mais recentes com transcrição, ~3,6 GB |
    | The Joy of Why | slug + `-AAAAMMDD` | 30 mais recentes, ~2,3 GB |
 
-3. **Tabela de contrações** com a didática de pronúncia (item 44).
-4. **Lembretes extras** para o usuário decidir (ele pediu sugestões):
+5. **Tabela de contrações** com a didática de pronúncia (item 44).
+6. **Lembretes extras** para o usuário decidir (ele pediu sugestões):
    - revisão diária e auditoria semanal (preparar o pacote para o Claude);
    - backup atrasado ou com falha.
-5. **Dicas de ouro na conversa** (item 48): decidir as salvaguardas propostas em [03](03-requisitos-do-app.md#conversa). São três: cartão ao lado da conversa, biblioteca de dicas revisadas e áudio real do material local (um "YouGlish local") antes da voz sintética.
-6. **Pendentes antigos:** mínimo de material por tema (item 30), importador (item 2), dicionário híbrido, nível CEFR nos itens do conjunto de referência (item 25).
+7. **Dicas de ouro na conversa** (item 48): decidir as salvaguardas propostas em [03](03-requisitos-do-app.md#conversa). São três: cartão ao lado da conversa, biblioteca de dicas revisadas e áudio real do material local (um "YouGlish local") antes da voz sintética.
+8. **Pendentes antigos:** mínimo de material por tema (item 30), importador (item 2), dicionário híbrido, nível CEFR nos itens do conjunto de referência (item 25).
 
 ## Comandos úteis
 

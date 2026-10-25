@@ -31,7 +31,7 @@ Web app na rede local, aberta pelo navegador (PC, Poco e iPad), para prática ex
 4. Você repete a resposta certa em voz alta, e o app pode pedir mais repetições.
 5. O erro entra na repetição espaçada.
 
-Mesmo quando você acerta, o app mostra as outras respostas aceitas.
+Mesmo quando você acerta, o app mostra outras boas formas de dizer a mesma coisa.
 
 ### Autocorreção e lembretes breves
 
@@ -73,11 +73,21 @@ A resposta passa por duas etapas, nesta ordem:
 |---|---|---|
 | Certo | Um molde aceitou e nenhuma regra disparou | Conta como acerto |
 | Errado | Uma regra fixa disparou | Fluxo de correção, com a regra |
-| Não reconhecido | Nenhum molde aceitou e nenhuma regra disparou | Mensagem "não reconheci", depois o fluxo de correção, com a pontuação de um erro (0 ou 50). A tentativa vai para a revisão diária. |
+| Não reconhecido | Nenhum molde aceitou e nenhuma regra disparou | Não conta. O app diz "não reconheci", mostra a estrutura do item como sugestão e pede outra tentativa, que conta normalmente. A tentativa não reconhecida vai para a revisão diária. |
 
-- **Por que o não reconhecido conta como erro:** na bateria de teste, 136 das 137 respostas nesse grupo estavam erradas. Uma resposta certa fora da lista só faz o item voltar um pouco antes.
-- **Na revisão diária:** se a resposta estava certa, a forma entra na lista, depois das etapas de qualidade. A nota não é refeita, porque a fila continua sendo calculada só pelo app.
-- **As listas são dados vivos:** crescem com as respostas reais.
+A pergunta aparece sozinha, e a primeira resposta é livre. A estrutura do item só aparece depois de uma resposta não reconhecida:
+
+> **What do you do?**
+> Você: *I teach English at a high school.*
+> → Não reconheci. Responda com: *I'm a/an …* ou *I work as a/an …*
+> Você: *I'm an English teacher.*
+> → Certo (esta conta).
+
+- **Por que o não reconhecido não conta** (revisto em 2026-10-25): na bateria cega, escrita por um agente que não viu os moldes, 266 das 430 respostas não reconhecidas estavam certas. A resposta natural traz contexto e outras estruturas, que nenhum conjunto fechado de moldes cobre. Contar como erro puniria resposta certa. Já a nova tentativa na estrutura garante que um erro seja corrigido na hora.
+- **Se a nova tentativa também não for reconhecida:** o app mostra bons exemplos de resposta, que servem de modelo, e pede para você repetir um em voz alta. Essa repetição é treino e não conta. Um item sem nenhuma tentativa contada no dia volta no dia seguinte.
+- **Regra fixa desligada no item:** quando uma regra fixa não vale no contexto da pergunta, o item a desliga. No W01-069 (*How many years of experience do you have?*), *I have 8 years* não é erro de idade: a resposta cai em não reconhecido e o app mostra a estrutura.
+- **Na revisão diária:** se a resposta estava certa, a forma entra na lista, depois das etapas de qualidade.
+- **As listas são dados vivos:** crescem com as respostas reais. A fala livre e variada é treinada na conversa com a IA local.
 
 ### Contrações: como soam
 
