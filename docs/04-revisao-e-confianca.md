@@ -107,4 +107,4 @@ Comandos a criar no Claude Code: `/revisao-diaria` e `/auditoria-semanal`.
   - Escolher o modelo local.
   - Medir o Claude também.
 - **Para testar a transcrição:** você grava as frases com os erros de propósito, e vemos qual modelo mantém o erro na transcrição.
-- **Status:** proposto como primeira entrega, ainda sem confirmação ([07](07-pontos-em-aberto.md)).
+- **Status:** a v0.1 está pronta em [`golden-set/`](../golden-set/README.md), com 256 frases (116 com erro e 140 corretas).

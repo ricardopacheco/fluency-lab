@@ -2,7 +2,7 @@
 
 Plano de estudos e web app local para praticar **fala em inglês** à exaustão, com correção na hora e métricas de evolução de todas as tentativas.
 
-> **Status:** planejamento. A entrevista inicial foi concluída em 2026-10-24 e ainda não há código. O nome do projeto é provisório.
+> **Status:** Fase 0. A entrevista inicial foi concluída em 2026-10-24 e o [conjunto de referência v0.1](golden-set/README.md) está pronto. O app ainda não tem código. O nome do projeto é provisório.
 
 ## Regras absolutas
 
@@ -21,6 +21,7 @@ Plano de estudos e web app local para praticar **fala em inglês** à exaustão,
 | [05 – Arquitetura](docs/05-arquitetura.md) | Hardware, stack, latência, dados, riscos |
 | [06 – Fontes de conteúdo](docs/06-fontes-de-conteudo.md) | Listas, frases, áudios, licenças |
 | [07 – Pontos em aberto](docs/07-pontos-em-aberto.md) | O que ainda falta decidir |
+| [Conjunto de referência](golden-set/README.md) | 256 frases com gabarito para medir corretor e transcrição |
 
 ## Roadmap
 

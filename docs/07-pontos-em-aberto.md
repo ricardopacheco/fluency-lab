@@ -2,7 +2,7 @@
 
 | # | Ponto | Padrão ou proposta atual |
 |---|---|---|
-| 1 | O conjunto de referência é a primeira entrega? | Proposto, sem resposta ainda |
+| 1 | O conjunto de referência é a primeira entrega? | **Decidido: sim.** A v0.1 está em [`golden-set/`](../golden-set/README.md). |
 | 2 | Importador de dados: formatos e fluxo | Você quer que seja fácil; a discutir |
 | 3 | O Mairo conta dentro das 3h? | Assumido que sim (~1h30 para o plano novo) |
 | 4 | Ditado, HVPT e playlists sem as mãos entram no app? | Propostos com base na pesquisa |
