@@ -2,7 +2,7 @@
 
 Licença: BBC: uso pessoal, não comercial. Marque `[x]` no que quer baixar e rode `python3 pipeline/catalog.py fetch`.
 
-Total: 346 · marcados: 346 (1.2 GB) · já baixados: 160
+Total: 346 · marcados: 346 (1.4 GB) · já baixados: 332
 
 - [x] `ep-261022` 2026-10-22 · What should you eat for a better night’s sleep? · 4 MB · com transcrição ✅
 - [x] `ep-261015` 2026-10-15 · Why has gold got so expensive? · 4 MB · com transcrição ✅
@@ -63,35 +63,35 @@ Total: 346 · marcados: 346 (1.2 GB) · já baixados: 160
 - [x] `ep-250925` 2025-09-25 · The criminal trade in ancient objects · 4 MB · com transcrição ✅
 - [x] `ep-250918` 2025-09-18 · Would you like a robot companion? · 4 MB · com transcrição ✅
 - [x] `ep-250911` 2025-09-11 · What causes hearing loss? · 4 MB · com transcrição ✅
-- [x] `ep-250904` 2025-09-04 · The joys of writing lists · 3 MB · com transcrição · falhou: página da transcrição não encontrada
-- [x] `ep-250828` 2025-08-28 · What's it like to be a twin? · 3 MB · com transcrição · falhou: página da transcrição não encontrada
-- [x] `ep-250821` 2025-08-21 · What's your favourite snack? · 3 MB · com transcrição · falhou: página da transcrição não encontrada
-- [x] `ep-250814` 2025-08-14 · Grown-ups buying kids’ toys · 3 MB · com transcrição · falhou: página da transcrição não encontrada
-- [x] `ep-250807` 2025-08-07 · Are you flourishing? · 3 MB · com transcrição · falhou: página da transcrição não encontrada
-- [x] `ep-250731` 2025-07-31 · What is the manosphere? · 3 MB · com transcrição · falhou: página da transcrição não encontrada
-- [x] `ep-250724` 2025-07-24 · What is degrowth? · 3 MB · com transcrição · falhou: página da transcrição não encontrada
-- [x] `ep-250717` 2025-07-17 · How can we help wild bees? · 3 MB · com transcrição · falhou: página da transcrição não encontrada
-- [x] `ep-250710` 2025-07-10 · Do you need to declutter your home? · 3 MB · com transcrição · falhou: página da transcrição não encontrada
-- [x] `ep-250703` 2025-07-03 · How do you say sorry? · 3 MB · com transcrição · falhou: página da transcrição não encontrada
-- [x] `ep-250626` 2025-06-26 · Are plant-based substitutes healthier than meat? · 3 MB · com transcrição · falhou: página da transcrição não encontrada
-- [x] `ep-250619` 2025-06-19 · How do babies communicate? · 3 MB · com transcrição · falhou: página da transcrição não encontrada
-- [x] `ep-250612` 2025-06-12 · Can climate change affect our mental health? · 3 MB · com transcrição · falhou: página da transcrição não encontrada
-- [x] `ep-250605` 2025-06-05 · How important is politeness? · 3 MB · com transcrição · falhou: página da transcrição não encontrada
-- [x] `ep-250529` 2025-05-29 · What's your favourite kind of noodle? · 3 MB · com transcrição · falhou: página da transcrição não encontrada
-- [x] `ep-250522` 2025-05-22 · Foods that go crunch · 3 MB · com transcrição · falhou: página da transcrição não encontrada
-- [x] `ep-250515` 2025-05-15 · Which cooking oil is the best? · 3 MB · com transcrição · falhou: página da transcrição não encontrada
-- [x] `ep-250508` 2025-05-08 · Should animals be kept in zoos? · 3 MB · com transcrição · falhou: página da transcrição não encontrada
-- [x] `ep-250501` 2025-05-01 · Can cows prevent wildfires? · 3 MB · com transcrição · falhou: página da transcrição não encontrada
-- [x] `ep-250424` 2025-04-24 · How climate change affects animal migration · 3 MB · com transcrição · falhou: página da transcrição não encontrada
+- [x] `ep-250904` 2025-09-04 · The joys of writing lists · 4 MB · com transcrição ✅
+- [x] `ep-250828` 2025-08-28 · What's it like to be a twin? · 4 MB · com transcrição ✅
+- [x] `ep-250821` 2025-08-21 · What's your favourite snack? · 4 MB · com transcrição ✅
+- [x] `ep-250814` 2025-08-14 · Grown-ups buying kids’ toys · 4 MB · com transcrição ✅
+- [x] `ep-250807` 2025-08-07 · Are you flourishing? · 4 MB · com transcrição ✅
+- [x] `ep-250731` 2025-07-31 · What is the manosphere? · 4 MB · com transcrição ✅
+- [x] `ep-250724` 2025-07-24 · What is degrowth? · 4 MB · com transcrição ✅
+- [x] `ep-250717` 2025-07-17 · How can we help wild bees? · 4 MB · com transcrição ✅
+- [x] `ep-250710` 2025-07-10 · Do you need to declutter your home? · 4 MB · com transcrição ✅
+- [x] `ep-250703` 2025-07-03 · How do you say sorry? · 4 MB · com transcrição ✅
+- [x] `ep-250626` 2025-06-26 · Are plant-based substitutes healthier than meat? · 4 MB · com transcrição ✅
+- [x] `ep-250619` 2025-06-19 · How do babies communicate? · 4 MB · com transcrição ✅
+- [x] `ep-250612` 2025-06-12 · Can climate change affect our mental health? · 4 MB · com transcrição ✅
+- [x] `ep-250605` 2025-06-05 · How important is politeness? · 4 MB · com transcrição ✅
+- [x] `ep-250529` 2025-05-29 · What's your favourite kind of noodle? · 4 MB · com transcrição ✅
+- [x] `ep-250522` 2025-05-22 · Foods that go crunch · 4 MB · com transcrição ✅
+- [x] `ep-250515` 2025-05-15 · Which cooking oil is the best? · 4 MB · com transcrição ✅
+- [x] `ep-250508` 2025-05-08 · Should animals be kept in zoos? · 4 MB · com transcrição ✅
+- [x] `ep-250501` 2025-05-01 · Can cows prevent wildfires? · 4 MB · com transcrição ✅
+- [x] `ep-250424` 2025-04-24 · How climate change affects animal migration · 4 MB · com transcrição ✅
 - [x] `ep-250417` 2025-04-17 · Can AI solve crime? · 3 MB · com transcrição · falhou: página da transcrição não encontrada
 - [x] `ep-250410` 2025-04-10 · Learning multiple languages · 3 MB · com transcrição · falhou: página da transcrição não encontrada
 - [x] `ep-250403` 2025-04-03 · Are we getting more allergic to things? · 3 MB · com transcrição · falhou: página da transcrição não encontrada
-- [x] `ep-250327` 2025-03-27 · Can we boost the immune system? · 3 MB · com transcrição · falhou: página da transcrição não encontrada
-- [x] `ep-250320` 2025-03-20 · Healthy meals on a budget · 3 MB · com transcrição · falhou: página da transcrição não encontrada
-- [x] `ep-250313` 2025-03-13 · Should we eat less rice? · 3 MB · com transcrição · falhou: página da transcrição não encontrada
+- [x] `ep-250327` 2025-03-27 · Can we boost the immune system? · 4 MB · com transcrição ✅
+- [x] `ep-250320` 2025-03-20 · Healthy meals on a budget · 4 MB · com transcrição ✅
+- [x] `ep-250313` 2025-03-13 · Should we eat less rice? · 4 MB · com transcrição ✅
 - [x] `ep-250306` 2025-03-06 · The country that measures happiness · 3 MB · com transcrição · falhou: página da transcrição não encontrada
-- [x] `ep-250227` 2025-02-27 · A vaccine for cancer · 3 MB · com transcrição · falhou: página da transcrição não encontrada
-- [x] `ep-250220` 2025-02-20 · Young women on social media · 3 MB · com transcrição · falhou: página da transcrição não encontrada
+- [x] `ep-250227` 2025-02-27 · A vaccine for cancer · 4 MB · com transcrição ✅
+- [x] `ep-250220` 2025-02-20 · Young women on social media · 4 MB · com transcrição ✅
 - [x] `ep-250213` 2025-02-13 · Rage bait: How online anger makes money · 4 MB · com transcrição ✅
 - [x] `ep-250206` 2025-02-06 · Why smells make us feel at home · 4 MB · com transcrição ✅
 - [x] `ep-250130` 2025-01-30 · Becoming a musician · 3 MB · com transcrição · falhou: página da transcrição não encontrada
@@ -109,118 +109,118 @@ Total: 346 · marcados: 346 (1.2 GB) · já baixados: 160
 - [x] `ep-241107` 2024-11-07 · Having acne · 4 MB · com transcrição ✅
 - [x] `ep-241031` 2024-10-31 · Why you need a good night's sleep · 4 MB · com transcrição ✅
 - [x] `ep-241024` 2024-10-24 · Divorce: Why does it happen? · 4 MB · com transcrição ✅
-- [x] `ep-241017` 2024-10-17 · Tech that refuses to die · 3 MB · com transcrição · falhou: página da transcrição não encontrada
+- [x] `ep-241017` 2024-10-17 · Tech that refuses to die · 4 MB · com transcrição ✅
 - [x] `ep-241010` 2024-10-10 · Did Taylor Swift fans cause an earthquake? · 4 MB · com transcrição ✅
 - [x] `ep-241003` 2024-10-03 · What decides our taste? · 4 MB · com transcrição ✅
 - [x] `ep-240926` 2024-09-26 · Learning a new food culture · 4 MB · com transcrição ✅
-- [x] `ep-240919` 2024-09-19 · Saving water in the driest place on Earth · 3 MB · com transcrição · falhou: página da transcrição não encontrada
+- [x] `ep-240919` 2024-09-19 · Saving water in the driest place on Earth · 4 MB · com transcrição ✅
 - [x] `ep-240912` 2024-09-12 · Keeping kids off smartphones · 4 MB · com transcrição ✅
 - [x] `ep-240910` 2024-09-10 · Less salt, better health · 3 MB · com transcrição · falhou: página da transcrição não encontrada
-- [x] `ep-240829` 2024-08-29 · Meet a real Willy Wonka · 3 MB · com transcrição · falhou: página da transcrição não encontrada
-- [x] `ep-240822` 2024-08-22 · Why we love dumplings · 3 MB · com transcrição · falhou: página da transcrição não encontrada
-- [x] `ep-240815` 2024-08-15 · Kids and climate change · 3 MB · com transcrição · falhou: página da transcrição não encontrada
-- [x] `ep-240808` 2024-08-08 · Birthday cakes · 3 MB · com transcrição · falhou: página da transcrição não encontrada
-- [x] `ep-240801` 2024-08-01 · The science of falling in love · 3 MB · com transcrição · falhou: página da transcrição não encontrada
+- [x] `ep-240829` 2024-08-29 · Meet a real Willy Wonka · 4 MB · com transcrição ✅
+- [x] `ep-240822` 2024-08-22 · Why we love dumplings · 4 MB · com transcrição ✅
+- [x] `ep-240815` 2024-08-15 · Kids and climate change · 4 MB · com transcrição ✅
+- [x] `ep-240808` 2024-08-08 · Birthday cakes · 4 MB · com transcrição ✅
+- [x] `ep-240801` 2024-08-01 · The science of falling in love · 4 MB · com transcrição ✅
 - [x] `ep-240725` 2024-07-25 · Why read books, not screens? · 4 MB · com transcrição ✅
 - [x] `ep-240718` 2024-07-18 · AI to reduce animal testing · 4 MB · com transcrição ✅
 - [x] `ep-240711` 2024-07-11 · The school that puts the kids in charge · 4 MB · com transcrição ✅
-- [x] `ep-240704` 2024-07-04 · What can we learn from toddlers? · 3 MB · com transcrição · falhou: página da transcrição não encontrada
-- [x] `ep-240627` 2024-06-27 · How learning to read changes lives · 3 MB · com transcrição · falhou: página da transcrição não encontrada
-- [x] `ep-240620` 2024-06-20 · Building a better world with wood? · 3 MB · com transcrição · falhou: página da transcrição não encontrada
-- [x] `ep-240613` 2024-06-13 · How names can tell painful stories · 3 MB · com transcrição · falhou: página da transcrição não encontrada
-- [x] `ep-240606` 2024-06-06 · Too old to have a baby? · 3 MB · com transcrição · falhou: página da transcrição não encontrada
-- [x] `ep-240530` 2024-05-30 · E-rickshaws driving away pollution · 3 MB · com transcrição · falhou: página da transcrição não encontrada
-- [x] `ep-240523` 2024-05-23 · How bubble tea got its bubbles · 3 MB · com transcrição · falhou: página da transcrição não encontrada
-- [x] `ep-240516` 2024-05-16 · Can you keep a secret? · 3 MB · com transcrição · falhou: página da transcrição não encontrada
-- [x] `ep-240509` 2024-05-09 · Bitter food, better health? · 3 MB · com transcrição · falhou: página da transcrição não encontrada
-- [x] `ep-240502` 2024-05-02 · Talking at the table · 3 MB · com transcrição · falhou: página da transcrição não encontrada
-- [x] `ep-240425` 2024-04-25 · Eating for two · 3 MB · com transcrição · falhou: página da transcrição não encontrada
-- [x] `ep-240418` 2024-04-18 · Dancing for the brain · 3 MB · com transcrição · falhou: página da transcrição não encontrada
-- [x] `ep-240411` 2024-04-11 · Nudges: The secrets of persuasion · 3 MB · com transcrição · falhou: página da transcrição não encontrada
-- [x] `ep-240404` 2024-04-04 · Why sitting is bad for health · 3 MB · com transcrição · falhou: página da transcrição não encontrada
-- [x] `ep-240328` 2024-03-28 · Why everyone loves the underdog · 3 MB · com transcrição · falhou: página da transcrição não encontrada
-- [x] `ep-240321` 2024-03-21 · Disability in music and theatre · 3 MB · com transcrição · falhou: página da transcrição não encontrada
-- [x] `ep-240314` 2024-03-14 · What makes a great library? · 3 MB · com transcrição · falhou: página da transcrição não encontrada
-- [x] `ep-240307` 2024-03-07 · Sewing to fight period poverty · 3 MB · com transcrição · falhou: página da transcrição não encontrada
-- [x] `ep-240229` 2024-02-29 · Plastic waste eaten by enzymes · 3 MB · com transcrição · falhou: página da transcrição não encontrada
-- [x] `ep-240222` 2024-02-22 · Feed your brain · 3 MB · com transcrição · falhou: página da transcrição não encontrada
-- [x] `ep-240215` 2024-02-15 · Food for new mums · 3 MB · com transcrição · falhou: página da transcrição não encontrada
-- [x] `ep-240208` 2024-02-08 · Fighting loneliness with soup · 3 MB · com transcrição · falhou: página da transcrição não encontrada
-- [x] `ep-240201` 2024-02-01 · What is the future of work? · 3 MB · com transcrição · falhou: página da transcrição não encontrada
-- [x] `ep-240125` 2024-01-25 · How the language of menus matters · 3 MB · com transcrição · falhou: página da transcrição não encontrada
-- [x] `ep-240118` 2024-01-18 · The psychology of greed · 3 MB · com transcrição · falhou: página da transcrição não encontrada
-- [x] `ep-240111` 2024-01-11 · Addicted to sugar · 3 MB · com transcrição · falhou: página da transcrição não encontrada
-- [x] `ep-240104` 2024-01-04 · Our love of pets · 3 MB · com transcrição · falhou: página da transcrição não encontrada
-- [x] `ep-231228` 2023-12-28 · Sexism: Female farmers fighting back · 3 MB · com transcrição · falhou: página da transcrição não encontrada
-- [x] `ep-231221` 2023-12-21 · Learning lessons from the Moon · 3 MB · com transcrição · falhou: página da transcrição não encontrada
-- [x] `ep-231214` 2023-12-14 · Could we live without plastic? · 3 MB · com transcrição · falhou: página da transcrição não encontrada
-- [x] `ep-231207` 2023-12-07 · Invasive species: Why don't we eat them? · 3 MB · com transcrição · falhou: página da transcrição não encontrada
-- [x] `ep-231130` 2023-11-30 · What and where is Little Italy? · 3 MB · com transcrição · falhou: página da transcrição não encontrada
-- [x] `ep-231123` 2023-11-23 · Social media and teenage health · 3 MB · com transcrição · falhou: página da transcrição não encontrada
-- [x] `ep-231116` 2023-11-16 · Mystery flying objects · 3 MB · com transcrição · falhou: página da transcrição não encontrada
+- [x] `ep-240704` 2024-07-04 · What can we learn from toddlers? · 4 MB · com transcrição ✅
+- [x] `ep-240627` 2024-06-27 · How learning to read changes lives · 4 MB · com transcrição ✅
+- [x] `ep-240620` 2024-06-20 · Building a better world with wood? · 4 MB · com transcrição ✅
+- [x] `ep-240613` 2024-06-13 · How names can tell painful stories · 4 MB · com transcrição ✅
+- [x] `ep-240606` 2024-06-06 · Too old to have a baby? · 4 MB · com transcrição ✅
+- [x] `ep-240530` 2024-05-30 · E-rickshaws driving away pollution · 4 MB · com transcrição ✅
+- [x] `ep-240523` 2024-05-23 · How bubble tea got its bubbles · 4 MB · com transcrição ✅
+- [x] `ep-240516` 2024-05-16 · Can you keep a secret? · 4 MB · com transcrição ✅
+- [x] `ep-240509` 2024-05-09 · Bitter food, better health? · 4 MB · com transcrição ✅
+- [x] `ep-240502` 2024-05-02 · Talking at the table · 4 MB · com transcrição ✅
+- [x] `ep-240425` 2024-04-25 · Eating for two · 4 MB · com transcrição ✅
+- [x] `ep-240418` 2024-04-18 · Dancing for the brain · 4 MB · com transcrição ✅
+- [x] `ep-240411` 2024-04-11 · Nudges: The secrets of persuasion · 4 MB · com transcrição ✅
+- [x] `ep-240404` 2024-04-04 · Why sitting is bad for health · 4 MB · com transcrição ✅
+- [x] `ep-240328` 2024-03-28 · Why everyone loves the underdog · 4 MB · com transcrição ✅
+- [x] `ep-240321` 2024-03-21 · Disability in music and theatre · 4 MB · com transcrição ✅
+- [x] `ep-240314` 2024-03-14 · What makes a great library? · 4 MB · com transcrição ✅
+- [x] `ep-240307` 2024-03-07 · Sewing to fight period poverty · 4 MB · com transcrição ✅
+- [x] `ep-240229` 2024-02-29 · Plastic waste eaten by enzymes · 4 MB · com transcrição ✅
+- [x] `ep-240222` 2024-02-22 · Feed your brain · 4 MB · com transcrição ✅
+- [x] `ep-240215` 2024-02-15 · Food for new mums · 4 MB · com transcrição ✅
+- [x] `ep-240208` 2024-02-08 · Fighting loneliness with soup · 4 MB · com transcrição ✅
+- [x] `ep-240201` 2024-02-01 · What is the future of work? · 4 MB · com transcrição ✅
+- [x] `ep-240125` 2024-01-25 · How the language of menus matters · 4 MB · com transcrição ✅
+- [x] `ep-240118` 2024-01-18 · The psychology of greed · 4 MB · com transcrição ✅
+- [x] `ep-240111` 2024-01-11 · Addicted to sugar · 4 MB · com transcrição ✅
+- [x] `ep-240104` 2024-01-04 · Our love of pets · 4 MB · com transcrição ✅
+- [x] `ep-231228` 2023-12-28 · Sexism: Female farmers fighting back · 4 MB · com transcrição ✅
+- [x] `ep-231221` 2023-12-21 · Learning lessons from the Moon · 4 MB · com transcrição ✅
+- [x] `ep-231214` 2023-12-14 · Could we live without plastic? · 4 MB · com transcrição ✅
+- [x] `ep-231207` 2023-12-07 · Invasive species: Why don't we eat them? · 4 MB · com transcrição ✅
+- [x] `ep-231130` 2023-11-30 · What and where is Little Italy? · 4 MB · com transcrição ✅
+- [x] `ep-231123` 2023-11-23 · Social media and teenage health · 4 MB · com transcrição ✅
+- [x] `ep-231116` 2023-11-16 · Mystery flying objects · 4 MB · com transcrição ✅
 - [x] `ep-231114` 2023-11-14 · Elephant-proof farming · 3 MB · com transcrição · falhou: página da transcrição não encontrada
-- [x] `ep-231102` 2023-11-02 · Should we farm octopus? · 3 MB · com transcrição · falhou: página da transcrição não encontrada
-- [x] `ep-231026` 2023-10-26 · Ways to live for 100 years · 3 MB · com transcrição · falhou: página da transcrição não encontrada
-- [x] `ep-231019` 2023-10-19 · How green is your money? · 3 MB · com transcrição · falhou: página da transcrição não encontrada
-- [x] `ep-231012` 2023-10-12 · Mushrooms: Medicine or myth? · 3 MB · com transcrição · falhou: página da transcrição não encontrada
-- [x] `ep-231005` 2023-10-05 · Saving dead languages · 3 MB · com transcrição · falhou: página da transcrição não encontrada
-- [x] `ep-230928` 2023-09-28 · Sounds that make you want to scream · 3 MB · com transcrição · falhou: página da transcrição não encontrada
-- [x] `ep-230921` 2023-09-21 · How fans talk about their passions · 3 MB · com transcrição · falhou: página da transcrição não encontrada
-- [x] `ep-230914` 2023-09-14 · Making male friends · 3 MB · com transcrição · falhou: página da transcrição não encontrada
-- [x] `ep-230907` 2023-09-07 · Space-saving solar hacks · 3 MB · com transcrição · falhou: página da transcrição não encontrada
-- [x] `ep-230831` 2023-08-31 · The stories behind our names · 3 MB · com transcrição · falhou: página da transcrição não encontrada
-- [x] `ep-230824` 2023-08-24 · Heatwaves - can we adapt? · 3 MB · com transcrição · falhou: página da transcrição não encontrada
-- [x] `ep-230817` 2023-08-17 · Are you unhappy at work? · 3 MB · com transcrição · falhou: página da transcrição não encontrada
-- [x] `ep-230810` 2023-08-10 · Do you have eco-anxiety? · 3 MB · com transcrição · falhou: página da transcrição não encontrada
+- [x] `ep-231102` 2023-11-02 · Should we farm octopus? · 4 MB · com transcrição ✅
+- [x] `ep-231026` 2023-10-26 · Ways to live for 100 years · 4 MB · com transcrição ✅
+- [x] `ep-231019` 2023-10-19 · How green is your money? · 4 MB · com transcrição ✅
+- [x] `ep-231012` 2023-10-12 · Mushrooms: Medicine or myth? · 4 MB · com transcrição ✅
+- [x] `ep-231005` 2023-10-05 · Saving dead languages · 4 MB · com transcrição ✅
+- [x] `ep-230928` 2023-09-28 · Sounds that make you want to scream · 4 MB · com transcrição ✅
+- [x] `ep-230921` 2023-09-21 · How fans talk about their passions · 4 MB · com transcrição ✅
+- [x] `ep-230914` 2023-09-14 · Making male friends · 4 MB · com transcrição ✅
+- [x] `ep-230907` 2023-09-07 · Space-saving solar hacks · 4 MB · com transcrição ✅
+- [x] `ep-230831` 2023-08-31 · The stories behind our names · 4 MB · com transcrição ✅
+- [x] `ep-230824` 2023-08-24 · Heatwaves - can we adapt? · 4 MB · com transcrição ✅
+- [x] `ep-230817` 2023-08-17 · Are you unhappy at work? · 4 MB · com transcrição ✅
+- [x] `ep-230810` 2023-08-10 · Do you have eco-anxiety? · 4 MB · com transcrição ✅
 - [x] `ep-230804` 2023-08-04 · Can we stop natural disasters? · 3 MB · com transcrição · falhou: página da transcrição não encontrada
-- [x] `ep-230727` 2023-07-27 · The right way to say sorry · 3 MB · com transcrição · falhou: página da transcrição não encontrada
-- [x] `ep-230720` 2023-07-20 · Could you live on wild food? · 3 MB · com transcrição · falhou: página da transcrição não encontrada
-- [x] `ep-230713` 2023-07-13 · Plants fighting pollution · 3 MB · com transcrição · falhou: página da transcrição não encontrada
-- [x] `ep-230706` 2023-07-06 · Should we fear chatbots? · 3 MB · com transcrição · falhou: página da transcrição não encontrada
-- [x] `ep-230629` 2023-06-29 · Is it wrong to eat plants? · 3 MB · com transcrição · falhou: página da transcrição não encontrada
-- [x] `ep-230622` 2023-06-22 · Sonic seasoning · 3 MB · com transcrição · falhou: página da transcrição não encontrada
-- [x] `ep-230615` 2023-06-15 · The benefits of doing nothing · 3 MB · com transcrição · falhou: página da transcrição não encontrada
-- [x] `ep-230608` 2023-06-08 · The art of subtitling · 3 MB · com transcrição · falhou: página da transcrição não encontrada
-- [x] `ep-230601` 2023-06-01 · Ecotourism: good or bad? · 3 MB · com transcrição · falhou: página da transcrição não encontrada
-- [x] `ep-230525` 2023-05-25 · Can climate change cause more disease? · 3 MB · com transcrição · falhou: página da transcrição não encontrada
-- [x] `ep-230518` 2023-05-18 · Food shortages · 3 MB · com transcrição · falhou: página da transcrição não encontrada
-- [x] `ep-230511` 2023-05-11 · Addicted to war · 3 MB · com transcrição · falhou: página da transcrição não encontrada
-- [x] `ep-230504` 2023-05-04 · Ice and the origins of life on Earth · 3 MB · com transcrição · falhou: página da transcrição não encontrada
-- [x] `ep-230427` 2023-04-27 · Women in politics · 3 MB · com transcrição · falhou: página da transcrição não encontrada
-- [x] `ep-230420` 2023-04-20 · What's the point of museums? · 3 MB · com transcrição · falhou: página da transcrição não encontrada
-- [x] `ep-230413` 2023-04-13 · How culture affects sadness · 3 MB · com transcrição · falhou: página da transcrição não encontrada
-- [x] `ep-230406` 2023-04-06 · Would you eat a Kalette? · 3 MB · com transcrição · falhou: página da transcrição não encontrada
-- [x] `ep-230330` 2023-03-30 · Do you get jealous easily? · 3 MB · com transcrição · falhou: página da transcrição não encontrada
-- [x] `ep-230323` 2023-03-23 · Are you lonely in a crowd? · 3 MB · com transcrição · falhou: página da transcrição não encontrada
-- [x] `ep-230316` 2023-03-16 · Food and mood · 3 MB · com transcrição · falhou: página da transcrição não encontrada
-- [x] `ep-230309` 2023-03-09 · How to talk to a climate denier · 3 MB · com transcrição · falhou: página da transcrição não encontrada
-- [x] `ep-230302` 2023-03-02 · Losing your mother tongue · 3 MB · com transcrição · falhou: página da transcrição não encontrada
-- [x] `ep-230223` 2023-02-23 · The health benefits of apples · 3 MB · com transcrição · falhou: página da transcrição não encontrada
-- [x] `ep-230216` 2023-02-16 · Why do we procrastinate? · 3 MB · com transcrição · falhou: página da transcrição não encontrada
-- [x] `ep-230209` 2023-02-09 · Doomscrolling: Why do we do it? · 3 MB · com transcrição · falhou: página da transcrição não encontrada
-- [x] `ep-230202` 2023-02-02 · Exercise for The Lazy · 3 MB · com transcrição · falhou: página da transcrição não encontrada
-- [x] `ep-230126` 2023-01-26 · Can AI have a mind of its own? · 3 MB · com transcrição · falhou: página da transcrição não encontrada
-- [x] `ep-230119` 2023-01-19 · Climate change: Are there too many people? · 3 MB · com transcrição · falhou: página da transcrição não encontrada
-- [x] `ep-230112` 2023-01-12 · The hidden life of buffets · 3 MB · com transcrição · falhou: página da transcrição não encontrada
-- [x] `ep-230105` 2023-01-05 · Songwriting · 3 MB · com transcrição · falhou: página da transcrição não encontrada
-- [x] `ep-221229` 2022-12-29 · United against food waste · 3 MB · com transcrição · falhou: página da transcrição não encontrada
-- [x] `ep-221222` 2022-12-22 · 3D printers · 3 MB · com transcrição · falhou: página da transcrição não encontrada
-- [x] `ep-221215` 2022-12-15 · Are opinion polls accurate? · 3 MB · com transcrição · falhou: página da transcrição não encontrada
-- [x] `ep-221208` 2022-12-08 · Deep-sea mining: Good or bad for the planet? · 3 MB · com transcrição · falhou: página da transcrição não encontrada
-- [x] `ep-221201` 2022-12-01 · Can music mend a broken heart? · 3 MB · com transcrição · falhou: página da transcrição não encontrada
-- [x] `ep-221124` 2022-11-24 · The art of conversation · 3 MB · com transcrição · falhou: página da transcrição não encontrada
-- [x] `ep-221117` 2022-11-17 · Qatar's World Cup workers · 3 MB · com transcrição · falhou: página da transcrição não encontrada
-- [x] `ep-221110` 2022-11-10 · Controlling the weather · 3 MB · com transcrição · falhou: página da transcrição não encontrada
-- [x] `ep-221103` 2022-11-03 · Meet the flavourists · 3 MB · com transcrição · falhou: página da transcrição não encontrada
-- [x] `ep-221027` 2022-10-27 · Are Halloween costumes too scary? · 3 MB · com transcrição · falhou: página da transcrição não encontrada
-- [x] `ep-221020` 2022-10-20 · Does climate change make you anxious? · 3 MB · com transcrição · falhou: página da transcrição não encontrada
-- [x] `ep-221013` 2022-10-13 · Translating recipes · 3 MB · com transcrição · falhou: página da transcrição não encontrada
-- [x] `ep-221006` 2022-10-06 · Are artistic brains different? · 3 MB · com transcrição · falhou: página da transcrição não encontrada
-- [x] `ep-220929` 2022-09-29 · Why are prices going up? · 3 MB · com transcrição · falhou: página da transcrição não encontrada
-- [x] `ep-220922` 2022-09-22 · English for dating online · 3 MB · com transcrição · falhou: página da transcrição não encontrada
-- [x] `ep-220915` 2022-09-15 · Man vs beast: Who is more efficient? · 3 MB · com transcrição · falhou: página da transcrição não encontrada
-- [x] `ep-220908` 2022-09-08 · Are you following your dreams? · 3 MB · com transcrição · falhou: página da transcrição não encontrada
-- [x] `ep-220901` 2022-09-01 · Do emojis make language better? · 3 MB · com transcrição · falhou: página da transcrição não encontrada
+- [x] `ep-230727` 2023-07-27 · The right way to say sorry · 4 MB · com transcrição ✅
+- [x] `ep-230720` 2023-07-20 · Could you live on wild food? · 4 MB · com transcrição ✅
+- [x] `ep-230713` 2023-07-13 · Plants fighting pollution · 4 MB · com transcrição ✅
+- [x] `ep-230706` 2023-07-06 · Should we fear chatbots? · 4 MB · com transcrição ✅
+- [x] `ep-230629` 2023-06-29 · Is it wrong to eat plants? · 4 MB · com transcrição ✅
+- [x] `ep-230622` 2023-06-22 · Sonic seasoning · 4 MB · com transcrição ✅
+- [x] `ep-230615` 2023-06-15 · The benefits of doing nothing · 4 MB · com transcrição ✅
+- [x] `ep-230608` 2023-06-08 · The art of subtitling · 4 MB · com transcrição ✅
+- [x] `ep-230601` 2023-06-01 · Ecotourism: good or bad? · 4 MB · com transcrição ✅
+- [x] `ep-230525` 2023-05-25 · Can climate change cause more disease? · 4 MB · com transcrição ✅
+- [x] `ep-230518` 2023-05-18 · Food shortages · 4 MB · com transcrição ✅
+- [x] `ep-230511` 2023-05-11 · Addicted to war · 4 MB · com transcrição ✅
+- [x] `ep-230504` 2023-05-04 · Ice and the origins of life on Earth · 4 MB · com transcrição ✅
+- [x] `ep-230427` 2023-04-27 · Women in politics · 4 MB · com transcrição ✅
+- [x] `ep-230420` 2023-04-20 · What's the point of museums? · 4 MB · com transcrição ✅
+- [x] `ep-230413` 2023-04-13 · How culture affects sadness · 4 MB · com transcrição ✅
+- [x] `ep-230406` 2023-04-06 · Would you eat a Kalette? · 4 MB · com transcrição ✅
+- [x] `ep-230330` 2023-03-30 · Do you get jealous easily? · 4 MB · com transcrição ✅
+- [x] `ep-230323` 2023-03-23 · Are you lonely in a crowd? · 4 MB · com transcrição ✅
+- [x] `ep-230316` 2023-03-16 · Food and mood · 4 MB · com transcrição ✅
+- [x] `ep-230309` 2023-03-09 · How to talk to a climate denier · 4 MB · com transcrição ✅
+- [x] `ep-230302` 2023-03-02 · Losing your mother tongue · 4 MB · com transcrição ✅
+- [x] `ep-230223` 2023-02-23 · The health benefits of apples · 4 MB · com transcrição ✅
+- [x] `ep-230216` 2023-02-16 · Why do we procrastinate? · 4 MB · com transcrição ✅
+- [x] `ep-230209` 2023-02-09 · Doomscrolling: Why do we do it? · 4 MB · com transcrição ✅
+- [x] `ep-230202` 2023-02-02 · Exercise for The Lazy · 4 MB · com transcrição ✅
+- [x] `ep-230126` 2023-01-26 · Can AI have a mind of its own? · 4 MB · com transcrição ✅
+- [x] `ep-230119` 2023-01-19 · Climate change: Are there too many people? · 4 MB · com transcrição ✅
+- [x] `ep-230112` 2023-01-12 · The hidden life of buffets · 4 MB · com transcrição ✅
+- [x] `ep-230105` 2023-01-05 · Songwriting · 3 MB · com transcrição ✅
+- [x] `ep-221229` 2022-12-29 · United against food waste · 4 MB · com transcrição ✅
+- [x] `ep-221222` 2022-12-22 · 3D printers · 4 MB · com transcrição ✅
+- [x] `ep-221215` 2022-12-15 · Are opinion polls accurate? · 4 MB · com transcrição ✅
+- [x] `ep-221208` 2022-12-08 · Deep-sea mining: Good or bad for the planet? · 4 MB · com transcrição ✅
+- [x] `ep-221201` 2022-12-01 · Can music mend a broken heart? · 4 MB · com transcrição ✅
+- [x] `ep-221124` 2022-11-24 · The art of conversation · 4 MB · com transcrição ✅
+- [x] `ep-221117` 2022-11-17 · Qatar's World Cup workers · 4 MB · com transcrição ✅
+- [x] `ep-221110` 2022-11-10 · Controlling the weather · 4 MB · com transcrição ✅
+- [x] `ep-221103` 2022-11-03 · Meet the flavourists · 4 MB · com transcrição ✅
+- [x] `ep-221027` 2022-10-27 · Are Halloween costumes too scary? · 4 MB · com transcrição ✅
+- [x] `ep-221020` 2022-10-20 · Does climate change make you anxious? · 4 MB · com transcrição ✅
+- [x] `ep-221013` 2022-10-13 · Translating recipes · 4 MB · com transcrição ✅
+- [x] `ep-221006` 2022-10-06 · Are artistic brains different? · 4 MB · com transcrição ✅
+- [x] `ep-220929` 2022-09-29 · Why are prices going up? · 4 MB · com transcrição ✅
+- [x] `ep-220922` 2022-09-22 · English for dating online · 4 MB · com transcrição ✅
+- [x] `ep-220915` 2022-09-15 · Man vs beast: Who is more efficient? · 4 MB · com transcrição ✅
+- [x] `ep-220908` 2022-09-08 · Are you following your dreams? · 4 MB · com transcrição ✅
+- [x] `ep-220901` 2022-09-01 · Do emojis make language better? · 4 MB · com transcrição ✅
 - [x] `ep-220825` 2022-08-25 · Being a beauty influencer · 4 MB · com transcrição ✅
 - [x] `ep-220818` 2022-08-18 · Women in the workplace · 4 MB · com transcrição ✅
 - [x] `ep-220811` 2022-08-11 · Connecting remote communities · 4 MB · com transcrição ✅
@@ -305,48 +305,48 @@ Total: 346 · marcados: 346 (1.2 GB) · já baixados: 160
 - [x] `ep-210401` 2021-04-01 · Is English really English? · 4 MB · com transcrição ✅
 - [x] `ep-210325` 2021-03-25 · Astronauts on strike? · 4 MB · com transcrição ✅
 - [x] `ep-210318` 2021-03-18 · Digital help for blind people · 4 MB · com transcrição ✅
-- [x] `ep-210311` 2021-03-11 · What’s the key to happiness? · 3 MB · com transcrição
-- [x] `ep-210304` 2021-03-04 · Looking for utopia · 3 MB · com transcrição
-- [x] `ep-210225` 2021-02-25 · Covid: One year on · 3 MB · com transcrição
-- [x] `ep-210218` 2021-02-18 · Singing in tune · 3 MB · com transcrição
-- [x] `ep-210211` 2021-02-11 · Working for yourself · 3 MB · com transcrição
-- [x] `ep-210204` 2021-02-04 · How much heat do you lose from your head? · 3 MB · com transcrição
-- [x] `ep-210128` 2021-01-28 · The woman whose cells never die · 3 MB · com transcrição
-- [x] `ep-210121` 2021-01-21 · What makes a good story? · 3 MB · com transcrição
-- [x] `ep-210114` 2021-01-14 · For the love of foreign languages · 3 MB · com transcrição
-- [x] `ep-210107` 2021-01-07 · Why can't we resist comfort food? · 3 MB · com transcrição
-- [x] `ep-201231` 2020-12-31 · What is fat-shaming? · 3 MB · com transcrição
-- [x] `ep-201224` 2020-12-24 · Coronavirus vs other pandemics · 3 MB · com transcrição
-- [x] `ep-201217` 2020-12-17 · Are trees intelligent? · 3 MB · com transcrição
-- [x] `ep-201210` 2020-12-10 · Can jellyfish help us solve our problems? · 3 MB · com transcrição
-- [x] `ep-201203` 2020-12-03 · Why do we choose to text instead of talk? · 3 MB · com transcrição
-- [x] `ep-201126` 2020-11-26 · Loneliness · 3 MB · com transcrição
-- [x] `ep-201119` 2020-11-19 · Is punctuality important? · 3 MB · com transcrição
-- [x] `ep-201112` 2020-11-12 · Could you be a victim of online fraud? · 3 MB · com transcrição
-- [x] `ep-201105` 2020-11-05 · Melting ice sheet: Is it too late? · 3 MB · com transcrição
-- [x] `ep-201029` 2020-10-29 · Walkman: the music player revolution · 3 MB · com transcrição
-- [x] `ep-201022` 2020-10-22 · Could humans live in underwater cities? · 3 MB · com transcrição
-- [x] `ep-201015` 2020-10-15 · Hacking help for US elections · 3 MB · com transcrição
-- [x] `ep-201008` 2020-10-08 · Do chimps have the same emotions as us? · 3 MB · com transcrição
-- [x] `ep-201001` 2020-10-01 · How can we make the web a better place? · 3 MB · com transcrição
-- [x] `ep-200924` 2020-09-24 · Coronavirus: Dealing with mass unemployment post-pandemic · 3 MB · com transcrição
-- [x] `ep-200917` 2020-09-17 · Grandma therapy in Zimbabwe · 3 MB · com transcrição
-- [x] `ep-200910` 2020-09-10 · Is there a future without bees? · 3 MB · com transcrição
-- [x] `ep-200903` 2020-09-03 · How to talk about conspiracy theories · 3 MB · com transcrição
-- [x] `ep-200827` 2020-08-27 · What’s the point of blood types? · 3 MB · com transcrição
-- [x] `ep-200820` 2020-08-20 · Will Covid-19 change cities? · 3 MB · com transcrição
-- [x] `ep-200813` 2020-08-13 · Is this the era of distrust? · 3 MB · com transcrição
-- [x] `ep-200806` 2020-08-06 · No more bosses · 3 MB · com transcrição
-- [x] `ep-200730` 2020-07-30 · The medicine of coronavirus · 3 MB · com transcrição
-- [x] `ep-200723` 2020-07-23 · Food made in space · 3 MB · com transcrição
-- [x] `ep-200716` 2020-07-16 · Sport against poverty · 3 MB · com transcrição
-- [x] `ep-200709` 2020-07-09 · Covid-19: The office after lockdown · 3 MB · com transcrição
-- [x] `ep-200702` 2020-07-02 · Should we wear a face mask? · 3 MB · com transcrição
-- [x] `ep-200625` 2020-06-25 · Millennials and business · 3 MB · com transcrição
-- [x] `ep-200618` 2020-06-18 · Is being thrifty a virtue? · 3 MB · com transcrição
-- [x] `ep-200611` 2020-06-11 · The food delivery revolution · 3 MB · com transcrição
-- [x] `ep-200604` 2020-06-04 · What difference has #MeToo made? · 3 MB · com transcrição
-- [x] `ep-200528` 2020-05-28 · Is the recycling system broken? · 3 MB · com transcrição
-- [x] `ep-200521` 2020-05-21 · The soothing power of books · 3 MB · com transcrição
-- [x] `ep-200514` 2020-05-14 · Shocking facts about electricity · 3 MB · com transcrição
-- [x] `ep-180426` 2018-04-26 · Internet - good or bad? · 3 MB · com transcrição
+- [x] `ep-210311` 2021-03-11 · What’s the key to happiness? · 4 MB · com transcrição ✅
+- [x] `ep-210304` 2021-03-04 · Looking for utopia · 4 MB · com transcrição ✅
+- [x] `ep-210225` 2021-02-25 · Covid: One year on · 4 MB · com transcrição ✅
+- [x] `ep-210218` 2021-02-18 · Singing in tune · 4 MB · com transcrição ✅
+- [x] `ep-210211` 2021-02-11 · Working for yourself · 4 MB · com transcrição ✅
+- [x] `ep-210204` 2021-02-04 · How much heat do you lose from your head? · 4 MB · com transcrição ✅
+- [x] `ep-210128` 2021-01-28 · The woman whose cells never die · 4 MB · com transcrição ✅
+- [x] `ep-210121` 2021-01-21 · What makes a good story? · 4 MB · com transcrição ✅
+- [x] `ep-210114` 2021-01-14 · For the love of foreign languages · 4 MB · com transcrição ✅
+- [x] `ep-210107` 2021-01-07 · Why can't we resist comfort food? · 4 MB · com transcrição ✅
+- [x] `ep-201231` 2020-12-31 · What is fat-shaming? · 4 MB · com transcrição ✅
+- [x] `ep-201224` 2020-12-24 · Coronavirus vs other pandemics · 4 MB · com transcrição ✅
+- [x] `ep-201217` 2020-12-17 · Are trees intelligent? · 4 MB · com transcrição ✅
+- [x] `ep-201210` 2020-12-10 · Can jellyfish help us solve our problems? · 4 MB · com transcrição ✅
+- [x] `ep-201203` 2020-12-03 · Why do we choose to text instead of talk? · 4 MB · com transcrição ✅
+- [x] `ep-201126` 2020-11-26 · Loneliness · 4 MB · com transcrição ✅
+- [x] `ep-201119` 2020-11-19 · Is punctuality important? · 4 MB · com transcrição ✅
+- [x] `ep-201112` 2020-11-12 · Could you be a victim of online fraud? · 4 MB · com transcrição ✅
+- [x] `ep-201105` 2020-11-05 · Melting ice sheet: Is it too late? · 4 MB · com transcrição ✅
+- [x] `ep-201029` 2020-10-29 · Walkman: the music player revolution · 4 MB · com transcrição ✅
+- [x] `ep-201022` 2020-10-22 · Could humans live in underwater cities? · 4 MB · com transcrição ✅
+- [x] `ep-201015` 2020-10-15 · Hacking help for US elections · 4 MB · com transcrição ✅
+- [x] `ep-201008` 2020-10-08 · Do chimps have the same emotions as us? · 4 MB · com transcrição ✅
+- [x] `ep-201001` 2020-10-01 · How can we make the web a better place? · 4 MB · com transcrição ✅
+- [x] `ep-200924` 2020-09-24 · Coronavirus: Dealing with mass unemployment post-pandemic · 4 MB · com transcrição ✅
+- [x] `ep-200917` 2020-09-17 · Grandma therapy in Zimbabwe · 4 MB · com transcrição ✅
+- [x] `ep-200910` 2020-09-10 · Is there a future without bees? · 4 MB · com transcrição ✅
+- [x] `ep-200903` 2020-09-03 · How to talk about conspiracy theories · 4 MB · com transcrição ✅
+- [x] `ep-200827` 2020-08-27 · What’s the point of blood types? · 4 MB · com transcrição ✅
+- [x] `ep-200820` 2020-08-20 · Will Covid-19 change cities? · 4 MB · com transcrição ✅
+- [x] `ep-200813` 2020-08-13 · Is this the era of distrust? · 4 MB · com transcrição ✅
+- [x] `ep-200806` 2020-08-06 · No more bosses · 4 MB · com transcrição ✅
+- [x] `ep-200730` 2020-07-30 · The medicine of coronavirus · 4 MB · com transcrição ✅
+- [x] `ep-200723` 2020-07-23 · Food made in space · 4 MB · com transcrição ✅
+- [x] `ep-200716` 2020-07-16 · Sport against poverty · 4 MB · com transcrição ✅
+- [x] `ep-200709` 2020-07-09 · Covid-19: The office after lockdown · 4 MB · com transcrição ✅
+- [x] `ep-200702` 2020-07-02 · Should we wear a face mask? · 4 MB · com transcrição ✅
+- [x] `ep-200625` 2020-06-25 · Millennials and business · 4 MB · com transcrição ✅
+- [x] `ep-200618` 2020-06-18 · Is being thrifty a virtue? · 4 MB · com transcrição ✅
+- [x] `ep-200611` 2020-06-11 · The food delivery revolution · 4 MB · com transcrição ✅
+- [x] `ep-200604` 2020-06-04 · What difference has #MeToo made? · 4 MB · com transcrição ✅
+- [x] `ep-200528` 2020-05-28 · Is the recycling system broken? · 4 MB · com transcrição ✅
+- [x] `ep-200521` 2020-05-21 · The soothing power of books · 4 MB · com transcrição ✅
+- [x] `ep-200514` 2020-05-14 · Shocking facts about electricity · 4 MB · com transcrição ✅
+- [x] `ep-180426` 2018-04-26 · Internet - good or bad? · 4 MB · com transcrição ✅

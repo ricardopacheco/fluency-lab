@@ -18,10 +18,15 @@ Ao retomar, comece por aqui. Ao encerrar uma sessão, atualize este arquivo. As 
   - *Eu raramente como carne.*
 
 **Downloads** (`pipeline/catalog.py`, `pipeline/feeds.json` e as listas marcáveis em `pipeline/catalog/*.md`):
-- A primeira parte tem 746 itens marcados, cerca de 8 GB, e estava baixando quando a sessão terminou.
-- O download retoma de onde parou: `python3 pipeline/catalog.py fetch`. Os arquivos `.part` continuam do ponto em que estavam.
-- O código já tem a correção das falhas da BBC (o título "TRANSCRIPT" vinha em maiúsculas). Rodar `fetch` de novo tenta outra vez só o que falhou.
-- O episódio `ep-260122` não existe no site da BBC (404 nos dois formatos de endereço).
+- **A primeira parte está completa:** 740 arquivos, 7,7 GB, e o manifesto confere com o disco.
+  - BBC: 332 de 346.
+  - VOA: 248.
+  - TED: 100 palestras.
+  - Changelog: 10 de cada um dos 5 programas.
+  - CoRecursive: 10.
+- **Os 14 episódios que faltam da BBC não têm página no site:** são episódios só de podcast, em datas fora do padrão, ou semanas que não aparecem na listagem (por exemplo, `ep-260122` e `ep-250130`). Ficam na lista com a nota "falhou".
+- **No TED:** o feed também traz episódios de outros podcasts da TED (Audio Collective) sem transcrição. Agora eles aparecem como "sem transcrição" e não podem ser selecionados.
+- **Não rode dois `fetch` ao mesmo tempo.** O manifesto agora é relido antes de cada gravação, e o `fetch` registra arquivos que já estavam completos no disco, mas é melhor evitar.
 - As transcrições da BBC não são palavra por palavra (aviso da própria BBC). Isso importa para shadowing e para o alinhamento com o áudio.
 
 **Lembretes:** `reminders/fluency-lab.ics`, gerado por `reminders/make_ics.py`, para importar no calendário do celular.

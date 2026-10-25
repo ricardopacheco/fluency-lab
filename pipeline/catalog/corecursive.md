@@ -2,18 +2,18 @@
 
 Licença: Todos os direitos reservados: uso pessoal. Marque `[x]` no que quer baixar e rode `python3 pipeline/catalog.py fetch`.
 
-Total: 117 · marcados: 10 (0.5 GB) · já baixados: 1
+Total: 117 · marcados: 10 (0.5 GB) · já baixados: 10
 
 - [x] `20260804-ad206815` 2026-08-04 · The Hutter Prize: Compression, prediction, and the limits of intelligence · 52 MB · com transcrição ✅
-- [x] `20260613-4d2cdb2a` 2026-06-13 · The Bitter Lesson: The history of reinforcement learning · 59 MB · com transcrição
-- [x] `20260509-97d336c9` 2026-05-09 · The Pre-Training Wall and the Treadmill After It · 55 MB · com transcrição
-- [x] `20260402-578d5cfc` 2026-04-02 · Story: The Aging Programmer · 61 MB · com transcrição
-- [x] `20260302-cee23f5d` 2026-03-02 · From Hacker News to TikTok - How Algorithms Learned to Hook Us · 41 MB · com transcrição
-- [x] `20260204-7f42e63d` 2026-02-04 · Notes: The Universal Paperclip Clicker · 17 MB · com transcrição
-- [x] `20260102-db9e1927` 2026-01-02 · Story: Inside Early Google - Race Conditions, Java Pain, and the Birth of AdWords · 37 MB · com transcrição
-- [x] `20251202-41db5766` 2025-12-02 · Story: The Bug He Couldn't Name - A 15-Year Fight Inside One Developer's Mind · 65 MB · com transcrição
-- [x] `20251104-347ce50f` 2025-11-04 · Story: Godbolt's Rule - When Abstractions Fail · 65 MB · com transcrição
-- [x] `20251002-1317e2f4` 2025-10-02 · Story: Risk Rolls Downhill - The Software Bug That Sent People to Prison · 79 MB · com transcrição
+- [x] `20260613-4d2cdb2a` 2026-06-13 · The Bitter Lesson: The history of reinforcement learning · 59 MB · com transcrição ✅
+- [x] `20260509-97d336c9` 2026-05-09 · The Pre-Training Wall and the Treadmill After It · 55 MB · com transcrição ✅
+- [x] `20260402-578d5cfc` 2026-04-02 · Story: The Aging Programmer · 61 MB · com transcrição ✅
+- [x] `20260302-cee23f5d` 2026-03-02 · From Hacker News to TikTok - How Algorithms Learned to Hook Us · 41 MB · com transcrição ✅
+- [x] `20260204-7f42e63d` 2026-02-04 · Notes: The Universal Paperclip Clicker · 17 MB · com transcrição ✅
+- [x] `20260102-db9e1927` 2026-01-02 · Story: Inside Early Google - Race Conditions, Java Pain, and the Birth of AdWords · 37 MB · com transcrição ✅
+- [x] `20251202-41db5766` 2025-12-02 · Story: The Bug He Couldn't Name - A 15-Year Fight Inside One Developer's Mind · 65 MB · com transcrição ✅
+- [x] `20251104-347ce50f` 2025-11-04 · Story: Godbolt's Rule - When Abstractions Fail · 65 MB · com transcrição ✅
+- [x] `20251002-1317e2f4` 2025-10-02 · Story: Risk Rolls Downhill - The Software Bug That Sent People to Prison · 79 MB · com transcrição ✅
 - [ ] `20250902-ac952d3e` 2025-09-02 · Quick Update · 10 MB · com transcrição
 - [ ] `20250806-1728bebb` 2025-08-06 · Coding in the Red-Queen Era · 62 MB · com transcrição
 - [ ] `20250702-beeaf8a5` 2025-07-02 · When AI Codes, What's Left for me? · 59 MB · com transcrição

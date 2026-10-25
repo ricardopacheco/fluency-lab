@@ -2,7 +2,7 @@
 
 Licença: CC BY-SA 4.0. Marque `[x]` no que quer baixar e rode `python3 pipeline/catalog.py fetch`.
 
-Total: 379 · marcados: 10 (0.5 GB) · já baixados: 1
+Total: 379 · marcados: 10 (0.5 GB) · já baixados: 10
 
 - [ ] `377` 2026-10-22 · Exploit Development, Agentic Vulnerability Discovery, and Fake PoCs · 43 MB · sem transcrição
 - [ ] `376` 2026-10-15 · Is Education Failing our Students in this AI-Driven World? · 42 MB · sem transcrição
@@ -82,15 +82,15 @@ Total: 379 · marcados: 10 (0.5 GB) · já baixados: 1
 - [ ] `302` 2025-01-31 · Deep-dive into DeepSeek · 49 MB · sem transcrição
 - [ ] `301` 2025-01-23 · Video generation with realistic motion · 44 MB · sem transcrição
 - [x] `300` 2024-12-19 · Mozart to Megadeth at CHRP · 52 MB · com transcrição ✅
-- [x] `299` 2024-12-11 · Sidekick is an AI Shopify expert · 50 MB · com transcrição
-- [x] `298` 2024-12-04 · Full-duplex, real-time dialogue with Kyutai · 48 MB · com transcrição
-- [x] `297` 2024-11-29 · Clones, commerce & campaigns · 51 MB · com transcrição
-- [x] `296` 2024-11-19 · scikit-learn & data science you own · 50 MB · com transcrição
-- [x] `295` 2024-11-13 · Creating tested, reliable AI applications · 48 MB · com transcrição
-- [x] `294` 2024-11-05 · AI is changing the cybersecurity threat landscape · 53 MB · com transcrição
-- [x] `293` 2024-10-29 · The path towards trustworthy AI · 50 MB · com transcrição
-- [x] `292` 2024-10-24 · Big data is dead, analytics is alive · 49 MB · com transcrição
-- [x] `291` 2024-10-15 · Practical workflow orchestration · 56 MB · com transcrição
+- [x] `299` 2024-12-11 · Sidekick is an AI Shopify expert · 50 MB · com transcrição ✅
+- [x] `298` 2024-12-04 · Full-duplex, real-time dialogue with Kyutai · 48 MB · com transcrição ✅
+- [x] `297` 2024-11-29 · Clones, commerce & campaigns · 51 MB · com transcrição ✅
+- [x] `296` 2024-11-19 · scikit-learn & data science you own · 50 MB · com transcrição ✅
+- [x] `295` 2024-11-13 · Creating tested, reliable AI applications · 48 MB · com transcrição ✅
+- [x] `294` 2024-11-05 · AI is changing the cybersecurity threat landscape · 53 MB · com transcrição ✅
+- [x] `293` 2024-10-29 · The path towards trustworthy AI · 50 MB · com transcrição ✅
+- [x] `292` 2024-10-24 · Big data is dead, analytics is alive · 49 MB · com transcrição ✅
+- [x] `291` 2024-10-15 · Practical workflow orchestration · 56 MB · com transcrição ✅
 - [ ] `290` 2024-10-09 · Towards high-quality (maybe synthetic) datasets · 55 MB · com transcrição
 - [ ] `289` 2024-10-03 · Understanding what's possible, doable & scalable · 60 MB · com transcrição
 - [ ] `288` 2024-09-25 · GraphRAG (beyond the hype) · 53 MB · com transcrição

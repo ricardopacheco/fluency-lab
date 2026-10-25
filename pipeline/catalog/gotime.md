@@ -2,18 +2,18 @@
 
 Licença: CC BY-SA 4.0. Marque `[x]` no que quer baixar e rode `python3 pipeline/catalog.py fetch`.
 
-Total: 347 · marcados: 10 (0.6 GB) · já baixados: 1
+Total: 347 · marcados: 10 (0.6 GB) · já baixados: 10
 
 - [x] `340` 2024-12-18 · That's Go Time! · 85 MB · com transcrição ✅
-- [x] `339` 2024-12-10 · Pitching Go in 2025 · 59 MB · com transcrição
-- [x] `338` 2024-11-21 · Unpop roundup! 2023 · 37 MB · com transcrição
-- [x] `337` 2024-11-12 · Crawl, walk & run your way to usable CLIs in Go · 56 MB · com transcrição
-- [x] `336` 2024-11-06 · Writing a shell in Go · 63 MB · com transcrição
-- [x] `335` 2024-10-23 · AI for Observability · 67 MB · com transcrição
-- [x] `334` 2024-10-09 · Unpop roundup! 2022 · 37 MB · com transcrição
-- [x] `333` 2024-10-03 · Russ Cox on passing the torch · 67 MB · com transcrição
-- [x] `332` 2024-09-24 · "Founder Mode" at work when you're not a founder · 55 MB · com transcrição
-- [x] `331` 2024-09-18 · How I lost my (old) job to AI · 76 MB · com transcrição
+- [x] `339` 2024-12-10 · Pitching Go in 2025 · 59 MB · com transcrição ✅
+- [x] `338` 2024-11-21 · Unpop roundup! 2023 · 37 MB · com transcrição ✅
+- [x] `337` 2024-11-12 · Crawl, walk & run your way to usable CLIs in Go · 56 MB · com transcrição ✅
+- [x] `336` 2024-11-06 · Writing a shell in Go · 63 MB · com transcrição ✅
+- [x] `335` 2024-10-23 · AI for Observability · 67 MB · com transcrição ✅
+- [x] `334` 2024-10-09 · Unpop roundup! 2022 · 37 MB · com transcrição ✅
+- [x] `333` 2024-10-03 · Russ Cox on passing the torch · 67 MB · com transcrição ✅
+- [x] `332` 2024-09-24 · "Founder Mode" at work when you're not a founder · 55 MB · com transcrição ✅
+- [x] `331` 2024-09-18 · How I lost my (old) job to AI · 76 MB · com transcrição ✅
 - [ ] `330` 2024-09-10 · Home automation with Go · 55 MB · com transcrição
 - [ ] `329` 2024-08-28 · The community of gophers · 67 MB · com transcrição
 - [ ] `327` 2024-08-21 · ⚡ Lightning Talk life ⚡ · 70 MB · com transcrição

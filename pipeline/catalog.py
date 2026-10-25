@@ -70,7 +70,11 @@ def transcript_for(feed, item, date, number):
     kind = feed["transcript"]
     if kind == "bbc_6min_page":
         return f"https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_{date:%Y}/ep-{date:%y%m%d}"
-    if kind in ("item_link", "ted_page"):
+    if kind == "ted_page":
+        # O feed também traz episódios de outros podcasts da TED (Audio Collective), sem página de transcrição.
+        link = item.findtext("link") or ""
+        return link if re.match(r"https?://(go\.ted\.com|(www\.)?ted\.com/talks)/", link) else None
+    if kind == "item_link":
         return item.findtext("link")
     if kind == "changelog_repo":
         show, episode = changelog_show(feed, item)
@@ -186,7 +190,7 @@ def cmd_refresh(feeds, lock):
             continue
         for r in rows:
             prev = old.get(r["id"], {})
-            r["selected"] = prev.get("selected", False)
+            r["selected"] = prev.get("selected", False) and bool(r["transcript"])  # sem transcrição não entra
             for key in ("audio", "audio_bytes", "note"):  # o que só se descobre no download
                 if prev.get(key) and not r.get(key):
                     r[key] = prev[key]
@@ -256,6 +260,14 @@ def fetch_one(feed, r, folder):
     return url
 
 
+def record(key, entry):
+    """Relê o manifesto antes de gravar: outro fetch pode estar rodando ao mesmo tempo."""
+    lock = load_lock()
+    lock[key] = entry
+    save_lock(lock)
+    return lock
+
+
 def cmd_fetch(feeds, lock, dry_run):
     failures = []
     for feed in feeds:
@@ -269,7 +281,10 @@ def cmd_fetch(feeds, lock, dry_run):
                 continue
             folder = FEED_DATA / feed["id"] / r["id"]
             try:
-                transcript = fetch_one(feed, r, folder)
+                if (folder / "audio.mp3").exists() and (r["transcript"].startswith("repo:") or (folder / "transcript.html").exists()):
+                    transcript = r["transcript"]  # já está no disco, só faltava no manifesto
+                else:
+                    transcript = fetch_one(feed, r, folder)
             except Exception as e:
                 r["note"] = f"falhou: {e}"
                 failures.append((feed["id"], r["id"], str(e)))
@@ -278,10 +293,9 @@ def cmd_fetch(feeds, lock, dry_run):
             r.pop("note", None)
             audio = folder / "audio.mp3"
             r["audio_bytes"] = audio.stat().st_size
-            lock[str(audio.relative_to(ROOT))] = {"source": feed["id"], "url": r["audio"], "license": feed["license"],
-                                                  "size": r["audio_bytes"], "sha256": sha256(audio),
-                                                  "transcript": transcript}
-            save_lock(lock)
+            lock = record(str(audio.relative_to(ROOT)), {"source": feed["id"], "url": r["audio"], "license": feed["license"],
+                                                         "size": r["audio_bytes"], "sha256": sha256(audio),
+                                                         "transcript": transcript})
             if n % 25 == 0:
                 save(feed, rows, lock)
                 log(f"  {n}/{len(todo)}")

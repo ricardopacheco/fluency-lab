@@ -2,19 +2,19 @@
 
 Licença: CC BY-SA 4.0. Marque `[x]` no que quer baixar e rode `python3 pipeline/catalog.py fetch`.
 
-Total: 361 · marcados: 10 (0.6 GB) · já baixados: 1
+Total: 361 · marcados: 10 (0.6 GB) · já baixados: 10
 
 - [ ] `350` 2025-02-13 · One last party · 73 MB · sem transcrição
 - [x] `349` 2024-12-05 · React: then & now · 71 MB · com transcrição ✅
-- [x] `348` 2024-11-29 · WYSIWYG · 75 MB · com transcrição
-- [x] `347` 2024-11-21 · Nine pillars of great Node apps · 62 MB · com transcrição
-- [x] `346` 2024-11-14 · It's all about documentation · 72 MB · com transcrição
-- [x] `345` 2024-11-07 · How Vercel thinks about Next.js · 69 MB · com transcrição
-- [x] `344` 2024-10-31 · Kind of a big deal · 58 MB · com transcrição
-- [x] `343` 2024-10-17 · Digging through Jerod Santo’s tool box · 57 MB · com transcrição
-- [x] `342` 2024-10-10 · A great horse to bet on · 59 MB · com transcrição
-- [x] `341` 2024-10-03 · Create interactive tutorials the easy way · 50 MB · com transcrição
-- [x] `340` 2024-09-26 · Leveling up JavaScript with Deno 2 · 64 MB · com transcrição
+- [x] `348` 2024-11-29 · WYSIWYG · 75 MB · com transcrição ✅
+- [x] `347` 2024-11-21 · Nine pillars of great Node apps · 62 MB · com transcrição ✅
+- [x] `346` 2024-11-14 · It's all about documentation · 72 MB · com transcrição ✅
+- [x] `345` 2024-11-07 · How Vercel thinks about Next.js · 69 MB · com transcrição ✅
+- [x] `344` 2024-10-31 · Kind of a big deal · 58 MB · com transcrição ✅
+- [x] `343` 2024-10-17 · Digging through Jerod Santo’s tool box · 57 MB · com transcrição ✅
+- [x] `342` 2024-10-10 · A great horse to bet on · 59 MB · com transcrição ✅
+- [x] `341` 2024-10-03 · Create interactive tutorials the easy way · 50 MB · com transcrição ✅
+- [x] `340` 2024-09-26 · Leveling up JavaScript with Deno 2 · 64 MB · com transcrição ✅
 - [ ] `339` 2024-09-19 · It's all about the squiggles · 70 MB · com transcrição
 - [ ] `338` 2024-09-12 · Undirected hyper arrows · 65 MB · com transcrição
 - [ ] `337` 2024-09-05 · Don’t ever use these TypeScript features · 48 MB · com transcrição

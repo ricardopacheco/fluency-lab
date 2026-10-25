@@ -2,7 +2,7 @@
 
 Licença: CC BY-SA 4.0. Marque `[x]` no que quer baixar e rode `python3 pipeline/catalog.py fetch`.
 
-Total: 1016 · marcados: 10 (0.6 GB) · já baixados: 0
+Total: 1016 · marcados: 10 (0.6 GB) · já baixados: 10
 
 - [ ] `687` 2026-10-22 · Building what's next (Interview) · 173 MB · sem transcrição
 - [ ] `686` 2026-10-09 · From zero to NanoClaw (Interview) · 235 MB · sem transcrição
@@ -21,22 +21,22 @@ Total: 1016 · marcados: 10 (0.6 GB) · já baixados: 0
 - [ ] `678` 2026-02-27 · Opus 4.5 changed everything (Interview) · 150 MB · sem transcrição
 - [ ] `news-182` 2026-02-23 · The mythical agent-month (News) · 8 MB · sem transcrição
 - [ ] `677` 2026-02-19 · Selling SDKs in the era of many Claudes (Interview) · 106 MB · sem transcrição
-- [x] `news-181` 2026-02-16 · All the Claw things (News) · 6 MB · com transcrição
+- [x] `news-181` 2026-02-16 · All the Claw things (News) · 6 MB · com transcrição ✅
 - [ ] `friends-128` 2026-02-13 · Han shot first (Friends) · 116 MB · sem transcrição
 - [ ] `676` 2026-02-11 · Building the machine that builds the machine (Interview) · 93 MB · sem transcrição
-- [x] `news-180` 2026-02-09 · Vouch for an open source web of trust (News) · 7 MB · com transcrição
+- [x] `news-180` 2026-02-09 · Vouch for an open source web of trust (News) · 7 MB · com transcrição ✅
 - [ ] `friends-127` 2026-02-06 · It's a renaissance woman's world (Friends) · 99 MB · sem transcrição
 - [ ] `675` 2026-02-04 · Setting Docker Hardened Images free (Interview) · 74 MB · sem transcrição
-- [x] `news-179` 2026-02-02 · The tech monoculture is finally breaking (News) · 9 MB · com transcrição
+- [x] `news-179` 2026-02-02 · The tech monoculture is finally breaking (News) · 9 MB · com transcrição ✅
 - [ ] `friends-126` 2026-01-30 · Natural born SaaS killers (Friends) · 70 MB · sem transcrição
 - [ ] `674` 2026-01-29 · Securing npm is table stakes (Interview) · 78 MB · sem transcrição
-- [x] `news-178` 2026-01-26 · Clawdbot triggers a run on Mac Minis (News) · 7 MB · com transcrição
-- [x] `friends-125` 2026-01-24 · The state of homelab tech (2026) (Friends) · 177 MB · com transcrição
-- [x] `673` 2026-01-22 · The era of the Small Giant (Interview) · 142 MB · com transcrição
-- [x] `news-177` 2026-01-19 · Agent psychosis: are we going insane? (News) · 6 MB · com transcrição
-- [x] `friends-124` 2026-01-17 · Kaizen! Let it crash (Friends) · 97 MB · com transcrição
-- [x] `friends-123` 2026-01-14 · The GitHub problem (and other predictions) (Friends) · 98 MB · com transcrição
-- [x] `news-176` 2026-01-12 · Linus Torvalds gets the AI coding bug (News) · 5 MB · com transcrição
+- [x] `news-178` 2026-01-26 · Clawdbot triggers a run on Mac Minis (News) · 7 MB · com transcrição ✅
+- [x] `friends-125` 2026-01-24 · The state of homelab tech (2026) (Friends) · 177 MB · com transcrição ✅
+- [x] `673` 2026-01-22 · The era of the Small Giant (Interview) · 142 MB · com transcrição ✅
+- [x] `news-177` 2026-01-19 · Agent psychosis: are we going insane? (News) · 6 MB · com transcrição ✅
+- [x] `friends-124` 2026-01-17 · Kaizen! Let it crash (Friends) · 97 MB · com transcrição ✅
+- [x] `friends-123` 2026-01-14 · The GitHub problem (and other predictions) (Friends) · 98 MB · com transcrição ✅
+- [x] `news-176` 2026-01-12 · Linus Torvalds gets the AI coding bug (News) · 5 MB · com transcrição ✅
 - [ ] `672` 2026-01-07 · From GitLab to Kilo Code (Interview) · 74 MB · com transcrição
 - [ ] `news-175` 2026-01-05 · The move faster manifesto (News) · 7 MB · com transcrição
 - [ ] `friends-122` 2025-12-19 · State of the "log" 2025 (Friends) · 98 MB · com transcrição

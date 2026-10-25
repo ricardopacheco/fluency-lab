@@ -2,18 +2,18 @@
 
 Licença: CC BY-SA 4.0. Marque `[x]` no que quer baixar e rode `python3 pipeline/catalog.py fetch`.
 
-Total: 136 · marcados: 10 (0.7 GB) · já baixados: 1
+Total: 136 · marcados: 10 (0.7 GB) · já baixados: 10
 
 - [x] `135` 2024-12-20 · Shipped It! · 53 MB · com transcrição ✅
-- [x] `134` 2024-12-14 · AI IRL at Honeycomb · 63 MB · com transcrição
-- [x] `133` 2024-12-06 · CI/CDagger · 80 MB · com transcrição
-- [x] `132` 2024-11-29 · Public safety Kubernetes · 65 MB · com transcrição
-- [x] `131` 2024-11-22 · Abstractions and implementations · 51 MB · com transcrição
-- [x] `130` 2024-11-15 · Hosting Hachyderm · 68 MB · com transcrição
-- [x] `129` 2024-11-08 · News & whitepapers · 74 MB · com transcrição
-- [x] `128` 2024-11-01 · Infosec & OpenTelemetry · 66 MB · com transcrição
-- [x] `127` 2024-10-25 · Your customer is Amazon.com · 73 MB · com transcrição
-- [x] `126` 2024-10-18 · Kubernetes is an anti-platform · 92 MB · com transcrição
+- [x] `134` 2024-12-14 · AI IRL at Honeycomb · 63 MB · com transcrição ✅
+- [x] `133` 2024-12-06 · CI/CDagger · 80 MB · com transcrição ✅
+- [x] `132` 2024-11-29 · Public safety Kubernetes · 65 MB · com transcrição ✅
+- [x] `131` 2024-11-22 · Abstractions and implementations · 51 MB · com transcrição ✅
+- [x] `130` 2024-11-15 · Hosting Hachyderm · 68 MB · com transcrição ✅
+- [x] `129` 2024-11-08 · News & whitepapers · 74 MB · com transcrição ✅
+- [x] `128` 2024-11-01 · Infosec & OpenTelemetry · 66 MB · com transcrição ✅
+- [x] `127` 2024-10-25 · Your customer is Amazon.com · 73 MB · com transcrição ✅
+- [x] `126` 2024-10-18 · Kubernetes is an anti-platform · 92 MB · com transcrição ✅
 - [ ] `125` 2024-10-11 · TIME to get SERIESous about databases · 52 MB · com transcrição
 - [ ] `124` 2024-10-04 · You suck at programming · 61 MB · com transcrição
 - [ ] `123` 2024-09-27 · A learning mindset, starting with COBOL · 74 MB · com transcrição
