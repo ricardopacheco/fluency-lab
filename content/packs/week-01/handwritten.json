@@ -18,6 +18,14 @@
     "I (develop|build|write) (software|web applications|web apps|mobile apps|apps|APIs|backend systems|backend services|websites)."
    ],
    "model_answer": "I'm a backend developer.",
+   "structure": [
+    "I'm a/an [job].",
+    "I work as a/an [job]."
+   ],
+   "examples": [
+    "I work as a software engineer.",
+    "I'm an English teacher."
+   ],
    "theme": "work_interview",
    "ref": "verification-2 apêndice A"
   },
@@ -36,6 +44,14 @@
     "I (work for myself|freelance|have my own (company|business)|run my own (company|business))."
    ],
    "model_answer": "I work at a software company.",
+   "structure": [
+    "I work at [company].",
+    "I work at/for a/an [kind of company]."
+   ],
+   "examples": [
+    "I work at Nubank, in São Paulo.",
+    "I work from home for a startup."
+   ],
    "theme": "work_interview",
    "ref": "verification-2 apêndice A"
   },
@@ -61,6 +77,15 @@
     "(Yes|No), I go to the office (every day|(one day|{N2} days) (a|per) week|once a week|twice a week|on {DAY}|on {DAY} and {DAY})."
    ],
    "model_answer": "Yes, I do.",
+   "structure": [
+    "Yes, I do.",
+    "No, I don't.",
+    "I work from home [how often]."
+   ],
+   "examples": [
+    "No, I don't. I work in the office.",
+    "Yes, I work from home two days a week."
+   ],
    "theme": "work_interview",
    "ref": "verification-2 apêndice A"
   },
@@ -77,6 +102,13 @@
     "[(Usually|Normally) ][at ][(around|about) ]{TIME}[ (on weekdays|every day)]."
    ],
    "model_answer": "I usually wake up at seven.",
+   "structure": [
+    "I usually wake up at [time]."
+   ],
+   "examples": [
+    "I usually get up at six thirty.",
+    "I usually wake up at six on weekdays."
+   ],
    "theme": "routine_home",
    "ref": "verification-2 apêndice A"
   },
@@ -93,6 +125,14 @@
     "I'm in my (early|mid|late) (twenties|thirties|forties|fifties)."
    ],
    "model_answer": "I'm 38.",
+   "structure": [
+    "I'm [age].",
+    "I'm [age] years old."
+   ],
+   "examples": [
+    "I'm 25 years old.",
+    "I'm in my early thirties."
+   ],
    "theme": "people_family",
    "ref": "verification-2 apêndice A"
   },
@@ -120,6 +160,14 @@
     "[Yes, ]I'm [(a big|a huge) |a ]coffee (person|lover|addict|drinker)."
    ],
    "model_answer": "Yes, I love it.",
+   "structure": [
+    "Yes, I like it. / Yes, I love it.",
+    "No, I don't like it."
+   ],
+   "examples": [
+    "Yes, I like it a lot.",
+    "No, I don't like it."
+   ],
    "theme": "food_weather_leisure",
    "ref": "verification-2 apêndice A"
   },
@@ -142,6 +190,14 @@
     "She (has|owns|runs) her own (business|company|shop|store|restaurant|studio|agency|clinic|practice)."
    ],
    "model_answer": "She's a teacher.",
+   "structure": [
+    "He's/She's a/an [job].",
+    "He/She works as a/an [job]."
+   ],
+   "examples": [
+    "He works as a nurse at a hospital.",
+    "She's an accountant."
+   ],
    "theme": "people_family",
    "ref": "verification-2 apêndice A"
   },
@@ -160,6 +216,14 @@
     "(He|She|My best friend) lives (near me|nearby|next door|close to me|abroad|downtown|here|here in {PLACE_NAME}|in the same (city|town|neighborhood|building|street) as me|in my (city|town|neighborhood|building)|on the same street|on the other side of (town|the city)|(near|close to|just outside|outside) {PLACE_NAME})."
    ],
    "model_answer": "He lives in Campinas.",
+   "structure": [
+    "He/She lives in [city].",
+    "He/She lives in the [country]."
+   ],
+   "examples": [
+    "She lives in the United States.",
+    "She lives near me."
+   ],
    "theme": "people_family",
    "ref": "verification-2 apêndice A"
   },
@@ -186,6 +250,14 @@
     "Today is a [(very|really|pretty|quite) ](cold|chilly|hot|warm|nice|beautiful|lovely|rainy|sunny|cloudy|gray|grey|humid|windy) day."
    ],
    "model_answer": "No, it's really hot today.",
+   "structure": [
+    "Yes, it's [cold] today.",
+    "No, it's [hot] today."
+   ],
+   "examples": [
+    "Yes, it's very cold today.",
+    "Yes, it's freezing."
+   ],
    "theme": "food_weather_leisure",
    "ref": "verification-2 apêndice A"
   },
@@ -207,6 +279,13 @@
     "(Yes|No|Not really), (many|a lot|quite a few|not many|not really|just a few|a few|not that many)."
    ],
    "model_answer": "There are about eight people on my team.",
+   "structure": [
+    "There are [number] people on my team."
+   ],
+   "examples": [
+    "No, there are only four people on my team.",
+    "Yes, there are more than twenty people on my team."
+   ],
    "theme": "work_interview",
    "ref": "verification-2 apêndice A"
   },
@@ -226,6 +305,14 @@
     "[This week ]I'm [(mostly|mainly) ]doing (code review|code reviews|tests|testing|QA|documentation|maintenance|bug fixes|bug fixing|support|refactoring|research)[ this week]."
    ],
    "model_answer": "I'm working on a new payment feature this week.",
+   "structure": [
+    "I'm working on [a task] this week.",
+    "I'm [verb + -ing] [something] this week."
+   ],
+   "examples": [
+    "I'm fixing some bugs this week.",
+    "This week I'm writing tests for the API."
+   ],
    "theme": "work_interview",
    "ref": "verification-2 apêndice A"
   },
@@ -244,6 +331,14 @@
     "(Rarely|Hardly ever|Never|Not very often|Not often|Every now and then|Once in a while|Whenever I can|Not as often as I should|Not as much as I'd like|Not as much as I would like)."
    ],
    "model_answer": "I go to the gym three times a week.",
+   "structure": [
+    "I go to the gym [how often].",
+    "I always/usually/never go to the gym."
+   ],
+   "examples": [
+    "I usually go to the gym on weekdays.",
+    "I never go to the gym."
+   ],
    "theme": "routine_home",
    "ref": "verification-2 apêndice A"
   },
@@ -263,6 +358,13 @@
     "(Nothing|Not much), (just|only) {FOOD}[ and {FOOD}]."
    ],
    "model_answer": "I usually have coffee and bread for breakfast.",
+   "structure": [
+    "I usually have [food] for breakfast."
+   ],
+   "examples": [
+    "I usually have fruit and yogurt.",
+    "I usually just have a coffee."
+   ],
    "theme": "food_weather_leisure",
    "ref": "verification-2 apêndice A"
   },
@@ -282,6 +384,14 @@
     "Yes, [(very|really|so|pretty|a little|a bit|a little bit|kind of) ](hungry|starving)."
    ],
    "model_answer": "Yes, I'm really hungry.",
+   "structure": [
+    "Yes, I'm [very/really] hungry.",
+    "No, I'm not hungry."
+   ],
+   "examples": [
+    "No, I'm not hungry, thanks.",
+    "Yes, I'm starving."
+   ],
    "theme": "people_family",
    "ref": "verification-2 apêndice A"
   },
@@ -299,6 +409,13 @@
     "(Not much|Nothing special|Nothing much|It depends)[, (I usually|I sometimes|sometimes I|usually I|I just|I mostly) {ACTIVITY}[ (and|or) {ACTIVITY}]]."
    ],
    "model_answer": "I usually play soccer on weekends.",
+   "structure": [
+    "I usually [activity] on weekends."
+   ],
+   "examples": [
+    "I usually stay at home and watch movies.",
+    "On weekends, I usually visit my parents."
+   ],
    "theme": "routine_home",
    "ref": "verification-2 apêndice A"
   },
@@ -323,6 +440,14 @@
     "Yes, (we have|there are) ({N2}|several|a few) offices[ in {PLACE_NAME}]."
    ],
    "model_answer": "Yes, it does.",
+   "structure": [
+    "Yes, it does.",
+    "No, it doesn't."
+   ],
+   "examples": [
+    "No, it doesn't. It's in Rio.",
+    "Yes, it does, but I work from home."
+   ],
    "theme": "work_interview",
    "ref": "verification-2 apêndice A"
   },
@@ -347,6 +472,14 @@
     "I speak {LANG}[ and {LANG}][,] and I (understand|can understand|read|can read) [(a little|some|a bit of) ]{LANG}."
    ],
    "model_answer": "I speak Portuguese and English.",
+   "structure": [
+    "I speak [language] and [language].",
+    "I speak [language] [how well]."
+   ],
+   "examples": [
+    "I speak Portuguese, English and a little Spanish.",
+    "I speak English very well."
+   ],
    "theme": "people_family",
    "ref": "verification-2 apêndice A"
   },
@@ -366,6 +499,14 @@
     "(Alone|By myself|On my own)."
    ],
    "model_answer": "I live with my wife.",
+   "structure": [
+    "I live with [people].",
+    "I live alone."
+   ],
+   "examples": [
+    "I live with my wife and two children.",
+    "I live alone."
+   ],
    "theme": "routine_home",
    "ref": "verification-2 apêndice A"
   },
@@ -393,6 +534,14 @@
     "LN-HAVE-AGE"
    ],
    "model_answer": "I have eight years of experience with backend development.",
+   "structure": [
+    "I have [number] years of experience.",
+    "I've been working as a/an [job] for [number] years."
+   ],
+   "examples": [
+    "I've been working as a developer for five years.",
+    "I have about ten years of experience."
+   ],
    "ref": "verification-2 apêndice A"
   },
   {
@@ -415,6 +564,14 @@
     "I'm (CTO|CEO|COO|CFO|VP of {THING}|head of {THING}|director of {THING})[ (at|of) ({ORG_NAME}|(a|an) {WORKPLACE})]."
    ],
    "model_answer": "I'm a senior backend developer at a fintech.",
+   "structure": [
+    "I'm a/an [job] at [company].",
+    "I'm the [role] at [company]."
+   ],
+   "examples": [
+    "I'm a tech lead at a startup.",
+    "I'm the CTO at a small startup."
+   ],
    "ref": "verification-2 apêndice A"
   },
   {
@@ -437,6 +594,13 @@
     "I'm (a|an) {TECH} (developer|dev|engineer|programmer)[, (so|and) [(mostly|mainly) ]{TECH_LIST}]."
    ],
    "model_answer": "I mostly work with Elixir and PostgreSQL.",
+   "structure": [
+    "I mostly work with [technology] and [technology]."
+   ],
+   "examples": [
+    "I mainly use TypeScript and React.",
+    "Mostly Java, and a bit of Kotlin."
+   ],
    "ref": "verification-2 apêndice A"
   },
   {
@@ -457,6 +621,14 @@
     "I prefer working (from home|remotely)[,] but I (go to the office|come to the office|go in|come in) (once a week|twice a week|{N2} times a week|once in a while|sometimes|every now and then|a few times a month|on {DAY}|on {DAY} and {DAY})."
    ],
    "model_answer": "I prefer working remotely because I can focus better.",
+   "structure": [
+    "I prefer working remotely because [reason].",
+    "I prefer working in the office because [reason]."
+   ],
+   "examples": [
+    "I prefer working remotely because it's quieter at home.",
+    "I prefer working in the office because I like seeing my colleagues."
+   ],
    "ref": "verification-2 apêndice A"
   },
   {
@@ -478,6 +650,14 @@
     "(Not very big|Not that big|Not too big|Not big)[, [{APPROX} ]{NUMBER} (people|of us)]."
    ],
    "model_answer": "There are six people on my team.",
+   "structure": [
+    "There are [number] people on my team.",
+    "It's a small/big team."
+   ],
+   "examples": [
+    "It's a small team, about five people.",
+    "There are twelve of us."
+   ],
    "ref": "verification-2 apêndice A"
   },
   {
@@ -498,6 +678,13 @@
     "I'm available (from|starting|as of) (next week|next month|tomorrow|{DAY}|next {DAY}|the first of next month|the (first|1st|15th|fifteenth) of next month)."
    ],
    "model_answer": "I can start in two weeks.",
+   "structure": [
+    "I can start [when]."
+   ],
+   "examples": [
+    "I can start next Monday.",
+    "I can start right away."
+   ],
    "ref": "verification-2 apêndice A"
   },
   {
@@ -521,6 +708,15 @@
     "(Yes|Sure), (any time|anytime) (is fine|works|is good)[ for me]."
    ],
    "model_answer": "Sure, what time works for you?",
+   "structure": [
+    "Sure, what time works for you?",
+    "Yes, I'm free tomorrow [morning/afternoon].",
+    "Sorry, I'm busy tomorrow, but I'm free on [day]."
+   ],
+   "examples": [
+    "Yes, I'm free tomorrow afternoon.",
+    "Sorry, I'm busy tomorrow, but I'm free on Thursday."
+   ],
    "ref": "verification-2 apêndice A"
   }
  ],

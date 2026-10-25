@@ -10,6 +10,7 @@ Uso: python3 content/scripts/build_week01.py
 """
 
 import csv
+import itertools
 import json
 import random
 import re
@@ -42,6 +43,13 @@ ED_OK = {"interested", "tired", "bored", "married", "retired", "excited", "worri
 AMBIGUOUS_PAST = {"read", "put", "cut", "let", "set", "hit", "cost", "quit", "hurt", "shut", "spread", "beat"}
 JOBS = "doctor|teacher|nurse|student|engineer|lawyer|writer|programmer|developer|designer|cook|singer|actor|actress|pilot|farmer|journalist|photographer|musician|dentist|scientist|manager|waiter|waitress"
 NUM = r"(?:\d+|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety)(?:[- ](?:one|two|three|four|five|six|seven|eight|nine))?"
+# Valor típico de cada lacuna da estrutura: preenchida, a estrutura precisa casar com um molde.
+STRUCTURE_FILL = {"job": "backend developer", "company": "Nubank", "kind of company": "software company",
+                  "how often": "three days a week", "time": "seven", "age": "38", "city": "Campinas",
+                  "country": "United States", "cold": "cold", "hot": "hot", "number": "eight", "a task": "a new feature",
+                  "verb + -ing": "fixing", "something": "a bug", "food": "coffee", "activity": "play soccer",
+                  "language": "English", "how well": "very well", "people": "my wife", "role": "CTO",
+                  "technology": "Elixir", "reason": "I can focus better", "when": "next week", "day": "Friday"}
 
 THEMES = [
     ("work_interview", r"\b(?:work|works|job|jobs|office|boss|company|meeting|computer|email|project|team|client|salary|interview|career|colleague|colleagues)\b"),
@@ -305,6 +313,7 @@ def build_handwritten(config):
     for f in config["frames"]:
         item = {"type": "frame", "theme": f["theme"], "rule_ids": f["rule_ids"], "cefr": f["cefr"],
                 "prompt": {"question": f["question"]}, "frames": f["frames"], "model_answer": f["model_answer"],
+                "structure": f["structure"], "examples": f["examples"],
                 "source": {"kind": "authored", "by": "claude"}, "ai_generated": True}
         if f.get("linters_off"):
             item["linters_off"] = f["linters_off"]
@@ -316,13 +325,31 @@ def build_handwritten(config):
     return items
 
 
+def structure_variants(structure):
+    """Cada forma de dizer a estrutura, com as lacunas preenchidas por STRUCTURE_FILL:
+    "He's/She's a/an [job]." → "He's a backend developer.", "She's a backend developer."
+    "A / B" separa estruturas inteiras; a/an fica em "a", porque o valor típico decide."""
+    variants = []
+    for alt in structure.split(" / "):
+        choices = []
+        for part in re.split(r"(\[[^\]]+\]|\S*/\S*)", alt.strip().replace("a/an ", "a ")):
+            if part.startswith("["):
+                label = part[1:-1]
+                choices.append(label.split("/") if "/" in label else [STRUCTURE_FILL[label]])
+            else:
+                choices.append(part.split("/") if "/" in part else [part])
+        variants += ["".join(c) for c in itertools.product(*choices)]
+    return variants
+
+
 def check(items, rule_ids, linter):
     problems = []
     for item in items:
         for rid in item["rule_ids"]:
             if rid not in rule_ids:
                 problems.append(f"{item['id']}: regra inexistente {rid}")
-        for sentence in item.get("accepted", []) + ([item["model_answer"]] if "model_answer" in item else []):
+        sentences = item.get("accepted", []) + ([item["model_answer"]] if "model_answer" in item else []) + item.get("examples", [])
+        for sentence in sentences:
             for hit in linter.check(sentence.replace("...", "")):
                 if hit["linter"] in item.get("linters_off", []):
                     continue
@@ -330,8 +357,19 @@ def check(items, rule_ids, linter):
         if item["type"] == "frame":
             for frame in item["frames"]:
                 compile_frame(frame)
-            if not any(matches(f, item["model_answer"]) for f in item["frames"]):
-                problems.append(f"{item['id']}: a resposta modelo não casa com nenhum molde")
+            for sentence in [item["model_answer"]] + item["examples"]:
+                if not any(matches(f, sentence) for f in item["frames"]):
+                    problems.append(f"{item['id']}: {sentence!r} não casa com nenhum molde")
+            for structure in item["structure"]:
+                try:
+                    variants = structure_variants(structure)
+                except KeyError as e:
+                    problems.append(f"{item['id']}: lacuna sem valor típico em STRUCTURE_FILL: {e}")
+                    continue
+                for variant in variants:
+                    blocked = [h for h in linter.check(variant) if h["linter"] not in item.get("linters_off", [])]
+                    if blocked or not any(matches(f, variant) for f in item["frames"]):
+                        problems.append(f"{item['id']}: a estrutura {structure!r} preenchida ({variant!r}) não é aceita")
     return problems
 
 
@@ -350,8 +388,10 @@ def render_review(items):
             lines += ["| ID | De | Pista | Aceitas | Regra |", "|---|---|---|---|---|"]
             lines += [f"| {i['id']} | {i['prompt']['from']} | {i['prompt']['cue']} | {' / '.join(i['accepted'])} | {', '.join(i['rule_ids'])} |" for i in group]
         elif kind == "frame":
-            lines += ["| ID | Tema | Pergunta | Moldes | Exemplo | Regra |", "|---|---|---|---|---|---|"]
-            lines += [f"| {i['id']} | {i['theme']} | {i['prompt']['question']} | {'<br>'.join(cell(f) for f in i['frames'])} | {i['model_answer']} | {', '.join(i['rule_ids'])} |" for i in group]
+            lines += ["| ID | Tema | Pergunta | Moldes | Estrutura | Bons exemplos | Regra |", "|---|---|---|---|---|---|---|"]
+            lines += [f"| {i['id']} | {i['theme']} | {i['prompt']['question']} | {'<br>'.join(cell(f) for f in i['frames'])} | "
+                      f"{'<br>'.join(cell(s) for s in i['structure'])} | {'<br>'.join([i['model_answer']] + i['examples'])} | "
+                      f"{', '.join(i['rule_ids'])} |" for i in group]
         else:
             lines += ["| ID | Situação | Aceitas |", "|---|---|---|"]
             lines += [f"| {i['id']} | {i['prompt']['situation_pt']} | {' / '.join(i['accepted'])} |" for i in group]
@@ -378,7 +418,7 @@ def main():
         item["id"] = f"W01-{n:03d}"
         item["status"] = "draft"
     order = ["id", "type", "theme", "rule_ids", "cefr", "prompt", "accepted", "frames", "linters_off", "model_answer",
-             "source", "ai_generated", "status"]
+             "structure", "examples", "source", "ai_generated", "status"]
     items = [{k: i[k] for k in order if k in i} for i in items]
 
     problems = check(items, load_rules(), linter)

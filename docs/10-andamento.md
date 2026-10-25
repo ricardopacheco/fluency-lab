@@ -11,6 +11,10 @@ Ao retomar, comece por aqui. Ao encerrar uma sessão, atualize este arquivo. As 
   - **Frases novas e moldes:** entraram formas a mais no W01-002, 005, 013 (*authorization*) e 019 (*sometimes* no fim), além dos 25 moldes, das listas e dos padrões dos apêndices A a C.
   - **Listas novas em `slots.json`:** LOC, EMPLOYER, TECH_LIST, NO_PLACE, APPROX e MONTH. *at the army*, *in Nubank*, *in home*, *his/her* trocado e o Yes/No contraditório não passam mais.
   - **Exceção no W01-069:** o item desliga a LN-HAVE-AGE (`linters_off`), porque *I have 8 years* ali é de experiência; a resposta cai em não reconhecido.
+- **Estrutura e bons exemplos** (aprovados pelo usuário em 2026-10-25, ainda `draft`): cada pergunta pessoal ganhou dois campos.
+  - `structure`: 1 a 3 modelos com lacunas (*I'm a/an [job].*), mostrados depois de uma resposta não reconhecida.
+  - `examples`: 2 bons exemplos, que somados à resposta modelo dão 3, de situações diferentes.
+  - O build confere que cada exemplo e cada estrutura preenchida com um valor típico (`STRUCTURE_FILL` em `build_week01.py`) casam com um molde e não disparam regra fixa.
 - **O que mudou na verificação 1, em relação à versão verificada antes:** 34 itens ficaram iguais e 66 mudaram:
   - 5 frases novas em português → inglês: W01-005, 006, 013, 019 e 025;
   - 9 frases português → inglês corrigidas;
@@ -71,17 +75,12 @@ Ao retomar, comece por aqui. Ao encerrar uma sessão, atualize este arquivo. As 
 
 ## Próximos passos, em ordem
 
-1. **Estrutura e bons exemplos das 25 perguntas pessoais:**
-   - **Estrutura:** um campo novo por item, mostrado depois de uma resposta não reconhecida.
-   - **Bons exemplos:** 2 ou 3 por pergunta (quantidade estimada pelo Claude). Servem de modelo quando a segunda tentativa também não é reconhecida ([03](03-requisitos-do-app.md#respostas-pessoais-moldes)).
-   - Cada exemplo precisa casar com um molde e passar pelas regras fixas.
-   - Mostrar ao usuário antes de gravar.
-2. **Verificação do que ainda está em `draft`:**
-   - a estrutura e os bons exemplos;
+1. **Verificação do que ainda está em `draft`** (independente, com fontes):
+   - a estrutura e os bons exemplos das 25 perguntas pessoais: correção, naturalidade, nível A1–A2 e se a estrutura ensina a regra do item;
    - a R-WO-FREQ-ADV (frase do *sometimes*);
-   - a R-EXPERIENCE-AS (nova).
-3. **Status da lição 1:** decidir com o usuário o que passa a `reviewed`. As frases, as transformações e as frases-ponte já passaram por duas verificações; os moldes ainda deixam passar os 10 erros da bateria cega.
-4. **Fontes novas** (item 46): escrever o adaptador de transcrição de cada uma e marcar a seleção inicial. Os detalhes estão em `pipeline/candidates-2026-10-25.md`.
+   - a R-EXPERIENCE-AS (nova, com o *with* acrescentado pelo Claude).
+2. **Status da lição 1:** decidir com o usuário o que passa a `reviewed`. As frases, as transformações e as frases-ponte já passaram por duas verificações; os moldes ainda deixam passar os 10 erros da bateria cega.
+3. **Fontes novas** (item 46): escrever o adaptador de transcrição de cada uma e marcar a seleção inicial. Os detalhes estão em `pipeline/candidates-2026-10-25.md`.
 
    | Fonte | Transcrição | Seleção inicial |
    |---|---|---|
@@ -90,12 +89,12 @@ Ao retomar, comece por aqui. Ao encerrar uma sessão, atualize este arquivo. As 
    | Elixir Wizards | tag `podcast:transcript` (.txt) no RSS | ~60 mais recentes com transcrição, ~3,6 GB |
    | The Joy of Why | slug + `-AAAAMMDD` | 30 mais recentes, ~2,3 GB |
 
-5. **Tabela de contrações** com a didática de pronúncia (item 44).
-6. **Lembretes extras** para o usuário decidir (ele pediu sugestões):
+4. **Tabela de contrações** com a didática de pronúncia (item 44).
+5. **Lembretes extras** para o usuário decidir (ele pediu sugestões):
    - revisão diária e auditoria semanal (preparar o pacote para o Claude);
    - backup atrasado ou com falha.
-7. **Dicas de ouro na conversa** (item 48): decidir as salvaguardas propostas em [03](03-requisitos-do-app.md#conversa). São três: cartão ao lado da conversa, biblioteca de dicas revisadas e áudio real do material local (um "YouGlish local") antes da voz sintética.
-8. **Pendentes antigos:** mínimo de material por tema (item 30), importador (item 2), dicionário híbrido, nível CEFR nos itens do conjunto de referência (item 25).
+6. **Dicas de ouro na conversa** (item 48): decidir as salvaguardas propostas em [03](03-requisitos-do-app.md#conversa). São três: cartão ao lado da conversa, biblioteca de dicas revisadas e áudio real do material local (um "YouGlish local") antes da voz sintética.
+7. **Pendentes antigos:** mínimo de material por tema (item 30), importador (item 2), dicionário híbrido, nível CEFR nos itens do conjunto de referência (item 25).
 
 ## Comandos úteis
 
