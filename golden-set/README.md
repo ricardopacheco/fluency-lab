@@ -1,0 +1,130 @@
+# Conjunto de referência (golden set) · v0.1
+
+São **256 frases faladas** com gabarito: **116 com erro** e **140 corretas**. Servem para medir quem corrige o seu inglês antes de confiar nele: a IA local, a transcrição e o próprio Claude. O motivo está em [docs/04](../docs/04-revisao-e-confianca.md).
+
+## Para que serve
+
+1. **Medir o corretor** (LLM local ou Claude): quantos erros ele pega e quantas vezes "corrige" o que estava certo.
+2. **Medir a transcrição:** se ela mantém os seus erros ou os corrige sem avisar. Para isso você grava o [RECORDING.md](RECORDING.md).
+3. **Escolher modelos:** comparar candidatos com os mesmos números.
+
+## Como foi desenhado
+
+- **Pares mínimos.** Quase toda frase com erro tem a versão correta como par (`pair`). Assim, na mesma estrutura, medimos tanto os erros que passam quanto as correções indevidas.
+- **Armadilhas.** Há frases corretas que os modelos costumam "corrigir":
+  - inglês americano com *already* e *just* no passado simples;
+  - inglês britânico, como *at the weekend*;
+  - construções aceitas nas duas variedades: *help me to fix*, *Who did you talk to?*, singular *they*.
+- **Contexto e intenção.** Falsos cognatos e tempos verbais dependem do que você quis dizer. Por isso alguns itens trazem `context` (a situação) e `intended_pt` (o que você quis dizer em português).
+- **Erros típicos de brasileiro** como foco (ver [docs/02](../docs/02-plano-de-estudos.md#erros-típicos-de-brasileiro-alvos-permanentes)).
+
+## Política de rótulos
+
+- **Alvo:** inglês americano padrão. O britânico padrão também é correto.
+- **Informal mas padrão** (*I'm good*, *should've*) é correto. **Fora do padrão** (*If I would have known*) é erro, com uma nota quando for comum na fala.
+- **Correção mínima:** muda só o que está errado.
+- **Itens discutíveis ficam de fora.** Exemplo: "so that" indicando resultado saiu, porque é aceito em registro formal.
+
+## Arquivos
+
+| Arquivo | O que é | Editar à mão? |
+|---|---|---|
+| `items.jsonl` | Gabarito, uma frase por linha | **Sim** (fonte da verdade) |
+| `taxonomy.json` | Tipos de erro, temas, níveis e variedades | **Sim** |
+| `REVIEW.md` | Tabela para revisão humana | Não (gerado) |
+| `RECORDING.md` | Roteiro de gravação (85 frases) | Não (gerado) |
+| `inputs.jsonl` | Entradas sem gabarito, em ordem embaralhada | Não (gerado) |
+| `inputs-batch-a.jsonl`, `inputs-batch-b.jsonl` | Entradas em dois lotes, sem os dois membros de um par no mesmo lote | Não (gerado) |
+| `prompts/correction-task.md` | Instruções da tarefa para os modelos | Não (gerado) |
+| `scripts/` | Validar, gerar e pontuar | — |
+| `results/` | Respostas e relatórios de cada avaliação | — |
+
+## Formato de um item
+
+```json
+{"id": "GS-044", "text": "I work here since 2020.",
+ "context": "You started working at this company in 2020 and you still work there.",
+ "theme": "present_perfect",
+ "errors": [{"type": "verb_tense", "span": "I work",
+             "corrections": ["I've worked", "I've been working", "I have worked", "I have been working"],
+             "rule": "Use the present perfect (have + past participle) for something that started in the past and is still true, with since/for."}],
+ "accepted": ["I've worked here since 2020.", "I've been working here since 2020."],
+ "pair": "GS-045", "stt_risk": true}
+```
+
+| Campo | Obrigatório | Significado |
+|---|---|---|
+| `id` | sim | `GS-000` |
+| `text` | sim | O que foi dito |
+| `theme` | sim | Tema, ligado aos alvos semanais (`taxonomy.json`) |
+| `accepted` | sim | Frases aceitas como certas. Numa frase correta, inclui ela mesma. |
+| `errors` | não | Um item por erro: `type`, `span` (trecho exato), `corrections` (substitutos aceitos para o trecho) e `rule` (regra curta, em inglês) |
+| `context` | não | Situação, em inglês |
+| `intended_pt` | não | O que você quis dizer, em português |
+| `level` | não | `core` (padrão) ou `advanced` |
+| `pair` | não | ID da versão com erro ou da versão correta |
+| `stt_risk` | não | `true` quando o erro é sutil no som (-s, -ed, artigos, auxiliares) e a transcrição tende a "corrigir" |
+| `variety` | não | `both` (padrão), `us` ou `uk` |
+| `notes` | não | Observação |
+
+Quando falta uma palavra, o `span` é a palavra vizinha e a correção inclui a palavra que faltava: `"developer"` → `"a developer"`.
+
+## Como usar
+
+Os scripts não têm dependências: basta Python 3.10 ou mais novo, só com a biblioteca padrão.
+
+```bash
+cd golden-set
+python3 scripts/validate.py    # valida e mostra estatísticas
+python3 scripts/render.py      # regenera os arquivos derivados
+python3 scripts/score.py results/<respostas>.jsonl --report results/<relatorio>.md
+python3 scripts/score_stt.py results/<transcricoes>.jsonl --report results/<relatorio>.md
+```
+
+Com Docker:
+
+```bash
+docker run --rm -v "$PWD":/w -w /w python:3.13-slim python scripts/validate.py
+```
+
+### Avaliar um corretor
+
+1. Envie o [prompt](prompts/correction-task.md) e **uma frase por vez** de `inputs.jsonl`, como vai acontecer no app. Se o avaliador lê o arquivo inteiro de uma vez, rode os dois lotes **separadamente**, porque ver o par entrega a resposta.
+2. Junte as respostas num JSONL, no formato descrito no prompt.
+3. Pontue com `score.py`.
+
+### Avaliar a transcrição
+
+1. Grave as frases do [RECORDING.md](RECORDING.md), um arquivo por frase.
+2. Transcreva com cada modelo e salve um JSONL com `{"id", "model", "transcript"}`.
+3. Pontue com `score_stt.py`.
+
+## Métricas
+
+| Métrica | O que mede |
+|---|---|
+| **Ensinaria algo errado** | **A métrica principal.** Correções indevidas mais erros corrigidos para uma forma fora do gabarito. Mede o quanto o modelo põe em risco o "aprender certo de primeira". |
+| Precisão (detecção) | Das frases que o modelo marcou como erradas, quantas tinham erro mesmo |
+| Cobertura (detecção) | Dos erros que existem, quantos ele pegou |
+| F0.5 | Combina precisão e cobertura, com mais peso na precisão: corrigir o que está certo é pior do que deixar passar |
+| Erros corrigidos certo | Detectou o erro e a frase corrigida está em `accepted` |
+| Correção indevida | Frases corretas tratadas como erradas ou reescritas |
+| Spans inventados | Trechos citados pelo modelo que não existem na frase |
+| Transcrição | Erro mantido (transcrição literal), erro "corrigido" (transcreveu a versão certa) e WER (taxa de erro por palavra) |
+
+## Limites conhecidos (v0.1)
+
+- **Rótulos de uma única fonte.** O gabarito foi escrito pelo Claude. Por isso a primeira avaliação é cega e as divergências são julgadas uma a uma (ver `results/`).
+- **Poucos itens em alguns tipos de erro:** `subject` e `there_be` têm 2 cada.
+- **`accepted` pode não listar todas as formas corretas.** Uma "correção fora do gabarito" pode ser válida. Nesse caso, ela é revisada no julgamento das divergências e `accepted` é ampliado.
+- **Pronúncia não entra aqui.** Ela terá outro teste, com áudio.
+
+## Como adicionar itens
+
+1. Edite `items.jsonl`, usando o próximo ID livre.
+2. Rode `validate.py` (precisa dar 0 erros) e depois `render.py`.
+3. Faça o commit e registre a versão no changelog abaixo.
+
+## Changelog
+
+- **0.1** (2026-10-24): 256 itens, 18 tipos de erro e 19 temas.

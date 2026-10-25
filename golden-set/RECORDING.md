@@ -1,0 +1,95 @@
+# Roteiro de gravação (teste de transcrição)
+
+Gerado por `scripts/render.py`. Não edite à mão.
+
+- Leia **exatamente** o que está escrito, inclusive os erros, com a sua pronúncia normal.
+- Grave um arquivo por frase, com o ID como nome (ex.: `GS-001.wav`).
+- O objetivo é ver se a transcrição mantém o erro ou o "corrige" sem avisar.
+
+Total: 85 frases.
+
+- [ ] **GS-001**: He work from home on Fridays.
+- [ ] **GS-002**: He works from home on Fridays.
+- [ ] **GS-003**: She don't like long meetings.
+- [ ] **GS-004**: She doesn't like long meetings.
+- [ ] **GS-005**: Where you work?
+- [ ] **GS-006**: Where do you work?
+- [ ] **GS-009**: Does she works on weekends?
+- [ ] **GS-010**: Does she work on weekends?
+- [ ] **GS-011**: I am agree with you.
+- [ ] **GS-012**: I agree with you.
+- [ ] **GS-016**: People is very friendly here.
+- [ ] **GS-017**: People are very friendly here.
+- [ ] **GS-020**: My sister live in Canada.
+- [ ] **GS-021**: My sister lives in Canada.
+- [ ] **GS-024**: I didn't went to the meeting.
+- [ ] **GS-025**: I didn't go to the meeting.
+- [ ] **GS-026**: Did you saw my email?
+- [ ] **GS-027**: Did you see my email?
+- [ ] **GS-028**: I didn't understood the question.
+- [ ] **GS-029**: I didn't understand the question.
+- [ ] **GS-030**: We finish the project last month.
+- [ ] **GS-031**: We finished the project last month.
+- [ ] **GS-032**: I have finished it yesterday.
+- [ ] **GS-033**: I finished it yesterday.
+- [ ] **GS-036**: I losed my keys.
+- [ ] **GS-037**: I lost my keys.
+- [ ] **GS-040**: She buyed a new laptop.
+- [ ] **GS-041**: She bought a new laptop.
+- [ ] **GS-042**: Where you went last weekend?
+- [ ] **GS-043**: Where did you go last weekend?
+- [ ] **GS-044**: I work here since 2020.
+- [ ] **GS-045**: I've worked here since 2020.
+- [ ] **GS-066**: I will to call the client tomorrow.
+- [ ] **GS-067**: I'll call the client tomorrow.
+- [ ] **GS-070**: Next week I going to start a new project.
+- [ ] **GS-071**: Next week I'm going to start a new project.
+- [ ] **GS-074**: We have a meeting in Monday.
+- [ ] **GS-075**: We have a meeting on Monday.
+- [ ] **GS-076**: I was born in March 3rd.
+- [ ] **GS-077**: I was born on March 3rd.
+- [ ] **GS-078**: I'll see you in 3 p.m.
+- [ ] **GS-079**: I'll see you at 3 p.m.
+- [ ] **GS-082**: I go to home after work.
+- [ ] **GS-083**: I go home after work.
+- [ ] **GS-084**: It depends of the client.
+- [ ] **GS-085**: It depends on the client.
+- [ ] **GS-090**: I'm very interested on AI.
+- [ ] **GS-091**: I'm very interested in AI.
+- [ ] **GS-092**: I need to wait the bus.
+- [ ] **GS-093**: I need to wait for the bus.
+- [ ] **GS-114**: I'm used to work late.
+- [ ] **GS-115**: I'm used to working late.
+- [ ] **GS-117**: Let me to explain.
+- [ ] **GS-118**: Let me explain.
+- [ ] **GS-121**: He can speaks three languages.
+- [ ] **GS-122**: He can speak three languages.
+- [ ] **GS-123**: I must to finish this today.
+- [ ] **GS-124**: I have to finish this today.
+- [ ] **GS-125**: Can you to send me the link?
+- [ ] **GS-126**: Can you send me the link?
+- [ ] **GS-127**: You should to rest more.
+- [ ] **GS-128**: You should rest more.
+- [ ] **GS-142**: I'll wait you here until you finish.
+- [ ] **GS-143**: I'll wait for you here until you finish.
+- [ ] **GS-144**: Is raining a lot today.
+- [ ] **GS-145**: It's raining a lot today.
+- [ ] **GS-146**: Is very hot in Rio.
+- [ ] **GS-147**: It's very hot in Rio.
+- [ ] **GS-159**: I'm developer.
+- [ ] **GS-160**: I'm a developer.
+- [ ] **GS-161**: The life is short.
+- [ ] **GS-162**: Life is short.
+- [ ] **GS-163**: She is an engineer at the Google.
+- [ ] **GS-164**: She is an engineer at Google.
+- [ ] **GS-165**: He is a honest person.
+- [ ] **GS-166**: He is an honest person.
+- [ ] **GS-168**: When I was child, I played soccer every day.
+- [ ] **GS-169**: When I was a child, I played soccer every day.
+- [ ] **GS-172**: He gave me some good advices.
+- [ ] **GS-173**: He gave me some good advice.
+- [ ] **GS-174**: I have two childrens.
+- [ ] **GS-175**: I have two children.
+- [ ] **GS-177**: We need more evidences.
+- [ ] **GS-254**: I used to working at night.
+- [ ] **GS-255**: I used to work at night.
