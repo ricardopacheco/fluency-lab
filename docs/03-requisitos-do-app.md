@@ -185,6 +185,8 @@ Visões:
 ## Conteúdo
 
 - Fontes reais primeiro. Uma frase gerada por IA leva a marca `ai_generated` e só é usada quando não houver frase real.
+- **Todo item tem um nível CEFR** (A1–C2), definido pelo vocabulário e pela estrutura gramatical. O app escolhe o conteúdo pelo nível atual (80%) e pelo seguinte (20%).
+- **Formatura:** quando a conversa com a IA atingir o nível excelente (meta C1–C2), o app sugere passar a conversar com nativos, fora do projeto.
 - Nada entra nos drills sem o status "revisado".
 - Importar novos dados precisa ser fácil. O formato está em [07](07-pontos-em-aberto.md).
 - Cada item guarda sua fonte e sua licença.

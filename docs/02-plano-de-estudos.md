@@ -19,6 +19,20 @@ O que a pesquisa sustenta:
 - **Pronúncia por inteligibilidade:** primeiro o que mais atrapalha a compreensão (tonicidade, ritmo, terminações com função gramatical, formas fracas, entoação de perguntas), depois os pares de vogais, e o *th* por último, porque pesa pouco na compreensão (Munro & Derwing 2006; Derwing, Munro & Wiebe 1998).
 - **Frases-ponte (chunks)** decoradas ajudam a começar a falar e a ganhar tempo, o que é essencial em entrevista. *Let me think about that for a second* é um exemplo. Planejar por 1 min antes do monólogo melhora o que é dito (Foster & Skehan 1996).
 
+## A escala CEFR como base
+
+- **Meta final:** fala entre C1 e C2 ([01](01-perfil-e-objetivos.md#objetivos)).
+- **Conteúdo marcado por nível.** O vocabulário segue CEFR-J (A1–B2) e Octanove (C1–C2); a gramática segue o English Grammar Profile e o CEFR-J Grammar Profile ([06](06-fontes-de-conteudo.md)).
+- **80/20 por nível:** 80% do conteúdo no nível atual e 20% no nível seguinte. O nível sobe quando os padrões do nível atual atingem domínio.
+- **Dois níveis de domínio:**
+  - **Por padrão:** primeiro acertar (≥95%), depois ganhar velocidade, depois a pronúncia ([03](03-requisitos-do-app.md#domínio-em-estágios)).
+  - **Por nível CEFR:** a maior parte dos padrões do nível dominada, mais a avaliação mensal compatível com os descritores do nível.
+- **Avaliação mensal com os descritores da CEFR.** O [*Companion Volume*](https://www.coe.int/en/web/common-european-framework-reference-languages) (Conselho da Europa, gratuito) descreve a produção e a interação oral em cada nível. Ele serve para:
+  - a sua autoavaliação;
+  - a auditoria do Claude sobre as transcrições.
+
+  O Claude só lê texto. Por isso a nota dele vem junto com as métricas locais de velocidade, pausas e pronúncia, nunca sozinha.
+
 ## Orçamento diário (3h)
 
 | Bloco | Tempo | O quê |

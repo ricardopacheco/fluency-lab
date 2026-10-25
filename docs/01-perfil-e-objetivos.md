@@ -13,6 +13,8 @@
 - **Foco principal: entrevistas e conversas**, da área de tecnologia ou não.
 - Também importam: o dia a dia, consumir conteúdo sem legenda e, eventualmente, morar fora.
 - Sem prazo fixo. O progresso é medido **toda semana**.
+- **Meta final ("perto da perfeição"): entre C1 e C2 na escala CEFR**, na fala. A CEFR é a base do projeto, inclusive para escolher materiais.
+- **Formatura:** quando a conversa com a IA chegar a um nível excelente, o app sugere passar a conversar com nativos, por professores ou apps gratuitos, fora deste projeto.
 
 ## Onde trava (em ordem de prioridade)
 
