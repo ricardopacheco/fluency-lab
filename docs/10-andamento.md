@@ -68,6 +68,21 @@ Ao retomar, comece por aqui. Ao encerrar uma sessão, atualize este arquivo. As 
 - **No TED:** o feed também traz episódios de outros podcasts da TED (Audio Collective) sem transcrição. Agora eles aparecem como "sem transcrição" e não podem ser selecionados.
 - **Não rode dois `fetch` ao mesmo tempo.** O manifesto agora é relido antes de cada gravação, e o `fetch` registra arquivos que já estavam completos no disco, mas é melhor evitar.
 - As transcrições da BBC não são palavra por palavra (aviso da própria BBC). Isso importa para shadowing e para o alinhamento com o áudio.
+- **Fontes novas** (item 46): os adaptadores estão prontos e a seleção inicial está marcada, mas nada foi baixado ainda.
+
+  | Fonte (`id`) | Como acha a transcrição | Com transcrição | Marcados |
+  |---|---|---|---|
+  | Signals and Threads (`signals_threads`) | link para signalsandthreads.com na descrição; sem ele, o título como slug, conferido no site | 31 de 33 (os 2 que faltam são trailers) | todos os 31, 2,1 GB |
+  | Short Wave (`short_wave`) | `npr.org/transcripts/<id>`, com o id tirado do link; respeita o `robots.txt` da NPR | 1.576 de 1.580 | os 100 mais recentes, 1,2 GB |
+  | Elixir Wizards (`elixir_wizards`) | tag `podcast:transcript`; grava `transcript.txt` | 173 de 209 | os 60 mais recentes, 4,3 GB |
+  | The Joy of Why (`joy_of_why`) | link do feed nos episódios antigos; nos outros, o post da tag "The Joy of Why" na API do WordPress da Quanta com o mesmo título (ou quase igual, na mesma data) | 73 de 77 | os 30 mais recentes, 3,2 GB |
+
+  - Uma transcrição de amostra de cada fonte foi conferida: texto completo, com os falantes.
+  - A Elixir Wizards muda o formato da transcrição entre temporadas: são três formatos (nota em `feeds.json`).
+  - **Propaganda no Short Wave:** o áudio do link do feed vem com uns 2,4 min de propaganda inserida na hora do download (705 s, contra 560 s do episódio), e ela não está na transcrição.
+    - **Decisão do usuário (2026-10-25):** usar o endereço direto do arquivo (`audio_host` em `feeds.json`), que vem sem propaganda e igual à transcrição.
+    - 6 episódios de 2023 ficam no endereço de rastreio, porque estão em outro servidor da NPR; nenhum deles está marcado.
+  - Nas outras três fontes, o tamanho servido bate com o do feed.
 
 **Lembretes:** `reminders/fluency-lab.ics`, gerado por `reminders/make_ics.py`, para importar no calendário do celular.
 
@@ -75,19 +90,12 @@ Ao retomar, comece por aqui. Ao encerrar uma sessão, atualize este arquivo. As 
 
 ## Próximos passos, em ordem
 
-1. **Verificação do que ainda está em `draft`** (independente, com fontes):
+1. **Verificação do que ainda está em `draft`** (independente, com fontes; disparada em 2026-10-25, o relatório vai para `content/packs/week-01/verification-3.md`; depois, trazer as correções para o usuário decidir):
    - a estrutura e os bons exemplos das 25 perguntas pessoais: correção, naturalidade, nível A1–A2 e se a estrutura ensina a regra do item;
    - a R-WO-FREQ-ADV (frase do *sometimes*);
    - a R-EXPERIENCE-AS (nova, com o *with* acrescentado pelo Claude).
 2. **Status da lição 1:** decidir com o usuário o que passa a `reviewed`. As frases, as transformações e as frases-ponte já passaram por duas verificações; os moldes ainda deixam passar os 10 erros da bateria cega.
-3. **Fontes novas** (item 46): escrever o adaptador de transcrição de cada uma e marcar a seleção inicial. Os detalhes estão em `pipeline/candidates-2026-10-25.md`.
-
-   | Fonte | Transcrição | Seleção inicial |
-   |---|---|---|
-   | Signals and Threads | slug do título, ou link na descrição do RSS | 29 episódios, ~1,9 GB |
-   | Short Wave | `npr.org/transcripts/<id>`, com o id tirado do link | 100 mais recentes, ~1,2 GB |
-   | Elixir Wizards | tag `podcast:transcript` (.txt) no RSS | ~60 mais recentes com transcrição, ~3,6 GB |
-   | The Joy of Why | slug + `-AAAAMMDD` | 30 mais recentes, ~2,3 GB |
+3. **Baixar a seleção das fontes novas** (221 episódios, 10,8 GB; a estimativa anterior era ~9 GB). O download começou em 2026-10-25 com `python3 pipeline/catalog.py fetch --only signals_threads short_wave elixir_wizards joy_of_why`, que retoma de onde parou se for interrompido. No fim, conferir as falhas e o manifesto.
 
 4. **Tabela de contrações** com a didática de pronúncia (item 44).
 5. **Lembretes extras** para o usuário decidir (ele pediu sugestões):

@@ -1,0 +1,83 @@
+# The Joy of Why (Quanta Magazine)
+
+Licença: © Quanta Magazine / Simons Foundation: uso pessoal. Marque `[x]` no que quer baixar e rode `python3 pipeline/catalog.py fetch`.
+
+Total: 77 · marcados: 30 (3.2 GB) · já baixados: 0
+
+- [x] `20261015-5a3d3046` 2026-10-15 · How Do Fungi Keep the Planet Healthy? · 136 MB · com transcrição
+- [x] `20261001-280639a4` 2026-10-01 · What Does the Fourth Dimension Actually Look Like? · 128 MB · com transcrição
+- [x] `20260917-b87575aa` 2026-09-17 · Where Does the Quantum World End and Ours Begin? · 114 MB · com transcrição
+- [x] `20260903-8922ba7f` 2026-09-03 · Live from ICM 2026: What Is Math For in the Age of AI? · 128 MB · com transcrição
+- [x] `20260820-3fd29779` 2026-08-20 · Are We Thinking Correctly about AI Intelligence? · 125 MB · com transcrição
+- [x] `20260806-549b3561` 2026-08-06 · How Does Touch Lead To Pain Or Pleasure? · 133 MB · com transcrição
+- [x] `20260723-fbc942e7` 2026-07-23 · How Fast Is the Universe Really Expanding? · 155 MB · com transcrição
+- [x] `20260709-29564ffc` 2026-07-09 · Will We Ever Find Alien Civilizations? · 129 MB · com transcrição
+- [x] `20260625-5be9e749` 2026-06-25 · What Is the Positive Grassmannian and Why Does It Show Up Everywhere? · 124 MB · com transcrição
+- [x] `20260611-4c2244e7` 2026-06-11 · What’s the Future of Gene Editing? · 123 MB · com transcrição
+- [x] `20260604-d790595f` 2026-06-04 · More Conversations, Complex Questions, and Bold Ideas in Season Five of ‘The Joy of Why’ · 3 MB · com transcrição
+- [x] `20250821-a94a11ba` 2025-08-21 · Do Beautiful Birds Have an Evolutionary Advantage? · 111 MB · com transcrição
+- [x] `20250807-c6e0c3af` 2025-08-07 · How Can Math Protect Our Data? · 95 MB · com transcrição
+- [x] `20250724-eec0d441` 2025-07-24 · Why Did The Universe Begin? · 125 MB · com transcrição
+- [x] `20250710-c74f6d5b` 2025-07-10 · How Can Regional Models Advance Climate Science? · 108 MB · com transcrição
+- [x] `20250626-23e02f9b` 2025-06-26 · How Does Graph Theory Shape Our World? · 82 MB · com transcrição
+- [x] `20250612-bb280bfd` 2025-06-12 · Does Form Really Shape Function? · 114 MB · com transcrição
+- [x] `20250529-d301cb6d` 2025-05-29 · Will We Ever Prove String Theory? · 117 MB · com transcrição
+- [x] `20250515-adf49770` 2025-05-15 · How Did Geometry Create Modern Physics? · 111 MB · com transcrição
+- [x] `20250501-a7e96a9d` 2025-05-01 · Will AI Ever Understand Language Like Humans? · 100 MB · com transcrição
+- [x] `20250417-43628e56` 2025-04-17 · Can Quantum Gravity Be Created in the Lab? · 102 MB · com transcrição
+- [x] `20250403-37905c4f` 2025-04-03 · What Is the True Promise of Quantum Computing? · 93 MB · com transcrição
+- [x] `20250320-ab8865e0` 2025-03-20 · How Did Multicellular Life Evolve? · 111 MB · com transcrição
+- [ ] `20250313-3a59def7` 2025-03-13 · S4 Preview: More Big Questions and No Sasquatches · 43 MB · sem transcrição
+- [x] `20241219-cf6aefd8` 2024-12-19 · How Will We Know We’re Not Alone? · 91 MB · com transcrição
+- [x] `20241205-9741b9ae` 2024-12-05 · How Is Cell Death Essential to Life? · 94 MB · com transcrição
+- [x] `20241121-bf2eb1dd` 2024-11-21 · What Can Birdsong Teach Us About Human Language? · 101 MB · com transcrição
+- [x] `20241107-52f21c89` 2024-11-07 · How Is AI Changing the Science of Prediction? · 89 MB · com transcrição
+- [x] `20241024-a52ca020` 2024-10-24 · Why Is It So Hard to Define a Species? · 73 MB · com transcrição
+- [x] `20241010-22013220` 2024-10-10 · How Can Math Help Beat Cancer? · 103 MB · com transcrição
+- [x] `20240926-97acae6e` 2024-09-26 · What Can Cave Life Tell Us About Alien Ecosystems? · 107 MB · com transcrição
+- [ ] `20240919-d9fc7d16` 2024-09-19 · From Sidedoor — Cosmic Journey I: "Stellar Buffoonery" · 50 MB · sem transcrição
+- [ ] `20240912-c3d79805` 2024-09-12 · Can Thermodynamics Go Quantum? · 103 MB · com transcrição
+- [ ] `20240829-19859284` 2024-08-29 · Do We Need a New Theory of Gravity? · 102 MB · com transcrição
+- [ ] `20240815-3684089d` 2024-08-15 · Are Robots About to Level Up? · 92 MB · com transcrição
+- [ ] `20240801-7e8b4062` 2024-08-01 · How Does Math Keep Our Secrets? · 89 MB · com transcrição
+- [ ] `20240718-b477221b` 2024-07-18 · Will AI Ever Have Common Sense? · 106 MB · com transcrição
+- [ ] `20240703-ecb0f2d8` 2024-07-03 · What Can Tiling Patterns Teach Us? · 95 MB · com transcrição
+- [ ] `20240620-54ba7b74` 2024-06-20 · How Is Science Even Possible? · 86 MB · com transcrição
+- [ ] `20240606-763306d0` 2024-06-06 · Can Psychedelics Improve Mental Health? · 96 MB · com transcrição
+- [ ] `20240523-96caf10b` 2024-05-23 · What Happens in the Brain to Cause Depression? · 80 MB · com transcrição
+- [ ] `20240509-13327f90` 2024-05-09 · Will Better Superconductors Transform the World? · 70 MB · com transcrição
+- [ ] `20240425-f8c73e32` 2024-04-25 · What Does Milk Do for Babies? · 83 MB · com transcrição
+- [ ] `20240411-4dc081e6` 2024-04-11 · Can Information Escape a Black Hole? · 70 MB · com transcrição
+- [ ] `20240328-fe6f689a` 2024-03-28 · How Is Flocking Like Computing? · 95 MB · com transcrição
+- [ ] `20240314-319b2d7a` 2024-03-14 · What Is Quantum Teleportation? · 72 MB · com transcrição
+- [ ] `20240229-904a9355` 2024-02-29 · What Is the Nature of Time? · 74 MB · com transcrição
+- [ ] `20240215-b0324caa` 2024-02-15 · How Did Altruism Evolve? · 82 MB · com transcrição
+- [ ] `20240201-4cebb351` 2024-02-01 · What Makes for ‘Good’ Math? · 86 MB · com transcrição
+- [ ] `20240125-0e20b26b` 2024-01-25 · S4 Preview: More Big Questions and No Sasquatches · 43 MB · sem transcrição
+- [ ] `20240125-6ca218b4` 2024-01-25 · Trailer: The Joy of Why Season 3 · 5 MB · sem transcrição
+- [ ] `20230726-fdda0f73` 2023-07-26 · Does Nothingness Exist? · 65 MB · com transcrição
+- [ ] `20230712-f0073a63` 2023-07-12 · Can Math and Physics Save an Arrhythmic Heart? · 33 MB · com transcrição
+- [ ] `20230628-2ac46064` 2023-06-28 · What Can Jellyfish Teach Us About Fluid Dynamics? · 26 MB · com transcrição
+- [ ] `20230614-9a898a36` 2023-06-14 · What Causes Giant Rogue Waves? · 58 MB · com transcrição
+- [ ] `20230531-5d83d83c` 2023-05-31 · What Is the Nature of Consciousness? · 75 MB · com transcrição
+- [ ] `20230517-4da8b5ef` 2023-05-17 · Are There Reasons to Believe in a Multiverse? · 35 MB · com transcrição
+- [ ] `20230504-1ff35445` 2023-05-04 · Is Perpetual Motion Possible at the Quantum Level? · 22 MB · com transcrição
+- [ ] `20230419-4e7dcddc` 2023-04-19 · How Can Some Infinities Be Bigger Than Others? · 28 MB · com transcrição
+- [ ] `20230405-dc2b6926` 2023-04-05 · What Has the Pandemic Taught Us About Vaccines? · 26 MB · com transcrição
+- [ ] `20230322-77a34c2d` 2023-03-22 · Is There Math Beyond the Equal Sign? · 30 MB · com transcrição
+- [ ] `20230308-09ff9be1` 2023-03-08 · Can We Program Our Cells? · 27 MB · com transcrição
+- [ ] `20230222-e2949930` 2023-02-22 · How Will the Universe End? · 63 MB · com transcrição
+- [ ] `20230209-d6ac37c1` 2023-02-09 · The Joy of Asking About Infinity, Jellyfish and the End of the Universe · 6 MB · com transcrição
+- [ ] `20220824-8bfe1d3b` 2022-08-24 · Why and How Do We Dream? · 65 MB · com transcrição
+- [ ] `20220810-a2ec0a9e` 2022-08-10 · What Is Quantum Field Theory and Why Is It Incomplete? · 61 MB · com transcrição
+- [ ] `20220727-707aa3fd` 2022-07-27 · Why Do We Get Old, and Can Aging Be Reversed? · 23 MB · com transcrição
+- [ ] `20220713-b885d90d` 2022-07-13 · How Do Mathematicians Know Their Proofs Are Correct? · 17 MB · com transcrição
+- [ ] `20220629-942a7a29` 2022-06-29 · Can Computers Be Mathematicians? · 20 MB · com transcrição
+- [ ] `20220615-8a99b2b6` 2022-06-15 · What Is Life? · 25 MB · com transcrição
+- [ ] `20220601-1d2a1a7d` 2022-06-01 · How Could Life Evolve From Cyanide? · 24 MB · com transcrição
+- [ ] `20220518-bca52ac5` 2022-05-18 · Will the James Webb Space Telescope Reveal Another Earth? · 72 MB · com transcrição
+- [ ] `20220504-1e7d609e` 2022-05-04 · Where Do Space, Time and Gravity Come From? · 61 MB · com transcrição
+- [ ] `20220420-bd1bd237` 2022-04-20 · Why Is Inflammation a Dangerous Necessity? · 58 MB · com transcrição
+- [ ] `20220406-2050486a` 2022-04-06 · Untangling Why Knots Are Important · 47 MB · com transcrição
+- [ ] `20220323-1ed90ab7` 2022-03-23 · Why Do We Die Without Sleep? · 63 MB · com transcrição
+- [ ] `20220317-76d1baeb` 2022-03-17 · Trailer: The Joy of Why · 7 MB · com transcrição

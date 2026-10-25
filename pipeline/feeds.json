@@ -13,6 +13,19 @@
     {"id": "jsparty", "name": "JS Party (Changelog)", "rss": "https://changelog.com/jsparty/feed", "transcript": "changelog_repo", "show_dir": "jsparty", "license": "CC BY-SA 4.0"},
     {"id": "practicalai", "name": "Practical AI (Changelog)", "rss": "https://changelog.com/practicalai/feed", "transcript": "changelog_repo", "show_dir": "practicalai", "license": "CC BY-SA 4.0"},
     {"id": "shipit", "name": "Ship It (Changelog)", "rss": "https://changelog.com/shipit/feed", "transcript": "changelog_repo", "show_dir": "shipit", "license": "CC BY-SA 4.0"},
-    {"id": "corecursive", "name": "CoRecursive", "rss": "https://corecursive.com/feed", "transcript": "item_link", "license": "Todos os direitos reservados: uso pessoal"}
+    {"id": "corecursive", "name": "CoRecursive", "rss": "https://corecursive.com/feed", "transcript": "item_link", "license": "Todos os direitos reservados: uso pessoal"},
+    {"id": "signals_threads", "name": "Signals and Threads (Jane Street)", "rss": "https://feeds.simplecast.com/L9810DOa",
+     "transcript": "site_page", "site": "https://signalsandthreads.com/", "license": "© Jane Street: uso pessoal",
+     "caveat": "Muito jargão de finanças e OCaml."},
+    {"id": "short_wave", "name": "Short Wave (NPR)", "rss": "https://feeds.npr.org/510351/podcast.xml",
+     "transcript": "npr_transcript", "license": "NPR: For Personal Use Only", "audio_host": "npr.simplecastaudio.com",
+     "caveat": "O robots.txt da NPR bloqueia algumas transcrições; elas ficam como \"sem transcrição\". O áudio vem direto de npr.simplecastaudio.com (decisão do usuário): o link do feed passa por redirecionamentos que inserem uns 2,4 min de propaganda fora da transcrição."},
+    {"id": "elixir_wizards", "name": "Elixir Wizards (SmartLogic)", "rss": "https://feeds.fireside.fm/smartlogic/rss",
+     "transcript": "podcast_tag", "license": "© SmartLogic: uso pessoal",
+     "caveat": "Transcrição em texto puro, com formato que muda entre temporadas: 'Justus Eapen: ...' (2019, sem timestamps), '[00:00:07] SUNDIM: ...' (2022) e 'Charles (00:32)' com a fala na linha seguinte (2026)."},
+    {"id": "joy_of_why", "name": "The Joy of Why (Quanta Magazine)", "rss": "https://joy.quantamagazine.org/",
+     "transcript": "quanta_tag", "posts_api": "https://www.quantamagazine.org/wp-json/wp/v2/posts?tags=24435&per_page=100&_fields=link,title,date",
+     "license": "© Quanta Magazine / Simons Foundation: uso pessoal",
+     "caveat": "O link do feed vai para o player da PRX; a transcrição está no post da Quanta com o mesmo título."}
   ]
 }
