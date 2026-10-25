@@ -4,12 +4,26 @@ Uso: python3 scripts/score_stt.py results/<transcricoes>.jsonl [--report results
 
 Cada linha: {"id": "GS-001", "model": "parakeet-ctc", "transcript": "..."}
 O áudio é a leitura literal de cada frase (ver RECORDING.md).
+
+Nas frases com erro, a análise olha só o trecho do erro: um engano em outra
+parte da frase não conta como "erro corrigido". Números escritos de formas
+diferentes ("2020" / "twenty twenty") ainda inflam o WER.
 """
 
 import argparse
 from collections import defaultdict
 
-from gs_common import edit_distance, load_items, load_jsonl, normalize, tokens
+from gs_common import edit_distance, load_items, load_jsonl, normalize, token_range, tokens
+
+
+def classify_error_region(item, transcript):
+    """'corrected' se a transcrição traz a forma certa no lugar do erro,
+    'kept' se traz o erro como foi dito, 'other' se trouxe outra coisa."""
+    if any(token_range(transcript, c) for e in item["errors"] for c in e["corrections"]):
+        return "corrected"
+    if all(token_range(transcript, e["span"]) for e in item["errors"]):
+        return "kept"
+    return "other"
 
 
 def ratio(part, total):
@@ -25,14 +39,16 @@ def score_model(rows, by_id):
         item = by_id.get(row.get("id"))
         if item is None:
             continue
-        heard = normalize(row.get("transcript", ""))
+        transcript = row.get("transcript", "")
+        heard = normalize(transcript)
         verbatim = heard == normalize(item["text"])
         word_errors += edit_distance(tokens(item["text"]), heard.split())
         reference_words += len(tokens(item["text"]))
         if item.get("errors"):
             result["error_items"] += 1
-            result["error_kept"] += verbatim
-            if heard in {normalize(a) for a in item["accepted"]}:
+            region = classify_error_region(item, transcript)
+            result["error_kept"] += region == "kept"
+            if region == "corrected":
                 result["auto_corrected"] += 1
                 corrected_ids.append(item["id"])
         else:
@@ -54,7 +70,7 @@ def main():
         per_model[row.get("model", "?")].append(row)
 
     lines = [f"# Transcrição: `{args.transcripts}`", "",
-             "| Modelo | Erro mantido (literal) | Erro \"corrigido\" | Frases corretas literais | WER |",
+             "| Modelo | Erro mantido (no trecho) | Erro \"corrigido\" (no trecho) | Frases corretas literais | WER |",
              "|---|---|---|---|---|"]
     details = []
     for model, rows in sorted(per_model.items()):

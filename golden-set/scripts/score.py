@@ -21,6 +21,21 @@ def f_beta(precision, recall, beta=0.5):
     return (1 + b2) * precision * recall / (b2 * precision + recall) if precision + recall else 0.0
 
 
+def wilson(part, total, z=1.96):
+    """Intervalo de confiança de 95% (Wilson) para uma proporção."""
+    if not total:
+        return (0.0, 0.0)
+    p = part / total
+    center = (p + z * z / (2 * total)) / (1 + z * z / total)
+    margin = z * ((p * (1 - p) / total + z * z / (4 * total * total)) ** 0.5) / (1 + z * z / total)
+    return (center - margin, center + margin)
+
+
+def fmt(part, total):
+    low, high = wilson(part, total)
+    return f"{part}/{total} ({ratio(part, total):.1%}; IC95% {low:.0%}–{high:.0%})"
+
+
 def overlaps(a, b):
     return a is not None and b is not None and a[0] < b[1] and b[0] < a[1]
 
@@ -64,15 +79,16 @@ def score(items, predictions):
                     stats["good_fix"] += 1
                 else:
                     cases["wrong_fix"].append((item, pred))
+            success = pred_error and fixed
             for gold in item["errors"]:
                 gold_range = token_range(item["text"], gold["span"])
                 matches = [e for e, r in zip(pred_errors, pred_ranges) if overlaps(gold_range, r)]
                 per_type[gold["type"]]["total"] += 1
+                per_type[gold["type"]]["fixed"] += success
                 if matches:
                     per_type[gold["type"]]["found"] += 1
                     if any(m.get("type") == gold["type"] for m in matches):
                         per_type[gold["type"]]["same_type"] += 1
-            success = pred_error and fixed
         else:
             stats["gold_ok"] += 1
             # Reescrever uma frase correta também conta como correção indevida.
@@ -97,23 +113,30 @@ def summary(stats):
     unsafe = stats["fp"] + (stats["tp"] - stats["good_fix"])
     return [
         ("Itens pontuados", f"{stats['scored']} (faltando: {stats['missing']}, disputados fora: {stats['disputed']})"),
-        ("Precisão (detecção)", f"{precision:.1%}"),
-        ("Cobertura (detecção)", f"{recall:.1%}"),
+        ("Ensinaria algo errado", fmt(unsafe, stats["scored"])),
+        ("Deixaria passar um erro", fmt(stats["fn"], stats["gold_error"])),
+        ("Erros corrigidos certo", fmt(stats["good_fix"], stats["gold_error"])),
+        ("Correção indevida (frases corretas)", fmt(stats["fp"], stats["gold_ok"])),
+        ("Precisão (detecção)", fmt(stats["tp"], stats["tp"] + stats["fp"])),
+        ("Cobertura (detecção)", fmt(stats["tp"], stats["tp"] + stats["fn"])),
         ("F0.5 (detecção)", f"{f_beta(precision, recall):.3f}"),
-        ("Erros corrigidos certo", f"{stats['good_fix']}/{stats['gold_error']} ({ratio(stats['good_fix'], stats['gold_error']):.1%})"),
-        ("Correção indevida (frases corretas)", f"{stats['fp']}/{stats['gold_ok']} ({ratio(stats['fp'], stats['gold_ok']):.1%})"),
-        ("Ensinaria algo errado", f"{unsafe}/{stats['scored']} ({ratio(unsafe, stats['scored']):.1%})"),
-        ("Spans inventados", f"{stats['invalid_spans']}/{stats['pred_spans']} ({ratio(stats['invalid_spans'], stats['pred_spans']):.1%})"),
+        ("Spans inventados", fmt(stats["invalid_spans"], stats["pred_spans"])),
     ]
 
 
 def render_report(source, stats, per_type, per_theme, cases):
     lines = [f"# Pontuação: `{source}`", "", "| Métrica | Valor |", "|---|---|"]
     lines += [f"| {name} | {value} |" for name, value in summary(stats)]
-    lines += ["", "**Ensinaria algo errado** = correções indevidas + erros corrigidos para uma frase que não está no gabarito.", "",
-              "## Por tipo de erro", "", "| Tipo | Erros | Achados | Tipo certo |", "|---|---|---|---|"]
-    for name, c in sorted(per_type.items(), key=lambda kv: ratio(kv[1]["found"], kv[1]["total"])):
-        lines.append(f"| {name} | {c['total']} | {ratio(c['found'], c['total']):.0%} | {ratio(c['same_type'], c['total']):.0%} |")
+    lines += ["",
+              "- **Ensinaria algo errado** = correções indevidas + erros corrigidos para uma frase que não está no gabarito.",
+              "- **Deixaria passar um erro** = frases erradas tratadas como corretas, o que confirma o erro para quem está aprendendo.",
+              "- Com ~140 erros, uma diferença de poucos pontos entre duas versões costuma ser ruído: olhe os intervalos.", "",
+              "## Por tipo de erro", "",
+              "| Tipo | Erros | Corrigido certo (item) | Trecho achado | Tipo certo |", "|---|---|---|---|---|"]
+    for name, c in sorted(per_type.items(), key=lambda kv: ratio(kv[1]["fixed"], kv[1]["total"])):
+        lines.append(f"| {name} | {c['total']} | {ratio(c['fixed'], c['total']):.0%} "
+                     f"| {ratio(c['found'], c['total']):.0%} | {ratio(c['same_type'], c['total']):.0%} |")
+    lines += ["", "\"Trecho achado\" depende de o modelo citar o trecho certo; \"Corrigido certo\" mede o item inteiro."]
     lines += ["", "## Por tema e nível (itens resolvidos certo)", "", "| Tema | Itens | Certos |", "|---|---|---|"]
     for name, c in sorted(per_theme.items(), key=lambda kv: ratio(kv[1]["ok"], kv[1]["total"])):
         lines.append(f"| {name} | {c['total']} | {ratio(c['ok'], c['total']):.0%} |")
