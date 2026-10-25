@@ -22,7 +22,7 @@
 | 18 | Quando a pronúncia entra no critério de domínio | **Decidido:** terminações (-s, -ed, contrações) desde o início; o resto em paralelo, como critério no estágio 3 |
 | 19 | Regras pré-traduzidas, regras fixas sem IA, autocorreção | **Decidido:** as duas regras foram aceitas; autocorreção gera um lembrete breve e um pedido para repetir |
 | 20 | Critério para aprovar um modelo local | Proposta: ensinaria algo errado ≤ 2% **e** deixaria passar ≤ 15%. Decidir quando chegarmos à IA. |
-| 21 | Quanto vale, na média do dia, a tentativa em que houve autocorreção | Proposta: 50, igual a acertar depois da dica. A repetição pedida em seguida conta normalmente. |
+| 21 | Quanto vale, na média do dia, a tentativa em que houve autocorreção | **Decidido: 50**, igual a acertar depois da dica. A repetição pedida em seguida conta normalmente. |
 | 22 | Pacote econômico da revisão diária | **Decidido:** revisão diária pelo Claude Code, sem API por padrão, só com o que precisa de revisão ([04](04-revisao-e-confianca.md#pacote-econômico)) |
 | 23 | O que é "perto da perfeição" | **Decidido:** fala entre C1 e C2 na CEFR, que vira a base do projeto e da escolha de materiais. Ao chegar lá, o app sugere conversar com nativos, fora do projeto. |
 | 24 | Como estimar o nível CEFR da fala localmente | Proposta: descritores do *Companion Volume* + métricas locais + auditoria do Claude sobre as transcrições ([02](02-plano-de-estudos.md#a-escala-cefr-como-base)) |
