@@ -56,6 +56,13 @@ Cada achado foi julgado antes de entrar no gabarito. Os achados vieram de três 
 | *The trip was very funny* → *very fun* | Trocada por *The party was funny* → *fun* | Alguns guias contestam *very fun* |
 | Adicionar *It has been…* ao `accepted` do GS-050 | Resolvida no normalizador | Corrige a causa, não só o sintoma |
 
+## v0.2.1: depois das avaliações cegas da v0.2
+
+| Item | Achado | Origem | Decisão |
+|---|---|---|---|
+| GS-257/258 ("Yes, I saw.") | *"Yeah, I saw"* existe na fala informal americana, então o item era discutível | Haiku aceitou; Sonnet hesitou | **Aposentados.** Entra o par GS-314/315: *"Yes, I like."* → *"Yes, I like it."* Mesmo erro típico (objeto omitido), sem ambiguidade. |
+| GS-059, 208, 214, 263, 307 | Erros do Haiku | Haiku | O gabarito está certo e foi mantido |
+
 ## Ressalva sobre as fontes
 
 Cambridge, Oxford Learner's, Merriam-Webster e Collins bloquearam o acesso direto às páginas (HTTP 403). Nesses casos, os vereditos se basearam nos trechos dessas páginas exibidos pelo buscador. As URLs estão em `sources`, item a item.

@@ -6,6 +6,18 @@ Cada avaliação gera:
 
 **Avaliação cega** significa que o modelo só viu o prompt e as entradas, nunca o gabarito. Cada lote tem só um membro de cada par.
 
+## v0.2: 313 itens, 311 pontuados e 2 disputados (2026-10-24)
+
+| Modelo | Ensinaria algo errado | Deixaria passar um erro | Erros corrigidos certo | Correção indevida |
+|---|---|---|---|---|
+| Opus 5.5 | 0/311 | 0/141 | 141/141 | 0/170 |
+| Sonnet 5.5 | 0/311 | 0/141 | 141/141 | 0/170 |
+| Haiku 5.5 | 0/311 | 6/141 (4,3%; IC95% 2–9%) | 135/141 | 0/170 |
+
+- **Erros do Haiku (o gabarito está certo nos 6):** ignorou a intenção em português (GS-208, GS-214); não usou o present perfect com *since* (GS-059); aceitou *How do you call…?* (GS-263) e *isn't it?* como tag universal (GS-307); aceitou *Yes, I saw.* (GS-257).
+- **GS-257 foi aposentado na v0.2.1.** *"Yeah, I saw"* existe na fala informal americana, então o item era discutível. Em seu lugar entrou GS-314, *"Yes, I like."* (ver a adjudicação). Os IDs nunca são reaproveitados, então as respostas antigas ao GS-257/258 são simplesmente ignoradas.
+- **Teto atingido.** Os modelos grandes chegam ao topo. O conjunto existe para medir o modelo local pequeno; os modelos grandes só servem para confirmar que o gabarito é consistente.
+
 ## v0.1: 256 itens (2026-10-24)
 
 | Modelo | Precisão | Cobertura | Erros corrigidos certo | Correção indevida | Ensinaria algo errado |

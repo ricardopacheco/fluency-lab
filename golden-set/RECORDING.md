@@ -115,8 +115,6 @@ Total: 119 frases.
 - [ ] **GS-249**: If I had known, I would have told you.
 - [ ] **GS-254**: I used to working at night.
 - [ ] **GS-255**: I used to work at night.
-- [ ] **GS-257**: Yes, I saw.
-- [ ] **GS-258**: Yes, I saw it.
 - [ ] **GS-277**: I went to the store for buy milk.
 - [ ] **GS-278**: I went to the store to buy milk.
 - [ ] **GS-293**: Who you called yesterday?
@@ -127,3 +125,5 @@ Total: 119 frases.
 - [ ] **GS-306**: Do you know what time the meeting starts?
 - [ ] **GS-312**: What is the next steps?
 - [ ] **GS-313**: What are the next steps?
+- [ ] **GS-314**: Yes, I like.
+- [ ] **GS-315**: Yes, I like it.

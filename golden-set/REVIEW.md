@@ -277,8 +277,8 @@ _his/her/their_
 | GS-182 | The team presented his results. | The results belong to the team. | `pronoun`: his → their / its | For a group, use their (or its): the team presented their results.<br>Fontes: [1](https://dictionary.cambridge.org/grammar/british-grammar/nouns-singular-and-plural) |
 | GS-183 | The team presented their results. | The results belong to the team. | ✅ correta |  |
 | GS-184 | Everyone has their own opinion. |  | ✅ correta | Nota: Singular they is standard. |
-| GS-257 | Yes, I saw. | Your colleague asked: Did you see the PR? | `pronoun`: saw → saw it | Verbs like see, like and need need an object in English, even when Portuguese drops it: Yes, I saw it. |
-| GS-258 | Yes, I saw it. | Your colleague asked: Did you see the PR? | ✅ correta |  |
+| GS-314 | Yes, I like. | Your colleague asked: Do you like the new design? | `pronoun`: like → like it | Verbs like like, see and need need an object in English, even when Portuguese drops it: Yes, I like it. (Or: Yes, I do.) |
+| GS-315 | Yes, I like it. | Your colleague asked: Do you like the new design? | ✅ correta |  |
 
 ## word_order
 

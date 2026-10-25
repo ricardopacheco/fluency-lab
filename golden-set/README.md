@@ -92,6 +92,13 @@ Com Docker:
 docker run --rm -v "$PWD":/w -w /w python:3.13-slim python scripts/validate.py
 ```
 
+Todas as proporções vêm com intervalo de confiança de 95% (Wilson). Com ~140 erros, diferenças de poucos pontos entre versões costumam ser ruído.
+
+### Regras de uso
+
+- **Nunca use itens do conjunto como exemplos (few-shot) num prompt.** Isso contamina a medição; os exemplos vêm de outra fonte.
+- **IDs nunca são reaproveitados.** Um item aposentado sai do arquivo e o ID dele não volta.
+
 ### Avaliar um corretor
 
 1. Envie o [prompt](prompts/correction-task.md) e **uma frase por vez** de `inputs.jsonl`, como vai acontecer no app. Se o avaliador lê o arquivo inteiro de uma vez, rode os dois lotes **separadamente**, porque ver o par entrega a resposta.
@@ -109,6 +116,7 @@ docker run --rm -v "$PWD":/w -w /w python:3.13-slim python scripts/validate.py
 | Métrica | O que mede |
 |---|---|
 | **Ensinaria algo errado** | **A métrica principal.** Correções indevidas mais erros corrigidos para uma forma fora do gabarito. Mede o quanto o modelo põe em risco o "aprender certo de primeira". |
+| **Deixaria passar um erro** | Frases erradas tratadas como corretas. Isso também é perigoso: confirma o erro para quem está aprendendo. |
 | Precisão (detecção) | Das frases que o modelo marcou como erradas, quantas tinham erro mesmo |
 | Cobertura (detecção) | Dos erros que existem, quantos ele pegou |
 | F0.5 | Combina precisão e cobertura, com mais peso na precisão: corrigir o que está certo é pior do que deixar passar |
@@ -123,6 +131,14 @@ docker run --rm -v "$PWD":/w -w /w python:3.13-slim python scripts/validate.py
 - **Poucos itens em alguns tipos de erro:** `subject` e `there_be` têm 2 cada.
 - **`accepted` pode não listar todas as formas corretas.** Uma "correção fora do gabarito" pode ser válida. Nesse caso, ela é revisada no julgamento das divergências e `accepted` é ampliado.
 - **Pronúncia não entra aqui.** Ela terá outro teste, com áudio.
+- **Frases limpas não são saída de transcrição.** Itens com maiúsculas e pontuação não se parecem com o que o reconhecimento de fala devolve (minúsculas, hesitações, repetições). Próximos passos ([revisão crítica](../docs/09-revisao-critica-2026-10-24.md#5-conjunto-de-referência)):
+  - uma variante ruidosa;
+  - a cadeia completa (gravação → transcrição → corretor);
+  - pontuar com e sem `context`/`intended_pt`, porque a conversa livre não terá esses campos;
+  - separar os itens em desenvolvimento e teste, por par;
+  - repesar os tipos de erro com um mês dos seus erros reais;
+  - ≥40 itens de pergunta;
+  - itens com vários turnos.
 
 ## Como adicionar itens
 
@@ -132,5 +148,6 @@ docker run --rm -v "$PWD":/w -w /w python:3.13-slim python scripts/validate.py
 
 ## Changelog
 
+- **0.2.1** (2026-10-24): GS-257/258 foram aposentados por serem discutíveis e substituídos por GS-314/315. IDs nunca são reaproveitados. Os pontuadores ganharam intervalo de confiança, a métrica "deixaria passar um erro", acerto por tipo medido no item inteiro e, no teste de transcrição, análise só no trecho do erro.
 - **0.2** (2026-10-24): 313 itens. Entram o tema `questions`, a etiqueta `question`, os itens disputados e as fontes. `accepted` foi ampliado, contextos que desfazem ambiguidades foram adicionados e o normalizador agora trata *'s been*. Detalhes em [results/ADJUDICATION-v0.2.md](results/ADJUDICATION-v0.2.md).
 - **0.1** (2026-10-24): 256 itens, 18 tipos de erro e 19 temas.

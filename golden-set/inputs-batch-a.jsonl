@@ -1,60 +1,60 @@
 {"id": "GS-005", "text": "Where you work?"}
 {"id": "GS-140", "text": "I called her because I needed help."}
 {"id": "GS-012", "text": "I agree with you."}
-{"id": "GS-262", "text": "I'm in a hurry.", "intended_pt": "Estou com pressa."}
-{"id": "GS-295", "text": "Who did call you yesterday?", "context": "Someone called you yesterday and your friend wants to know who it was."}
-{"id": "GS-113", "text": "She suggested that I use Docker."}
-{"id": "GS-157", "text": "I'm cold.", "intended_pt": "Estou com frio."}
-{"id": "GS-193", "text": "I have a car red."}
-{"id": "GS-212", "text": "Push the door to open it.", "intended_pt": "Puxe a porta para abrir."}
-{"id": "GS-114", "text": "I'm used to work late.", "context": "Working late is normal for you now; it doesn't bother you."}
-{"id": "GS-197", "text": "My new laptop is more better than the old one."}
-{"id": "GS-282", "text": "This is the most important feature.", "context": "There are ten features in this release."}
-{"id": "GS-274", "text": "I met my wife at a party.", "intended_pt": "Conheci minha esposa numa festa."}
-{"id": "GS-057", "text": "Have you ever went to Canada?"}
-{"id": "GS-255", "text": "I used to work at night.", "context": "In the past you worked at night; now you don't."}
-{"id": "GS-168", "text": "When I was child, I played soccer every day."}
-{"id": "GS-176", "text": "I need an information."}
-{"id": "GS-154", "text": "I have hunger.", "intended_pt": "Estou com fome."}
-{"id": "GS-267", "text": "I'm yet working on it.", "intended_pt": "Ainda estou trabalhando nisso."}
-{"id": "GS-008", "text": "What does this word mean?"}
-{"id": "GS-164", "text": "She is an engineer at Google."}
-{"id": "GS-189", "text": "I speak very well English."}
-{"id": "GS-201", "text": "Actually, I work as a backend developer.", "intended_pt": "Atualmente, trabalho como desenvolvedor backend."}
-{"id": "GS-236", "text": "I don't know nothing about it."}
+{"id": "GS-228", "text": "I stayed sick last week.", "intended_pt": "Fiquei doente semana passada."}
 {"id": "GS-196", "text": "This solution is easier."}
-{"id": "GS-078", "text": "I'll see you in 3 p.m."}
-{"id": "GS-124", "text": "I have to finish this today."}
-{"id": "GS-286", "text": "Let's schedule a meeting for Friday.", "intended_pt": "Vamos marcar uma reunião para sexta."}
-{"id": "GS-096", "text": "I'm going to the beach in the weekend."}
-{"id": "GS-027", "text": "Did you see my email?"}
-{"id": "GS-215", "text": "I have a question about the API.", "context": "You want to ask something about how the API works.", "intended_pt": "Tenho uma dúvida sobre a API."}
-{"id": "GS-182", "text": "The team presented his results.", "context": "The results belong to the team."}
-{"id": "GS-185", "text": "Do you know where is the meeting room?"}
-{"id": "GS-103", "text": "I'm in the office until six."}
-{"id": "GS-278", "text": "I went to the store to buy milk."}
-{"id": "GS-060", "text": "I haven't seen him since Monday."}
-{"id": "GS-125", "text": "Can you to send me the link?"}
-{"id": "GS-239", "text": "There's a lot of work to do."}
-{"id": "GS-053", "text": "How long have you been working here?", "context": "You want to know how much time has passed since your colleague started working here. They still work here."}
-{"id": "GS-298", "text": "Can you help me?"}
-{"id": "GS-275", "text": "The party was funny.", "intended_pt": "A festa foi divertida."}
-{"id": "GS-068", "text": "I'm meeting the client tomorrow at ten."}
-{"id": "GS-232", "text": "I need to win more money.", "context": "You are talking about your salary.", "intended_pt": "Preciso ganhar mais dinheiro."}
-{"id": "GS-283", "text": "I'm doing home office today.", "intended_pt": "Estou de home office hoje."}
-{"id": "GS-204", "text": "I pretend to move abroad next year.", "intended_pt": "Pretendo me mudar para o exterior no ano que vem."}
-{"id": "GS-153", "text": "I'm 30 years old."}
-{"id": "GS-089", "text": "Let's discuss the new feature."}
-{"id": "GS-235", "text": "I don't like it either."}
+{"id": "GS-113", "text": "She suggested that I use Docker."}
+{"id": "GS-309", "text": "How do you say saudade in English?"}
 {"id": "GS-146", "text": "Is very hot in Rio.", "context": "You are describing the weather in Rio."}
-{"id": "GS-090", "text": "I'm very interested on AI."}
-{"id": "GS-110", "text": "I enjoy to work with data."}
-{"id": "GS-302", "text": "What does deploy mean?"}
-{"id": "GS-231", "text": "Can you lend me your charger?"}
-{"id": "GS-142", "text": "I'll wait you here until you finish."}
-{"id": "GS-019", "text": "Everybody is waiting for you."}
+{"id": "GS-251", "text": "I wish I had more time."}
+{"id": "GS-114", "text": "I'm used to work late.", "context": "Working late is normal for you now; it doesn't bother you."}
+{"id": "GS-201", "text": "Actually, I work as a backend developer.", "intended_pt": "Atualmente, trabalho como desenvolvedor backend."}
+{"id": "GS-264", "text": "What do you call this in English?"}
+{"id": "GS-176", "text": "I need an information."}
+{"id": "GS-057", "text": "Have you ever went to Canada?"}
+{"id": "GS-109", "text": "I look forward to hearing from you."}
+{"id": "GS-189", "text": "I speak very well English."}
+{"id": "GS-289", "text": "I have a compromise tomorrow morning.", "intended_pt": "Tenho um compromisso amanhã de manhã."}
+{"id": "GS-157", "text": "I'm cold.", "intended_pt": "Estou com frio."}
+{"id": "GS-272", "text": "I moved here two years ago.", "intended_pt": "Me mudei para cá há dois anos."}
+{"id": "GS-008", "text": "What does this word mean?"}
+{"id": "GS-165", "text": "He is a honest person."}
+{"id": "GS-193", "text": "I have a car red."}
 {"id": "GS-207", "text": "I attended a great talk yesterday.", "intended_pt": "Assisti a uma palestra ótima ontem."}
 {"id": "GS-241", "text": "Neither of us has time today."}
+{"id": "GS-164", "text": "She is an engineer at Google."}
+{"id": "GS-078", "text": "I'll see you in 3 p.m."}
+{"id": "GS-124", "text": "I have to finish this today."}
+{"id": "GS-182", "text": "The team presented his results.", "context": "The results belong to the team."}
+{"id": "GS-096", "text": "I'm going to the beach in the weekend."}
+{"id": "GS-027", "text": "Did you see my email?"}
+{"id": "GS-260", "text": "I have a headache.", "intended_pt": "Estou com dor de cabeça."}
+{"id": "GS-280", "text": "Why are you late?"}
+{"id": "GS-293", "text": "Who you called yesterday?"}
+{"id": "GS-103", "text": "I'm in the office until six."}
+{"id": "GS-281", "text": "This is the more important feature.", "context": "There are ten features in this release."}
+{"id": "GS-060", "text": "I haven't seen him since Monday."}
+{"id": "GS-125", "text": "Can you to send me the link?"}
+{"id": "GS-243", "text": "I'd rather work from home."}
+{"id": "GS-053", "text": "How long have you been working here?", "context": "You want to know how much time has passed since your colleague started working here. They still work here."}
+{"id": "GS-301", "text": "What does mean deploy?"}
+{"id": "GS-153", "text": "I'm 30 years old."}
+{"id": "GS-068", "text": "I'm meeting the client tomorrow at ten."}
+{"id": "GS-236", "text": "I don't know nothing about it."}
+{"id": "GS-212", "text": "Push the door to open it.", "intended_pt": "Puxe a porta para abrir."}
+{"id": "GS-288", "text": "Sometimes I work from home.", "intended_pt": "Eventualmente trabalho de casa."}
+{"id": "GS-154", "text": "I have hunger.", "intended_pt": "Estou com fome."}
+{"id": "GS-089", "text": "Let's discuss the new feature."}
+{"id": "GS-239", "text": "There's a lot of work to do."}
+{"id": "GS-265", "text": "How is your name?"}
+{"id": "GS-090", "text": "I'm very interested on AI."}
+{"id": "GS-110", "text": "I enjoy to work with data."}
+{"id": "GS-314", "text": "Yes, I like.", "context": "Your colleague asked: Do you like the new design?"}
+{"id": "GS-235", "text": "I don't like it either."}
+{"id": "GS-142", "text": "I'll wait you here until you finish."}
+{"id": "GS-019", "text": "Everybody is waiting for you."}
+{"id": "GS-211", "text": "All my relatives came to the wedding.", "intended_pt": "Todos os meus parentes vieram ao casamento."}
+{"id": "GS-245", "text": "We should've tested it before the release."}
 {"id": "GS-035", "text": "I was in London last year."}
 {"id": "GS-220", "text": "She said me that the build failed."}
 {"id": "GS-074", "text": "We have a meeting in Monday."}
@@ -62,36 +62,38 @@
 {"id": "GS-099", "text": "I'm responsible of the backend."}
 {"id": "GS-086", "text": "I'm married with a teacher."}
 {"id": "GS-117", "text": "Let me to explain."}
-{"id": "GS-248", "text": "If I would have known, I would have told you."}
-{"id": "GS-243", "text": "I'd rather work from home."}
-{"id": "GS-228", "text": "I stayed sick last week.", "intended_pt": "Fiquei doente semana passada."}
-{"id": "GS-181", "text": "My brother lives with his girlfriend.", "context": "Your brother has a girlfriend and they live together."}
+{"id": "GS-276", "text": "The party was fun.", "intended_pt": "A festa foi divertida."}
+{"id": "GS-269", "text": "I don't work there more.", "intended_pt": "Não trabalho mais lá."}
+{"id": "GS-232", "text": "I need to win more money.", "context": "You are talking about your salary.", "intended_pt": "Preciso ganhar mais dinheiro."}
+{"id": "GS-185", "text": "Do you know where is the meeting room?"}
 {"id": "GS-081", "text": "I arrived at the office at nine."}
 {"id": "GS-061", "text": "This is the first time I visit this city."}
 {"id": "GS-028", "text": "I didn't understood the question."}
-{"id": "GS-165", "text": "He is a honest person."}
+{"id": "GS-197", "text": "My new laptop is more better than the old one."}
+{"id": "GS-168", "text": "When I was child, I played soccer every day."}
 {"id": "GS-070", "text": "Next week I going to start a new project."}
-{"id": "GS-306", "text": "Do you know what time the meeting starts?"}
 {"id": "GS-160", "text": "I'm a developer."}
+{"id": "GS-200", "text": "He is taller than me."}
 {"id": "GS-121", "text": "He can speaks three languages."}
-{"id": "GS-263", "text": "How do you call this in English?"}
+{"id": "GS-231", "text": "Can you lend me your charger?"}
 {"id": "GS-045", "text": "I've worked here since 2020.", "context": "You started working at this company in 2020 and you still work there."}
-{"id": "GS-294", "text": "Who did you call yesterday?"}
+{"id": "GS-297", "text": "Do you can help me?"}
 {"id": "GS-135", "text": "I was tired, so I went to bed early."}
 {"id": "GS-077", "text": "I was born on March 3rd."}
 {"id": "GS-020", "text": "My sister live in Canada."}
 {"id": "GS-106", "text": "I want that you review my code."}
 {"id": "GS-001", "text": "He work from home on Fridays."}
 {"id": "GS-136", "text": "Although it was late, but we kept working."}
-{"id": "GS-211", "text": "All my relatives came to the wedding.", "intended_pt": "Todos os meus parentes vieram ao casamento."}
+{"id": "GS-215", "text": "I have a question about the API.", "context": "You want to ask something about how the API works.", "intended_pt": "Tenho uma dúvida sobre a API."}
 {"id": "GS-004", "text": "She doesn't like long meetings."}
 {"id": "GS-067", "text": "I'll call the client tomorrow."}
-{"id": "GS-310", "text": "Is there anything else you'd like to know?"}
+{"id": "GS-181", "text": "My brother lives with his girlfriend.", "context": "Your brother has a girlfriend and they live together."}
+{"id": "GS-313", "text": "What are the next steps?"}
 {"id": "GS-049", "text": "I've been studying English for two years.", "context": "You started studying English two years ago and you still study it."}
-{"id": "GS-200", "text": "He is taller than me."}
+{"id": "GS-204", "text": "I pretend to move abroad next year.", "intended_pt": "Pretendo me mudar para o exterior no ano que vem."}
 {"id": "GS-171", "text": "I have a lot of information about the project."}
 {"id": "GS-013", "text": "I no like spicy food."}
-{"id": "GS-270", "text": "I don't work there anymore.", "intended_pt": "Não trabalho mais lá."}
+{"id": "GS-304", "text": "Why didn't you call me?"}
 {"id": "GS-031", "text": "We finished the project last month."}
 {"id": "GS-256", "text": "If I were you, I'd talk to the manager."}
 {"id": "GS-161", "text": "The life is short."}
@@ -100,19 +102,19 @@
 {"id": "GS-023", "text": "Yesterday I went to the gym.", "context": "You are answering the question: What did you do yesterday?"}
 {"id": "GS-050", "text": "It's five years that I work with Elixir.", "context": "You started working with Elixir five years ago and you still do.", "intended_pt": "Faz cinco anos que trabalho com Elixir."}
 {"id": "GS-105", "text": "She explained the problem to me."}
-{"id": "GS-299", "text": "How much time you need?"}
-{"id": "GS-251", "text": "I wish I had more time."}
+{"id": "GS-277", "text": "I went to the store for buy milk."}
+{"id": "GS-255", "text": "I used to work at night.", "context": "In the past you worked at night; now you don't."}
 {"id": "GS-120", "text": "I stopped smoking two years ago.", "intended_pt": "Parei de fumar há dois anos."}
-{"id": "GS-279", "text": "Why you are late?"}
-{"id": "GS-245", "text": "We should've tested it before the release."}
+{"id": "GS-284", "text": "I'm working from home today.", "intended_pt": "Estou de home office hoje."}
+{"id": "GS-248", "text": "If I would have known, I would have told you."}
 {"id": "GS-145", "text": "It's raining a lot today.", "context": "You are telling a friend about the weather today."}
 {"id": "GS-216", "text": "Can I make a question?"}
-{"id": "GS-312", "text": "What is the next steps?"}
+{"id": "GS-308", "text": "You're the new developer, aren't you?"}
 {"id": "GS-150", "text": "Has a bug in this function.", "context": "You are telling a colleague what you found while reviewing the code."}
-{"id": "GS-291", "text": "I can't support this noise.", "intended_pt": "Não suporto esse barulho."}
+{"id": "GS-296", "text": "Who called you yesterday?", "context": "Someone called you yesterday and your friend wants to know who it was."}
 {"id": "GS-064", "text": "I'll call you when I will arrive."}
 {"id": "GS-098", "text": "I'm thinking about changing jobs.", "intended_pt": "Estou pensando em mudar de emprego."}
-{"id": "GS-258", "text": "Yes, I saw it.", "context": "Your colleague asked: Did you see the PR?"}
+{"id": "GS-285", "text": "Let's mark a meeting for Friday.", "intended_pt": "Vamos marcar uma reunião para sexta."}
 {"id": "GS-073", "text": "If it rains, we'll stay home."}
 {"id": "GS-036", "text": "I losed my keys."}
 {"id": "GS-042", "text": "Where you went last weekend?"}
@@ -123,10 +125,9 @@
 {"id": "GS-039", "text": "I just finished the report."}
 {"id": "GS-016", "text": "People is very friendly here."}
 {"id": "GS-223", "text": "I missed the bus this morning.", "intended_pt": "Perdi o ônibus hoje de manhã."}
-{"id": "GS-109", "text": "I look forward to hearing from you."}
 {"id": "GS-219", "text": "I made a mistake in the query."}
 {"id": "GS-024", "text": "I didn't went to the meeting."}
-{"id": "GS-307", "text": "You're the new developer, isn't it?"}
+{"id": "GS-311", "text": "What would a typical day in this role look like?"}
 {"id": "GS-149", "text": "There are many people in the office today.", "context": "You are telling a colleague what you see in the office today.", "intended_pt": "Tem muita gente no escritório hoje."}
 {"id": "GS-172", "text": "He gave me some good advices."}
 {"id": "GS-192", "text": "I always go to the gym."}
@@ -137,19 +138,19 @@
 {"id": "GS-247", "text": "If I had more time, I would learn Rust."}
 {"id": "GS-093", "text": "I need to wait for the bus."}
 {"id": "GS-085", "text": "It depends on the client."}
-{"id": "GS-287", "text": "Eventually I work from home.", "intended_pt": "Eventualmente trabalho de casa."}
+{"id": "GS-300", "text": "How much time do you need?"}
 {"id": "GS-208", "text": "I'm going to the library to buy a book.", "intended_pt": "Vou à livraria comprar um livro."}
 {"id": "GS-178", "text": "Maria came with his husband.", "context": "Maria came to the party with the man she is married to."}
-{"id": "GS-259", "text": "I'm with a headache.", "intended_pt": "Estou com dor de cabeça."}
-{"id": "GS-266", "text": "What's your name?"}
+{"id": "GS-261", "text": "I'm with hurry.", "intended_pt": "Estou com pressa."}
+{"id": "GS-268", "text": "I'm still working on it.", "intended_pt": "Ainda estou trabalhando nisso."}
 {"id": "GS-175", "text": "I have two children."}
 {"id": "GS-046", "text": "I know him for ten years.", "context": "You met him ten years ago and you are still friends."}
-{"id": "GS-290", "text": "I have an appointment tomorrow morning.", "intended_pt": "Tenho um compromisso amanhã de manhã."}
+{"id": "GS-292", "text": "I can't stand this noise.", "intended_pt": "Não suporto esse barulho."}
 {"id": "GS-032", "text": "I have finished it yesterday."}
-{"id": "GS-271", "text": "I moved here has two years.", "intended_pt": "Me mudei para cá há dois anos."}
+{"id": "GS-273", "text": "I knew my wife at a party.", "intended_pt": "Conheci minha esposa numa festa."}
 {"id": "GS-102", "text": "This book is different from the movie."}
 {"id": "GS-009", "text": "Does she works on weekends?"}
 {"id": "GS-158", "text": "I have a cold.", "intended_pt": "Estou resfriado."}
 {"id": "GS-041", "text": "She bought a new laptop."}
 {"id": "GS-094", "text": "See you at the weekend."}
-{"id": "GS-303", "text": "Why you didn't call me?"}
+{"id": "GS-305", "text": "Do you know what time does the meeting start?"}
