@@ -1,0 +1,435 @@
+{
+  "data/tier1/awesome_behavioral_interviews": {
+    "commit": "5f50527eef4cc6b9aa39b0a935e0c9ecf3391ef0",
+    "fetched_at": "2026-10-25T02:20:53+00:00",
+    "license": "GPL-3.0",
+    "source": "awesome_behavioral_interviews",
+    "url": "https://github.com/ashishps1/awesome-behavioral-interviews"
+  },
+  "data/tier1/britfone": {
+    "commit": "1062be14adc96c358f2087ac5449d72130c7a6f4",
+    "fetched_at": "2026-10-25T02:19:53+00:00",
+    "license": "MIT",
+    "source": "britfone",
+    "url": "https://github.com/JoseLlarena/Britfone"
+  },
+  "data/tier1/bsl/BSL_120_alphabetized_description.txt": {
+    "fetched_at": "2026-10-25T02:19:12+00:00",
+    "license": "CC BY-SA 4.0",
+    "sha256": "8a17b77465ecb382b33af4567ab1427c0950e2c0db8490cb83abf286bf9379ac",
+    "size": 18215,
+    "source": "bsl",
+    "url": "https://www.newgeneralservicelist.com/s/BSL_120_alphabetized_description.txt"
+  },
+  "data/tier1/bsl/BSL_120_lemmatized_for_teaching.csv": {
+    "fetched_at": "2026-10-25T02:19:11+00:00",
+    "license": "CC BY-SA 4.0",
+    "sha256": "0073a91b4186dc0bba0960f2ed9486bd117177403f4e0ac9f3738474f2b2a3c9",
+    "size": 43830,
+    "source": "bsl",
+    "url": "https://www.newgeneralservicelist.com/s/BSL_120_lemmatized_for_teaching.csv"
+  },
+  "data/tier1/bsl/BSL_120_stats.csv": {
+    "fetched_at": "2026-10-25T02:19:11+00:00",
+    "license": "CC BY-SA 4.0",
+    "sha256": "45055265eb4e74c65f5d26edabbc1a0da38c45bbb924cd9bd01fd391b74ff157",
+    "size": 59643,
+    "source": "bsl",
+    "url": "https://www.newgeneralservicelist.com/s/BSL_120_stats.csv"
+  },
+  "data/tier1/cefrj/CEFRJGP_FULL_20250225.zip": {
+    "fetched_at": "2026-10-25T02:19:19+00:00",
+    "license": "Livre, inclusive comercial, com citação (CEFR-J)",
+    "sha256": "da6efc51e4fdfa41625e3ef685bdf8e843af368f7490c72c27e4d87e79776e66",
+    "size": 2601344,
+    "source": "cefrj",
+    "url": "https://www.cefr-j.org/PDF/sympo2025/CEFRJGP_FULL_20250225.zip"
+  },
+  "data/tier1/cefrj/CEFRJGP_GRAMMATICAL_ITEM_LIST.pdf": {
+    "fetched_at": "2026-10-25T02:19:21+00:00",
+    "license": "Livre, inclusive comercial, com citação (CEFR-J)",
+    "sha256": "41d6a3a58670dd40835ed026bbcffc7098c3c883e76a3b9887b0fa21516d8a81",
+    "size": 177395,
+    "source": "cefrj",
+    "url": "https://www.cefr-j.org/PDF/sympo2020/CEFRJGP_GRAMMATICAL_ITEM_LIST.pdf"
+  },
+  "data/tier1/cefrj/CEFRJ_wordlist_ver1.6.zip": {
+    "fetched_at": "2026-10-25T02:19:17+00:00",
+    "license": "Livre, inclusive comercial, com citação (CEFR-J)",
+    "sha256": "c837d2c00ab8954ed8db48e79afd8ef37099570295fec36950dbf9322303a37a",
+    "size": 1089155,
+    "source": "cefrj",
+    "url": "https://www.cefr-j.org/data/CEFRJ_wordlist_ver1.6.zip"
+  },
+  "data/tier1/changelog_transcripts": {
+    "commit": "44a0e16c5919d332e05de481919fbfca90a2c90b",
+    "fetched_at": "2026-10-25T02:21:09+00:00",
+    "license": "CC BY-SA 4.0",
+    "source": "changelog_transcripts",
+    "url": "https://github.com/thechangelog/transcripts"
+  },
+  "data/tier1/cmudict": {
+    "commit": "74790861f652b15e4ac49015a90074ad62a27690",
+    "fetched_at": "2026-10-25T02:19:52+00:00",
+    "license": "BSD-style",
+    "source": "cmudict",
+    "url": "https://github.com/cmusphinx/cmudict"
+  },
+  "data/tier1/coca_samples/lemmas_60k.txt": {
+    "fetched_at": "2026-10-25T02:19:35+00:00",
+    "license": "Amostra gratuita, com crédito (wordfrequency.info)",
+    "sha256": "6c93ebe005381cb810a2dcb4c4c667ecca334596908074701f98a4aebb982f20",
+    "size": 691032,
+    "source": "coca_samples",
+    "url": "https://www.wordfrequency.info/samples/lemmas_60k.txt"
+  },
+  "data/tier1/coca_samples/lemmas_60k_subgenres.txt": {
+    "fetched_at": "2026-10-25T02:19:45+00:00",
+    "license": "Amostra gratuita, com crédito (wordfrequency.info)",
+    "sha256": "55f1da96ecb8ac7b067910ecd3bd403ad0fcefb6580c24756518ab8fc801c351",
+    "size": 4456455,
+    "source": "coca_samples",
+    "url": "https://www.wordfrequency.info/samples/lemmas_60k_subgenres.txt"
+  },
+  "data/tier1/coca_samples/lemmas_60k_words.txt": {
+    "fetched_at": "2026-10-25T02:19:36+00:00",
+    "license": "Amostra gratuita, com crédito (wordfrequency.info)",
+    "sha256": "d9565c57d6a2f1271c3e88e2f6227495d1e445d61696d17f7ca717ca8f9a2fde",
+    "size": 364254,
+    "source": "coca_samples",
+    "url": "https://www.wordfrequency.info/samples/lemmas_60k_words.txt"
+  },
+  "data/tier1/coca_samples/words_219k.txt": {
+    "fetched_at": "2026-10-25T02:19:49+00:00",
+    "license": "Amostra gratuita, com crédito (wordfrequency.info)",
+    "sha256": "812819f72b9566053cf6f79d84c6e7c116c9d0aa673d3d5c27ee5e0b5d92fa94",
+    "size": 1966834,
+    "source": "coca_samples",
+    "url": "https://www.wordfrequency.info/samples/words_219k.txt"
+  },
+  "data/tier1/ipa_dict/en_UK.txt": {
+    "fetched_at": "2026-10-25T02:18:52+00:00",
+    "license": "MIT",
+    "sha256": "221394caef0cf723b4f2df81a98ac33191293257b88aed5b1fb89466d3a0dc77",
+    "size": 1684124,
+    "source": "ipa_dict",
+    "url": "https://raw.githubusercontent.com/open-dict-data/ipa-dict/master/data/en_UK.txt"
+  },
+  "data/tier1/ipa_dict/en_US.txt": {
+    "fetched_at": "2026-10-25T02:18:51+00:00",
+    "license": "MIT",
+    "sha256": "2af6f154a5c363275f052d1f85acedef38ed185ca9745aa4314be77f6b70de67",
+    "size": 3180267,
+    "source": "ipa_dict",
+    "url": "https://raw.githubusercontent.com/open-dict-data/ipa-dict/master/data/en_US.txt"
+  },
+  "data/tier1/manythings_por_eng/por-eng.zip": {
+    "fetched_at": "2026-10-25T02:19:56+00:00",
+    "license": "CC BY 2.0 FR (Tatoeba)",
+    "sha256": "7f033e56002de4f4c370eba555e346dbc0964f3bd5f97bf98e04bc4510fb80b0",
+    "size": 6633028,
+    "source": "manythings_por_eng",
+    "url": "https://www.manythings.org/anki/por-eng.zip"
+  },
+  "data/tier1/nawl/NAWL_12_alphabetized_description.txt": {
+    "fetched_at": "2026-10-25T02:19:10+00:00",
+    "license": "CC BY-SA 4.0",
+    "sha256": "88a99099e10010ea40992cca4a5119102d05a0f2888ee5d43d4c8b4afd597fef",
+    "size": 10340,
+    "source": "nawl",
+    "url": "https://www.newgeneralservicelist.com/s/NAWL_12_alphabetized_description.txt"
+  },
+  "data/tier1/nawl/NAWL_12_lemmatized_for_teaching.csv": {
+    "fetched_at": "2026-10-25T02:19:09+00:00",
+    "license": "CC BY-SA 4.0",
+    "sha256": "1790b0fa22c5815ebf5a9a15c9363c03a6e906c77bf217f99033734f1459137b",
+    "size": 23608,
+    "source": "nawl",
+    "url": "https://www.newgeneralservicelist.com/s/NAWL_12_lemmatized_for_teaching.csv"
+  },
+  "data/tier1/nawl/NAWL_12_with_en_definitions.csv": {
+    "fetched_at": "2026-10-25T02:19:10+00:00",
+    "license": "CC BY-SA 4.0",
+    "sha256": "2eca6b402b2cd17a8a0ce79f0ab6880bef8af2f4dbab38d045321cecaa3284a4",
+    "size": 71275,
+    "source": "nawl",
+    "url": "https://www.newgeneralservicelist.com/s/NAWL_12_with_en_definitions.csv"
+  },
+  "data/tier1/ngsl/NGSL_12_alphabetized_description.txt": {
+    "fetched_at": "2026-10-25T02:18:50+00:00",
+    "license": "CC BY-SA 4.0",
+    "sha256": "8056a5252576ddc5a3c2e96b1422eb2bc7991bdc527ecb2e00181fadff51d9dc",
+    "size": 24546,
+    "source": "ngsl",
+    "url": "https://www.newgeneralservicelist.com/s/NGSL_12_alphabetized_description.txt"
+  },
+  "data/tier1/ngsl/NGSL_12_lemmatized_for_teaching.csv": {
+    "fetched_at": "2026-10-25T02:18:49+00:00",
+    "license": "CC BY-SA 4.0",
+    "sha256": "b54e297244988237457e04f823aa8dca68e3d646938dc76d383e099f04cb7666",
+    "size": 73146,
+    "source": "ngsl",
+    "url": "https://www.newgeneralservicelist.com/s/NGSL_12_lemmatized_for_teaching.csv"
+  },
+  "data/tier1/ngsl/NGSL_12_stats.csv": {
+    "fetched_at": "2026-10-25T02:18:48+00:00",
+    "license": "CC BY-SA 4.0",
+    "sha256": "2098bab8955a120a9766c6282a51d7d578c6cb0a7d946600d2ffb73ba25a0b44",
+    "size": 62566,
+    "source": "ngsl",
+    "url": "https://www.newgeneralservicelist.com/s/NGSL_12_stats.csv"
+  },
+  "data/tier1/ngsl/NGSL_12_with_English_definitions.xlsx": {
+    "fetched_at": "2026-10-25T02:18:50+00:00",
+    "license": "CC BY-SA 4.0",
+    "sha256": "27f8bb4e0948719ffef01a42de0f9e01089b78a12bd576b480d5f14df5e3341c",
+    "size": 121077,
+    "source": "ngsl",
+    "url": "https://www.newgeneralservicelist.com/s/NGSL_12_with_English_definitions.xlsx"
+  },
+  "data/tier1/ngsl_spoken/NGSL-Spoken_12_alphabetized_description.txt": {
+    "fetched_at": "2026-10-25T02:19:08+00:00",
+    "license": "CC BY-SA 4.0",
+    "sha256": "56fc8be5a830c15cb18db7a14444c28ee39f7d15530532f2c01387d5a99d160f",
+    "size": 5495,
+    "source": "ngsl_spoken",
+    "url": "https://www.newgeneralservicelist.com/s/NGSL-Spoken_12_alphabetized_description.txt"
+  },
+  "data/tier1/ngsl_spoken/NGSL-Spoken_12_lemmatized_for_teaching.csv": {
+    "fetched_at": "2026-10-25T02:19:07+00:00",
+    "license": "CC BY-SA 4.0",
+    "sha256": "91736c7a99b85b3df78b186ff43e227c945e6f46cd8a04ae1e6fa2462c2d17f4",
+    "size": 17754,
+    "source": "ngsl_spoken",
+    "url": "https://www.newgeneralservicelist.com/s/NGSL-Spoken_12_lemmatized_for_teaching.csv"
+  },
+  "data/tier1/ngsl_spoken/NGSL-Spoken_12_stats.csv": {
+    "fetched_at": "2026-10-25T02:19:06+00:00",
+    "license": "CC BY-SA 4.0",
+    "sha256": "07708940c50a07cac4f507fd1e87bdd50081d7b87713a66a99beb3c8c4d11ac8",
+    "size": 17394,
+    "source": "ngsl_spoken",
+    "url": "https://www.newgeneralservicelist.com/s/NGSL-Spoken_12_stats.csv"
+  },
+  "data/tier1/ngsl_spoken/NGSL-Spoken_12_with_en_definitions.csv": {
+    "fetched_at": "2026-10-25T02:19:08+00:00",
+    "license": "CC BY-SA 4.0",
+    "sha256": "0a14606829c67f51a779b98966a47851f8bf4eab5769fe7d017a56bd0d3c1c39",
+    "size": 37630,
+    "source": "ngsl_spoken",
+    "url": "https://www.newgeneralservicelist.com/s/NGSL-Spoken_12_with_en_definitions.csv"
+  },
+  "data/tier1/octanove_c1c2": {
+    "commit": "d4e45b75b38f27b30dfc5c44d8c571aec7e7092f",
+    "fetched_at": "2026-10-25T02:19:22+00:00",
+    "license": "CC BY-SA 4.0",
+    "source": "octanove_c1c2",
+    "url": "https://github.com/openlanguageprofiles/olp-en-cefrj"
+  },
+  "data/tier1/phave_phrase/PHRASE_List.doc": {
+    "fetched_at": "2026-10-25T02:19:50+00:00",
+    "license": "Uso acadêmico/educacional (Garnier & Schmitt; Martinez & Schmitt)",
+    "sha256": "0123fb30ca03ef334744d66f972d47c8694bf252958ac4d170110a9e6a236239",
+    "size": 801280,
+    "source": "phave_phrase",
+    "url": "https://www.norbertschmitt.co.uk/_files/ugd/5f2482_63c555de9e3f4c09af4170ba051b3bbe.doc"
+  },
+  "data/tier1/phave_phrase/PHRASE_List_Users_Guide.doc": {
+    "fetched_at": "2026-10-25T02:19:51+00:00",
+    "license": "Uso acadêmico/educacional (Garnier & Schmitt; Martinez & Schmitt)",
+    "sha256": "83b5ed3ef600a9caf0812cf3967858a42c7edf163e6e70b511afda2054890923",
+    "size": 33792,
+    "source": "phave_phrase",
+    "url": "https://www.norbertschmitt.co.uk/_files/ugd/5f2482_6f9fe868fe7c46b38dac881fcef4148f.doc"
+  },
+  "data/tier1/phave_phrase/PHaVE_List.pdf": {
+    "fetched_at": "2026-10-25T02:19:49+00:00",
+    "license": "Uso acadêmico/educacional (Garnier & Schmitt; Martinez & Schmitt)",
+    "sha256": "0a223fc092533bd83fe9921b40748444661aba9c53072be98c1f4a3bcf4c0fac",
+    "size": 394771,
+    "source": "phave_phrase",
+    "url": "https://www.norbertschmitt.co.uk/_files/ugd/5f2482_fb2f15be0d104d08802d9ffd722e5782.pdf"
+  },
+  "data/tier1/phave_phrase/PHaVE_List_Alphabetical_Index.pdf": {
+    "fetched_at": "2026-10-25T02:19:50+00:00",
+    "license": "Uso acadêmico/educacional (Garnier & Schmitt; Martinez & Schmitt)",
+    "sha256": "35bd87b760223393ba1d68871443209cb39593aefad98f1670c84c3340a18ffc",
+    "size": 159468,
+    "source": "phave_phrase",
+    "url": "https://www.norbertschmitt.co.uk/_files/ugd/5f2482_f4fdd9c3e9764fc4b3bd0f07c3c61ae4.pdf"
+  },
+  "data/tier1/phave_phrase/PHaVE_List_Frequency_Ranking.pdf": {
+    "fetched_at": "2026-10-25T02:19:50+00:00",
+    "license": "Uso acadêmico/educacional (Garnier & Schmitt; Martinez & Schmitt)",
+    "sha256": "c6c1406c7f52b1eb0ec93e0af8240ee10c8a0666c513dc3c08e4ebc8f11e8fc3",
+    "size": 183179,
+    "source": "phave_phrase",
+    "url": "https://www.norbertschmitt.co.uk/_files/ugd/5f2482_7fcd2c010888404bbb0f855bc9e851d9.pdf"
+  },
+  "data/tier1/phave_phrase/PHaVE_List_Users_Manual.pdf": {
+    "fetched_at": "2026-10-25T02:19:50+00:00",
+    "license": "Uso acadêmico/educacional (Garnier & Schmitt; Martinez & Schmitt)",
+    "sha256": "b182194ce3c346f98b66a0ffec6ab9092487cb3519dac8bfc8977f544efd83e5",
+    "size": 382189,
+    "source": "phave_phrase",
+    "url": "https://www.norbertschmitt.co.uk/_files/ugd/5f2482_305316c8c213418c9313271e481356a2.pdf"
+  },
+  "data/tier1/sbcsae_text/SBCorpus.zip": {
+    "fetched_at": "2026-10-25T02:20:48+00:00",
+    "license": "CC BY-ND 3.0 US",
+    "sha256": "1c8eab15fa3bbf8a704086c5868ae22b465fdcb09d0ac5425c98f46a1d4f60ab",
+    "size": 1259636,
+    "source": "sbcsae_text",
+    "url": "https://www.linguistics.ucsb.edu/sites/default/files/sitefiles/research/SBC/SBCorpus.zip"
+  },
+  "data/tier1/sbcsae_text/metadata.zip": {
+    "fetched_at": "2026-10-25T02:20:48+00:00",
+    "license": "CC BY-ND 3.0 US",
+    "sha256": "9faab381efbb6695e6b1bd9dfded658564f61328babffba45f465b4f26b78057",
+    "size": 7258,
+    "source": "sbcsae_text",
+    "url": "https://www.linguistics.ucsb.edu/sites/default/files/sitefiles/research/SBC/metadata.zip"
+  },
+  "data/tier1/subtlex_us/subtlexus1.zip": {
+    "fetched_at": "2026-10-25T02:19:25+00:00",
+    "license": "Livre, com crédito (Brysbaert & New 2009)",
+    "sha256": "458128f90a28c4f396cb2a5b23ac93c56f745ee8cfca9be2afedad4091d15090",
+    "size": 10496316,
+    "source": "subtlex_us",
+    "url": "https://www.ugent.be/pp/experimentele-psychologie/en/research/documents/subtlexus/subtlexus1.zip"
+  },
+  "data/tier1/subtlex_us/subtlexus2.zip": {
+    "fetched_at": "2026-10-25T02:19:27+00:00",
+    "license": "Livre, com crédito (Brysbaert & New 2009)",
+    "sha256": "67e595da1b399d2a21e25a1466a8d9f242f21a219c6bbbd3e089c4779ad83856",
+    "size": 682780,
+    "source": "subtlex_us",
+    "url": "https://www.ugent.be/pp/experimentele-psychologie/en/research/documents/subtlexus/subtlexus2.zip"
+  },
+  "data/tier1/subtlex_us/subtlexus3.zip": {
+    "fetched_at": "2026-10-25T02:19:29+00:00",
+    "license": "Livre, com crédito (Brysbaert & New 2009)",
+    "sha256": "0b214d9435fc608d9cbe6514f5363728a01b6dafd71f63315f54dd5c17909bca",
+    "size": 5583182,
+    "source": "subtlex_us",
+    "url": "https://www.ugent.be/pp/experimentele-psychologie/en/research/documents/subtlexus/subtlexus3.zip"
+  },
+  "data/tier1/subtlex_us/subtlexus4.zip": {
+    "fetched_at": "2026-10-25T02:19:32+00:00",
+    "license": "Livre, com crédito (Brysbaert & New 2009)",
+    "sha256": "2993604372e1cbac8b65c7a949d9ec752954f468e2e9c215408b43c283c4074e",
+    "size": 2073894,
+    "source": "subtlex_us",
+    "url": "https://www.ugent.be/pp/experimentele-psychologie/en/research/documents/subtlexus/subtlexus4.zip"
+  },
+  "data/tier1/subtlex_us/subtlexus5.zip": {
+    "fetched_at": "2026-10-25T02:19:33+00:00",
+    "license": "Livre, com crédito (Brysbaert & New 2009)",
+    "sha256": "6d5c8c8374cca02be36e227924fc355b84462f5948b0cbf67e0b285bf78616e6",
+    "size": 1334330,
+    "source": "subtlex_us",
+    "url": "https://www.ugent.be/pp/experimentele-psychologie/en/research/documents/subtlexus/subtlexus5.zip"
+  },
+  "data/tier1/taskmaster": {
+    "commit": "d92cb6af3005f1dc09c39e75e7daf4a04905e00b",
+    "fetched_at": "2026-10-25T02:21:32+00:00",
+    "license": "CC BY 4.0",
+    "source": "taskmaster",
+    "url": "https://github.com/google-research-datasets/Taskmaster"
+  },
+  "data/tier1/tatoeba/eng_sentences.tsv.bz2": {
+    "fetched_at": "2026-10-25T02:20:05+00:00",
+    "license": "Texto CC BY 2.0 FR; áudio com licença por falante",
+    "sha256": "f634eaaf26623c2a2e170be2dae54b18388479311ae8619d04889df4e5d021f3",
+    "size": 24918676,
+    "source": "tatoeba",
+    "url": "https://downloads.tatoeba.org/exports/per_language/eng/eng_sentences.tsv.bz2"
+  },
+  "data/tier1/tatoeba/links.tar.bz2": {
+    "fetched_at": "2026-10-25T02:20:45+00:00",
+    "license": "Texto CC BY 2.0 FR; áudio com licença por falante",
+    "sha256": "f180bcdf64de8fb41ba1e8275b7601c14ed820cb64430867b4ff491b01c13789",
+    "size": 150273082,
+    "source": "tatoeba",
+    "url": "https://downloads.tatoeba.org/exports/links.tar.bz2"
+  },
+  "data/tier1/tatoeba/por_sentences.tsv.bz2": {
+    "fetched_at": "2026-10-25T02:20:08+00:00",
+    "license": "Texto CC BY 2.0 FR; áudio com licença por falante",
+    "sha256": "ddb8dc071797c5e52d97e7b3f0d607290881ab2bfae4004a7c37007811f1c234",
+    "size": 6398543,
+    "source": "tatoeba",
+    "url": "https://downloads.tatoeba.org/exports/per_language/por/por_sentences.tsv.bz2"
+  },
+  "data/tier1/tatoeba/sentences_with_audio.tar.bz2": {
+    "fetched_at": "2026-10-25T02:20:48+00:00",
+    "license": "Texto CC BY 2.0 FR; áudio com licença por falante",
+    "sha256": "6af74c8b9c0d7cc1b5ebb0add143f4a4ea3371f12665f9c35520c543eff7d7e7",
+    "size": 6385170,
+    "source": "tatoeba",
+    "url": "https://downloads.tatoeba.org/exports/sentences_with_audio.tar.bz2"
+  },
+  "data/tier1/tech_interview_handbook": {
+    "commit": "e1d28e8886c0b6ff3e50da991ce0e895134ddc59",
+    "fetched_at": "2026-10-25T02:20:52+00:00",
+    "license": "MIT",
+    "source": "tech_interview_handbook",
+    "url": "https://github.com/yangshun/tech-interview-handbook"
+  },
+  "data/tier1/tsl/TSL_12_alphabetized_description.txt": {
+    "fetched_at": "2026-10-25T02:19:15+00:00",
+    "license": "CC BY-SA 4.0",
+    "sha256": "935b89bdad27755b91f5b1b49b755af3dd7ee60c50d7b899f36520691c88eea8",
+    "size": 20990,
+    "source": "tsl",
+    "url": "https://www.newgeneralservicelist.com/s/TSL_12_alphabetized_description.txt"
+  },
+  "data/tier1/tsl/TSL_12_definitions.xlsx": {
+    "fetched_at": "2026-10-25T02:19:14+00:00",
+    "license": "CC BY-SA 4.0",
+    "sha256": "c218acb24db0734498a4e175205c96ebb4981bd30542029868d37b3c0a772e74",
+    "size": 59559,
+    "source": "tsl",
+    "url": "https://www.newgeneralservicelist.com/s/TSL_12_definitions.xlsx"
+  },
+  "data/tier1/tsl/TSL_12_lemmatized_for_teaching.csv": {
+    "fetched_at": "2026-10-25T02:19:13+00:00",
+    "license": "CC BY-SA 4.0",
+    "sha256": "aca322f1e8b55c9c85e8b9f04ea384a2fcb069019e6e77fff3eb141ee2b67929",
+    "size": 31067,
+    "source": "tsl",
+    "url": "https://www.newgeneralservicelist.com/s/TSL_12_lemmatized_for_teaching.csv"
+  },
+  "data/tier1/tsl/TSL_12_stats.csv": {
+    "fetched_at": "2026-10-25T02:19:13+00:00",
+    "license": "CC BY-SA 4.0",
+    "sha256": "2259df25a1077b04067ef0c0e9e4c98b46c91e4d539741dfaceba88651ff486d",
+    "size": 32010,
+    "source": "tsl",
+    "url": "https://www.newgeneralservicelist.com/s/TSL_12_stats.csv"
+  },
+  "data/tier2/kaikki_english/kaikki.org-dictionary-English.jsonl": {
+    "fetched_at": "2026-10-25T02:34:26+00:00",
+    "license": "CC BY-SA 4.0 / GFDL (Wiktionary)",
+    "sha256": "b776a8d3286cefa6e75dfea6382589c12259a83616fd65a02e2da88f4c5b727a",
+    "size": 3430807113,
+    "source": "kaikki_english",
+    "url": "https://kaikki.org/dictionary/English/kaikki.org-dictionary-English.jsonl"
+  },
+  "data/tier4/opensubtitles_en_ptbr/en-pt_br.txt.zip": {
+    "fetched_at": "2026-10-25T02:42:06+00:00",
+    "license": "Sem licença formal; citar Lison & Tiedemann 2016",
+    "sha256": "364d4cd2d34365c79bca7b8f5abb94441ec499d7dc5ebf7eda669cb84b331358",
+    "size": 1889641654,
+    "source": "opensubtitles_en_ptbr",
+    "url": "https://object.pouta.csc.fi/OPUS-OpenSubtitles/v2018/moses/en-pt_br.txt.zip"
+  },
+  "data/tier4/ted2020_en_ptbr/en-pt_br.txt.zip": {
+    "fetched_at": "2026-10-25T02:42:14+00:00",
+    "license": "CC BY-NC-ND 4.0",
+    "sha256": "08fe996d6c6845f304b116371998cfec1eefa27832e7b7e55bf168734c375eb4",
+    "size": 29860275,
+    "source": "ted2020_en_ptbr",
+    "url": "https://object.pouta.csc.fi/OPUS-TED2020/v1/moses/en-pt_br.txt.zip"
+  }
+}
