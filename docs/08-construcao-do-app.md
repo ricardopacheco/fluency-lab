@@ -13,6 +13,7 @@
 | Testes | Automatizados. Os que dependem de IA ficam marcados e não rodam nesta máquina (sem IA); rodam depois na máquina com IA. |
 | Organização do backend | Módulos com responsabilidade única. Os demais padrões de projeto ainda vamos discutir. |
 | Infra | Docker (padrão do seu perfil) |
+| Login | Nenhum: o app só roda na rede de casa |
 
 ## Frontend
 
@@ -65,4 +66,3 @@ ETS só para consultas quentes que forem medidas. Exemplos: as respostas aceitas
 1. Os nomes e as fronteiras dos contextos acima.
 2. *Behaviours* + Mox, ou outra abordagem para isolar a IA.
 3. Uma sessão dedicada ao design system e aos protótipos.
-4. Login: é um app de um usuário só, na rede de casa. Precisa? Proposta: não, ou no máximo um PIN simples.
