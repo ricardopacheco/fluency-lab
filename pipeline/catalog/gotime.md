@@ -1,0 +1,353 @@
+# Go Time (Changelog)
+
+Licença: CC BY-SA 4.0. Marque `[x]` no que quer baixar e rode `python3 pipeline/catalog.py fetch`.
+
+Total: 347 · marcados: 10 (0.6 GB) · já baixados: 1
+
+- [x] `340` 2024-12-18 · That's Go Time! · 85 MB · com transcrição ✅
+- [x] `339` 2024-12-10 · Pitching Go in 2025 · 59 MB · com transcrição
+- [x] `338` 2024-11-21 · Unpop roundup! 2023 · 37 MB · com transcrição
+- [x] `337` 2024-11-12 · Crawl, walk & run your way to usable CLIs in Go · 56 MB · com transcrição
+- [x] `336` 2024-11-06 · Writing a shell in Go · 63 MB · com transcrição
+- [x] `335` 2024-10-23 · AI for Observability · 67 MB · com transcrição
+- [x] `334` 2024-10-09 · Unpop roundup! 2022 · 37 MB · com transcrição
+- [x] `333` 2024-10-03 · Russ Cox on passing the torch · 67 MB · com transcrição
+- [x] `332` 2024-09-24 · "Founder Mode" at work when you're not a founder · 55 MB · com transcrição
+- [x] `331` 2024-09-18 · How I lost my (old) job to AI · 76 MB · com transcrição
+- [ ] `330` 2024-09-10 · Home automation with Go · 55 MB · com transcrição
+- [ ] `329` 2024-08-28 · The community of gophers · 67 MB · com transcrição
+- [ ] `327` 2024-08-21 · ⚡ Lightning Talk life ⚡ · 70 MB · com transcrição
+- [ ] `326` 2024-08-13 · Big shoes to fill · 64 MB · com transcrição
+- [ ] `328` 2024-08-08 · OpenAPI & API design · 72 MB · com transcrição
+- [ ] `325` 2024-07-30 · What's new in Go 1.23 · 65 MB · com transcrição
+- [ ] `324` 2024-07-24 · Aha moments reading Go's source: Part 2 · 47 MB · com transcrição
+- [ ] `323` 2024-07-18 · Aha moments reading Go's source: Part 1 · 45 MB · com transcrição
+- [ ] `322` 2024-07-09 · How Mat writes HTTP services in Go · 69 MB · com transcrição
+- [ ] `321` 2024-07-03 · Dependencies are dangerous · 62 MB · com transcrição
+- [ ] `320` 2024-06-25 · Gophers Say! GopherCon EU Berlin 2024 · 40 MB · com transcrição
+- [ ] `319` 2024-06-18 · Is Go evolving in the wrong direction? · 71 MB · com transcrição
+- [ ] `318` 2024-06-12 · How things get done on the Go Team · 61 MB · com transcrição
+- [ ] `317` 2024-05-29 · Your ultimate guide to mastering Go · 61 MB · com transcrição
+- [ ] `316` 2024-05-22 · Migrating from PHP to Go · 58 MB · com transcrição
+- [ ] `315` 2024-05-08 · What if Google lays off the Go team? · 70 MB · com transcrição
+- [ ] `314` 2024-04-30 · Go workshops that work · 83 MB · com transcrição
+- [ ] `313` 2024-04-23 · What's new in Go's cryptography libraries: Part 3 · 66 MB · com transcrição
+- [ ] `312` 2024-04-17 · Local cert management for mere mortals · 46 MB · com transcrição
+- [ ] `311` 2024-04-09 · Ship software, not code · 42 MB · com transcrição
+- [ ] `310` 2024-04-03 · The magic of a trace · 48 MB · com transcrição
+- [ ] `309` 2024-03-26 · Debugging · 68 MB · com transcrição
+- [ ] `308` 2024-03-20 · Questions from a new Go developer · 68 MB · com transcrição
+- [ ] `307` 2024-03-12 · Jumping into an existing codebase · 84 MB · com transcrição
+- [ ] `306` 2024-03-05 · How long until I lose my job to AI? · 74 MB · com transcrição
+- [ ] `305` 2024-02-27 · Creating art & visualizations with Go · 57 MB · com transcrição
+- [ ] `304` 2024-02-20 · Foundations of Go performance · 58 MB · com transcrição
+- [ ] `303` 2024-02-14 · Gophers Say! GopherCon EU Athens 2024 · 28 MB · com transcrição
+- [ ] `302` 2024-02-07 · What's new in Go 1.22 · 62 MB · com transcrição
+- [ ] `301` 2024-01-31 · Go Capture the Flag! 🚩 · 57 MB · com transcrição
+- [ ] `300` 2024-01-23 · 300 multiple choices · 107 MB · com transcrição
+- [ ] `299` 2024-01-16 · All about Kafka · 83 MB · com transcrição
+- [ ] `298` 2023-12-12 · What's new in Go's cryptography libraries: Part 2 · 69 MB · com transcrição
+- [ ] `297` 2023-11-14 · Event-driven systems & architecture · 63 MB · com transcrição
+- [ ] `296` 2023-11-08 · Principles of simplicity · 85 MB · com transcrição
+- [ ] `295` 2023-11-01 · What's new in Go's cryptography libraries: Part 1 · 57 MB · com transcrição
+- [ ] `294` 2023-10-25 · The se7en deadly sins of Go · 73 MB · com transcrição
+- [ ] `293` 2023-10-11 · Experiences from GopherCon 2023 · 74 MB · com transcrição
+- [ ] `292` 2023-09-27 · Zero Trust & Go · 50 MB · com transcrição
+- [ ] `291` 2023-09-13 · Go templating using Templ · 64 MB · com transcrição
+- [ ] `290` 2023-09-07 · Prototyping with Go · 63 MB · com transcrição
+- [ ] `289` 2023-08-30 · What's new in Go 1.21 · 63 MB · com transcrição
+- [ ] `288` 2023-08-11 · A deep dive into Go's stack · 70 MB · com transcrição
+- [ ] `287` 2023-08-02 · Building world-class developer experiences · 78 MB · com transcrição
+- [ ] `286` 2023-07-25 · So do we like Generics or not? · 85 MB · com transcrição
+- [ ] `285` 2023-07-19 · The tools we love · 94 MB · com transcrição
+- [ ] `284` 2023-07-11 · Gophers Say! GopherCon EU 2023 · 25 MB · com transcrição
+- [ ] `283` 2023-07-05 · The solo gopher · 56 MB · com transcrição
+- [ ] `282` 2023-06-29 · K8s vs serverless for distributed systems · 46 MB · com transcrição
+- [ ] `281` 2023-06-21 · Neurodiverse gophers · 71 MB · com transcrição
+- [ ] `280` 2023-06-13 · Wait for it... · 47 MB · com transcrição
+- [ ] `279` 2023-06-06 · Of prompts and engineers · 66 MB · com transcrição
+- [ ] `278` 2023-05-31 · The files & folders of Go projects · 62 MB · com transcrição
+- [ ] `277` 2023-05-23 · How to ace that talk · 74 MB · com transcrição
+- [ ] `276` 2023-05-12 · HallwayConf! A new style of conference · 73 MB · com transcrição
+- [ ] `275` 2023-05-04 · Go + Wasm · 72 MB · com transcrição
+- [ ] `274` 2023-04-27 · Diversity at conferences · 76 MB · com transcrição
+- [ ] `273` 2023-04-13 · Domain-driven design with Go · 70 MB · com transcrição
+- [ ] `272` 2023-04-06 · The biggest job interview of GPT-4's life · 65 MB · com transcrição
+- [ ] `271` 2023-03-30 · Cross-platform graphical user interfaces · 66 MB · com transcrição
+- [ ] `270` 2023-03-23 · Hacking with Go: Part 4 · 60 MB · com transcrição
+- [ ] `269` 2023-03-16 · The bits of Go we avoid (and why) · 59 MB · com transcrição
+- [ ] `268` 2023-03-10 · This will blow your docs off · 73 MB · com transcrição
+- [ ] `267` 2023-02-16 · What's new in Go 1.20 · 70 MB · com transcrição
+- [ ] `266` 2023-02-09 · Is htmx the way to Go? · 74 MB · com transcrição
+- [ ] `265` 2023-02-02 · How to ace that CFP · 65 MB · com transcrição
+- [ ] `264` 2023-01-27 · Long-term code maintenance · 43 MB · com transcrição
+- [ ] `263` 2023-01-19 · Who owns our code? Part 2 · 63 MB · com transcrição
+- [ ] `262` 2023-01-12 · How Go helped save HealthCare.gov ♻️ · 58 MB · com transcrição
+- [ ] `261` 2023-01-05 · A special New Year's fireside chat · 57 MB · com transcrição
+- [ ] `260` 2022-12-15 · Making Go more efficient · 60 MB · com transcrição
+- [ ] `259` 2022-12-08 · Hacking with Go: Part 3 · 56 MB · com transcrição
+- [ ] `258` 2022-12-01 · To TDD or not to TDD · 70 MB · com transcrição
+- [ ] `257` 2022-11-24 · How Pinterest delivers software at scale · 53 MB · com transcrição
+- [ ] `256` 2022-11-17 · gRPC & protocol buffers · 73 MB · com transcrição
+- [ ] `255` 2022-11-10 · Debugging Go · 51 MB · com transcrição
+- [ ] `254` 2022-11-04 · Go in medicine & biology · 65 MB · com transcrição
+- [ ] `253` 2022-10-27 · Spooky stories to scare devs 👻 · 58 MB · com transcrição
+- [ ] `252` 2022-10-20 · Who owns our code? · 64 MB · com transcrição
+- [ ] `251` 2022-10-13 · Hacking with Go: Part 2 · 63 MB · com transcrição
+- [ ] `250` 2022-10-07 · Mat's GopherCon EU diary · 63 MB · com transcrição
+- [ ] `249` 2022-09-30 · Functional programming with generics? · 52 MB · com transcrição
+- [ ] `248` 2022-09-22 · Engineering interview tips & tricks · 60 MB · com transcrição
+- [ ] `247` 2022-09-15 · Stay agile out there · 60 MB · com transcrição
+- [ ] `246` 2022-09-08 · Avoiding bloat · 62 MB · com transcrição
+- [ ] `245` 2022-09-01 · Inside GopherCon · 63 MB · com transcrição
+- [ ] `244` 2022-08-27 · The art of the PR: Part 2 · 53 MB · com transcrição
+- [ ] `243` 2022-08-18 · The art of the PR: Part 1 · 60 MB · com transcrição
+- [ ] `242` 2022-08-11 · The pain of dependency management · 43 MB · com transcrição
+- [ ] `241` 2022-08-04 · Gophers Say! GopherCon EU Edition · 40 MB · com transcrição
+- [ ] `240` 2022-07-28 · What's new in Go 1.19 · 71 MB · com transcrição
+- [ ] `239` 2022-07-21 · Go for beginners ♻️ · 62 MB · com transcrição
+- [ ] `238` 2022-07-14 · Might Go actually be OOP? · 58 MB · com transcrição
+- [ ] `237` 2022-07-07 · Go tooling ♻️ · 65 MB · com transcrição
+- [ ] `236` 2022-06-30 · Thoughts on velocity · 74 MB · com transcrição
+- [ ] `235` 2022-06-23 · 2053: A Go Odyssey · 54 MB · com transcrição
+- [ ] `234` 2022-06-16 · Observability in the wild: strategies that work · 57 MB · com transcrição
+- [ ] `233` 2022-06-09 · Going through the news · 60 MB · com transcrição
+- [ ] `232` 2022-06-02 · The myth of incremental progress · 71 MB · com transcrição
+- [ ] `231` 2022-05-26 · Berlin's transition to Go · 60 MB · com transcrição
+- [ ] `230` 2022-05-19 · Revisiting Caddy · 51 MB · com transcrição
+- [ ] `229` 2022-05-12 · What to do when projects get big and messy · 65 MB · com transcrição
+- [ ] `228` 2022-05-05 · Go and PHP sitting in a tree... · 54 MB · com transcrição
+- [ ] `227` 2022-04-28 · Analyzing static analysis · 56 MB · com transcrição
+- [ ] `226` 2022-04-21 · Instrumentation for gophers · 58 MB · com transcrição
+- [ ] `225` 2022-04-14 · Go code organization best practices · 59 MB · com transcrição
+- [ ] `224` 2022-04-07 · Answering questions for the Go-curious · 59 MB · com transcrição
+- [ ] `223` 2022-03-31 · How can we prevent legacy from creeping in? · 75 MB · com transcrição
+- [ ] `222` 2022-03-25 · Making the command line glamorous · 87 MB · com transcrição
+- [ ] `221` 2022-03-17 · Mastering Go · 40 MB · com transcrição
+- [ ] `220` 2022-03-10 · Bob Logblaw Log Blog · 66 MB · com transcrição
+- [ ] `219` 2022-03-03 · Why immutable databases? · 56 MB · com transcrição
+- [ ] `218` 2022-02-24 · Going with GraphQL · 56 MB · com transcrição
+- [ ] `217` 2022-02-17 · The *other* features in Go 1.18 · 58 MB · com transcrição
+- [ ] `216` 2022-02-10 · Building and using APIs with Go · 48 MB · com transcrição
+- [ ] `215` 2022-02-03 · MLOps in Go · 44 MB · com transcrição
+- [ ] `214` 2022-01-27 · Migrations without migraines · 47 MB · com transcrição
+- [ ] `213` 2022-01-20 · AI-driven development in Go · 48 MB · com transcrição
+- [ ] `212` 2022-01-13 · Go beyond work · 43 MB · com transcrição
+- [ ] `211` 2022-01-06 · Gophers Say! GopherCon Edition · 53 MB · com transcrição
+- [ ] `20220103-12391a8d` 2022-01-03 · The funny bits from 2021 · 27 MB · sem transcrição
+- [ ] `210` 2021-12-16 · Mat asks the Go Team anything · 56 MB · com transcrição
+- [ ] `209` 2021-12-09 · Coding Go in the blind · 51 MB · com transcrição
+- [ ] `208` 2021-12-02 · Our first decade with Go · 58 MB · com transcrição
+- [ ] `207` 2021-11-25 · Maintenance in the open · 66 MB · com transcrição
+- [ ] `206` 2021-11-18 · Eventually consistent (managing data at scale) · 64 MB · com transcrição
+- [ ] `205` 2021-11-11 · Hacking with Go: Part 1 · 71 MB · com transcrição
+- [ ] `204` 2021-11-04 · Discussing Go's annual developer survey · 71 MB · com transcrição
+- [ ] `203` 2021-10-28 · Just about managing · 49 MB · com transcrição
+- [ ] `202` 2021-10-21 · Maintaining ourselves · 60 MB · com transcrição
+- [ ] `201` 2021-10-14 · eBPF and Go · 57 MB · com transcrição
+- [ ] `200` 2021-10-07 · Gophers Say What!? · 76 MB · com transcrição
+- [ ] `199` 2021-09-30 · Go on hardware: TinyGo in the wild · 67 MB · com transcrição
+- [ ] `198` 2021-09-23 · The little known team that keeps Go going · 63 MB · com transcrição
+- [ ] `197` 2021-09-16 · Books that teach Go · 75 MB · com transcrição
+- [ ] `196` 2021-09-09 · Building actually maintainable software · 69 MB · com transcrição
+- [ ] `195` 2021-09-02 · To build, or to buy, that is the question · 66 MB · com transcrição
+- [ ] `194` 2021-08-26 · Don't forget about memory management · 57 MB · com transcrição
+- [ ] `193` 2021-08-19 · Caddy V2 · 57 MB · com transcrição
+- [ ] `192` 2021-08-12 · Data streaming and Benthos · 62 MB · com transcrição
+- [ ] `191` 2021-08-05 · Opening up the opinion box · 54 MB · com transcrição
+- [ ] `190` 2021-07-29 · How to make mistakes in Go · 61 MB · com transcrição
+- [ ] `189` 2021-07-22 · Do devs need a product manager? · 69 MB · com transcrição
+- [ ] `188` 2021-07-15 · SIV and the V2+ issue · 77 MB · com transcrição
+- [ ] `187` 2021-07-08 · Fuzzing in the standard library · 59 MB · com transcrição
+- [ ] `186` 2021-07-01 · Pop quiz time! 😱 · 61 MB · com transcrição
+- [ ] `185` 2021-06-24 · Giving TDD a Go · 67 MB · com transcrição
+- [ ] `184` 2021-06-17 · All about Porter · 68 MB · com transcrição
+- [ ] `183` 2021-06-10 · Using Go in unusual ways · 48 MB · com transcrição
+- [ ] `182` 2021-06-03 · Go Battlesnake Go! · 67 MB · com transcrição
+- [ ] `181` 2021-05-27 · Building for Ethereum in Go · 61 MB · com transcrição
+- [ ] `180` 2021-05-20 · Are frameworks getting an Encore? · 64 MB · com transcrição
+- [ ] `179` 2021-05-13 · Event-driven systems · 69 MB · com transcrição
+- [ ] `178` 2021-05-06 · What makes wonderful workshops? · 65 MB · com transcrição
+- [ ] `177` 2021-04-29 · Building startups with Go · 68 MB · com transcrição
+- [ ] `176` 2021-04-22 · TCP & UDP · 64 MB · com transcrição
+- [ ] `175` 2021-04-15 · The ultimate guide to crafting your GopherCon proposal · 81 MB · com transcrição
+- [ ] `174` 2021-04-08 · Trials and tribulations of testing in Go · 70 MB · com transcrição
+- [ ] `173` 2021-04-01 · Releasing with (and without) GoReleaser · 62 MB · com transcrição
+- [ ] `172` 2021-03-25 · Design philosophy · 82 MB · com transcrição
+- [ ] `171` 2021-03-18 · go:embed · 63 MB · com transcrição
+- [ ] `170` 2021-03-11 · Talkin' 'bout code generation · 88 MB · com transcrição
+- [ ] `169` 2021-03-04 · Go at Clever · 60 MB · com transcrição
+- [ ] `168` 2021-02-25 · Indecent (language) Proposals: Part 2 · 72 MB · com transcrição
+- [ ] `167` 2021-02-18 · The art of reading the docs · 73 MB · com transcrição
+- [ ] `166` 2021-02-11 · Indecent (language) Proposals: Part 1 · 61 MB · com transcrição
+- [ ] `165` 2021-02-04 · When Go programs end · 56 MB · com transcrição
+- [ ] `164` 2021-01-28 · Why writing is important · 82 MB · com transcrição
+- [ ] `163` 2021-01-21 · CUE: Configuration superpowers for everyone · 58 MB · com transcrição
+- [ ] `162` 2021-01-14 · We're talkin' CI/CD · 70 MB · com transcrição
+- [ ] `161` 2021-01-07 · Go Panic! · 60 MB · com transcrição
+- [ ] `160` 2020-12-17 · Go in other spoken languages · 69 MB · com transcrição
+- [ ] `159` 2020-12-10 · What to expect when you’re NOT expecting · 50 MB · com transcrição
+- [ ] `20201204-9ecb619d` 2020-12-04 · The engineer who changed the game · 34 MB · sem transcrição
+- [ ] `158` 2020-12-03 · Play with Go · 69 MB · com transcrição
+- [ ] `157` 2020-11-26 · The secret life of gophers · 62 MB · com transcrição
+- [ ] `156` 2020-11-19 · When distributed systems Go wrong · 67 MB · com transcrição
+- [ ] `155` 2020-11-12 · What would you remove from Go? · 69 MB · com transcrição
+- [ ] `154` 2020-11-05 · How Go helped save HealthCare.gov · 66 MB · com transcrição
+- [ ] `153` 2020-10-29 · GitHub's Go-powered CLI · 76 MB · com transcrição
+- [ ] `152` 2020-10-22 · #GoVirCon · 62 MB · com transcrição
+- [ ] `151` 2020-10-15 · Introducing your team to Go · 65 MB · com transcrição
+- [ ] `150` 2020-10-08 · Cloud Native Go · 68 MB · com transcrição
+- [ ] `149` 2020-10-01 · There's a lot to learn about teaching Go · 74 MB · com transcrição
+- [ ] `148` 2020-09-24 · The one with Brad Fitzpatrick · 64 MB · com transcrição
+- [ ] `147` 2020-09-17 · Community Q&A · 77 MB · com transcrição
+- [ ] `146` 2020-09-10 · Hits of the Summer · 61 MB · sem transcrição
+- [ ] `145` 2020-09-03 · Füźžįñg · 57 MB · com transcrição
+- [ ] `144` 2020-08-27 · Building desktop apps with Go + web tech · 55 MB · com transcrição
+- [ ] `143` 2020-08-20 · context.Context · 68 MB · com transcrição
+- [ ] `142` 2020-08-13 · All about that infra(structure) · 64 MB · com transcrição
+- [ ] `141` 2020-08-06 · {"encoding":"json"} · 55 MB · com transcrição
+- [ ] `140` 2020-07-30 · The latest on Generics · 52 MB · com transcrição
+- [ ] `139` 2020-07-23 · The future of Testify · 59 MB · com transcrição
+- [ ] `138` 2020-07-16 · Your first week with Go · 59 MB · com transcrição
+- [ ] `137` 2020-07-09 · Focusing in on PostgreSQL · 74 MB · com transcrição
+- [ ] `136` 2020-07-02 · Go in production at Pace.dev · 74 MB · com transcrição
+- [ ] `135` 2020-06-25 · We have regrets · 70 MB · com transcrição
+- [ ] `134` 2020-06-19 · Beginnings · 76 MB · com transcrição
+- [ ] `133` 2020-06-11 · Reflection and meta programming · 60 MB · com transcrição
+- [ ] `132` 2020-05-28 · The trouble with databases · 63 MB · com transcrição
+- [ ] `131` 2020-05-21 · On community and safety · 54 MB · com transcrição
+- [ ] `130` 2020-05-14 · Challenges of distributed messaging systems · 76 MB · com transcrição
+- [ ] `129` 2020-05-07 · Black Hat Go · 64 MB · com transcrição
+- [ ] `128` 2020-04-30 · Immediate mode GUIs · 61 MB · com transcrição
+- [ ] `127` 2020-04-23 · WebRTC in Go · 67 MB · com transcrição
+- [ ] `126` 2020-04-16 · The monolith vs microservices debate · 67 MB · com transcrição
+- [ ] `125` 2020-04-09 · Organizing for the community · 72 MB · com transcrição
+- [ ] `124` 2020-04-02 · Enterprise Go? · 59 MB · com transcrição
+- [ ] `123` 2020-03-26 · WFH · 69 MB · com transcrição
+- [ ] `122` 2020-03-19 · The Zen of Go · 66 MB · com transcrição
+- [ ] `20200316-a2fee689` 2020-03-16 · It is Go Time! · 2 MB · sem transcrição
+- [ ] `121` 2020-03-12 · Pow! Pow! Power tools! · 65 MB · com transcrição
+- [ ] `120` 2020-03-05 · On the verge of new AI possibilities · 57 MB · com transcrição
+- [ ] `119` 2020-02-27 · Stop the presses · 70 MB · com transcrição
+- [ ] `118` 2020-02-20 · Quack like a wha-? · 71 MB · com transcrição
+- [ ] `117` 2020-02-13 · Telemetry and the art of measuring what matters · 68 MB · com transcrição
+- [ ] `116` 2020-02-06 · Unusual uses for Go: GUIs · 96 MB · com transcrição
+- [ ] `115` 2020-01-30 · Grokking Go.dev · 112 MB · com transcrição
+- [ ] `114` 2020-01-21 · Cloudy with a chance of Kelsey Hightower · 95 MB · com transcrição
+- [ ] `20200116-c5bfa423` 2020-01-16 · Go at Heroku · 34 MB · sem transcrição
+- [ ] `113` 2020-01-14 · Go at Cloudflare · 83 MB · com transcrição
+- [ ] `112` 2020-01-07 · defer GoTime() · 93 MB · com transcrição
+- [ ] `111` 2019-12-24 · Bugs are in the air · 84 MB · com transcrição
+- [ ] `110` 2019-12-17 · The fireside edition 🔥 · 95 MB · com transcrição
+- [ ] `109` 2019-12-10 · Concurrency, parallelism, and async design · 79 MB · com transcrição
+- [ ] `108` 2019-11-27 · Graph databases · 95 MB · com transcrição
+- [ ] `107` 2019-11-22 · Compilers and interpreters · 101 MB · com transcrição
+- [ ] `106` 2019-11-11 · Code editors and language servers · 89 MB · com transcrição
+- [ ] `105` 2019-11-01 · Kubernetes and Cloud Native · 86 MB · com transcrição
+- [ ] `104` 2019-10-24 · Building search tools in Go · 90 MB · com transcrição
+- [ ] `103` 2019-10-17 · All about caching · 92 MB · com transcrição
+- [ ] `102` 2019-10-09 · On application design · 96 MB · com transcrição
+- [ ] `101` 2019-10-03 · Security for Gophers · 82 MB · com transcrição
+- [ ] `100` 2019-09-25 · Creating the Go programming language · 96 MB · com transcrição
+- [ ] `99` 2019-09-20 · Hiring and nurturing junior developers · 108 MB · com transcrição
+- [ ] `98` 2019-09-11 · Generics in Go · 79 MB · com transcrição
+- [ ] `97` 2019-09-04 · LIVE from Gophercon UK · 115 MB · com transcrição
+- [ ] `96` 2019-09-03 · Serverless and Go · 94 MB · com transcrição
+- [ ] `20190827-9ee05222` 2019-08-27 · The infrastructure effect: COBOL and Go · 40 MB · sem transcrição
+- [ ] `95` 2019-08-20 · The importance of representation · 88 MB · com transcrição
+- [ ] `94` 2019-08-09 · Structuring your Go apps · 101 MB · com transcrição
+- [ ] `93` 2019-08-05 · If you've never been to GopherCon... · 93 MB · com transcrição
+- [ ] `20190723-06c3d9b0` 2019-07-23 · Go is eating the world of software · 79 MB · sem transcrição
+- [ ] `92` 2019-07-16 · Web development in Go · 95 MB · com transcrição
+- [ ] `91` 2019-07-11 · if err != nil · 105 MB · com transcrição
+- [ ] `90` 2019-07-03 · Go tooling · 96 MB · com transcrição
+- [ ] `89` 2019-06-12 · The art of execution · 118 MB · com transcrição
+- [ ] `88` 2019-06-07 · Go 💚 open source · 94 MB · com transcrição
+- [ ] `87` 2019-05-29 · Functional programming? · 106 MB · com transcrição
+- [ ] `86` 2019-05-22 · Go modules and the Athens project · 111 MB · com transcrição
+- [ ] `85` 2019-05-15 · Go for beginners · 97 MB · com transcrição
+- [ ] `84` 2019-05-08 · Hardware hacking with TinyGo and Gopherbot · 125 MB · com transcrição
+- [ ] `83` 2019-05-02 · It's time to talk about testing · 119 MB · com transcrição
+- [ ] `82` 2019-04-23 · Hiring and job interviews · 101 MB · com transcrição
+- [ ] `81` 2019-04-16 · All about APIs! · 98 MB · com transcrição
+- [ ] `80` 2019-04-09 · Go 2 and the future of Go · 97 MB · com transcrição
+- [ ] `79` 2018-05-07 · New Go branding strategy · 53 MB · com transcrição
+- [ ] `78` 2018-04-30 · Hacking drones with Go · 51 MB · com transcrição
+- [ ] `20180425-062b4945` 2018-04-25 · BONUS – Go and WebAssembly (Wasm) · 3 MB · sem transcrição
+- [ ] `77` 2018-04-23 · Dependencies and the future of Go · 50 MB · sem transcrição
+- [ ] `76` 2018-04-13 · Building a distributed index with Go · 35 MB · com transcrição
+- [ ] `75` 2018-04-06 · GoLand IDE and managing Gopher Slack · 116 MB · com transcrição
+- [ ] `74` 2018-03-30 · Gophercises and creating content for Gophers · 70 MB · com transcrição
+- [ ] `73` 2018-03-23 · CockroachDB and distributed databases in Go · 93 MB · com transcrição
+- [ ] `72` 2018-03-22 · Learning and teaching Go · 92 MB · com transcrição
+- [ ] `71` 2018-03-22 · Go is for everyone · 86 MB · com transcrição
+- [ ] `70` 2018-03-16 · From Russia with love · 77 MB · com transcrição
+- [ ] `69` 2018-03-09 · Golang Flow, FaaS, and Buffalo · 70 MB · com transcrição
+- [ ] `68` 2018-03-01 · SPECIAL — Ask us anything! (pt. 2) · 91 MB · com transcrição
+- [ ] `67` 2018-02-23 · Supporting the Go community · 86 MB · com transcrição
+- [ ] `66` 2018-02-16 · Performance, fuzzing & magic · 69 MB · com transcrição
+- [ ] `65` 2018-02-06 · GopherCon Brazil & Genetics · 89 MB · com transcrição
+- [ ] `64` 2018-01-29 · InfluxDB & IoT Data · 87 MB · com transcrição
+- [ ] `63` 2018-01-15 · Changelog Takeover — K8s and Virtual Kubelet · 106 MB · com transcrição
+- [ ] `62` 2017-12-01 · Building Blocks · 102 MB · com transcrição
+- [ ] `61` 2017-11-25 · Loggregator, gRPC, Diodes · 92 MB · com transcrição
+- [ ] `60` 2017-11-17 · Why WADL When You Can Swagger? · 78 MB · com transcrição
+- [ ] `59` 2017-11-10 · Improved Improved Improved (i3) · 102 MB · com transcrição
+- [ ] `58` 2017-11-03 · Full-time Open Source · 86 MB · com transcrição
+- [ ] `57` 2017-09-15 · Presenting a Pragmatic Perspective · 97 MB · com transcrição
+- [ ] `56` 2017-09-08 · Container Security and Demystifying Complexity · 93 MB · com transcrição
+- [ ] `55` 2017-08-31 · Dep, Cross-platform, and Getting Started · 74 MB · com transcrição
+- [ ] `54` 2017-08-18 · Go at Walmart (and Scale) · 109 MB · com transcrição
+- [ ] `53` 2017-08-18 · GopherCon 2017: A Retrospective · 78 MB · com transcrição
+- [ ] `52` 2017-08-07 · All About The Go Compiler · 79 MB · com transcrição
+- [ ] `51` 2017-07-19 · Infosec research and app security · 101 MB · com transcrição
+- [ ] `50` 2017-07-06 · Bringing Kubernetes to Azure · 99 MB · com transcrição
+- [ ] `49` 2017-06-13 · Adventures in VS Code · 92 MB · com transcrição
+- [ ] `48` 2017-06-01 · Restic and backups (done right) · 81 MB · com transcrição
+- [ ] `47` 2017-05-25 · Docker, Moby, Containers · 68 MB · com transcrição
+- [ ] `46` 2017-05-12 · Periph.io, Drivers, Hardware · 62 MB · com transcrição
+- [ ] `45` 2017-05-04 · SPECIAL — Ask Us Anything! · 71 MB · com transcrição
+- [ ] `44` 2017-04-27 · Go4 and Contributing to Go · 77 MB · com transcrição
+- [ ] `43` 2017-04-20 · Getting Better, Mentoring, Drawing Gophers · 64 MB · com transcrição
+- [ ] `42` 2017-04-13 · Race detection, firmware, production-grade Go · 71 MB · com transcrição
+- [ ] `41` 2017-04-06 · Distributed Messaging and Network Clients · 44 MB · com transcrição
+- [ ] `40` 2017-03-31 · Game Development and Rebuilding Microservices · 64 MB · com transcrição
+- [ ] `39` 2017-03-24 · Splice, Audio, Compassion · 72 MB · com transcrição
+- [ ] `38` 2017-03-16 · Go Developer Survey · 58 MB · com transcrição
+- [ ] `37` 2017-03-09 · Gobot, Hardware, Gatekeeping · 69 MB · com transcrição
+- [ ] `36` 2017-03-02 · Dependency Management, Semver, Community Consensus · 64 MB · com transcrição
+- [ ] `35` 2017-02-23 · Honeycomb, Complex Systems, Saving Sanity · 55 MB · com transcrição
+- [ ] `34` 2017-02-16 · Pachyderm, Provenance, Data Lakes · 62 MB · com transcrição
+- [ ] `33` 2017-02-09 · Gopherize.me, GitHub Stars, BitBar · 62 MB · com transcrição
+- [ ] `32` 2017-02-02 · Hellogopher, whosthere? · 59 MB · com transcrição
+- [ ] `31` 2017-01-26 · Go, Jocko, Kafka · 63 MB · com transcrição
+- [ ] `30` 2017-01-19 · Discussing Imposter Syndrome · 77 MB · com transcrição
+- [ ] `29` 2017-01-12 · Go and Buffalo Live from Dunkin' Donuts · 55 MB · com transcrição
+- [ ] `28` 2016-12-23 · Creating a programming language · 69 MB · com transcrição
+- [ ] `27` 2016-12-15 · The Go Compiler and Go 1.8 · 57 MB · com transcrição
+- [ ] `26` 2016-12-14 · Teaching and Learning Go · 62 MB · com transcrição
+- [ ] `25` 2016-12-13 · Go Kit, Dependency Management, Microservices · 84 MB · com transcrição
+- [ ] `24` 2016-11-10 · Juju, Jujucharms, Gorram · 58 MB · com transcrição
+- [ ] `23` 2016-11-03 · Open Sourcing Chain's Developer Platform · 67 MB · com transcrição
+- [ ] `22` 2016-10-27 · Go work groups and hardware projects · 74 MB · com transcrição
+- [ ] `21` 2016-10-20 · Building a startup on Go · 56 MB · com transcrição
+- [ ] `20` 2016-10-13 · Kubernetes, Containers, Go · 72 MB · com transcrição
+- [ ] `19` 2016-10-06 · Programming Practices, Exercism, Open Source · 74 MB · com transcrição
+- [ ] `18` 2016-09-22 · Go in 5 Minutes & design patterns · 58 MB · com transcrição
+- [ ] `17` 2016-09-15 · Monorepos, Mentoring, Testing · 73 MB · com transcrição
+- [ ] `16` 2016-09-08 · SOLID Go Design · 72 MB · com transcrição
+- [ ] `15` 2016-09-01 · The Go Standard Library · 64 MB · com transcrição
+- [ ] `14` 2016-08-25 · Matt Holt on CaddyServer, the ACME Protocol, TLS · 66 MB · com transcrição
+- [ ] `13` 2016-08-18 · Francesc Campoy on GopherCon and understanding nil · 61 MB · com transcrição
+- [ ] `12` 2016-08-10 · Beyang Liu on Go at Sourcegraph and Writing Better Code · 51 MB · com transcrição
+- [ ] `11` 2016-08-10 · Jessie Frazelle on Maintaining Open Source, Docker, dotfiles · 64 MB · com transcrição
+- [ ] `10` 2016-08-01 · State of Go Survey and Go at Heroku · 59 MB · com transcrição
+- [ ] `9` 2016-07-28 · Scott Mansfield on Go at Netflix · 53 MB · com transcrição
+- [ ] `8` 2016-07-27 · Asim Aslam on Micro, the Go Microservice Toolkit · 53 MB · com transcrição
+- [ ] `7` 2016-07-26 · Raphaël Simon on goa, the Framework for Building Microservices · 53 MB · com transcrição
+- [ ] `6` 2016-06-23 · Bill Kennedy on Mechanical Sympathy · 48 MB · com transcrição
+- [ ] `5` 2016-06-21 · Sarah Adams on Test2Doc and Women Who Go · 47 MB · com transcrição
+- [ ] `4` 2016-06-16 · Go and Data Science · 55 MB · com transcrição
+- [ ] `3` 2016-06-10 · Early Go Adoption · 65 MB · com transcrição
+- [ ] `2` 2016-06-02 · Go Community Discussions · 48 MB · com transcrição
+- [ ] `1` 2016-05-19 · It's Go Time! · 32 MB · com transcrição

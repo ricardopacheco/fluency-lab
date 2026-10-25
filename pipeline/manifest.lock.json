@@ -1,4 +1,1476 @@
 {
+  "data/feeds/bbc_6min/ep-201119/audio.mp3": {
+    "license": "BBC: uso pessoal, não comercial",
+    "sha256": "8c4fe90542f565e67c2caa61147a92d219a75c90113ae9830bc651dbee825e02",
+    "size": 4108707,
+    "source": "bbc_6min",
+    "transcript": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english/ep-201119",
+    "url": "http://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p08yz26r.mp3"
+  },
+  "data/feeds/bbc_6min/ep-201126/audio.mp3": {
+    "license": "BBC: uso pessoal, não comercial",
+    "sha256": "3ff433c9cf31eb5598d7df18ad668e1a65984aae41e51a36eac19ce18d2753e2",
+    "size": 4104928,
+    "source": "bbc_6min",
+    "transcript": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english/ep-201126",
+    "url": "http://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p08zp9td.mp3"
+  },
+  "data/feeds/bbc_6min/ep-201203/audio.mp3": {
+    "license": "BBC: uso pessoal, não comercial",
+    "sha256": "c8a2ecb957645d3e82650d35e748842eb1cecab5a10ac80cbe2e0bd56bd49b47",
+    "size": 4106012,
+    "source": "bbc_6min",
+    "transcript": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english/ep-201203",
+    "url": "http://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p090czmp.mp3"
+  },
+  "data/feeds/bbc_6min/ep-201210/audio.mp3": {
+    "license": "BBC: uso pessoal, não comercial",
+    "sha256": "536ac1ed887fd8ed5b0ee88a1b2a06ae9b5502d6d75d8586d047e11280cb68ec",
+    "size": 4102042,
+    "source": "bbc_6min",
+    "transcript": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english/ep-201210",
+    "url": "http://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0910h3n.mp3"
+  },
+  "data/feeds/bbc_6min/ep-201217/audio.mp3": {
+    "license": "BBC: uso pessoal, não comercial",
+    "sha256": "30b5ea1f4b84059adc52d290c69d9837a911056585a79bd9dc185323598209b2",
+    "size": 4104302,
+    "source": "bbc_6min",
+    "transcript": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english/ep-201217",
+    "url": "http://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p091q8sq.mp3"
+  },
+  "data/feeds/bbc_6min/ep-201224/audio.mp3": {
+    "license": "BBC: uso pessoal, não comercial",
+    "sha256": "a6677d036bb3bf791ad4e043c64daa4cf266b593e88d7975211d4dc7c60ff3b9",
+    "size": 4107752,
+    "source": "bbc_6min",
+    "transcript": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english/ep-201224",
+    "url": "http://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p092d42z.mp3"
+  },
+  "data/feeds/bbc_6min/ep-201231/audio.mp3": {
+    "license": "BBC: uso pessoal, não comercial",
+    "sha256": "ca19e96cdbd5bb7a0fc31f6c07e7b56ffabb17e8c4fd1efbf2107f7fc01b25e3",
+    "size": 4106799,
+    "source": "bbc_6min",
+    "transcript": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english/ep-201231",
+    "url": "http://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p092q5r9.mp3"
+  },
+  "data/feeds/bbc_6min/ep-210107/audio.mp3": {
+    "license": "BBC: uso pessoal, não comercial",
+    "sha256": "95b070fac4818502e00d6b57400535c13ead5cdea4897ee5280f46768df5b671",
+    "size": 4109122,
+    "source": "bbc_6min",
+    "transcript": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english/ep-210107",
+    "url": "http://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p093b1dh.mp3"
+  },
+  "data/feeds/bbc_6min/ep-210114/audio.mp3": {
+    "license": "BBC: uso pessoal, não comercial",
+    "sha256": "9f2a656cdd9dea437dd914b95e534a06a1993947ffad459effaa8f4f406b426c",
+    "size": 4096773,
+    "source": "bbc_6min",
+    "transcript": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english/ep-210114",
+    "url": "http://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p093zv4w.mp3"
+  },
+  "data/feeds/bbc_6min/ep-210121/audio.mp3": {
+    "license": "BBC: uso pessoal, não comercial",
+    "sha256": "cb75ab6e851904c19cb69f66b157546106c3e8cb972fea20ceb0bb3fd6a03338",
+    "size": 4108277,
+    "source": "bbc_6min",
+    "transcript": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english/ep-210121",
+    "url": "http://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p094pcs0.mp3"
+  },
+  "data/feeds/bbc_6min/ep-210128/audio.mp3": {
+    "license": "BBC: uso pessoal, não comercial",
+    "sha256": "4d7de452d3345fac0f903d8029f375ee8dbc11d26b6d0b02caee21481c1daaa2",
+    "size": 4108915,
+    "source": "bbc_6min",
+    "transcript": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english/ep-210128",
+    "url": "http://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p095f8v9.mp3"
+  },
+  "data/feeds/bbc_6min/ep-210204/audio.mp3": {
+    "license": "BBC: uso pessoal, não comercial",
+    "sha256": "b2751bd809882f1a672cd59b0446526fe8b05e5afcd900ec3bb17993b1ff7c4d",
+    "size": 4093881,
+    "source": "bbc_6min",
+    "transcript": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english/ep-210204",
+    "url": "http://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p096134h.mp3"
+  },
+  "data/feeds/bbc_6min/ep-210211/audio.mp3": {
+    "license": "BBC: uso pessoal, não comercial",
+    "sha256": "12df4050284b84843b812e465a47b6ab47713702ab147196ca5a9a7b26bf4b96",
+    "size": 4108278,
+    "source": "bbc_6min",
+    "transcript": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english/ep-210211",
+    "url": "http://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p096nvg5.mp3"
+  },
+  "data/feeds/bbc_6min/ep-210218/audio.mp3": {
+    "license": "BBC: uso pessoal, não comercial",
+    "sha256": "290b370cdfbd2d27112716dd13009d8c55e754dde8a5c50eb019f602847237fd",
+    "size": 4107024,
+    "source": "bbc_6min",
+    "transcript": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english/ep-210218",
+    "url": "http://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p09773jj.mp3"
+  },
+  "data/feeds/bbc_6min/ep-210225/audio.mp3": {
+    "license": "BBC: uso pessoal, não comercial",
+    "sha256": "655f7eee7a0cc7f62c681eb6e839467032005895a0ec9a41dde75b5637dc9a42",
+    "size": 4107453,
+    "source": "bbc_6min",
+    "transcript": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english/ep-210225",
+    "url": "http://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0980mp7.mp3"
+  },
+  "data/feeds/bbc_6min/ep-210304/audio.mp3": {
+    "license": "BBC: uso pessoal, não comercial",
+    "sha256": "e057fb1639f09b32717053032303b37b09ad492b1fd76e98f459d84f43571491",
+    "size": 4107629,
+    "source": "bbc_6min",
+    "transcript": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english/ep-210304",
+    "url": "http://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p098p9kv.mp3"
+  },
+  "data/feeds/bbc_6min/ep-210311/audio.mp3": {
+    "license": "BBC: uso pessoal, não comercial",
+    "sha256": "cbfbf8cace6d9f858363afccfd6a58c9d93d0d4419fc473a423f487929505d37",
+    "size": 4107889,
+    "source": "bbc_6min",
+    "transcript": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english/ep-210311",
+    "url": "http://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p099cj01.mp3"
+  },
+  "data/feeds/bbc_6min/ep-210318/audio.mp3": {
+    "license": "BBC: uso pessoal, não comercial",
+    "sha256": "03fe625cedc219887dd6564f0655e829a52db5f9f9b27f46b38abf6f877e6a21",
+    "size": 4108077,
+    "source": "bbc_6min",
+    "transcript": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english/ep-210318",
+    "url": "http://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p09b27wl.mp3"
+  },
+  "data/feeds/bbc_6min/ep-210325/audio.mp3": {
+    "license": "BBC: uso pessoal, não comercial",
+    "sha256": "841a9d465f0d0712a66a84678ee3bcfb3f83a87566ab57d53d6dcf225a32a291",
+    "size": 4108352,
+    "source": "bbc_6min",
+    "transcript": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english/ep-210325",
+    "url": "http://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p09bsrjq.mp3"
+  },
+  "data/feeds/bbc_6min/ep-210401/audio.mp3": {
+    "license": "BBC: uso pessoal, não comercial",
+    "sha256": "bf28dd8286d83a763fde9903592b05a8cf54f2d1e5d6539d5a270c20c843041a",
+    "size": 4108710,
+    "source": "bbc_6min",
+    "transcript": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english/ep-210401",
+    "url": "http://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p09ch220.mp3"
+  },
+  "data/feeds/bbc_6min/ep-210408/audio.mp3": {
+    "license": "BBC: uso pessoal, não comercial",
+    "sha256": "6de8a26681cdf160cc269d003fad1fd28eeb8327e33167566a0c6f7bc3819e30",
+    "size": 4059588,
+    "source": "bbc_6min",
+    "transcript": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english/ep-210408",
+    "url": "http://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p09d0cxb.mp3"
+  },
+  "data/feeds/bbc_6min/ep-210415/audio.mp3": {
+    "license": "BBC: uso pessoal, não comercial",
+    "sha256": "9af520333f53e392385e31b636c9e578ca0bd7fe57eb273fd818a804c0fed14f",
+    "size": 4108256,
+    "source": "bbc_6min",
+    "transcript": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english/ep-210415",
+    "url": "http://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p09dqkw9.mp3"
+  },
+  "data/feeds/bbc_6min/ep-210422/audio.mp3": {
+    "license": "BBC: uso pessoal, não comercial",
+    "sha256": "51d82c3c323dc2d372b457a5832e6b98a970e8eda4e53c5dabbc1d3366615154",
+    "size": 4092609,
+    "source": "bbc_6min",
+    "transcript": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english/ep-210422",
+    "url": "http://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p09ffjq0.mp3"
+  },
+  "data/feeds/bbc_6min/ep-210429/audio.mp3": {
+    "license": "BBC: uso pessoal, não comercial",
+    "sha256": "5e93c24e2f7dd62a1ecc88613eecc2485039a3d0869e6e81f9255bc7a6900d05",
+    "size": 4108266,
+    "source": "bbc_6min",
+    "transcript": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english/ep-210429",
+    "url": "http://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p09g3t85.mp3"
+  },
+  "data/feeds/bbc_6min/ep-210506/audio.mp3": {
+    "license": "BBC: uso pessoal, não comercial",
+    "sha256": "d9d2a4ff2dc18dd2e58bc1f2d615a4b4f00fcaef68dae99eef5a5a415806441e",
+    "size": 4098247,
+    "source": "bbc_6min",
+    "transcript": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english/ep-210506",
+    "url": "http://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p09gskwk.mp3"
+  },
+  "data/feeds/bbc_6min/ep-210520/audio.mp3": {
+    "license": "BBC: uso pessoal, não comercial",
+    "sha256": "9a0995bb1454b92050cc745e7dd976e41b3c9138798cb42a192c0785274a068a",
+    "size": 4082124,
+    "source": "bbc_6min",
+    "transcript": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english/ep-210520",
+    "url": "http://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p09j3twf.mp3"
+  },
+  "data/feeds/bbc_6min/ep-210527/audio.mp3": {
+    "license": "BBC: uso pessoal, não comercial",
+    "sha256": "158224cbb4fc2a3d15168aca7f712e2043b4ec573014c487a8f79136bc5f61e9",
+    "size": 4092604,
+    "source": "bbc_6min",
+    "transcript": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english/ep-210527",
+    "url": "http://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p09jrcff.mp3"
+  },
+  "data/feeds/bbc_6min/ep-210603/audio.mp3": {
+    "license": "BBC: uso pessoal, não comercial",
+    "sha256": "832e8c8031bb94749f2bcacc6269e09415a485cff2025c8fbf616012bea1d061",
+    "size": 4097618,
+    "source": "bbc_6min",
+    "transcript": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english/ep-210603",
+    "url": "http://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p09kffg8.mp3"
+  },
+  "data/feeds/bbc_6min/ep-210610/audio.mp3": {
+    "license": "BBC: uso pessoal, não comercial",
+    "sha256": "26b57b3a9d7bdae23d855b99f1339e775db9abeb5b29d49a1617b89a45049caf",
+    "size": 4098241,
+    "source": "bbc_6min",
+    "transcript": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english/ep-210610",
+    "url": "http://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p09l2ccl.mp3"
+  },
+  "data/feeds/bbc_6min/ep-210617/audio.mp3": {
+    "license": "BBC: uso pessoal, não comercial",
+    "sha256": "3cdd5df3d0b3eb78fbd65879d5a992696654ba36b83df2224147692b9b0daae5",
+    "size": 4094713,
+    "source": "bbc_6min",
+    "transcript": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english/ep-210617",
+    "url": "http://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p09lsb4f.mp3"
+  },
+  "data/feeds/bbc_6min/ep-210624/audio.mp3": {
+    "license": "BBC: uso pessoal, não comercial",
+    "sha256": "d1c9955cf84db0456b9b19656fb93c07dec15b958034ee3446e42775415275ec",
+    "size": 4098241,
+    "source": "bbc_6min",
+    "transcript": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english/ep-210624",
+    "url": "http://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p09mf278.mp3"
+  },
+  "data/feeds/bbc_6min/ep-210701/audio.mp3": {
+    "license": "BBC: uso pessoal, não comercial",
+    "sha256": "6902ca2c6af8f5dd872a08c7a8c1faee9e1a3c5d9baa07af4c3d846ece52fe44",
+    "size": 4086769,
+    "source": "bbc_6min",
+    "transcript": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english/ep-210701",
+    "url": "http://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p09n2s90.mp3"
+  },
+  "data/feeds/bbc_6min/ep-210708/audio.mp3": {
+    "license": "BBC: uso pessoal, não comercial",
+    "sha256": "dc37bc55fe3287d778282aa035b4475ada19c77457cb071911e175f298ad87c5",
+    "size": 4098643,
+    "source": "bbc_6min",
+    "transcript": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english/ep-210708",
+    "url": "http://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p09nt60w.mp3"
+  },
+  "data/feeds/bbc_6min/ep-210715/audio.mp3": {
+    "license": "BBC: uso pessoal, não comercial",
+    "sha256": "fea66de3021c2e6bebdf57f32288d3a11dad8e0c7d62df66f070fab664c6b018",
+    "size": 4092591,
+    "source": "bbc_6min",
+    "transcript": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english/ep-210715",
+    "url": "http://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p09ph3zn.mp3"
+  },
+  "data/feeds/bbc_6min/ep-210719/audio.mp3": {
+    "license": "BBC: uso pessoal, não comercial",
+    "sha256": "e0b069ade042b6dab8d7a338db25a0d6f9a4f19e8cca60f4170b583c12bcc3ff",
+    "size": 4092200,
+    "source": "bbc_6min",
+    "transcript": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english/ep-210719",
+    "url": "http://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p09pth0m.mp3"
+  },
+  "data/feeds/bbc_6min/ep-210726/audio.mp3": {
+    "license": "BBC: uso pessoal, não comercial",
+    "sha256": "ea8c64a2a009fa15f7ec8536a65346543c624e0219d9bc3468807c53024e7585",
+    "size": 4084051,
+    "source": "bbc_6min",
+    "transcript": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english/ep-210726",
+    "url": "http://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p09qgb67.mp3"
+  },
+  "data/feeds/bbc_6min/ep-210729/audio.mp3": {
+    "license": "BBC: uso pessoal, não comercial",
+    "sha256": "5c009f53f95a892a064b813100006da8995a107f2495a2772006f64e1bfd32f0",
+    "size": 4302602,
+    "source": "bbc_6min",
+    "transcript": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english/ep-210729",
+    "url": "http://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p09qrdn5.mp3"
+  },
+  "data/feeds/bbc_6min/ep-210805/audio.mp3": {
+    "license": "BBC: uso pessoal, não comercial",
+    "sha256": "8009edb3a9eeabf5c5fe1ef6a34fd2beaaedb3a5248f234ec811196355d8a083",
+    "size": 4332734,
+    "source": "bbc_6min",
+    "transcript": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english/ep-210805",
+    "url": "http://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p09rf6bd.mp3"
+  },
+  "data/feeds/bbc_6min/ep-210809/audio.mp3": {
+    "license": "BBC: uso pessoal, não comercial",
+    "sha256": "aecf7bdeb69fc916256ad814205850132b47cdcbb1667738584ca7438e6dc05f",
+    "size": 4109762,
+    "source": "bbc_6min",
+    "transcript": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english/ep-210809",
+    "url": "http://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p09rqqgh.mp3"
+  },
+  "data/feeds/bbc_6min/ep-210812/audio.mp3": {
+    "license": "BBC: uso pessoal, não comercial",
+    "sha256": "d11ce1d96f0474d80216449439707bb9b90e2de0b9432c531b1de616c073f74f",
+    "size": 4281349,
+    "source": "bbc_6min",
+    "transcript": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english/ep-210812",
+    "url": "http://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p09s0lrs.mp3"
+  },
+  "data/feeds/bbc_6min/ep-210816/audio.mp3": {
+    "license": "BBC: uso pessoal, não comercial",
+    "sha256": "24555a83b3480f0d887e80fc9f836487fec1c3a2120083ab47d6ce20bf32bcd5",
+    "size": 4095341,
+    "source": "bbc_6min",
+    "transcript": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english/ep-210816",
+    "url": "http://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p09sc603.mp3"
+  },
+  "data/feeds/bbc_6min/ep-210819/audio.mp3": {
+    "license": "BBC: uso pessoal, não comercial",
+    "sha256": "aa7279c219f5d695b062794eec165b3c3023853998402e35b76d99d526bcacbc",
+    "size": 4326877,
+    "source": "bbc_6min",
+    "transcript": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english/ep-210819",
+    "url": "http://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p09smnk3.mp3"
+  },
+  "data/feeds/bbc_6min/ep-210823/audio.mp3": {
+    "license": "BBC: uso pessoal, não comercial",
+    "sha256": "78039a4e3b82ba6d76a778f18d653644d245e55efcc3db1d1f42946c1332dbd1",
+    "size": 4093445,
+    "source": "bbc_6min",
+    "transcript": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english/ep-210823",
+    "url": "http://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p09sywsz.mp3"
+  },
+  "data/feeds/bbc_6min/ep-210826/audio.mp3": {
+    "license": "BBC: uso pessoal, não comercial",
+    "sha256": "2ea6bc6ab34b195baa66113bbf265fdf01196c769e6e3f9cfc8f56e4ddbeed61",
+    "size": 4308698,
+    "source": "bbc_6min",
+    "transcript": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english/ep-210826",
+    "url": "http://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p09t7xdd.mp3"
+  },
+  "data/feeds/bbc_6min/ep-210902/audio.mp3": {
+    "license": "BBC: uso pessoal, não comercial",
+    "sha256": "af0b3fea4dfd8bd7caff6e29ff2435781bbed8222fa035e5bd5487c154ef7392",
+    "size": 4320408,
+    "source": "bbc_6min",
+    "transcript": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english/ep-210902",
+    "url": "http://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p09ttw8r.mp3"
+  },
+  "data/feeds/bbc_6min/ep-210906/audio.mp3": {
+    "license": "BBC: uso pessoal, não comercial",
+    "sha256": "7bf96514a747a816ad311e6f9fd7ad36c36d6d86663a00817ce8697f8c13fddd",
+    "size": 4099509,
+    "source": "bbc_6min",
+    "transcript": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english/ep-210906",
+    "url": "http://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p09v61pg.mp3"
+  },
+  "data/feeds/bbc_6min/ep-210909/audio.mp3": {
+    "license": "BBC: uso pessoal, não comercial",
+    "sha256": "c73c3b283d6edc3f24bf989fd1bb82dd47cf46cc460d78d19b997e3ae041186d",
+    "size": 4321843,
+    "source": "bbc_6min",
+    "transcript": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english/ep-210909",
+    "url": "http://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p09vj37f.mp3"
+  },
+  "data/feeds/bbc_6min/ep-210913/audio.mp3": {
+    "license": "BBC: uso pessoal, não comercial",
+    "sha256": "12b4fb7a6b379ef03c8f5a1f4dbab14f19263f6a095616830005435cd9e6bfbc",
+    "size": 4110981,
+    "source": "bbc_6min",
+    "transcript": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english/ep-210913",
+    "url": "http://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p09vtzdd.mp3"
+  },
+  "data/feeds/bbc_6min/ep-210916/audio.mp3": {
+    "license": "BBC: uso pessoal, não comercial",
+    "sha256": "6c218fa3c116b7bb5c3b3d2c82a3f33b8eb69ac7c75c0f1ffe6d4c4e5e397f14",
+    "size": 4320182,
+    "source": "bbc_6min",
+    "transcript": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english/ep-210916",
+    "url": "http://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p09w16h3.mp3"
+  },
+  "data/feeds/bbc_6min/ep-210920/audio.mp3": {
+    "license": "BBC: uso pessoal, não comercial",
+    "sha256": "cd99b902de71caf65c48e5a9d42b56365ca41536769e571eb17f1369191ea39d",
+    "size": 4118748,
+    "source": "bbc_6min",
+    "transcript": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english/ep-210920",
+    "url": "http://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p09wgnmn.mp3"
+  },
+  "data/feeds/bbc_6min/ep-210923/audio.mp3": {
+    "license": "BBC: uso pessoal, não comercial",
+    "sha256": "e8778454a97ce4116460cd8b64e21eec1138d9680914db7464949730341a182b",
+    "size": 4102000,
+    "source": "bbc_6min",
+    "transcript": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english/ep-210923",
+    "url": "http://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p09wqzzf.mp3"
+  },
+  "data/feeds/bbc_6min/ep-210927/audio.mp3": {
+    "license": "BBC: uso pessoal, não comercial",
+    "sha256": "7b14214cef96209189b8c3d9d6f348eb20c3317d22a65f3be820b66d047ea991",
+    "size": 4097601,
+    "source": "bbc_6min",
+    "transcript": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english/ep-210927",
+    "url": "http://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p09x2bkw.mp3"
+  },
+  "data/feeds/bbc_6min/ep-210930/audio.mp3": {
+    "license": "BBC: uso pessoal, não comercial",
+    "sha256": "c00fc86525e3ac092d008a0d119ed65917571a8bfb55f374a21988bfcbaa490a",
+    "size": 4095941,
+    "source": "bbc_6min",
+    "transcript": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english/ep-210930",
+    "url": "http://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p09xc1w5.mp3"
+  },
+  "data/feeds/bbc_6min/ep-211007/audio.mp3": {
+    "license": "BBC: uso pessoal, não comercial",
+    "sha256": "c66f8e0bfa80dda20018fe5891898c1a9d7d784fe0cf905879c42772c635de9b",
+    "size": 4052049,
+    "source": "bbc_6min",
+    "transcript": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english/ep-211007",
+    "url": "http://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p09y0959.mp3"
+  },
+  "data/feeds/bbc_6min/ep-211014/audio.mp3": {
+    "license": "BBC: uso pessoal, não comercial",
+    "sha256": "3403840c1684251babf18f78e9905d9784d880b952a6c64b5eeeff80487da2a6",
+    "size": 4038483,
+    "source": "bbc_6min",
+    "transcript": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english/ep-211014",
+    "url": "http://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p09yrnty.mp3"
+  },
+  "data/feeds/bbc_6min/ep-211021/audio.mp3": {
+    "license": "BBC: uso pessoal, não comercial",
+    "sha256": "35100ba17b64f7fe2fca1b361e408309a5e4d39d5299bf5c9ea1b03348bbeb2d",
+    "size": 4102650,
+    "source": "bbc_6min",
+    "transcript": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english/ep-211021",
+    "url": "http://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p09zh9b1.mp3"
+  },
+  "data/feeds/bbc_6min/ep-211028/audio.mp3": {
+    "license": "BBC: uso pessoal, não comercial",
+    "sha256": "d1bfa880eb2c86969aab08048e985f30148ef69206decf501ea04b843b77f643",
+    "size": 4105364,
+    "source": "bbc_6min",
+    "transcript": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english/ep-211028",
+    "url": "http://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0b0x3sf.mp3"
+  },
+  "data/feeds/bbc_6min/ep-211104/audio.mp3": {
+    "license": "BBC: uso pessoal, não comercial",
+    "sha256": "c2776c544e7d8cdd322affdb2cdaae016366c416d4e5dc7fc6558745b72e01ef",
+    "size": 4107875,
+    "source": "bbc_6min",
+    "transcript": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english/ep-211104",
+    "url": "http://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0b26vq2.mp3"
+  },
+  "data/feeds/bbc_6min/ep-211111/audio.mp3": {
+    "license": "BBC: uso pessoal, não comercial",
+    "sha256": "a872c2bffd16da12512b65456063673a46c8d23f6afbc8de24fb4979f8bf2c1d",
+    "size": 4099283,
+    "source": "bbc_6min",
+    "transcript": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english/ep-211111",
+    "url": "http://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0b3jc1k.mp3"
+  },
+  "data/feeds/bbc_6min/ep-211118/audio.mp3": {
+    "license": "BBC: uso pessoal, não comercial",
+    "sha256": "417c7504529f6be365a76fa4bae2074b3e1fb56309c348ce311e8bb47d63aa91",
+    "size": 4105154,
+    "source": "bbc_6min",
+    "transcript": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english/ep-211118",
+    "url": "http://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0b4zvw9.mp3"
+  },
+  "data/feeds/bbc_6min/ep-211125/audio.mp3": {
+    "license": "BBC: uso pessoal, não comercial",
+    "sha256": "f4becf1189736909ce511a2c51cbb07a57172e4995632884daaab088e4069486",
+    "size": 4094500,
+    "source": "bbc_6min",
+    "transcript": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english/ep-211125",
+    "url": "http://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0b69np4.mp3"
+  },
+  "data/feeds/bbc_6min/ep-211202/audio.mp3": {
+    "license": "BBC: uso pessoal, não comercial",
+    "sha256": "bfdcc49c639fb94f9686b32edaadfe4c770d841fb268ccc1772bce8dbfe56997",
+    "size": 4095125,
+    "source": "bbc_6min",
+    "transcript": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english/ep-211202",
+    "url": "http://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0b7nzxc.mp3"
+  },
+  "data/feeds/bbc_6min/ep-211209/audio.mp3": {
+    "license": "BBC: uso pessoal, não comercial",
+    "sha256": "4174893e06362bf8542cb5d766db05a528737f51093de536d3f834500ac80824",
+    "size": 4110799,
+    "source": "bbc_6min",
+    "transcript": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english/ep-211209",
+    "url": "http://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0b8yx1b.mp3"
+  },
+  "data/feeds/bbc_6min/ep-211216/audio.mp3": {
+    "license": "BBC: uso pessoal, não comercial",
+    "sha256": "2c5916e674fcb1640b9c51c76118212fa47765de507a44686a6e1de6e5970750",
+    "size": 4097838,
+    "source": "bbc_6min",
+    "transcript": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english/ep-211216",
+    "url": "http://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0bbccym.mp3"
+  },
+  "data/feeds/bbc_6min/ep-211223/audio.mp3": {
+    "license": "BBC: uso pessoal, não comercial",
+    "sha256": "a7630ccfe0ab91ec5b3d947a504b11e94f033d6c9bdc4355be1fd3b6a87795de",
+    "size": 4103667,
+    "source": "bbc_6min",
+    "transcript": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english/ep-211223",
+    "url": "http://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0bchnqs.mp3"
+  },
+  "data/feeds/bbc_6min/ep-211230/audio.mp3": {
+    "license": "BBC: uso pessoal, não comercial",
+    "sha256": "a4ccc27c0deec519511a3c3dd170092effc901b49a4d698e97a9715f07050c8d",
+    "size": 4109548,
+    "source": "bbc_6min",
+    "transcript": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english/ep-211230",
+    "url": "http://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0bdncn3.mp3"
+  },
+  "data/feeds/bbc_6min/ep-220106/audio.mp3": {
+    "license": "BBC: uso pessoal, não comercial",
+    "sha256": "643e2dd7c060a2488ac0b079554d653641c6de4858f4685ed1dbad3cb03c6c6e",
+    "size": 4110374,
+    "source": "bbc_6min",
+    "transcript": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2022/ep-220106",
+    "url": "http://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0bfp9nh.mp3"
+  },
+  "data/feeds/bbc_6min/ep-220113/audio.mp3": {
+    "license": "BBC: uso pessoal, não comercial",
+    "sha256": "8c40026691d583b6c30b2149628f9e2ed3c5c0b74a164379a77cf23df4b84c2d",
+    "size": 4068951,
+    "source": "bbc_6min",
+    "transcript": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2022/ep-220113",
+    "url": "http://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0bgzyqr.mp3"
+  },
+  "data/feeds/bbc_6min/ep-220120/audio.mp3": {
+    "license": "BBC: uso pessoal, não comercial",
+    "sha256": "3a5dddc337b968249e4e71fb3d25f7369ce43de0c691992b526ed3b1af43b3e8",
+    "size": 4093482,
+    "source": "bbc_6min",
+    "transcript": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2022/ep-220120",
+    "url": "http://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0bjcr3c.mp3"
+  },
+  "data/feeds/bbc_6min/ep-220127/audio.mp3": {
+    "license": "BBC: uso pessoal, não comercial",
+    "sha256": "1f00ed74ccd31abaae43a7abe89f7c75f9f777d5b27c0d369364312f7d9c7d87",
+    "size": 4097024,
+    "source": "bbc_6min",
+    "transcript": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2022/ep-220127",
+    "url": "http://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0bkp80b.mp3"
+  },
+  "data/feeds/bbc_6min/ep-220203/audio.mp3": {
+    "license": "BBC: uso pessoal, não comercial",
+    "sha256": "117bd6fe4c902a1bc6ce72db0ba6f96e2a169d2a64d74ceff259a9b9958bd7e3",
+    "size": 4106616,
+    "source": "bbc_6min",
+    "transcript": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2022/ep-220203",
+    "url": "http://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0blyxyg.mp3"
+  },
+  "data/feeds/bbc_6min/ep-220217/audio.mp3": {
+    "license": "BBC: uso pessoal, não comercial",
+    "sha256": "8db61d2ccdcf945e32560475e2963daac2a77313e864729d5949961d32f25edd",
+    "size": 4074008,
+    "source": "bbc_6min",
+    "transcript": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2022/ep-220217",
+    "url": "http://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0bpngpz.mp3"
+  },
+  "data/feeds/bbc_6min/ep-220224/audio.mp3": {
+    "license": "BBC: uso pessoal, não comercial",
+    "sha256": "6abcc97578db898e5dbf03e14366cf56a476f5db60b238ac76b7781a21667d25",
+    "size": 4104291,
+    "source": "bbc_6min",
+    "transcript": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2022/ep-220224",
+    "url": "http://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0bqz060.mp3"
+  },
+  "data/feeds/bbc_6min/ep-220303/audio.mp3": {
+    "license": "BBC: uso pessoal, não comercial",
+    "sha256": "6ef9bcd8e8453523146802abb8d68e011d54ac243877bb21425deba1e45a214e",
+    "size": 4019986,
+    "source": "bbc_6min",
+    "transcript": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2022/ep-220303",
+    "url": "http://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0bs9d8w.mp3"
+  },
+  "data/feeds/bbc_6min/ep-220310/audio.mp3": {
+    "license": "BBC: uso pessoal, não comercial",
+    "sha256": "44dd3d86c23cd4d2104289e226c02fe03b94346c2d11a2e8d8dec9be8fee5182",
+    "size": 4020832,
+    "source": "bbc_6min",
+    "transcript": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2022/ep-220310",
+    "url": "http://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0btb4xy.mp3"
+  },
+  "data/feeds/bbc_6min/ep-220317/audio.mp3": {
+    "license": "BBC: uso pessoal, não comercial",
+    "sha256": "82f3b21db04f88f2658915b4e75ceb2844951495cf2f6ce37d4fdbaacc237ad8",
+    "size": 4024598,
+    "source": "bbc_6min",
+    "transcript": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2022/ep-220317",
+    "url": "http://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0bvxn5t.mp3"
+  },
+  "data/feeds/bbc_6min/ep-220331/audio.mp3": {
+    "license": "BBC: uso pessoal, não comercial",
+    "sha256": "f8b00ac68e3ef71584534994e6425fed17fdab45b906bfb21153555f589a7589",
+    "size": 4036700,
+    "source": "bbc_6min",
+    "transcript": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2022/ep-220331",
+    "url": "http://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0byld4f.mp3"
+  },
+  "data/feeds/bbc_6min/ep-220407/audio.mp3": {
+    "license": "BBC: uso pessoal, não comercial",
+    "sha256": "8278fee635a53ebc55952b5698c6967c55bf2ce43a34b19e4c9c5f739eee87a1",
+    "size": 4091468,
+    "source": "bbc_6min",
+    "transcript": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2022/ep-220407",
+    "url": "http://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0bzx7bh.mp3"
+  },
+  "data/feeds/bbc_6min/ep-220414/audio.mp3": {
+    "license": "BBC: uso pessoal, não comercial",
+    "sha256": "dbe67afd83494779ff72d17e3627e8ffcf85544006ab99fbbb6c819651b06600",
+    "size": 4023531,
+    "source": "bbc_6min",
+    "transcript": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2022/ep-220414",
+    "url": "http://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0c18qjz.mp3"
+  },
+  "data/feeds/bbc_6min/ep-220421/audio.mp3": {
+    "license": "BBC: uso pessoal, não comercial",
+    "sha256": "b7be73be9547f5d5fbe25baaa63e72b33eb91fec6b0f9bcac35e4f7da9ddd35e",
+    "size": 4012461,
+    "source": "bbc_6min",
+    "transcript": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2022/ep-220421",
+    "url": "http://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0c2d4z7.mp3"
+  },
+  "data/feeds/bbc_6min/ep-220428/audio.mp3": {
+    "license": "BBC: uso pessoal, não comercial",
+    "sha256": "63301120a3ccd175037d2312100548115e7035bbd75eb6b9f7ada9b65ef98902",
+    "size": 4073280,
+    "source": "bbc_6min",
+    "transcript": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2022/ep-220428",
+    "url": "http://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0c3r61z.mp3"
+  },
+  "data/feeds/bbc_6min/ep-220505/audio.mp3": {
+    "license": "BBC: uso pessoal, não comercial",
+    "sha256": "d26dfec954ea254b449904fc0d47c6de69617269f5720341f1ed0880b348e2ef",
+    "size": 4013098,
+    "source": "bbc_6min",
+    "transcript": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2022/ep-220505",
+    "url": "http://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0c51h6v.mp3"
+  },
+  "data/feeds/bbc_6min/ep-220512/audio.mp3": {
+    "license": "BBC: uso pessoal, não comercial",
+    "sha256": "ce2ef8d058ba9c0cf773f94ab1e0bf5969124df933a6ec228c7b1202dab02171",
+    "size": 4027748,
+    "source": "bbc_6min",
+    "transcript": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2022/ep-220512",
+    "url": "http://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0c6c2tr.mp3"
+  },
+  "data/feeds/bbc_6min/ep-220526/audio.mp3": {
+    "license": "BBC: uso pessoal, não comercial",
+    "sha256": "4b13e1689e64bc83fe1164ad1f92a437a7dd976595326a9a62704685a05530cd",
+    "size": 4023381,
+    "source": "bbc_6min",
+    "transcript": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2022/ep-220526",
+    "url": "http://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0c96hnm.mp3"
+  },
+  "data/feeds/bbc_6min/ep-220609/audio.mp3": {
+    "license": "BBC: uso pessoal, não comercial",
+    "sha256": "85cd13d09b62c2d294d677a6d40da37022679136aaf836eb71e9c45311a59cb9",
+    "size": 4033361,
+    "source": "bbc_6min",
+    "transcript": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2022/ep-220609",
+    "url": "http://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0ccyck5.mp3"
+  },
+  "data/feeds/bbc_6min/ep-220616/audio.mp3": {
+    "license": "BBC: uso pessoal, não comercial",
+    "sha256": "85a2a0889e8d3ee74dee8e9d451707d5a4878268947fa5dff8955d82914c5e96",
+    "size": 4037548,
+    "source": "bbc_6min",
+    "transcript": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2022/ep-220616",
+    "url": "http://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0cf8x9k.mp3"
+  },
+  "data/feeds/bbc_6min/ep-220623/audio.mp3": {
+    "license": "BBC: uso pessoal, não comercial",
+    "sha256": "3200bad342d13792d3088964a094b5d7a539850fa8b789acfe35bd1c8326d3fe",
+    "size": 4046068,
+    "source": "bbc_6min",
+    "transcript": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2022/ep-220623",
+    "url": "http://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0cgnwxl.mp3"
+  },
+  "data/feeds/bbc_6min/ep-220630/audio.mp3": {
+    "license": "BBC: uso pessoal, não comercial",
+    "sha256": "ef5f11403bb726588b29e1c973c3166a6370976f627ac9eb9b5eb53ac0bfdef4",
+    "size": 4025837,
+    "source": "bbc_6min",
+    "transcript": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2022/ep-220630",
+    "url": "http://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0cj47gs.mp3"
+  },
+  "data/feeds/bbc_6min/ep-220707/audio.mp3": {
+    "license": "BBC: uso pessoal, não comercial",
+    "sha256": "91eaae44b71f7dd279c2a4c59e2b4059b1a268146de28767d7f2984a9a334c8d",
+    "size": 4026453,
+    "source": "bbc_6min",
+    "transcript": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2022/ep-220707",
+    "url": "http://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0ckdd3f.mp3"
+  },
+  "data/feeds/bbc_6min/ep-220714/audio.mp3": {
+    "license": "BBC: uso pessoal, não comercial",
+    "sha256": "0f93ca98ef324c9b975f829c0d7c844ee526b7bc5fa8533333d92154f690577a",
+    "size": 4023521,
+    "source": "bbc_6min",
+    "transcript": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2022/ep-220714",
+    "url": "http://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0cltwxk.mp3"
+  },
+  "data/feeds/bbc_6min/ep-220721/audio.mp3": {
+    "license": "BBC: uso pessoal, não comercial",
+    "sha256": "d6a5e4d7927834aa3b5ebf36a65884db66221d3b4996d8cfb1bda6d528a8707c",
+    "size": 4075805,
+    "source": "bbc_6min",
+    "transcript": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2022/ep-220721",
+    "url": "http://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0cn705c.mp3"
+  },
+  "data/feeds/bbc_6min/ep-220728/audio.mp3": {
+    "license": "BBC: uso pessoal, não comercial",
+    "sha256": "5daa351bdf66134152b8bdbd53bd45542efc3794337befea5e41652eb0cdbcc2",
+    "size": 4088959,
+    "source": "bbc_6min",
+    "transcript": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2022/ep-220728",
+    "url": "http://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0cpf3lq.mp3"
+  },
+  "data/feeds/bbc_6min/ep-220804/audio.mp3": {
+    "license": "BBC: uso pessoal, não comercial",
+    "sha256": "561a85d87cb47ec7ce2700ad648f4e9e3510f2a1e8b07cd4614d9a66250cf108",
+    "size": 4073063,
+    "source": "bbc_6min",
+    "transcript": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2022/ep-220804",
+    "url": "http://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0cr0yv7.mp3"
+  },
+  "data/feeds/bbc_6min/ep-220811/audio.mp3": {
+    "license": "BBC: uso pessoal, não comercial",
+    "sha256": "46ac4609c7fed51e9f54d017b5190200b2e03b265d7ef79606c1d98bb4cdb741",
+    "size": 4023079,
+    "source": "bbc_6min",
+    "transcript": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2022/ep-220811",
+    "url": "http://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0csfnn4.mp3"
+  },
+  "data/feeds/bbc_6min/ep-220818/audio.mp3": {
+    "license": "BBC: uso pessoal, não comercial",
+    "sha256": "02317d80283abfd8e90aa08771f74d3a022a24343cc07a9cb819e971a507da0a",
+    "size": 4026043,
+    "source": "bbc_6min",
+    "transcript": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2022/ep-220818",
+    "url": "http://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0ctvvqq.mp3"
+  },
+  "data/feeds/bbc_6min/ep-220825/audio.mp3": {
+    "license": "BBC: uso pessoal, não comercial",
+    "sha256": "652c424096be919f3623c49724562deb07f76baf233498f85e8c1c1137455fe7",
+    "size": 4035652,
+    "source": "bbc_6min",
+    "transcript": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2022/ep-220825",
+    "url": "http://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0cwb309.mp3"
+  },
+  "data/feeds/bbc_6min/ep-240711/audio.mp3": {
+    "license": "BBC: uso pessoal, não comercial",
+    "sha256": "f0c958543bb2ee72f626da990b81b759fbf8ae1abc096148bdcf77cb7c84643f",
+    "size": 4017766,
+    "source": "bbc_6min",
+    "transcript": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2024/ep-240711",
+    "url": "http://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0j9pss8.mp3"
+  },
+  "data/feeds/bbc_6min/ep-240718/audio.mp3": {
+    "license": "BBC: uso pessoal, não comercial",
+    "sha256": "1a342776368888c11f8ebf87e5bec609cd52189e0836ca805b1d8f23e805f29e",
+    "size": 4006819,
+    "source": "bbc_6min",
+    "transcript": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2024/ep-240718",
+    "url": "http://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0jc4kr5.mp3"
+  },
+  "data/feeds/bbc_6min/ep-240725/audio.mp3": {
+    "license": "BBC: uso pessoal, não comercial",
+    "sha256": "e7249be9ddf37d36e3bc0f926382017be02c1327a461cd77697e98a8dbfe6b6b",
+    "size": 4012928,
+    "source": "bbc_6min",
+    "transcript": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2024/ep-240725",
+    "url": "http://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0jdg84n.mp3"
+  },
+  "data/feeds/bbc_6min/ep-240912/audio.mp3": {
+    "license": "BBC: uso pessoal, não comercial",
+    "sha256": "cfac8b55e55c1423a9bb976ed0cab239ade486e52291e05148fd8b95a29baac2",
+    "size": 4228583,
+    "source": "bbc_6min",
+    "transcript": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2024/ep-240912",
+    "url": "http://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0jq236t.mp3"
+  },
+  "data/feeds/bbc_6min/ep-240926/audio.mp3": {
+    "license": "BBC: uso pessoal, não comercial",
+    "sha256": "36c305980cfb62adf88ab8acc98f360ce739f2be679403ca85b83a0471c435f7",
+    "size": 4012192,
+    "source": "bbc_6min",
+    "transcript": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2024/ep-240926",
+    "url": "http://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0jsw8hq.mp3"
+  },
+  "data/feeds/bbc_6min/ep-241003/audio.mp3": {
+    "license": "BBC: uso pessoal, não comercial",
+    "sha256": "07f5bcd237514013f1126bf5490cbc1f7be65d485db54be41d03d26b107def4c",
+    "size": 4222721,
+    "source": "bbc_6min",
+    "transcript": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2024/ep-241003",
+    "url": "http://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0jvbnqx.mp3"
+  },
+  "data/feeds/bbc_6min/ep-241010/audio.mp3": {
+    "license": "BBC: uso pessoal, não comercial",
+    "sha256": "54b28a7b39db886b8bf213d861b9f2868852f3ac73da79cd18a5d9595bfaa981",
+    "size": 4259713,
+    "source": "bbc_6min",
+    "transcript": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2024/ep-241010",
+    "url": "http://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0jwtfgh.mp3"
+  },
+  "data/feeds/bbc_6min/ep-241024/audio.mp3": {
+    "license": "BBC: uso pessoal, não comercial",
+    "sha256": "24636115ec4f880ef6aae05cad2b8e085427363f665d5b90c2655af5463fa3e6",
+    "size": 4296227,
+    "source": "bbc_6min",
+    "transcript": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2024/ep-241024",
+    "url": "http://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0jzty4d.mp3"
+  },
+  "data/feeds/bbc_6min/ep-241031/audio.mp3": {
+    "license": "BBC: uso pessoal, não comercial",
+    "sha256": "d3dd967a13f5980d54088d7be1a9dba0bffad63a08f9cbafa5522c0492481d4f",
+    "size": 4017549,
+    "source": "bbc_6min",
+    "transcript": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2024/ep-241031",
+    "url": "http://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0k1cywr.mp3"
+  },
+  "data/feeds/bbc_6min/ep-241107/audio.mp3": {
+    "license": "BBC: uso pessoal, não comercial",
+    "sha256": "b8fc37fc9990b9e9a52e98446c9b10de4196c9193791c51bb8b46a3edfcd8bfe",
+    "size": 4176579,
+    "source": "bbc_6min",
+    "transcript": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2024/ep-241107",
+    "url": "http://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0k2y253.mp3"
+  },
+  "data/feeds/bbc_6min/ep-241114/audio.mp3": {
+    "license": "BBC: uso pessoal, não comercial",
+    "sha256": "c8ecec45fdca0d887cb5206170edba57d200ce9f639b69940e3b9af2faeabf80",
+    "size": 4147793,
+    "source": "bbc_6min",
+    "transcript": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2024/ep-241114",
+    "url": "http://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0k4hdyh.mp3"
+  },
+  "data/feeds/bbc_6min/ep-241121/audio.mp3": {
+    "license": "BBC: uso pessoal, não comercial",
+    "sha256": "037966a6ad5e34a4614fa904019fd156113ee12d331da896b0e48889443b3244",
+    "size": 4362876,
+    "source": "bbc_6min",
+    "transcript": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2024/ep-241121",
+    "url": "http://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0k616p3.mp3"
+  },
+  "data/feeds/bbc_6min/ep-241128/audio.mp3": {
+    "license": "BBC: uso pessoal, não comercial",
+    "sha256": "21591e9ad9932f6cc27e3f349d76d5ad611f410c86abbc446fdd8871ba10a1c4",
+    "size": 4011069,
+    "source": "bbc_6min",
+    "transcript": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2024/ep-241128",
+    "url": "http://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0k7cg7q.mp3"
+  },
+  "data/feeds/bbc_6min/ep-241205/audio.mp3": {
+    "license": "BBC: uso pessoal, não comercial",
+    "sha256": "ac989980ce4a806270e1c5bbb78c2b16f993c9c21fd4c5ddb83705fbf387410b",
+    "size": 4164425,
+    "source": "bbc_6min",
+    "transcript": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2024/ep-241205",
+    "url": "http://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0k935pm.mp3"
+  },
+  "data/feeds/bbc_6min/ep-241212/audio.mp3": {
+    "license": "BBC: uso pessoal, não comercial",
+    "sha256": "b6e0b2e5c84f5e163d31ee804bef5ade3d544e743126016e105fc49575c1152d",
+    "size": 4166564,
+    "source": "bbc_6min",
+    "transcript": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2024/ep-241212",
+    "url": "http://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0kbjjm8.mp3"
+  },
+  "data/feeds/bbc_6min/ep-241219/audio.mp3": {
+    "license": "BBC: uso pessoal, não comercial",
+    "sha256": "595005555bf2f9b52c43a80fc6ca0bc12552b98cb693576058d25c0a0ea507f3",
+    "size": 4008949,
+    "source": "bbc_6min",
+    "transcript": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2024/ep-241219",
+    "url": "http://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0kczcvh.mp3"
+  },
+  "data/feeds/bbc_6min/ep-241226/audio.mp3": {
+    "license": "BBC: uso pessoal, não comercial",
+    "sha256": "f9bb38b7a59a7ea84315b3db7055db79ac38e63f387df683cd9ffc0122a455f9",
+    "size": 4172399,
+    "source": "bbc_6min",
+    "transcript": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2024/ep-241226",
+    "url": "http://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0kdsh48.mp3"
+  },
+  "data/feeds/bbc_6min/ep-250102/audio.mp3": {
+    "license": "BBC: uso pessoal, não comercial",
+    "sha256": "f5fea96d9ce0c7609fb03d9b83a31de48a0f4003ed2debb6a629e43e304233f9",
+    "size": 4190350,
+    "source": "bbc_6min",
+    "transcript": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2025/ep-250102",
+    "url": "http://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0kg6v8m.mp3"
+  },
+  "data/feeds/bbc_6min/ep-250109/audio.mp3": {
+    "license": "BBC: uso pessoal, não comercial",
+    "sha256": "dd330e69348b9d9105c3f48d6e303bb66731502d6be6f8c599da1daa828a609b",
+    "size": 4164646,
+    "source": "bbc_6min",
+    "transcript": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2025/ep-250109",
+    "url": "http://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0khk23x.mp3"
+  },
+  "data/feeds/bbc_6min/ep-250116/audio.mp3": {
+    "license": "BBC: uso pessoal, não comercial",
+    "sha256": "7e5b69ff1ddfdc3e283994cc6f85b3a1b6a00d47463d29abc03ae245faeac352",
+    "size": 4162554,
+    "source": "bbc_6min",
+    "transcript": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2025/ep-250116",
+    "url": "http://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0kk0c1g.mp3"
+  },
+  "data/feeds/bbc_6min/ep-250123/audio.mp3": {
+    "license": "BBC: uso pessoal, não comercial",
+    "sha256": "b2b4358b5ebf4642412bb0daa4a6d3d614a587dd23c0889726bfd9eab58afba6",
+    "size": 4221282,
+    "source": "bbc_6min",
+    "transcript": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2025/ep-250123",
+    "url": "http://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0klhsyp.mp3"
+  },
+  "data/feeds/bbc_6min/ep-250206/audio.mp3": {
+    "license": "BBC: uso pessoal, não comercial",
+    "sha256": "a644af8f157b996982e048289b5bec1bf25e7a26b66cb81c55f5a37f024a6457",
+    "size": 4218324,
+    "source": "bbc_6min",
+    "transcript": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2025/ep-250206",
+    "url": "http://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0kph029.mp3"
+  },
+  "data/feeds/bbc_6min/ep-250213/audio.mp3": {
+    "license": "BBC: uso pessoal, não comercial",
+    "sha256": "f54a8c8950e44937f9538b7b7ae839922c821e1eff5e276cdf567e821f8f3009",
+    "size": 4219947,
+    "source": "bbc_6min",
+    "transcript": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2025/ep-250213",
+    "url": "http://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0kqydl2.mp3"
+  },
+  "data/feeds/bbc_6min/ep-250911/audio.mp3": {
+    "license": "BBC: uso pessoal, não comercial",
+    "sha256": "2c5269c6e3511225ab96869de2bec39937d9e8d51f7522405917b25daee3305e",
+    "size": 4219538,
+    "source": "bbc_6min",
+    "transcript": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2025/ep-250911",
+    "url": "http://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0m24cnl.mp3"
+  },
+  "data/feeds/bbc_6min/ep-250918/audio.mp3": {
+    "license": "BBC: uso pessoal, não comercial",
+    "sha256": "320c534bb60136e0c491435bcdc34b4f3778d96c301c36a85bb46fce20e010cc",
+    "size": 4242860,
+    "source": "bbc_6min",
+    "transcript": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2025/ep-250918",
+    "url": "http://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0m3hsh0.mp3"
+  },
+  "data/feeds/bbc_6min/ep-250925/audio.mp3": {
+    "license": "BBC: uso pessoal, não comercial",
+    "sha256": "7ba53cb8f3ea6ce7c67573a531a21021b2548b1f594290675dae31d64b90bd81",
+    "size": 4229823,
+    "source": "bbc_6min",
+    "transcript": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2025/ep-250925",
+    "url": "http://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0m4vwpr.mp3"
+  },
+  "data/feeds/bbc_6min/ep-251002/audio.mp3": {
+    "license": "BBC: uso pessoal, não comercial",
+    "sha256": "7d2416df42c2cdc8b7fb88e0817d1d60d1761eef9e5ec42f57f9406e06195c85",
+    "size": 4223506,
+    "source": "bbc_6min",
+    "transcript": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2025/ep-251002",
+    "url": "http://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0m649zb.mp3"
+  },
+  "data/feeds/bbc_6min/ep-251009/audio.mp3": {
+    "license": "BBC: uso pessoal, não comercial",
+    "sha256": "48228025cb5e5c1d4e7742d6f29c28444ec3a1b5f5ff343c74983d7c3c33a0db",
+    "size": 4234827,
+    "source": "bbc_6min",
+    "transcript": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2025/ep-251009",
+    "url": "http://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0m7l268.mp3"
+  },
+  "data/feeds/bbc_6min/ep-251016/audio.mp3": {
+    "license": "BBC: uso pessoal, não comercial",
+    "sha256": "d227119108dcba175bf813b8c148f606803e526b14bcc3071316d1cb0c6e234d",
+    "size": 4274755,
+    "source": "bbc_6min",
+    "transcript": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2025/ep-251016",
+    "url": "http://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0m8wj7f.mp3"
+  },
+  "data/feeds/bbc_6min/ep-251023/audio.mp3": {
+    "license": "BBC: uso pessoal, não comercial",
+    "sha256": "d2fca18d8f8d7b3b6c7b09c5eadf72274187d03f1c63d7269d920bf7b6c16b9c",
+    "size": 4246639,
+    "source": "bbc_6min",
+    "transcript": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2025/ep-251023",
+    "url": "http://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0mb8d9d.mp3"
+  },
+  "data/feeds/bbc_6min/ep-251030/audio.mp3": {
+    "license": "BBC: uso pessoal, não comercial",
+    "sha256": "cd02aa2c2ad5068d28e6ba67bf6d31895ab31daec332082e77f7998ac3bf7eb1",
+    "size": 4202175,
+    "source": "bbc_6min",
+    "transcript": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2025/ep-251030",
+    "url": "http://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0mcpd9q.mp3"
+  },
+  "data/feeds/bbc_6min/ep-251106/audio.mp3": {
+    "license": "BBC: uso pessoal, não comercial",
+    "sha256": "2e5af6ed718f40190516db75b829845f88b0a191c74132ff4378d85b1532e9c0",
+    "size": 4227411,
+    "source": "bbc_6min",
+    "transcript": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2025/ep-251106",
+    "url": "http://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0mdyh4m.mp3"
+  },
+  "data/feeds/bbc_6min/ep-251113/audio.mp3": {
+    "license": "BBC: uso pessoal, não comercial",
+    "sha256": "69a4b0aad5b3fd671dc01d6ae163b850cff856c483bb931c6c1bf16a2aa49d0f",
+    "size": 4221960,
+    "source": "bbc_6min",
+    "transcript": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2025/ep-251113",
+    "url": "http://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0mg86hg.mp3"
+  },
+  "data/feeds/bbc_6min/ep-251120/audio.mp3": {
+    "license": "BBC: uso pessoal, não comercial",
+    "sha256": "ed404f96f27cf94e56c52816b3d94abba1120e02aa1d5fd875c6e605f98f54c7",
+    "size": 4172672,
+    "source": "bbc_6min",
+    "transcript": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2025/ep-251120",
+    "url": "http://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0mhrbx9.mp3"
+  },
+  "data/feeds/bbc_6min/ep-251127/audio.mp3": {
+    "license": "BBC: uso pessoal, não comercial",
+    "sha256": "2abda5551a2cb4460da6bd960cace0ef4d6dd3b8e840cb233d82794cea57fe3d",
+    "size": 4230579,
+    "source": "bbc_6min",
+    "transcript": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2025/ep-251127",
+    "url": "http://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0mk3cw9.mp3"
+  },
+  "data/feeds/bbc_6min/ep-251204/audio.mp3": {
+    "license": "BBC: uso pessoal, não comercial",
+    "sha256": "69b8b5169bb5694d301e29654c487196e9cb7c304b200365a54f4c986d8c406e",
+    "size": 4191695,
+    "source": "bbc_6min",
+    "transcript": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2025/ep-251204",
+    "url": "http://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0mljn3d.mp3"
+  },
+  "data/feeds/bbc_6min/ep-251211/audio.mp3": {
+    "license": "BBC: uso pessoal, não comercial",
+    "sha256": "e0e11b627d49805fcd608114d76d790734dc3c05268f6f92d0b1b29d3851f820",
+    "size": 4227132,
+    "source": "bbc_6min",
+    "transcript": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2025/ep-251211",
+    "url": "http://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0mmwdys.mp3"
+  },
+  "data/feeds/bbc_6min/ep-251218/audio.mp3": {
+    "license": "BBC: uso pessoal, não comercial",
+    "sha256": "7dac61a05dbdf7dde0cdf2577a1aa7d27940bd0b9ab3a05d8c7898a6e64d9775",
+    "size": 4193779,
+    "source": "bbc_6min",
+    "transcript": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2025/ep-251218",
+    "url": "http://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0mpbbnq.mp3"
+  },
+  "data/feeds/bbc_6min/ep-251225/audio.mp3": {
+    "license": "BBC: uso pessoal, não comercial",
+    "sha256": "9d766c697a89e237e096954575c755e0909967ca1dc2d2cb58e584153daf4fa6",
+    "size": 4308371,
+    "source": "bbc_6min",
+    "transcript": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2025/ep-251225",
+    "url": "http://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0mqb66k.mp3"
+  },
+  "data/feeds/bbc_6min/ep-260101/audio.mp3": {
+    "license": "BBC: uso pessoal, não comercial",
+    "sha256": "09fb5411173fd63d9808806aa024c180b45b284ad1ff5fde79a9ae896d9def1e",
+    "size": 4212420,
+    "source": "bbc_6min",
+    "transcript": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2026/ep-260101",
+    "url": "http://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0mrg671.mp3"
+  },
+  "data/feeds/bbc_6min/ep-260108/audio.mp3": {
+    "license": "BBC: uso pessoal, não comercial",
+    "sha256": "68513d73e910b4cae8c02c077415ff1ffafb7dc900a4541c0a19c34f5b535ac0",
+    "size": 4199780,
+    "source": "bbc_6min",
+    "transcript": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2026/ep-260108",
+    "url": "http://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0msrrsp.mp3"
+  },
+  "data/feeds/bbc_6min/ep-260115/audio.mp3": {
+    "license": "BBC: uso pessoal, não comercial",
+    "sha256": "5e25e2902e234b4680817ada34e0753709886dba328f6a2098b0b2ec2d70b8ee",
+    "size": 4204709,
+    "source": "bbc_6min",
+    "transcript": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2026/ep-260115",
+    "url": "http://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0mv3rzk.mp3"
+  },
+  "data/feeds/bbc_6min/ep-260129/audio.mp3": {
+    "license": "BBC: uso pessoal, não comercial",
+    "sha256": "5fb6f59fc1d245a5d45593b1f2dafdf5dfff6636c4ccf5a346174663b3506fd4",
+    "size": 4407955,
+    "source": "bbc_6min",
+    "transcript": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2026/ep-260129",
+    "url": "http://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0mxsj9g.mp3"
+  },
+  "data/feeds/bbc_6min/ep-260205/audio.mp3": {
+    "license": "BBC: uso pessoal, não comercial",
+    "sha256": "06a68228ba8a345b57b4cf9ebe3e6f767ae240f664d95e0723dde827f3cfd085",
+    "size": 4281048,
+    "source": "bbc_6min",
+    "transcript": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2026/ep-260205",
+    "url": "http://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0mz6968.mp3"
+  },
+  "data/feeds/bbc_6min/ep-260212/audio.mp3": {
+    "license": "BBC: uso pessoal, não comercial",
+    "sha256": "f6a159fcd4e30b0ccbafabf5275c60d4099d48f91711b9aab13d51f1fdbd64b1",
+    "size": 4271347,
+    "source": "bbc_6min",
+    "transcript": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2026/ep-260212",
+    "url": "http://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0n0lpmj.mp3"
+  },
+  "data/feeds/bbc_6min/ep-260219/audio.mp3": {
+    "license": "BBC: uso pessoal, não comercial",
+    "sha256": "ae02a102151a525fbf8b6ded77a53c69a409d2599b5b3db75dce4801ded35ce6",
+    "size": 4249167,
+    "source": "bbc_6min",
+    "transcript": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2026/ep-260219",
+    "url": "http://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0n1zt73.mp3"
+  },
+  "data/feeds/bbc_6min/ep-260226/audio.mp3": {
+    "license": "BBC: uso pessoal, não comercial",
+    "sha256": "aa874c5a797a24a3104d76b5a246f9373c3f779b605197f8a29f6dfe6397e92c",
+    "size": 4272393,
+    "source": "bbc_6min",
+    "transcript": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2026/ep-260226",
+    "url": "http://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0n3bp8v.mp3"
+  },
+  "data/feeds/bbc_6min/ep-260305/audio.mp3": {
+    "license": "BBC: uso pessoal, não comercial",
+    "sha256": "5b963330be4f7d1a20bf55bccb4b89da016dbc682b37660184835a4d4f6a4540",
+    "size": 4197258,
+    "source": "bbc_6min",
+    "transcript": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2026/ep-260305",
+    "url": "http://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0n4qrq1.mp3"
+  },
+  "data/feeds/bbc_6min/ep-260312/audio.mp3": {
+    "license": "BBC: uso pessoal, não comercial",
+    "sha256": "36e74aeea203da6a48a59bf795663c89edda76db520be7e6323b2c1c6efa7c92",
+    "size": 4068344,
+    "source": "bbc_6min",
+    "transcript": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2026/ep-260312",
+    "url": "http://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0n63bjf.mp3"
+  },
+  "data/feeds/bbc_6min/ep-260319/audio.mp3": {
+    "license": "BBC: uso pessoal, não comercial",
+    "sha256": "32c1233f6c3d05cfb2ef79d53f971aa1f45a2180cb8df38219abfba9e3caa855",
+    "size": 4266690,
+    "source": "bbc_6min",
+    "transcript": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2026/ep-260319",
+    "url": "http://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0n7j0wx.mp3"
+  },
+  "data/feeds/bbc_6min/ep-260326/audio.mp3": {
+    "license": "BBC: uso pessoal, não comercial",
+    "sha256": "5a6926b1fd7b1445a04a2dd02ce871c4ed93e669a40f4ad8412b7e0a7dfdffc7",
+    "size": 4147114,
+    "source": "bbc_6min",
+    "transcript": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2026/ep-260326",
+    "url": "http://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0n8vh7b.mp3"
+  },
+  "data/feeds/bbc_6min/ep-260402/audio.mp3": {
+    "license": "BBC: uso pessoal, não comercial",
+    "sha256": "26fc7cca283177a26ba46ac0763d832a7bc93e6d38d17c163a96a24fba1ebda1",
+    "size": 4174503,
+    "source": "bbc_6min",
+    "transcript": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2026/ep-260402",
+    "url": "http://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0nb6w9d.mp3"
+  },
+  "data/feeds/bbc_6min/ep-260409/audio.mp3": {
+    "license": "BBC: uso pessoal, não comercial",
+    "sha256": "8fbd6338845c57f524479879ded389c1969d6a2ad61b0222fcd2aed8dfe5583e",
+    "size": 4272263,
+    "source": "bbc_6min",
+    "transcript": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2026/ep-260409",
+    "url": "http://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0nccg0b.mp3"
+  },
+  "data/feeds/bbc_6min/ep-260416/audio.mp3": {
+    "license": "BBC: uso pessoal, não comercial",
+    "sha256": "7e2039b6e1a1508ada94f52310392c497848a171f784ca807566afe1e8aa2ca9",
+    "size": 4230225,
+    "source": "bbc_6min",
+    "transcript": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2026/ep-260416",
+    "url": "http://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0ndpzkz.mp3"
+  },
+  "data/feeds/bbc_6min/ep-260423/audio.mp3": {
+    "license": "BBC: uso pessoal, não comercial",
+    "sha256": "287aba798aceafaf3b6242e3647728e5ea16e8c525bce8a2919c4bd20b2166ae",
+    "size": 4239747,
+    "source": "bbc_6min",
+    "transcript": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2026/ep-260423",
+    "url": "http://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0ng2c3n.mp3"
+  },
+  "data/feeds/bbc_6min/ep-260430/audio.mp3": {
+    "license": "BBC: uso pessoal, não comercial",
+    "sha256": "9b29799c1612a1b3407ef0c97f5bf701e8c1471aae77cf1a27e3b05175d59b82",
+    "size": 4236530,
+    "source": "bbc_6min",
+    "transcript": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2026/ep-260430",
+    "url": "http://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0nhfvh9.mp3"
+  },
+  "data/feeds/bbc_6min/ep-260507/audio.mp3": {
+    "license": "BBC: uso pessoal, não comercial",
+    "sha256": "22333abd4c449b35e9da8ba20e0d18717aba329369268567915d1fdafdf15763",
+    "size": 4186773,
+    "source": "bbc_6min",
+    "transcript": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2026/ep-260507",
+    "url": "http://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0njskv5.mp3"
+  },
+  "data/feeds/bbc_6min/ep-260514/audio.mp3": {
+    "license": "BBC: uso pessoal, não comercial",
+    "sha256": "067a8c409836cdabda8aa8b4640f84e49608ac89da21fcee2e1b482538d646b4",
+    "size": 4179838,
+    "source": "bbc_6min",
+    "transcript": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2026/ep-260514",
+    "url": "http://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0nl4l5w.mp3"
+  },
+  "data/feeds/bbc_6min/ep-260521/audio.mp3": {
+    "license": "BBC: uso pessoal, não comercial",
+    "sha256": "0510c73e2110be98319fca3da8112fb76d9cb644033f600f6e84b0da215a00cd",
+    "size": 4198323,
+    "source": "bbc_6min",
+    "transcript": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2026/ep-260521",
+    "url": "http://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0nmfyjw.mp3"
+  },
+  "data/feeds/bbc_6min/ep-260528/audio.mp3": {
+    "license": "BBC: uso pessoal, não comercial",
+    "sha256": "38556fc59f7835d27f8fcf46f990c2020edf8993f746c74ea6c6d20ccc021897",
+    "size": 4195395,
+    "source": "bbc_6min",
+    "transcript": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2026/ep-260528",
+    "url": "http://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0nnpnyn.mp3"
+  },
+  "data/feeds/bbc_6min/ep-260604/audio.mp3": {
+    "license": "BBC: uso pessoal, não comercial",
+    "sha256": "710e7620844bf5099047a82dbe8bc90e61699a8804e4ae3d33ededa88e66bfa0",
+    "size": 4182549,
+    "source": "bbc_6min",
+    "transcript": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2026/ep-260604",
+    "url": "http://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0nq04vv.mp3"
+  },
+  "data/feeds/bbc_6min/ep-260611/audio.mp3": {
+    "license": "BBC: uso pessoal, não comercial",
+    "sha256": "ee9077250fe3801158fd9c88edc66cffc1451fa4368da567bb5b001c0297576c",
+    "size": 4181799,
+    "source": "bbc_6min",
+    "transcript": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2026/ep-260611",
+    "url": "http://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0nrcdc1.mp3"
+  },
+  "data/feeds/bbc_6min/ep-260618/audio.mp3": {
+    "license": "BBC: uso pessoal, não comercial",
+    "sha256": "d06b7f8d1df43867a5890d1fd1d02d6fc576b2f244fe280843e65c6b444d8991",
+    "size": 4275140,
+    "source": "bbc_6min",
+    "transcript": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2026/ep-260618",
+    "url": "http://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0nsp04k.mp3"
+  },
+  "data/feeds/bbc_6min/ep-260625/audio.mp3": {
+    "license": "BBC: uso pessoal, não comercial",
+    "sha256": "a2410ec3609aec429d8fddff9062983bb9bdaaf8762175403b2fb7712e353d18",
+    "size": 4263020,
+    "source": "bbc_6min",
+    "transcript": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2026/ep-260625",
+    "url": "http://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0ntzw6q.mp3"
+  },
+  "data/feeds/bbc_6min/ep-260702/audio.mp3": {
+    "license": "BBC: uso pessoal, não comercial",
+    "sha256": "484093bb5e8cb0b5e675fb7cbdf8dce8f13ee4aac2ab47777a49568893ff7ee6",
+    "size": 4171293,
+    "source": "bbc_6min",
+    "transcript": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2026/ep-260702",
+    "url": "http://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0nwb722.mp3"
+  },
+  "data/feeds/bbc_6min/ep-260709/audio.mp3": {
+    "license": "BBC: uso pessoal, não comercial",
+    "sha256": "4736aa7a1208022e48bd77129f6d571b1c37ee220daefd51e9f5cf0974ad5e4f",
+    "size": 4008442,
+    "source": "bbc_6min",
+    "transcript": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2026/ep-260709",
+    "url": "http://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0nxqqhc.mp3"
+  },
+  "data/feeds/bbc_6min/ep-260716/audio.mp3": {
+    "license": "BBC: uso pessoal, não comercial",
+    "sha256": "5433d0d6b61b73ef1e8c3663b4f9f33daac4d8b0996081a2b71fc22b3424cbec",
+    "size": 4130443,
+    "source": "bbc_6min",
+    "transcript": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2026/ep-260716",
+    "url": "http://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0ny289g.mp3"
+  },
+  "data/feeds/bbc_6min/ep-260723/audio.mp3": {
+    "license": "BBC: uso pessoal, não comercial",
+    "sha256": "7b12c88b966431a4cd2c18e007e5ed4ec919be539f0bbf609b1d5696a2630bb8",
+    "size": 4249212,
+    "source": "bbc_6min",
+    "transcript": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2026/ep-260723",
+    "url": "http://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0ny2jn5.mp3"
+  },
+  "data/feeds/bbc_6min/ep-260730/audio.mp3": {
+    "license": "BBC: uso pessoal, não comercial",
+    "sha256": "d8dfae9f1e3d46d78a8bd10a9e8d7577a1ebc991fa951513f1fce354a7f8b08b",
+    "size": 4192829,
+    "source": "bbc_6min",
+    "transcript": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2026/ep-260730",
+    "url": "http://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0p1q8ns.mp3"
+  },
+  "data/feeds/bbc_6min/ep-260806/audio.mp3": {
+    "license": "BBC: uso pessoal, não comercial",
+    "sha256": "c1698cbb9c3dbcebc26482c8fb78a6b753bb223c36ceec1d2b49d183619da1df",
+    "size": 4210980,
+    "source": "bbc_6min",
+    "transcript": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2026/ep-260806",
+    "url": "http://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0p2ygrc.mp3"
+  },
+  "data/feeds/bbc_6min/ep-260813/audio.mp3": {
+    "license": "BBC: uso pessoal, não comercial",
+    "sha256": "06c315e20f1e2d7e0e6100910c4fe984c1e6de9dfe35fa1c7b1391cefe9843bd",
+    "size": 4183294,
+    "source": "bbc_6min",
+    "transcript": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2026/ep-260813",
+    "url": "http://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0p4779b.mp3"
+  },
+  "data/feeds/bbc_6min/ep-260820/audio.mp3": {
+    "license": "BBC: uso pessoal, não comercial",
+    "sha256": "9d18458431b43d6c214ed6d1ee8a5acaf3e32afdde15d2b2cdc7aadfdd409687",
+    "size": 4195727,
+    "source": "bbc_6min",
+    "transcript": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2026/ep-260820",
+    "url": "http://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0p5h6cg.mp3"
+  },
+  "data/feeds/bbc_6min/ep-260827/audio.mp3": {
+    "license": "BBC: uso pessoal, não comercial",
+    "sha256": "d6bab9a9c5a804258f7217229968712bad8eda55b4f7d480d9e6d8cca8ab05d6",
+    "size": 4198689,
+    "source": "bbc_6min",
+    "transcript": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2026/ep-260827",
+    "url": "http://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0p6j2hz.mp3"
+  },
+  "data/feeds/bbc_6min/ep-260903/audio.mp3": {
+    "license": "BBC: uso pessoal, não comercial",
+    "sha256": "3922635ebc2daf4567718d135d180630fb3f0c46f67c99b8e11fa059f2af44af",
+    "size": 4185900,
+    "source": "bbc_6min",
+    "transcript": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2026/ep-260903",
+    "url": "http://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0p7p91r.mp3"
+  },
+  "data/feeds/bbc_6min/ep-260910/audio.mp3": {
+    "license": "BBC: uso pessoal, não comercial",
+    "sha256": "a79b9cc2837566293ba2dc3642ffc6950ef07335ceaf5bf1df11b787debfac83",
+    "size": 4196750,
+    "source": "bbc_6min",
+    "transcript": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2026/ep-260910",
+    "url": "http://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0p8w5by.mp3"
+  },
+  "data/feeds/bbc_6min/ep-260917/audio.mp3": {
+    "license": "BBC: uso pessoal, não comercial",
+    "sha256": "cc772aff42dea6753bb73f2acc70070c639eb12de1475b91bde287d911e81344",
+    "size": 4070516,
+    "source": "bbc_6min",
+    "transcript": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2026/ep-260917",
+    "url": "http://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0pb0qlf.mp3"
+  },
+  "data/feeds/bbc_6min/ep-260924/audio.mp3": {
+    "license": "BBC: uso pessoal, não comercial",
+    "sha256": "18d188615fd3113156a2dde79aabefa5ff7fffb06c8ce6af849f4c57d9d950bb",
+    "size": 4073202,
+    "source": "bbc_6min",
+    "transcript": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2026/ep-260924",
+    "url": "http://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0pc618w.mp3"
+  },
+  "data/feeds/bbc_6min/ep-261001/audio.mp3": {
+    "license": "BBC: uso pessoal, não comercial",
+    "sha256": "2c8dd0e1702e2de721cb0c4d84ec50e0437efacc81194ca8336a13ae4e02e085",
+    "size": 4167526,
+    "source": "bbc_6min",
+    "transcript": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2026/ep-261001",
+    "url": "http://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0pdc7mz.mp3"
+  },
+  "data/feeds/bbc_6min/ep-261008/audio.mp3": {
+    "license": "BBC: uso pessoal, não comercial",
+    "sha256": "cf6f5392cb3b44c41459bf786e7fdfad62e2e10ed7d8656ef95debed6b46a2e4",
+    "size": 4293101,
+    "source": "bbc_6min",
+    "transcript": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2026/ep-261008",
+    "url": "http://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0pfllv6.mp3"
+  },
+  "data/feeds/bbc_6min/ep-261015/audio.mp3": {
+    "license": "BBC: uso pessoal, não comercial",
+    "sha256": "dca85823bfc0cf8f7f85f590d76fbdd5acd12d66862f9c5dd793bc09dfe02c4f",
+    "size": 4374743,
+    "source": "bbc_6min",
+    "transcript": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2026/ep-261015",
+    "url": "http://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0pgs15w.mp3"
+  },
+  "data/feeds/bbc_6min/ep-261022/audio.mp3": {
+    "license": "BBC: uso pessoal, não comercial",
+    "sha256": "b550d73535067444764d34e4e90dd4f95c60e839679e93dd1b17fa7ba37a9f9d",
+    "size": 4403201,
+    "source": "bbc_6min",
+    "transcript": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2026/ep-261022",
+    "url": "http://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0phyzz9.mp3"
+  },
+  "data/feeds/corecursive/20260804-ad206815/audio.mp3": {
+    "license": "Todos os direitos reservados: uso pessoal",
+    "sha256": "d43f69dec261306882c84c6b5ad9888bd51377ba55472448fbc879448486d64b",
+    "size": 51943936,
+    "source": "corecursive",
+    "transcript": "https://corecursive.com/the-hutter-prize/",
+    "url": "https://traffic.libsyn.com/secure/corecursive/the-hutter-prize.mp3?dest-id=628353"
+  },
+  "data/feeds/gotime/340/audio.mp3": {
+    "license": "CC BY-SA 4.0",
+    "sha256": "42edd1b8f7f194461b0ca0e35b886c8f3cf3f48e2099034b9b781da3e10fbc45",
+    "size": 84805833,
+    "source": "gotime",
+    "transcript": "repo:gotime/go-time-340.md",
+    "url": "https://op3.dev/e/https://cdn.changelog.com/uploads/gotime/340/go-time-340.mp3"
+  },
+  "data/feeds/jsparty/349/audio.mp3": {
+    "license": "CC BY-SA 4.0",
+    "sha256": "3f98b7ac3bd146fb09578c5bed3da97167e829f2842c38bcfed1d0634932cd6b",
+    "size": 70800980,
+    "source": "jsparty",
+    "transcript": "repo:jsparty/js-party-349.md",
+    "url": "https://op3.dev/e/https://cdn.changelog.com/uploads/jsparty/349/js-party-349.mp3"
+  },
+  "data/feeds/practicalai/300/audio.mp3": {
+    "license": "CC BY-SA 4.0",
+    "sha256": "7739be39bbac79f46b41f9df2884e894e3a8e722d3c7420ac2953a13b6e19c04",
+    "size": 51957534,
+    "source": "practicalai",
+    "transcript": "repo:practicalai/practical-ai-300.md",
+    "url": "https://pscrb.fm/rss/p/dts.podtrac.com/redirect.mp3/media.transistor.fm/04a91808/a957a48b.mp3"
+  },
+  "data/feeds/shipit/135/audio.mp3": {
+    "license": "CC BY-SA 4.0",
+    "sha256": "50afde4f62ababd0c7a4a0d8a84d69e4dfb4b9fee70bce896569dcfdb33c56ed",
+    "size": 52571194,
+    "source": "shipit",
+    "transcript": "repo:shipit/ship-it-135.md",
+    "url": "https://op3.dev/e/https://cdn.changelog.com/uploads/shipit/135/ship-it-135.mp3"
+  },
+  "data/feeds/ted_audio/20261024-3cc77c30/audio.mp3": {
+    "license": "CC BY-NC-ND 4.0",
+    "sha256": "b6e8c71dada0b9b17cc55848d60cf92b12a872a177a9bf4adb376b2a51cc0d7d",
+    "size": 33021330,
+    "source": "ted_audio",
+    "transcript": "https://www.ted.com/talks/danielle_roberts_the_pursuit_of_happiness_requires_free_time/transcript",
+    "url": "https://sphinx.acast.com/p/open/s/67587e77c705e441797aff96/e/6adb884ac84c3697e90f7b90/media.mp3"
+  },
+  "data/feeds/voa_scitech/7998765/audio.mp3": {
+    "license": "Domínio público (material produzido pela VOA)",
+    "sha256": "cc765aee2ec25aafb72c5343627978b6c46fd7936d425d6e571153e45754ebc5",
+    "size": 4265735,
+    "source": "voa_scitech",
+    "transcript": "https://learningenglish.voanews.com/a/wilbur-and-orville-wright-the-first-airplane/7998765.html",
+    "url": "https://voa-audio.voanews.eu/vle/2025/03/05/e897fcf6-3ce1-4da9-a5cf-08dd5afe0892_hq.mp3"
+  },
   "data/tier1/awesome_behavioral_interviews": {
     "commit": "5f50527eef4cc6b9aa39b0a935e0c9ecf3391ef0",
     "fetched_at": "2026-10-25T02:20:53+00:00",

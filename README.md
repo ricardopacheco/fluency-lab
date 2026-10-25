@@ -22,6 +22,7 @@ Plano de estudos e web app local para praticar **fala em inglês** à exaustão,
 | [06 – Fontes de conteúdo](docs/06-fontes-de-conteudo.md) | Listas, frases, áudios, licenças |
 | [07 – Pontos em aberto](docs/07-pontos-em-aberto.md) | O que ainda falta decidir |
 | [08 – Construção do app](docs/08-construcao-do-app.md) | Phoenix + daisyUI, SQLite, testes, organização do backend |
+| [10 – Andamento](docs/10-andamento.md) | Onde paramos e o próximo passo (comece por aqui ao retomar) |
 | [Conjunto de referência](golden-set/README.md) | 313 frases com gabarito para medir corretor e transcrição |
 | [CLAUDE.md](CLAUDE.md) | Acordo de trabalho em par, regras absolutas e memória do projeto |
 
@@ -33,7 +34,8 @@ Plano de estudos e web app local para praticar **fala em inglês** à exaustão,
 | `content/linters/` | Regras fixas, sem IA (87), e a avaliação delas |
 | `content/packs/` | Pacotes de material de prática, ainda em rascunho |
 | `content/scripts/` | Validação, regras fixas, moldes de resposta e montagem dos pacotes |
-| `pipeline/` | Fontes de dados, download e manifesto com checksums |
+| `pipeline/` | Fontes de dados, download e manifesto com checksums; `catalog/` tem as listas marcáveis dos podcasts, baixados em partes |
+| `reminders/` | Lembretes provisórios (`.ics`) até o app existir |
 | `data/` | Dados baixados. Fica fora do git; o backup vai para o Google Drive. |
 
 ## Roadmap
@@ -43,7 +45,7 @@ Plano de estudos e web app local para praticar **fala em inglês** à exaustão,
 | 0 | Plano de estudos rodando sem o app. Dell preparado (driver, Docker, HTTPS local). Conjunto de referência. Benchmark de transcrição com gravações suas. Cópia local do VOA Learning English. |
 | 1 (MVP) | Drills com respostas pré-validadas, correção na hora, estatísticas por tentativa e ciclo de revisão diária (exportar e importar). |
 | 2 | Shadowing com nota por som e importador de conteúdo. |
-| 3 | Monólogo 4/3/2, pasta de entrada (Syncthing) e lembretes (ntfy). |
+| 3 | Monólogo 4/3/2, pasta de entrada (Syncthing) e lembretes no app (WebSocket). |
 | 4 | Conversa (entrevista, roleplay, livre) com IA local e relatório no fim. |
 | 5 | Ditado, HVPT e playlists sem as mãos. |
 

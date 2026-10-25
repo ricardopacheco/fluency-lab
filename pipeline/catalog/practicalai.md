@@ -1,0 +1,385 @@
+# Practical AI (Changelog)
+
+Licença: CC BY-SA 4.0. Marque `[x]` no que quer baixar e rode `python3 pipeline/catalog.py fetch`.
+
+Total: 379 · marcados: 10 (0.5 GB) · já baixados: 1
+
+- [ ] `377` 2026-10-22 · Exploit Development, Agentic Vulnerability Discovery, and Fake PoCs · 43 MB · sem transcrição
+- [ ] `376` 2026-10-15 · Is Education Failing our Students in this AI-Driven World? · 42 MB · sem transcrição
+- [ ] `375` 2026-10-08 · Narrative intelligence and the human advantage · 43 MB · sem transcrição
+- [ ] `374` 2026-10-01 · Open models and the future of Physical AI with NVIDIA · 45 MB · sem transcrição
+- [ ] `373` 2026-09-24 · From AGENTS.md to Enterprise Deployment · 47 MB · sem transcrição
+- [ ] `372` 2026-09-17 · How to get discovered in AI search · 53 MB · sem transcrição
+- [ ] `371` 2026-09-10 · Computer-Use Agents and the Future of the Agentic Internet · 54 MB · sem transcrição
+- [ ] `370` 2026-09-03 · Less about Models; More about Architecture · 44 MB · sem transcrição
+- [ ] `369` 2026-08-28 · Building the Foundation for the Agentic AI Era · 43 MB · sem transcrição
+- [ ] `368` 2026-08-25 · AI Proficiency: From Users to Builders · 54 MB · sem transcrição
+- [ ] `367` 2026-08-06 · Models, Harnesses, and Multi-Agent Systems · 48 MB · sem transcrição
+- [ ] `366` 2026-07-30 · Reconstructing how OpenAI agents attacked Hugging Face · 43 MB · sem transcrição
+- [ ] `365` 2026-07-23 · Surviving the New Economics of a Post-Agentic World · 34 MB · sem transcrição
+- [ ] `364` 2026-07-17 · The Future of AI Infrastructure with CoreWeave · 48 MB · sem transcrição
+- [ ] `363` 2026-07-09 · Building Durable AI Agents · 45 MB · sem transcrição
+- [ ] `362` 2026-07-02 · Image Generation and Visual Intelligence with Black Forest Labs · 46 MB · sem transcrição
+- [ ] `361` 2026-06-25 · AIUC-1: Building trust in AI agents · 43 MB · sem transcrição
+- [ ] `360` 2026-06-11 · Zero Trust for AI Agents · 45 MB · sem transcrição
+- [ ] `359` 2026-06-04 · Breaking down the 2026 Stanford AI Index Report · 45 MB · sem transcrição
+- [ ] `358` 2026-05-28 · Rebooting Enterprise AI with MCP and Kubernetes · 46 MB · sem transcrição
+- [ ] `357` 2026-05-21 · Hermes Agent: Agents that grow with you · 50 MB · sem transcrição
+- [ ] `356` 2026-05-14 · U.S. Congressman Beyer on AI challenges facing America and the World · 43 MB · sem transcrição
+- [ ] `355` 2026-05-07 · The Myth of Model Wars: Open vs Closed AI in 2026 · 41 MB · sem transcrição
+- [ ] `354` 2026-04-23 · The mythos of Mythos and Allbirds takes flight to the neocloud · 43 MB · sem transcrição
+- [ ] `353` 2026-04-16 · Open Source Self-Driving with Comma AI · 44 MB · sem transcrição
+- [ ] `352` 2026-04-09 · Post-Mortem of Anthropic's Claude Code Leak · 43 MB · sem transcrição
+- [ ] `351` 2026-04-02 · Agentic Coding and the Economics of Open Source · 47 MB · sem transcrição
+- [ ] `350` 2026-03-25 · AI at the Edge is a different operating environment · 45 MB · sem transcrição
+- [ ] `349` 2026-03-17 · Humility in the Age of Agentic Coding · 53 MB · sem transcrição
+- [ ] `348` 2026-03-09 · AI policy and the battle for computing power · 70 MB · sem transcrição
+- [ ] `347` 2026-02-18 · Cognitive Synthesis and Neural Athletes · 50 MB · sem transcrição
+- [ ] `346` 2026-02-13 · AI incidents, audits, and the limits of benchmarks · 41 MB · sem transcrição
+- [ ] `345` 2026-02-02 · Inside an AI-Run Company · 48 MB · sem transcrição
+- [ ] `344` 2026-01-27 · How is AI shaping democracy? · 47 MB · sem transcrição
+- [ ] `343` 2026-01-20 · Controlling AI Models from the Inside · 42 MB · sem transcrição
+- [ ] `342` 2026-01-09 · 2025 was the year of agents, what's coming in 2026? · 74 MB · sem transcrição
+- [ ] `341` 2025-12-17 · Beyond chatbots: Agents that tackle your SOPs · 44 MB · sem transcrição
+- [ ] `340` 2025-12-10 · The AI engineer skills gap · 44 MB · sem transcrição
+- [ ] `339` 2025-12-02 · Technical advances in document understanding · 48 MB · sem transcrição
+- [ ] `338` 2025-11-26 · Chris on AI, autonomous swarming, home automation and Rust! · 93 MB · sem transcrição
+- [ ] `337` 2025-11-19 · Beyond note-taking with Fireflies · 47 MB · sem transcrição
+- [ ] `336` 2025-11-13 · Autonomous Vehicle Research at Waymo · 50 MB · sem transcrição
+- [ ] `335` 2025-11-10 · Are we in an AI bubble? · 48 MB · sem transcrição
+- [ ] `334` 2025-10-30 · While loops with tool calls · 43 MB · sem transcrição
+- [ ] `333` 2025-10-24 · Tiny Recursive Networks · 47 MB · sem transcrição
+- [ ] `332` 2025-10-16 · Dealing with increasingly complicated agents · 53 MB · sem transcrição
+- [ ] `331` 2025-10-09 · The impact of AI on the workforce: A state-level case study · 42 MB · sem transcrição
+- [ ] `330` 2025-09-29 · We've all done RAG, now what? · 42 MB · sem transcrição
+- [ ] `329` 2025-09-23 · Creating a private AI assistant in Thunderbird · 51 MB · sem transcrição
+- [ ] `328` 2025-09-11 · Cracking the code of failed AI pilots · 45 MB · sem transcrição
+- [ ] `327` 2025-08-27 · GenAI risks and global adoption · 42 MB · sem transcrição
+- [ ] `326` 2025-08-19 · Inside America’s AI Action Plan · 42 MB · sem transcrição
+- [ ] `325` 2025-08-12 · Confident, strategic AI leadership · 46 MB · sem transcrição
+- [ ] `324` 2025-08-08 · Educating a data-literate generation · 43 MB · sem transcrição
+- [ ] `323` 2025-08-01 · Workforce dynamics in an AI-assisted world · 43 MB · sem transcrição
+- [ ] `322` 2025-07-25 · Reimagining actuarial science with AI · 40 MB · sem transcrição
+- [ ] `321` 2025-07-15 · Agentic AI for Drone & Robotic Swarming · 45 MB · sem transcrição
+- [ ] `320` 2025-07-07 · AI in the shadows: From hallucinations to blackmail · 43 MB · sem transcrição
+- [ ] `319` 2025-07-02 · Finding Nemotron · 45 MB · sem transcrição
+- [ ] `318` 2025-06-27 · AI hot takes and debates: Autonomy · 44 MB · sem transcrição
+- [ ] `317` 2025-06-18 · Behind-the-Scenes: VC Funding for AI Startups · 40 MB · sem transcrição
+- [ ] `316` 2025-06-12 · AI-Automated Film Making · 41 MB · sem transcrição
+- [ ] `315` 2025-06-04 · Federated learning in production (part 2) · 44 MB · sem transcrição
+- [ ] `314` 2025-05-30 · Federated learning in production (part 1) · 43 MB · sem transcrição
+- [ ] `313` 2025-05-20 · Emailing like a superhuman · 46 MB · sem transcrição
+- [ ] `312` 2025-05-08 · Model Context Protocol Deep Dive · 41 MB · sem transcrição
+- [ ] `311` 2025-04-30 · Seeing beyond the scan in neuroimaging · 41 MB · sem transcrição
+- [ ] `310` 2025-04-17 · Open source AI to tackle your backlog · 41 MB · sem transcrição
+- [ ] `309` 2025-04-14 · Orchestrating agents, APIs, and MCP servers · 41 MB · sem transcrição
+- [ ] `308` 2025-04-02 · Software and hardware acceleration with Groq · 63 MB · sem transcrição
+- [ ] `307` 2025-03-21 · AI-assisted coding with GitHub's COO · 48 MB · sem transcrição
+- [ ] `306` 2025-03-14 · Optimizing for efficiency with IBM’s Granite · 42 MB · sem transcrição
+- [ ] `305` 2025-03-08 · Build a workspace of AI agents · 46 MB · sem transcrição
+- [ ] `304` 2025-02-24 · GenAI hot takes and bad use cases · 30 MB · sem transcrição
+- [ ] `303` 2025-02-14 · Tool calling and agents · 43 MB · sem transcrição
+- [ ] `302` 2025-01-31 · Deep-dive into DeepSeek · 49 MB · sem transcrição
+- [ ] `301` 2025-01-23 · Video generation with realistic motion · 44 MB · sem transcrição
+- [x] `300` 2024-12-19 · Mozart to Megadeth at CHRP · 52 MB · com transcrição ✅
+- [x] `299` 2024-12-11 · Sidekick is an AI Shopify expert · 50 MB · com transcrição
+- [x] `298` 2024-12-04 · Full-duplex, real-time dialogue with Kyutai · 48 MB · com transcrição
+- [x] `297` 2024-11-29 · Clones, commerce & campaigns · 51 MB · com transcrição
+- [x] `296` 2024-11-19 · scikit-learn & data science you own · 50 MB · com transcrição
+- [x] `295` 2024-11-13 · Creating tested, reliable AI applications · 48 MB · com transcrição
+- [x] `294` 2024-11-05 · AI is changing the cybersecurity threat landscape · 53 MB · com transcrição
+- [x] `293` 2024-10-29 · The path towards trustworthy AI · 50 MB · com transcrição
+- [x] `292` 2024-10-24 · Big data is dead, analytics is alive · 49 MB · com transcrição
+- [x] `291` 2024-10-15 · Practical workflow orchestration · 56 MB · com transcrição
+- [ ] `290` 2024-10-09 · Towards high-quality (maybe synthetic) datasets · 55 MB · com transcrição
+- [ ] `289` 2024-10-03 · Understanding what's possible, doable & scalable · 60 MB · com transcrição
+- [ ] `288` 2024-09-25 · GraphRAG (beyond the hype) · 53 MB · com transcrição
+- [ ] `287` 2024-09-17 · Pausing to think about scikit-learn & OpenAI o1 · 48 MB · com transcrição
+- [ ] `286` 2024-09-11 · Cybersecurity in the GenAI age · 50 MB · com transcrição
+- [ ] `285` 2024-09-05 · AI is more than GenAI · 39 MB · com transcrição
+- [ ] `284` 2024-08-29 · Metrics Driven Development · 41 MB · com transcrição
+- [ ] `283` 2024-08-22 · Threat modeling LLM apps · 53 MB · com transcrição
+- [ ] `282` 2024-08-14 · Only as good as the data · 44 MB · com transcrição
+- [ ] `281` 2024-08-07 · Gaudi processors & Intel's AI portfolio · 45 MB · com transcrição
+- [ ] `280` 2024-07-31 · Broccoli AI at its best 🥦 · 41 MB · com transcrição
+- [ ] `279` 2024-07-24 · Hyperventilating over the Gartner AI Hype Cycle · 53 MB · com transcrição
+- [ ] `278` 2024-07-18 · The first real-time voice assistant · 42 MB · com transcrição
+- [ ] `277` 2024-07-10 · Vectoring in on Pinecone · 43 MB · com transcrição
+- [ ] `276` 2024-07-02 · Stanford's AI Index Report 2024 · 45 MB · com transcrição
+- [ ] `275` 2024-06-25 · Apple Intelligence & Advanced RAG · 44 MB · com transcrição
+- [ ] `274` 2024-06-19 · The perplexities of information retrieval · 45 MB · com transcrição
+- [ ] `273` 2024-06-13 · Using edge models to find sensitive data · 37 MB · com transcrição
+- [ ] `272` 2024-06-04 · Rise of the AI PC & local LLMs · 34 MB · com transcrição
+- [ ] `271` 2024-05-29 · AI in the U.S. Congress · 39 MB · com transcrição
+- [ ] `270` 2024-05-21 · First impressions of GPT-4o · 42 MB · com transcrição
+- [ ] `269` 2024-05-15 · Full-stack approach for effective AI agents · 45 MB · com transcrição
+- [ ] `268` 2024-05-08 · Autonomous fighter jets?! · 40 MB · sem transcrição
+- [ ] `267` 2024-04-30 · Private, open source chat UIs · 37 MB · com transcrição
+- [ ] `266` 2024-04-24 · Mamba & Jamba · 40 MB · com transcrição
+- [ ] `265` 2024-04-16 · Udio & the age of multi-modal AI · 38 MB · com transcrição
+- [ ] `264` 2024-04-10 · RAG continues to rise · 47 MB · com transcrição
+- [ ] `263` 2024-04-02 · Should kids still learn to code? · 38 MB · com transcrição
+- [ ] `262` 2024-03-26 · AI vs software devs · 55 MB · com transcrição
+- [ ] `261` 2024-03-20 · Prompting the future · 44 MB · com transcrição
+- [ ] `260` 2024-03-12 · Generating the future of art & entertainment · 41 MB · com transcrição
+- [ ] `259` 2024-03-06 · YOLOv9: Computer vision is alive and well · 41 MB · com transcrição
+- [ ] `258` 2024-02-28 · Representation Engineering (Activation Hacking) · 42 MB · com transcrição
+- [ ] `257` 2024-02-20 · Leading the charge on AI in National Security · 50 MB · com transcrição
+- [ ] `256` 2024-02-14 · Gemini vs OpenAI · 42 MB · com transcrição
+- [ ] `255` 2024-02-06 · Data synthesis for SOTA LLMs · 45 MB · com transcrição
+- [ ] `254` 2024-01-30 · Large Action Models (LAMs) & Rabbits 🐇 · 47 MB · com transcrição
+- [ ] `253` 2024-01-23 · Collaboration & evaluation for LLM apps · 45 MB · com transcrição
+- [ ] `252` 2024-01-17 · Advent of GenAI Hackathon recap · 46 MB · com transcrição
+- [ ] `251` 2024-01-10 · AI predictions for 2024 · 43 MB · com transcrição
+- [ ] `250` 2023-12-19 · Open source, on-disk vector search with LanceDB · 40 MB · com transcrição
+- [ ] `249` 2023-12-12 · The state of open source AI · 41 MB · com transcrição
+- [ ] `248` 2023-12-05 · Suspicion machines ⚙️ · 45 MB · com transcrição
+- [ ] `247` 2023-11-29 · The OpenAI debacle (a retrospective) · 45 MB · com transcrição
+- [ ] `246` 2023-11-21 · Generating product imagery at Shopify · 48 MB · com transcrição
+- [ ] `245` 2023-11-14 · AI trailblazers putting people first · 46 MB · com transcrição
+- [ ] `244` 2023-11-07 · Government regulation of AI has arrived · 44 MB · com transcrição
+- [ ] `243` 2023-10-31 · Self-hosting & scaling models · 40 MB · com transcrição
+- [ ] `242` 2023-10-24 · Deep learning in Rust with Burn 🔥 · 39 MB · com transcrição
+- [ ] `241` 2023-10-20 · AI's impact on developers · 47 MB · com transcrição
+- [ ] `240` 2023-10-03 · Generative models: exploration to deployment · 47 MB · com transcrição
+- [ ] `239` 2023-09-20 · Automate all the UIs! · 42 MB · com transcrição
+- [ ] `238` 2023-09-06 · Fine-tuning vs RAG · 56 MB · com transcrição
+- [ ] `237` 2023-08-29 · Automating code optimization with LLMs · 43 MB · com transcrição
+- [ ] `236` 2023-08-23 · The new AI app stack · 44 MB · com transcrição
+- [ ] `235` 2023-08-09 · Blueprint for an AI Bill of Rights · 40 MB · com transcrição
+- [ ] `234` 2023-08-01 · Vector databases (beyond the hype) · 50 MB · com transcrição
+- [ ] `233` 2023-07-25 · There's a new Llama in town · 46 MB · com transcrição
+- [ ] `232` 2023-07-18 · Legal consequences of generated content · 41 MB · com transcrição
+- [ ] `231` 2023-07-12 · A developer's toolkit for SOTA AI · 41 MB · com transcrição
+- [ ] `230` 2023-07-06 · Cambrian explosion of generative models · 41 MB · com transcrição
+- [ ] `229` 2023-06-28 · Automated cartography using AI · 43 MB · com transcrição
+- [ ] `228` 2023-06-21 · From ML to AI to Generative AI · 45 MB · com transcrição
+- [ ] `227` 2023-06-14 · AI trends: a Latent Space crossover · 57 MB · com transcrição
+- [ ] `226` 2023-06-06 · Accidentally building SOTA AI · 41 MB · com transcrição
+- [ ] `225` 2023-05-31 · Controlled and compliant AI applications · 48 MB · com transcrição
+- [ ] `224` 2023-05-23 · Data augmentation with LlamaIndex · 43 MB · com transcrição
+- [ ] `223` 2023-05-16 · Creating instruction tuned models · 26 MB · com transcrição
+- [ ] `222` 2023-05-11 · The last mile of AI app development · 38 MB · com transcrição
+- [ ] `221` 2023-05-02 · Large models on CPUs · 37 MB · com transcrição
+- [ ] `220` 2023-04-25 · Causal inference · 41 MB · com transcrição
+- [ ] `219` 2023-04-19 · Capabilities of LLMs 🤯 · 37 MB · com transcrição
+- [ ] `218` 2023-04-12 · Computer scientists as rogue art historians · 42 MB · com transcrição
+- [ ] `217` 2023-04-04 · Accelerated data science with a Kaggle grandmaster · 42 MB · com transcrição
+- [ ] `216` 2023-03-28 · Explainable AI that is accessible for all humans · 44 MB · com transcrição
+- [ ] `215` 2023-03-15 · AI search at You.com · 41 MB · com transcrição
+- [ ] `214` 2023-03-07 · End-to-end cloud compute for AI/ML · 43 MB · com transcrição
+- [ ] `213` 2023-02-28 · Success (and failure) in prompting · 42 MB · com transcrição
+- [ ] `212` 2023-02-22 · Applied NLP solutions & AI education · 37 MB · com transcrição
+- [ ] `211` 2023-02-14 · Serverless GPUs · 37 MB · com transcrição
+- [ ] `210` 2023-02-07 · MLOps is alive and well · 55 MB · com transcrição
+- [ ] `209` 2023-01-31 · 3D assets & simulation at NVIDIA · 41 MB · com transcrição
+- [ ] `208` 2023-01-24 · GPU dev environments that just work · 38 MB · com transcrição
+- [ ] `207` 2023-01-17 · Machine learning at small organizations · 48 MB · com transcrição
+- [ ] `206` 2023-01-10 · ChatGPT goes prime time! · 43 MB · com transcrição
+- [ ] `205` 2023-01-03 · NLP research by & for local communities · 35 MB · com transcrição
+- [ ] `204` 2022-12-13 · SOTA machine translation at Unbabel · 29 MB · com transcrição
+- [ ] `203` 2022-12-07 · AI competitions & cloud resources · 33 MB · com transcrição
+- [ ] `202` 2022-11-29 · Copilot lawsuits & Galactica "science" · 43 MB · com transcrição
+- [ ] `201` 2022-11-16 · Protecting us with the Database of Evil · 47 MB · com transcrição
+- [ ] `200` 2022-11-08 · Hybrid computing with quantum processors · 42 MB · com transcrição
+- [ ] `199` 2022-11-01 · The practicalities of releasing models · 36 MB · com transcrição
+- [ ] `198` 2022-10-26 · AI adoption in large, well-established companies · 32 MB · com transcrição
+- [ ] `197` 2022-10-18 · Data for All · 48 MB · com transcrição
+- [ ] `196` 2022-10-12 · What's up, DocQuery? · 41 MB · com transcrição
+- [ ] `195` 2022-09-27 · Production data labeling workflows · 31 MB · com transcrição
+- [ ] `194` 2022-09-20 · Evaluating models without test data · 43 MB · com transcrição
+- [ ] `193` 2022-09-13 · Stable Diffusion · 43 MB · com transcrição
+- [ ] `192` 2022-09-06 · Licensing & automating creativity · 43 MB · com transcrição
+- [ ] `191` 2022-08-30 · Privacy in the age of AI · 42 MB · com transcrição
+- [ ] `190` 2022-08-24 · Practical, positive uses for deep fakes · 42 MB · com transcrição
+- [ ] `189` 2022-08-16 · CMU's AI pilot lands in the news 🗞 · 40 MB · com transcrição
+- [ ] `188` 2022-08-09 · AlphaFold is revolutionizing biology · 44 MB · com transcrição
+- [ ] `187` 2022-08-02 · AI IRL & Mozilla's Internet Health Report · 42 MB · com transcrição
+- [ ] `186` 2022-07-26 · The geopolitics of artificial intelligence · 45 MB · com transcrição
+- [ ] `185` 2022-07-19 · DALL-E is one giant leap for raccoons! 🔭 · 40 MB · com transcrição
+- [ ] `184` 2022-07-12 · Cloning voices with Coqui · 50 MB · com transcrição
+- [ ] `183` 2022-06-28 · AI's role in reprogramming immunity · 47 MB · com transcrição
+- [ ] `182` 2022-06-22 · Machine learning in your database · 48 MB · com transcrição
+- [ ] `181` 2022-06-14 · Digital humans & detecting emotions · 41 MB · com transcrição
+- [ ] `180` 2022-06-07 · Generalist models & Iceman's voice · 40 MB · com transcrição
+- [ ] `179` 2022-05-31 · 🤗 The AI community building the future · 46 MB · com transcrição
+- [ ] `178` 2022-05-17 · Active learning & endangered languages · 48 MB · com transcrição
+- [ ] `177` 2022-05-03 · Learning the language of life · 47 MB · com transcrição
+- [ ] `176` 2022-04-26 · MLOps is NOT Real · 45 MB · com transcrição
+- [ ] `175` 2022-04-19 · 🌍 AI in Africa - Agriculture · 50 MB · com transcrição
+- [ ] `174` 2022-04-05 · Quick, beautiful web UIs for ML apps · 41 MB · com transcrição
+- [ ] `173` 2022-03-29 · It's been a BIG week in AI news 🗞 · 40 MB · com transcrição
+- [ ] `172` 2022-03-23 · "Foundation" models · 40 MB · com transcrição
+- [ ] `171` 2022-03-16 · Clothing AI in a data fabric · 45 MB · com transcrição
+- [ ] `170` 2022-03-08 · Creating a culture of innovation · 51 MB · com transcrição
+- [ ] `169` 2022-03-01 · Deploying models (to tractors 🚜) · 50 MB · com transcrição
+- [ ] `168` 2022-02-15 · One algorithm to rule them all? · 44 MB · com transcrição
+- [ ] `167` 2022-02-09 · 🌍 AI in Africa - Voice & language tools · 42 MB · com transcrição
+- [ ] `166` 2022-02-01 · Exploring deep reinforcement learning · 60 MB · com transcrição
+- [ ] `165` 2022-01-25 · The world needs an AI superhero · 42 MB · com transcrição
+- [ ] `164` 2022-01-19 · Democratizing ML for speech · 43 MB · com transcrição
+- [ ] `163` 2022-01-11 · Eliminate AI failures · 40 MB · com transcrição
+- [ ] `162` 2022-01-05 · 🌍 AI in Africa - Radiant Earth · 42 MB · com transcrição
+- [ ] `161` 2021-12-14 · OpenAI and Hugging Face tooling · 49 MB · com transcrição
+- [ ] `160` 2021-12-07 · Friendly federated learning 🌼 · 46 MB · com transcrição
+- [ ] `20211202-4f13b5bb` 2021-12-02 · Technology as a force for good · 37 MB · sem transcrição
+- [ ] `159` 2021-11-30 · AI-generated code with OpenAI Codex · 45 MB · com transcrição
+- [ ] `158` 2021-11-23 · Zero-shot multitask learning · 45 MB · com transcrição
+- [ ] `157` 2021-11-10 · Analyzing the 2021 AI Index Report · 45 MB · com transcrição
+- [ ] `156` 2021-11-02 · Photonic computing for AI acceleration · 43 MB · com transcrição
+- [ ] `155` 2021-10-26 · Eureka moments with natural language processing · 36 MB · com transcrição
+- [ ] `154` 2021-10-19 · 🌍 AI in Africa - Makerere AI Lab · 42 MB · com transcrição
+- [ ] `153` 2021-10-12 · Federated Learning 📱 · 44 MB · com transcrição
+- [ ] `152` 2021-10-05 · The mathematics of machine learning · 37 MB · com transcrição
+- [ ] `151` 2021-09-28 · Balancing human intelligence with AI · 41 MB · com transcrição
+- [ ] `150` 2021-09-21 · From notebooks to Netflix scale with Metaflow · 46 MB · com transcrição
+- [ ] `149` 2021-09-14 · Trends in data labeling · 43 MB · com transcrição
+- [ ] `148` 2021-09-07 · Stellar inference speed via AutoNAS · 41 MB · com transcrição
+- [ ] `147` 2021-09-01 · Anaconda + Pyston and more · 42 MB · com transcrição
+- [ ] `146` 2021-08-24 · Exploring a new AI lexicon · 43 MB · com transcrição
+- [ ] `145` 2021-08-17 · NLP to help pregnant mothers in Kenya · 43 MB · com transcrição
+- [ ] `144` 2021-08-10 · SLICED - will you make the (data science) cut? · 48 MB · com transcrição
+- [ ] `143` 2021-08-03 · AI is creating never before heard sounds! 🎵 · 43 MB · com transcrição
+- [ ] `142` 2021-07-27 · Building a data team · 44 MB · com transcrição
+- [ ] `141` 2021-07-20 · Towards stability and robustness · 47 MB · com transcrição
+- [ ] `140` 2021-07-13 · From symbols to AI pair programmers 💻 · 47 MB · com transcrição
+- [ ] `139` 2021-06-22 · Vector databases for machine learning · 41 MB · com transcrição
+- [ ] `138` 2021-06-15 · Multi-GPU training is hard (without PyTorch Lightning) · 45 MB · com transcrição
+- [ ] `137` 2021-06-08 · Learning to learn deep learning 📖 · 42 MB · com transcrição
+- [ ] `136` 2021-06-01 · The fastest way to build ML-powered apps · 42 MB · com transcrição
+- [ ] `135` 2021-05-26 · Elixir meets machine learning · 60 MB · com transcrição
+- [ ] `134` 2021-05-18 · Apache TVM and OctoML · 47 MB · com transcrição
+- [ ] `133` 2021-05-11 · 25 years of speech technology innovation · 41 MB · com transcrição
+- [ ] `132` 2021-05-04 · Generating "hunches" using smart home data 🏠 · 41 MB · com transcrição
+- [ ] `131` 2021-04-27 · Mapping the world · 51 MB · com transcrição
+- [ ] `130` 2021-04-20 · Data science for intuitive user experiences · 51 MB · com transcrição
+- [ ] `129` 2021-04-13 · Going full bore with Graphcore! · 43 MB · com transcrição
+- [ ] `128` 2021-04-06 · Next-gen voice assistants · 49 MB · com transcrição
+- [ ] `127` 2021-03-30 · Women in Data Science (WiDS) · 55 MB · com transcrição
+- [ ] `126` 2021-03-23 · Recommender systems and high-frequency trading · 42 MB · com transcrição
+- [ ] `125` 2021-03-09 · Deep learning technology for drug discovery · 55 MB · com transcrição
+- [ ] `124` 2021-03-02 · Green AI 🌲 · 58 MB · com transcrição
+- [ ] `123` 2021-02-23 · Low code, no code, accelerated code, & failing code · 47 MB · com transcrição
+- [ ] `122` 2021-02-16 · The AI doc will see you now · 44 MB · com transcrição
+- [ ] `121` 2021-02-02 · Cooking up synthetic data with Gretel · 46 MB · com transcrição
+- [ ] `120` 2021-01-26 · The nose knows · 53 MB · com transcrição
+- [ ] `119` 2021-01-19 · Accelerating ML innovation at MLCommons · 49 MB · com transcrição
+- [ ] `118` 2021-01-11 · The $1 trillion dollar ML model 💵 · 47 MB · com transcrição
+- [ ] `117` 2020-12-21 · Getting in the Flow with Snorkel AI · 45 MB · com transcrição
+- [ ] `116` 2020-12-14 · Engaging with governments on AI for good · 25 MB · com transcrição
+- [ ] `115` 2020-12-07 · From research to product at Azure AI · 47 MB · com transcrição
+- [ ] `114` 2020-12-01 · The world's largest open library dataset · 42 MB · com transcrição
+- [ ] `113` 2020-11-24 · A casual conversation concerning causal inference · 50 MB · com transcrição
+- [ ] `112` 2020-11-17 · Building a deep learning workstation · 48 MB · com transcrição
+- [ ] `111` 2020-11-09 · Killer developer tools for machine learning · 49 MB · com transcrição
+- [ ] `110` 2020-10-26 · Reinforcement Learning for search · 45 MB · com transcrição
+- [ ] `109` 2020-10-20 · When data leakage turns into a flood of trouble · 47 MB · com transcrição
+- [ ] `108` 2020-10-13 · Productionizing AI at LinkedIn · 53 MB · com transcrição
+- [ ] `107` 2020-10-06 · R, Data Science, & Computational Biology · 52 MB · com transcrição
+- [ ] `106` 2020-09-21 · Learning about (Deep) Learning · 51 MB · com transcrição
+- [ ] `105` 2020-09-14 · When AI goes wrong · 57 MB · com transcrição
+- [ ] `104` 2020-09-09 · Speech tech and Common Voice at Mozilla · 56 MB · com transcrição
+- [ ] `103` 2020-09-01 · Getting Waymo into autonomous driving · 58 MB · com transcrição
+- [ ] `102` 2020-08-24 · Hidden Door and so much more · 54 MB · com transcrição
+- [ ] `101` 2020-08-17 · Building the world's most popular data science platform · 57 MB · com transcrição
+- [ ] `100` 2020-08-11 · Practical AI turns 100!!! 🎉 · 67 MB · com transcrição
+- [ ] `99` 2020-08-03 · Attack of the C̶l̶o̶n̶e̶s̶ Text! · 46 MB · com transcrição
+- [ ] `98` 2020-07-27 · 🤗 All things transformers with Hugging Face · 45 MB · com transcrição
+- [ ] `97` 2020-07-20 · MLOps and tracking experiments with Allegro AI · 49 MB · com transcrição
+- [ ] `96` 2020-07-14 · Practical AI Ethics · 51 MB · com transcrição
+- [ ] `95` 2020-07-07 · The ins and outs of open source for AI · 46 MB · com transcrição
+- [ ] `94` 2020-06-29 · Operationalizing ML/AI with MemSQL · 52 MB · com transcrição
+- [ ] `93` 2020-06-22 · Roles to play in the AI dev workflow · 49 MB · com transcrição
+- [ ] `92` 2020-06-15 · The long road to AGI · 48 MB · com transcrição
+- [ ] `91` 2020-06-08 · Explaining AI explainability · 45 MB · com transcrição
+- [ ] `90` 2020-05-26 · Exploring NVIDIA's Ampere & the A100 GPU · 51 MB · com transcrição
+- [ ] `89` 2020-05-11 · AI for Good: clean water access in Africa · 41 MB · com transcrição
+- [ ] `88` 2020-05-04 · Ask us anything (about AI) · 49 MB · com transcrição
+- [ ] `87` 2020-04-27 · Reinforcement learning for chip design · 43 MB · com transcrição
+- [ ] `86` 2020-04-20 · Exploring the COVID-19 Open Research Dataset · 42 MB · com transcrição
+- [ ] `85` 2020-04-13 · Achieving provably beneficial, human-compatible AI · 51 MB · com transcrição
+- [ ] `84` 2020-04-06 · COVID-19 Q&A and CORD-19 · 52 MB · com transcrição
+- [ ] `83` 2020-03-30 · Mapping the intersection of AI and GIS · 48 MB · com transcrição
+- [ ] `20200325-641a39a1` 2020-03-25 · Welcome to Practical AI · 2 MB · sem transcrição
+- [ ] `82` 2020-03-23 · Speech recognition to say it just right · 47 MB · com transcrição
+- [ ] `81` 2020-03-16 · Building a career in Data Science · 49 MB · com transcrição
+- [ ] `80` 2020-03-09 · What exactly is "data science" these days? · 47 MB · com transcrição
+- [ ] `79` 2020-03-02 · TensorFlow in the cloud · 46 MB · com transcrição
+- [ ] `78` 2020-02-24 · NLP for the world's 7000+ languages · 53 MB · com transcrição
+- [ ] `77` 2020-02-17 · Real-time conversational insights from phone call data · 50 MB · com transcrição
+- [ ] `76` 2020-02-10 · AI-powered scientific exploration and discovery · 61 MB · com transcrição
+- [ ] `75` 2020-02-03 · Insights from the AI Index 2019 Annual Report · 64 MB · com transcrição
+- [ ] `74` 2020-01-27 · Testing ML systems · 69 MB · com transcrição
+- [ ] `73` 2020-01-20 · AI-driven automation in manufacturing · 68 MB · com transcrição
+- [ ] `72` 2020-01-13 · How the U.S. military thinks about AI · 71 MB · com transcrição
+- [ ] `71` 2020-01-06 · 2019's AI top 5 · 84 MB · com transcrição
+- [ ] `70` 2019-12-23 · AI for search at Etsy · 67 MB · com transcrição
+- [ ] `69` 2019-12-16 · Escaping the "dark ages" of AI infrastructure · 72 MB · com transcrição
+- [ ] `68` 2019-12-09 · Modern NLP with spaCy · 81 MB · com transcrição
+- [ ] `67` 2019-12-02 · Making GANs practical · 85 MB · com transcrição
+- [ ] `66` 2019-11-25 · Build custom ML tools with Streamlit · 64 MB · com transcrição
+- [ ] `65` 2019-11-18 · Intelligent systems and knowledge graphs · 82 MB · com transcrição
+- [ ] `64` 2019-11-11 · Robot hands solving Rubik's cubes · 64 MB · com transcrição
+- [ ] `63` 2019-11-05 · Open source data labeling tools · 64 MB · com transcrição
+- [ ] `62` 2019-10-28 · It's time to talk time series · 62 MB · com transcrição
+- [ ] `61` 2019-10-21 · AI in the browser · 72 MB · com transcrição
+- [ ] `60` 2019-10-15 · Blacklisted facial recognition and surveillance companies · 71 MB · com transcrição
+- [ ] `59` 2019-10-07 · Flying high with AI drone racing at AlphaPilot · 69 MB · com transcrição
+- [ ] `58` 2019-09-30 · AI in the majority world and model distillation · 65 MB · com transcrição
+- [ ] `57` 2019-09-25 · The influence of open source on AI development · 66 MB · com transcrição
+- [ ] `56` 2019-09-17 · Worlds are colliding - AI and HPC · 70 MB · com transcrição
+- [ ] `55` 2019-09-09 · AutoML and AI at Google · 85 MB · com transcrição
+- [ ] `54` 2019-08-26 · On being humAIn · 81 MB · com transcrição
+- [ ] `53` 2019-08-12 · Serving deep learning models with RedisAI · 67 MB · com transcrição
+- [ ] `52` 2019-07-30 · AI-driven studies of the ancient world and good GANs · 79 MB · com transcrição
+- [ ] `51` 2019-07-19 · AI code that facilitates good science · 76 MB · com transcrição
+- [ ] `50` 2019-07-03 · Celebrating episode 50 and the neural net! · 73 MB · com transcrição
+- [ ] `49` 2019-06-25 · Exposing the deception of DeepFakes · 80 MB · com transcrição
+- [ ] `48` 2019-06-17 · Model inspection and interpretation at Seldon · 63 MB · com transcrição
+- [ ] `47` 2019-06-11 · GANs, RL, and transfer learning oh my! · 74 MB · com transcrição
+- [ ] `46` 2019-06-04 · Visualizing and understanding RNNs · 67 MB · com transcrição
+- [ ] `45` 2019-05-28 · How to get plugged into the AI community · 90 MB · com transcrição
+- [ ] `44` 2019-05-21 · AI adoption in the enterprise · 82 MB · com transcrição
+- [ ] `43` 2019-05-14 · When AI meets quantum mechanics · 89 MB · com transcrição
+- [ ] `42` 2019-05-07 · TensorFlow Dev Summit 2019 · 85 MB · com transcrição
+- [ ] `41` 2019-04-30 · CTRL-labs lets you control machines with your mind · 91 MB · com transcrição
+- [ ] `40` 2019-04-23 · Deep Reinforcement Learning · 66 MB · com transcrição
+- [ ] `39` 2019-04-15 · Making the world a better place at the AI for Good Foundation · 74 MB · com transcrição
+- [ ] `38` 2019-04-08 · GIPHY's celebrity detector · 71 MB · com transcrição
+- [ ] `37` 2019-04-02 · The landscape of AI infrastructure · 74 MB · com transcrição
+- [ ] `36` 2019-03-25 · Growing up to become a world-class AI expert · 94 MB · com transcrição
+- [ ] `35` 2019-03-18 · Social AI with Hugging Face · 56 MB · com transcrição
+- [ ] `34` 2019-03-11 · The White House Executive Order on AI · 58 MB · com transcrição
+- [ ] `33` 2019-03-04 · Staving off disaster through AI safety research · 73 MB · com transcrição
+- [ ] `32` 2019-02-25 · OpenAI's new "dangerous" GPT-2 language model · 58 MB · com transcrição
+- [ ] `31` 2019-02-20 · AI for social good at Intel · 55 MB · com transcrição
+- [ ] `30` 2019-02-13 · GirlsCoding.org empowers young women to embrace computer science · 59 MB · com transcrição
+- [ ] `29` 2019-02-04 · How Microsoft is using AI to help the Earth · 64 MB · com transcrição
+- [ ] `28` 2019-01-28 · New year’s resolution: dive into deep learning! · 51 MB · com transcrição
+- [ ] `27` 2019-01-21 · IBM's AI for detecting neurological state · 60 MB · com transcrição
+- [ ] `26` 2019-01-14 · 2018 in review and bold predictions for 2019 · 61 MB · com transcrição
+- [ ] `25` 2018-12-17 · Finding success with AI in the enterprise · 59 MB · com transcrição
+- [ ] `24` 2018-12-10 · So you have an AI model, now what? · 57 MB · com transcrição
+- [ ] `23` 2018-12-03 · Pachyderm's Kubernetes-based infrastructure for AI · 60 MB · com transcrição
+- [ ] `22` 2018-11-27 · BERT: one NLP model to rule them all · 56 MB · com transcrição
+- [ ] `21` 2018-11-19 · UBER and Intel’s Machine Learning platforms · 42 MB · com transcrição
+- [ ] `20` 2018-11-12 · Analyzing AI's impact on society through art and film · 63 MB · com transcrição
+- [ ] `19` 2018-11-05 · Getting into data science and AI · 44 MB · com transcrição
+- [ ] `18` 2018-10-31 · AIs that look human and create portraits of humans · 50 MB · com transcrição
+- [ ] `17` 2018-10-22 · Fighting bias in AI (and in hiring) · 59 MB · com transcrição
+- [ ] `16` 2018-10-15 · PyTorch 1.0 vs TensorFlow 2.0 · 64 MB · com transcrição
+- [ ] `15` 2018-10-08 · Artificial intelligence at NVIDIA · 64 MB · com transcrição
+- [ ] `14` 2018-10-01 · OpenAI, reinforcement learning, robots, safety · 48 MB · com transcrição
+- [ ] `13` 2018-09-18 · Answering recent AI questions from Quora · 70 MB · com transcrição
+- [ ] `12` 2018-09-03 · AI in healthcare, synthesizing dance moves, hardware acceleration · 30 MB · com transcrição
+- [ ] `11` 2018-08-27 · Robot Perception and Mask R-CNN · 67 MB · com transcrição
+- [ ] `10` 2018-08-21 · Open source tools, AI for Dota, and enterprise ML adoption · 46 MB · com transcrição
+- [ ] `9` 2018-08-13 · Behavioral economics and AI-driven decision making · 36 MB · com transcrição
+- [ ] `8` 2018-08-06 · Eye tracking, Henry Kissinger on AI, Vim · 42 MB · com transcrição
+- [ ] `7` 2018-07-30 · Understanding the landscape of AI techniques · 32 MB · com transcrição
+- [ ] `6` 2018-07-23 · Government use of facial recognition and AI at Google · 13 MB · com transcrição
+- [ ] `5` 2018-07-16 · Detecting planets with deep learning · 33 MB · com transcrição
+- [ ] `4` 2018-07-09 · Data management, regulation, the future of AI · 35 MB · com transcrição
+- [ ] `3` 2018-07-02 · Helping African farmers with TensorFlow · 62 MB · com transcrição
+- [ ] `2` 2018-07-02 · Putting AI in a box at MachineBox · 33 MB · com transcrição
+- [ ] `1` 2018-07-02 · Meet your Practical AI hosts · 26 MB · com transcrição

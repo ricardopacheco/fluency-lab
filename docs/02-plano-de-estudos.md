@@ -24,6 +24,8 @@ O que a pesquisa sustenta:
 - **Meta final:** fala entre C1 e C2 ([01](01-perfil-e-objetivos.md#objetivos)).
 - **Conteúdo marcado por nível.** O vocabulário segue CEFR-J (A1–B2) e Octanove (C1–C2); a gramática segue o English Grammar Profile e o CEFR-J Grammar Profile ([06](06-fontes-de-conteudo.md)).
 - **80/20 por nível:** 80% do conteúdo no nível atual e 20% no nível seguinte. O nível sobe quando os padrões do nível atual atingem domínio.
+  - **Nível atual** é o nível de **fala** medido pelo app; não contam testes antigos nem o vocabulário que você entende. Começa no básico: 80% A1–A2 e 20% B1.
+  - Vocabulário e escuta bons fazem o básico andar rápido: com 100% de acerto o intervalo dobra, e o que já está automático sai da frente em poucos dias.
 - **Dois níveis de domínio:**
   - **Por padrão:** primeiro acertar (≥95%), depois ganhar velocidade, depois a pronúncia ([03](03-requisitos-do-app.md#domínio-em-estágios)).
   - **Por nível CEFR:** a maior parte dos padrões do nível dominada, mais a avaliação mensal compatível com os descritores do nível.
@@ -100,6 +102,17 @@ Tudo isso é gravado e ouvido no próprio celular. Nada sai da rede.
 
 **A cada tentativa (automático):** as métricas descritas em [03](03-requisitos-do-app.md#estatísticas-sempre-gravadas).
 
+**Mês 0 (linha de base, antes do app):** a primeira rodada da medição mensal, mais o EF SET. Serve só de referência para a régua de evolução; o ponto de partida da fala continua A1–A2.
+- Gravar os 3 temas fixos (abaixo) no Poco ou no gravador. O áudio fica em casa; depois vai para `data/recordings/`, que entra no backup.
+- Quando a transcrição local estiver pronta, transcrever no Dell e medir velocidade e pausas localmente. O Claude avalia só o texto, com os dados pessoais trocados, pelos descritores de fala do *CEFR Companion Volume* (repertório, correção, coerência). A pronúncia fica com o wav2vec2 local.
+
+**Temas fixos dos monólogos** (os mesmos todo mês, para comparar):
+1. *Tell me about yourself and your work.*
+2. *Describe a normal day in your life, from morning to night.*
+3. *Tell me about a project or problem you worked on recently: what happened, and what did you learn?*
+
+**Como gravar:** 1 min para planejar, sem escrever e sem consultar nada; 2 min de fala sem parar nem recomeçar; um arquivo por tema, com a data no nome (por exemplo, `2026-10-25-tema1.m4a`).
+
 **Todo mês:**
 - Gravar monólogos de 2 min sobre os mesmos 3 temas e mais 1 tema novo.
 - Medir, nessas gravações:
@@ -112,7 +125,7 @@ Tudo isso é gravado e ouvido no próprio celular. Nada sai da rede.
   - acerto no HVPT com vozes que você ainda não treinou;
   - erro no ditado de um áudio novo.
 
-**A cada 2 ou 3 meses:** fazer o EF SET de 2 habilidades (leitura e escuta), que é gratuito. A [versão de 4 habilidades](https://efset.org/4-skill) também é grátis, mas avalia a fala por IA nos servidores da EF, o que a regra 1 não permite. Por isso fica fora do plano.
+**A cada 3 meses:** fazer o EF SET de 2 habilidades (leitura e escuta), que é gratuito. A EF limita os testes completos a "1 test session every 90 days" e avisa que repetir seguido reduz a precisão ("there is a training effect"), segundo o [FAQ](https://www.efset.org/faq/). O Quick Check (15 min) pode ser feito sem limite, mas é menos preciso. A [versão de 4 habilidades](https://efset.org/4-skill) também é grátis, mas avalia a fala por IA nos servidores da EF, o que a regra 1 não permite. Por isso fica fora do plano.
 
 ## Erros típicos de brasileiro (alvos permanentes)
 

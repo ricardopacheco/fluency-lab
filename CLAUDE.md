@@ -2,6 +2,8 @@
 
 Instruções para o Claude neste projeto. A fonte da verdade das decisões é `docs/`, principalmente `docs/07-pontos-em-aberto.md`.
 
+**Ao retomar:** ler `docs/10-andamento.md` (onde paramos e o próximo passo). **Ao encerrar uma sessão:** atualizar esse arquivo.
+
 ## Acordo de trabalho: em par
 
 - O Claude propõe, com recomendação e justificativa, e o usuário decide. **Nada é implementado sem OK.**
@@ -26,6 +28,10 @@ Instruções para o Claude neste projeto. A fonte da verdade das decisões é `d
 - **Estudo contínuo, sem prazo.** As semanas servem só como régua de evolução (o que foi aprendido rápido, o que está difícil).
 - **Material do dia a dia.** Os pontos fracos (gramática, conjugação, pronúncia, demora para responder) aparecem no feedback e viram reforço, por repetição correta e com orientação linguística e de pronúncia, como num aprendizado humano natural.
 - **Meta:** fala entre C1 e C2 na CEFR. Repetição espaçada guiada pela pontuação (ver `docs/03`).
+- **Material:**
+  - Inglês moderno. A qualidade para aprender vem antes do tema; material que não serve é descartado, sem forçar o tema.
+  - Leitura é opcional; o foco é conversação.
+  - Todo material de estudo (texto e áudio) é em inglês. O português aparece só na pista do drill "português → inglês" e no botão PT.
 
 ## Qualidade
 

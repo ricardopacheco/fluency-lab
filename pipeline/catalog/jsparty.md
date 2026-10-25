@@ -1,0 +1,367 @@
+# JS Party (Changelog)
+
+Licença: CC BY-SA 4.0. Marque `[x]` no que quer baixar e rode `python3 pipeline/catalog.py fetch`.
+
+Total: 361 · marcados: 10 (0.6 GB) · já baixados: 1
+
+- [ ] `350` 2025-02-13 · One last party · 73 MB · sem transcrição
+- [x] `349` 2024-12-05 · React: then & now · 71 MB · com transcrição ✅
+- [x] `348` 2024-11-29 · WYSIWYG · 75 MB · com transcrição
+- [x] `347` 2024-11-21 · Nine pillars of great Node apps · 62 MB · com transcrição
+- [x] `346` 2024-11-14 · It's all about documentation · 72 MB · com transcrição
+- [x] `345` 2024-11-07 · How Vercel thinks about Next.js · 69 MB · com transcrição
+- [x] `344` 2024-10-31 · Kind of a big deal · 58 MB · com transcrição
+- [x] `343` 2024-10-17 · Digging through Jerod Santo’s tool box · 57 MB · com transcrição
+- [x] `342` 2024-10-10 · A great horse to bet on · 59 MB · com transcrição
+- [x] `341` 2024-10-03 · Create interactive tutorials the easy way · 50 MB · com transcrição
+- [x] `340` 2024-09-26 · Leveling up JavaScript with Deno 2 · 64 MB · com transcrição
+- [ ] `339` 2024-09-19 · It's all about the squiggles · 70 MB · com transcrição
+- [ ] `338` 2024-09-12 · Undirected hyper arrows · 65 MB · com transcrição
+- [ ] `337` 2024-09-05 · Don’t ever use these TypeScript features · 48 MB · com transcrição
+- [ ] `336` 2024-08-29 · When 3rd party JavaScript attacks · 52 MB · com transcrição
+- [ ] `335` 2024-08-22 · There be a11y dragons · 55 MB · com transcrição
+- [ ] `334` 2024-08-15 · Forging Minecraft's scripting API · 57 MB · com transcrição
+- [ ] `333` 2024-08-01 · A Nick-level emergency · 50 MB · com transcrição
+- [ ] `332` 2024-07-25 · Going flat with ESLint · 79 MB · com transcrição
+- [ ] `331` 2024-07-18 · Building LLM agents in JS · 58 MB · com transcrição
+- [ ] `330` 2024-07-11 · The Ember take on recent hot topics · 80 MB · com transcrição
+- [ ] `329` 2024-07-04 · A standard library for JavaScript · 50 MB · com transcrição
+- [ ] `328` 2024-06-27 · React Native the Expo way · 56 MB · com transcrição
+- [ ] `327` 2024-06-20 · Polypane-demonium · 86 MB · com transcrição
+- [ ] `326` 2024-06-06 · Should web development need a build step? · 64 MB · com transcrição
+- [ ] `325` 2024-05-30 · 11ty goes fully independent · 73 MB · com transcrição
+- [ ] `324` 2024-05-23 · Big Gulps, huh? · 56 MB · com transcrição
+- [ ] `323` 2024-05-16 · 3D web game dev jam! · 49 MB · com transcrição
+- [ ] `322` 2024-05-09 · From Shoelace to Web Awesome · 66 MB · com transcrição
+- [ ] `321` 2024-05-02 · SSR web components for all · 56 MB · com transcrição
+- [ ] `320` 2024-04-25 · A Solid primer on Signals · 85 MB · com transcrição
+- [ ] `319` 2024-04-18 · The boring JavaScript stack · 44 MB · com transcrição
+- [ ] `318` 2024-04-11 · Off to see the Wiz · 54 MB · com transcrição
+- [ ] `317` 2024-03-28 · 13% of the time, Devin works every time · 64 MB · com transcrição
+- [ ] `316` 2024-03-14 · Advocating for the future of the open web · 119 MB · com transcrição
+- [ ] `315` 2024-03-07 · Getting a pulse on your Core Web Vitals 🩺 · 81 MB · com transcrição
+- [ ] `314` 2024-02-29 · Take a look, it's in a book · 55 MB · com transcrição
+- [ ] `313` 2024-02-22 · Who's that girl? It's Jess! · 71 MB · com transcrição
+- [ ] `312` 2024-02-15 · Angular moves fast without breaking things · 69 MB · com transcrição
+- [ ] `311` 2024-02-08 · React Server Components 🧐 · 123 MB · com transcrição
+- [ ] `310` 2024-02-01 · Angular Signals · 65 MB · com transcrição
+- [ ] `309` 2024-01-25 · From sales to engineering · 53 MB · com transcrição
+- [ ] `20240120-741d5322` 2024-01-20 · A pre-party to a feud (Changelog++ 🔐) · 6 MB · sem transcrição
+- [ ] `308` 2024-01-18 · Frontend Feud: CSS Podcast vs CompressedFM · 47 MB · com transcrição
+- [ ] `307` 2024-01-12 · htmx: a new old way to build the web · 101 MB · com transcrição
+- [ ] `306` 2024-01-04 · New Year's Party 🎊 · 70 MB · com transcrição
+- [ ] `305` 2023-12-20 · What's next in JavaScript (a TC39 update) · 97 MB · com transcrição
+- [ ] `304` 2023-12-07 · From WebGL to WebGPU · 57 MB · com transcrição
+- [ ] `303` 2023-11-30 · Art of the state machine · 71 MB · com transcrição
+- [ ] `302` 2023-11-24 · What's new in CSS land · 72 MB · com transcrição
+- [ ] `301` 2023-11-16 · Building something new · 60 MB · com transcrição
+- [ ] `300` 2023-11-10 · Best of the fest! Volume 2 · 80 MB · com transcrição
+- [ ] `299` 2023-11-03 · Helping people enter, stay & thrive in tech · 56 MB · com transcrição
+- [ ] `298` 2023-10-26 · I wanna React Jam it with you · 52 MB · com transcrição
+- [ ] `297` 2023-10-19 · Use Effect (not useEffect) · 50 MB · com transcrição
+- [ ] `296` 2023-10-12 · Party on PartyKit · 81 MB · com transcrição
+- [ ] `295` 2023-10-05 · Reflecting on Bun's big launch · 52 MB · com transcrição
+- [ ] `294` 2023-09-28 · Reports of Node's death are greatly exaggerated · 97 MB · com transcrição
+- [ ] `293` 2023-09-21 · Web dev security school · 84 MB · com transcrição
+- [ ] `292` 2023-09-14 · Type War (what is it good for?) · 68 MB · com transcrição
+- [ ] `291` 2023-09-07 · A view to a transitions API · 60 MB · com transcrição
+- [ ] `290` 2023-09-01 · Modernizing packages to ESM · 63 MB · com transcrição
+- [ ] `289` 2023-08-24 · Ten years of TypeScript bliss · 67 MB · com transcrição
+- [ ] `288` 2023-08-17 · Refined thinking · 62 MB · com transcrição
+- [ ] `287` 2023-08-10 · Take me to Val Town · 58 MB · com transcrição
+- [ ] `286` 2023-08-03 · An intimate conversation about careers · 60 MB · com transcrição
+- [ ] `285` 2023-07-28 · Frontend Feud: CSS Pod vs Whiskey Web and Whatnot · 48 MB · com transcrição
+- [ ] `284` 2023-07-20 · This is going to be Lit 🔥 · 58 MB · com transcrição
+- [ ] `283` 2023-07-14 · Fundamentals all the way down · 65 MB · com transcrição
+- [ ] `282` 2023-07-07 · The massive bug at the heart of npm · 61 MB · com transcrição
+- [ ] `281` 2023-06-22 · Is print debugging good enough? · 59 MB · com transcrição
+- [ ] `280` 2023-06-15 · It's all part of the process · 52 MB · com transcrição
+- [ ] `279` 2023-06-08 · Million ways to render · 41 MB · com transcrição
+- [ ] `278` 2023-06-01 · Digging through Nick Nisi’s tool box · 58 MB · com transcrição
+- [ ] `277` 2023-05-25 · Exciting! Exciting? !Exciting · 58 MB · com transcrição
+- [ ] `276` 2023-05-19 · The ORMazing show · 70 MB · com transcrição
+- [ ] `275` 2023-05-12 · Making web art the hard way · 54 MB · com transcrição
+- [ ] `274` 2023-05-05 · SST and OpenNext · 56 MB · com transcrição
+- [ ] `273` 2023-04-28 · CSS Color Party 🎉 · 72 MB · com transcrição
+- [ ] `272` 2023-04-21 · Making "safe npm" · 60 MB · com transcrição
+- [ ] `271` 2023-04-14 · I'd like to add you to my professional network · 48 MB · com transcrição
+- [ ] `270` 2023-04-07 · Nick & KBall's "Coffee Talk" · 61 MB · com transcrição
+- [ ] `269` 2023-03-31 · See you later, humans! · 68 MB · com transcrição
+- [ ] `268` 2023-03-24 · Recreating Node.js from scratch · 58 MB · com transcrição
+- [ ] `267` 2023-03-17 · The future of React · 62 MB · com transcrição
+- [ ] `266` 2023-03-10 · Celebrating Eleventy 2.0 🎉 · 55 MB · com transcrição
+- [ ] `265` 2023-03-03 · Tauri brings Rust to the JS Party · 54 MB · com transcrição
+- [ ] `264` 2023-02-24 · Frontend Feud: CSS Podcast vs @keyframers · 50 MB · com transcrição
+- [ ] `263` 2023-02-17 · Web development's lost decade · 76 MB · com transcrição
+- [ ] `262` 2023-02-10 · Generative AI for devs · 58 MB · com transcrição
+- [ ] `261` 2023-02-03 · Qwik has just the right amount of magic · 52 MB · com transcrição
+- [ ] `260` 2023-01-24 · What's new in Astro 2 · 50 MB · com transcrição
+- [ ] `259` 2023-01-20 · How do you define joy? · 50 MB · com transcrição
+- [ ] `258` 2023-01-13 · The rise & fall of JS frameworks · 50 MB · com transcrição
+- [ ] `257` 2023-01-06 · New Year's Party 🪩 · 75 MB · com transcrição
+- [ ] `256` 2022-12-16 · Big news in Deno Land · 53 MB · com transcrição
+- [ ] `255` 2022-12-09 · Learning CSS in 2023 · 51 MB · com transcrição
+- [ ] `254` 2022-12-02 · Project Fugu 🐡 · 55 MB · com transcrição
+- [ ] `253` 2022-11-25 · All about Playwright · 61 MB · com transcrição
+- [ ] `252` 2022-11-18 · Gremlins in the water · 59 MB · com transcrição
+- [ ] `251` 2022-11-11 · A very !important lesson · 88 MB · com transcrição
+- [ ] `250` 2022-11-04 · Making sense of production · 62 MB · com transcrição
+- [ ] `249` 2022-10-28 · Tiny CSS Projects · 51 MB · com transcrição
+- [ ] `248` 2022-10-21 · Fake legs till you make legs · 60 MB · com transcrição
+- [ ] `247` 2022-10-14 · Docusaurus 2 is a pretty big deal · 68 MB · com transcrição
+- [ ] `246` 2022-10-07 · 7 pounds of news in a 5 pound bag · 64 MB · com transcrição
+- [ ] `245` 2022-09-30 · Launching Platformatic DB 🚀 · 60 MB · com transcrição
+- [ ] `244` 2022-09-23 · The spicy React debate show 🌶️ · 61 MB · com transcrição
+- [ ] `243` 2022-09-16 · Smile! HTML can access your camera · 64 MB · com transcrição
+- [ ] `242` 2022-09-09 · Seth Godin is the new Mark Twain · 56 MB · com transcrição
+- [ ] `241` 2022-09-02 · The doctor is in (again) · 68 MB · com transcrição
+- [ ] `240` 2022-08-27 · Bringing the vibe · 58 MB · com transcrição
+- [ ] `239` 2022-08-19 · Tech job interview support group · 62 MB · com transcrição
+- [ ] `238` 2022-08-12 · Build faster websites with Astro 1.0 · 58 MB · com transcrição
+- [ ] `237` 2022-08-05 · Qwik is a new kind of web framework · 62 MB · com transcrição
+- [ ] `236` 2022-07-29 · The magic of monorepos · 58 MB · com transcrição
+- [ ] `235` 2022-07-22 · Frontend Feud: ShopTalk vs CSS Podcast · 57 MB · com transcrição
+- [ ] `234` 2022-07-15 · Deno's Fresh new web framework · 47 MB · com transcrição
+- [ ] `233` 2022-07-08 · Accidentally testable · 59 MB · com transcrição
+- [ ] `232` 2022-07-01 · Sophisticated Cornhole · 56 MB · com transcrição
+- [ ] `231` 2022-06-24 · Ahoy hoy, JSNation & React Summit! · 69 MB · com transcrição
+- [ ] `230` 2022-06-17 · ESLint and TypeScript · 62 MB · com transcrição
+- [ ] `229` 2022-06-10 · WTF, JS? · 62 MB · com transcrição
+- [ ] `228` 2022-06-03 · Live from Remix Conf! · 76 MB · com transcrição
+- [ ] `227` 2022-05-27 · JS logging & error handling · 71 MB · com transcrição
+- [ ] `226` 2022-05-20 · The third year of the third age of JS · 60 MB · com transcrição
+- [ ] `225` 2022-05-13 · A JS framework for startups: Redwood goes 1.0 · 71 MB · com transcrição
+- [ ] `224` 2022-05-06 · Were SPAs a big mistake? · 54 MB · com transcrição
+- [ ] `223` 2022-04-29 · Nick's big rewrite · 49 MB · com transcrição
+- [ ] `222` 2022-04-22 · The Type Annotations proposal · 65 MB · com transcrição
+- [ ] `221` 2022-04-15 · Postgres.js · 48 MB · com transcrição
+- [ ] `20220413-bb396a47` 2022-04-13 · This is JS Party! · 3 MB · sem transcrição
+- [ ] `220` 2022-04-08 · Headlines and HeadLIES! · 53 MB · com transcrição
+- [ ] `219` 2022-04-01 · Making moves on supply chain security · 62 MB · com transcrição
+- [ ] `218` 2022-03-25 · Web development for beginners · 52 MB · com transcrição
+- [ ] `217` 2022-03-18 · Going full-time on Eleventy · 56 MB · com transcrição
+- [ ] `216` 2022-03-11 · Enabling performance-centric engineering orgs · 71 MB · com transcrição
+- [ ] `215` 2022-03-04 · Remix helps bridge the network chasm · 70 MB · com transcrição
+- [ ] `214` 2022-02-25 · Vitest && Slidev · 53 MB · com transcrição
+- [ ] `213` 2022-02-18 · Playing it close to the Vest · 66 MB · com transcrição
+- [ ] `212` 2022-02-11 · A deep-dive on Vite · 72 MB · com transcrição
+- [ ] `211` 2022-02-04 · A Solid option for building UIs · 53 MB · com transcrição
+- [ ] `210` 2022-01-29 · What's in your package.json? · 67 MB · com transcrição
+- [ ] `209` 2022-01-21 · What Cloudflare is up to · 64 MB · com transcrição
+- [ ] `208` 2022-01-14 · Temporal is like React for the backend · 56 MB · com transcrição
+- [ ] `207` 2022-01-07 · New Year's Party! 🍾 · 52 MB · com transcrição
+- [ ] `206` 2021-12-17 · Frontend Feud: React Advanced Edition · 64 MB · com transcrição
+- [ ] `205` 2021-12-10 · So much Sveltey goodness · 67 MB · com transcrição
+- [ ] `204` 2021-12-03 · JavaScript will kill you in the Apocalypse · 65 MB · com transcrição
+- [ ] `203` 2021-11-26 · From engineering to product · 63 MB · com transcrição
+- [ ] `202` 2021-11-19 · Sophie is the bomb diggity · 65 MB · com transcrição
+- [ ] `201` 2021-11-12 · The inside story on React’s all new docs · 71 MB · com transcrição
+- [ ] `200` 2021-11-05 · Best of the fest! Volume 1 · 55 MB · com transcrição
+- [ ] `199` 2021-10-29 · Ship less JavaScript, closer to the user · 55 MB · com transcrição
+- [ ] `20211028-dc6c4906` 2021-10-28 · Help make episode 200 extra special! · 1 MB · sem transcrição
+- [ ] `198` 2021-10-22 · The decentralized future · 72 MB · com transcrição
+- [ ] `197` 2021-10-15 · Fastify served with a refreshing Pino 🍷 · 63 MB · com transcrição
+- [ ] `196` 2021-10-08 · Building GraphQL backends with NestJS · 53 MB · com transcrição
+- [ ] `195` 2021-10-01 · Do you know the muffin fairy? · 56 MB · com transcrição
+- [ ] `194` 2021-09-24 · 1Password is all in on its web stack · 70 MB · com transcrição
+- [ ] `193` 2021-09-17 · Puddin' together cool data-driven essays · 54 MB · com transcrição
+- [ ] `192` 2021-09-10 · Frontend Feud: ShopTalk vs Syntax · 52 MB · com transcrição
+- [ ] `191` 2021-09-03 · X gon' State it to ya · 63 MB · com transcrição
+- [ ] `190` 2021-08-27 · Replacing Sass at Shopify · 58 MB · com transcrição
+- [ ] `189` 2021-08-20 · Automate all the things with Node.js · 76 MB · com transcrição
+- [ ] `188` 2021-08-13 · We ask a lawyer about GitHub Copilot · 57 MB · com transcrição
+- [ ] `187` 2021-08-06 · When (and how) to say NO · 57 MB · com transcrição
+- [ ] `186` 2021-07-30 · Getting hooked on React · 66 MB · com transcrição
+- [ ] `185` 2021-07-23 · Into the Wormhole · 69 MB · com transcrição
+- [ ] `184` 2021-07-16 · Much ado before coding · 50 MB · com transcrição
+- [ ] `183` 2021-07-09 · JS on Wasm · 49 MB · com transcrição
+- [ ] `182` 2021-07-02 · The Elder.js Guide to the Galaxy · 54 MB · com transcrição
+- [ ] `181` 2021-06-25 · Testing testing 1 2 3 · 56 MB · com transcrição
+- [ ] `180` 2021-06-18 · Of spiders and monkeys · 68 MB · com transcrição
+- [ ] `179` 2021-06-11 · Building on the TanStack · 62 MB · com transcrição
+- [ ] `178` 2021-06-04 · Running Node natively in the browser · 51 MB · com transcrição
+- [ ] `177` 2021-05-28 · Let's talk rendering patterns · 56 MB · com transcrição
+- [ ] `176` 2021-05-21 · CSS! Everyone's favorite programming language · 58 MB · com transcrição
+- [ ] `175` 2021-05-14 · This is ReScript · 57 MB · com transcrição
+- [ ] `174` 2021-05-07 · For a more dope web! · 60 MB · com transcrição
+- [ ] `173` 2021-04-30 · Blasting off with Apollo 🚀 · 46 MB · com transcrição
+- [ ] `172` 2021-04-23 · Sweet setups for easier dev · 54 MB · com transcrição
+- [ ] `171` 2021-04-16 · Less JavaScript more htmx · 67 MB · com transcrição
+- [ ] `170` 2021-04-09 · Headlines? More like HeadLIES! · 52 MB · com transcrição
+- [ ] `169` 2021-04-02 · Work environments & happiness · 55 MB · com transcrição
+- [ ] `168` 2021-03-26 · Monad's Hook · 55 MB · com transcrição
+- [ ] `167` 2021-03-19 · 10 a11y mistakes to avoid · 53 MB · com transcrição
+- [ ] `166` 2021-03-12 · JS Danger: CSS-Tricks Edition · 45 MB · com transcrição
+- [ ] `165` 2021-03-05 · Who let the docs out? · 58 MB · com transcrição
+- [ ] `164` 2021-02-26 · We really needed new jingles · 66 MB · com transcrição
+- [ ] `163` 2021-02-19 · JS is an occasionally functional language · 62 MB · com transcrição
+- [ ] `162` 2021-02-12 · Are web apps fundamentally different than web sites? · 48 MB · com transcrição
+- [ ] `161` 2021-02-05 · Istanbul (not Constantinople) · 54 MB · com transcrição
+- [ ] `160` 2021-01-29 · Breaking down the State of CSS/JS · 62 MB · com transcrição
+- [ ] `159` 2021-01-22 · Roadmaps to becoming a web developer in 2021 · 68 MB · com transcrição
+- [ ] `158` 2021-01-15 · Waldo's My Roommate? · 62 MB · com transcrição
+- [ ] `157` 2021-01-08 · New Year's Party 🥳 · 55 MB · com transcrição
+- [ ] `156` 2020-12-18 · A hot cup of Mocha ☕ · 61 MB · com transcrição
+- [ ] `155` 2020-12-11 · The Tailwind beneath my wings · 64 MB · com transcrição
+- [ ] `154` 2020-12-04 · How to design a great API · 62 MB · com transcrição
+- [ ] `153` 2020-11-20 · Ionic and developer tooling · 52 MB · com transcrição
+- [ ] `152` 2020-11-13 · Automate the pain away with DivOps · 71 MB · com transcrição
+- [ ] `151` 2020-11-06 · Frontend Feud: HalfStack Edition · 50 MB · com transcrição
+- [ ] `150` 2020-10-30 · An ode to jQuery · 66 MB · com transcrição
+- [ ] `149` 2020-10-23 · Bringing it back to TypeScript · 67 MB · com transcrição
+- [ ] `148` 2020-10-16 · Thank you, Dr. Bahmutov! · 68 MB · com transcrição
+- [ ] `147` 2020-10-09 · Frontend Feud · 42 MB · com transcrição
+- [ ] `146` 2020-10-02 · Redux is definitely NOT dead · 66 MB · com transcrição
+- [ ] `145` 2020-09-25 · Double your testing trouble · 51 MB · com transcrição
+- [ ] `144` 2020-09-18 · The Builder Pattern (for your career) · 61 MB · com transcrição
+- [ ] `143` 2020-09-11 · Let's replace your kidney with React · 67 MB · com transcrição
+- [ ] `142` 2020-09-04 · Horse JS speaks! · 35 MB · com transcrição
+- [ ] `141` 2020-08-28 · Content is QUEEN 👑 · 54 MB · com transcrição
+- [ ] `140` 2020-08-21 · What's happening in TC39 land · 48 MB · com transcrição
+- [ ] `139` 2020-08-14 · Best practices for Node developers · 76 MB · com transcrição
+- [ ] `138` 2020-08-07 · Amal joins the party 🎉 · 46 MB · com transcrição
+- [ ] `137` 2020-07-31 · Migrating to ES Modules · 67 MB · com transcrição
+- [ ] `136` 2020-07-24 · Deep in the WebRTC deep end · 65 MB · com transcrição
+- [ ] `135` 2020-07-17 · Where the Prolog version of Vue died · 45 MB · com transcrição
+- [ ] `134` 2020-07-10 · "GraphQL is the bacon that'll make everything better" · 52 MB · com transcrição
+- [ ] `133` 2020-07-03 · Blitz.js puts React on Rails · 45 MB · com transcrição
+- [ ] `132` 2020-06-26 · Feross takes us to security school · 55 MB · com transcrição
+- [ ] `131` 2020-06-19 · Evolving alongside JS · 65 MB · com transcrição
+- [ ] `130` 2020-06-12 · Betting on Svelte for pace.dev · 53 MB · com transcrição
+- [ ] `129` 2020-05-29 · JS Danger: HalfStack Edition · 71 MB · com transcrição
+- [ ] `128` 2020-05-22 · We hear Dojo 7 is "better than React" · 61 MB · com transcrição
+- [ ] `127` 2020-05-15 · A visit to Deno Land · 62 MB · com transcrição
+- [ ] `126` 2020-05-08 · What I’m gonna share here is really mediocre · 62 MB · com transcrição
+- [ ] `125` 2020-05-01 · These buttons look like buttons · 50 MB · com transcrição
+- [ ] `124` 2020-04-24 · We got confs on lockdown · 46 MB · com transcrição
+- [ ] `123` 2020-04-17 · JS "Danger" Party · 63 MB · com transcrição
+- [ ] `122` 2020-04-10 · What's new and what's Next.js · 75 MB · com transcrição
+- [ ] `121` 2020-04-03 · What even is a micro frontend? · 43 MB · com transcrição
+- [ ] `120` 2020-03-27 · WFH!? · 57 MB · com transcrição
+- [ ] `119` 2020-03-20 · Redwood brings full-stack to the JAMstack · 79 MB · com transcrição
+- [ ] `118` 2020-03-13 · "I do, we do, you do" · 59 MB · com transcrição
+- [ ] `117` 2020-03-06 · Catching up with Gatsby · 62 MB · com transcrição
+- [ ] `20200303-0b02332a` 2020-03-03 · This is JS Party! · 2 MB · sem transcrição
+- [ ] `116` 2020-02-28 · Somebody somewhere is generating JS from Fortran · 43 MB · com transcrição
+- [ ] `115` 2020-02-21 · All the stale things · 54 MB · com transcrição
+- [ ] `114` 2020-02-14 · Octane moves Ember to an HTML-first approach · 59 MB · com transcrição
+- [ ] `20200211-56d8e655` 2020-02-11 · GraphQL's benefits and costs · 44 MB · sem transcrição
+- [ ] `113` 2020-02-07 · Fullstack D3 · 74 MB · com transcrição
+- [ ] `112` 2020-01-31 · Do you want JavaScript again or more JavaScript? · 85 MB · com transcrição
+- [ ] `111` 2020-01-24 · Lesser known things browsers can do in 2020 · 97 MB · com transcrição
+- [ ] `110` 2020-01-17 · Your code might be gross for a reason · 82 MB · com transcrição
+- [ ] `109` 2020-01-10 · These talks are all quite attractive · 96 MB · com transcrição
+- [ ] `108` 2020-01-03 · New Year's Party! 🎉 · 102 MB · com transcrição
+- [ ] `107` 2019-12-20 · Modular software architecture · 80 MB · com transcrição
+- [ ] `106` 2019-12-13 · Mikeal schools us on ES Modules · 70 MB · com transcrição
+- [ ] `105` 2019-12-06 · Modernizing Etsy’s codebase with React · 76 MB · com transcrição
+- [ ] `104` 2019-11-29 · Mentor-ship 🛳️ · 79 MB · com transcrição
+- [ ] `103` 2019-11-22 · You're probably using streams · 75 MB · com transcrição
+- [ ] `102` 2019-11-15 · Component libraries, style guides, design systems... OH MY · 80 MB · com transcrição
+- [ ] `101` 2019-11-08 · Should we rebrand JavaScript? · 69 MB · com transcrição
+- [ ] `100` 2019-11-01 · 11 awesome lightning chats ⚡️ · 113 MB · com transcrição
+- [ ] `99` 2019-10-25 · There’s no server more secure than one that doesn’t exist · 66 MB · com transcrição
+- [ ] `98` 2019-10-18 · And... the website is down 😱 · 78 MB · com transcrição
+- [ ] `97` 2019-10-11 · The wonderful thing about Tiggers · 101 MB · com transcrição
+- [ ] `96` 2019-10-04 · Performant Node desktop apps with NodeGui · 56 MB · com transcrição
+- [ ] `20190930-4fbd1fd2` 2019-09-30 · Win a FREE 🎟️ to All Things Open 2019! · 3 MB · sem transcrição
+- [ ] `95` 2019-09-27 · Visual programming with hardware and Node-RED · 76 MB · com transcrição
+- [ ] `94` 2019-09-20 · Ohhh! Caching!! · 83 MB · com transcrição
+- [ ] `93` 2019-09-13 · Remember, people are human · 93 MB · com transcrição
+- [ ] `92` 2019-09-06 · The conference scene ✨ · 96 MB · com transcrição
+- [ ] `91` 2019-08-30 · Semver would be great if nobody ever shipped bugs · 94 MB · com transcrição
+- [ ] `90` 2019-08-23 · You fought in the framework wars? · 94 MB · com transcrição
+- [ ] `89` 2019-08-16 · Is modern JS tooling too complicated? · 81 MB · com transcrição
+- [ ] `88` 2019-08-09 · Droppin' insider logic bombs · 72 MB · com transcrição
+- [ ] `87` 2019-08-02 · Should websites work without JS? · 78 MB · com transcrição
+- [ ] `86` 2019-07-30 · How to get into OSS · 96 MB · com transcrição
+- [ ] `20190730-9e0c6288` 2019-07-30 · Creating JavaScript · 40 MB · sem transcrição
+- [ ] `85` 2019-07-26 · Building PizzaQL at the age of 16 · 91 MB · com transcrição
+- [ ] `84` 2019-07-15 · React + WebAssembly = ❤️ · 66 MB · com transcrição
+- [ ] `83` 2019-07-09 · An honest conversation about burnout · 90 MB · com transcrição
+- [ ] `82` 2019-07-01 · LIVE from NodeConf Colombia · 51 MB · com transcrição
+- [ ] `81` 2019-06-21 · The story of Konami-JS · 78 MB · com transcrição
+- [ ] `80` 2019-06-14 · JavaScript is the CO2 of the web · 93 MB · com transcrição
+- [ ] `79` 2019-06-10 · Spicy fonts and static sites 🌶️ · 96 MB · com transcrição
+- [ ] `78` 2019-05-31 · Developer strengths and weaknesses 🏋️‍♂️ · 82 MB · com transcrição
+- [ ] `77` 2019-05-24 · It’s just JavaScript®️ · 111 MB · com transcrição
+- [ ] `76` 2019-05-18 · You don’t have to dress up · 77 MB · com transcrição
+- [ ] `75` 2019-05-14 · LIVE at ReactJS Girls · 49 MB · com transcrição
+- [ ] `74` 2019-05-07 · When in doubt, log an issue · 86 MB · com transcrição
+- [ ] `73` 2019-04-30 · Fresh voices! · 109 MB · com transcrição
+- [ ] `72` 2019-04-19 · LIVE from React Amsterdam · 61 MB · com transcrição
+- [ ] `71` 2019-04-12 · Wow, Gatsby is a mashup on steroids · 102 MB · com transcrição
+- [ ] `70` 2019-04-05 · Refactoring script soup · 83 MB · com transcrição
+- [ ] `69` 2019-03-29 · Bundle because you want to, not because you need to · 86 MB · com transcrição
+- [ ] `68` 2019-03-22 · What kind of moisture sensors do you use? · 84 MB · com transcrição
+- [ ] `67` 2019-03-20 · The great divide reprise · 90 MB · com transcrição
+- [ ] `66` 2019-03-08 · Mastering the art of conference-driven development · 81 MB · com transcrição
+- [ ] `65` 2019-03-04 · Building rapid UI with utility-first CSS · 119 MB · com transcrição
+- [ ] `64` 2019-02-25 · TensorFlow.js and Machine Learning in JavaScript · 92 MB · com transcrição
+- [ ] `63` 2019-02-15 · LIVE from JSConf Hawai'i · 53 MB · com transcrição
+- [ ] `62` 2019-02-08 · From voice devices to mobile, you just can't escape JS · 93 MB · com transcrição
+- [ ] `61` 2019-02-01 · How great the (front end) divide · 80 MB · com transcrição
+- [ ] `60` 2019-01-25 · You might want to read up on PAW Patrol · 89 MB · com transcrição
+- [ ] `59` 2019-01-18 · Our thoughts and experiences with SSGs · 90 MB · com transcrição
+- [ ] `58` 2019-01-11 · Real JavaScript, not too much, stage three and above · 66 MB · com transcrição
+- [ ] `57` 2018-12-21 · Jumping off the Edge into Chromium · 67 MB · com transcrição
+- [ ] `56` 2018-12-14 · We're dependent. See? · 99 MB · com transcrição
+- [ ] `55` 2018-12-07 · The future of the web is npm, but maybe not JavaScript · 65 MB · com transcrição
+- [ ] `54` 2018-11-30 · trust.js but verify · 80 MB · com transcrição
+- [ ] `53` 2018-11-23 · VisBug is like DevTools for designers · 99 MB · com transcrição
+- [ ] `52` 2018-11-16 · Nest 'dem loops · 84 MB · com transcrição
+- [ ] `51` 2018-11-09 · Come play in the CodeSandbox · 90 MB · com transcrição
+- [ ] `50` 2018-11-02 · What up, docs? 🥕 · 79 MB · com transcrição
+- [ ] `49` 2018-10-26 · Serverless? We don’t need no stinkin’ SERVERS · 95 MB · com transcrição
+- [ ] `48` 2018-10-19 · LIVE from Node + JS Interactive · 73 MB · com transcrição
+- [ ] `47` 2018-10-12 · The nitty gritty on BitMidi · 102 MB · com transcrição
+- [ ] `46` 2018-10-05 · Fantastic bugs and how to squash them · 85 MB · com transcrição
+- [ ] `45` 2018-09-28 · The CSS expertise kerfuffle · 87 MB · com transcrição
+- [ ] `44` 2018-09-21 · Stories of personal JavaScript failures · 95 MB · com transcrição
+- [ ] `43` 2018-09-14 · Interviews from JSConf · 128 MB · com transcrição
+- [ ] `42` 2018-09-07 · Decentralizing the web with Beaker · 97 MB · com transcrição
+- [ ] `41` 2018-08-31 · Applying the magic of compilers to the frontend · 76 MB · com transcrição
+- [ ] `40` 2018-08-24 · LIVE from JSConf! · 71 MB · com transcrição
+- [ ] `39` 2018-08-17 · Experimenting with some new ideas 🔬 · 97 MB · com transcrição
+- [ ] `38` 2018-08-10 · REST easy, GraphQL is here · 47 MB · com transcrição
+- [ ] `37` 2018-08-03 · npm is made of people. PEOPLE! · 39 MB · com transcrição
+- [ ] `20180727-5fb48f5b` 2018-07-27 · Behind the party with Suz at OSCON · 17 MB · sem transcrição
+- [ ] `36` 2018-07-27 · A11y is your ally · 46 MB · com transcrição
+- [ ] `35` 2018-07-20 · Justin Jackson finds focus [rebroadcast] · 20 MB · com transcrição
+- [ ] `34` 2018-07-13 · JavaScript eating the world, desktop edition · 45 MB · com transcrição
+- [ ] `33` 2018-07-06 · Enough string to hang yourself · 42 MB · com transcrição
+- [ ] `32` 2018-06-29 · WASM is AWSM · 45 MB · com transcrição
+- [ ] `31` 2018-06-22 · GraphQL, when to use JavaScript, JS robotics · 48 MB · com transcrição
+- [ ] `30` 2018-06-19 · Do what every developer does: blame other people · 52 MB · com transcrição
+- [ ] `29` 2018-06-08 · Node's survey, Ry's regrets, Microsoft's GitHub · 47 MB · com transcrição
+- [ ] `28` 2018-06-01 · ML in JS... well... yes? · 39 MB · com transcrição
+- [ ] `27` 2018-05-25 · A tooling extravaganza! · 42 MB · com transcrição
+- [ ] `26` 2018-05-18 · 🎊 TS Party! 🎊 · 43 MB · com transcrição
+- [ ] `25` 2018-05-11 · Dojo 2.0 · 48 MB · com transcrição
+- [ ] `24` 2018-05-07 · Cool, depending on your definition of cool · 40 MB · com transcrição
+- [ ] `23` 2018-04-30 · The state of Node security · 40 MB · com transcrição
+- [ ] `22` 2018-04-23 · PWAs to eat the world. Or maybe not. News at 11! · 41 MB · com transcrição
+- [ ] `21` 2018-04-13 · Oh, the places JS will go · 40 MB · com transcrição
+- [ ] `20` 2018-04-06 · JS Party is back! 🎉 · 35 MB · com transcrição
+- [ ] `19` 2017-08-18 · Web Audio API and TypeScript is Turing Complete · 60 MB · com transcrição
+- [ ] `18` 2017-08-18 · 2017 Node.js User Survey and Beaker Browser · 80 MB · com transcrição
+- [ ] `17` 2017-08-18 · AMA — BasicAttentionToken, Robotics, IDE's and Stuff · 81 MB · com transcrição
+- [ ] `16` 2017-07-26 · ES Modules and ESM Loader · 100 MB · com transcrição
+- [ ] `15` 2017-07-07 · Async control flow and threats to the open web · 102 MB · com transcrição
+- [ ] `14` 2017-06-23 · Inside Node 8, Glitch, Building a Community Around Education · 67 MB · com transcrição
+- [ ] `13` 2017-06-13 · Inside the Release of npm@5 and Sheetsee · 79 MB · com transcrição
+- [ ] `12` 2017-06-01 · Using ES6/7, create-react-app, and Electron! · 94 MB · com transcrição
+- [ ] `11` 2017-05-26 · Web Standards, ECMAScript Modules in Browsers, and Learning JS · 92 MB · com transcrição
+- [ ] `10` 2017-05-02 · yayQuery Reunion! · 68 MB · com transcrição
+- [ ] `9` 2017-04-25 · P2P Web, WebRTC, WebTorrent, IPFS, and React VR · 88 MB · com transcrição
+- [ ] `8` 2017-04-23 · Good Documentation, Non-blocking UI Rendering, Node Community Updates · 78 MB · com transcrição
+- [ ] `7` 2017-04-14 · VM Neutrality in Node (N-API), Learning JavaScript, Mastodon · 85 MB · com transcrição
+- [ ] `6` 2017-04-11 · Web Components and WTF is Shadow DOM? · 82 MB · com transcrição
+- [ ] `5` 2017-03-31 · JavaScript in Latin America · 89 MB · com transcrição
+- [ ] `4` 2017-03-24 · PWAs (Progressive Web Apps), Service Workers, Time, Glitch · 60 MB · com transcrição
+- [ ] `3` 2017-03-17 · JavaScript Fatigue, AMP, Paths.js · 56 MB · com transcrição
+- [ ] `2` 2017-03-10 · Web Assembly, Higher Education with JavaScript, JS Standards · 54 MB · com transcrição
+- [ ] `1` 2017-03-03 · Security on the web, Node async/await, AR.js · 55 MB · com transcrição
+- [ ] `20170224-a3877166` 2017-02-24 · Meet Rachel White · 28 MB · sem transcrição
+- [ ] `20170224-fc7776a1` 2017-02-24 · Meet Alex Sexton · 37 MB · sem transcrição
+- [ ] `20170224-2af3b8c3` 2017-02-24 · Meet Mikeal Rogers · 38 MB · sem transcrição

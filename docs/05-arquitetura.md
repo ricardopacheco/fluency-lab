@@ -16,7 +16,7 @@
    ├── tts   Kokoro (fallback: Piper)                                        [CPU]
    └── llm   Qwen3.5-4B Q4 via Ollama ou llama.cpp (CUDA 12)                 [GPU]
 
- Syncthing (pasta de entrada) · ntfy (lembretes) · backup
+ Syncthing (pasta de entrada) · lembretes no próprio app (WebSocket) · backup
 ```
 
 A GPU de 4 GB fica só para o LLM. Transcrição, voz e pronúncia rodam no processador.
@@ -35,7 +35,7 @@ A GPU de 4 GB fica só para o LLM. Transcrição, voz e pronúncia rodam no proc
 | HTTPS na rede local | Caddy `tls internal` ou mkcert, com a CA instalada no Poco e no iPad | Let's Encrypt via DNS-01 | Dell |
 | Fim da fala | Push-to-talk no início; depois Silero VAD com tolerância maior a pausas | — | — |
 | Ingestão de gravações | Syncthing → pasta de entrada | USB | Dell |
-| Lembretes | ntfy no próprio Dell + app Android | — | Dell |
+| Lembretes | Agendador no app, SQLite e entrega por WebSocket (LiveView/PubSub) para as abas abertas, sem push ([03](03-requisitos-do-app.md#lembretes)) | `.ics` no calendário do celular (Fase 0) | Dell |
 
 **Modelo CTC como prova é uma hipótese.** A evidência de 2024 mostra vantagem clara só para um CTC treinado com fala de aprendizes; um CTC comum fica perto do Whisper ([04](04-revisao-e-confianca.md)). A escolha final sai do teste de transcrição do conjunto de referência, feito com as suas gravações (`golden-set/scripts/score_stt.py`).
 

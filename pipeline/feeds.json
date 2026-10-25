@@ -1,0 +1,18 @@
+{
+  "note": "Fontes de áudio com transcrição, baixadas em partes. A lista de cada fonte fica em pipeline/catalog/<id>.md, com caixas de marcar. Uso pessoal; a licença fica registrada.",
+  "feeds": [
+    {"id": "bbc_6min", "name": "BBC Learning English: 6 Minute English", "rss": "https://podcasts.files.bbci.co.uk/p02pc9tn.rss",
+     "transcript": "bbc_6min_page", "license": "BBC: uso pessoal, não comercial",
+     "caveat": "A BBC avisa: 'This is not a word-for-word transcript'. Para shadowing e alinhamento, o texto pode diferir do áudio."},
+    {"id": "voa_scitech", "name": "VOA Learning English: Science & Technology", "type": "voa_zone", "zone": "https://learningenglish.voanews.com/z/1579",
+     "transcript": "item_link", "license": "Domínio público (material produzido pela VOA)"},
+    {"id": "ted_audio", "name": "TED Talks (áudio)", "rss": "https://feeds.feedburner.com/TEDTalks_audio",
+     "transcript": "ted_page", "license": "CC BY-NC-ND 4.0"},
+    {"id": "changelog", "name": "The Changelog", "rss": "https://changelog.com/podcast/feed", "transcript": "changelog_repo", "show_dir": "podcast", "license": "CC BY-SA 4.0"},
+    {"id": "gotime", "name": "Go Time (Changelog)", "rss": "https://changelog.com/gotime/feed", "transcript": "changelog_repo", "show_dir": "gotime", "license": "CC BY-SA 4.0"},
+    {"id": "jsparty", "name": "JS Party (Changelog)", "rss": "https://changelog.com/jsparty/feed", "transcript": "changelog_repo", "show_dir": "jsparty", "license": "CC BY-SA 4.0"},
+    {"id": "practicalai", "name": "Practical AI (Changelog)", "rss": "https://changelog.com/practicalai/feed", "transcript": "changelog_repo", "show_dir": "practicalai", "license": "CC BY-SA 4.0"},
+    {"id": "shipit", "name": "Ship It (Changelog)", "rss": "https://changelog.com/shipit/feed", "transcript": "changelog_repo", "show_dir": "shipit", "license": "CC BY-SA 4.0"},
+    {"id": "corecursive", "name": "CoRecursive", "rss": "https://corecursive.com/feed", "transcript": "item_link", "license": "Todos os direitos reservados: uso pessoal"}
+  ]
+}

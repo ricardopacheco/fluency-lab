@@ -54,6 +54,30 @@ Mesmo quando você acerta, o app mostra as outras respostas aceitas.
 
 Um banco de frases para começar a falar e ganhar tempo, especialmente em entrevista: *Let me think about that for a second*, *That's a good question*, *What I mean is…*, *The way I see it…*. É praticado como drill, até a frase sair automática.
 
+### Comparação das respostas
+
+- Antes de comparar, o app normaliza a resposta: minúsculas, sem pontuação, contrações sem ambiguidade expandidas (*I'm* → *I am*).
+- **Formas que viram a mesma coisa:** *OK* = *okay*; *%* = *percent*.
+- **Contrações ambíguas** ficam como estão e cada item lista as duas formas: *'s* (is, has ou posse) e *'d* (would ou had).
+- A transcrição pode escrever números como palavra ou como dígito (*one hundred* ou *100*). Os itens listam as duas formas até a saída real da transcrição local ser medida.
+
+### Contrações: como soam
+
+Contrações são gramática e também pronúncia. Cada contração tem uma ficha didática para quem não é nativo:
+- **Forma cheia:** todas as possíveis, quando há ambiguidade (*I'd* = *I would* ou *I had*; *she's* = *she is* ou *she has*).
+- **Som:** IPA (americano e britânico), áudio de modelo e uma aproximação escrita para quem fala português. Exemplos do usuário:
+  - *I'd* soa como "Aid";
+  - *You'd* soa como "Iúd";
+  - *She'd* soa como "Chíd";
+  - *He'd* soa como "Ríd", com o R do inglês, como o *h* de *home*;
+  - *They'd* soa como "Dêid".
+- **Avisos onde a aproximação engana:**
+  - O *th* de *they'd* não é "d": é o som do *th* (/ð/), que entra no treino de pronúncia no fim da ordem por inteligibilidade.
+  - Antes de consoante, o *d* final quase some (*I'd like*), mas não pode faltar de todo, porque é ele que marca o *would*.
+- **Exemplos** em frases do dia a dia e o erro típico (*I like* no lugar de *I'd like*).
+
+A tabela de contrações, as aproximações e a chave de leitura das aproximações são escritas pelo Claude, conferidas em dicionários (Cambridge, Oxford) e passam pelas etapas de qualidade antes de entrar no app.
+
 ## Repetição espaçada guiada pela pontuação
 
 **Decidido (modelo do usuário):**
@@ -132,7 +156,23 @@ A velocidade é ajustável: 0,8× ou 1,0×.
 - O mesmo tema três vezes, com 4, 3 e 2 minutos.
 - Comparação entre as três versões: velocidade, pausas e erros.
 - Também processa as gravações do Poco e do gravador digital que chegam pela pasta de entrada.
-- Lembrete do monólogo do dia no celular.
+- Lembrete do monólogo (ver [Lembretes](#lembretes)).
+
+## Lembretes
+
+**Tipos** (dias, horários e intervalos configuráveis):
+- **Medição mensal:** os 3 monólogos fixos e mais 1 tema novo ([02](02-plano-de-estudos.md#medição)).
+- **EF SET:** quando completar 90 dias do último resultado registrado. O app guarda o histórico dos resultados e mostra lado a lado o nível de leitura e escuta (EF SET) e o de fala (app), sem tirar média entre eles.
+- **Prática do dia:** quantos itens da repetição espaçada vencem hoje.
+- **Gravador:** copiar as gravações e carregar a bateria.
+
+**Entrega:**
+- Dentro do app. Um agendador no servidor confere os lembretes e manda por WebSocket (LiveView/PubSub) para as abas abertas: aviso na tela e um painel com os pendentes.
+- Não é app mobile: sem push notification, certificados ou serviços externos. Se nenhuma aba estiver aberta, o lembrete espera no painel.
+- Lembretes, histórico e adiamentos ficam no SQLite, para sobreviver a reinícios. ETS só como cache, se precisar.
+- Ações: feito, adiar, pular.
+
+**Até o app existir:** o arquivo `reminders/fluency-lab.ics`, gerado por `reminders/make_ics.py`, importado no calendário do celular.
 
 ## Perguntas em inglês *(ideia do usuário, prioridade alta, fase a definir)*
 
@@ -186,7 +226,7 @@ Visões:
 ## Conteúdo
 
 - Fontes reais primeiro. Uma frase gerada por IA leva a marca `ai_generated` e só é usada quando não houver frase real.
-- **Todo item tem um nível CEFR** (A1–C2), definido pelo vocabulário e pela estrutura gramatical. O app escolhe o conteúdo pelo nível atual (80%) e pelo seguinte (20%).
+- **Todo item tem um nível CEFR** (A1–C2), definido pelo vocabulário e pela estrutura gramatical. O app escolhe o conteúdo pelo nível atual (80%) e pelo seguinte (20%). O nível atual é o nível de fala medido pelo app e começa em A1–A2 ([07](07-pontos-em-aberto.md), item 38).
 - **O material é organizado por situações e temas do dia a dia**, não por ponto de gramática. Cada item é marcado, por baixo, com as regras que exercita (`rule_ids`). Essa marcação serve para o diagnóstico ("muitos erros de conjugação") e para escolher o reforço: mais material do dia a dia que exercita o ponto fraco.
 - **O volume cresce pela necessidade.**
   1. Começa com uma amostra pequena, para validar o formato.

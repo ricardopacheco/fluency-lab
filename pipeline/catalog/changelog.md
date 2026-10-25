@@ -1,0 +1,1022 @@
+# The Changelog
+
+Licença: CC BY-SA 4.0. Marque `[x]` no que quer baixar e rode `python3 pipeline/catalog.py fetch`.
+
+Total: 1016 · marcados: 10 (0.6 GB) · já baixados: 0
+
+- [ ] `687` 2026-10-22 · Building what's next (Interview) · 173 MB · sem transcrição
+- [ ] `686` 2026-10-09 · From zero to NanoClaw (Interview) · 235 MB · sem transcrição
+- [ ] `685` 2026-09-03 · Forking Cal.com to closed source (Interview) · 165 MB · sem transcrição
+- [ ] `684` 2026-08-25 · Postgres at PlanetScale (Interview) · 147 MB · sem transcrição
+- [ ] `683` 2026-07-21 · Canary tokens and digital tripwires (Interview) · 183 MB · sem transcrição
+- [ ] `682` 2026-06-05 · From open source hits to OpenAI (Interview) · 153 MB · sem transcrição
+- [ ] `681` 2026-05-15 · MCP on Code Mode (Interview) · 166 MB · sem transcrição
+- [ ] `friends-130` 2026-05-13 · Automation at the speed of Swamp (Friends) · 210 MB · sem transcrição
+- [ ] `news-185` 2026-04-29 · Bitwarden CLI compromised (News) · 12 MB · sem transcrição
+- [ ] `680` 2026-04-24 · Exploring with agents (Interview) · 140 MB · sem transcrição
+- [ ] `news-184` 2026-03-27 · Astral has been acquired by OpenAI (News) · 16 MB · sem transcrição
+- [ ] `679` 2026-03-11 · From Tailnet to platform (Interview) · 147 MB · sem transcrição
+- [ ] `news-183` 2026-03-10 · Big change brings big change (News) · 8 MB · sem transcrição
+- [ ] `friends-129` 2026-03-02 · Finale & Friends (Friends) · 153 MB · sem transcrição
+- [ ] `678` 2026-02-27 · Opus 4.5 changed everything (Interview) · 150 MB · sem transcrição
+- [ ] `news-182` 2026-02-23 · The mythical agent-month (News) · 8 MB · sem transcrição
+- [ ] `677` 2026-02-19 · Selling SDKs in the era of many Claudes (Interview) · 106 MB · sem transcrição
+- [x] `news-181` 2026-02-16 · All the Claw things (News) · 6 MB · com transcrição
+- [ ] `friends-128` 2026-02-13 · Han shot first (Friends) · 116 MB · sem transcrição
+- [ ] `676` 2026-02-11 · Building the machine that builds the machine (Interview) · 93 MB · sem transcrição
+- [x] `news-180` 2026-02-09 · Vouch for an open source web of trust (News) · 7 MB · com transcrição
+- [ ] `friends-127` 2026-02-06 · It's a renaissance woman's world (Friends) · 99 MB · sem transcrição
+- [ ] `675` 2026-02-04 · Setting Docker Hardened Images free (Interview) · 74 MB · sem transcrição
+- [x] `news-179` 2026-02-02 · The tech monoculture is finally breaking (News) · 9 MB · com transcrição
+- [ ] `friends-126` 2026-01-30 · Natural born SaaS killers (Friends) · 70 MB · sem transcrição
+- [ ] `674` 2026-01-29 · Securing npm is table stakes (Interview) · 78 MB · sem transcrição
+- [x] `news-178` 2026-01-26 · Clawdbot triggers a run on Mac Minis (News) · 7 MB · com transcrição
+- [x] `friends-125` 2026-01-24 · The state of homelab tech (2026) (Friends) · 177 MB · com transcrição
+- [x] `673` 2026-01-22 · The era of the Small Giant (Interview) · 142 MB · com transcrição
+- [x] `news-177` 2026-01-19 · Agent psychosis: are we going insane? (News) · 6 MB · com transcrição
+- [x] `friends-124` 2026-01-17 · Kaizen! Let it crash (Friends) · 97 MB · com transcrição
+- [x] `friends-123` 2026-01-14 · The GitHub problem (and other predictions) (Friends) · 98 MB · com transcrição
+- [x] `news-176` 2026-01-12 · Linus Torvalds gets the AI coding bug (News) · 5 MB · com transcrição
+- [ ] `672` 2026-01-07 · From GitLab to Kilo Code (Interview) · 74 MB · com transcrição
+- [ ] `news-175` 2026-01-05 · The move faster manifesto (News) · 7 MB · com transcrição
+- [ ] `friends-122` 2025-12-19 · State of the "log" 2025 (Friends) · 98 MB · com transcrição
+- [ ] `671` 2025-12-18 · Agents in the database (Interview) · 119 MB · com transcrição
+- [ ] `news-174` 2025-12-15 · The code, prose & pods that shaped 2025 (News) · 17 MB · com transcrição
+- [ ] `friends-121` 2025-12-12 · Down the Linux rabbit hole (Friends) · 152 MB · com transcrição
+- [ ] `670` 2025-12-10 · Autonomous drone delivery in a Zip (Interview) · 90 MB · com transcrição
+- [ ] `news-173` 2025-12-08 · The "confident idiot" problem (News) · 8 MB · com transcrição
+- [ ] `friends-120` 2025-12-05 · Very important agents (Friends) · 142 MB · com transcrição
+- [ ] `669` 2025-12-04 · Werner Vogels predicts the future (Interview) · 87 MB · com transcrição
+- [ ] `news-172` 2025-12-01 · What actually makes you senior (News) · 9 MB · com transcrição
+- [ ] `friends-119` 2025-11-28 · The 4 DIMM problem (Friends) · 106 MB · com transcrição
+- [ ] `668` 2025-11-26 · The inner workings of Wikipedia (Interview) · 105 MB · com transcrição
+- [ ] `news-171` 2025-11-24 · What is a tech bubble anyway? (News) · 9 MB · com transcrição
+- [ ] `friends-118` 2025-11-21 · NOT a swarm! (Friends) · 97 MB · com transcrição
+- [ ] `667` 2025-11-19 · Creating communal computers (Interview) · 56 MB · com transcrição
+- [ ] `news-170` 2025-11-17 · Why is Zig so cool? (News) · 9 MB · com transcrição
+- [ ] `friends-117` 2025-11-14 · Retreat to attack (Friends) · 100 MB · com transcrição
+- [ ] `666` 2025-11-12 · DO repeat yourself! (Interview) · 77 MB · com transcrição
+- [ ] `news-169` 2025-11-10 · This new AI role is exploding (News) · 9 MB · com transcrição
+- [ ] `friends-116` 2025-11-07 · #define: sheer resistance (Friends) · 99 MB · com transcrição
+- [ ] `665` 2025-11-05 · The world of open source metadata (Interview) · 100 MB · com transcrição
+- [ ] `news-168` 2025-11-03 · The overlooked power of URLs (News) · 8 MB · com transcrição
+- [ ] `friends-115` 2025-10-31 · We see dead projects (Friends) · 113 MB · com transcrição
+- [ ] `664` 2025-10-30 · Agentic infra changes everything (Interview) · 119 MB · com transcrição
+- [ ] `news-167` 2025-10-27 · Code like a surgeon (News) · 8 MB · com transcrição
+- [ ] `friends-114` 2025-10-24 · Kaizen! Mop-up job (Friends) · 104 MB · com transcrição
+- [ ] `663` 2025-10-22 · Bringing Atuin to the desktop (Interview) · 55 MB · com transcrição
+- [ ] `news-166` 2025-10-20 · The science behind developer flow states (News) · 7 MB · com transcrição
+- [ ] `friends-113` 2025-10-17 · There will be bleeps (Friends) · 98 MB · com transcrição
+- [ ] `662` 2025-10-15 · Spec-driven development with Kiro (Interview) · 82 MB · com transcrição
+- [ ] `news-165` 2025-10-13 · The great software quality collapse (News) · 9 MB · sem transcrição
+- [ ] `friends-112` 2025-10-10 · A new direction for AI developer tooling (Friends) · 86 MB · com transcrição
+- [ ] `661` 2025-10-08 · Vite documentary companion pod (Interview) · 70 MB · com transcrição
+- [ ] `news-164` 2025-10-06 · The best coders should exit the feed (News) · 8 MB · com transcrição
+- [ ] `friends-111` 2025-10-03 · npm under siege (what to do about it) (Friends) · 137 MB · com transcrição
+- [ ] `660` 2025-10-01 · Reinventing Python tooling with Rust (Interview) · 99 MB · com transcrição
+- [ ] `news-163` 2025-09-30 · Hiring only senior engineers is killing companies (News) · 7 MB · com transcrição
+- [ ] `friends-110` 2025-09-26 · Inside Oxide (Friends) · 102 MB · com transcrição
+- [ ] `659` 2025-09-26 · Voices of Oxide (Interview) · 110 MB · com transcrição
+- [ ] `news-162` 2025-09-22 · An escape route from YAML hell (News) · 7 MB · com transcrição
+- [ ] `friends-109` 2025-09-19 · Linux Fest in Texas! (Friends) · 114 MB · com transcrição
+- [ ] `658` 2025-09-17 · Flowing with agents (Interview) · 182 MB · com transcrição
+- [ ] `news-161` 2025-09-15 · Just enough automation (News) · 7 MB · com transcrição
+- [ ] `news-160` 2025-09-08 · Why AI coding claims don't add up (News) · 9 MB · com transcrição
+- [ ] `657` 2025-09-03 · XO Ruby is hitting the road (Interview) · 89 MB · com transcrição
+- [ ] `news-159` 2025-09-02 · Next.js is infuriating (News) · 8 MB · com transcrição
+- [ ] `friends-108` 2025-08-29 · Action absorbs anxiety (Friends) · 80 MB · com transcrição
+- [ ] `656` 2025-08-27 · Python documentary companion pod (Interview) · 110 MB · com transcrição
+- [ ] `news-158` 2025-08-25 · Omarchy 2.0: Best Linux setup ever? (News) · 8 MB · com transcrição
+- [ ] `friends-107` 2025-08-22 · Git with your friends (remastered) (Friends) · 103 MB · com transcrição
+- [ ] `655` 2025-08-21 · From Chef to System Initiative (remastered) (Interview) · 205 MB · com transcrição
+- [ ] `news-157` 2025-08-18 · Cursor’s problem isn't just Cursor's problem (News) · 7 MB · com transcrição
+- [ ] `friends-106` 2025-08-15 · Oxide is crossing the chasm (Friends) · 96 MB · com transcrição
+- [ ] `654` 2025-08-14 · Biocomputing on human neurons (Interview) · 83 MB · com transcrição
+- [ ] `news-156` 2025-08-11 · Open source regrets (News) · 9 MB · sem transcrição
+- [ ] `friends-105` 2025-08-08 · Kaizen! Pipely is LIVE (Friends) · 69 MB · com transcrição
+- [ ] `653` 2025-08-06 · LIVE from Denver with Nora Jones! (Interview) · 109 MB · com transcrição
+- [ ] `news-155` 2025-08-04 · The smell of vibe coding (News) · 13 MB · com transcrição
+- [ ] `friends-104` 2025-08-01 · SO much to dig into (Friends) · 81 MB · com transcrição
+- [ ] `652` 2025-07-31 · Solving the AI energy crisis (Interview) · 177 MB · com transcrição
+- [ ] `news-154` 2025-07-28 · It's time for modern CSS to kill the SPA (News) · 8 MB · com transcrição
+- [ ] `friends-103` 2025-07-25 · #define: props to astronomer (Friends) · 64 MB · com transcrição
+- [ ] `651` 2025-07-23 · Bringing Vitess to Postgres (Interview) · 109 MB · com transcrição
+- [ ] `news-153` 2025-07-21 · Humanity has prevailed (for now!) (News) · 7 MB · com transcrição
+- [ ] `friends-102` 2025-07-18 · Try harder. Ultrathink! (Friends) · 94 MB · com transcrição
+- [ ] `650` 2025-07-17 · Pivoting to Retool (Interview) · 118 MB · com transcrição
+- [ ] `news-152` 2025-07-14 · An app can be a home-cooked meal (News) · 9 MB · com transcrição
+- [ ] `friends-101` 2025-07-11 · Measuring the actual impact of AI coding (Friends) · 61 MB · com transcrição
+- [ ] `649` 2025-07-10 · Lightspeed search built for devs (Interview) · 142 MB · com transcrição
+- [ ] `news-151` 2025-07-07 · Full-breadth developers for the win (News) · 9 MB · com transcrição
+- [ ] `friends-100` 2025-07-04 · Selling mountain bikes all over the planet (Friends) · 185 MB · com transcrição
+- [ ] `648` 2025-07-02 · Agent, take the wheel (Interview) · 110 MB · com transcrição
+- [ ] `news-150` 2025-06-30 · Coding agents have crossed a chasm (News) · 6 MB · com transcrição
+- [ ] `friends-99` 2025-06-27 · Let's build something phoenix.new (Friends) · 92 MB · com transcrição
+- [ ] `647` 2025-06-27 · When vibe coding goes viral (Interview) · 103 MB · com transcrição
+- [ ] `friends-98` 2025-06-20 · Just on the rocks (Friends) · 129 MB · com transcrição
+- [ ] `646` 2025-06-18 · The CEO of htmx likes codin' dirty (Interview) · 80 MB · com transcrição
+- [ ] `news-149` 2025-06-16 · Stop uploading your data to Google (News) · 8 MB · com transcrição
+- [ ] `friends-97` 2025-06-13 · Saltiness about frostiness (Friends) · 122 MB · com transcrição
+- [ ] `645` 2025-06-11 · The Roc programming language (Interview) · 92 MB · com transcrição
+- [ ] `news-148` 2025-06-09 · Never. Let. AI. Write. Your. Tests. (News) · 10 MB · sem transcrição
+- [ ] `friends-96` 2025-06-06 · Adventures in babysitting coding agents (Friends) · 135 MB · com transcrição
+- [ ] `644` 2025-06-05 · We're all Builders now (Interview) · 108 MB · com transcrição
+- [ ] `news-147` 2025-06-02 · The 'developer replacement' hype cycle (News) · 8 MB · com transcrição
+- [ ] `friends-95` 2025-05-31 · wsl.exe -- cat hello.cs (Friends) · 84 MB · com transcrição
+- [ ] `643` 2025-05-30 · The Web Development Engine (Interview) · 135 MB · com transcrição
+- [ ] `news-146` 2025-05-27 · Entry-level tech jobs are getting wiped out (News) · 10 MB · com transcrição
+- [ ] `friends-94` 2025-05-23 · Dull, dirty or dangerous (Friends) · 66 MB · com transcrição
+- [ ] `642` 2025-05-23 · Refactored in prison (Interview) · 147 MB · com transcrição
+- [ ] `news-145` 2025-05-19 · Windows Subsystem for Linux is open source (News) · 8 MB · sem transcrição
+- [ ] `friends-93` 2025-05-16 · #define: I'm going pants (Friends) · 100 MB · com transcrição
+- [ ] `641` 2025-05-16 · NATS and the CNCF kerfuffle (Interview) · 139 MB · com transcrição
+- [ ] `news-144` 2025-05-12 · A critical look at MCP (News) · 8 MB · com transcrição
+- [ ] `friends-92` 2025-05-09 · Kaizen! Tip of the Pipely (Friends) · 98 MB · com transcrição
+- [ ] `640` 2025-05-07 · Building Zed's agentic editing (Interview) · 162 MB · com transcrição
+- [ ] `news-143` 2025-05-05 · Firefox could be doomed (News) · 10 MB · com transcrição
+- [ ] `friends-91` 2025-05-02 · When life gives you LLMs... (Friends) · 98 MB · com transcrição
+- [ ] `639` 2025-05-01 · Chasing that next BIG thing (Interview) · 144 MB · com transcrição
+- [ ] `news-142` 2025-04-28 · I just want to code (News) · 8 MB · com transcrição
+- [ ] `friends-90` 2025-04-25 · Hello, Matworld! (Friends) · 108 MB · com transcrição
+- [ ] `638` 2025-04-23 · Make sales not features (Interview) · 66 MB · com transcrição
+- [ ] `news-141` 2025-04-21 · Fresh beats for endless flow state (News) · 9 MB · com transcrição
+- [ ] `friends-89` 2025-04-18 · Vibing into the vibe (Friends) · 88 MB · com transcrição
+- [ ] `637` 2025-04-16 · Making DNSimple (Interview) · 154 MB · com transcrição
+- [ ] `news-140` 2025-04-14 · Google's new protocol has AI agents talkin' (News) · 9 MB · com transcrição
+- [ ] `friends-88` 2025-04-12 · Proud pod parents (Friends) · 96 MB · com transcrição
+- [ ] `636` 2025-04-10 · The era of durable execution (Interview) · 144 MB · com transcrição
+- [ ] `news-139` 2025-04-07 · The AI 2027 scenario (News) · 9 MB · com transcrição
+- [ ] `friends-87` 2025-04-04 · Turn him into a walrus (Friends) · 102 MB · com transcrição
+- [ ] `635` 2025-04-02 · The 1000x faster financial database (Interview) · 97 MB · com transcrição
+- [ ] `news-138` 2025-03-31 · The idealization of farming by tech (News) · 8 MB · com transcrição
+- [ ] `friends-86` 2025-03-28 · Of agents & agency (Friends) · 94 MB · com transcrição
+- [ ] `634` 2025-03-26 · Leading leaders who lead engineers (remastered) (Interview) · 72 MB · com transcrição
+- [ ] `news-137` 2025-03-24 · Revenge of the junior developer (News) · 8 MB · com transcrição
+- [ ] `friends-85` 2025-03-21 · Here's my Siri theory (Friends) · 118 MB · com transcrição
+- [ ] `633` 2025-03-20 · Securing ecommerce: "It's complicated" (Interview) · 63 MB · com transcrição
+- [ ] `news-136` 2025-03-17 · Our interfaces have lost their senses (News) · 7 MB · com transcrição
+- [ ] `friends-84` 2025-03-14 · Friends on the frontend (Friends) · 155 MB · com transcrição
+- [ ] `632` 2025-03-12 · Reaching industrial economies of scale (Interview) · 151 MB · com transcrição
+- [ ] `news-135` 2025-03-10 · Everyone is talking about MCP (News) · 9 MB · com transcrição
+- [ ] `friends-83` 2025-03-07 · Friendly Feud: JS Party Edition (Friends) · 70 MB · com transcrição
+- [ ] `631` 2025-03-07 · Antirez returns to Redis! (Interview) · 136 MB · com transcrição
+- [ ] `news-134` 2025-03-03 · JavaScript fatigue strikes back (News) · 9 MB · com transcrição
+- [ ] `friends-82` 2025-02-28 · Kaizen! Pipely goes BAM (Friends) · 114 MB · com transcrição
+- [ ] `630` 2025-02-27 · Building for application developers (Interview) · 162 MB · com transcrição
+- [ ] `news-133` 2025-02-24 · AI killed the tech interview. Now what? (News) · 6 MB · com transcrição
+- [ ] `friends-81` 2025-02-21 · Change my mind (Friends) · 168 MB · com transcrição
+- [ ] `629` 2025-02-19 · Programming with LLMs (Interview) · 88 MB · com transcrição
+- [ ] `news-132` 2025-02-17 · AI is stifling tech adoption (News) · 8 MB · com transcrição
+- [ ] `friends-80` 2025-02-14 · Discovering discovery coding (Friends) · 110 MB · com transcrição
+- [ ] `628` 2025-02-13 · Fostering open source culture (Interview) · 81 MB · com transcrição
+- [ ] `news-131` 2025-02-10 · Tech is supposed to make our lives easier (News) · 8 MB · com transcrição
+- [ ] `friends-79` 2025-02-07 · The state of homelab tech (2025) (Friends) · 120 MB · com transcrição
+- [ ] `627` 2025-02-05 · Build software that lasts! (Interview) · 85 MB · com transcrição
+- [ ] `news-130` 2025-02-03 · Everyone knows your location (News) · 8 MB · com transcrição
+- [ ] `friends-78` 2025-01-31 · Over the top auth strategies (Friends) · 83 MB · com transcrição
+- [ ] `626` 2025-01-30 · Turso is rewriting SQLite in Rust (Interview) · 73 MB · com transcrição
+- [ ] `news-129` 2025-01-27 · DeepSeek-R1's epic pull request (News) · 9 MB · com transcrição
+- [ ] `friends-77` 2025-01-24 · Fallthrough & Friends (Friends) · 78 MB · com transcrição
+- [ ] `625` 2025-01-23 · From open source to acquired (Interview) · 104 MB · com transcrição
+- [ ] `news-128` 2025-01-20 · Make computing personal again (News) · 10 MB · com transcrição
+- [ ] `friends-76` 2025-01-17 · Other people's robots (Friends) · 80 MB · com transcrição
+- [ ] `624` 2025-01-15 · The world of embedded systems (Interview) · 94 MB · com transcrição
+- [ ] `news-127` 2025-01-13 · The new $30,000 side hustle (News) · 8 MB · com transcrição
+- [ ] `friends-75` 2025-01-10 · It's a peccadillo circus (Friends) · 75 MB · com transcrição
+- [ ] `623` 2025-01-09 · The power of the button (Interview) · 70 MB · com transcrição
+- [ ] `news-126` 2025-01-06 · 10 big predictions for 2025 (News) · 7 MB · com transcrição
+- [ ] `friends-74` 2024-12-20 · State of the "log" 2024 (Friends) · 123 MB · com transcrição
+- [ ] `622` 2024-12-18 · We ain't afraid of no Ghostty! (Interview) · 99 MB · com transcrição
+- [ ] `news-125` 2024-12-16 · The code, prose & pods that shaped 2024 (News) · 18 MB · com transcrição
+- [ ] `friends-73` 2024-12-13 · Kaizen! Three wise men? (Friends) · 100 MB · com transcrição
+- [ ] `621` 2024-12-12 · Building the developer cloud (Interview) · 92 MB · com transcrição
+- [ ] `news-124` 2024-12-09 · A new era for the Changelog Podcast Universe (News) · 7 MB · com transcrição
+- [ ] `friends-72` 2024-12-06 · ShopTalk & Friends (Friends) · 91 MB · com transcrição
+- [ ] `620` 2024-12-04 · Hack Club takes to the High Seas (Interview) · 48 MB · com transcrição
+- [ ] `news-123` 2024-12-02 · If not React, then what? (News) · 7 MB · com transcrição
+- [ ] `619` 2024-11-27 · Let's archive the web (Interview) · 82 MB · com transcrição
+- [ ] `20241127-cf857f49` 2024-11-27 · Waymos make bad neighbors (Changelog++ 🔐) (Friends) · 5 MB · sem transcrição
+- [ ] `news-122` 2024-11-25 · Busting the ghost engineers (0.1x-ers) (News) · 8 MB · com transcrição
+- [ ] `friends-71` 2024-11-22 · Local-first, y/n? (Friends) · 90 MB · com transcrição
+- [ ] `618` 2024-11-20 · Two tickets for Departure, please (Interview) · 104 MB · com transcrição
+- [ ] `news-121` 2024-11-18 · AI makes tech debt more expensive (News) · 9 MB · com transcrição
+- [ ] `friends-70` 2024-11-15 · Bus factors & conspiracy theories (Friends) · 75 MB · com transcrição
+- [ ] `617` 2024-11-14 · Gotta give to get back (Interview) · 45 MB · com transcrição
+- [ ] `news-120` 2024-11-11 · The democratization of spreadsheets (News) · 9 MB · com transcrição
+- [ ] `friends-69` 2024-11-08 · ANTHOLOGY – Self-hosted, self-confident & self-employed (Friends) · 84 MB · com transcrição
+- [ ] `616` 2024-11-06 · ANTHOLOGY — Packages, pledges & protocols (Interview) · 102 MB · com transcrição
+- [ ] `news-119` 2024-11-04 · Tactile controls are back in vogue (News) · 9 MB · com transcrição
+- [ ] `friends-68` 2024-11-01 · Wine Web and a whole lot of Whatnot (Friends) · 70 MB · com transcrição
+- [ ] `615` 2024-10-31 · Rails is having a moment (again) (Interview) · 117 MB · com transcrição
+- [ ] `news-118` 2024-10-28 · Developing with Docker (the right way) (News) · 7 MB · com transcrição
+- [ ] `friends-67` 2024-10-25 · Ten years of freeCodeCamp (Friends) · 99 MB · com transcrição
+- [ ] `614` 2024-10-24 · Elasticsearch is open source, again (Interview) · 81 MB · com transcrição
+- [ ] `news-117` 2024-10-21 · Naming conventions that need to die (News) · 9 MB · com transcrição
+- [ ] `friends-66` 2024-10-18 · You'll rent chips and be happy (Friends) · 94 MB · com transcrição
+- [ ] `613` 2024-10-17 · Lessons from 10k hours of programming (remastered) (Interview) · 80 MB · com transcrição
+- [ ] `news-116` 2024-10-14 · Working from home is powering productivity (News) · 8 MB · com transcrição
+- [ ] `friends-65` 2024-10-11 · The indispensable cog (Friends) · 80 MB · com transcrição
+- [ ] `612` 2024-10-10 · The Moneyball approach (Interview) · 103 MB · com transcrição
+- [ ] `news-115` 2024-10-07 · The slow death of the hyperlink (News) · 9 MB · sem transcrição
+- [ ] `friends-64` 2024-10-04 · Developer (un)happiness (Friends) · 102 MB · com transcrição
+- [ ] `611` 2024-10-02 · Free-threaded Python (Interview) · 84 MB · com transcrição
+- [ ] `news-114` 2024-09-30 · Display custom maps on your website for free (News) · 10 MB · com transcrição
+- [ ] `friends-63` 2024-09-27 · The wrong place to slap a person (Friends) · 95 MB · com transcrição
+- [ ] `610` 2024-09-26 · Leveling up JavaScript with Deno 2 (Interview) · 72 MB · com transcrição
+- [ ] `news-113` 2024-09-23 · Imagine Fly.io on your own VPS (News) · 8 MB · com transcrição
+- [ ] `friends-62` 2024-09-20 · Kaizen! Just do it (Friends) · 90 MB · com transcrição
+- [ ] `609` 2024-09-18 · The best, worst codebase (Interview) · 81 MB · com transcrição
+- [ ] `news-112` 2024-09-16 · Why GitHub actually won (News) · 8 MB · com transcrição
+- [ ] `friends-61` 2024-09-13 · Reverse rug pull, so cool? (Friends) · 83 MB · com transcrição
+- [ ] `608` 2024-09-12 · Building customizable ergonomic keyboards (Interview) · 97 MB · com transcrição
+- [ ] `news-111` 2024-09-09 · Is Linux collapsing under its own weight? (News) · 10 MB · com transcrição
+- [ ] `friends-60` 2024-09-06 · Starbucks DVD peddlers (Friends) · 75 MB · com transcrição
+- [ ] `607` 2024-09-05 · Open source threaded team chat?! (Interview) · 89 MB · com transcrição
+- [ ] `news-110` 2024-09-03 · Cursor wants to write all the world's code (News) · 9 MB · com transcrição
+- [ ] `friends-59` 2024-08-30 · #define: piggyback (Friends) · 91 MB · com transcrição
+- [ ] `606` 2024-08-29 · Reinventing Kafka on object storage (Interview) · 100 MB · com transcrição
+- [ ] `news-109` 2024-08-26 · What good programmers worry about (News) · 9 MB · com transcrição
+- [ ] `friends-58` 2024-08-23 · The great escape room (Friends) · 102 MB · com transcrição
+- [ ] `605` 2024-08-21 · Flavors of Ship It! (Interview) · 124 MB · com transcrição
+- [ ] `news-108` 2024-08-19 · Practices of reliable software design (News) · 9 MB · com transcrição
+- [ ] `friends-57` 2024-08-16 · The Winamp era (Friends) · 97 MB · com transcrição
+- [ ] `604` 2024-08-14 · Why we need Ladybird (Interview) · 99 MB · com transcrição
+- [ ] `news-107` 2024-08-12 · The best, worst codebase (News) · 8 MB · com transcrição
+- [ ] `friends-56` 2024-08-09 · Picking a database should be simple (Friends) · 64 MB · com transcrição
+- [ ] `603` 2024-08-07 · Into the Bobiverse (Interview) · 87 MB · com transcrição
+- [ ] `news-106` 2024-08-05 · 80% of professional programmers are unhappy (News) · 7 MB · com transcrição
+- [ ] `friends-55` 2024-08-03 · From Chef to System Initiative (Friends) · 133 MB · com transcrição
+- [ ] `602` 2024-07-31 · Open is the way (Interview) · 105 MB · com transcrição
+- [ ] `news-105` 2024-07-29 · The Swiss government goes open source (News) · 7 MB · com transcrição
+- [ ] `friends-54` 2024-07-26 · The BSOD CrowdStrikes back (Friends) · 88 MB · com transcrição
+- [ ] `601` 2024-07-24 · The man behind the Sandwich (Interview) · 96 MB · com transcrição
+- [ ] `news-104` 2024-07-22 · Southwest flies high over CrowdStrike outage (News) · 8 MB · com transcrição
+- [ ] `friends-53` 2024-07-19 · There’s a TUI for that (Friends) · 109 MB · com transcrição
+- [ ] `600` 2024-07-17 · What even is the modern data stack (Interview) · 69 MB · com transcrição
+- [ ] `news-103` 2024-07-15 · The six dumbest ideas in computer security (News) · 8 MB · com transcrição
+- [ ] `friends-52` 2024-07-12 · Last DevRel standing (Friends) · 90 MB · com transcrição
+- [ ] `599` 2024-07-11 · It all starts with Postgres (Interview) · 91 MB · com transcrição
+- [ ] `news-102` 2024-07-08 · Programming advice for my younger self (News) · 9 MB · com transcrição
+- [ ] `friends-51` 2024-07-05 · A different kind of rug pull (Friends) · 86 MB · com transcrição
+- [ ] `598` 2024-07-03 · Code review anxiety (Interview) · 69 MB · com transcrição
+- [ ] `news-101` 2024-07-01 · The scariest chart in all of software (News) · 8 MB · com transcrição
+- [ ] `friends-50` 2024-06-28 · Kaizen! NOT a pipe dream (Friends) · 96 MB · com transcrição
+- [ ] `597` 2024-06-26 · MAJOR.SEMVER.PATCH (Interview) · 89 MB · com transcrição
+- [ ] `news-100` 2024-06-24 · Please let this be Peak LLM (News) · 11 MB · com transcrição
+- [ ] `friends-49` 2024-06-21 · Where DOESN’T curl run (Friends) · 98 MB · com transcrição
+- [ ] `596` 2024-06-19 · Securing GitHub (Interview) · 86 MB · com transcrição
+- [ ] `news-99` 2024-06-17 · The onset of "Senior Engineer Fatigue" (News) · 9 MB · com transcrição
+- [ ] `friends-48` 2024-06-14 · Putting the Apple in AI (Friends) · 117 MB · com transcrição
+- [ ] `20240613-c256a709` 2024-06-13 · 1999: A Film Odyssey (Changelog++ 🔐) (Friends) · 5 MB · sem transcrição
+- [ ] `595` 2024-06-12 · Retired, not tired. (Interview) · 90 MB · com transcrição
+- [ ] `news-98` 2024-06-10 · Apple finally gets Siri-ous (News) · 8 MB · com transcrição
+- [ ] `friends-47` 2024-06-07 · #define: legendary (Friends) · 108 MB · com transcrição
+- [ ] `594` 2024-06-05 · Microsoft is all-in on AI: Part 2 (Interview) · 160 MB · com transcrição
+- [ ] `news-97` 2024-06-03 · Yet another open source rug pull (News) · 10 MB · com transcrição
+- [ ] `friends-46` 2024-05-31 · Is it too late to opt out of AI? (Friends) · 95 MB · com transcrição
+- [ ] `593` 2024-05-30 · Microsoft is all-in on AI: Part 1 (Interview) · 62 MB · com transcrição
+- [ ] `news-96` 2024-05-28 · Why you shouldn't use AI to write your tests (News) · 9 MB · com transcrição
+- [ ] `friends-45` 2024-05-24 · It's a long & windy road (Friends) · 64 MB · com transcrição
+- [ ] `592` 2024-05-22 · From Sun to Oxide (Interview) · 147 MB · com transcrição
+- [ ] `news-95` 2024-05-20 · Kyle explains "Legacy Software" to the aliens (News) · 7 MB · com transcrição
+- [ ] `friends-44` 2024-05-17 · Self-hosted media server goodness (Friends) · 99 MB · com transcrição
+- [ ] `591` 2024-05-15 · Building the Patreon for developers (Interview) · 103 MB · com transcrição
+- [ ] `news-94` 2024-05-13 · Avoiding the soft delete anti-pattern (News) · 7 MB · com transcrição
+- [ ] `friends-43` 2024-05-10 · Motivated by play (Friends) · 94 MB · com transcrição
+- [ ] `590` 2024-05-08 · Good timing makes great products (Interview) · 76 MB · com transcrição
+- [ ] `news-93` 2024-05-06 · Why your framework doesn't matter (News) · 8 MB · com transcrição
+- [ ] `friends-42` 2024-05-03 · The Wu-Tang way (Friends) · 102 MB · com transcrição
+- [ ] `589` 2024-05-01 · Castro leans into indie (Interview) · 54 MB · com transcrição
+- [ ] `news-92` 2024-04-29 · Good ideas in computer science (News) · 8 MB · com transcrição
+- [ ] `friends-41` 2024-04-26 · The ol' hot & juicy (Friends) · 99 MB · com transcrição
+- [ ] `588` 2024-04-24 · Run Gleam run (Interview) · 73 MB · com transcrição
+- [ ] `news-91` 2024-04-22 · The threat to open source comes from within (News) · 10 MB · com transcrição
+- [ ] `friends-40` 2024-04-19 · Rug pull, not cool! (Friends) · 76 MB · com transcrição
+- [ ] `587` 2024-04-17 · Leading and building Raycast (Interview) · 124 MB · com transcrição
+- [ ] `news-90` 2024-04-15 · Devin's Upwork "side hustle" exposed (News) · 8 MB · com transcrição
+- [ ] `friends-39` 2024-04-13 · More BMC goodness (Friends) · 74 MB · com transcrição
+- [ ] `586` 2024-04-12 · Replacing Git with Git (Interview) · 100 MB · com transcrição
+- [ ] `news-89` 2024-04-08 · HashiCorp strikes back (News) · 9 MB · com transcrição
+- [ ] `friends-38` 2024-04-05 · Kaizen! There goes my PgHero (Friends) · 80 MB · com transcrição
+- [ ] `585` 2024-04-04 · Getting to Resend (Interview) · 92 MB · com transcrição
+- [ ] `news-88` 2024-04-01 · Who in the world is Jia Tan? (News) · 10 MB · com transcrição
+- [ ] `friends-37` 2024-03-29 · The undercover generalist (Friends) · 72 MB · com transcrição
+- [ ] `584` 2024-03-27 · We're flipping the script (Interview) · 74 MB · com transcrição
+- [ ] `news-87` 2024-03-25 · Another one bites the dust (News) · 9 MB · com transcrição
+- [ ] `friends-36` 2024-03-23 · Retirement is for suckers (Friends) · 81 MB · com transcrição
+- [ ] `583` 2024-03-22 · It's a TrueNAS world (Interview) · 94 MB · com transcrição
+- [ ] `news-86` 2024-03-18 · No Maintenance Intended (News) · 8 MB · com transcrição
+- [ ] `friends-35` 2024-03-15 · The Oban Pros (Friends) · 93 MB · com transcrição
+- [ ] `582` 2024-03-15 · We have a right to repair! (Interview) · 80 MB · com transcrição
+- [ ] `news-85` 2024-03-11 · Puter is the internet OS (News) · 9 MB · com transcrição
+- [ ] `friends-34` 2024-03-08 · Bourbon and better software (Friends) · 79 MB · com transcrição
+- [ ] `581` 2024-03-08 · It's not always DNS (Interview) · 90 MB · com transcrição
+- [ ] `news-84` 2024-03-04 · Apple backs off killing EU web apps (News) · 8 MB · com transcrição
+- [ ] `friends-33` 2024-03-01 · Zed's secret sauce (Friends) · 88 MB · com transcrição
+- [ ] `580` 2024-02-28 · Leading in the era of AI code intelligence (Interview) · 76 MB · com transcrição
+- [ ] `20240228-cb5d331f` 2024-02-28 · Dance Party (Interview) · 59 MB · sem transcrição
+- [ ] `news-83` 2024-02-26 · Natural Language Programming (News) · 7 MB · com transcrição
+- [ ] `friends-32` 2024-02-23 · Brewing up something for work (Friends) · 111 MB · com transcrição
+- [ ] `579` 2024-02-21 · Making shell history magical with Atuin (Interview) · 70 MB · com transcrição
+- [ ] `news-82` 2024-02-19 · Quantum computing gets a reality check (News) · 7 MB · com transcrição
+- [ ] `friends-31` 2024-02-17 · Yeeting stuff into public (Friends) · 87 MB · com transcrição
+- [ ] `578` 2024-02-16 · What exactly is Open Source AI? (Interview) · 74 MB · com transcrição
+- [ ] `news-81` 2024-02-12 · We can dance if we want to... (News) · 9 MB · com transcrição
+- [ ] `friends-30` 2024-02-09 · Future of [energy, content, food] (Friends) · 143 MB · com transcrição
+- [ ] `577` 2024-02-08 · Taking on Goliath (Interview) · 109 MB · com transcrição
+- [ ] `news-80` 2024-02-05 · The promise of hackable software (News) · 9 MB · com transcrição
+- [ ] `friends-29` 2024-02-04 · You have how many open tabs?! (Friends) · 90 MB · com transcrição
+- [ ] `576` 2024-02-02 · In the beginning (of generative AI) (Interview) · 82 MB · com transcrição
+- [ ] `news-79` 2024-01-29 · $100k for indie game devs (News) · 9 MB · com transcrição
+- [ ] `friends-28` 2024-01-27 · Gradually gradually typing Elixir (Friends) · 98 MB · com transcrição
+- [ ] `575` 2024-01-26 · Shift left, seriously. (Interview) · 85 MB · com transcrição
+- [ ] `news-78` 2024-01-22 · GitHub Actions as a time-sharing supercomputer (News) · 7 MB · com transcrição
+- [ ] `friends-27` 2024-01-19 · The state of homelab tech (2024) (Friends) · 101 MB · com transcrição
+- [ ] `574` 2024-01-17 · Let's talk FreeBSD (finally) (Interview) · 80 MB · com transcrição
+- [ ] `news-77` 2024-01-15 · A plea for lean software (News) · 8 MB · sem transcrição
+- [ ] `friends-26` 2024-01-12 · Kaizen! Should we build a CDN? (Friends) · 89 MB · com transcrição
+- [ ] `573` 2024-01-11 · Amazon's silent sacking (Interview) · 78 MB · com transcrição
+- [ ] `news-76` 2024-01-08 · The I in LLM stands for intelligence (News) · 8 MB · com transcrição
+- [ ] `572` 2024-01-04 · Dear new developer (Interview) · 61 MB · com transcrição
+- [ ] `571` 2023-12-20 · State of the "log" 2023 (Interview) · 102 MB · com transcrição
+- [ ] `news-75` 2023-12-18 · The code, prose & pods that shaped 2023 (News) · 14 MB · sem transcrição
+- [ ] `friends-25` 2023-12-17 · #define: game theory, dude (Friends) · 79 MB · com transcrição
+- [ ] `570` 2023-12-15 · ANTHOLOGY — The technical bits (Interview) · 84 MB · com transcrição
+- [ ] `news-74` 2023-12-11 · Open source LLMs are catching up (News) · 7 MB · sem transcrição
+- [ ] `friends-24` 2023-12-08 · HATEOAS corpus (Friends) · 100 MB · com transcrição
+- [ ] `569` 2023-12-06 · Hare aims to be a 100 year language (Interview) · 63 MB · com transcrição
+- [ ] `news-73` 2023-12-04 · Leaked GPT prompts & Firefox on the brink (News) · 8 MB · com transcrição
+- [ ] `friends-23` 2023-12-01 · The state of the 2023 tech market (Friends) · 72 MB · com transcrição
+- [ ] `568` 2023-11-30 · Gleaming the KubeCon (Interview) · 120 MB · com transcrição
+- [ ] `news-72` 2023-11-27 · Was Jamstack a zero interest rate phenomenon? (News) · 8 MB · com transcrição
+- [ ] `567` 2023-11-22 · Bringing Dev Mode to Figma (Interview) · 74 MB · com transcrição
+- [ ] `news-71` 2023-11-20 · Watching OpenAI unravel in real-time (News) · 9 MB · com transcrição
+- [ ] `friends-22` 2023-11-17 · It dependencies (Friends) · 67 MB · com transcrição
+- [ ] `566` 2023-11-16 · All the places Swift will go (Interview) · 52 MB · com transcrição
+- [ ] `news-70` 2023-11-13 · Share your terminal with anyone on the web (News) · 7 MB · com transcrição
+- [ ] `friends-21` 2023-11-11 · Backslashes are trash (Friends) · 87 MB · com transcrição
+- [ ] `565` 2023-11-10 · Pushing back on unconstrained capitalism (Interview) · 91 MB · com transcrição
+- [ ] `news-69` 2023-11-06 · How to write a good comment (News) · 8 MB · com transcrição
+- [ ] `friends-20` 2023-11-03 · Beat freak in residence (Friends) · 78 MB · com transcrição
+- [ ] `564` 2023-11-02 · Observing the power of APIs (Interview) · 84 MB · com transcrição
+- [ ] `news-68` 2023-10-30 · What will React come up with Next? (News) · 7 MB · com transcrição
+- [ ] `friends-19` 2023-10-27 · Protecting screen time (Friends) · 92 MB · com transcrição
+- [ ] `563` 2023-10-27 · ANTHOLOGY — The way of open source (Interview) · 95 MB · com transcrição
+- [ ] `20231023-ea01c863` 2023-10-23 · Next Level (Interview) · 61 MB · sem transcrição
+- [ ] `news-67` 2023-10-23 · Introducing Changelog Beats (News) · 10 MB · com transcrição
+- [ ] `friends-18` 2023-10-20 · Human skills to pay the bills (Friends) · 81 MB · com transcrição
+- [ ] `562` 2023-10-20 · Pushing ntfy to the next level (Interview) · 56 MB · com transcrição
+- [ ] `news-66` 2023-10-16 · LMMS are the new LLMs (News) · 6 MB · com transcrição
+- [ ] `friends-17` 2023-10-13 · Kaizen! Slightly more instant (Friends) · 80 MB · com transcrição
+- [ ] `561` 2023-10-11 · Coming to asciinema near you (Interview) · 80 MB · com transcrição
+- [ ] `news-65` 2023-10-09 · RTO vs WFH & the case for strong static typing (News) · 8 MB · com transcrição
+- [ ] `friends-16` 2023-10-06 · The beginning of the end of physical media (Friends) · 70 MB · com transcrição
+- [ ] `560` 2023-10-05 · Tauri’s next big move (Interview) · 69 MB · com transcrição
+- [ ] `news-64` 2023-10-02 · InfluxDB drops Go for Rust but gokrazy is really cool (News) · 8 MB · com transcrição
+- [ ] `friends-15` 2023-09-29 · #define: a game of fake definitions (Friends) · 100 MB · com transcrição
+- [ ] `559` 2023-09-28 · Vibes from Strange Loop (Interview) · 73 MB · com transcrição
+- [ ] `news-63` 2023-09-25 · The missing sync layer for modern apps (News) · 8 MB · com transcrição
+- [ ] `558` 2023-09-20 · Open source is at a crossroads (Interview) · 83 MB · com transcrição
+- [ ] `news-62` 2023-09-18 · Death by a thousand microservices (News) · 9 MB · com transcrição
+- [ ] `friends-14` 2023-09-15 · What do we want from a web browser? (Friends) · 101 MB · com transcrição
+- [ ] `557` 2023-09-13 · Attack of the Canaries! (Interview) · 100 MB · com transcrição
+- [ ] `news-61` 2023-09-11 · Bun 1.0 is here & Mojo is ready for download (News) · 8 MB · com transcrição
+- [ ] `friends-13` 2023-09-08 · Doomed to discuss AI (Friends) · 80 MB · com transcrição
+- [ ] `556` 2023-09-06 · OpenTF for an open Terraform (Interview) · 79 MB · com transcrição
+- [ ] `news-60` 2023-09-05 · A portrait of the best worst programmer (News) · 8 MB · com transcrição
+- [ ] `friends-12` 2023-09-01 · You call it tech debt I call it malpractice (Friends) · 95 MB · com transcrição
+- [ ] `555` 2023-08-30 · Back to the terminal of the future (Interview) · 106 MB · com transcrição
+- [ ] `news-59` 2023-08-28 · OpenTF sticks a fork in Terraform (News) · 8 MB · com transcrição
+- [ ] `554` 2023-08-24 · The serenity of building your own OS (Interview) · 80 MB · com transcrição
+- [ ] `news-58` 2023-08-21 · All your CAPTCHAs are belong to bots (News) · 8 MB · com transcrição
+- [ ] `friends-11` 2023-08-18 · An aberrant generation of programmers (Friends) · 79 MB · com transcrição
+- [ ] `553` 2023-08-17 · 30 years of Debian (Interview) · 88 MB · com transcrição
+- [ ] `news-57` 2023-08-14 · The relicensings will continue until morale improves (News) · 8 MB · com transcrição
+- [ ] `friends-10` 2023-08-11 · Kaizen! S3 R2 B2 D2 (Friends) · 76 MB · com transcrição
+- [ ] `552` 2023-08-09 · Thinking outside the box of code (Interview) · 66 MB · com transcrição
+- [ ] `news-56` 2023-08-07 · The open source licensing war is over? (News) · 8 MB · com transcrição
+- [ ] `551` 2023-08-03 · DX on DX (Interview) · 94 MB · com transcrição
+- [ ] `news-55` 2023-07-31 · Something interesting is going on at Stack Overflow (News) · 9 MB · com transcrição
+- [ ] `friends-9` 2023-07-28 · Homelab nerds, unite! (Friends) · 91 MB · com transcrição
+- [ ] `550` 2023-07-28 · From Docker to Dagger (Interview) · 90 MB · com transcrição
+- [ ] `news-54` 2023-07-24 · Supabase quietly went public (News) · 9 MB · sem transcrição
+- [ ] `friends-8` 2023-07-21 · Bringing the cloud on prem (Friends) · 94 MB · com transcrição
+- [ ] `549` 2023-07-20 · Storytime with Steve Yegge (Interview) · 99 MB · com transcrição
+- [ ] `news-53` 2023-07-17 · Magical shell history & why engineers should focus on writing (News) · 7 MB · com transcrição
+- [ ] `friends-7` 2023-07-14 · Dear Red Hat... (Friends) · 72 MB · com transcrição
+- [ ] `548` 2023-07-13 · Types will win in the end (Interview) · 63 MB · com transcrição
+- [ ] `news-52` 2023-07-10 · Oracle smacks IBM over RHEL (News) · 8 MB · com transcrição
+- [ ] `547` 2023-07-06 · Efficient Linux at the CLI (Interview) · 80 MB · com transcrição
+- [ ] `news-51` 2023-07-03 · Streak redemption, vectors are the new JSON, CommonJS is hurting JavaScript & the rise of the AI Engineer (News) · 6 MB · com transcrição
+- [ ] `friends-6` 2023-06-30 · Even the best rides come to an end (Friends) · 86 MB · com transcrição
+- [ ] `546` 2023-06-28 · Don't make things worse! (Interview) · 65 MB · com transcrição
+- [ ] `news-50` 2023-06-26 · AI poisoned its own well, libraries to UnsuckJS, we need more Richard Stallman & ChatGPT package hallucination (News) · 8 MB · com transcrição
+- [ ] `friends-5` 2023-06-23 · There's a whole PEP about that (Friends) · 88 MB · com transcrição
+- [ ] `545` 2023-06-22 · Rebuilding DevOps from the ground up (Interview) · 84 MB · com transcrição
+- [ ] `news-49` 2023-06-19 · An open platform for LLMs, speed matters, imaginary problems, Val Town & how to finish your projects (News) · 7 MB · com transcrição
+- [ ] `friends-4` 2023-06-16 · "Mat Depends" (Friends) · 98 MB · com transcrição
+- [ ] `544` 2023-06-15 · Passkeys for a passwordless future (Interview) · 68 MB · com transcrição
+- [ ] `news-48` 2023-06-12 · Reddit goes dark, Lemmy lights up, OpenObserve, some blogging myths & Jefro on Automotive Linux (News) · 28 MB · com transcrição
+- [ ] `friends-3` 2023-06-09 · Reactions to Apple’s new vision (Friends) · 80 MB · com transcrição
+- [ ] `543` 2023-06-08 · ANTHOLOGY — It's a Cloud Native world (Interview) · 78 MB · com transcrição
+- [ ] `news-47` 2023-06-05 · Starlight, Knuth asks ChatGPT, Stack Overflow mods strike, Reddit API pricing revolt & open source AI has a new champ (News) · 10 MB · com transcrição
+- [ ] `friends-2` 2023-06-02 · Kaizen! The best pipeline ever™ (Friends) · 77 MB · com transcrição
+- [ ] `542` 2023-05-31 · ANTHOLOGY — Maintaining maintainers (Interview) · 87 MB · com transcrição
+- [ ] `news-46` 2023-05-30 · An API store for LLMs, DeviceScript, Nyxt: the hacker's browser, expectations debt & there's still no silver bullet (News) · 8 MB · com transcrição
+- [ ] `friends-1` 2023-05-26 · Introducing Changelog & Friends (Friends) · 42 MB · com transcrição
+- [ ] `541` 2023-05-24 · ANTHOLOGY — Open source AI (Interview) · 94 MB · com transcrição
+- [ ] `news-45` 2023-05-22 · Trogon, StableStudio, life after Apple, Google's problematic new TLDs & how to discuss programming languages (News) · 8 MB · com transcrição
+- [ ] `540` 2023-05-17 · Engineering management (for the rest of us) (Interview) · 78 MB · com transcrição
+- [ ] `news-44` 2023-05-15 · Syncthing, Thunderbird, Baseline & vector databases (News) · 6 MB · com transcrição
+- [ ] `539` 2023-05-10 · How companies are sponsoring OSS (Interview) · 68 MB · com transcrição
+- [ ] `news-43` 2023-05-08 · Mojo might be huge, chatbots aren't it, big tech lacks an AI moat & monoliths are not dinosaurs (News) · 9 MB · com transcrição
+- [ ] `538` 2023-05-03 · Livebook's big launch week (Interview) · 80 MB · com transcrição
+- [ ] `news-42` 2023-05-01 · Hyperswitch, the future of programming, Thoughtworks' latest tech radar & your docs aren't "simple" (News) · 7 MB · com transcrição
+- [ ] `537` 2023-04-26 · Hard drive reliability at scale (Interview) · 97 MB · com transcrição
+- [ ] `news-41` 2023-04-24 · Dataset wars, Bark, Kent Beck needs to recalibrate, StableLM & blind prompting is not prompt engineering (News) · 8 MB · com transcrição
+- [ ] `536` 2023-04-19 · How do you do, fellow Hack Clubbers? (Interview) · 90 MB · com transcrição
+- [ ] `news-40` 2023-04-17 · Free Dolly, GitHub Accelerator's cohort, improving Tailscale via Apple’s open source & what the heck are passkeys?! (News) · 8 MB · com transcrição
+- [ ] `535` 2023-04-14 · Examining capitalism's chokepoints (Interview) · 84 MB · com transcrição
+- [ ] `news-39` 2023-04-10 · Ken Thompson's keynote, Tabby, The LLama Effect, Codeberg & facing the inevitable (News) · 8 MB · com transcrição
+- [ ] `534` 2023-04-07 · LLMs break the internet (Interview) · 148 MB · com transcrição
+- [ ] `news-38` 2023-04-03 · Twitter's open algorithm, Auto-GPT, LLMs as "calculators for words", SudoLang & stochastic parrots (News) · 8 MB · com transcrição
+- [ ] `533` 2023-03-29 · A new path to full-time open source (Interview) · 62 MB · com transcrição
+- [ ] `news-37` 2023-03-27 · GitHub Copilot X, Chatbot UI, ChatGPT plugins, defining juice for software dev, Logto, Basaran & llama-cli (News) · 7 MB · com transcrição
+- [ ] `532` 2023-03-22 · Bringing Whisper and LLaMA to the masses (Interview) · 69 MB · com transcrição
+- [ ] `news-36` 2023-03-20 · Self-hosting in 2023, no more Alpine Linux, type constraints in 65 lines of SQL, Initial V, Minimal Gallery, the legacy of Visual Basic, tracking fake GitHub stars & Mastodon's 10M (News) · 5 MB · com transcrição
+- [ ] `531` 2023-03-15 · Goodbye Atom. Hello Zed. (Interview) · 84 MB · com transcrição
+- [ ] `news-35` 2023-03-13 · Dalai, InputOutput.dev, Wik, Rspack, Doodle, Marqo & iLLA (News) · 7 MB · com transcrição
+- [ ] `530` 2023-03-09 · Chasing the 9s (Interview) · 53 MB · com transcrição
+- [ ] `news-34` 2023-03-06 · New OpenAI APIs, self-hosting all the things, the Dart Frog project, curl's NuGet story & Hacker Stations (News) · 7 MB · com transcrição
+- [ ] `529` 2023-03-01 · You’re just a devcontainer.json away (Interview) · 68 MB · com transcrição
+- [ ] `news-33` 2023-02-27 · Stack Overflow's architecture, Lobsters' killer libraries, Linux is ready for modern Macs, what to expect from your framework & GoatCounter web analytics (News) · 7 MB · com transcrição
+- [ ] `528` 2023-02-24 · Into the Fediverse (Interview) · 75 MB · com transcrição
+- [ ] `news-32` 2023-02-20 · Sidney Bing, Elk for Mastodon, writing an engineering strategy, what's next for core-js & cool tool lightning round (News) · 9 MB · com transcrição
+- [ ] `527` 2023-02-17 · What it takes to scale engineering (Interview) · 84 MB · com transcrição
+- [ ] `news-31` 2023-02-13 · Load testing a $4 VPS, TOML for .env files, counting unique visitors sans cookies, the Arc browser & a love letter to Deno (News) · 10 MB · com transcrição
+- [ ] `526` 2023-02-10 · Git with your friends (Interview) · 97 MB · com transcrição
+- [ ] `news-30` 2023-02-06 · OpenAI's new text classifier, teach yourself CS, programming philosophies are about state, you might not need Lodash & overrated scalability (News) · 8 MB · com transcrição
+- [ ] `news-29` 2023-01-30 · Data tool belts, Build Your Own Redis, the giscus comments system, prompt engineering shouldn't exist & ALPACA (News) · 7 MB · com transcrição
+- [ ] `524` 2023-01-27 · Mainframes are still a big thing (Interview) · 63 MB · com transcrição
+- [ ] `news-28` 2023-01-23 · Prioritizing tech debt, UI components to copy/paste, learnings from 20 years in software, git-sim & jqjq (News) · 9 MB · com transcrição
+- [ ] `523` 2023-01-20 · Just Postgres (Interview) · 69 MB · com transcrição
+- [ ] `news-27` 2023-01-16 · Premium PCB cheat sheets, a disappearing AWS dev, HyperSwitch, Servo is back at it & Cloudflare Wildebeest (News) · 7 MB · com transcrição
+- [ ] `522` 2023-01-14 · The principles of data-oriented programming (Interview) · 55 MB · com transcrição
+- [ ] `news-26` 2023-01-09 · A simpler alternative to deleted_at, rules of thumb for better software, faking it until you automate it, the only civilized way to read online & AI and the big five (News) · 8 MB · com transcrição
+- [ ] `521` 2023-01-06 · Don't sleep on Ruby & Rails (Interview) · 79 MB · com transcrição
+- [ ] `news-25` 2023-01-02 · Clipboard, unbundling tools for thought, microfeed, prepare to be productive & a look inside Matrix (News) · 6 MB · com transcrição
+- [ ] `520` 2022-12-23 · State of the "log" 2022 (Interview) · 85 MB · com transcrição
+- [ ] `519` 2022-12-16 · GPT has entered the chat (Interview) · 72 MB · com transcrição
+- [ ] `news-24` 2022-12-12 · tRPC, a bug tracker embedded in git, awesome ChatGPT prompts, half-baked cloud dev envs & Whisper.cpp (News) · 7 MB · com transcrição
+- [ ] `518` 2022-12-09 · Coming home to GitHub (Interview) · 75 MB · com transcrição
+- [ ] `news-23` 2022-12-05 · Building a VM inside ChatGPT, Advent of Code 2022, webdev Liam Neeson, Fedifinder & BDougie (News) · 28 MB · com transcrição
+- [ ] `517` 2022-12-02 · ANTHOLOGY - Wasm, efficient code review & the industrial metaverse (Interview) · 55 MB · com transcrição
+- [ ] `news-22` 2022-11-28 · Free Heroku EOL, Stable Diffusion 2.0, Twitter SRE explains why it stays up, Git Notes & Joel Lord (News) · 24 MB · com transcrição
+- [ ] `516` 2022-11-25 · This !insane tech hiring market (Interview) · 79 MB · com transcrição
+- [ ] `news-21` 2022-11-21 · Kindle as a smart device, Changelog on Mastodon, GPT-3 up in your CLI, no arch better than bad arch & Mish Manners (News) · 21 MB · com transcrição
+- [ ] `515` 2022-11-18 · ANTHOLOGY — Advocating for and supporting open source (Interview) · 74 MB · com transcrição
+- [ ] `news-20` 2022-11-14 · Tracking layoffs, tech worker demand still high, ntfy, devenv, Markdoc & Mike Bifulco (News) · 17 MB · com transcrição
+- [ ] `514` 2022-11-11 · Beyond Heroku to Muse (Interview) · 107 MB · com transcrição
+- [ ] `news-19` 2022-11-07 · Useful Vim commands, bad first ideas, PETS config manager, Kaizen shirts for sale & infinite canvas tools (News) · 7 MB · com transcrição
+- [ ] `513` 2022-11-04 · The story of Heroku (Interview) · 146 MB · com transcrição
+- [ ] `512` 2022-10-28 · Linux mythbusting & retro gaming (Interview) · 96 MB · com transcrição
+- [ ] `news-18` 2022-10-24 · Sonic search, building software like an SRE, leaving the cloud, an HTTP crash course & breaking up with CSS-in-JS (News) · 8 MB · com transcrição
+- [ ] `511` 2022-10-21 · The terminal as a platform (Interview) · 70 MB · com transcrição
+- [ ] `news-17` 2022-10-17 · Harmonai revisited, lessons learned from public salary, Open Core Ventures, Stripe is Paypal in 2010 & Helix (News) · 7 MB · com transcrição
+- [ ] `510` 2022-10-14 · Taking Postgres serverless (Interview) · 81 MB · com transcrição
+- [ ] `news-16` 2022-10-10 · Forking SQLite, generative AI for music, saying no to sprints, awesome diagramming tools & state machine facts (News) · 7 MB · com transcrição
+- [ ] `509` 2022-10-07 · A new batch of web frameworks emerge! (Interview) · 91 MB · com transcrição
+- [ ] `news-15` 2022-10-03 · Hacktoberfest is ON, DiffusionBee is 1.0, Dracula UI is out, GitX is undead, Prerender is off AWS & we'll be at ATO! (News) · 12 MB · com transcrição
+- [ ] `508` 2022-09-30 · A guided tour through ID3 esoterica (Interview) · 80 MB · com transcrição
+- [ ] `news-14` 2022-09-26 · Firefox supports blockers, NATS is great, Uber's MFA fatigue, OAuth2 drawn in cute shapes & an aging programmer (News) · 5 MB · com transcrição
+- [ ] `507` 2022-09-23 · Product development structures as systems (Interview) · 84 MB · com transcrição
+- [ ] `news-13` 2022-09-19 · Ladybird, how QR codes work, GitUI, software vs systems & Stable Diffusion ported to Tensorflow (News) · 8 MB · com transcrição
+- [ ] `506` 2022-09-16 · Stable Diffusion breaks the internet (Interview) · 74 MB · com transcrição
+- [ ] `news-12` 2022-09-12 · Quality is systemic, React is a self-fulfilling prophecy, Difftastic, Devbox & the shortest URLs on the web (News) · 10 MB · com transcrição
+- [ ] `505` 2022-09-09 · Typesense is truly open source search (Interview) · 77 MB · com transcrição
+- [ ] `news-11` 2022-09-06 · Python's :=, email falsehoods, no more self-hosting & Leon (News) · 5 MB · com transcrição
+- [ ] `504` 2022-09-02 · Building actually maintainable software ♻️ (Interview) · 72 MB · com transcrição
+- [ ] `news-10` 2022-08-29 · Qalculate is awesome, Restic adds compression, CS teachers coping with Copilot & Heroku's next non-free chapter (News) · 9 MB · com transcrição
+- [ ] `503` 2022-08-27 · Building Reflect at sea (Interview) · 82 MB · com transcrição
+- [ ] `news-9` 2022-08-22 · SSH tips and tricks, retro Apple UIs, iOS Privacy and TikTok, Marta & Tauri vs Electron (News) · 9 MB · sem transcrição
+- [ ] `502` 2022-08-19 · Fireside chat with Jack Dorsey ♻️ (Interview) · 44 MB · com transcrição
+- [ ] `news-8` 2022-08-15 · Stand-up advice, Redis explained, big changes for Deno, DevDash & Minimum Viable Python (News) · 6 MB · com transcrição
+- [ ] `501` 2022-08-14 · The power of eBPF (Interview) · 63 MB · com transcrição
+- [ ] `news-7` 2022-08-08 · Chapters, PiBox, using one big server, oncall compensation, being swamped is normal, Tabler & Gum (News) · 12 MB · com transcrição
+- [ ] `500` 2022-08-05 · The legacy of CSS-Tricks (Interview) · 92 MB · com transcrição
+- [ ] `news-6` 2022-08-01 · OkSo, Markdown generator speeds, Egr Mgr framework, Crockford says retire JS & messy code not required (News) · 7 MB · com transcrição
+- [ ] `499` 2022-07-29 · Long live RSS! (Interview) · 99 MB · com transcrição
+- [ ] `news-5` 2022-07-25 · Soft deletion, obscure data structures, driving away your best engineers, a blog platform for hackers & moar RSS (News) · 6 MB · com transcrição
+- [ ] `498` 2022-07-24 · From WeWork to upskilling at Wilco (Interview) · 85 MB · com transcrição
+- [ ] `news-4` 2022-07-18 · Spicy designs, more open source opinions, privacy-focused services, the real cost of context switching & jqq (News) · 7 MB · com transcrição
+- [ ] `497` 2022-07-15 · Build tiny multi-platform apps with Tauri and web tech (Interview) · 94 MB · com transcrição
+- [ ] `news-3` 2022-07-11 · Bun, K8s is a red flag, "critical" open source packages, Rustlings & FP jargon in simple terms (News) · 6 MB · com transcrição
+- [ ] `496` 2022-07-08 · Oxide builds servers (as they should be) (Interview) · 90 MB · com transcrição
+- [ ] `news-2` 2022-07-05 · DevTool platform types, things to know about databases, starting with commas, Lobsters turns 10 & Upptime (News) · 8 MB · com transcrição
+- [ ] `495` 2022-07-01 · Actual(ly) opening up (Interview) · 92 MB · com transcrição
+- [ ] `news-1` 2022-06-27 · Markwhen, Tauri 1.0, SLCs & imposters (News) · 6 MB · com transcrição
+- [ ] `494` 2022-06-24 · Lessons from 5 years of startup code audits (Interview) · 96 MB · com transcrição
+- [ ] `493` 2022-06-20 · What even is a DevRel? (Interview) · 73 MB · com transcrição
+- [ ] `492` 2022-06-10 · Two decades as a solo indie Mac dev (Interview) · 90 MB · com transcrição
+- [ ] `491` 2022-05-27 · Stacked diffs for fast-moving code review (Interview) · 77 MB · com transcrição
+- [ ] `490` 2022-05-20 · Schneier on security for tomorrow’s software (Interview) · 73 MB · com transcrição
+- [ ] `489` 2022-05-13 · Run your home on a Raspberry Pi (Interview) · 78 MB · com transcrição
+- [ ] `488` 2022-05-06 · Mob programming deep dive (Interview) · 84 MB · com transcrição
+- [ ] `487` 2022-04-26 · Warp wants to be the terminal of the future (Interview) · 72 MB · com transcrição
+- [ ] `486` 2022-04-22 · Practical ways to solve hard problems (Interview) · 73 MB · com transcrição
+- [ ] `485` 2022-04-12 · The story of Vitess (Interview) · 88 MB · com transcrição
+- [ ] `484` 2022-03-30 · Wisdom from 50+ years in software (Interview) · 93 MB · com transcrição
+- [ ] `483` 2022-03-11 · ONE MORE thing every dev should know (Interview) · 71 MB · com transcrição
+- [ ] `482` 2022-03-01 · Securing the open source supply chain (Interview) · 85 MB · com transcrição
+- [ ] `481` 2022-02-26 · Making the command line glamorous (Interview) · 90 MB · com transcrição
+- [ ] `480` 2022-02-15 · Git your reset on (Interview) · 68 MB · com transcrição
+- [ ] `479` 2022-02-08 · Principles for hiring engineers (Interview) · 75 MB · com transcrição
+- [ ] `478` 2022-02-04 · Learning from incidents (Interview) · 66 MB · com transcrição
+- [ ] `477` 2022-01-31 · Song Encoder: Forrest Brazeal (Interview) · 36 MB · com transcrição
+- [ ] `476` 2022-01-25 · Supabase is all in on Postgres (Interview) · 73 MB · com transcrição
+- [ ] `475` 2022-01-18 · Making the ZFS file system (Interview) · 87 MB · com transcrição
+- [ ] `474` 2022-01-10 · Complex systems & second-order effects (Interview) · 68 MB · com transcrição
+- [ ] `473` 2021-12-20 · State of the "log" 2021 (Interview) · 107 MB · com transcrição
+- [ ] `472` 2021-12-17 · AI-assisted development is here to stay (Interview) · 74 MB · com transcrição
+- [ ] `471` 2021-12-08 · Deeply human stories (Interview) · 53 MB · com transcrição
+- [ ] `20211203-2a8f99aa` 2021-12-03 · Help make state of the "log" 2021 extra special! (Interview) · 1 MB · sem transcrição
+- [ ] `470` 2021-12-02 · Returning to GitHub to lead Sponsors (Interview) · 95 MB · com transcrição
+- [ ] `469` 2021-11-19 · Shopify's vision for the future of commerce (Interview) · 70 MB · com transcrição
+- [ ] `468` 2021-11-12 · 1Password is all in on its web stack (Interview) · 71 MB · com transcrição
+- [ ] `467` 2021-11-05 · Connecting the dots in public (Interview) · 66 MB · com transcrição
+- [ ] `466` 2021-10-29 · Song Encoder: $STDOUT (Interview) · 36 MB · com transcrição
+- [ ] `465` 2021-10-25 · Oh my! Zsh. (Interview) · 69 MB · com transcrição
+- [ ] `464` 2021-10-19 · This insane tech hiring market (Interview) · 70 MB · com transcrição
+- [ ] `463` 2021-10-08 · Lessons from 10k hours of programming (Interview) · 71 MB · com transcrição
+- [ ] `462` 2021-10-01 · Learning-focused engineering (Interview) · 70 MB · com transcrição
+- [ ] `461` 2021-09-24 · Fauna is rethinking the database (Interview) · 63 MB · com transcrição
+- [ ] `460` 2021-09-17 · The business model of open source (Interview) · 78 MB · com transcrição
+- [ ] `459` 2021-09-11 · Coding in the cloud with Codespaces (Interview) · 65 MB · com transcrição
+- [ ] `458` 2021-09-08 · We ask a lawyer about GitHub Copilot (Interview) · 57 MB · com transcrição
+- [ ] `457` 2021-08-31 · Why Neovim? (Interview) · 71 MB · com transcrição
+- [ ] `456` 2021-08-23 · OAuth, "It's complicated." (Interview) · 68 MB · com transcrição
+- [ ] `455` 2021-08-23 · Building software for yourself (Interview) · 69 MB · com transcrição
+- [ ] `454` 2021-08-19 · Richard Hipp returns (Interview) · 83 MB · com transcrição
+- [ ] `453` 2021-08-11 · Leading leaders who lead engineers (Interview) · 66 MB · com transcrição
+- [ ] `452` 2021-08-05 · Kaizen! The day half the internet went down (Interview) · 65 MB · com transcrição
+- [ ] `451` 2021-07-31 · Modern Unix tools (Interview) · 72 MB · com transcrição
+- [ ] `450` 2021-07-21 · Why we 💚 Vim (Interview) · 43 MB · com transcrição
+- [ ] `449` 2021-07-19 · The story behind Inter (Interview) · 82 MB · com transcrição
+- [ ] `448` 2021-07-09 · Massive scale and ultra-resilience (Interview) · 70 MB · com transcrição
+- [ ] `447` 2021-07-02 · The foundations of Continuous Delivery (Interview) · 71 MB · com transcrição
+- [ ] `446` 2021-06-21 · xbar puts anything in your macOS menu bar (Interview) · 63 MB · com transcrição
+- [ ] `445` 2021-06-18 · Funds for open source (Interview) · 60 MB · com transcrição
+- [ ] `444` 2021-06-10 · Every commit is a gift (Interview) · 65 MB · com transcrição
+- [ ] `443` 2021-06-08 · Exploring Deno Land 🦕 (Interview) · 74 MB · com transcrição
+- [ ] `442` 2021-05-28 · Maintainer week! (Interview) · 64 MB · com transcrição
+- [ ] `441` 2021-05-21 · Inside 2021's infrastructure for Changelog.com (Interview) · 57 MB · com transcrição
+- [ ] `440` 2021-05-14 · Open source goes to Mars 🚀 (Interview) · 60 MB · com transcrição
+- [ ] `439` 2021-05-07 · Elixir meets machine learning (Interview) · 60 MB · com transcrição
+- [ ] `438` 2021-04-27 · Let's mint some NFTs (Interview) · 77 MB · com transcrição
+- [ ] `437` 2021-04-20 · Into the Nix ecosystem (Interview) · 53 MB · com transcrição
+- [ ] `436` 2021-04-12 · Curl is a full-time job (and turns 23) (Interview) · 75 MB · com transcrição
+- [ ] `435` 2021-04-05 · The future of the web is HTML over the wire (Interview) · 56 MB · com transcrição
+- [ ] `434` 2021-04-02 · Restic has your backup (Interview) · 64 MB · com transcrição
+- [ ] `433` 2021-03-26 · Open source, not open contribution (Interview) · 79 MB · com transcrição
+- [ ] `432` 2021-03-24 · Big breaches (and how to avoid them) (Interview) · 78 MB · com transcrição
+- [ ] `431` 2021-03-16 · Leading a non-profit unicorn (Interview) · 74 MB · com transcrição
+- [ ] `430` 2021-02-26 · Darklang Diaries (Interview) · 55 MB · com transcrição
+- [ ] `429` 2021-02-17 · Community perspectives on Elastic vs AWS (Interview) · 102 MB · com transcrição
+- [ ] `428` 2021-01-29 · Open source civilization (Interview) · 75 MB · com transcrição
+- [ ] `427` 2021-01-22 · The rise of Rocky Linux (Interview) · 83 MB · com transcrição
+- [ ] `426` 2021-01-12 · What the web could be (in 2021 and beyond) (Interview) · 64 MB · com transcrição
+- [ ] `425` 2020-12-21 · State of the “log” 2020 (Interview) · 79 MB · com transcrição
+- [ ] `424` 2020-12-20 · You can FINALLY use JSHint for evil (Interview) · 76 MB · com transcrição
+- [ ] `423` 2020-12-13 · Coding without your hands (Interview) · 75 MB · com transcrição
+- [ ] `422` 2020-12-02 · Growing as a software engineer (Interview) · 77 MB · com transcrição
+- [ ] `421` 2020-11-20 · The future of Mac (Interview) · 75 MB · com transcrição
+- [ ] `420` 2020-11-13 · The Kollected Kode Vicious (Interview) · 86 MB · com transcrição
+- [ ] `419` 2020-11-06 · Inside 2020's infrastructure for Changelog.com (Interview) · 78 MB · com transcrição
+- [ ] `418` 2020-10-30 · Maintaining the massive success of Envoy (Interview) · 57 MB · com transcrição
+- [ ] `417` 2020-10-23 · What's so exciting about Postgres? (Interview) · 66 MB · com transcrição
+- [ ] `416` 2020-10-16 · Shopify’s massive storefront rewrite (Interview) · 66 MB · com transcrição
+- [ ] `415` 2020-10-09 · Spotify's open platform for shipping at scale (Interview) · 70 MB · com transcrição
+- [ ] `20201008-23548c27` 2020-10-08 · The team that fashioned Apollo 11 (Interview) · 61 MB · sem transcrição
+- [ ] `414` 2020-09-30 · Gitter’s big adventure (Interview) · 70 MB · com transcrição
+- [ ] `413` 2020-09-24 · How open source saved htop (Interview) · 65 MB · com transcrição
+- [ ] `412` 2020-09-11 · Estimating systems with napkin math (Interview) · 62 MB · com transcrição
+- [ ] `411` 2020-09-04 · Inside GitHub's Arctic Code Vault (Interview) · 50 MB · com transcrição
+- [ ] `410` 2020-08-26 · Bringing beauty to the world of code sharing (Interview) · 60 MB · com transcrição
+- [ ] `409` 2020-08-21 · Celebrating Practical AI turning 100!! 🎉 (Interview) · 69 MB · com transcrição
+- [ ] `408` 2020-08-12 · Working in Public (Interview) · 72 MB · com transcrição
+- [ ] `407` 2020-08-07 · Designing and building HEY (Interview) · 83 MB · com transcrição
+- [ ] `406` 2020-07-31 · Making Windows Terminal awesome (Interview) · 61 MB · com transcrição
+- [ ] `405` 2020-07-22 · It’s OK to make money from your open source (Interview) · 63 MB · com transcrição
+- [ ] `403` 2020-07-16 · Laws for hackers to live by (Interview) · 60 MB · com transcrição
+- [ ] `402` 2020-07-10 · What's next for José Valim and Elixir? (Interview) · 64 MB · com transcrição
+- [ ] `401` 2020-07-03 · The intersection of coding and fonts (Interview) · 56 MB · com transcrição
+- [ ] `400` 2020-06-29 · Big updates in Safari 14 (Interview) · 49 MB · com transcrição
+- [ ] `399` 2020-06-25 · Shipping work that matters (Interview) · 89 MB · com transcrição
+- [ ] `398` 2020-06-16 · The ONE thing every dev should know (Interview) · 51 MB · com transcrição
+- [ ] `397` 2020-06-09 · Creating GitLab’s remote playbook (Interview) · 76 MB · com transcrição
+- [ ] `396` 2020-05-27 · De-Google-ing your website analytics (Interview) · 86 MB · com transcrição
+- [ ] `395` 2020-05-18 · Leading GitHub to a $7.5 billion acquisition (Interview) · 89 MB · com transcrição
+- [ ] `394` 2020-05-12 · VisiData is like duct tape for your data (Interview) · 55 MB · com transcrição
+- [ ] `393` 2020-05-06 · Gatsby's long road to incremental builds (Interview) · 61 MB · com transcrição
+- [ ] `392` 2020-04-30 · Indeed's FOSS Contributor Fund (Interview) · 74 MB · com transcrição
+- [ ] `391` 2020-04-22 · Work from home SUPERCUT (Interview) · 70 MB · com transcrição
+- [ ] `390` 2020-04-13 · Visualizing the spread of Coronavirus (Interview) · 64 MB · com transcrição
+- [ ] `389` 2020-04-07 · Securing the web with Let's Encrypt (Interview) · 77 MB · com transcrição
+- [ ] `388` 2020-03-31 · The 10x developer myth (Interview) · 74 MB · com transcrição
+- [ ] `20200330-950f913a` 2020-03-30 · Welcome to The Changelog (Interview) · 2 MB · sem transcrição
+- [ ] `387` 2020-03-24 · Prepare yourself for Quantum Computing (Interview) · 67 MB · com transcrição
+- [ ] `386` 2020-03-18 · Engineer to manager and back again (Interview) · 79 MB · com transcrição
+- [ ] `385` 2020-03-13 · Pushing webpack forward (Interview) · 47 MB · com transcrição
+- [ ] `20200311-03fe5fa0` 2020-03-11 · Altair 8800 and the dawn of a revolution (Interview) · 32 MB · sem transcrição
+- [ ] `384` 2020-03-09 · Enter the Matrix (Interview) · 89 MB · com transcrição
+- [ ] `383` 2020-03-02 · From open core to open source (Interview) · 67 MB · com transcrição
+- [ ] `382` 2020-02-21 · The developer's guide to content creation (Interview) · 82 MB · com transcrição
+- [ ] `381` 2020-02-17 · The dawn of sponsorware (Interview) · 61 MB · com transcrição
+- [ ] `380` 2020-02-14 · Productionising real-world ML data pipelines (Interview) · 47 MB · com transcrição
+- [ ] `379` 2020-02-06 · Good tech debt (Interview) · 86 MB · com transcrição
+- [ ] `20200204-1832e745` 2020-02-04 · The soul of an old machine (Interview) · 44 MB · sem transcrição
+- [ ] `378` 2020-01-31 · Open source meets climate science (Interview) · 96 MB · com transcrição
+- [ ] `20200124-4e8ee550` 2020-01-24 · Intro to Rust programming (Interview) · 64 MB · sem transcrição
+- [ ] `377` 2020-01-20 · Meet Algo, your personal VPN in the cloud (Interview) · 79 MB · com transcrição
+- [ ] `376` 2020-01-14 · State of the “log” 2019 (Interview) · 87 MB · com transcrição
+- [ ] `375` 2019-12-27 · Gerhard goes to KubeCon (part 2) (Interview) · 201 MB · com transcrição
+- [ ] `374` 2019-12-18 · Gerhard goes to KubeCon (part 1) (Interview) · 122 MB · com transcrição
+- [ ] `373` 2019-12-14 · Trending up GitHub's developer charts (Interview) · 66 MB · com transcrição
+- [ ] `372` 2019-12-11 · Building an open source excavation robot for NASA (Interview) · 96 MB · com transcrição
+- [ ] `371` 2019-12-08 · Re-licensing Sentry (Interview) · 113 MB · com transcrição
+- [ ] `370` 2019-12-01 · The making of GitHub Sponsors (Interview) · 124 MB · com transcrição
+- [ ] `369` 2019-11-15 · Five years of freeCodeCamp (Interview) · 132 MB · com transcrição
+- [ ] `368` 2019-11-10 · Finding collaborators for open source (Interview) · 100 MB · com transcrição
+- [ ] `367` 2019-10-31 · Back to Agile's basics (Interview) · 116 MB · com transcrição
+- [ ] `366` 2019-10-18 · Pioneering open source drones and robocars (Interview) · 76 MB · com transcrição
+- [ ] `365` 2019-10-09 · Let's talk Elixir! (Interview) · 58 MB · com transcrição
+- [ ] `364` 2019-10-02 · Maintainer spotlight! Valeri Karpov (Interview) · 62 MB · com transcrição
+- [ ] `363` 2019-09-27 · Nushell for the GitHub era (Interview) · 134 MB · com transcrição
+- [ ] `362` 2019-09-19 · Machine powered refactoring with AST's (Interview) · 93 MB · com transcrição
+- [ ] `361` 2019-09-17 · Generative engineering cultures (Interview) · 111 MB · com transcrição
+- [ ] `360` 2019-09-06 · Modern software is built on APIs (Interview) · 98 MB · com transcrição
+- [ ] `359` 2019-08-29 · Maintainer spotlight! Feross Aboukhadijeh (Interview) · 93 MB · com transcrição
+- [ ] `358` 2019-08-23 · OSCON 2019 anthology (Interview) · 115 MB · com transcrição
+- [ ] `357` 2019-08-16 · Shaping, betting, and building (Interview) · 128 MB · com transcrição
+- [ ] `356` 2019-08-07 · Observability is for your unknown unknowns (Interview) · 95 MB · com transcrição
+- [ ] `355` 2019-08-02 · Federating JavaScript's language commons with Entropic (Interview) · 94 MB · com transcrição
+- [ ] `354` 2019-07-25 · Go is eating the world of software (Interview) · 79 MB · com transcrição
+- [ ] `353` 2019-07-16 · The war for the soul of open source (Interview) · 131 MB · com transcrição
+- [ ] `20190716-533c18e4` 2019-07-16 · Learning the BASICs (Interview) · 38 MB · sem transcrição
+- [ ] `352` 2019-07-11 · The Pragmatic Programmers (Interview) · 113 MB · com transcrição
+- [ ] `20190702-35e78b89` 2019-07-02 · Python's Tale (Interview) · 42 MB · sem transcrição
+- [ ] `351` 2019-06-28 · Maintainer spotlight! Ned Batchelder (Interview) · 73 MB · com transcrição
+- [ ] `350` 2019-06-19 · Boldly going where no data tools have gone before (Interview) · 107 MB · com transcrição
+- [ ] `349` 2019-06-14 · The state of CSS in 2019 (Interview) · 111 MB · com transcrição
+- [ ] `348` 2019-06-06 · Python's new governance and core team (Interview) · 103 MB · com transcrição
+- [ ] `347` 2019-05-24 · Creating and selling multiplayer online games (Interview) · 114 MB · com transcrição
+- [ ] `346` 2019-05-18 · Off the grid social networking with Manyverse (Interview) · 114 MB · com transcrição
+- [ ] `345` 2019-05-10 · Quirk and Cognitive Behavioral Therapy (CBT) (Interview) · 103 MB · com transcrição
+- [ ] `344` 2019-05-05 · Inside 2019's infrastructure for Changelog.com (Interview) · 143 MB · com transcrição
+- [ ] `343` 2019-04-25 · Running functions anywhere with OpenFaaS (Interview) · 126 MB · com transcrição
+- [ ] `342` 2019-04-18 · From zero to thought leader in 6 months (Interview) · 104 MB · com transcrição
+- [ ] `341` 2019-04-12 · Wasmer is taking WebAssembly beyond the browser (Interview) · 79 MB · com transcrição
+- [ ] `340` 2019-04-04 · All things text mode (Interview) · 111 MB · com transcrição
+- [ ] `339` 2019-03-29 · Why smart engineers write bad code (Interview) · 95 MB · com transcrição
+- [ ] `338` 2019-03-13 · Funding OSS with Mozilla Open Source Support awards (Interview) · 111 MB · com transcrição
+- [ ] `337` 2019-03-06 · Homebrew! Part Deux (Interview) · 116 MB · com transcrição
+- [ ] `336` 2019-02-28 · Containerizing compute driven workloads with Singularity (Interview) · 120 MB · com transcrição
+- [ ] `335` 2019-02-22 · Enabling open code for science at NumFOCUS (Interview) · 99 MB · com transcrição
+- [ ] `334` 2019-02-15 · With great power comes great responsibility (Interview) · 126 MB · com transcrição
+- [ ] `333` 2019-02-06 · Tactical design advice for developers (Interview) · 106 MB · com transcrição
+- [ ] `332` 2019-01-30 · A UI framework without the framework (Interview) · 99 MB · com transcrição
+- [ ] `331` 2019-01-23 · GitHub Actions is the next big thing (Interview) · 112 MB · com transcrição
+- [ ] `330` 2019-01-16 · source{d} turns code into actionable insights (Interview) · 68 MB · com transcrição
+- [ ] `329` 2019-01-09 · Perspectives on Kubernetes and successful cloud platforms (Interview) · 62 MB · com transcrição
+- [ ] `328` 2018-12-19 · State of the "log" 2018 (Interview) · 93 MB · com transcrição
+- [ ] `327` 2018-12-13 · Untangle your GitHub notifications with Octobox (Interview) · 110 MB · com transcrição
+- [ ] `326` 2018-12-05 · The insider perspective on the event-stream compromise (Interview) · 99 MB · com transcrição
+- [ ] `325` 2018-11-28 · A good open source password manager? Inconceivable! (Interview) · 118 MB · com transcrição
+- [ ] `324` 2018-11-21 · Tidelift's mission is to pay open source maintainers (Interview) · 99 MB · com transcrição
+- [ ] `323` 2018-11-14 · The road to Brave 1.0 and BAT (Interview) · 128 MB · com transcrição
+- [ ] `322` 2018-11-09 · There and back again (Dgraph's tale) (Interview) · 126 MB · com transcrição
+- [ ] `321` 2018-10-31 · Drupal is a pretty big deal (Interview) · 121 MB · com transcrição
+- [ ] `320` 2018-10-25 · Venture capital meets commercial OSS (Interview) · 85 MB · com transcrição
+- [ ] `319` 2018-10-17 · Keepin' up with Elm (Interview) · 95 MB · com transcrição
+- [ ] `20181015-3edbaad9` 2018-10-15 · BONUS – Sustain Summit 2018 (Interview) · 46 MB · sem transcrição
+- [ ] `318` 2018-10-10 · A call for kindness in open source (Interview) · 132 MB · com transcrição
+- [ ] `317` 2018-10-01 · #Hacktoberfest isn’t just about a free shirt (Interview) · 94 MB · com transcrição
+- [ ] `316` 2018-09-26 · REST easy, GraphQL is here (Interview) · 95 MB · com transcrição
+- [ ] `315` 2018-09-19 · Join the federation?! Mastodon awaits... (Interview) · 121 MB · com transcrição
+- [ ] `314` 2018-09-12 · Kubernetes brings all the Cloud Natives to the yard (Interview) · 107 MB · com transcrição
+- [ ] `313` 2018-09-05 · The first cloud native programming language (Interview) · 105 MB · com transcrição
+- [ ] `312` 2018-08-29 · Segment's transition back to a monorepo (Interview) · 90 MB · com transcrição
+- [ ] `311` 2018-08-22 · Istio service mesh and microservices (Interview) · 95 MB · com transcrição
+- [ ] `310` 2018-08-15 · Open sourcing the DEV community (Interview) · 117 MB · com transcrição
+- [ ] `20180810-a5ddfd20` 2018-08-10 · Jeff Robbins is an actual rockstar [rebroadcast] (Interview) · 22 MB · sem transcrição
+- [ ] `309` 2018-08-08 · Rebuilding Exercism from the ground up (Interview) · 53 MB · com transcrição
+- [ ] `308` 2018-08-01 · Biases in AI, helping veterans get jobs in software, open science (Interview) · 46 MB · com transcrição
+- [ ] `307` 2018-07-25 · AWS Amplify and cloud-enabled apps (Interview) · 44 MB · com transcrição
+- [ ] `306` 2018-07-18 · The Great GatsbyJS (Interview) · 52 MB · com transcrição
+- [ ] `305` 2018-07-11 · Putting AI in a box at MachineBox [rebroadcast] (Interview) · 35 MB · com transcrição
+- [ ] `304` 2018-07-04 · The impact of AI at Microsoft (Interview) · 42 MB · com transcrição
+- [ ] `303` 2018-06-27 · Programmable infrastructure (Interview) · 45 MB · com transcrição
+- [ ] `302` 2018-06-20 · Computer Science without a computer (Interview) · 54 MB · com transcrição
+- [ ] `301` 2018-06-13 · Python at Microsoft (Interview) · 55 MB · com transcrição
+- [ ] `300` 2018-06-06 · Corporate interests in open source and dev culture (Interview) · 68 MB · com transcrição
+- [ ] `299` 2018-05-31 · Curl turns 20, HTTP/2, QUIC (Interview) · 47 MB · com transcrição
+- [ ] `298` 2018-05-23 · The beginnings of Microsoft Azure (Interview) · 37 MB · com transcrição
+- [ ] `297` 2018-05-16 · Prisma and the GraphQL data layer (Interview) · 54 MB · com transcrição
+- [ ] `296` 2018-05-09 · Burnout, open source, Datasette (Interview) · 58 MB · com transcrição
+- [ ] `295` 2018-05-02 · Scaling all the things at Slack (Interview) · 50 MB · com transcrição
+- [ ] `294` 2018-04-25 · Code Cartoons, Rust, WebAssembly (Interview) · 42 MB · com transcrição
+- [ ] `293` 2018-04-18 · Ember four years later (Interview) · 53 MB · com transcrição
+- [ ] `292` 2018-04-11 · Elasticsearch and doubling down on "open" (Interview) · 47 MB · com transcrição
+- [ ] `291` 2018-04-06 · Winamp2 JS (Interview) · 116 MB · com transcrição
+- [ ] `290` 2018-03-30 · That's it. This is the finale! (Interview) · 66 MB · com transcrição
+- [ ] `289` 2018-03-23 · Automated dependency updates (Interview) · 122 MB · com transcrição
+- [ ] `288` 2018-03-16 · Live coding open source on Twitch (Interview) · 116 MB · com transcrição
+- [ ] `287` 2018-03-13 · Truffle framework and decentralized Ethereum apps (Interview) · 106 MB · com transcrição
+- [ ] `286` 2018-03-06 · JavaScript sprinkles in Basecamp turned Stimulus (Interview) · 127 MB · com transcrição
+- [ ] `285` 2018-02-23 · We couldn’t afford an Oculus so we built one (Interview) · 96 MB · com transcrição
+- [ ] `284` 2018-02-16 · Moore's Law and High Performance Computing (Interview) · 108 MB · com transcrição
+- [ ] `283` 2018-02-09 · Devhints - TL;DR for Developer Documentation (Interview) · 118 MB · com transcrição
+- [ ] `282` 2018-02-02 · The impact and future of Kubernetes (Interview) · 66 MB · com transcrição
+- [ ] `281` 2018-01-26 · Gitcoin: sustaining open source with cryptocurrency (Interview) · 110 MB · com transcrição
+- [ ] `280` 2018-01-19 · Building a secure Operating System (Redox OS) with Rust (Interview) · 114 MB · com transcrição
+- [ ] `279` 2017-12-15 · Secure Messaging for Everyone with Wire (Interview) · 120 MB · com transcrição
+- [ ] `278` 2017-12-14 · Blockchains and Databases at OSCON (Interview) · 82 MB · com transcrição
+- [ ] `277` 2017-12-05 · The Story of Visual Studio Code (Interview) · 112 MB · com transcrição
+- [ ] `276` 2017-11-29 · The Cloud Native Computing Foundation (Interview) · 117 MB · com transcrição
+- [ ] `275` 2017-11-21 · The History of GNOME, Mono, and Xamarin (Interview) · 71 MB · com transcrição
+- [ ] `274` 2017-11-18 · Faktory and the future of background jobs (Interview) · 113 MB · com transcrição
+- [ ] `273` 2017-11-10 · Data Science at OSCON (Interview) · 54 MB · com transcrição
+- [ ] `272` 2017-11-10 · Functional CSS and Tachyons (Interview) · 103 MB · com transcrição
+- [ ] `271` 2017-11-08 · My roadmap to become a blockchain engineer (Interview) · 93 MB · com transcrição
+- [ ] `270` 2017-11-04 · Rails as a day job, Diesel on the side (Interview) · 110 MB · com transcrição
+- [ ] `269` 2017-11-03 · Bisq, the decentralized Bitcoin exchange (Interview) · 159 MB · com transcrição
+- [ ] `268` 2017-10-31 · Operação Serenata de Amor (Artificial Intelligence, Data Science, Government Corruption 😱) (Interview) · 92 MB · com transcrição
+- [ ] `267` 2017-10-28 · Functional Programming (Interview) · 86 MB · com transcrição
+- [ ] `266` 2017-10-17 · The Future of RethinkDB (Interview) · 101 MB · com transcrição
+- [ ] `265` 2017-10-13 · The Kotlin Programming Language (Interview) · 78 MB · com transcrição
+- [ ] `264` 2017-10-06 · Automating GitHub with Probot (Interview) · 102 MB · com transcrição
+- [ ] `263` 2017-09-22 · Conversations about sustaining open source (Interview) · 80 MB · com transcrição
+- [ ] `262` 2017-09-08 · Community, Building Remote-first Teams, and Web Performance Inclusivity (Interview) · 127 MB · com transcrição
+- [ ] `261` 2017-08-11 · Building an artificial Pancreas with Elixir and Nerves (Interview) · 94 MB · com transcrição
+- [ ] `260` 2017-08-04 · You are not Google/Amazon/LinkedIn (Interview) · 71 MB · com transcrição
+- [ ] `259` 2017-07-28 · ANTHOLOGY — The Future of Open Source at OSCON 2017 (Interview) · 82 MB · com transcrição
+- [ ] `258` 2017-07-21 · 10 years of RabbitMQ (Interview) · 106 MB · com transcrição
+- [ ] `257` 2017-07-14 · The power of wikis, the problem with social networks, the promise of AI (Interview) · 125 MB · com transcrição
+- [ ] `256` 2017-07-07 · Ubuntu Snaps and Bash on Windows Server (Interview) · 45 MB · com transcrição
+- [ ] `255` 2017-06-30 · Why is GraphQL so cool? (Interview) · 82 MB · com transcrição
+- [ ] `254` 2017-06-23 · Deploying Changelog.com (Interview) · 121 MB · com transcrição
+- [ ] `253` 2017-06-16 · The serverless revolution (Interview) · 42 MB · com transcrição
+- [ ] `252` 2017-06-09 · GitHub's Open Source Survey (2017) (Interview) · 113 MB · com transcrição
+- [ ] `251` 2017-05-30 · JAMstack, Netlify CMS, and 10x-ing Smashing Magazine (Interview) · 107 MB · com transcrição
+- [ ] `250` 2017-05-21 · The Backstory of Kubernetes (Interview) · 68 MB · com transcrição
+- [ ] `20170504-50dbe3cb` 2017-05-04 · BONUS - Sustain Open Source Software (Interview) · 10 MB · sem transcrição
+- [ ] `249` 2017-04-28 · Open source at Microsoft, inclusion, diversity, and OSCON (Interview) · 59 MB · com transcrição
+- [ ] `248` 2017-04-28 · Open source lessons learned (Interview) · 75 MB · com transcrição
+- [ ] `247` 2017-04-17 · Firefox Debugger and DevTools (Interview) · 107 MB · com transcrição
+- [ ] `246` 2017-04-10 · First-time contributors and maintainer balance (Interview) · 106 MB · com transcrição
+- [ ] `245` 2017-03-28 · Open Source at Google (Interview) · 71 MB · com transcrição
+- [ ] `244` 2017-03-25 · Learning JavaScript and Bringing People Together (Interview) · 65 MB · com transcrição
+- [ ] `243` 2017-03-18 · Let's Encrypt the web (Interview) · 73 MB · com transcrição
+- [ ] `242` 2017-03-09 · The burden of open source (Interview) · 70 MB · com transcrição
+- [ ] `241` 2017-02-24 · The Story of Atom (Interview) · 71 MB · com transcrição
+- [ ] `240` 2017-02-21 · Feedbin and RSS resurgence (Interview) · 64 MB · com transcrição
+- [ ] `239` 2017-02-17 · Managing Secrets Using Vault (Interview) · 71 MB · com transcrição
+- [ ] `238` 2017-02-10 · ANTHOLOGY – Hacker stories from OSCON and All Things Open (Interview) · 75 MB · com transcrição
+- [ ] `237` 2017-02-03 · Reproducible builds and secure software (Interview) · 72 MB · com transcrição
+- [ ] `236` 2017-01-27 · GunDB, Venture Backed and Decentralized (Interview) · 64 MB · com transcrição
+- [ ] `235` 2017-01-13 · ANTHOLOGY – Hacker Stories From OSCON, All Things Open, and Node Interactive (Interview) · 70 MB · com transcrição
+- [ ] `234` 2017-01-09 · Open Collective and funding open source (Interview) · 79 MB · com transcrição
+- [ ] `233` 2016-12-17 · webpack (Interview) · 77 MB · com transcrição
+- [ ] `232` 2016-12-09 · Homebrew and Swift (Interview) · 80 MB · com transcrição
+- [ ] `231` 2016-12-06 · HTTP/2 in Node.js Core (Interview) · 39 MB · com transcrição
+- [ ] `230` 2016-11-25 · 18F and OSS in the U.S. Federal Government (Interview) · 114 MB · com transcrição
+- [ ] `229` 2016-11-25 · Python, Django, and Channels (Interview) · 72 MB · com transcrição
+- [ ] `228` 2016-11-18 · Servo and Rust (Interview) · 74 MB · com transcrição
+- [ ] `227` 2016-11-11 · Mad science, WebTorrent, WebRTC (Interview) · 79 MB · com transcrição
+- [ ] `226` 2016-11-04 · The Road to Font Awesome 5 (Interview) · 73 MB · com transcrição
+- [ ] `225` 2016-10-28 · 99 Practical Bottles of OOP (Interview) · 84 MB · com transcrição
+- [ ] `224` 2016-10-21 · .NET Core and Microsoft's Shift to Open Source (Interview) · 63 MB · com transcrição
+- [ ] `223` 2016-10-07 · Homebrew and package management (Interview) · 81 MB · com transcrição
+- [ ] `222` 2016-09-30 · Ethereum and Cryptocurrency (Interview) · 82 MB · com transcrição
+- [ ] `221` 2016-09-23 · How we got here (Interview) · 78 MB · com transcrição
+- [ ] `220` 2016-09-16 · GitLab's Master Plan (Interview) · 87 MB · com transcrição
+- [ ] `219` 2016-09-09 · TensorFlow and Deep Learning (Interview) · 63 MB · com transcrição
+- [ ] `218` 2016-09-02 · Elm and Functional Programming (Interview) · 84 MB · com transcrição
+- [ ] `217` 2016-08-26 · Sourcegraph the 'Google for Code' (Interview) · 87 MB · com transcrição
+- [ ] `216` 2016-08-19 · GitHub's Electron (Interview) · 81 MB · com transcrição
+- [ ] `215` 2016-08-12 · Best Practices Badge from Core Infrastructure Initiative (Interview) · 66 MB · com transcrição
+- [ ] `214` 2016-08-06 · Libscore, Velocity.js, Hacking (Interview) · 56 MB · com transcrição
+- [ ] `213` 2016-07-30 · ZEIT, HyperTerm, now (Interview) · 97 MB · com transcrição
+- [ ] `212` 2016-07-23 · SiteSpeed.io and Performance (Interview) · 68 MB · com transcrição
+- [ ] `211` 2016-07-15 · Open Source at Facebook (Interview) · 115 MB · com transcrição
+- [ ] `210` 2016-07-09 · ngrok and Go (Interview) · 71 MB · com transcrição
+- [ ] `209` 2016-06-29 · GitHub and Google on Public Datasets & Google BigQuery (Interview) · 81 MB · com transcrição
+- [ ] `208` 2016-06-22 · Ecto 2 and Phoenix Presence (Interview) · 94 MB · com transcrição
+- [ ] `207` 2016-06-18 · Ubuntu Everywhere (Interview) · 78 MB · com transcrição
+- [ ] `206` 2016-06-11 · The advantages of being a blind programmer (Interview) · 67 MB · com transcrição
+- [ ] `205` 2016-06-04 · A protocol for dying (Interview) · 112 MB · com transcrição
+- [ ] `204` 2016-05-21 · IPFS (InterPlanetary File System) (Interview) · 71 MB · com transcrição
+- [ ] `203` 2016-05-14 · Jewelbots and Getting Kids Coding (Interview) · 62 MB · com transcrição
+- [ ] `202` 2016-05-07 · 23 years of Ruby (Interview) · 80 MB · com transcrição
+- [ ] `201` 2016-04-30 · Why SQLite succeeded as a database (Interview) · 76 MB · com transcrição
+- [ ] `200` 2016-04-19 · JavaScript and Robots (Interview) · 65 MB · com transcrição
+- [ ] `199` 2016-04-15 · Your Huginn Agents Are Standing By (Interview) · 55 MB · sem transcrição
+- [ ] `198` 2016-03-26 · Haskell Programming (Interview) · 73 MB · sem transcrição
+- [ ] `197` 2016-03-04 · The future of WordPress and Calypso (Interview) · 69 MB · sem transcrição
+- [ ] `196` 2016-02-27 · TiddlyWiki (Interview) · 61 MB · sem transcrição
+- [ ] `195` 2016-02-12 · freeCodeCamp (Interview) · 67 MB · sem transcrição
+- [ ] `194` 2016-02-09 · Elixir and the Future of Phoenix (Interview) · 69 MB · sem transcrição
+- [ ] `193` 2016-01-30 · Funding open source (Interview) · 79 MB · sem transcrição
+- [ ] `192` 2016-01-29 · Crystal: Fast as C, Slick as Ruby (Interview) · 43 MB · sem transcrição
+- [ ] `191` 2016-01-16 · Elm and Functional Programming (Interview) · 67 MB · sem transcrição
+- [ ] `190` 2016-01-08 · ZeroDB (Interview) · 59 MB · sem transcrição
+- [ ] `189` 2016-01-01 · JSON API and API Design (Interview) · 71 MB · sem transcrição
+- [ ] `188` 2015-12-25 · DOUBLEHEADER — 24 Pull Requests and Libraries.io + Flynn (Interview) · 71 MB · sem transcrição
+- [ ] `187` 2015-12-18 · Redux, React, and Functional JavaScript (Interview) · 68 MB · sem transcrição
+- [ ] `186` 2015-12-11 · Building the Ultimate Hacking Keyboard (Interview) · 97 MB · sem transcrição
+- [ ] `185` 2015-12-05 · Kong, APIs, Microservices (Interview) · 84 MB · sem transcrição
+- [ ] `184` 2015-11-28 · Discussing Vue.js and Personal Projects (Interview) · 79 MB · sem transcrição
+- [ ] `183` 2015-11-21 · The Offline First Revolution and Speech Recognition (Interview) · 64 MB · sem transcrição
+- [ ] `182` 2015-11-14 · Metabase & open source Business Intelligence (Interview) · 56 MB · sem transcrição
+- [ ] `181` 2015-11-07 · RethinkDB, Databases, the Realtime Web (Interview) · 59 MB · sem transcrição
+- [ ] `180` 2015-11-04 · Otto, Vagrant, Automation (Interview) · 62 MB · sem transcrição
+- [ ] `179` 2015-10-31 · Caddy HTTP/2 Web Server (Interview) · 55 MB · sem transcrição
+- [ ] `178` 2015-10-20 · OAuth 2.0, Oz, Node.js, Hapi.js (Interview) · 79 MB · sem transcrição
+- [ ] `177` 2015-10-10 · Cylon.js, Gobot, Artoo, IoT (Interview) · 68 MB · sem transcrição
+- [ ] `176` 2015-10-03 · CROSSOVER — CodeNewbie and Community (Interview) · 64 MB · com transcrição
+- [ ] `175` 2015-09-25 · OSCON and Open Source (Interview) · 58 MB · sem transcrição
+- [ ] `174` 2015-09-22 · Metasploit, InfoSec, Open Source (Interview) · 69 MB · sem transcrição
+- [ ] `173` 2015-09-11 · CROSSOVER — Turing-Incomplete (Interview) · 69 MB · sem transcrição
+- [ ] `172` 2015-09-05 · GitUp and the UX of Git (Interview) · 85 MB · sem transcrição
+- [ ] `171` 2015-08-29 · Clojure, ClojureScript, and Living Clojure (Interview) · 50 MB · sem transcrição
+- [ ] `170` 2015-08-22 · BoltDB, InfluxDB, Key-Value Databases (Interview) · 27 MB · com transcrição
+- [ ] `169` 2015-08-15 · Middleman and Static Site Generators (Interview) · 35 MB · sem transcrição
+- [ ] `168` 2015-08-07 · Prometheus and service monitoring (Interview) · 34 MB · sem transcrição
+- [ ] `167` 2015-07-31 · Mesos and Mesosphere DCOS (Interview) · 29 MB · sem transcrição
+- [ ] `166` 2015-07-25 · JavaScript in the Wild at NEJS Conf (Interview) · 33 MB · sem transcrição
+- [ ] `165` 2015-07-18 · Betting the company on Elixir and Ember (Interview) · 31 MB · sem transcrição
+- [ ] `164` 2015-07-11 · Semantic UI Returns (Interview) · 56 MB · sem transcrição
+- [ ] `163` 2015-07-04 · Go in the Modern Enterprise and Go Kit (Interview) · 39 MB · sem transcrição
+- [ ] `162` 2015-06-26 · Octopress 3.0 (Interview) · 57 MB · sem transcrição
+- [ ] `161` 2015-06-19 · The HTTP/2 Spec (Interview) · 38 MB · sem transcrição
+- [ ] `160` 2015-06-13 · Ampersand.js, SPAs, WebRTC (Interview) · 36 MB · sem transcrição
+- [ ] `159` 2015-06-05 · Sustaining Open Source Software (Interview) · 35 MB · sem transcrição
+- [ ] `157` 2015-05-29 · Building Bridges (Interview) · 35 MB · sem transcrição
+- [ ] `156` 2015-05-22 · Modern WordPress using Bedrock and Sage (Interview) · 54 MB · sem transcrição
+- [ ] `158` 2015-05-19 · GopherCon 2015 (Interview) · 21 MB · sem transcrição
+- [ ] `155` 2015-05-16 · The Future of Node.js (Interview) · 60 MB · sem transcrição
+- [ ] `154` 2015-05-16 · All Things Ruby with 2015's Ruby Heroes (Interview) · 53 MB · sem transcrição
+- [ ] `153` 2015-05-01 · 17 Years of curl (Interview) · 32 MB · com transcrição
+- [ ] `20150430-a7f6d48d` 2015-04-30 · BONUS — Magic cURL Feature (Interview) · 2 MB · sem transcrição
+- [ ] `152` 2015-04-24 · TypeScript and open source at Microsoft (Interview) · 40 MB · sem transcrição
+- [ ] `151` 2015-04-11 · The Rust Programming Language (Interview) · 40 MB · sem transcrição
+- [ ] `150` 2015-04-04 · Internet Connected Things Using Spark (Interview) · 37 MB · sem transcrição
+- [ ] `149` 2015-03-27 · React, React Native, Flux, Relay, GraphQL (Interview) · 29 MB · sem transcrição
+- [ ] `148` 2015-03-25 · The State of Go in 2015 (Interview) · 40 MB · sem transcrição
+- [ ] `147` 2015-03-20 · Elixir and Phoenix (Interview) · 32 MB · sem transcrição
+- [ ] `146` 2015-03-13 · Mind the Gender Parity Gap (Interview) · 31 MB · sem transcrição
+- [ ] `145` 2015-03-06 · 10+ Years of Rails (Interview) · 53 MB · com transcrição
+- [ ] `144` 2015-02-27 · GitHub Archive and Changelog Nightly (Interview) · 27 MB · sem transcrição
+- [ ] `143` 2015-02-21 · Front-end Developer Interview Questions (Interview) · 28 MB · com transcrição
+- [ ] `142` 2015-02-13 · Laravel PHP Framework (Interview) · 26 MB · sem transcrição
+- [ ] `141` 2015-02-11 · Going fulltime on The Changelog (Interview) · 13 MB · sem transcrição
+- [ ] `140` 2015-02-06 · Aurelia, Durandal, Leaving AngularJS (Interview) · 35 MB · sem transcrição
+- [ ] `139` 2015-01-30 · The Rise of io.js (Interview) · 31 MB · sem transcrição
+- [ ] `138` 2015-01-23 · rkt, App Container Spec, CoreOS (Interview) · 36 MB · sem transcrição
+- [ ] `137` 2015-01-16 · Better GitHub Issues with HuBoard (Interview) · 32 MB · sem transcrição
+- [ ] `136` 2015-01-08 · Phusion Passenger (aka Ruby Raptor) (Interview) · 30 MB · sem transcrição
+- [ ] `135` 2014-12-20 · End of Year 2014 (Interview) · 36 MB · sem transcrição
+- [ ] `134` 2014-12-10 · Open Sourcing .NET Core (Interview) · 28 MB · sem transcrição
+- [ ] `133` 2014-12-03 · All things Perl (Interview) · 29 MB · sem transcrição
+- [ ] `132` 2014-11-28 · Buckets CMS on Node.js (Interview) · 29 MB · sem transcrição
+- [ ] `131` 2014-11-18 · The Road to Ember 2.0 (Interview) · 33 MB · sem transcrição
+- [ ] `130` 2014-11-11 · Inspeqtor and OSS Products (Interview) · 32 MB · sem transcrição
+- [ ] `129` 2014-11-11 · The PHP Language Specification (Interview) · 38 MB · sem transcrição
+- [ ] `128` 2014-08-28 · Lineman.js and JavaScript apps (Interview) · 37 MB · sem transcrição
+- [ ] `127` 2014-08-08 · Keep a CHANGELOG (Interview) · 40 MB · com transcrição
+- [ ] `126` 2014-07-16 · Xiki and Reimagining the Shell (Interview) · 44 MB · sem transcrição
+- [ ] `125` 2014-07-16 · Blogging for Hackers (Interview) · 44 MB · sem transcrição
+- [ ] `124` 2014-07-16 · Tedit, JS-Git, Jack (Interview) · 39 MB · sem transcrição
+- [ ] `123` 2014-05-29 · Gittip and Open Companies (Interview) · 45 MB · sem transcrição
+- [ ] `122` 2014-05-20 · Rails Girls Summer of Code and Travis Foundation (Interview) · 44 MB · sem transcrição
+- [ ] `121` 2014-05-08 · Google's Dart Programming Language (Interview) · 34 MB · sem transcrição
+- [ ] `120` 2014-05-02 · Ruby Tooling, chruby, ruby-install, Security (Interview) · 43 MB · sem transcrição
+- [ ] `119` 2014-04-25 · MEAN.js & Full-Stack JavaScript (Interview) · 29 MB · sem transcrição
+- [ ] `118` 2014-04-18 · The Sass Way and Open Publishing (Interview) · 44 MB · sem transcrição
+- [ ] `117` 2014-04-16 · Go, Martini, Gophercasts (Interview) · 43 MB · sem transcrição
+- [ ] `116` 2014-01-11 · Node Black Friday at Walmart (Interview) · 39 MB · sem transcrição
+- [ ] `115` 2013-12-20 · Flynn Updates (Interview) · 21 MB · sem transcrição
+- [ ] `114` 2013-12-11 · RethinkDB (Interview) · 26 MB · sem transcrição
+- [ ] `113` 2013-11-26 · Keep npm Running (Interview) · 28 MB · sem transcrição
+- [ ] `112` 2013-11-16 · ZURB Foundation 5 and Front-End Frameworks (Interview) · 32 MB · sem transcrição
+- [ ] `111` 2013-11-09 · Hoodie, noBackend, Offline-First (Interview) · 26 MB · sem transcrição
+- [ ] `110` 2013-10-30 · Capistrano and Burnout (Interview) · 30 MB · sem transcrição
+- [ ] `109` 2013-10-26 · Open Karma and Design Love for OSS (Interview) · 24 MB · sem transcrição
+- [ ] `108` 2013-10-16 · Exercism.io and Crowd-Sourced Code Reviews (Interview) · 27 MB · com transcrição
+- [ ] `107` 2013-10-09 · Balanced Payments and Open Sourcing Everything (Interview) · 23 MB · sem transcrição
+- [ ] `106` 2013-10-05 · Semantic UI (Interview) · 20 MB · sem transcrição
+- [ ] `105` 2013-09-26 · Ghost Blogging Platform (Interview) · 27 MB · sem transcrição
+- [ ] `104` 2013-09-20 · Kickstarting Espruino (Interview) · 24 MB · sem transcrição
+- [ ] `103` 2013-09-13 · GitLab and Open Source (Interview) · 31 MB · com transcrição
+- [ ] `102` 2013-09-06 · RVM and Ruby Version Managment (Interview) · 26 MB · sem transcrição
+- [ ] `101` 2013-08-22 · npm Origins and Node.js (Interview) · 30 MB · sem transcrição
+- [ ] `100` 2013-08-14 · Go Programming (Interview) · 65 MB · sem transcrição
+- [ ] `99` 2013-08-13 · Flynn, Tent, Open Source PaaS's (Interview) · 30 MB · sem transcrição
+- [ ] `98` 2013-08-06 · AFNetworking, Helios, iOS Development (Interview) · 25 MB · sem transcrição
+- [ ] `97` 2013-07-30 · API Wrappers and Ruby (Interview) · 25 MB · sem transcrição
+- [ ] `96` 2013-07-22 · Ruby off Rails (Interview) · 29 MB · sem transcrição
+- [ ] `95` 2013-07-03 · Civic Hacking and Code for America (Interview) · 32 MB · sem transcrição
+- [ ] `94` 2013-06-27 · Sass, libsass, Haml (Interview) · 33 MB · sem transcrição
+- [ ] `93` 2013-06-12 · Sass, Bourbon, Product Design (Interview) · 37 MB · sem transcrição
+- [ ] `92` 2013-06-07 · Sidekiq and Ruby (Interview) · 29 MB · sem transcrição
+- [ ] `91` 2013-05-29 · Discover Meteor.js (Interview) · 29 MB · sem transcrição
+- [ ] `90` 2013-05-22 · Pair Programming and Ruby (Interview) · 32 MB · sem transcrição
+- [ ] `89` 2013-05-17 · Docker and Linux Containers (Interview) · 37 MB · sem transcrição
+- [ ] `88` 2013-05-15 · Vagrant and HashiCorp (Interview) · 29 MB · sem transcrição
+- [ ] `87` 2013-05-09 · Sustaining Open Source and Building an Open Company (Interview) · 39 MB · sem transcrição
+- [ ] `86` 2013-05-03 · Discourse and Ruby (Interview) · 38 MB · sem transcrição
+- [ ] `85` 2013-04-22 · We're back and we're LIVE! (Interview) · 34 MB · sem transcrição
+- [ ] `84` 2012-08-08 · News Roundup (Interview) · 20 MB · sem transcrição
+- [ ] `83` 2012-07-17 · Cloud 9 IDE (Interview) · 17 MB · sem transcrição
+- [ ] `82` 2012-06-26 · Ruby Motion and MacRuby (Interview) · 21 MB · sem transcrição
+- [ ] `81` 2012-05-31 · Celluloid and Concurrency (Interview) · 19 MB · sem transcrição
+- [ ] `80` 2012-05-23 · Luvit and Lua Bindings for libuv (Interview) · 12 MB · sem transcrição
+- [ ] `79` 2012-04-13 · Adhearsion, Telephony, XMPP (Interview) · 20 MB · sem transcrição
+- [ ] `78` 2012-04-05 · CocoaPods and MacRuby (Interview) · 18 MB · sem transcrição
+- [ ] `77` 2012-03-30 · Solarized and Linux on the Desktop (Interview) · 31 MB · sem transcrição
+- [ ] `76` 2012-03-16 · .NET, NuGet, Open Source (Interview) · 17 MB · sem transcrição
+- [ ] `75` 2012-03-06 · Travis CI, Scaling Apps, Riak (Interview) · 20 MB · sem transcrição
+- [ ] `74` 2012-02-23 · The League of Moveable Type (Interview) · 26 MB · sem transcrição
+- [ ] `73` 2012-02-17 · tmux, dotfiles, and Text Mode (Interview) · 19 MB · sem transcrição
+- [ ] `72` 2012-02-09 · Vagrant and virtualized environments (Interview) · 13 MB · sem transcrição
+- [ ] `71` 2011-12-20 · Spine and Client-Side MVC (Interview) · 11 MB · sem transcrição
+- [ ] `70` 2011-12-07 · Foundation and Other Zurb Goodies (Interview) · 17 MB · sem transcrição
+- [ ] `69` 2011-11-03 · Spree and Ecommerce in Rails (Interview) · 23 MB · sem transcrição
+- [ ] `68` 2011-10-11 · Growl and Open Source in the App Store (Interview) · 22 MB · sem transcrição
+- [ ] `67` 2011-08-19 · HTML5 Boilerplate and JavaScript (Interview) · 28 MB · sem transcrição
+- [ ] `66` 2011-08-04 · RVM and BDSM (Interview) · 28 MB · sem transcrição
+- [ ] `65` 2011-07-26 · Code for America (Interview) · 29 MB · sem transcrição
+- [ ] `64` 2011-07-13 · Pow, Rails 3.1 Asset Pipeline, CoffeeScript and More (Interview) · 30 MB · sem transcrição
+- [ ] `63` 2011-06-21 · CDNJS (Interview) · 18 MB · sem transcrição
+- [ ] `62` 2011-06-02 · IronJS, F#, and .NET (Interview) · 16 MB · sem transcrição
+- [ ] `61` 2011-05-26 · Oh My Zsh (Interview) · 25 MB · sem transcrição
+- [ ] `60` 2011-05-20 · Fog, the Ruby Cloud Services Library (Interview) · 11 MB · sem transcrição
+- [ ] `59` 2011-05-11 · RubyGems and RubyGems.org (Interview) · 10 MB · sem transcrição
+- [ ] `58` 2011-05-03 · Twisted and Evented Programming in Python (Interview) · 17 MB · sem transcrição
+- [ ] `57` 2011-04-27 · Amplify.js, jQuery, CoffeeScript (Interview) · 22 MB · sem transcrição
+- [ ] `56` 2011-04-12 · Vim round table discussion (Interview) · 20 MB · sem transcrição
+- [ ] `55` 2011-04-06 · Goliath, Event Machine, SPDY (Interview) · 25 MB · sem transcrição
+- [ ] `54` 2011-03-30 · Erlang, CouchBase, merging with Membase (Interview) · 22 MB · sem transcrição
+- [ ] `53` 2011-03-22 · Formalize and News Roundup "Design Edition" (Interview) · 24 MB · sem transcrição
+- [ ] `52` 2011-03-16 · Serve, RadiantCMS, Design and Prototyping (Interview) · 30 MB · sem transcrição
+- [ ] `51` 2011-03-09 · MongoDB, NoSQL, Web Scale (Interview) · 17 MB · sem transcrição
+- [ ] `50` 2011-03-01 · Ruby, Rails, the Cloud (Interview) · 21 MB · sem transcrição
+- [ ] `49` 2011-02-22 · Git, Showoff, XBox Kinect (Interview) · 26 MB · sem transcrição
+- [ ] `48` 2011-02-08 · Jenkins and Continous Integration (Interview) · 19 MB · sem transcrição
+- [ ] `47` 2011-02-01 · Open Government and the Citizen Coder (Interview) · 16 MB · sem transcrição
+- [ ] `46` 2011-01-25 · YUI 3, Node.js, JSLint, Douglas Crockford Code Reviews (Interview) · 16 MB · sem transcrição
+- [ ] `45` 2011-01-17 · Redis In-Memory Data Store (Interview) · 20 MB · sem transcrição
+- [ ] `44` 2011-01-10 · Ruby 1.9, Nokogiri, Tender Lovemaking (Interview) · 17 MB · sem transcrição
+- [ ] `43` 2011-01-05 · Hackety Hack and _why (Interview) · 16 MB · sem transcrição
+- [ ] `42` 2010-12-09 · Rails 3.1 and SproutCore (Interview) · 28 MB · sem transcrição
+- [ ] `41` 2010-11-30 · Building Telephony Apps (Interview) · 22 MB · sem transcrição
+- [ ] `40` 2010-11-09 · Riak Revisited (Interview) · 18 MB · sem transcrição
+- [ ] `39` 2010-10-26 · Scripty2, Zepto.js, Vapor.js (Interview) · 25 MB · sem transcrição
+- [ ] `38` 2010-10-12 · DevOps and Chef (Interview) · 18 MB · sem transcrição
+- [ ] `37` 2010-10-05 · PubSubHubBub and the Real-Time Web (Interview) · 15 MB · sem transcrição
+- [ ] `36` 2010-09-23 · Django Dash, Python, Ruby (Interview) · 13 MB · sem transcrição
+- [ ] `35` 2010-09-14 · Homebrew and OSX Package Management (Interview) · 16 MB · sem transcrição
+- [ ] `34` 2010-09-08 · Mongrel2 and high performance web sites (Interview) · 19 MB · sem transcrição
+- [ ] `33` 2010-08-31 · Node Knockout (Interview) · 12 MB · sem transcrição
+- [ ] `32` 2010-08-19 · 960.gs and CSS Grid Frameworks (Interview) · 17 MB · sem transcrição
+- [ ] `31` 2010-08-09 · The WebSocket protocol (Interview) · 14 MB · sem transcrição
+- [ ] `30` 2010-07-27 · Sencha Touch (Interview) · 12 MB · sem transcrição
+- [ ] `29` 2010-07-23 · CoffeeScript and JavaScript (Interview) · 19 MB · sem transcrição
+- [ ] `28` 2010-06-25 · Mobile Web Development and jQuery (Interview) · 12 MB · sem transcrição
+- [ ] `27` 2010-06-17 · Padrino Ruby Web Framework (Interview) · 16 MB · sem transcrição
+- [ ] `26` 2010-06-08 · JSON and JavaScript (Interview) · 8 MB · sem transcrição
+- [ ] `25` 2010-05-25 · RaphaëlJS and Running an Open Source Project (Interview) · 16 MB · sem transcrição
+- [ ] `24` 2010-05-18 · Tornado, Hip-hop, Three20 (Interview) · 19 MB · sem transcrição
+- [ ] `23` 2010-05-11 · The Ruby Racer (Interview) · 11 MB · sem transcrição
+- [ ] `22` 2010-04-20 · Sammy.js and Semantic Versioning (Interview) · 22 MB · sem transcrição
+- [ ] `21` 2010-04-20 · Tweets from Chirp, Twitter's Developer Conference (Interview) · 10 MB · sem transcrição
+- [ ] `20` 2010-04-06 · Node.js and Server-Side JavaScript (Interview) · 21 MB · sem transcrição
+- [ ] `19` 2010-03-30 · Ruby, TextMate, Red Dirt Ruby Conf (Interview) · 12 MB · sem transcrição
+- [ ] `18` 2010-03-18 · NoSQL Smackdown! (Interview) · 23 MB · sem transcrição
+- [ ] `17` 2010-03-11 · Open Source Publishing (Interview) · 24 MB · sem transcrição
+- [ ] `16` 2010-03-08 · Ajax.org frameworks (Interview) · 21 MB · sem transcrição
+- [ ] `15` 2010-02-27 · OAuth, Hurl.it, Baconfile (Interview) · 23 MB · sem transcrição
+- [ ] `14` 2010-02-18 · Riak, the New Erlang-based NoSQL Store (Interview) · 31 MB · sem transcrição
+- [ ] `13` 2010-02-10 · Civic hacking (Interview) · 30 MB · sem transcrição
+- [ ] `12` 2010-02-03 · Gordon is such a Showoff (Interview) · 19 MB · sem transcrição
+- [ ] `11` 2010-01-29 · Ordered List, RailsTips.org, and MongoMapper (Interview) · 17 MB · sem transcrição
+- [ ] `10` 2010-01-25 · All things GitHub (Interview) · 38 MB · sem transcrição
+- [ ] `9` 2010-01-19 · Fix-me, Configliere, more Node.js (Interview) · 11 MB · sem transcrição
+- [ ] `8` 2010-01-14 · Appcelerator's Titanium and Titanium Mobile (Interview) · 26 MB · sem transcrição
+- [ ] `7` 2009-12-17 · 10gen and MongoDB (Interview) · 20 MB · sem transcrição
+- [ ] `6` 2009-12-15 · The Weekly News (Interview) · 23 MB · sem transcrição
+- [ ] `5` 2009-12-06 · Document Cloud and Underscore.js (Interview) · 18 MB · sem transcrição
+- [ ] `4` 2009-12-01 · Chrome OS, Thor and ROaR (Interview) · 15 MB · sem transcrição
+- [ ] `3` 2009-11-27 · The Go Programming Language from Google (Interview) · 11 MB · sem transcrição
+- [ ] `2` 2009-11-25 · The original Changelog Weekly (Interview) · 11 MB · sem transcrição
+- [ ] `1` 2009-11-19 · Haml, Sass, Compass (Interview) · 29 MB · sem transcrição

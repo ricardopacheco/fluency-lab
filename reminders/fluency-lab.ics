@@ -1,0 +1,98 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//fluency-lab//lembretes//PT
+CALSCALE:GREGORIAN
+BEGIN:VTIMEZONE
+TZID:America/Sao_Paulo
+BEGIN:STANDARD
+DTSTART:19700101T000000
+TZOFFSETFROM:-0300
+TZOFFSETTO:-0300
+TZNAME:-03
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:844bcd2236b69189@fluency-lab
+DTSTAMP:20261025T045626Z
+DTSTART;TZID=America/Sao_Paulo:20261031T100000
+DURATION:PT75M
+SUMMARY:Fluency Lab: mês 0 (monólogos + EF SET)
+DESCRIPTION:Gravar os 3 temas fixos. 1) Tell me about yourself and your wor
+ k. 2) Describe a normal day in your life\, from morning to night. 3) Tell 
+ me about a project or problem you worked on recently: what happened\, and 
+ what did you learn? 1 min para planejar\, sem escrever e sem consultar nad
+ a\; 2 min de fala sem parar nem recomeçar\; um arquivo por tema\, com a d
+ ata no nome (ex.: 2026-10-25-tema1.m4a). Depois fazer o EF SET de 2 habili
+ dades: https://efset.org/ef-set-50 e anotar o resultado.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Fluency Lab: mês 0 (monólogos + EF SET)
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:7901fbefe65b36d9@fluency-lab
+DTSTAMP:20261025T045626Z
+DTSTART;TZID=America/Sao_Paulo:20261205T100000
+DURATION:PT20M
+SUMMARY:Fluency Lab: medição mensal (monólogos)
+DESCRIPTION:Os 3 temas fixos e mais 1 tema novo. 1) Tell me about yourself 
+ and your work. 2) Describe a normal day in your life\, from morning to nig
+ ht. 3) Tell me about a project or problem you worked on recently: what hap
+ pened\, and what did you learn? 1 min para planejar\, sem escrever e sem c
+ onsultar nada\; 2 min de fala sem parar nem recomeçar\; um arquivo por te
+ ma\, com a data no nome (ex.: 2026-10-25-tema1.m4a).
+RRULE:FREQ=MONTHLY;BYDAY=1SA
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Fluency Lab: medição mensal (monólogos)
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:8d6ab87d0aa80cad@fluency-lab
+DTSTAMP:20261025T045626Z
+DTSTART;TZID=America/Sao_Paulo:20270130T100000
+DURATION:PT60M
+SUMMARY:Fluency Lab: EF SET liberado (90 dias)
+DESCRIPTION:EF SET de 2 habilidades: https://efset.org/ef-set-50 (limite da
+  EF: 1 teste a cada 90 dias). Se o último teste foi em outra data\, mova 
+ a série para 90 dias depois dele.
+RRULE:FREQ=WEEKLY;INTERVAL=13
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Fluency Lab: EF SET liberado (90 dias)
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:5e93ef0d3e0a00b2@fluency-lab
+DTSTAMP:20261025T045626Z
+DTSTART;TZID=America/Sao_Paulo:20261026T190000
+DURATION:PT30M
+SUMMARY:Fluency Lab: prática do dia
+DESCRIPTION:Fase 0 (docs/02): drills com 10 frases do Mairo\, shadowing com
+  transcrição\, 4/3/2 gravando\, ditado de 1 min.
+RRULE:FREQ=DAILY
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Fluency Lab: prática do dia
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:0ae9a8287d30480f@fluency-lab
+DTSTAMP:20261025T045626Z
+DTSTART;TZID=America/Sao_Paulo:20261101T200000
+DURATION:PT10M
+SUMMARY:Fluency Lab: gravador
+DESCRIPTION:Copiar as gravações da semana e carregar a bateria do gravado
+ r.
+RRULE:FREQ=WEEKLY;BYDAY=SU
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Fluency Lab: gravador
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+END:VCALENDAR
