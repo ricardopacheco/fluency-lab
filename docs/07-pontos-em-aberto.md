@@ -49,3 +49,4 @@
 | 45 | Frase do Tatoeba com português problemático | **Decidido:** entra na lista de exclusão (`cue_pt_exclude` em `handwritten.json`, com o motivo), e o lugar vai para a próxima frase real |
 | 46 | Fontes novas | **Decidido:** Signals and Threads, Short Wave, Elixir Wizards e The Joy of Why ([candidatos](../pipeline/candidates-2026-10-25.md)). Falta o adaptador de transcrição de cada uma. |
 | 47 | Moldes das perguntas pessoais: listas fechadas e regras fixas antes de comparar | **Em discussão** (proposta do Fable em `content/packs/week-01/verification-1.md`; resumo em [10](10-andamento.md)) |
+| 48 | Dicas de ouro durante a conversa | **Ideia registrada:** o LLM local decide quando e qual dica mostrar, sempre com áudio de nativo. As salvaguardas propostas pelo Claude estão **a decidir** ([03](03-requisitos-do-app.md#conversa)). |

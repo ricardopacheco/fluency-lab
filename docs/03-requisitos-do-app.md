@@ -135,6 +135,22 @@ Os serviços online que você testou "entendiam" mesmo quando você falava errad
 - A IA só interrompe como uma pessoa real faria: para pedir que você repita ou para esclarecer algo.
 - No fim, um relatório. Você decide se repete ou segue para a próxima.
 - O espaço da conversa na rotina cresce à medida que os padrões básicos atingem domínio.
+- **Dicas de ouro (ideia do usuário):** durante a conversa, o LLM local pode acrescentar uma dica curta sobre a fala do dia a dia. Quando e qual dica mostrar fica a critério do LLM, sem regra fixa. Os exemplos sempre vêm com áudio de falante nativo para ouvir. Exemplo do usuário:
+
+  > **Dica de Ouro para Conversação**
+  > No inglês falado no dia a dia, quando a palavra seguinte começa com uma consoante, o som do 'd quase desaparece, virando apenas uma mini pausa na fala.
+  > - Em "I'd go", você quase não ouve o "d", soa quase como um "Ai-go" bem rápido.
+  > - Em "I'd eaten", como a próxima palavra começa com vogal, o "d" se junta a ela: "Ai-díten".
+
+  Notas do Claude sobre o exemplo:
+  - A explicação está correta: antes de consoante, o *d* não "explode"; a língua encosta e segura por um instante, e é essa mini pausa que separa *I'd go* de *I go*.
+  - O exemplo mostra os dois sentidos de *'d*: *would* em *I'd go* e *had* em *I'd eaten*.
+  - No inglês americano, o *t* de *eaten* costuma virar uma parada na garganta ("Ai-dí'n"). "Ai-díten" funciona como aproximação.
+
+  **Salvaguardas propostas pelo Claude (a decidir):**
+  - A dica aparece num cartão ao lado da conversa, sem interromper; a conversa só para para pedir repetição.
+  - Dica escrita pelo LLM local aparece marcada como provisória e entra na revisão diária do Claude. As dicas aprovadas formam uma biblioteca revisada, que o LLM passa a usar no lugar de escrever de novo: o LLM escolhe quando e qual, e o texto já está revisado. Se uma dica estava errada, o app avisa e mostra a correção.
+  - Áudio de nativo: primeiro um trecho real do material local, um "YouGlish local". O TED já traz o tempo de cada fala; nas outras fontes, os tempos saem da transcrição local. Se não houver trecho, usa a voz do Kokoro, marcada como voz sintética.
 - **Modos:**
   - **Entrevista:** triagem com recrutador, perguntas comportamentais (STAR) e técnicas.
   - **Roleplay:** restaurante, médico, aeroporto, reunião, daily, small talk.

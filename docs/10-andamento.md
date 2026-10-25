@@ -51,7 +51,8 @@ Ao retomar, comece por aqui. Ao encerrar uma sessão, atualize este arquivo. As 
 5. **Lembretes extras** para o usuário decidir (ele pediu sugestões):
    - revisão diária e auditoria semanal (preparar o pacote para o Claude);
    - backup atrasado ou com falha.
-6. **Pendentes antigos:** mínimo de material por tema (item 30), importador (item 2), dicionário híbrido, nível CEFR nos itens do conjunto de referência (item 25).
+6. **Dicas de ouro na conversa** (item 48): decidir as salvaguardas propostas em [03](03-requisitos-do-app.md#conversa). São três: cartão ao lado da conversa, biblioteca de dicas revisadas e áudio real do material local (um "YouGlish local") antes da voz sintética.
+7. **Pendentes antigos:** mínimo de material por tema (item 30), importador (item 2), dicionário híbrido, nível CEFR nos itens do conjunto de referência (item 25).
 
 ## Para a discussão dos moldes (item 47)
 
