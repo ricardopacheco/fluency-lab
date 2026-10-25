@@ -6,7 +6,7 @@ Gerado por `scripts/render.py`. Não edite à mão.
 - Grave um arquivo por frase, com o ID como nome (ex.: `GS-001.wav`).
 - O objetivo é ver se a transcrição mantém o erro ou o "corrige" sem avisar.
 
-Total: 85 frases.
+Total: 119 frases.
 
 - [ ] **GS-001**: He work from home on Fridays.
 - [ ] **GS-002**: He works from home on Fridays.
@@ -20,6 +20,8 @@ Total: 85 frases.
 - [ ] **GS-012**: I agree with you.
 - [ ] **GS-016**: People is very friendly here.
 - [ ] **GS-017**: People are very friendly here.
+- [ ] **GS-018**: Everybody are waiting for you.
+- [ ] **GS-019**: Everybody is waiting for you.
 - [ ] **GS-020**: My sister live in Canada.
 - [ ] **GS-021**: My sister lives in Canada.
 - [ ] **GS-024**: I didn't went to the meeting.
@@ -40,16 +42,28 @@ Total: 85 frases.
 - [ ] **GS-043**: Where did you go last weekend?
 - [ ] **GS-044**: I work here since 2020.
 - [ ] **GS-045**: I've worked here since 2020.
+- [ ] **GS-046**: I know him for ten years.
+- [ ] **GS-047**: I've known him for ten years.
+- [ ] **GS-054**: I'm living in São Paulo since 2015.
+- [ ] **GS-055**: I've lived in São Paulo since 2015.
+- [ ] **GS-061**: This is the first time I visit this city.
+- [ ] **GS-062**: This is the first time I've visited this city.
+- [ ] **GS-064**: I'll call you when I will arrive.
+- [ ] **GS-065**: I'll call you when I arrive.
 - [ ] **GS-066**: I will to call the client tomorrow.
 - [ ] **GS-067**: I'll call the client tomorrow.
 - [ ] **GS-070**: Next week I going to start a new project.
 - [ ] **GS-071**: Next week I'm going to start a new project.
+- [ ] **GS-072**: If it will rain, we'll stay home.
+- [ ] **GS-073**: If it rains, we'll stay home.
 - [ ] **GS-074**: We have a meeting in Monday.
 - [ ] **GS-075**: We have a meeting on Monday.
 - [ ] **GS-076**: I was born in March 3rd.
 - [ ] **GS-077**: I was born on March 3rd.
 - [ ] **GS-078**: I'll see you in 3 p.m.
 - [ ] **GS-079**: I'll see you at 3 p.m.
+- [ ] **GS-080**: I arrived to the office at nine.
+- [ ] **GS-081**: I arrived at the office at nine.
 - [ ] **GS-082**: I go to home after work.
 - [ ] **GS-083**: I go home after work.
 - [ ] **GS-084**: It depends of the client.
@@ -58,6 +72,7 @@ Total: 85 frases.
 - [ ] **GS-091**: I'm very interested in AI.
 - [ ] **GS-092**: I need to wait the bus.
 - [ ] **GS-093**: I need to wait for the bus.
+- [ ] **GS-096**: I'm going to the beach in the weekend.
 - [ ] **GS-114**: I'm used to work late.
 - [ ] **GS-115**: I'm used to working late.
 - [ ] **GS-117**: Let me to explain.
@@ -86,10 +101,29 @@ Total: 85 frases.
 - [ ] **GS-166**: He is an honest person.
 - [ ] **GS-168**: When I was child, I played soccer every day.
 - [ ] **GS-169**: When I was a child, I played soccer every day.
+- [ ] **GS-170**: I have many informations about the project.
+- [ ] **GS-171**: I have a lot of information about the project.
 - [ ] **GS-172**: He gave me some good advices.
 - [ ] **GS-173**: He gave me some good advice.
 - [ ] **GS-174**: I have two childrens.
 - [ ] **GS-175**: I have two children.
+- [ ] **GS-176**: I need an information.
 - [ ] **GS-177**: We need more evidences.
+- [ ] **GS-246**: If I would have more time, I would learn Rust.
+- [ ] **GS-247**: If I had more time, I would learn Rust.
+- [ ] **GS-248**: If I would have known, I would have told you.
+- [ ] **GS-249**: If I had known, I would have told you.
 - [ ] **GS-254**: I used to working at night.
 - [ ] **GS-255**: I used to work at night.
+- [ ] **GS-257**: Yes, I saw.
+- [ ] **GS-258**: Yes, I saw it.
+- [ ] **GS-277**: I went to the store for buy milk.
+- [ ] **GS-278**: I went to the store to buy milk.
+- [ ] **GS-293**: Who you called yesterday?
+- [ ] **GS-294**: Who did you call yesterday?
+- [ ] **GS-299**: How much time you need?
+- [ ] **GS-300**: How much time do you need?
+- [ ] **GS-305**: Do you know what time does the meeting start?
+- [ ] **GS-306**: Do you know what time the meeting starts?
+- [ ] **GS-312**: What is the next steps?
+- [ ] **GS-313**: What are the next steps?

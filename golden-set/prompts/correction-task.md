@@ -31,7 +31,7 @@ For each input, decide whether the sentence has errors and, if it does, correct 
 - `verb_pattern`: Wrong complement pattern: -ing vs to-infinitive, object + infinitive, indirect object order (e.g. 'I want that you go', 'enjoy to work', 'explained me the problem').
 - `subject`: Missing subject, usually 'it' (e.g. 'Is raining').
 - `there_be`: 'have' used for existence instead of 'there is/are' (e.g. 'Have many people here').
-- `be_have`: 'have' used where English uses 'be': age, hunger, cold (e.g. 'I have 30 years').
+- `be_have`: be/have confusion from Portuguese 'ter' and 'estar com': age, hunger, cold, pain (e.g. 'I have 30 years', 'I'm with a headache').
 - `preposition`: Wrong, missing or extra preposition (e.g. 'depends of', 'in Monday', 'go to home').
 - `article`: Wrong, missing or extra article (e.g. 'I'm developer', 'The life is short').
 - `noun_number`: Plural or countability error (e.g. 'informations', 'advices', 'childrens').

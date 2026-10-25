@@ -38,6 +38,11 @@ def score(items, predictions):
             stats["missing"] += 1
             cases["missing"].append((item, None))
             continue
+        if item.get("disputed"):
+            # As fontes discordam: a resposta é registrada, mas não pontuada.
+            stats["disputed"] += 1
+            cases["disputed"].append((item, pred))
+            continue
         stats["scored"] += 1
         gold_error = bool(item.get("errors"))
         pred_error = bool(pred.get("has_error"))
@@ -78,7 +83,8 @@ def score(items, predictions):
                 stats["tn"] += 1
             success = not pred_error and fixed
 
-        for key in (item["theme"], f"level:{item.get('level', 'core')}"):
+        keys = [item["theme"], f"level:{item.get('level', 'core')}"] + [f"tag:{t}" for t in item.get("tags", [])]
+        for key in keys:
             per_theme[key]["total"] += 1
             per_theme[key]["ok"] += success
 
@@ -90,7 +96,7 @@ def summary(stats):
     recall = ratio(stats["tp"], stats["tp"] + stats["fn"])
     unsafe = stats["fp"] + (stats["tp"] - stats["good_fix"])
     return [
-        ("Itens pontuados", f"{stats['scored']} (faltando: {stats['missing']})"),
+        ("Itens pontuados", f"{stats['scored']} (faltando: {stats['missing']}, disputados fora: {stats['disputed']})"),
         ("Precisão (detecção)", f"{precision:.1%}"),
         ("Cobertura (detecção)", f"{recall:.1%}"),
         ("F0.5 (detecção)", f"{f_beta(precision, recall):.3f}"),
@@ -117,6 +123,7 @@ def render_report(source, stats, per_type, per_theme, cases):
         "wrong_fix": "Erro detectado, mas corrigido para algo fora do gabarito",
         "missed": "Erros não detectados",
         "missing": "Sem resposta",
+        "disputed": "Itens disputados (fora da pontuação; as fontes discordam)",
     }
     for key, title in titles.items():
         if not cases[key]:

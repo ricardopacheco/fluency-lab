@@ -12,3 +12,5 @@
 | 8 | Modelos finais de transcrição e LLM | Decidir depois do benchmark com a sua voz |
 | 9 | Domingo leve com auditoria semanal | Proposto |
 | 10 | Nome do projeto | Provisório: Fluency Lab |
+| 11 | Habilidade de fazer perguntas em inglês: em que fase entra e com quais formatos | Ideia do usuário, prioridade alta ([03](03-requisitos-do-app.md#perguntas-em-inglês-ideia-do-usuário-prioridade-alta-fase-a-definir)) |
+| 12 | IA local via Ollama: escolha, calibração e otimização de modelos | O usuário pode trocar e ajustar modelos; tudo é medido com o conjunto de referência |

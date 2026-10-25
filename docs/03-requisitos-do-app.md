@@ -68,6 +68,30 @@ A velocidade é ajustável: 0,8× ou 1,0×.
 - Também processa as gravações do Poco e do gravador digital que chegam pela pasta de entrada.
 - Lembrete do monólogo do dia no celular.
 
+## Perguntas em inglês *(ideia do usuário, prioridade alta, fase a definir)*
+
+**Por que importa:**
+- Em português, uma pergunta muitas vezes é só entonação: "Você trabalha aqui?".
+- Em inglês ela exige:
+  - inversão e do/does/did: *Do you work here?*;
+  - a ordem certa da palavra interrogativa;
+  - ordem de afirmação nas perguntas indiretas: *Do you know where the room is?*;
+  - distinguir pergunta sobre o sujeito de pergunta sobre o objeto: *Who called you?* vs *Who did you call?*;
+  - preposição no fim: *Who did you talk to?*.
+- Em entrevista, você também precisa **fazer** perguntas: *Do you have any questions for us?*
+
+**Formatos propostos (a analisar):**
+
+| Formato | Como funciona |
+|---|---|
+| Pergunta reversa | O app dá a resposta e você cria a pergunta: *"I've lived here since 2015."* → *How long have you lived here?* |
+| Pergunta por pista | O app indica o que perguntar: *(duração, trabalho atual)* → *How long have you been working there?* |
+| Transformação | Uma afirmação vira pergunta de sim/não, pergunta com *wh-*, pergunta indireta e *tag question* |
+| Inversão de papéis | Na conversa, você entrevista a IA, incluindo a parte das perguntas para a empresa no fim da entrevista |
+| Esclarecimento | *Could you repeat that? What do you mean by…? Sorry, did you say X or Y?* |
+
+O conjunto de referência v0.2 deve ganhar itens só de perguntas.
+
 ## Idioma e sotaque
 
 - Interface só em inglês. Cada mensagem e cada explicação tem um botão **"PT"**, com tradução feita pelo LLM local. O uso desse botão vira métrica.

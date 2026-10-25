@@ -20,6 +20,7 @@ _CONTRACTIONS = [
     (r"'re\b", " are"),
     (r"'ve\b", " have"),
     (r"'ll\b", " will"),
+    (r"'s been\b", " has been"),
     (r"\b(it|that|there|what|where|here|how)'s\b", r"\1 is"),
 ]
 

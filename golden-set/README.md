@@ -1,6 +1,6 @@
-# Conjunto de referência (golden set) · v0.1
+# Conjunto de referência (golden set) · v0.2
 
-São **256 frases faladas** com gabarito: **116 com erro** e **140 corretas**. Servem para medir quem corrige o seu inglês antes de confiar nele: a IA local, a transcrição e o próprio Claude. O motivo está em [docs/04](../docs/04-revisao-e-confianca.md).
+São **313 frases faladas** com gabarito: **143 com erro** e **170 corretas**. Servem para medir quem corrige o seu inglês antes de confiar nele: a IA local, a transcrição e o próprio Claude. O motivo está em [docs/04](../docs/04-revisao-e-confianca.md).
 
 ## Para que serve
 
@@ -17,6 +17,8 @@ São **256 frases faladas** com gabarito: **116 com erro** e **140 corretas**. S
   - construções aceitas nas duas variedades: *help me to fix*, *Who did you talk to?*, singular *they*.
 - **Contexto e intenção.** Falsos cognatos e tempos verbais dependem do que você quis dizer. Por isso alguns itens trazem `context` (a situação) e `intended_pt` (o que você quis dizer em português).
 - **Erros típicos de brasileiro** como foco (ver [docs/02](../docs/02-plano-de-estudos.md#erros-típicos-de-brasileiro-alvos-permanentes)).
+- **Perguntas** têm um tema próprio (`questions`) e uma etiqueta (`question`) que acompanha a habilidade de perguntar em todos os temas.
+- **Itens disputados.** Quando fontes de referência discordam, o item continua no conjunto com `disputed`, nota e fontes, mas fica fora da pontuação principal.
 
 ## Política de rótulos
 
@@ -32,7 +34,7 @@ São **256 frases faladas** com gabarito: **116 com erro** e **140 corretas**. S
 | `items.jsonl` | Gabarito, uma frase por linha | **Sim** (fonte da verdade) |
 | `taxonomy.json` | Tipos de erro, temas, níveis e variedades | **Sim** |
 | `REVIEW.md` | Tabela para revisão humana | Não (gerado) |
-| `RECORDING.md` | Roteiro de gravação (85 frases) | Não (gerado) |
+| `RECORDING.md` | Roteiro de gravação (119 frases) | Não (gerado) |
 | `inputs.jsonl` | Entradas sem gabarito, em ordem embaralhada | Não (gerado) |
 | `inputs-batch-a.jsonl`, `inputs-batch-b.jsonl` | Entradas em dois lotes, sem os dois membros de um par no mesmo lote | Não (gerado) |
 | `prompts/correction-task.md` | Instruções da tarefa para os modelos | Não (gerado) |
@@ -62,6 +64,9 @@ São **256 frases faladas** com gabarito: **116 com erro** e **140 corretas**. S
 | `context` | não | Situação, em inglês |
 | `intended_pt` | não | O que você quis dizer, em português |
 | `level` | não | `core` (padrão) ou `advanced` |
+| `tags` | não | Etiquetas que atravessam os temas, hoje só `question` |
+| `disputed` | não | `true` quando as fontes discordam. Exige `notes` e `sources`. O item fica fora da pontuação principal. |
+| `sources` | não | URLs que sustentam o rótulo |
 | `pair` | não | ID da versão com erro ou da versão correta |
 | `stt_risk` | não | `true` quando o erro é sutil no som (-s, -ed, artigos, auxiliares) e a transcrição tende a "corrigir" |
 | `variety` | não | `both` (padrão), `us` ou `uk` |
@@ -112,9 +117,9 @@ docker run --rm -v "$PWD":/w -w /w python:3.13-slim python scripts/validate.py
 | Spans inventados | Trechos citados pelo modelo que não existem na frase |
 | Transcrição | Erro mantido (transcrição literal), erro "corrigido" (transcreveu a versão certa) e WER (taxa de erro por palavra) |
 
-## Limites conhecidos (v0.1)
+## Limites conhecidos (v0.2)
 
-- **Rótulos de uma única fonte.** O gabarito foi escrito pelo Claude. Por isso a primeira avaliação é cega e as divergências são julgadas uma a uma (ver `results/`).
+- **Sem revisão de um falante nativo.** O gabarito foi escrito pelo Claude, auditado pelo Fable 5.1 e checado contra fontes nos pontos de uso. Os modelos podem compartilhar pontos cegos (ver [results/ADJUDICATION-v0.2.md](results/ADJUDICATION-v0.2.md)).
 - **Poucos itens em alguns tipos de erro:** `subject` e `there_be` têm 2 cada.
 - **`accepted` pode não listar todas as formas corretas.** Uma "correção fora do gabarito" pode ser válida. Nesse caso, ela é revisada no julgamento das divergências e `accepted` é ampliado.
 - **Pronúncia não entra aqui.** Ela terá outro teste, com áudio.
@@ -127,4 +132,5 @@ docker run --rm -v "$PWD":/w -w /w python:3.13-slim python scripts/validate.py
 
 ## Changelog
 
+- **0.2** (2026-10-24): 313 itens. Entram o tema `questions`, a etiqueta `question`, os itens disputados e as fontes. `accepted` foi ampliado, contextos que desfazem ambiguidades foram adicionados e o normalizador agora trata *'s been*. Detalhes em [results/ADJUDICATION-v0.2.md](results/ADJUDICATION-v0.2.md).
 - **0.1** (2026-10-24): 256 itens, 18 tipos de erro e 19 temas.

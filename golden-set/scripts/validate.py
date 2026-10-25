@@ -10,7 +10,7 @@ from collections import Counter
 from gs_common import apply_correction, find_span, load_items, load_taxonomy, normalize
 
 REQUIRED = {"id", "text", "theme", "accepted"}
-OPTIONAL = {"context", "intended_pt", "level", "errors", "pair", "stt_risk", "variety", "notes"}
+OPTIONAL = {"context", "intended_pt", "level", "tags", "errors", "pair", "stt_risk", "variety", "notes", "disputed", "sources"}
 ERROR_KEYS = {"type", "span", "corrections", "rule"}
 
 
@@ -33,6 +33,14 @@ def check_item(item, taxonomy, problems, warnings):
         problem(f"nível desconhecido: {item.get('level')}")
     if item.get("variety", "both") not in taxonomy["varieties"]:
         problem(f"variedade desconhecida: {item.get('variety')}")
+    for tag in item.get("tags", []):
+        if tag not in taxonomy["tags"]:
+            problem(f"etiqueta desconhecida: {tag}")
+    if item.get("disputed") and not (item.get("notes") and item.get("sources")):
+        problem("item disputado precisa de notes e sources explicando a divergência")
+    for source in item.get("sources", []):
+        if not str(source).startswith("http"):
+            problem(f"fonte não é uma URL: {source!r}")
 
     text = item.get("text", "")
     accepted = {normalize(a) for a in item.get("accepted") or []}
@@ -82,6 +90,7 @@ def print_stats(items):
     levels = Counter(i.get("level", "core") for i in items)
     print(f"Itens: {len(items)} (com erro: {len(with_errors)}, corretos: {len(items) - len(with_errors)})")
     print(f"Níveis: {dict(levels)}")
+    print(f"Disputados (fora da pontuação principal): {sum(1 for i in items if i.get('disputed'))}")
     print(f"Para gravar (stt_risk): {sum(1 for i in items if i.get('stt_risk'))}")
     print("Erros por tipo:")
     for name, count in types.most_common():

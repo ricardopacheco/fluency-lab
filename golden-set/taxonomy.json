@@ -1,5 +1,5 @@
 {
-  "version": "0.1",
+  "version": "0.2",
   "error_types": {
     "verb_tense": "Wrong tense for the meaning (e.g. 'I work here since 2020', 'Yesterday I go').",
     "verb_form": "Wrong verb form after an auxiliary or modal, or wrong morphology (e.g. 'didn't went', 'can speaks', 'must to', 'I am agree', 'losed').",
@@ -8,7 +8,7 @@
     "verb_pattern": "Wrong complement pattern: -ing vs to-infinitive, object + infinitive, indirect object order (e.g. 'I want that you go', 'enjoy to work', 'explained me the problem').",
     "subject": "Missing subject, usually 'it' (e.g. 'Is raining').",
     "there_be": "'have' used for existence instead of 'there is/are' (e.g. 'Have many people here').",
-    "be_have": "'have' used where English uses 'be': age, hunger, cold (e.g. 'I have 30 years').",
+    "be_have": "be/have confusion from Portuguese 'ter' and 'estar com': age, hunger, cold, pain (e.g. 'I have 30 years', 'I'm with a headache').",
     "preposition": "Wrong, missing or extra preposition (e.g. 'depends of', 'in Monday', 'go to home').",
     "article": "Wrong, missing or extra article (e.g. 'I'm developer', 'The life is short').",
     "noun_number": "Plural or countability error (e.g. 'informations', 'advices', 'childrens').",
@@ -39,7 +39,11 @@
     "word_choice": "Collocations and word choice",
     "negation": "Negatives and agreement with negatives",
     "natural_speech": "Correct informal speech that models tend to over-correct",
-    "advanced_structures": "Conditionals, wish, passive, used to"
+    "advanced_structures": "Conditionals, wish, passive, used to",
+    "questions": "Asking questions: inversion, do-support, subject vs object questions, indirect and tag questions"
+  },
+  "tags": {
+    "question": "The sentence is a question; used to track question-asking across themes"
   },
   "levels": ["core", "advanced"],
   "varieties": ["both", "us", "uk"]

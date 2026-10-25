@@ -82,6 +82,8 @@ def render_review(items, taxonomy):
                 context.append(f"Variedade: {item['variety'].upper()}")
             if item.get("level") == "advanced":
                 context.append("Avançado")
+            if item.get("disputed"):
+                context.append("⚖️ Disputado (fora da pontuação)")
             if item.get("errors"):
                 fixes = "<br>".join(f"`{e['type']}`: {e['span']} → {' / '.join(e['corrections'])}" for e in item["errors"])
                 notes = [e["rule"] for e in item["errors"]]
@@ -89,6 +91,8 @@ def render_review(items, taxonomy):
                 fixes, notes = "✅ correta", []
             if item.get("notes"):
                 notes.append(f"Nota: {item['notes']}")
+            if item.get("sources"):
+                notes.append("Fontes: " + ", ".join(f"[{n}]({url})" for n, url in enumerate(item["sources"], 1)))
             row = [item["id"], item["text"], " · ".join(filter(None, context)), fixes, "<br>".join(notes)]
             lines.append("| " + " | ".join(cell(v) for v in row) + " |")
         lines.append("")
