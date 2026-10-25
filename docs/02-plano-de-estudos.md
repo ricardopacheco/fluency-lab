@@ -81,14 +81,14 @@ Tudo isso é gravado e ouvido no próprio celular. Nada sai da rede.
 - Medir, nessas gravações:
   - palavras por minuto;
   - tamanho médio dos trechos falados sem pausa;
-  - pausas no meio da frase, que são o que mais separa o B1 do B2;
+  - pausas no meio da frase. Segundo Tavakoli, Nakatsuhara e Hunter (2020), a velocidade de fala separa melhor os níveis entre A2 e B2; as pausas separam sobretudo o A2 dos demais;
   - acerto nas formas-alvo;
   - porcentagem de frases entendidas de primeira.
 - Fora dos monólogos, medir também:
   - acerto no HVPT com vozes que você ainda não treinou;
   - erro no ditado de um áudio novo.
 
-**A cada 2 ou 3 meses:** fazer o EF SET, que é gratuito.
+**A cada 2 ou 3 meses:** fazer o EF SET de 2 habilidades (leitura e escuta), que é gratuito. A [versão de 4 habilidades](https://efset.org/4-skill) também é grátis e avalia a fala, mas por IA nos servidores da EF, ou seja, sua voz sairia de casa. Decisão pendente em [07](07-pontos-em-aberto.md).
 
 ## Erros típicos de brasileiro (alvos permanentes)
 
@@ -120,5 +120,5 @@ Tudo isso é gravado e ouvido no próprio celular. Nada sai da rede.
 ## Referências principais
 
 - Nation & Yamamoto, *four strands*; Thai & Boers 2016 e Tran & Saito 2021 (4/3/2); DeKeyser 1997.
-- Li 2010 (meta-análise sobre correção); Xu & Zeng 2023 (correção imediata vs atrasada); Lyster & Saito 2010 (dar pistas para o aluno se corrigir funciona melhor do que só mostrar a forma certa).
+- Li 2010 (meta-análise sobre correção); Xu & Zeng 2023 (revisão sistemática sobre o momento da correção, com estudos orais e mediados por computador); Fu & Li 2022 (correção imediata vs atrasada no past tense); Lyster & Saito 2010 (dar pistas para o aluno se corrigir funciona melhor do que só mostrar a forma certa).
 - Uchihara, Karas & Thomson 2025 (meta-análise de HVPT); Hamada 2016 e 2018 (shadowing); Kim & Webb 2022 (espaçamento).

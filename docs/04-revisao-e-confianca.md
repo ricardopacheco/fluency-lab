@@ -5,7 +5,8 @@
 O erro pode surgir em três pontos:
 
 1. **No ouvido.** A transcrição ouve errado ou "corrige" você sem avisar.
-   - Num estudo de 2024, o Whisper manteve só ~67% dos erros de quem estava aprendendo, contra ~83% de um modelo CTC.
+   - Num estudo de 2024 ([ACL, fala de crianças aprendendo inglês](https://arxiv.org/html/2406.03235)), o Whisper-Large manteve 67% dos erros mais frequentes. Um modelo CTC comum manteve 72%, e um CTC **treinado com fala de aprendizes** manteve 83%. Por outra métrica do mesmo estudo, o CTC comum e o Whisper-Large-v3 praticamente empatam.
+   - Conclusão: a vantagem do CTC é uma **hipótese a testar com a sua voz** (roteiro de gravação do conjunto de referência), não um fato.
    - Nenhuma IA de texto conserta isso, porque nenhuma delas ouve o áudio.
 2. **No julgamento.** Um LLM pequeno corrige demais ou inventa regras.
 3. **No conteúdo.** Frases geradas que soam pouco naturais. É o pior caso para quem quer aprender certo de primeira.
@@ -101,10 +102,10 @@ Comandos a criar no Claude Code: `/revisao-diaria` e `/auditoria-semanal`.
 ## Conjunto de referência (golden set)
 
 - De 100 a 200 frases: erros típicos de brasileiro misturados com frases corretas e as variações aceitas de cada uma.
-- Cada resposta é conferida em dicionários (Cambridge, Merriam-Webster) e em exemplos de uso real (YouGlish, corpus).
+- Rótulos que dependem de uso ou de variedade são conferidos em dicionários e guias de uso, com as fontes registradas item a item em `sources`. Os demais seguem a gramática padrão e passaram por auditoria de outro modelo.
 - **Para que serve:**
   - Medir a IA local. A precisão diz quantas correções dela estavam certas, e a cobertura diz quantos erros ela pegou.
   - Escolher o modelo local.
-  - Medir o Claude também.
+  - Medir o Claude também, com uma ressalva: o gabarito foi escrito pelo próprio Claude, então concordar com ele prova consistência, não verdade.
 - **Para testar a transcrição:** você grava as frases com os erros de propósito, e vemos qual modelo mantém o erro na transcrição.
 - **Status:** a v0.2 está pronta em [`golden-set/`](../golden-set/README.md), com 313 frases (143 com erro e 170 corretas). Ela foi auditada e checada contra fontes ([adjudicação](../golden-set/results/ADJUDICATION-v0.2.md)).
