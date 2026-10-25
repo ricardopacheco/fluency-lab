@@ -1,0 +1,38 @@
+# Fluency Lab
+
+Plano de estudos e web app local para praticar **fala em inglês** à exaustão, com correção na hora e métricas de evolução de todas as tentativas.
+
+> **Status:** planejamento. A entrevista inicial foi concluída em 2026-10-24 e ainda não há código. O nome do projeto é provisório.
+
+## Regras absolutas
+
+1. **Voz só local.** O áudio nunca sai da rede de casa.
+2. **Nada pago.** Só software livre ou gratuito e conteúdo grátis.
+3. **Aprender certo de primeira.** Nenhum conteúdo entra nos drills sem estar revisado.
+
+## Documentos
+
+| Doc | Conteúdo |
+|---|---|
+| [01 – Perfil e objetivos](docs/01-perfil-e-objetivos.md) | Quem, para quê, onde trava, restrições, dispositivos |
+| [02 – Plano de estudos](docs/02-plano-de-estudos.md) | Rotina diária e semanal, alvos, o que fazer antes do app, medição |
+| [03 – Requisitos do app](docs/03-requisitos-do-app.md) | Módulos, correção, ouvinte exigente, estatísticas |
+| [04 – Revisão e confiança](docs/04-revisao-e-confianca.md) | Modelo em 4 camadas, revisão diária, auditoria semanal, pseudonimização |
+| [05 – Arquitetura](docs/05-arquitetura.md) | Hardware, stack, latência, dados, riscos |
+| [06 – Fontes de conteúdo](docs/06-fontes-de-conteudo.md) | Listas, frases, áudios, licenças |
+| [07 – Pontos em aberto](docs/07-pontos-em-aberto.md) | O que ainda falta decidir |
+
+## Roadmap
+
+| Fase | Entrega |
+|---|---|
+| 0 | Plano de estudos rodando sem o app. Dell preparado (driver, Docker, HTTPS local). Conjunto de referência. Benchmark de transcrição com gravações suas. Cópia local do VOA Learning English. |
+| 1 (MVP) | Drills com respostas pré-validadas, correção na hora, estatísticas por tentativa e ciclo de revisão diária (exportar e importar). |
+| 2 | Shadowing com nota por som e importador de conteúdo. |
+| 3 | Monólogo 4/3/2, pasta de entrada (Syncthing) e lembretes (ntfy). |
+| 4 | Conversa (entrevista, roleplay, livre) com IA local e relatório no fim. |
+| 5 | Ditado, HVPT e playlists sem as mãos. |
+
+## Base da pesquisa
+
+Três pesquisas feitas em outubro de 2026: métodos de estudo com evidência, viabilidade da stack de voz local no hardware disponível e fontes de conteúdo gratuitas. As referências estão em cada documento.

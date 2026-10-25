@@ -1,0 +1,110 @@
+# 04 — Revisão e confiança
+
+## O problema
+
+O erro pode surgir em três pontos:
+
+1. **No ouvido.** A transcrição ouve errado ou "corrige" você sem avisar.
+   - Num estudo de 2024, o Whisper manteve só ~67% dos erros de quem estava aprendendo, contra ~83% de um modelo CTC.
+   - Nenhuma IA de texto conserta isso, porque nenhuma delas ouve o áudio.
+2. **No julgamento.** Um LLM pequeno corrige demais ou inventa regras.
+3. **No conteúdo.** Frases geradas que soam pouco naturais. É o pior caso para quem quer aprender certo de primeira.
+
+O Claude também erra, só que menos. Os pontos fracos dele:
+- **Correto versus natural:** pode "corrigir" algo que já estava certo.
+- **Variação entre americano e britânico e linguagem informal.**
+- **Não ouve o áudio:** se a transcrição está errada, a revisão também sai errada.
+
+Por isso a confiança vem do desenho e da medição, não de acreditar em uma IA.
+
+## As 4 camadas
+
+### 1. Tirar a IA do caminho sempre que possível
+
+Nos drills, as respostas aceitas são preparadas e validadas **antes**. A correção na hora vira uma comparação entre o que você disse e a lista de respostas aceitas, sem nenhuma IA julgando naquele momento.
+
+```
+Pista:    She / work here / since 2020
+Aceitas:  She has worked here since 2020. | She's worked here since 2020.
+          She has been working here since 2020. | She's been working here since 2020.
+Erro previsto: "She works here since 2020"
+  → dica:  "since 2020… which tense?"
+  → regra: Present perfect: started in the past, still true now.
+```
+
+As explicações de regra são escritas uma vez para cada ponto de gramática e revisadas.
+
+### 2. IA local só onde não tem jeito (conversa livre)
+
+- Cada correção é marcada como **provisória**.
+- A correção precisa citar as palavras exatas que você disse, e o app confere se elas estão mesmo na transcrição.
+- Os tipos de erro vêm de uma lista fixa: tempo verbal, preposição, artigo, -s, ordem das palavras, entre outros.
+- Se as duas transcrições discordarem, o app pergunta *"did you say X or Y?"* ou pede para repetir, em vez de corrigir.
+
+### 3. Claude como auditor, fora do app
+
+- O app funciona 100% offline.
+- A revisão é um comando no Claude Code, coberto pela assinatura, sem API.
+- Vai **só texto**, nunca áudio, e só quando você roda o comando.
+
+### 4. Você decide no final
+
+- Cada correção tem dois botões:
+  - **"Ouvir minha gravação":** o áudio é local, e só você consegue conferir de ouvido.
+  - **"Contestar":** o item vai com prioridade para a próxima auditoria.
+- Correções contestadas não entram nas métricas até serem resolvidas.
+
+## Revisão diária e auditoria semanal
+
+| | Revisão diária | Auditoria semanal |
+|---|---|---|
+| Quando | No fim do dia ou na manhã seguinte | Domingo |
+| Seu tempo | ~5 min (um comando) | ~20 a 30 min |
+| Entrada | Sessões do dia, em texto | A semana inteira e as métricas |
+| O que o Claude faz | Ver lista abaixo | Ver lista abaixo |
+| Saída | `revisao-AAAA-MM-DD.json`, importado pelo app | Relatório da semana, alvos e conteúdo da semana |
+
+O que o Claude faz na **revisão diária**:
+- Confirma ou rejeita as correções provisórias.
+- Valida as frases novas do dia.
+- Gera os "erros de ontem" para a repetição espaçada.
+
+O que o Claude faz na **auditoria semanal**:
+- Aponta tendências e erros recorrentes.
+- Mede o quanto a IA local concorda com a revisão, que é a precisão dela.
+- Escolhe os alvos da semana seguinte e ajusta o plano.
+- Roda de novo o conjunto de referência se o modelo local tiver mudado.
+
+As duas não se sobrepõem:
+- A diária fecha o ciclo rápido: o erro corrigido volta no dia seguinte, antes de virar hábito.
+- A semanal olha o todo.
+
+Se você pular a revisão diária, nada quebra. Os itens esperam na fila e a auditoria cobre.
+
+Comandos a criar no Claude Code: `/revisao-diaria` e `/auditoria-semanal`.
+
+## O que sai da rede
+
+- Só texto, e só quando você roda o comando.
+- Antes de sair, uma tela de prévia mostra exatamente o que vai.
+
+## Pseudonimização (dados pessoais trocados por falsos)
+
+- **Dicionário pessoal local.** Você cadastra o que é sensível e o substituto de cada item: nomes de pessoas, endereço, telefone, e-mail, documentos, saúde e família.
+- **Troca consistente.** O mesmo dado real vira sempre o mesmo dado falso, então o contexto continua fazendo sentido de uma sessão para outra.
+- **Mesmo gênero e mesmo tipo.** "My wife Ana" vira "my wife Laura", nunca "Lucas". Senão a revisão de he/she e his/her sai errada, e his/her é um erro típico de brasileiro.
+- **Datas e números ficam**, a menos que estejam marcados como sensíveis, porque o tempo verbal depende deles (*since 2020*). A data de nascimento é trocada por outra no mesmo formato.
+- **Rede de segurança.** Uma detecção automática local marca na prévia o que parecer dado pessoal: padrões de e-mail, telefone, CPF e CEP, mais reconhecimento de nomes.
+- **Empresas** não são trocadas, por escolha sua.
+- **A tabela real ↔ falso nunca sai** da sua máquina. Quando a revisão volta, o app desfaz a troca.
+
+## Conjunto de referência (golden set)
+
+- De 100 a 200 frases: erros típicos de brasileiro misturados com frases corretas e as variações aceitas de cada uma.
+- Cada resposta é conferida em dicionários (Cambridge, Merriam-Webster) e em exemplos de uso real (YouGlish, corpus).
+- **Para que serve:**
+  - Medir a IA local. A precisão diz quantas correções dela estavam certas, e a cobertura diz quantos erros ela pegou.
+  - Escolher o modelo local.
+  - Medir o Claude também.
+- **Para testar a transcrição:** você grava as frases com os erros de propósito, e vemos qual modelo mantém o erro na transcrição.
+- **Status:** proposto como primeira entrega, ainda sem confirmação ([07](07-pontos-em-aberto.md)).
