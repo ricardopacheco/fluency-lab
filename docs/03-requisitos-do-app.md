@@ -33,6 +33,23 @@ Web app na rede local, aberta pelo navegador (PC, Poco e iPad), para prática ex
 
 Mesmo quando você acerta, o app mostra as outras respostas aceitas.
 
+### Autocorreção e lembretes breves
+
+- **Autocorreção no meio da frase** (*"She work… she works"*): o app mostra um **lembrete breve** do tropeço e **pede para repetir** a frase inteira, sem tropeço.
+- **Lembretes breves** são uma forma de feedback em todo o app: mostram só o contraste, sem a explicação completa. Exemplos: *work → works*, *in Monday → on Monday*.
+- Hesitações (*uh*, *um*) são ignoradas antes de comparar com o gabarito.
+
+### Regras: biblioteca revisada e regras fixas
+
+- **Biblioteca de regras revisada.** Cada ponto de gramática tem uma regra curta, escrita e revisada uma vez, em inglês e em português. O botão PT mostra a tradução revisada. O LLM local só traduz o que muda (falas da conversa), e essa tradução aparece marcada como provisória.
+- **Regras fixas, sem IA.** Erros clássicos são pegos por regras programadas, com precisão quase total e na hora, antes do LLM:
+  - pergunta sem auxiliar (*Where you work?*);
+  - *since/for* + presente simples;
+  - *have* + idade;
+  - *he/she/it* + verbo sem -s.
+
+  Elas também são testadas com o conjunto de referência.
+
 ### Frases-ponte (chunks)
 
 Um banco de frases para começar a falar e ganhar tempo, especialmente em entrevista: *Let me think about that for a second*, *That's a good question*, *What I mean is…*, *The way I see it…*. É praticado como drill, até a frase sair automática.
@@ -48,7 +65,24 @@ Um banco de frases para começar a falar e ganhar tempo, especialmente em entrev
 - Cada tema tem muitas lições, com muitas formas de dizer a mesma coisa. Assim sobram dados sobre os mesmos tópicos.
 - A fila é sempre calculada pelo app, localmente. A revisão do Claude só acrescenta itens vindos da conversa livre.
 
-**Em aberto:** a tabela exata de intervalos ([07](07-pontos-em-aberto.md)).
+**Pontuação de cada tentativa e intervalos (decidido; todos os valores são configuráveis):**
+
+| Tentativa | Pontos |
+|---|---|
+| Acertou de primeira | 100 |
+| Acertou depois da dica | 50 |
+| Errou de novo | 0 |
+| Repetição obrigatória depois de ver a resposta | Não conta (é treino) |
+
+| Média do dia (arredondada para baixo) | O item volta em |
+|---|---|
+| < 50% | 1 dia |
+| 50–79% | 2 dias |
+| 80–94% | 4 dias |
+| 95–99% | 7 dias |
+| 100% | O dobro do último intervalo: 7 → 14 → 30 → 60 dias |
+
+Se a pontuação cair de faixa, o item volta a usar o intervalo da nova faixa. Os números ficam numa configuração, não no código, para serem ajustados depois.
 
 ## Domínio em estágios
 
@@ -56,7 +90,11 @@ Um banco de frases para começar a falar e ganhar tempo, especialmente em entrev
 |---|---|---|
 | 1. Acertar | ≥95% de acerto | A velocidade é registrada, mas ainda não é cobrada |
 | 2. Velocidade | Ficar dentro de um tempo-alvo sem cair abaixo de 95% e sem ser menos entendido | Tempo até começar a falar, palavras por minuto |
-| 3. Pronúncia | Em aberto ([07](07-pontos-em-aberto.md)) | — |
+| 3. Pronúncia | Nota de pronúncia (vogais, *th*, entoação) sem perder acerto nem velocidade | Nota por som e prosódia |
+
+**Pronúncia:**
+- **Terminações com função gramatical (-s, -ed, contrações como *I've*) contam desde o estágio 1.** Na fala, elas são a própria gramática.
+- **O resto da pronúncia** é treinado em paralelo, no módulo de pronúncia, desde o primeiro dia. Só vira critério no estágio 3.
 
 ## Ouvinte exigente
 

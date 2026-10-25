@@ -57,6 +57,10 @@
   - Assim nada fica esquecido como `:skip`: o teste existe e roda no lugar certo.
 - **O conjunto de referência vira o teste de regressão do `Tutor`** (também com a tag `:requires_ai`). Toda troca de modelo ou de prompt no Ollama roda o conjunto e compara as métricas com a última versão aprovada.
 
+### Configuração de regras de negócio
+
+Os parâmetros da repetição espaçada ficam numa configuração editável, nunca espalhados pelo código. Isso inclui a pontuação por tentativa, as faixas, os intervalos, o fator de dobra, os critérios de domínio e o teto do pacote de revisão. Assim, mudar a regra é editar um valor, não fazer um deploy.
+
 ### Cache
 
 ETS só para consultas quentes que forem medidas. Exemplos: as respostas aceitas do drill em andamento, ou o índice do áudio TTS já gerado. O áudio em si fica em disco.

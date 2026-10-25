@@ -22,6 +22,8 @@ Por isso a confiança vem do desenho e da medição, não de acreditar em uma IA
 
 ### 1. Tirar a IA do caminho sempre que possível
 
+Inclui as **regras fixas, sem IA**, que pegam erros clássicos antes do LLM, e a **biblioteca de regras revisada**. As explicações nunca são geradas ao vivo. Detalhes em [03](03-requisitos-do-app.md#regras-biblioteca-revisada-e-regras-fixas).
+
 Nos drills, as respostas aceitas são preparadas e validadas **antes**. A correção na hora vira uma comparação entre o que você disse e a lista de respostas aceitas, sem nenhuma IA julgando naquele momento.
 
 ```
@@ -82,7 +84,22 @@ As duas não se sobrepõem:
 
 Se você pular a revisão diária, nada quebra. Os itens esperam na fila e a auditoria cobre.
 
-Comandos a criar no Claude Code: `/revisao-diaria` e `/auditoria-semanal`.
+**Preferência do usuário: revisão diária**, para aprender rápido. Comandos a criar no Claude Code: `/revisao-diaria` e `/auditoria-semanal`.
+
+### Pacote econômico
+
+A revisão roda por conversa no Claude Code, coberta pela assinatura (plano 5x). Créditos de API ficam como alternativa, não como padrão, por privacidade e por consumo. Como o app é para uso exaustivo, o pacote diário leva **só o que precisa de revisão**:
+
+| Entra no pacote | Não entra |
+|---|---|
+| Correções provisórias da conversa livre | Drills com gabarito: já são determinísticos |
+| Divergências entre as regras fixas, o LLM e as duas transcrições | Tentativas repetidas iguais: viram uma entrada só |
+| Itens que você contestou | Áudio, nunca |
+| Conteúdo novo gerado por IA | |
+| Uma amostra pequena (~5%) das correções "confiantes", para medir a IA local | |
+
+- **Erros repetidos são agrupados.** O mesmo padrão vira uma entrada com contagem e até 3 exemplos.
+- **O tamanho do pacote tem um teto diário configurável.** Se passar do teto, o resto vai para a auditoria semanal.
 
 ## O que sai da rede
 
