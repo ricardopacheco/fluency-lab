@@ -14,3 +14,6 @@
 | 10 | Nome do projeto | Provisório: Fluency Lab |
 | 11 | Habilidade de fazer perguntas em inglês: em que fase entra e com quais formatos | Ideia do usuário, prioridade alta ([03](03-requisitos-do-app.md#perguntas-em-inglês-ideia-do-usuário-prioridade-alta-fase-a-definir)) |
 | 12 | IA local via Ollama: escolha, calibração e otimização de modelos | O usuário pode trocar e ajustar modelos; tudo é medido com o conjunto de referência |
+| 13 | Design system, protótipos de telas e navegação | A definir juntos, numa sessão dedicada ([08](08-construcao-do-app.md)) |
+| 14 | Organização do backend: contextos, *behaviours* + Mox | Proposta em [08](08-construcao-do-app.md#backend-proposta), a alinhar |
+| 15 | Login no app | Proposta: nenhum ou um PIN simples |

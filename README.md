@@ -21,6 +21,7 @@ Plano de estudos e web app local para praticar **fala em inglês** à exaustão,
 | [05 – Arquitetura](docs/05-arquitetura.md) | Hardware, stack, latência, dados, riscos |
 | [06 – Fontes de conteúdo](docs/06-fontes-de-conteudo.md) | Listas, frases, áudios, licenças |
 | [07 – Pontos em aberto](docs/07-pontos-em-aberto.md) | O que ainda falta decidir |
+| [08 – Construção do app](docs/08-construcao-do-app.md) | Phoenix + daisyUI, SQLite, testes, organização do backend |
 | [Conjunto de referência](golden-set/README.md) | 313 frases com gabarito para medir corretor e transcrição |
 
 ## Roadmap
