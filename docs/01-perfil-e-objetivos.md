@@ -29,6 +29,9 @@
 - **Proporção 80/20:** de cada 10 frases, 8 do dia a dia e 2 mais avançadas.
 - Base: as palavras e os verbos mais frequentes.
 - Correção na hora. Corrigir depois é mais difícil do que aprender certo de primeira.
+- **Muitas "aulas" sobre o mesmo tema.** Praticar à exaustão também é aprender muitas formas de dizer a mesma coisa. Exemplo: uma conversa sobre o seu dia a dia tem vários tópicos, e cada um vira várias lições.
+- **Domínio em estágios:** primeiro acertar (≥95%); depois ganhar velocidade sem perder o acerto nem ser menos entendido.
+- **O centro é o básico.** As outras técnicas e os outros módulos são apoio à repetição do básico até chegar perto da perfeição.
 
 ## Restrições
 
@@ -36,6 +39,7 @@
 - O Mairo fica **dentro** das 3h. É uma suposição, listada em [07](07-pontos-em-aberto.md). Com isso sobram uns ~1h30 para o plano novo.
 - O tempo de desenvolvimento do app **não conta** nas 3h.
 - Sotaque-alvo **americano**, com o britânico também quando houver.
+- **Escopo:** treino exaustivo com IA local. Conversas ao vivo com pessoas acontecem fora do projeto, por outros apps gratuitos.
 
 ## Dispositivos
 

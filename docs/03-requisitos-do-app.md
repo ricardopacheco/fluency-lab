@@ -33,6 +33,31 @@ Web app na rede local, aberta pelo navegador (PC, Poco e iPad), para prática ex
 
 Mesmo quando você acerta, o app mostra as outras respostas aceitas.
 
+### Frases-ponte (chunks)
+
+Um banco de frases para começar a falar e ganhar tempo, especialmente em entrevista: *Let me think about that for a second*, *That's a good question*, *What I mean is…*, *The way I see it…*. É praticado como drill, até a frase sair automática.
+
+## Repetição espaçada guiada pela pontuação
+
+**Decidido (modelo do usuário):**
+- Todo item (padrão, frase, lição) começa do zero.
+- A **pontuação do dia** é a **média** de todas as tentativas daquele dia, arredondada para baixo. Repetir várias vezes no mesmo dia não infla a nota: a primeira tentativa errada também entra na média.
+- Quanto menor a pontuação, mais cedo o item volta. Não precisa ser diário.
+- Ao chegar a 100%, o espaçamento aumenta. Se a pontuação cair, o item volta a aparecer com mais frequência.
+- Os itens vencidos vêm de vários temas, então a sessão já sai intercalada.
+- Cada tema tem muitas lições, com muitas formas de dizer a mesma coisa. Assim sobram dados sobre os mesmos tópicos.
+- A fila é sempre calculada pelo app, localmente. A revisão do Claude só acrescenta itens vindos da conversa livre.
+
+**Em aberto:** a tabela exata de intervalos ([07](07-pontos-em-aberto.md)).
+
+## Domínio em estágios
+
+| Estágio | Critério para avançar | O que é medido |
+|---|---|---|
+| 1. Acertar | ≥95% de acerto | A velocidade é registrada, mas ainda não é cobrada |
+| 2. Velocidade | Ficar dentro de um tempo-alvo sem cair abaixo de 95% e sem ser menos entendido | Tempo até começar a falar, palavras por minuto |
+| 3. Pronúncia | Em aberto ([07](07-pontos-em-aberto.md)) | — |
+
 ## Ouvinte exigente
 
 Os serviços online que você testou "entendiam" mesmo quando você falava errado. Aqui vale o contrário:
@@ -46,6 +71,7 @@ Os serviços online que você testou "entendiam" mesmo quando você falava errad
 
 - A IA só interrompe como uma pessoa real faria: para pedir que você repita ou para esclarecer algo.
 - No fim, um relatório. Você decide se repete ou segue para a próxima.
+- O espaço da conversa na rotina cresce à medida que os padrões básicos atingem domínio.
 - **Modos:**
   - **Entrevista:** triagem com recrutador, perguntas comportamentais (STAR) e técnicas.
   - **Roleplay:** restaurante, médico, aeroporto, reunião, daily, small talk.
@@ -63,6 +89,7 @@ A velocidade é ajustável: 0,8× ou 1,0×.
 
 ## Monólogo 4/3/2 (módulo próprio)
 
+- 1 min de planejamento antes da primeira rodada.
 - O mesmo tema três vezes, com 4, 3 e 2 minutos.
 - Comparação entre as três versões: velocidade, pausas e erros.
 - Também processa as gravações do Poco e do gravador digital que chegam pela pasta de entrada.

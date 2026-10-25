@@ -17,3 +17,8 @@
 | 13 | Design system, protótipos de telas e navegação | A definir juntos, numa sessão dedicada ([08](08-construcao-do-app.md)) |
 | 14 | Organização do backend: contextos, *behaviours* + Mox | Proposta em [08](08-construcao-do-app.md#backend-proposta), a alinhar |
 | 15 | Login no app | **Decidido: nenhum**, porque o app só roda na rede local |
+| 16 | Alcance da regra 1 | **Decidido:** privacidade total da voz no projeto; conversas com pessoas ficam fora do escopo; o EF SET entra só na versão de 2 habilidades |
+| 17 | Tabela de intervalos da repetição espaçada | O modelo do usuário está decidido ([03](03-requisitos-do-app.md#repetição-espaçada-guiada-pela-pontuação)); faltam os números |
+| 18 | Quando a pronúncia entra no critério de domínio | A decidir |
+| 19 | Regras pré-traduzidas, regras fixas sem IA, autocorreção | Explicadas em detalhe; aguardando decisão |
+| 20 | Critério para aprovar um modelo local | Proposta: ensinaria algo errado ≤ 2% **e** deixaria passar ≤ 15%. Decidir quando chegarmos à IA. |
