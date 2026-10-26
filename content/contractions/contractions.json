@@ -1,19 +1,19 @@
 {
  "note": "Fichas de contrações e reduções (item 44, docs/03 'Contrações: como soam'). IPA no estilo dos dicionários (Cambridge/Longman): EUA com /oʊ/, /ɑː/, /r/; Reino Unido com /əʊ/, /ɒ/, sem r final. 'sounds_like' é a aproximação para quem fala português, pela pronúncia americana; 'sounds_like_uk' só aparece quando o britânico muda muito. O áudio entra depois, no app (campo audio). Escritas pelo Claude; draft até a verificação.",
  "key_en": [
-  "Accent marks show the strong syllable and the vowel quality: á, é (open, as in 'pé'), ê (closed, as in 'você'), í, ó (open, as in 'pó'), ô (closed, as in 'avô'), ú, and â (as in 'câmara'), which is the strong /ʌ/ of doesn't = 'Dâzant'.",
+  "Accent marks show the strong syllable and the vowel quality: á, é (open, as in 'pé'), ê (closed, as in 'você'), í, ó (open, as in 'pó'), ô (closed, as in 'avô'), ú, and â (as in 'câmara', but without the nasal sound), which is the strong /ʌ/ of doesn't = 'Dâzant'. é also stands for the English /æ/ of can't = 'Ként' and that's = 'Déts', a vowel more open than 'pé', almost á.",
   "A vowel without an accent is weak. An unaccented a is the neutral vowel /ə/, like the final a of 'casa' said quickly.",
   "R at the start: the r of 'rato' (the English h). r between vowels: the light r of 'caro' (an American t between vowels becomes this sound: it'll = 'Íral'). r at the end or before a consonant: the English r, with the tongue tip curled back, like the 'caipira' r of 'porta'.",
-  "Ch as in 'chá' (/ʃ/). Tch as in 'tchau'. iú as in 'you'. u before a vowel is the English w (we're = 'Uír').",
-  "D in they're, that's, there's: an approximation of th (/ð/); the card warns about it.",
+  "Ch as in 'chá' (/ʃ/). Tch as in 'tchau'. i before a vowel is the English y: iú as in 'you' (you'd = 'Iúd'), British you're = 'Ió'. u before a vowel is the English w (we're = 'Uír').",
+  "D at the start of they're, that's, there's and the other th- forms (they've, they'll, they'd, that'll, that'd): an approximation of th (/ð/); the card warns about it. In don't, doesn't, didn't and dunno it is a real d.",
   "A final consonant ends cleanly, with no vowel after it: 'Íts', not 'Ítis'."
  ],
  "key_pt": [
-  "Acento: marca a sílaba forte e o timbre da vogal: á, é (aberto, de 'pé'), ê (fechado, de 'você'), í, ó (aberto, de 'pó'), ô (fechado, de 'avô'), ú, e â (de 'câmara'), que é o /ʌ/ forte de doesn't = 'Dâzant'.",
+  "Acento: marca a sílaba forte e o timbre da vogal: á, é (aberto, de 'pé'), ê (fechado, de 'você'), í, ó (aberto, de 'pó'), ô (fechado, de 'avô'), ú, e â (de 'câmara', mas sem o som nasal), que é o /ʌ/ forte de doesn't = 'Dâzant'. O é também representa o /æ/ do inglês de can't = 'Ként' e that's = 'Déts', uma vogal mais aberta que a de 'pé', quase á.",
   "Vogal sem acento é fraca. O a sem acento é a vogal neutra /ə/, como o a final de 'casa' falado rápido.",
   "R no começo: o r de 'rato' (o h do inglês). r entre vogais: o r fraco de 'caro' (o t americano entre vogais vira esse som: it'll = 'Íral'). r no fim ou antes de consoante: o r do inglês, com a ponta da língua dobrada para trás, como o r 'caipira' de 'porta'.",
-  "Ch como em 'chá' (/ʃ/). Tch como em 'tchau'. iú como em 'you'. u antes de vogal é o w do inglês (we're = 'Uír').",
-  "D em they're, that's, there's: aproximação do th (/ð/); a ficha avisa.",
+  "Ch como em 'chá' (/ʃ/). Tch como em 'tchau'. i antes de vogal é o y do inglês: iú como em 'you' (you'd = 'Iúd'), you're britânico = 'Ió'. u antes de vogal é o w do inglês (we're = 'Uír').",
+  "D no começo de they're, that's, there's e das outras formas com th- (they've, they'll, they'd, that'll, that'd): aproximação do th (/ð/); a ficha avisa. Em don't, doesn't, didn't e dunno é um d de verdade.",
   "Consoante final termina seco, sem vogal depois: 'Íts', e não 'Ítis'."
  ],
  "items": [
@@ -78,11 +78,11 @@
    "sounds_like": "Iúr",
    "sounds_like_uk": "Ió",
    "warnings_en": [
-    "In American English it sounds the same as your: you're = you are; your = possessive (your car).",
+    "It sounds the same as your, in both American and British English: you're = you are; your = possessive (your car).",
     "The final r is the English r, with the tongue tip curled back, never the r of 'rato'."
    ],
    "warnings_pt": [
-    "No inglês americano soa igual a your: you're = you are; your = possessivo (your car).",
+    "Soa igual a your, tanto no inglês americano quanto no britânico: you're = you are; your = possessivo (your car).",
     "O r final é o r do inglês, com a ponta da língua dobrada para trás, nunca o r de 'rato'."
    ],
    "examples": [
@@ -115,15 +115,18 @@
    "sounds_like": "Ríz",
    "warnings_en": [
     "The 's is a z sound: Ríz, not Rís.",
-    "'s + -ing or an adjective = is (he's working, he's tired); 's + been or a past participle = has (he's been there, he's gone)."
+    "'s + -ing or an adjective = is (he's working, he's tired); 's + been = has (he's been there). With other past participles it can be either: he's arrived = he has arrived, but he's married or he's called Mark = he is (adjective or passive)."
    ],
    "warnings_pt": [
     "O 's tem som de z: Ríz, e não Rís.",
-    "'s + -ing ou adjetivo = is (he's working, he's tired); 's + been ou particípio = has (he's been there, he's gone)."
+    "'s + -ing ou adjetivo = is (he's working, he's tired); 's + been = has (he's been there). Com outros particípios pode ser os dois: he's arrived = he has arrived, mas he's married ou he's called Mark = he is (adjetivo ou passiva)."
    ],
    "examples": [
     "He's a teacher.",
     "He's been to Japan twice."
+   ],
+   "rule_ids": [
+    "P-H-R"
    ],
    "audio": null,
    "status": "draft"
@@ -192,7 +195,8 @@
     }
    ],
    "rule_ids": [
-    "R-SUBJ-IT"
+    "R-SUBJ-IT",
+    "P-I-IH"
    ],
    "audio": null,
    "status": "draft"
@@ -258,6 +262,9 @@
      "right": "They're from Brazil."
     }
    ],
+   "rule_ids": [
+    "P-TH"
+   ],
    "audio": null,
    "status": "draft"
   },
@@ -287,6 +294,10 @@
    "examples": [
     "That's a good idea.",
     "That's been my experience too."
+   ],
+   "rule_ids": [
+    "P-TH",
+    "P-AE-EH"
    ],
    "audio": null,
    "status": "draft"
@@ -326,7 +337,8 @@
     }
    ],
    "rule_ids": [
-    "R-THERE-BE"
+    "R-THERE-BE",
+    "P-TH"
    ],
    "audio": null,
    "status": "draft"
@@ -356,6 +368,9 @@
     "Here's the link.",
     "Here's what I think."
    ],
+   "rule_ids": [
+    "P-H-R"
+   ],
    "audio": null,
    "status": "draft"
   },
@@ -377,10 +392,12 @@
    "sounds_like": "Uâts",
    "sounds_like_uk": "Uóts",
    "warnings_en": [
-    "The wh is just a w."
+    "The wh is just a w.",
+    "In casual American speech, 's can also be does: What's that mean? = What does that mean?"
    ],
    "warnings_pt": [
-    "O wh é só um w."
+    "O wh é só um w.",
+    "Na fala americana informal, o 's também pode ser does: What's that mean? = What does that mean?"
    ],
    "examples": [
     "What's the plan for today?",
@@ -449,6 +466,9 @@
      "right": "Whose laptop is this?"
     }
    ],
+   "rule_ids": [
+    "P-H-R"
+   ],
    "audio": null,
    "status": "draft"
   },
@@ -468,14 +488,19 @@
    ],
    "sounds_like": "Ráuz",
    "warnings_en": [
-    "The 's is a z sound: Ráuz, not Ráus."
+    "The 's is a z sound: Ráuz, not Ráus.",
+    "In casual American speech, 's can also be does: How's that sound? = How does that sound?"
    ],
    "warnings_pt": [
-    "O 's tem som de z: Ráuz, e não Ráus."
+    "O 's tem som de z: Ráuz, e não Ráus.",
+    "Na fala americana informal, o 's também pode ser does: How's that sound? = How does that sound?"
    ],
    "examples": [
     "How's it going?",
     "How's your week been?"
+   ],
+   "rule_ids": [
+    "P-H-R"
    ],
    "audio": null,
    "status": "draft"
@@ -596,6 +621,9 @@
     "They've just arrived.",
     "They've moved to Lisbon."
    ],
+   "rule_ids": [
+    "P-TH"
+   ],
    "audio": null,
    "status": "draft"
   },
@@ -688,6 +716,9 @@
     "He'll be here soon.",
     "He'll call you back."
    ],
+   "rule_ids": [
+    "P-H-R"
+   ],
    "audio": null,
    "status": "draft"
   },
@@ -772,6 +803,9 @@
     "We'll see.",
     "We'll talk about it tomorrow."
    ],
+   "rule_ids": [
+    "P-I-IH"
+   ],
    "audio": null,
    "status": "draft"
   },
@@ -801,6 +835,9 @@
     "They'll arrive at six.",
     "They'll let us know."
    ],
+   "rule_ids": [
+    "P-TH"
+   ],
    "audio": null,
    "status": "draft"
   },
@@ -820,16 +857,21 @@
    "sounds_like": "Déral",
    "sounds_like_uk": "Détal",
    "warnings_en": [
+    "The th is /ð/, not a d.",
     "In American English the t between vowels becomes a quick r, like the r of 'caro'.",
     "Common in speech, less common in writing."
    ],
    "warnings_pt": [
+    "O th é /ð/, não um d.",
     "No inglês americano o t entre vogais vira um r rápido, como o r de 'caro'.",
     "Comum na fala, menos comum na escrita."
    ],
    "examples": [
     "That'll be great.",
     "That'll be ten dollars."
+   ],
+   "rule_ids": [
+    "P-TH"
    ],
    "audio": null,
    "status": "draft"
@@ -851,11 +893,13 @@
    "sounds_like": "Áid",
    "warnings_en": [
     "Before a consonant the d almost disappears (I'd like), but it can't be missing: it marks would.",
-    "'d + base verb = would (I'd go); 'd + past participle = had (I'd gone); 'd better = had better."
+    "'d + base verb = would (I'd go); 'd + past participle = had (I'd gone); 'd better = had better.",
+    "'d rather = would rather: I'd rather stay home."
    ],
    "warnings_pt": [
     "Antes de consoante o d quase some (I'd like), mas não pode faltar: é ele que marca o would.",
-    "'d + verbo base = would (I'd go); 'd + particípio = had (I'd gone); 'd better = had better."
+    "'d + verbo base = would (I'd go); 'd + particípio = had (I'd gone); 'd better = had better.",
+    "'d rather = would rather: I'd rather stay home."
    ],
    "examples": [
     "I'd like a coffee, please.",
@@ -922,6 +966,9 @@
    "examples": [
     "He'd like to join us.",
     "He'd never seen snow before."
+   ],
+   "rule_ids": [
+    "P-H-R"
    ],
    "audio": null,
    "status": "draft"
@@ -1040,6 +1087,9 @@
     "They'd like more time.",
     "They'd already gone home."
    ],
+   "rule_ids": [
+    "P-TH"
+   ],
    "audio": null,
    "status": "draft"
   },
@@ -1060,16 +1110,21 @@
    "sounds_like": "Dérad",
    "sounds_like_uk": "Détad",
    "warnings_en": [
+    "The th is /ð/, not a d.",
     "In American English the t becomes a quick r, like the r of 'caro'.",
     "Common in speech, less common in writing."
    ],
    "warnings_pt": [
+    "O th é /ð/, não um d.",
     "No inglês americano o t vira um r rápido, como o r de 'caro'.",
     "Comum na fala, menos comum na escrita."
    ],
    "examples": [
     "That'd be great, thanks.",
     "That'd take too long."
+   ],
+   "rule_ids": [
+    "P-TH"
    ],
    "audio": null,
    "status": "draft"
@@ -1140,7 +1195,8 @@
     "was not"
    ],
    "ipa_us": [
-    "/ˈwʌzənt/"
+    "/ˈwʌzənt/",
+    "/ˈwɑːzənt/"
    ],
    "ipa_uk": [
     "/ˈwɒzənt/"
@@ -1176,10 +1232,10 @@
    "sounds_like": "Uêrnt",
    "sounds_like_uk": "Uênt",
    "warnings_en": [
-    "Only one syllable: Uêrnt, not Uêrent."
+    "Usually one syllable, Uêrnt; in American English a two-syllable form, with a small vowel between the r and the nt, is also heard. The vowel is the one of were, not the é of where."
    ],
    "warnings_pt": [
-    "Uma sílaba só: Uêrnt, e não Uêrent."
+    "Normalmente uma sílaba só, Uêrnt; no inglês americano também se ouve uma forma de duas sílabas, com uma vogal pequena entre o r e o nt. A vogal é a de were, e não o é de where."
    ],
    "examples": [
     "They weren't happy.",
@@ -1322,6 +1378,9 @@
     "I haven't finished yet.",
     "We haven't met."
    ],
+   "rule_ids": [
+    "P-H-R"
+   ],
    "audio": null,
    "status": "draft"
   },
@@ -1349,6 +1408,9 @@
     "She hasn't called back.",
     "It hasn't rained this week."
    ],
+   "rule_ids": [
+    "P-H-R"
+   ],
    "audio": null,
    "status": "draft"
   },
@@ -1375,6 +1437,9 @@
    "examples": [
     "I hadn't seen that movie before.",
     "They hadn't arrived yet."
+   ],
+   "rule_ids": [
+    "P-H-R"
    ],
    "audio": null,
    "status": "draft"
@@ -1457,6 +1522,9 @@
    "examples": [
     "I can't hear you.",
     "We can't start without her."
+   ],
+   "rule_ids": [
+    "P-AE-EH"
    ],
    "audio": null,
    "status": "draft"
@@ -1785,15 +1853,23 @@
    "sounds_like": "Léts",
    "warnings_en": [
     "Let's makes a suggestion (let's go); lets, without the apostrophe, is let with he, she or it (she lets me use her car).",
-    "The full form let us sounds very formal, and let us go can also mean 'allow us to go'."
+    "The full form let us sounds very formal, and let us go can also mean 'allow us to go'.",
+    "The negative is let's not: let's not argue. Let's don't is wrong."
    ],
    "warnings_pt": [
     "Let's faz uma sugestão (let's go); lets, sem apóstrofo, é o verbo let com he, she ou it (she lets me use her car).",
-    "A forma cheia let us soa muito formal, e let us go também pode significar 'deixe a gente ir'."
+    "A forma cheia let us soa muito formal, e let us go também pode significar 'deixe a gente ir'.",
+    "A negativa é let's not: let's not argue. Let's don't está errado."
    ],
    "examples": [
     "Let's get started.",
     "Let's talk about it tomorrow."
+   ],
+   "wrong": [
+    {
+     "wrong": "Let's don't argue.",
+     "right": "Let's not argue."
+    }
    ],
    "audio": null,
    "status": "draft"
@@ -1816,11 +1892,11 @@
    "sounds_like": "Gána",
    "sounds_like_uk": "Góna",
    "warnings_en": [
-    "Only for the future, going to + verb: I'm gonna call her. Not for places: I'm going to the gym, never gonna the gym.",
+    "Only for going to + verb (I'm gonna call her, I was gonna call her). Not for places: I'm going to the gym, never gonna the gym.",
     "Informal: fine in speech; in writing, use going to."
    ],
    "warnings_pt": [
-    "Só para o futuro, going to + verbo: I'm gonna call her. Não para lugares: I'm going to the gym, nunca gonna the gym.",
+    "Só para going to + verbo (I'm gonna call her, I was gonna call her). Não para lugares: I'm going to the gym, nunca gonna the gym.",
     "Informal: tudo bem na fala; na escrita, use going to."
    ],
    "examples": [
@@ -1860,11 +1936,11 @@
    "sounds_like": "Uána",
    "sounds_like_uk": "Uóna",
    "warnings_en": [
-    "Only with I, you, we and they: he wants to, never he wanna.",
+    "Wanna replaces want to, never wants to: he wants to go, not he wanna go. After does or did it works with any subject: Does he wanna come?",
     "Informal: fine in speech; in writing, use want to."
    ],
    "warnings_pt": [
-    "Só com I, you, we e they: he wants to, nunca he wanna.",
+    "Wanna substitui want to, nunca wants to: he wants to go, e não he wanna go. Depois de does ou did serve para qualquer sujeito: Does he wanna come?",
     "Informal: tudo bem na fala; na escrita, use want to."
    ],
    "examples": [
@@ -1935,6 +2011,9 @@
    "examples": [
     "I have to work tomorrow.",
     "Do you have to leave now?"
+   ],
+   "rule_ids": [
+    "P-H-R"
    ],
    "audio": null,
    "status": "draft"
@@ -2009,15 +2088,16 @@
     "/dəˈnoʊ/"
    ],
    "ipa_uk": [
-    "/dəˈnəʊ/"
+    "/dəˈnəʊ/",
+    "/ˈdʌnəʊ/"
    ],
    "sounds_like": "Danôu",
    "warnings_en": [
-    "The stress is on the second syllable: da-NÔU.",
+    "In American English the stress is on the second syllable: da-NÔU. British English also stresses the first: DÂ-nou.",
     "Informal; usually I dunno."
    ],
    "warnings_pt": [
-    "A sílaba forte é a segunda: da-NÔU.",
+    "No inglês americano a sílaba forte é a segunda: da-NÔU. O britânico também acentua a primeira: DÂ-nou.",
     "Informal; quase sempre I dunno."
    ],
    "examples": [

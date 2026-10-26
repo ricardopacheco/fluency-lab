@@ -4,11 +4,11 @@ Gerado por `content/scripts/validate_contractions.py`. Não edite à mão.
 
 ## Chave de leitura das aproximações
 
-- Acento: marca a sílaba forte e o timbre da vogal: á, é (aberto, de 'pé'), ê (fechado, de 'você'), í, ó (aberto, de 'pó'), ô (fechado, de 'avô'), ú, e â (de 'câmara'), que é o /ʌ/ forte de doesn't = 'Dâzant'.
+- Acento: marca a sílaba forte e o timbre da vogal: á, é (aberto, de 'pé'), ê (fechado, de 'você'), í, ó (aberto, de 'pó'), ô (fechado, de 'avô'), ú, e â (de 'câmara', mas sem o som nasal), que é o /ʌ/ forte de doesn't = 'Dâzant'. O é também representa o /æ/ do inglês de can't = 'Ként' e that's = 'Déts', uma vogal mais aberta que a de 'pé', quase á.
 - Vogal sem acento é fraca. O a sem acento é a vogal neutra /ə/, como o a final de 'casa' falado rápido.
 - R no começo: o r de 'rato' (o h do inglês). r entre vogais: o r fraco de 'caro' (o t americano entre vogais vira esse som: it'll = 'Íral'). r no fim ou antes de consoante: o r do inglês, com a ponta da língua dobrada para trás, como o r 'caipira' de 'porta'.
-- Ch como em 'chá' (/ʃ/). Tch como em 'tchau'. iú como em 'you'. u antes de vogal é o w do inglês (we're = 'Uír').
-- D em they're, that's, there's: aproximação do th (/ð/); a ficha avisa.
+- Ch como em 'chá' (/ʃ/). Tch como em 'tchau'. i antes de vogal é o y do inglês: iú como em 'you' (you'd = 'Iúd'), you're britânico = 'Ió'. u antes de vogal é o w do inglês (we're = 'Uír').
+- D no começo de they're, that's, there's e das outras formas com th- (they've, they'll, they'd, that'll, that'd): aproximação do th (/ð/); a ficha avisa. Em don't, doesn't, didn't e dunno é um d de verdade.
 - Consoante final termina seco, sem vogal depois: 'Íts', e não 'Ítis'.
 
 ## be
@@ -16,8 +16,8 @@ Gerado por `content/scripts/validate_contractions.py`. Não edite à mão.
 | Contração | Forma cheia | IPA EUA · RU | Soa como | Avisos | Exemplos | Erro típico | Status |
 |---|---|---|---|---|---|---|---|
 | *I'm* | I am | /aɪm/, /əm/ · /aɪm/ | Áim | Na fala rápida pode encolher para /əm/, mas o m precisa aparecer: é ele que carrega o verbo. No fim de uma resposta curta, não contraia: Yes, I am (e não Yes, I'm). | I'm a backend developer. · I'm not sure yet. | ~~I tired today.~~ → I'm tired today. · ~~Yes, I'm.~~ → Yes, I am. | draft |
-| *you're* | you are | /jʊr/, /jɚ/ · /jɔː/, /jʊə/ | Iúr (RU: Ió) | No inglês americano soa igual a your: you're = you are; your = possessivo (your car). O r final é o r do inglês, com a ponta da língua dobrada para trás, nunca o r de 'rato'. | You're right. · You're welcome. | ~~Your right.~~ → You're right. | draft |
-| *he's* | he is · he has | /hiːz/ · /hiːz/ | Ríz | O 's tem som de z: Ríz, e não Rís. 's + -ing ou adjetivo = is (he's working, he's tired); 's + been ou particípio = has (he's been there, he's gone). | He's a teacher. · He's been to Japan twice. |  | draft |
+| *you're* | you are | /jʊr/, /jɚ/ · /jɔː/, /jʊə/ | Iúr (RU: Ió) | Soa igual a your, tanto no inglês americano quanto no britânico: you're = you are; your = possessivo (your car). O r final é o r do inglês, com a ponta da língua dobrada para trás, nunca o r de 'rato'. | You're right. · You're welcome. | ~~Your right.~~ → You're right. | draft |
+| *he's* | he is · he has | /hiːz/ · /hiːz/ | Ríz | O 's tem som de z: Ríz, e não Rís. 's + -ing ou adjetivo = is (he's working, he's tired); 's + been = has (he's been there). Com outros particípios pode ser os dois: he's arrived = he has arrived, mas he's married ou he's called Mark = he is (adjetivo ou passiva). | He's a teacher. · He's been to Japan twice. |  | draft |
 | *she's* | she is · she has | /ʃiːz/ · /ʃiːz/ | Chíz | O 's tem som de z: Chíz, e não Chís. Começa com o ch suave de 'chá'; cheese começa com tch. | She's my best friend. · She's already left. |  | draft |
 | *it's* | it is · it has | /ɪts/ · /ɪts/ | Íts | O i é curto e não há vogal depois do ts: Íts, e não Ítis. Its (sem apóstrofo) é o possessivo: the company and its office. | It's cold today. · It's been a long day. | ~~Is cold today.~~ → It's cold today. | draft |
 | *we're* | we are | /wɪr/ · /wɪə/ | Uír (RU: Uía) | Não confunda com were (passado): we're = 'Uír', were = 'Uêr'. | We're on the same team. · We're having lunch now. |  | draft |
@@ -25,10 +25,10 @@ Gerado por `content/scripts/validate_contractions.py`. Não edite à mão.
 | *that's* | that is · that has | /ðæts/ · /ðæts/ | Déts | O th é /ð/, não um d. A vogal é mais aberta que o é de 'pé', quase á. | That's a good idea. · That's been my experience too. |  | draft |
 | *there's* | there is · there has | /ðerz/ · /ðeəz/ | Dérz (RU: Déaz) | O th é /ð/, não um d. Na fala informal muita gente diz there's com plural (there's two problems); na fala cuidadosa, use there are. | There's a meeting at ten. · There's been a problem with the server. | ~~Have a meeting at ten.~~ → There's a meeting at ten. | draft |
 | *here's* | here is | /hɪrz/ · /hɪəz/ | Rírz (RU: Ríaz) | O h é o r de 'rato', nunca mudo. | Here's the link. · Here's what I think. |  | draft |
-| *what's* | what is · what has | /wʌts/, /wɑːts/ · /wɒts/ | Uâts (RU: Uóts) | O wh é só um w. | What's the plan for today? · What's happened to the server? |  | draft |
+| *what's* | what is · what has | /wʌts/, /wɑːts/ · /wɒts/ | Uâts (RU: Uóts) | O wh é só um w. Na fala americana informal, o 's também pode ser does: What's that mean? = What does that mean? | What's the plan for today? · What's happened to the server? |  | draft |
 | *where's* | where is · where has | /werz/ · /weəz/ | Uérz (RU: Uéaz) | O wh é só um w. | Where's the meeting room? · Where's my phone? |  | draft |
 | *who's* | who is · who has | /huːz/ · /huːz/ | Rúz | Soa igual a whose: who's = who is ou who has; whose pergunta de quem é (whose laptop?). | Who's on the call? · Who's seen my keys? | ~~Who's laptop is this?~~ → Whose laptop is this? | draft |
-| *how's* | how is · how has | /haʊz/ · /haʊz/ | Ráuz | O 's tem som de z: Ráuz, e não Ráus. | How's it going? · How's your week been? |  | draft |
+| *how's* | how is · how has | /haʊz/ · /haʊz/ | Ráuz | O 's tem som de z: Ráuz, e não Ráus. Na fala americana informal, o 's também pode ser does: How's that sound? = How does that sound? | How's it going? · How's your week been? |  | draft |
 
 ## have
 
@@ -50,20 +50,20 @@ Gerado por `content/scripts/validate_contractions.py`. Não edite à mão.
 | *it'll* | it will | /ˈɪtəl/ · /ˈɪtəl/ | Íral (RU: Ítal) | No inglês americano o t entre vogais vira um r rápido, como o r de 'caro'. O l final não vira 'u'. | It'll be fine. · It'll take about an hour. |  | draft |
 | *we'll* | we will | /wiːl/ · /wiːl/ | Uíl | O í é longo, como em wheel; will tem i curto. | We'll see. · We'll talk about it tomorrow. |  | draft |
 | *they'll* | they will | /ðeɪl/ · /ðeɪl/ | Dêil | O th é /ð/, não um d. O l final não vira 'u'. | They'll arrive at six. · They'll let us know. |  | draft |
-| *that'll* | that will | /ˈðætəl/ · /ˈðætəl/ | Déral (RU: Détal) | No inglês americano o t entre vogais vira um r rápido, como o r de 'caro'. Comum na fala, menos comum na escrita. | That'll be great. · That'll be ten dollars. |  | draft |
+| *that'll* | that will | /ˈðætəl/ · /ˈðætəl/ | Déral (RU: Détal) | O th é /ð/, não um d. No inglês americano o t entre vogais vira um r rápido, como o r de 'caro'. Comum na fala, menos comum na escrita. | That'll be great. · That'll be ten dollars. |  | draft |
 
 ## would / had
 
 | Contração | Forma cheia | IPA EUA · RU | Soa como | Avisos | Exemplos | Erro típico | Status |
 |---|---|---|---|---|---|---|---|
-| *I'd* | I would · I had | /aɪd/ · /aɪd/ | Áid | Antes de consoante o d quase some (I'd like), mas não pode faltar: é ele que marca o would. 'd + verbo base = would (I'd go); 'd + particípio = had (I'd gone); 'd better = had better. | I'd like a coffee, please. · I'd already left when you called. | ~~I like a coffee, please.~~ → I'd like a coffee, please. | draft |
+| *I'd* | I would · I had | /aɪd/ · /aɪd/ | Áid | Antes de consoante o d quase some (I'd like), mas não pode faltar: é ele que marca o would. 'd + verbo base = would (I'd go); 'd + particípio = had (I'd gone); 'd better = had better. 'd rather = would rather: I'd rather stay home. | I'd like a coffee, please. · I'd already left when you called. | ~~I like a coffee, please.~~ → I'd like a coffee, please. | draft |
 | *you'd* | you would · you had | /juːd/ · /juːd/ | Iúd | You'd better = you had better: conselho forte ou aviso. | You'd love this place. · You'd better hurry. |  | draft |
 | *he'd* | he would · he had | /hiːd/ · /hiːd/ | Ríd | 'd + verbo base = would (he'd like); 'd + particípio = had (he'd seen). | He'd like to join us. · He'd never seen snow before. |  | draft |
 | *she'd* | she would · she had | /ʃiːd/ · /ʃiːd/ | Chíd | 'd + verbo base = would (she'd love); 'd + particípio = had (she'd eaten). | She'd love to come. · She'd already eaten. |  | draft |
 | *it'd* | it would · it had | /ˈɪtəd/ · /ˈɪtəd/ | Írad (RU: Ítad) | Duas sílabas. No inglês americano o t vira um r rápido, como o r de 'caro'. Comum na fala, raro na escrita. | It'd be nice to see you. · It'd be easier to call. |  | draft |
 | *we'd* | we would · we had | /wiːd/ · /wiːd/ | Uíd | We'd better = we had better. | We'd like to book a table. · We'd better leave now. |  | draft |
 | *they'd* | they would · they had | /ðeɪd/ · /ðeɪd/ | Dêid | O th é /ð/, não um d. 'd + verbo base = would; 'd + particípio = had. | They'd like more time. · They'd already gone home. |  | draft |
-| *that'd* | that would · that had | /ˈðætəd/ · /ˈðætəd/ | Dérad (RU: Détad) | No inglês americano o t vira um r rápido, como o r de 'caro'. Comum na fala, menos comum na escrita. | That'd be great, thanks. · That'd take too long. |  | draft |
+| *that'd* | that would · that had | /ˈðætəd/ · /ˈðætəd/ | Dérad (RU: Détad) | O th é /ð/, não um d. No inglês americano o t vira um r rápido, como o r de 'caro'. Comum na fala, menos comum na escrita. | That'd be great, thanks. · That'd take too long. |  | draft |
 
 ## Negativas
 
@@ -71,8 +71,8 @@ Gerado por `content/scripts/validate_contractions.py`. Não edite à mão.
 |---|---|---|---|---|---|---|---|
 | *isn't* | is not | /ˈɪzənt/ · /ˈɪzənt/ | Ízant | A segunda sílaba é quase só nt: Íz-nt. | It isn't ready yet. · She isn't at home. |  | draft |
 | *aren't* | are not | /ɑːrnt/ · /ɑːnt/ | Árnt (RU: Ánt) | Aren't I? é o tag normal depois de I am: I'm late, aren't I? | They aren't here yet. · We aren't sure. |  | draft |
-| *wasn't* | was not | /ˈwʌzənt/ · /ˈwɒzənt/ | Uâzant (RU: Uózant) | A segunda sílaba é quase só nt. | It wasn't my fault. · He wasn't at the meeting. |  | draft |
-| *weren't* | were not | /wɝːnt/ · /wɜːnt/ | Uêrnt (RU: Uênt) | Uma sílaba só: Uêrnt, e não Uêrent. | They weren't happy. · We weren't ready. |  | draft |
+| *wasn't* | was not | /ˈwʌzənt/, /ˈwɑːzənt/ · /ˈwɒzənt/ | Uâzant (RU: Uózant) | A segunda sílaba é quase só nt. | It wasn't my fault. · He wasn't at the meeting. |  | draft |
+| *weren't* | were not | /wɝːnt/ · /wɜːnt/ | Uêrnt (RU: Uênt) | Normalmente uma sílaba só, Uêrnt; no inglês americano também se ouve uma forma de duas sílabas, com uma vogal pequena entre o r e o nt. A vogal é a de were, e não o é de where. | They weren't happy. · We weren't ready. |  | draft |
 | *don't* | do not | /doʊnt/ · /dəʊnt/ | Dôunt | Use don't com I, you, we e they; com he, she e it, use doesn't. | I don't like coffee. · Don't worry. | ~~She don't work here.~~ → She doesn't work here. | draft |
 | *doesn't* | does not | /ˈdʌzənt/ · /ˈdʌzənt/ | Dâzant | Depois de doesn't, o verbo fica sem -s: she doesn't work (e não works). | He doesn't eat meat. · It doesn't matter. | ~~He doesn't works on Fridays.~~ → He doesn't work on Fridays. | draft |
 | *didn't* | did not | /ˈdɪdənt/ · /ˈdɪdənt/ | Dídant | A segunda sílaba é quase só nt. Depois de didn't, use o verbo base: I didn't go (e não went). | I didn't see the message. · We didn't have time. | ~~I didn't went to work.~~ → I didn't go to work. | draft |
@@ -102,19 +102,19 @@ Gerado por `content/scripts/validate_contractions.py`. Não edite à mão.
 
 | Contração | Forma cheia | IPA EUA · RU | Soa como | Avisos | Exemplos | Erro típico | Status |
 |---|---|---|---|---|---|---|---|
-| *let's* | let us | /lets/ · /lets/ | Léts | Let's faz uma sugestão (let's go); lets, sem apóstrofo, é o verbo let com he, she ou it (she lets me use her car). A forma cheia let us soa muito formal, e let us go também pode significar 'deixe a gente ir'. | Let's get started. · Let's talk about it tomorrow. |  | draft |
+| *let's* | let us | /lets/ · /lets/ | Léts | Let's faz uma sugestão (let's go); lets, sem apóstrofo, é o verbo let com he, she ou it (she lets me use her car). A forma cheia let us soa muito formal, e let us go também pode significar 'deixe a gente ir'. A negativa é let's not: let's not argue. Let's don't está errado. | Let's get started. · Let's talk about it tomorrow. | ~~Let's don't argue.~~ → Let's not argue. | draft |
 
 ## Reduções informais
 
 | Contração | Forma cheia | IPA EUA · RU | Soa como | Avisos | Exemplos | Erro típico | Status |
 |---|---|---|---|---|---|---|---|
-| *gonna* *(informal)* | going to | /ˈɡɑːnə/, /ɡənə/ · /ˈɡɒnə/, /ɡənə/ | Gána (RU: Góna) | Só para o futuro, going to + verbo: I'm gonna call her. Não para lugares: I'm going to the gym, nunca gonna the gym. Informal: tudo bem na fala; na escrita, use going to. | I'm gonna be late. · It's gonna rain. | ~~I'm gonna the office.~~ → I'm going to the office. · ~~I gonna call her.~~ → I'm gonna call her. | draft |
-| *wanna* *(informal)* | want to · want a | /ˈwɑːnə/ · /ˈwɒnə/ | Uána (RU: Uóna) | Só com I, you, we e they: he wants to, nunca he wanna. Informal: tudo bem na fala; na escrita, use want to. | Do you wanna grab lunch? · I wanna learn Spanish. | ~~He wanna go home.~~ → He wants to go home. | draft |
+| *gonna* *(informal)* | going to | /ˈɡɑːnə/, /ɡənə/ · /ˈɡɒnə/, /ɡənə/ | Gána (RU: Góna) | Só para going to + verbo (I'm gonna call her, I was gonna call her). Não para lugares: I'm going to the gym, nunca gonna the gym. Informal: tudo bem na fala; na escrita, use going to. | I'm gonna be late. · It's gonna rain. | ~~I'm gonna the office.~~ → I'm going to the office. · ~~I gonna call her.~~ → I'm gonna call her. | draft |
+| *wanna* *(informal)* | want to · want a | /ˈwɑːnə/ · /ˈwɒnə/ | Uána (RU: Uóna) | Wanna substitui want to, nunca wants to: he wants to go, e não he wanna go. Depois de does ou did serve para qualquer sujeito: Does he wanna come? Informal: tudo bem na fala; na escrita, use want to. | Do you wanna grab lunch? · I wanna learn Spanish. | ~~He wanna go home.~~ → He wants to go home. | draft |
 | *gotta* *(informal)* | (have) got to · (have) got a | /ˈɡɑːtə/ · /ˈɡɒtə/ | Gára (RU: Góta) | Quer dizer must ou have to: I gotta go = I have to go. No inglês americano o t vira um r rápido, como o r de 'caro'. | I gotta go. · You gotta see this. |  | draft |
 | *hafta* *(informal)* | have to | /ˈhæftə/ · /ˈhæftə/ | Réfta | Não se escreve assim: é como have to soa, porque o v vira f antes de to. Has to soa como hasta. Escreva sempre have to. | I have to work tomorrow. · Do you have to leave now? |  | draft |
 | *kinda* *(informal)* | kind of | /ˈkaɪndə/ · /ˈkaɪndə/ | Káinda | Quer dizer 'meio, um pouco' (I'm kinda tired) ou 'tipo de'. Informal: na escrita, use kind of. | I'm kinda busy right now. · It's kinda cold today. |  | draft |
 | *sorta* *(informal)* | sort of | /ˈsɔːrtə/ · /ˈsɔːtə/ | Sórta (RU: Sóta) | Quer dizer 'meio, um pouco', como kinda. Informal: na escrita, use sort of. | It's sorta complicated. · I sorta understand. |  | draft |
-| *dunno* *(informal)* | don't know | /dəˈnoʊ/ · /dəˈnəʊ/ | Danôu | A sílaba forte é a segunda: da-NÔU. Informal; quase sempre I dunno. | I dunno. · I dunno where he is. |  | draft |
+| *dunno* *(informal)* | don't know | /dəˈnoʊ/ · /dəˈnəʊ/, /ˈdʌnəʊ/ | Danôu | No inglês americano a sílaba forte é a segunda: da-NÔU. O britânico também acentua a primeira: DÂ-nou. Informal; quase sempre I dunno. | I dunno. · I dunno where he is. |  | draft |
 | *lemme* *(informal)* | let me | /ˈlemi/ · /ˈlemi/ | Lémi | Informal: na escrita, use let me. | Lemme check. · Lemme think about it. |  | draft |
 | *gimme* *(informal)* | give me | /ˈɡɪmi/ · /ˈɡɪmi/ | Gími | Num pedido pode soar grosseiro; para ser educado, diga Could you give me...? | Gimme a second. · Gimme five minutes. |  | draft |
 | *gotcha* *(informal)* | got you | /ˈɡɑːtʃə/ · /ˈɡɒtʃə/ | Gátcha (RU: Gótcha) | Quer dizer 'entendi' (Gotcha, thanks) ou 'te peguei'. | Gotcha, I'll fix it. · Gotcha! You fell for it. |  | draft |

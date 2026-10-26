@@ -20,6 +20,7 @@ ROOT = Path(__file__).resolve().parent.parent.parent
 FILE = ROOT / "content" / "contractions" / "contractions.json"
 REVIEW = ROOT / "content" / "contractions" / "REVIEW.md"
 IPA_US = ROOT / "data" / "tier1" / "ipa_dict" / "en_US.txt"
+RULES = ROOT / "content" / "rules" / "rules.jsonl"
 GROUPS = {"be": "be", "have": "have", "will": "will", "would_had": "would / had", "negative": "Negativas",
           "modal_have": "Modal + have", "let": "let's", "reduction": "Reduções informais"}
 REGISTERS = {"standard": "", "informal": " *(informal)*", "nonstandard": " *(fora do padrão)*"}
@@ -47,11 +48,12 @@ def comparable(ipa):
     return t
 
 
-def check(data, linter, ipa_dict):
+def check(data, linter, ipa_dict, rule_ids):
     problems, notes, seen = [], [], set()
     for item in data["items"]:
         c = item.get("contraction", "?")
         problems += [f"{c}: falta {f}" for f in REQUIRED if not item.get(f)]
+        problems += [f"{c}: regra inexistente {r}" for r in item.get("rule_ids", []) if r not in rule_ids]
         if c in seen:
             problems.append(f"{c}: repetida")
         seen.add(c)
@@ -110,7 +112,8 @@ def render_review(data):
 
 def main():
     data = json.loads(FILE.read_text(encoding="utf-8"))
-    problems, notes = check(data, Linter(), load_ipa_dict())
+    rule_ids = {json.loads(l)["id"] for l in RULES.read_text(encoding="utf-8").splitlines() if l.strip()}
+    problems, notes = check(data, Linter(), load_ipa_dict(), rule_ids)
     by_status = {}
     for item in data["items"]:
         by_status[item["status"]] = by_status.get(item["status"], 0) + 1
