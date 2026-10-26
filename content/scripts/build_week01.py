@@ -416,7 +416,6 @@ def main():
              + build_handwritten(config))
     for n, item in enumerate(items, 1):
         item["id"] = f"W01-{n:03d}"
-        item["status"] = "draft"
     order = ["id", "type", "theme", "rule_ids", "cefr", "prompt", "accepted", "frames", "linters_off", "model_answer",
              "structure", "examples", "source", "ai_generated", "status"]
     items = [{k: i[k] for k in order if k in i} for i in items]
@@ -424,6 +423,10 @@ def main():
     problems = check(items, load_rules(), linter)
     in_lesson = {i["prompt"]["pt"] for i in items if i["type"] == "cue_pt"}
     problems += [f"cue_pt_fix de uma frase fora da lição: {pt!r}" for pt in fixes if pt not in in_lesson]
+    # O status vem de handwritten.json (decisão do usuário); com qualquer problema, a lição volta a draft.
+    status = config.get("status", "draft") if not problems else "draft"
+    for item in items:
+        item["status"] = status
     with open(PACK / "items.jsonl", "w", encoding="utf-8") as f:
         for item in items:
             f.write(json.dumps(item, ensure_ascii=False, separators=(",", ":")) + "\n")

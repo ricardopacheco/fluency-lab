@@ -6,7 +6,11 @@ Ao retomar, comece por aqui. Ao encerrar uma sessão, atualize este arquivo. As 
 
 ## Estado
 
-**Lição 1** (`content/packs/week-01/`): as correções das verificações 1 e 2 estão aplicadas. Tudo continua `draft`.
+**Lição 1** (`content/packs/week-01/`): as correções das três verificações estão aplicadas, e os 100 itens estão `reviewed` desde 2026-10-25, por decisão do usuário.
+- **Como o status é definido:** vem do campo `status` de `handwritten.json`. O build volta a lição para `draft` se encontrar qualquer problema.
+- **Lacunas abertas:** a resposta aceita só por uma lacuna aberta também vai para a revisão diária (`via_open_slot()` em `frames.py`, decisão registrada em [03](03-requisitos-do-app.md#respostas-pessoais-moldes)). O `eval_frames.py` mostra quantas são: na bateria cega nova, as 11 erradas aceitas e 54 das 202 certas.
+
+**Contrações** (`content/contractions/`): 70 fichas escritas e aprovadas pelo usuário em 2026-10-25, em `draft` até a verificação. A validação é `content/scripts/validate_contractions.py`, que também gera o `REVIEW.md`.
 - **2ª verificação** (`verification-2.md`, Fable): dos 66 itens alterados, 37 estavam certos, 29 foram corrigidos e nenhum saiu.
   - **Frases novas e moldes:** entraram formas a mais no W01-002, 005, 013 (*authorization*) e 019 (*sometimes* no fim), além dos 25 moldes, das listas e dos padrões dos apêndices A a C.
   - **Listas novas em `slots.json`:** LOC, EMPLOYER, TECH_LIST, NO_PLACE, APPROX e MONTH. *at the army*, *in Nubank*, *in home*, *his/her* trocado e o Yes/No contraditório não passam mais.
@@ -100,19 +104,15 @@ Ao retomar, comece por aqui. Ao encerrar uma sessão, atualize este arquivo. As 
 
 ## Próximos passos, em ordem
 
-1. **Status da lição 1:** o usuário decidiu em 2026-10-25: tudo passa a `reviewed`, e a resposta aceita por uma lacuna aberta também vai para a revisão diária. O Claude está aplicando.
-2. **Tabela de contrações** com a didática de pronúncia (item 44). Decidido em 2026-10-25:
-   - núcleo + reduções, ~70 fichas;
-   - aproximação americana, com uma forma britânica quando muda muito;
-   - áudio depois, no app;
-   - chave de leitura e formato da amostra aprovados.
-
-   Em andamento: o Claude escreve as fichas e mostra antes de gravar.
-3. **Lembretes extras** para o usuário decidir (ele pediu sugestões):
+1. **Verificação da tabela de contrações** (`content/contractions/`, 70 fichas em `draft`): independente, com fontes (Longman e British Council, que abrem para o agente; Cambridge e Merriam-Webster dão 403), e depois a segunda verificação. Pontos de atenção:
+   - o IPA britânico, que não tem referência local;
+   - as 5 notas do validador (*that'd*, *must've*, *kinda*, *sorta*, *lemme*);
+   - a chave de leitura e as aproximações.
+2. **Lembretes extras** para o usuário decidir (ele pediu sugestões):
    - revisão diária e auditoria semanal (preparar o pacote para o Claude);
    - backup atrasado ou com falha.
-4. **Dicas de ouro na conversa** (item 48): decidir as salvaguardas propostas em [03](03-requisitos-do-app.md#conversa). São três: cartão ao lado da conversa, biblioteca de dicas revisadas e áudio real do material local (um "YouGlish local") antes da voz sintética.
-5. **Pendentes antigos:** mínimo de material por tema (item 30), importador (item 2), dicionário híbrido, nível CEFR nos itens do conjunto de referência (item 25).
+3. **Dicas de ouro na conversa** (item 48): decidir as salvaguardas propostas em [03](03-requisitos-do-app.md#conversa). São três: cartão ao lado da conversa, biblioteca de dicas revisadas e áudio real do material local (um "YouGlish local") antes da voz sintética.
+4. **Pendentes antigos:** mínimo de material por tema (item 30), importador (item 2), dicionário híbrido, nível CEFR nos itens do conjunto de referência (item 25).
 
 ## Comandos úteis
 
@@ -122,6 +122,7 @@ python3 pipeline/catalog.py fetch                   # baixa o que está marcado 
 python3 pipeline/catalog.py select --only <fonte> --latest N
 python3 -B content/scripts/build_week01.py          # monta a lição 1
 python3 -B content/scripts/eval_frames.py           # mede os moldes na bateria (--all lista as não reconhecidas)
+python3 -B content/scripts/validate_contractions.py # valida as fichas de contrações e gera o REVIEW.md
 python3 -B content/scripts/eval_linters.py --scan 3000000 --report content/linters/EVAL.md   # regras fixas
 python3 reminders/make_ics.py                       # gera o .ics dos lembretes
 ```

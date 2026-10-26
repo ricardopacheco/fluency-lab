@@ -48,10 +48,18 @@ PATTERNS = {
 }
 
 
-def load_slots(path=SLOTS_FILE):
-    """Padrões + listas fechadas, com as referências {NOME} já resolvidas."""
+# Lacunas que aceitam texto livre. Resposta aceita só por causa delas também vai para a revisão diária
+# (decisão do usuário, docs/03): é por elas que passam as erradas da bateria cega.
+OPEN_PATTERNS = ("JOB", "THING", "ORG_NAME", "PLACE_NAME")
+
+
+def load_slots(path=SLOTS_FILE, closed=False):
+    """Padrões + listas fechadas, com as referências {NOME} já resolvidas.
+    closed=True troca as lacunas abertas por um padrão que nunca casa."""
     lists = json.loads(path.read_text(encoding="utf-8"))["slots"]
     raw = dict(PATTERNS, **{name: "(?:%s)" % "|".join(items) for name, items in lists.items()})
+    if closed:
+        raw.update({name: r"(?!x)x" for name in OPEN_PATTERNS})
     resolved = {}
 
     def resolve(name, stack=()):
@@ -67,9 +75,10 @@ def load_slots(path=SLOTS_FILE):
 
 
 SLOTS = load_slots()
+CLOSED_SLOTS = load_slots(closed=True)
 
 
-def _translate(frame):
+def _translate(frame, slots=SLOTS):
     """Cada palavra ou lacuna vira ' ' + átomo; a resposta normalizada é
     comparada com um espaço na frente. Assim um trecho opcional leva o próprio
     espaço junto: 'I [usually] wake' → ' i(?: usually)? wake'."""
@@ -78,7 +87,7 @@ def _translate(frame):
         ch = frame[i]
         if ch == "{":
             end = frame.index("}", i)
-            out.append(" " + SLOTS[frame[i + 1:end]])
+            out.append(" " + slots[frame[i + 1:end]])
             i = end + 1
         elif ch in "[(":
             out.append("(?:")
@@ -99,12 +108,18 @@ def _translate(frame):
 
 
 @lru_cache(maxsize=None)
-def compile_frame(frame):
-    return re.compile(_translate(frame))
+def compile_frame(frame, closed=False):
+    return re.compile(_translate(frame, CLOSED_SLOTS if closed else SLOTS))
 
 
-def matches(frame, answer):
-    return bool(compile_frame(frame).match(" " + normalize(answer)))
+def matches(frame, answer, closed=False):
+    return bool(compile_frame(frame, closed).match(" " + normalize(answer)))
+
+
+def via_open_slot(frames, answer):
+    """A resposta só é aceita com uma lacuna aberta (profissão, tarefa, empresa, lugar):
+    o app diz "certo", e a tentativa também vai para a revisão diária."""
+    return any(matches(f, answer) for f in frames) and not any(matches(f, answer, closed=True) for f in frames)
 
 
 def judge(frames, answer, linter, linters_off=()):
