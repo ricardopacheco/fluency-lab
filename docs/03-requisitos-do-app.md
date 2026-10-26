@@ -110,10 +110,11 @@ Contrações são gramática e também pronúncia. Cada contração tem uma fich
 
 A tabela de contrações, as aproximações e a chave de leitura das aproximações são escritas pelo Claude, conferidas em dicionários (Cambridge, Oxford) e passam pelas etapas de qualidade antes de entrar no app.
 
-A tabela está em `content/contractions/contractions.json`, e a revisão legível fica em `content/contractions/REVIEW.md`. Ela foi escrita em 2026-10-25 e está em `draft` até a verificação.
+A tabela está em `content/contractions/contractions.json`, e a revisão legível fica em `content/contractions/REVIEW.md`. Ela foi escrita em 2026-10-25 e está `reviewed` desde o mesmo dia, depois de duas verificações (`content/contractions/verification-1.md` e `verification-2.md`).
 - **Escopo:** 70 fichas: 58 contrações gramaticais (be, have, will, would/had, negativas, modal + have, *let's*) e 12 reduções informais (*gonna*, *wanna*, *gotta*, *hafta*, *kinda*, *sorta*, *dunno*, *lemme*, *gimme*, *gotcha*, *outta*, *'cause*), com aviso de registro.
 - **Aproximação:** pela pronúncia americana. Uma forma britânica aparece só quando muda muito: *can't* "Ként" / "Kánt", o *r* final, o *t* que não vira "r".
-- **Chave de leitura:** o acento marca a sílaba forte, como no português; "â" é o /ʌ/ forte (*doesn't* = "Dâzant"); o "a" sem acento é a vogal fraca; o "r" entre vogais é o "r" de "caro" (*it'll* = "Íral").
+- **Chave de leitura:** o acento marca a sílaba forte, como no português; "â" é o /ʌ/ forte, sem nasal (*doesn't* = "Dâzant"); o "é" também representa o /æ/; o "a" sem acento é a vogal fraca; o "r" entre vogais é o "r" de "caro" (*it'll* = "Íral"); o "g" é sempre o de "gato".
+- **Leitura pelas regras do português:** a 2ª verificação mostrou que o brasileiro lê certas letras pelo português ("s" entre vogais = z, "di" = "dji", "m" final nasal). Onde isso engana, a aproximação muda (*mustn't* = "Mâssant") ou a ficha avisa (*didn't*, *I'm*, *gimme*).
 - **Áudio:** cada ficha guarda o lugar do áudio, que entra no app (voz local e trechos reais do material).
 - **Validação:** `content/scripts/validate_contractions.py`.
 

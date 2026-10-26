@@ -1,10 +1,10 @@
 {
- "note": "Fichas de contrações e reduções (item 44, docs/03 'Contrações: como soam'). IPA no estilo dos dicionários (Cambridge/Longman): EUA com /oʊ/, /ɑː/, /r/; Reino Unido com /əʊ/, /ɒ/, sem r final. 'sounds_like' é a aproximação para quem fala português, pela pronúncia americana; 'sounds_like_uk' só aparece quando o britânico muda muito. O áudio entra depois, no app (campo audio). Escritas pelo Claude; draft até a verificação.",
+ "note": "Fichas de contrações e reduções (item 44, docs/03 'Contrações: como soam'). IPA no estilo dos dicionários (Cambridge/Longman): EUA com /oʊ/, /ɑː/, /r/; Reino Unido com /əʊ/, /ɒ/, sem r final. 'sounds_like' é a aproximação para quem fala português, pela pronúncia americana; 'sounds_like_uk' só aparece quando o britânico muda muito. O áudio entra depois, no app (campo audio). Escritas pelo Claude; reviewed em 2026-10-25, depois de duas verificações (verification-1.md e verification-2.md).",
  "key_en": [
   "Accent marks show the strong syllable and the vowel quality: á, é (open, as in 'pé'), ê (closed, as in 'você'), í, ó (open, as in 'pó'), ô (closed, as in 'avô'), ú, and â (as in 'câmara', but without the nasal sound), which is the strong /ʌ/ of doesn't = 'Dâzant'. é also stands for the English /æ/ of can't = 'Ként' and that's = 'Déts', a vowel more open than 'pé', almost á.",
   "A vowel without an accent is weak. An unaccented a is the neutral vowel /ə/, like the final a of 'casa' said quickly.",
   "R at the start: the r of 'rato' (the English h). r between vowels: the light r of 'caro' (an American t between vowels becomes this sound: it'll = 'Íral'). r at the end or before a consonant: the English r, with the tongue tip curled back, like the 'caipira' r of 'porta'.",
-  "Ch as in 'chá' (/ʃ/). Tch as in 'tchau'. i before a vowel is the English y: iú as in 'you' (you'd = 'Iúd'), British you're = 'Ió'. u before a vowel is the English w (we're = 'Uír').",
+  "Ch as in 'chá' (/ʃ/). Tch as in 'tchau'. i before a vowel is the English y: iú as in 'you' (you'd = 'Iúd'), British you're = 'Ió'. u before a vowel is the English w (we're = 'Uír'). G is always the g of 'gato', even before i: gimme = 'Gími', not 'Jími'.",
   "D at the start of they're, that's, there's and the other th- forms (they've, they'll, they'd, that'll, that'd): an approximation of th (/ð/); the card warns about it. In don't, doesn't, didn't and dunno it is a real d.",
   "A final consonant ends cleanly, with no vowel after it: 'Íts', not 'Ítis'."
  ],
@@ -12,7 +12,7 @@
   "Acento: marca a sílaba forte e o timbre da vogal: á, é (aberto, de 'pé'), ê (fechado, de 'você'), í, ó (aberto, de 'pó'), ô (fechado, de 'avô'), ú, e â (de 'câmara', mas sem o som nasal), que é o /ʌ/ forte de doesn't = 'Dâzant'. O é também representa o /æ/ do inglês de can't = 'Ként' e that's = 'Déts', uma vogal mais aberta que a de 'pé', quase á.",
   "Vogal sem acento é fraca. O a sem acento é a vogal neutra /ə/, como o a final de 'casa' falado rápido.",
   "R no começo: o r de 'rato' (o h do inglês). r entre vogais: o r fraco de 'caro' (o t americano entre vogais vira esse som: it'll = 'Íral'). r no fim ou antes de consoante: o r do inglês, com a ponta da língua dobrada para trás, como o r 'caipira' de 'porta'.",
-  "Ch como em 'chá' (/ʃ/). Tch como em 'tchau'. i antes de vogal é o y do inglês: iú como em 'you' (you'd = 'Iúd'), you're britânico = 'Ió'. u antes de vogal é o w do inglês (we're = 'Uír').",
+  "Ch como em 'chá' (/ʃ/). Tch como em 'tchau'. i antes de vogal é o y do inglês: iú como em 'you' (you'd = 'Iúd'), you're britânico = 'Ió'. u antes de vogal é o w do inglês (we're = 'Uír'). G é sempre o g de 'gato', mesmo antes de i: gimme = 'Gími', e não 'Jími'.",
   "D no começo de they're, that's, there's e das outras formas com th- (they've, they'll, they'd, that'll, that'd): aproximação do th (/ð/); a ficha avisa. Em don't, doesn't, didn't e dunno é um d de verdade.",
   "Consoante final termina seco, sem vogal depois: 'Íts', e não 'Ítis'."
  ],
@@ -34,11 +34,13 @@
    "sounds_like": "Áim",
    "warnings_en": [
     "In fast speech it can shrink to /əm/, but the m must still be heard: it carries the verb.",
-    "At the end of a short answer, don't contract: Yes, I am (not Yes, I'm)."
+    "At the end of a short answer, don't contract: Yes, I am (not Yes, I'm).",
+    "Close the lips on the final m: Áim is not the nasal 'im' of 'sim'."
    ],
    "warnings_pt": [
     "Na fala rápida pode encolher para /əm/, mas o m precisa aparecer: é ele que carrega o verbo.",
-    "No fim de uma resposta curta, não contraia: Yes, I am (e não Yes, I'm)."
+    "No fim de uma resposta curta, não contraia: Yes, I am (e não Yes, I'm).",
+    "Feche os lábios no m final: Áim não é o 'im' nasal de 'sim'."
    ],
    "examples": [
     "I'm a backend developer.",
@@ -58,7 +60,7 @@
     "P-CONTRACTIONS"
    ],
    "audio": null,
-   "status": "draft"
+   "status": "reviewed"
   },
   {
    "contraction": "you're",
@@ -96,7 +98,7 @@
     }
    ],
    "audio": null,
-   "status": "draft"
+   "status": "reviewed"
   },
   {
    "contraction": "he's",
@@ -129,7 +131,7 @@
     "P-H-R"
    ],
    "audio": null,
-   "status": "draft"
+   "status": "reviewed"
   },
   {
    "contraction": "she's",
@@ -159,7 +161,7 @@
     "She's already left."
    ],
    "audio": null,
-   "status": "draft"
+   "status": "reviewed"
   },
   {
    "contraction": "it's",
@@ -199,7 +201,7 @@
     "P-I-IH"
    ],
    "audio": null,
-   "status": "draft"
+   "status": "reviewed"
   },
   {
    "contraction": "we're",
@@ -227,7 +229,7 @@
     "We're having lunch now."
    ],
    "audio": null,
-   "status": "draft"
+   "status": "reviewed"
   },
   {
    "contraction": "they're",
@@ -266,7 +268,7 @@
     "P-TH"
    ],
    "audio": null,
-   "status": "draft"
+   "status": "reviewed"
   },
   {
    "contraction": "that's",
@@ -300,7 +302,7 @@
     "P-AE-EH"
    ],
    "audio": null,
-   "status": "draft"
+   "status": "reviewed"
   },
   {
    "contraction": "there's",
@@ -341,7 +343,7 @@
     "P-TH"
    ],
    "audio": null,
-   "status": "draft"
+   "status": "reviewed"
   },
   {
    "contraction": "here's",
@@ -372,7 +374,7 @@
     "P-H-R"
    ],
    "audio": null,
-   "status": "draft"
+   "status": "reviewed"
   },
   {
    "contraction": "what's",
@@ -393,18 +395,18 @@
    "sounds_like_uk": "Uóts",
    "warnings_en": [
     "The wh is just a w.",
-    "In casual American speech, 's can also be does: What's that mean? = What does that mean?"
+    "In casual speech, 's can also be does: What's that mean? = What does that mean?"
    ],
    "warnings_pt": [
     "O wh é só um w.",
-    "Na fala americana informal, o 's também pode ser does: What's that mean? = What does that mean?"
+    "Na fala informal, o 's também pode ser does: What's that mean? = What does that mean?"
    ],
    "examples": [
     "What's the plan for today?",
     "What's happened to the server?"
    ],
    "audio": null,
-   "status": "draft"
+   "status": "reviewed"
   },
   {
    "contraction": "where's",
@@ -433,7 +435,7 @@
     "Where's my phone?"
    ],
    "audio": null,
-   "status": "draft"
+   "status": "reviewed"
   },
   {
    "contraction": "who's",
@@ -470,7 +472,7 @@
     "P-H-R"
    ],
    "audio": null,
-   "status": "draft"
+   "status": "reviewed"
   },
   {
    "contraction": "how's",
@@ -489,11 +491,11 @@
    "sounds_like": "Ráuz",
    "warnings_en": [
     "The 's is a z sound: Ráuz, not Ráus.",
-    "In casual American speech, 's can also be does: How's that sound? = How does that sound?"
+    "In casual speech, 's can also be does: How's that sound? = How does that sound?"
    ],
    "warnings_pt": [
     "O 's tem som de z: Ráuz, e não Ráus.",
-    "Na fala americana informal, o 's também pode ser does: How's that sound? = How does that sound?"
+    "Na fala informal, o 's também pode ser does: How's that sound? = How does that sound?"
    ],
    "examples": [
     "How's it going?",
@@ -503,7 +505,7 @@
     "P-H-R"
    ],
    "audio": null,
-   "status": "draft"
+   "status": "reviewed"
   },
   {
    "contraction": "I've",
@@ -541,7 +543,7 @@
     "P-CONTRACTIONS"
    ],
    "audio": null,
-   "status": "draft"
+   "status": "reviewed"
   },
   {
    "contraction": "you've",
@@ -568,7 +570,7 @@
     "You've been really helpful."
    ],
    "audio": null,
-   "status": "draft"
+   "status": "reviewed"
   },
   {
    "contraction": "we've",
@@ -595,7 +597,7 @@
     "We've got a problem."
    ],
    "audio": null,
-   "status": "draft"
+   "status": "reviewed"
   },
   {
    "contraction": "they've",
@@ -625,7 +627,7 @@
     "P-TH"
    ],
    "audio": null,
-   "status": "draft"
+   "status": "reviewed"
   },
   {
    "contraction": "I'll",
@@ -663,7 +665,7 @@
     "P-FINAL-L-TI"
    ],
    "audio": null,
-   "status": "draft"
+   "status": "reviewed"
   },
   {
    "contraction": "you'll",
@@ -690,7 +692,10 @@
     "You'll need a password."
    ],
    "audio": null,
-   "status": "draft"
+   "status": "reviewed",
+   "rule_ids": [
+    "P-FINAL-L-TI"
+   ]
   },
   {
    "contraction": "he'll",
@@ -717,10 +722,11 @@
     "He'll call you back."
    ],
    "rule_ids": [
-    "P-H-R"
+    "P-H-R",
+    "P-FINAL-L-TI"
    ],
    "audio": null,
-   "status": "draft"
+   "status": "reviewed"
   },
   {
    "contraction": "she'll",
@@ -747,7 +753,10 @@
     "She'll be fine."
    ],
    "audio": null,
-   "status": "draft"
+   "status": "reviewed",
+   "rule_ids": [
+    "P-FINAL-L-TI"
+   ]
   },
   {
    "contraction": "it'll",
@@ -777,7 +786,11 @@
     "It'll take about an hour."
    ],
    "audio": null,
-   "status": "draft"
+   "status": "reviewed",
+   "rule_ids": [
+    "P-I-IH",
+    "P-FINAL-L-TI"
+   ]
   },
   {
    "contraction": "we'll",
@@ -807,7 +820,7 @@
     "P-I-IH"
    ],
    "audio": null,
-   "status": "draft"
+   "status": "reviewed"
   },
   {
    "contraction": "they'll",
@@ -836,10 +849,11 @@
     "They'll let us know."
    ],
    "rule_ids": [
-    "P-TH"
+    "P-TH",
+    "P-FINAL-L-TI"
    ],
    "audio": null,
-   "status": "draft"
+   "status": "reviewed"
   },
   {
    "contraction": "that'll",
@@ -871,10 +885,11 @@
     "That'll be ten dollars."
    ],
    "rule_ids": [
-    "P-TH"
+    "P-TH",
+    "P-AE-EH"
    ],
    "audio": null,
-   "status": "draft"
+   "status": "reviewed"
   },
   {
    "contraction": "I'd",
@@ -912,7 +927,7 @@
     }
    ],
    "audio": null,
-   "status": "draft"
+   "status": "reviewed"
   },
   {
    "contraction": "you'd",
@@ -940,7 +955,7 @@
     "You'd better hurry."
    ],
    "audio": null,
-   "status": "draft"
+   "status": "reviewed"
   },
   {
    "contraction": "he'd",
@@ -971,7 +986,7 @@
     "P-H-R"
    ],
    "audio": null,
-   "status": "draft"
+   "status": "reviewed"
   },
   {
    "contraction": "she'd",
@@ -999,7 +1014,7 @@
     "She'd already eaten."
    ],
    "audio": null,
-   "status": "draft"
+   "status": "reviewed"
   },
   {
    "contraction": "it'd",
@@ -1030,7 +1045,10 @@
     "It'd be easier to call."
    ],
    "audio": null,
-   "status": "draft"
+   "status": "reviewed",
+   "rule_ids": [
+    "P-I-IH"
+   ]
   },
   {
    "contraction": "we'd",
@@ -1058,7 +1076,7 @@
     "We'd better leave now."
    ],
    "audio": null,
-   "status": "draft"
+   "status": "reviewed"
   },
   {
    "contraction": "they'd",
@@ -1091,7 +1109,7 @@
     "P-TH"
    ],
    "audio": null,
-   "status": "draft"
+   "status": "reviewed"
   },
   {
    "contraction": "that'd",
@@ -1124,10 +1142,11 @@
     "That'd take too long."
    ],
    "rule_ids": [
-    "P-TH"
+    "P-TH",
+    "P-AE-EH"
    ],
    "audio": null,
-   "status": "draft"
+   "status": "reviewed"
   },
   {
    "contraction": "isn't",
@@ -1154,7 +1173,10 @@
     "She isn't at home."
    ],
    "audio": null,
-   "status": "draft"
+   "status": "reviewed",
+   "rule_ids": [
+    "P-I-IH"
+   ]
   },
   {
    "contraction": "aren't",
@@ -1185,7 +1207,7 @@
     "R-Q-TAG"
    ],
    "audio": null,
-   "status": "draft"
+   "status": "reviewed"
   },
   {
    "contraction": "wasn't",
@@ -1214,7 +1236,7 @@
     "He wasn't at the meeting."
    ],
    "audio": null,
-   "status": "draft"
+   "status": "reviewed"
   },
   {
    "contraction": "weren't",
@@ -1242,7 +1264,7 @@
     "We weren't ready."
    ],
    "audio": null,
-   "status": "draft"
+   "status": "reviewed"
   },
   {
    "contraction": "don't",
@@ -1278,7 +1300,7 @@
     "R-PS-NEG"
    ],
    "audio": null,
-   "status": "draft"
+   "status": "reviewed"
   },
   {
    "contraction": "doesn't",
@@ -1314,7 +1336,7 @@
     "R-PS-NEG"
    ],
    "audio": null,
-   "status": "draft"
+   "status": "reviewed"
   },
   {
    "contraction": "didn't",
@@ -1332,11 +1354,13 @@
    "sounds_like": "Dídant",
    "warnings_en": [
     "The second syllable is almost just nt.",
-    "After didn't, use the base verb: I didn't go (not went)."
+    "After didn't, use the base verb: I didn't go (not went).",
+    "The d before i is a real d, not 'dj': Dídant, not 'Djídant'."
    ],
    "warnings_pt": [
     "A segunda sílaba é quase só nt.",
-    "Depois de didn't, use o verbo base: I didn't go (e não went)."
+    "Depois de didn't, use o verbo base: I didn't go (e não went).",
+    "O d antes de i é um d de verdade, não 'dj': Dídant, e não 'Djídant'."
    ],
    "examples": [
     "I didn't see the message.",
@@ -1349,10 +1373,12 @@
     }
    ],
    "rule_ids": [
-    "R-PAST-DID-BASE"
+    "R-PAST-DID-BASE",
+    "P-FINAL-L-TI",
+    "P-I-IH"
    ],
    "audio": null,
-   "status": "draft"
+   "status": "reviewed"
   },
   {
    "contraction": "haven't",
@@ -1379,10 +1405,11 @@
     "We haven't met."
    ],
    "rule_ids": [
-    "P-H-R"
+    "P-H-R",
+    "P-AE-EH"
    ],
    "audio": null,
-   "status": "draft"
+   "status": "reviewed"
   },
   {
    "contraction": "hasn't",
@@ -1409,10 +1436,11 @@
     "It hasn't rained this week."
    ],
    "rule_ids": [
-    "P-H-R"
+    "P-H-R",
+    "P-AE-EH"
    ],
    "audio": null,
-   "status": "draft"
+   "status": "reviewed"
   },
   {
    "contraction": "hadn't",
@@ -1439,10 +1467,11 @@
     "They hadn't arrived yet."
    ],
    "rule_ids": [
-    "P-H-R"
+    "P-H-R",
+    "P-AE-EH"
    ],
    "audio": null,
-   "status": "draft"
+   "status": "reviewed"
   },
   {
    "contraction": "won't",
@@ -1469,7 +1498,7 @@
     "It won't take long."
    ],
    "audio": null,
-   "status": "draft"
+   "status": "reviewed"
   },
   {
    "contraction": "wouldn't",
@@ -1496,7 +1525,7 @@
     "She wouldn't tell me."
    ],
    "audio": null,
-   "status": "draft"
+   "status": "reviewed"
   },
   {
    "contraction": "can't",
@@ -1527,7 +1556,7 @@
     "P-AE-EH"
    ],
    "audio": null,
-   "status": "draft"
+   "status": "reviewed"
   },
   {
    "contraction": "couldn't",
@@ -1554,7 +1583,7 @@
     "Sorry, I couldn't make it."
    ],
    "audio": null,
-   "status": "draft"
+   "status": "reviewed"
   },
   {
    "contraction": "shouldn't",
@@ -1581,7 +1610,7 @@
     "We shouldn't wait."
    ],
    "audio": null,
-   "status": "draft"
+   "status": "reviewed"
   },
   {
    "contraction": "mustn't",
@@ -1596,13 +1625,13 @@
    "ipa_uk": [
     "/ˈmʌsənt/"
    ],
-   "sounds_like": "Mâsant",
+   "sounds_like": "Mâssant",
    "warnings_en": [
-    "The first t is silent: Mâsant.",
+    "The first t is silent: Mâssant.",
     "Mustn't means it is not allowed; for 'it is not necessary', use don't have to. More common in British English."
    ],
    "warnings_pt": [
-    "O primeiro t é mudo: Mâsant.",
+    "O primeiro t é mudo: Mâssant.",
     "Mustn't quer dizer que não pode; para 'não precisa', use don't have to. Mais comum no inglês britânico."
    ],
    "examples": [
@@ -1613,7 +1642,7 @@
     "R-MUST-HAVE-TO"
    ],
    "audio": null,
-   "status": "draft"
+   "status": "reviewed"
   },
   {
    "contraction": "needn't",
@@ -1640,7 +1669,7 @@
     "You needn't come if you're busy."
    ],
    "audio": null,
-   "status": "draft"
+   "status": "reviewed"
   },
   {
    "contraction": "ain't",
@@ -1671,7 +1700,7 @@
     "I ain't got time for this."
    ],
    "audio": null,
-   "status": "draft"
+   "status": "reviewed"
   },
   {
    "contraction": "should've",
@@ -1707,7 +1736,7 @@
     "P-CONTRACTIONS"
    ],
    "audio": null,
-   "status": "draft"
+   "status": "reviewed"
   },
   {
    "contraction": "would've",
@@ -1745,7 +1774,7 @@
     "R-COND-3"
    ],
    "audio": null,
-   "status": "draft"
+   "status": "reviewed"
   },
   {
    "contraction": "could've",
@@ -1780,7 +1809,7 @@
     }
    ],
    "audio": null,
-   "status": "draft"
+   "status": "reviewed"
   },
   {
    "contraction": "might've",
@@ -1808,7 +1837,7 @@
     "She might've missed the bus."
    ],
    "audio": null,
-   "status": "draft"
+   "status": "reviewed"
   },
   {
    "contraction": "must've",
@@ -1835,7 +1864,7 @@
     "I must've forgotten."
    ],
    "audio": null,
-   "status": "draft"
+   "status": "reviewed"
   },
   {
    "contraction": "let's",
@@ -1872,7 +1901,7 @@
     }
    ],
    "audio": null,
-   "status": "draft"
+   "status": "reviewed"
   },
   {
    "contraction": "gonna",
@@ -1917,7 +1946,7 @@
     "R-FUT-GOING-TO"
    ],
    "audio": null,
-   "status": "draft"
+   "status": "reviewed"
   },
   {
    "contraction": "wanna",
@@ -1954,7 +1983,7 @@
     }
    ],
    "audio": null,
-   "status": "draft"
+   "status": "reviewed"
   },
   {
    "contraction": "gotta",
@@ -1985,7 +2014,7 @@
     "You gotta see this."
    ],
    "audio": null,
-   "status": "draft"
+   "status": "reviewed"
   },
   {
    "contraction": "hafta",
@@ -2013,10 +2042,11 @@
     "Do you have to leave now?"
    ],
    "rule_ids": [
-    "P-H-R"
+    "P-H-R",
+    "P-AE-EH"
    ],
    "audio": null,
-   "status": "draft"
+   "status": "reviewed"
   },
   {
    "contraction": "kinda",
@@ -2045,7 +2075,7 @@
     "It's kinda cold today."
    ],
    "audio": null,
-   "status": "draft"
+   "status": "reviewed"
   },
   {
    "contraction": "sorta",
@@ -2075,7 +2105,7 @@
     "I sorta understand."
    ],
    "audio": null,
-   "status": "draft"
+   "status": "reviewed"
   },
   {
    "contraction": "dunno",
@@ -2085,7 +2115,8 @@
     "don't know"
    ],
    "ipa_us": [
-    "/dəˈnoʊ/"
+    "/dəˈnoʊ/",
+    "/ˈdʌnoʊ/"
    ],
    "ipa_uk": [
     "/dəˈnəʊ/",
@@ -2093,11 +2124,11 @@
    ],
    "sounds_like": "Danôu",
    "warnings_en": [
-    "In American English the stress is on the second syllable: da-NÔU. British English also stresses the first: DÂ-nou.",
+    "The stress can fall on either syllable, da-NÔU or DÂ-nou: dictionaries list both, in American and in British English.",
     "Informal; usually I dunno."
    ],
    "warnings_pt": [
-    "No inglês americano a sílaba forte é a segunda: da-NÔU. O britânico também acentua a primeira: DÂ-nou.",
+    "A sílaba forte pode ser qualquer uma das duas, da-NÔU ou DÂ-nou: os dicionários registram as duas, no inglês americano e no britânico.",
     "Informal; quase sempre I dunno."
    ],
    "examples": [
@@ -2105,7 +2136,7 @@
     "I dunno where he is."
    ],
    "audio": null,
-   "status": "draft"
+   "status": "reviewed"
   },
   {
    "contraction": "lemme",
@@ -2135,7 +2166,7 @@
     "R-VP-LET-MAKE"
    ],
    "audio": null,
-   "status": "draft"
+   "status": "reviewed"
   },
   {
    "contraction": "gimme",
@@ -2152,20 +2183,23 @@
    ],
    "sounds_like": "Gími",
    "warnings_en": [
-    "It can sound rude in a request; to be polite, say Could you give me...?"
+    "It can sound rude in a request; to be polite, say Could you give me...?",
+    "The g is the hard g of 'gato': Gími, not 'Jími'."
    ],
    "warnings_pt": [
-    "Num pedido pode soar grosseiro; para ser educado, diga Could you give me...?"
+    "Num pedido pode soar grosseiro; para ser educado, diga Could you give me...?",
+    "O g é o g de 'gato': Gími, e não 'Jími'."
    ],
    "examples": [
     "Gimme a second.",
     "Gimme five minutes."
    ],
    "rule_ids": [
-    "R-POLITE-REQ"
+    "R-POLITE-REQ",
+    "P-I-IH"
    ],
    "audio": null,
-   "status": "draft"
+   "status": "reviewed"
   },
   {
    "contraction": "gotcha",
@@ -2193,7 +2227,7 @@
     "Gotcha! You fell for it."
    ],
    "audio": null,
-   "status": "draft"
+   "status": "reviewed"
   },
   {
    "contraction": "outta",
@@ -2223,7 +2257,7 @@
     "We're outta coffee."
    ],
    "audio": null,
-   "status": "draft"
+   "status": "reviewed"
   },
   {
    "contraction": "'cause",
@@ -2256,7 +2290,7 @@
     "I left early 'cause I had a meeting."
    ],
    "audio": null,
-   "status": "draft"
+   "status": "reviewed"
   }
  ]
 }

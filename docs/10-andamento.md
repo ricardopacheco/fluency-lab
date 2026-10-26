@@ -10,17 +10,22 @@ Ao retomar, comece por aqui. Ao encerrar uma sessão, atualize este arquivo. As 
 - **Como o status é definido:** vem do campo `status` de `handwritten.json`. O build volta a lição para `draft` se encontrar qualquer problema.
 - **Lacunas abertas:** a resposta aceita só por uma lacuna aberta também vai para a revisão diária (`via_open_slot()` em `frames.py`, decisão registrada em [03](03-requisitos-do-app.md#respostas-pessoais-moldes)). O `eval_frames.py` mostra quantas são: na bateria cega nova, as 11 erradas aceitas e 54 das 202 certas.
 
-**Contrações** (`content/contractions/`): 70 fichas escritas e aprovadas pelo usuário em 2026-10-25, em `draft` até a segunda verificação. A validação é `content/scripts/validate_contractions.py`, que também gera o `REVIEW.md` e confere se as regras citadas existem.
+**Contrações** (`content/contractions/`): 70 fichas escritas e aprovadas pelo usuário em 2026-10-25, `reviewed` no mesmo dia, depois de duas verificações. A validação é `content/scripts/validate_contractions.py`, que também gera o `REVIEW.md` e confere se as regras citadas existem.
 - **1ª verificação** (`verification-1.md`, Fable), aplicada com o OK do usuário: das 70 fichas, 61 estavam certas e 9 foram corrigidas.
   - **Erros de conteúdo do Claude:** em *he's*, "'s + particípio = has" (falso em *he's married*); em *wanna*, "só com I, you, we e they" (proibia *Does he wanna come?*).
   - **Avisos amenizados:** *weren't*, *you're*, *gonna*.
   - **Formas a mais:** *dunno* britânico, *wasn't* americano, e o aviso do *th* em *that'll* e *that'd*.
   - **Chave de leitura:** o "â" é sem nasal; o "é" também representa o /æ/; o "i" antes de vogal é o *y*; a linha do "D" ficou completa.
-- **Acréscimos do Claude, aprovados pelo usuário e ainda não verificados:**
+- **Acréscimos do Claude, aprovados pelo usuário e confirmados na 2ª verificação:**
   - *let's not* (e o erro *Let's don't*);
-  - *'s* = *does* em *what's* e *how's*;
+  - *'s* = *does* em *what's* e *how's*, sem o rótulo "americano";
   - *'d rather* no *I'd*;
-  - as regras P-TH, P-H-R, P-AE-EH e P-I-IH ligadas às fichas.
+  - as regras P-TH, P-H-R, P-AE-EH, P-I-IH e P-FINAL-L-TI ligadas às fichas em que o som aparece.
+- **2ª verificação** (`verification-2.md`, Fable, com uma releitura independente antes de ver a 1ª): das 70 fichas, 65 estavam certas e 5 foram corrigidas, todas por leitura pelas regras do português:
+  - *mustn't* "Mâsant" → "Mâssant", porque "s" entre vogais vira z;
+  - "g" sempre de "gato" na chave e na ficha do *gimme*;
+  - avisos do "di" ≠ "dji" no *didn't* e do "m" final no *I'm*;
+  - *dunno* com as duas tonicidades nas duas variedades.
 - **IPA:** todo o IPA americano e britânico foi confirmado. As 5 notas do validador são variantes do ipa_dict; o *kinda* /ˈkɪndə/ de lá é outra palavra (um babuíno).
 - **2ª verificação** (`verification-2.md`, Fable): dos 66 itens alterados, 37 estavam certos, 29 foram corrigidos e nenhum saiu.
   - **Frases novas e moldes:** entraram formas a mais no W01-002, 005, 013 (*authorization*) e 019 (*sometimes* no fim), além dos 25 moldes, das listas e dos padrões dos apêndices A a C.
@@ -115,12 +120,11 @@ Ao retomar, comece por aqui. Ao encerrar uma sessão, atualize este arquivo. As 
 
 ## Próximos passos, em ordem
 
-1. **2ª verificação da tabela de contrações** (disparada em 2026-10-25, com o relatório em `content/contractions/verification-2.md`): as 9 correções aplicadas, os acréscimos ainda não verificados e uma releitura independente. Depois, trazer as correções para o usuário decidir e passar as fichas a `reviewed`.
-2. **Lembretes extras** para o usuário decidir (ele pediu sugestões):
+1. **Lembretes extras** para o usuário decidir (ele pediu sugestões):
    - revisão diária e auditoria semanal (preparar o pacote para o Claude);
    - backup atrasado ou com falha.
-3. **Dicas de ouro na conversa** (item 48): decidir as salvaguardas propostas em [03](03-requisitos-do-app.md#conversa). São três: cartão ao lado da conversa, biblioteca de dicas revisadas e áudio real do material local (um "YouGlish local") antes da voz sintética.
-4. **Pendentes antigos:** mínimo de material por tema (item 30), importador (item 2), dicionário híbrido, nível CEFR nos itens do conjunto de referência (item 25).
+2. **Dicas de ouro na conversa** (item 48): decidir as salvaguardas propostas em [03](03-requisitos-do-app.md#conversa). São três: cartão ao lado da conversa, biblioteca de dicas revisadas e áudio real do material local (um "YouGlish local") antes da voz sintética.
+3. **Pendentes antigos:** mínimo de material por tema (item 30), importador (item 2), dicionário híbrido, nível CEFR nos itens do conjunto de referência (item 25).
 
 ## Comandos úteis
 
