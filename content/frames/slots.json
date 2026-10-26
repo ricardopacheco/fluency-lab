@@ -400,7 +400,27 @@
    "ai",
    "llms",
    "openai",
-   "anthropic"
+   "anthropic",
+   "android",
+   "ios",
+   "react native",
+   "oracle",
+   "sql server",
+   "scala",
+   "clojure",
+   "haskell",
+   "express",
+   "nest js",
+   "nestjs",
+   "nuxt",
+   "jquery",
+   "pandas",
+   "numpy",
+   "pytorch",
+   "tensorflow",
+   "dynamodb",
+   "cassandra",
+   "net"
   ],
   "START": [
    "right away",
@@ -412,7 +432,7 @@
    "this (?:monday|tuesday|wednesday|thursday|friday)",
    "next (?:week|month)",
    "the week after next",
-   "in (?:a|one) (?:week|month)",
+   "in (?:a|one|1) (?:week|month)",
    "in (?:[2-9]|[1-9]\\d|two|three|four|five|six|seven|eight|nine|ten|fifteen|twenty|thirty|forty five|sixty|ninety) (?:weeks|days|months)",
    "in (?:about|around) (?:a|one) (?:week|month)",
    "in (?:about|around) (?:two|three|four|five|six|2|3|4|5|6) (?:weeks|months)",
@@ -450,7 +470,10 @@
    "whenever you want me to",
    "whenever you need me to",
    "as soon as you want",
-   "whenever"
+   "whenever",
+   "on the (?:\\d{1,2}(?:st|nd|rd|th)?|first|second|third|fourth|fifth|tenth|fifteenth|twentieth)",
+   "the (?:first|1st|second|2nd|fifteenth|15th) of (?:{MONTH}|next month)",
+   "next year"
   ],
   "WHEN": [
    "in the morning",
@@ -828,7 +851,7 @@
    "(?:(?:some|a glass of) )?milk",
    "(?:(?:some|a glass of) )?(?:orange )?juice",
    "(?:(?:some|a glass of) )?water",
-   "(?:(?:some|a piece of|a slice of|two pieces of|two slices of) )?bread(?: (?:and|with) butter)?",
+   "(?:(?:some|a piece of|a slice of|two pieces of|two slices of) )?(?:(?:french|whole wheat|whole grain|white) )?bread(?: (?:and|with) butter)?",
    "(?:(?:some|a piece of|a slice of|two pieces of|two slices of) )?toast(?: with butter)?",
    "avocado toast",
    "(?:(?:some|two|three) )?(?:(?:scrambled|fried|boiled) )?eggs",
@@ -865,7 +888,11 @@
    "something light",
    "something quick",
    "(?:a )?fruit salad",
-   "(?:two|three|a couple of) coffees"
+   "(?:two|three|a couple of) coffees",
+   "(?:some )?bacon",
+   "bacon and eggs",
+   "eggs and bacon",
+   "(?:some )?cheese bread"
   ],
   "NO_PLACE": [
    "home",
@@ -929,6 +956,15 @@
   ],
   "TECH_LIST": [
    "{TECH}(?: (?:and |plus |or )?{TECH}){0,6}"
+  ],
+  "COMPANION": [
+   "my (?:wife|husband|partner|girlfriend|boyfriend|family|kids|children|son|daughter|parents|friends|dog|dogs|brother|sister|wife and kids|wife and daughter|wife and son|husband and kids|family and friends)",
+   "friends",
+   "some friends",
+   "a few friends",
+   "the family",
+   "the kids",
+   "the whole family"
   ]
  }
 }

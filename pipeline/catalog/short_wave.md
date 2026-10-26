@@ -2,108 +2,108 @@
 
 Licença: NPR: For Personal Use Only. Marque `[x]` no que quer baixar e rode `python3 pipeline/catalog.py fetch`.
 
-Total: 1580 · marcados: 100 (1.2 GB) · já baixados: 0
+Total: 1580 · marcados: 100 (1.2 GB) · já baixados: 100
 
-- [x] `20261023-45cb4476` 2026-10-23 · The dormant viruses in all of us may help explain long COVID · 14 MB · com transcrição
-- [x] `20261021-a8858b90` 2026-10-21 · Can planting more trees make allergies worse? · 11 MB · com transcrição
-- [x] `20261020-2e7fa76c` 2026-10-20 · What are the odds we're not alone in the universe? · 14 MB · com transcrição
-- [x] `20261019-4e17e9de` 2026-10-19 · What the world's leading researchers think about saunas · 13 MB · com transcrição
-- [x] `20261016-7aae24c2` 2026-10-16 · The terrifying physics of prehistoric sea monsters · 9 MB · com transcrição
-- [x] `20261015-7561815b` 2026-10-15 · What's at stake if we can't regrow our forests · 13 MB · com transcrição
-- [x] `20261014-ca4d9b10` 2026-10-14 · What Flock cameras really see – and how · 15 MB · com transcrição
-- [x] `20261013-c30d8806` 2026-10-13 · The sound of fear: Why so many animals scream · 13 MB · com transcrição
-- [x] `20261009-9f77ebd8` 2026-10-09 · One of the toughest parts of ADHD is left out of the diagnosis · 12 MB · com transcrição
-- [x] `20261007-4e686ef2` 2026-10-07 · What's missing from the lethal injection conversation · 14 MB · com transcrição
-- [x] `20261006-7fa0fbc5` 2026-10-06 · Science-backed guidance for healthy screen time · 12 MB · com transcrição
-- [x] `20261005-9dffb6a7` 2026-10-05 · The genetic secret helping bats survive a deadly epidemic · 13 MB · com transcrição
-- [x] `20261002-674f17ff` 2026-10-02 · Eating alone may be secretly spiking your blood sugar · 10 MB · com transcrição
-- [x] `20260930-2618962a` 2026-09-30 · How much of Earth's life is still undiscovered? · 13 MB · com transcrição
-- [x] `20260929-490f9374` 2026-09-29 · What social media gets wrong about inflammation · 14 MB · com transcrição
-- [x] `20260928-e490e28d` 2026-09-28 · A fall mystery: why do only certain leaves turn red? · 13 MB · com transcrição
-- [x] `20260925-9ef623b5` 2026-09-25 · 'Super' El Niño is coming. What should you expect? · 12 MB · com transcrição
-- [x] `20260923-ff570ecb` 2026-09-23 · Vaccinated or not, we’re on the brink of a measles epidemic · 14 MB · com transcrição
-- [x] `20260922-81536db9` 2026-09-22 · The science of self-worth (and how to boost yours) · 12 MB · com transcrição
-- [x] `20260919-fbd9f134` 2026-09-19 · Why we should all be 'bookmaxxing' · 11 MB · com transcrição
-- [x] `20260918-c0cbcd20` 2026-09-18 · The latest on AI panic — and whether it's justified · 14 MB · com transcrição
-- [x] `20260916-6d88d8e4` 2026-09-16 · When batteries get a facelift, so does renewable energy · 13 MB · com transcrição
-- [x] `20260915-9180828a` 2026-09-15 · Why you'll probably be misdiagnosed in your lifetime · 13 MB · com transcrição
-- [x] `20260914-13a374bf` 2026-09-14 · Should race affect BMI guidelines? Doctors are split · 13 MB · com transcrição
-- [x] `20260911-a1234246` 2026-09-11 · How scientists discovered that animals are doctors, too · 13 MB · com transcrição
-- [x] `20260909-5d7237bf` 2026-09-09 · Lindsay Clancy and postpartum psychosis · 14 MB · com transcrição
-- [x] `20260908-a6ad3218` 2026-09-08 · How hurricanes triggered lizard evolution · 11 MB · com transcrição
-- [x] `20260907-93079869` 2026-09-07 · When is your brain actually 'adult'? · 13 MB · com transcrição
-- [x] `20260904-df4d82cb` 2026-09-04 · A new investigation shows heat is even deadlier than we thought · 14 MB · com transcrição
-- [x] `20260902-375af424` 2026-09-02 · The science of emotional regulation — and how to do it better · 12 MB · com transcrição
-- [x] `20260901-7e8c122c` 2026-09-01 · What can seashells teach us about the health of our oceans? · 13 MB · com transcrição
-- [x] `20260831-125a2700` 2026-08-31 · Football is here – and so is a new study on CTE · 14 MB · com transcrição
-- [x] `20260828-949a2bc3` 2026-08-28 · NASA's newest telescope has a top secret past · 13 MB · com transcrição
-- [x] `20260826-5db49735` 2026-08-26 · How your metabolism could alter your mental health · 12 MB · com transcrição
-- [x] `20260825-11a5d283` 2026-08-25 · AI-made viruses could be the future of medicine · 11 MB · com transcrição
-- [x] `20260824-4d1d0f70` 2026-08-24 · How much has the U.S.’s wildlife changed since Lewis and Clark? · 13 MB · com transcrição
-- [x] `20260821-86ba759f` 2026-08-21 · Why scientists are stoked about mysterious black hole stars · 12 MB · com transcrição
-- [x] `20260819-301a3f0c` 2026-08-19 · More men are taking testosterone. What gives? · 14 MB · com transcrição
-- [x] `20260818-8c10d709` 2026-08-18 · A survivor's view from inside a tornado · 12 MB · com transcrição
-- [x] `20260817-68662b31` 2026-08-17 · Could future wars be fought by AI? · 14 MB · com transcrição
-- [x] `20260814-bd1e630a` 2026-08-14 · Inside Colombia's big quake – and why more could be coming · 12 MB · com transcrição
-- [x] `20260813-0d3d55c6` 2026-08-13 · How to see the year's best meteor shower tonight · 12 MB · com transcrição
-- [x] `20260812-b6e31f94` 2026-08-12 · Can you spot AI-written stories? Listen and find out · 12 MB · com transcrição
-- [x] `20260811-4e0e67af` 2026-08-11 · How to see this week's eclipse (and the next big one) · 12 MB · com transcrição
-- [x] `20260810-824d1392` 2026-08-10 · Mirror cells could threaten life on Earth. Why are we building them? · 13 MB · com transcrição
-- [x] `20260808-6df908c9` 2026-08-08 · The Midnight Rebellion: Almost Midnight · 16 MB · com transcrição
-- [x] `20260807-438215dd` 2026-08-07 · The red flags that may be hiding in your poop · 12 MB · com transcrição
-- [x] `20260805-1c0f4dc9` 2026-08-05 · Shooting stars are just pea-sized rocks... and other space wonders · 11 MB · com transcrição
-- [x] `20260804-35934907` 2026-08-04 · More food and money, less disease: Senegal's surprising eco-experiment · 13 MB · com transcrição
-- [x] `20260803-975bb139` 2026-08-03 · The new era of AI-powered cybercrime · 12 MB · com transcrição
-- [x] `20260731-5d20df64` 2026-07-31 · Want to spend a year living in NASA's Mars simulation? · 12 MB · com transcrição
-- [x] `20260729-ef0b5c76` 2026-07-29 · Are extreme wildfires the new normal? · 13 MB · com transcrição
-- [x] `20260728-29f0ecea` 2026-07-28 · A cooler of eggs and a bold plan to save leopard sharks · 13 MB · com transcrição
-- [x] `20260727-5f1073ef` 2026-07-27 · Could this nasal spray replace all your vaccines one day? · 10 MB · com transcrição
-- [x] `20260724-8a146dca` 2026-07-24 · The problem with modern avocados — and the ancient solution · 9 MB · com transcrição
-- [x] `20260722-ea1ac994` 2026-07-22 · Does the science of peptides live up to the hype? · 12 MB · com transcrição
-- [x] `20260721-f4eafcc9` 2026-07-21 · Cyclosporiasis: the science, risks and red flags · 10 MB · com transcrição
-- [x] `20260720-846915be` 2026-07-20 · Are Trump and AI driving a nuclear power boom? · 13 MB · com transcrição
-- [x] `20260717-3503940b` 2026-07-17 · Why did designing the World Cup pitches take eight years? · 13 MB · com transcrição
-- [x] `20260715-a1b799d1` 2026-07-15 · Our favorite brains, including Einstein's stolen one · 13 MB · com transcrição
-- [x] `20260714-71d4dd4e` 2026-07-14 · What's this super-aging butterfly’s longevity secret? · 13 MB · com transcrição
-- [x] `20260713-69ccd826` 2026-07-13 · How should we decide who, or what, is conscious? · 13 MB · com transcrição
-- [x] `20260710-cc1d4f2a` 2026-07-10 · Plot twist: We're probably way undercounting insects on Earth · 9 MB · com transcrição
-- [x] `20260708-6a850c06` 2026-07-08 · NASA's race against time to rescue a falling satellite · 11 MB · com transcrição
-- [x] `20260707-d8518f63` 2026-07-07 · Could this anti-aging dog pill lead to one for you too? · 11 MB · com transcrição
-- [x] `20260706-c4624fce` 2026-07-06 · Sky Uber? Air taxis could be here soon · 14 MB · com transcrição
-- [x] `20260703-a4ec5ac6` 2026-07-03 · This July 4th, are you a thrill- or chill-seeker? · 13 MB · com transcrição
-- [x] `20260701-c8e5ca95` 2026-07-01 · Is setting your trash on fire a good idea? · 13 MB · com transcrição
-- [x] `20260630-9950b546` 2026-06-30 · Ticks are a growing problem, no matter where you live · 13 MB · com transcrição
-- [x] `20260629-8b0a3d07` 2026-06-29 · Is working from home actually good for you? · 13 MB · com transcrição
-- [x] `20260626-10345bf9` 2026-06-26 · Salty Clouds aren’t the only strange thing about this object in space · 9 MB · com transcrição
-- [x] `20260624-13816a9b` 2026-06-24 · Did Trump's foreign aid cuts fuel the Ebola outbreak? · 10 MB · com transcrição
-- [x] `20260623-fd9373f9` 2026-06-23 · What can a tornado teach us about kindness? · 12 MB · com transcrição
-- [x] `20260622-5377a99c` 2026-06-22 · Inside the mysterious minds of horses · 13 MB · com transcrição
-- [x] `20260619-e70a0e06` 2026-06-19 · Why scientists launched two little robots to the moon · 10 MB · com transcrição
-- [x] `20260617-5a35efa5` 2026-06-17 · Is sewage the future of green aviation? · 12 MB · com transcrição
-- [x] `20260616-7e255d35` 2026-06-16 · Could air pollution make your memory worse? · 10 MB · com transcrição
-- [x] `20260615-f3d04e9e` 2026-06-15 · Inside the lab taste-testing the world's chocolate · 10 MB · com transcrição
-- [x] `20260612-72d2f296` 2026-06-12 · Why your sunscreen is finally getting a major upgrade · 9 MB · com transcrição
-- [x] `20260610-d35cae03` 2026-06-10 · How a single flu shot could protect you for decades · 11 MB · com transcrição
-- [x] `20260609-5fec2ede` 2026-06-09 · Your DNA is changing all the time. Here’s why · 14 MB · com transcrição
-- [x] `20260608-60870b8f` 2026-06-08 · Inner monologues are still a mystery · 14 MB · com transcrição
-- [x] `20260605-8102441b` 2026-06-05 · Prepare to be baffled by what we don't know about eels · 13 MB · com transcrição
-- [x] `20260603-ad62c285` 2026-06-03 · This common garden plant summons wasps as bodyguards · 9 MB · com transcrição
-- [x] `20260602-538a5ac1` 2026-06-02 · Why are scientists planting tiny forests in big cities? · 12 MB · com transcrição
-- [x] `20260601-982e89dd` 2026-06-01 · Why you can't stop scrolling: the science of 'dark flow' · 12 MB · com transcrição
-- [x] `20260529-c506b7cd` 2026-05-29 · This distant planet has wild weather and gemstone clouds · 9 MB · com transcrição
-- [x] `20260527-29b36d69` 2026-05-27 · Should we reengineer the world's deadliest animal? · 12 MB · com transcrição
-- [x] `20260526-d7129820` 2026-05-26 · Is it getting windier? · 11 MB · com transcrição
-- [x] `20260525-56e2d496` 2026-05-25 · The magic — and science — of synchronous fireflies · 13 MB · com transcrição
-- [x] `20260522-8e164732` 2026-05-22 · The supertree shielding coastlines and storing carbon · 12 MB · com transcrição
-- [x] `20260520-2b5b9458` 2026-05-20 · Why renaming this common hormonal disorder is a huge deal · 13 MB · com transcrição
-- [x] `20260519-aef17e50` 2026-05-19 · A solution for California's water woes · 14 MB · com transcrição
-- [x] `20260518-c555e97e` 2026-05-18 · What's up with your nightmares? · 14 MB · com transcrição
-- [x] `20260515-2b545704` 2026-05-15 · A chemical found in fish could help reinvent your sunscreen · 10 MB · com transcrição
-- [x] `20260513-ee32bbb8` 2026-05-13 · Should you be fibermaxxing? Here's what the science says · 12 MB · com transcrição
-- [x] `20260512-109260a9` 2026-05-12 · Why Swedish scientists gave salmon cocaine · 10 MB · com transcrição
-- [x] `20260511-cf651f61` 2026-05-11 · Without this pill, lots of people would be dead · 14 MB · com transcrição
-- [x] `20260508-dea0dd63` 2026-05-08 · Hantavirus: the risks, the science and what you need to know · 12 MB · com transcrição
-- [x] `20260506-e11e8ff3` 2026-05-06 · How science is taking tripping mainstream · 12 MB · com transcrição
+- [x] `20261023-45cb4476` 2026-10-23 · The dormant viruses in all of us may help explain long COVID · 14 MB · com transcrição ✅
+- [x] `20261021-a8858b90` 2026-10-21 · Can planting more trees make allergies worse? · 11 MB · com transcrição ✅
+- [x] `20261020-2e7fa76c` 2026-10-20 · What are the odds we're not alone in the universe? · 14 MB · com transcrição ✅
+- [x] `20261019-4e17e9de` 2026-10-19 · What the world's leading researchers think about saunas · 13 MB · com transcrição ✅
+- [x] `20261016-7aae24c2` 2026-10-16 · The terrifying physics of prehistoric sea monsters · 9 MB · com transcrição ✅
+- [x] `20261015-7561815b` 2026-10-15 · What's at stake if we can't regrow our forests · 13 MB · com transcrição ✅
+- [x] `20261014-ca4d9b10` 2026-10-14 · What Flock cameras really see – and how · 15 MB · com transcrição ✅
+- [x] `20261013-c30d8806` 2026-10-13 · The sound of fear: Why so many animals scream · 13 MB · com transcrição ✅
+- [x] `20261009-9f77ebd8` 2026-10-09 · One of the toughest parts of ADHD is left out of the diagnosis · 12 MB · com transcrição ✅
+- [x] `20261007-4e686ef2` 2026-10-07 · What's missing from the lethal injection conversation · 14 MB · com transcrição ✅
+- [x] `20261006-7fa0fbc5` 2026-10-06 · Science-backed guidance for healthy screen time · 12 MB · com transcrição ✅
+- [x] `20261005-9dffb6a7` 2026-10-05 · The genetic secret helping bats survive a deadly epidemic · 13 MB · com transcrição ✅
+- [x] `20261002-674f17ff` 2026-10-02 · Eating alone may be secretly spiking your blood sugar · 10 MB · com transcrição ✅
+- [x] `20260930-2618962a` 2026-09-30 · How much of Earth's life is still undiscovered? · 13 MB · com transcrição ✅
+- [x] `20260929-490f9374` 2026-09-29 · What social media gets wrong about inflammation · 14 MB · com transcrição ✅
+- [x] `20260928-e490e28d` 2026-09-28 · A fall mystery: why do only certain leaves turn red? · 13 MB · com transcrição ✅
+- [x] `20260925-9ef623b5` 2026-09-25 · 'Super' El Niño is coming. What should you expect? · 12 MB · com transcrição ✅
+- [x] `20260923-ff570ecb` 2026-09-23 · Vaccinated or not, we’re on the brink of a measles epidemic · 14 MB · com transcrição ✅
+- [x] `20260922-81536db9` 2026-09-22 · The science of self-worth (and how to boost yours) · 12 MB · com transcrição ✅
+- [x] `20260919-fbd9f134` 2026-09-19 · Why we should all be 'bookmaxxing' · 11 MB · com transcrição ✅
+- [x] `20260918-c0cbcd20` 2026-09-18 · The latest on AI panic — and whether it's justified · 14 MB · com transcrição ✅
+- [x] `20260916-6d88d8e4` 2026-09-16 · When batteries get a facelift, so does renewable energy · 13 MB · com transcrição ✅
+- [x] `20260915-9180828a` 2026-09-15 · Why you'll probably be misdiagnosed in your lifetime · 13 MB · com transcrição ✅
+- [x] `20260914-13a374bf` 2026-09-14 · Should race affect BMI guidelines? Doctors are split · 13 MB · com transcrição ✅
+- [x] `20260911-a1234246` 2026-09-11 · How scientists discovered that animals are doctors, too · 13 MB · com transcrição ✅
+- [x] `20260909-5d7237bf` 2026-09-09 · Lindsay Clancy and postpartum psychosis · 14 MB · com transcrição ✅
+- [x] `20260908-a6ad3218` 2026-09-08 · How hurricanes triggered lizard evolution · 11 MB · com transcrição ✅
+- [x] `20260907-93079869` 2026-09-07 · When is your brain actually 'adult'? · 13 MB · com transcrição ✅
+- [x] `20260904-df4d82cb` 2026-09-04 · A new investigation shows heat is even deadlier than we thought · 14 MB · com transcrição ✅
+- [x] `20260902-375af424` 2026-09-02 · The science of emotional regulation — and how to do it better · 12 MB · com transcrição ✅
+- [x] `20260901-7e8c122c` 2026-09-01 · What can seashells teach us about the health of our oceans? · 13 MB · com transcrição ✅
+- [x] `20260831-125a2700` 2026-08-31 · Football is here – and so is a new study on CTE · 14 MB · com transcrição ✅
+- [x] `20260828-949a2bc3` 2026-08-28 · NASA's newest telescope has a top secret past · 13 MB · com transcrição ✅
+- [x] `20260826-5db49735` 2026-08-26 · How your metabolism could alter your mental health · 12 MB · com transcrição ✅
+- [x] `20260825-11a5d283` 2026-08-25 · AI-made viruses could be the future of medicine · 11 MB · com transcrição ✅
+- [x] `20260824-4d1d0f70` 2026-08-24 · How much has the U.S.’s wildlife changed since Lewis and Clark? · 13 MB · com transcrição ✅
+- [x] `20260821-86ba759f` 2026-08-21 · Why scientists are stoked about mysterious black hole stars · 12 MB · com transcrição ✅
+- [x] `20260819-301a3f0c` 2026-08-19 · More men are taking testosterone. What gives? · 14 MB · com transcrição ✅
+- [x] `20260818-8c10d709` 2026-08-18 · A survivor's view from inside a tornado · 12 MB · com transcrição ✅
+- [x] `20260817-68662b31` 2026-08-17 · Could future wars be fought by AI? · 14 MB · com transcrição ✅
+- [x] `20260814-bd1e630a` 2026-08-14 · Inside Colombia's big quake – and why more could be coming · 12 MB · com transcrição ✅
+- [x] `20260813-0d3d55c6` 2026-08-13 · How to see the year's best meteor shower tonight · 12 MB · com transcrição ✅
+- [x] `20260812-b6e31f94` 2026-08-12 · Can you spot AI-written stories? Listen and find out · 12 MB · com transcrição ✅
+- [x] `20260811-4e0e67af` 2026-08-11 · How to see this week's eclipse (and the next big one) · 12 MB · com transcrição ✅
+- [x] `20260810-824d1392` 2026-08-10 · Mirror cells could threaten life on Earth. Why are we building them? · 13 MB · com transcrição ✅
+- [x] `20260808-6df908c9` 2026-08-08 · The Midnight Rebellion: Almost Midnight · 16 MB · com transcrição ✅
+- [x] `20260807-438215dd` 2026-08-07 · The red flags that may be hiding in your poop · 12 MB · com transcrição ✅
+- [x] `20260805-1c0f4dc9` 2026-08-05 · Shooting stars are just pea-sized rocks... and other space wonders · 11 MB · com transcrição ✅
+- [x] `20260804-35934907` 2026-08-04 · More food and money, less disease: Senegal's surprising eco-experiment · 13 MB · com transcrição ✅
+- [x] `20260803-975bb139` 2026-08-03 · The new era of AI-powered cybercrime · 12 MB · com transcrição ✅
+- [x] `20260731-5d20df64` 2026-07-31 · Want to spend a year living in NASA's Mars simulation? · 12 MB · com transcrição ✅
+- [x] `20260729-ef0b5c76` 2026-07-29 · Are extreme wildfires the new normal? · 13 MB · com transcrição ✅
+- [x] `20260728-29f0ecea` 2026-07-28 · A cooler of eggs and a bold plan to save leopard sharks · 13 MB · com transcrição ✅
+- [x] `20260727-5f1073ef` 2026-07-27 · Could this nasal spray replace all your vaccines one day? · 10 MB · com transcrição ✅
+- [x] `20260724-8a146dca` 2026-07-24 · The problem with modern avocados — and the ancient solution · 9 MB · com transcrição ✅
+- [x] `20260722-ea1ac994` 2026-07-22 · Does the science of peptides live up to the hype? · 12 MB · com transcrição ✅
+- [x] `20260721-f4eafcc9` 2026-07-21 · Cyclosporiasis: the science, risks and red flags · 10 MB · com transcrição ✅
+- [x] `20260720-846915be` 2026-07-20 · Are Trump and AI driving a nuclear power boom? · 13 MB · com transcrição ✅
+- [x] `20260717-3503940b` 2026-07-17 · Why did designing the World Cup pitches take eight years? · 13 MB · com transcrição ✅
+- [x] `20260715-a1b799d1` 2026-07-15 · Our favorite brains, including Einstein's stolen one · 13 MB · com transcrição ✅
+- [x] `20260714-71d4dd4e` 2026-07-14 · What's this super-aging butterfly’s longevity secret? · 13 MB · com transcrição ✅
+- [x] `20260713-69ccd826` 2026-07-13 · How should we decide who, or what, is conscious? · 13 MB · com transcrição ✅
+- [x] `20260710-cc1d4f2a` 2026-07-10 · Plot twist: We're probably way undercounting insects on Earth · 9 MB · com transcrição ✅
+- [x] `20260708-6a850c06` 2026-07-08 · NASA's race against time to rescue a falling satellite · 11 MB · com transcrição ✅
+- [x] `20260707-d8518f63` 2026-07-07 · Could this anti-aging dog pill lead to one for you too? · 11 MB · com transcrição ✅
+- [x] `20260706-c4624fce` 2026-07-06 · Sky Uber? Air taxis could be here soon · 14 MB · com transcrição ✅
+- [x] `20260703-a4ec5ac6` 2026-07-03 · This July 4th, are you a thrill- or chill-seeker? · 13 MB · com transcrição ✅
+- [x] `20260701-c8e5ca95` 2026-07-01 · Is setting your trash on fire a good idea? · 13 MB · com transcrição ✅
+- [x] `20260630-9950b546` 2026-06-30 · Ticks are a growing problem, no matter where you live · 13 MB · com transcrição ✅
+- [x] `20260629-8b0a3d07` 2026-06-29 · Is working from home actually good for you? · 13 MB · com transcrição ✅
+- [x] `20260626-10345bf9` 2026-06-26 · Salty Clouds aren’t the only strange thing about this object in space · 9 MB · com transcrição ✅
+- [x] `20260624-13816a9b` 2026-06-24 · Did Trump's foreign aid cuts fuel the Ebola outbreak? · 10 MB · com transcrição ✅
+- [x] `20260623-fd9373f9` 2026-06-23 · What can a tornado teach us about kindness? · 12 MB · com transcrição ✅
+- [x] `20260622-5377a99c` 2026-06-22 · Inside the mysterious minds of horses · 13 MB · com transcrição ✅
+- [x] `20260619-e70a0e06` 2026-06-19 · Why scientists launched two little robots to the moon · 10 MB · com transcrição ✅
+- [x] `20260617-5a35efa5` 2026-06-17 · Is sewage the future of green aviation? · 12 MB · com transcrição ✅
+- [x] `20260616-7e255d35` 2026-06-16 · Could air pollution make your memory worse? · 10 MB · com transcrição ✅
+- [x] `20260615-f3d04e9e` 2026-06-15 · Inside the lab taste-testing the world's chocolate · 10 MB · com transcrição ✅
+- [x] `20260612-72d2f296` 2026-06-12 · Why your sunscreen is finally getting a major upgrade · 9 MB · com transcrição ✅
+- [x] `20260610-d35cae03` 2026-06-10 · How a single flu shot could protect you for decades · 11 MB · com transcrição ✅
+- [x] `20260609-5fec2ede` 2026-06-09 · Your DNA is changing all the time. Here’s why · 14 MB · com transcrição ✅
+- [x] `20260608-60870b8f` 2026-06-08 · Inner monologues are still a mystery · 14 MB · com transcrição ✅
+- [x] `20260605-8102441b` 2026-06-05 · Prepare to be baffled by what we don't know about eels · 13 MB · com transcrição ✅
+- [x] `20260603-ad62c285` 2026-06-03 · This common garden plant summons wasps as bodyguards · 9 MB · com transcrição ✅
+- [x] `20260602-538a5ac1` 2026-06-02 · Why are scientists planting tiny forests in big cities? · 12 MB · com transcrição ✅
+- [x] `20260601-982e89dd` 2026-06-01 · Why you can't stop scrolling: the science of 'dark flow' · 12 MB · com transcrição ✅
+- [x] `20260529-c506b7cd` 2026-05-29 · This distant planet has wild weather and gemstone clouds · 9 MB · com transcrição ✅
+- [x] `20260527-29b36d69` 2026-05-27 · Should we reengineer the world's deadliest animal? · 12 MB · com transcrição ✅
+- [x] `20260526-d7129820` 2026-05-26 · Is it getting windier? · 11 MB · com transcrição ✅
+- [x] `20260525-56e2d496` 2026-05-25 · The magic — and science — of synchronous fireflies · 13 MB · com transcrição ✅
+- [x] `20260522-8e164732` 2026-05-22 · The supertree shielding coastlines and storing carbon · 12 MB · com transcrição ✅
+- [x] `20260520-2b5b9458` 2026-05-20 · Why renaming this common hormonal disorder is a huge deal · 13 MB · com transcrição ✅
+- [x] `20260519-aef17e50` 2026-05-19 · A solution for California's water woes · 14 MB · com transcrição ✅
+- [x] `20260518-c555e97e` 2026-05-18 · What's up with your nightmares? · 14 MB · com transcrição ✅
+- [x] `20260515-2b545704` 2026-05-15 · A chemical found in fish could help reinvent your sunscreen · 10 MB · com transcrição ✅
+- [x] `20260513-ee32bbb8` 2026-05-13 · Should you be fibermaxxing? Here's what the science says · 12 MB · com transcrição ✅
+- [x] `20260512-109260a9` 2026-05-12 · Why Swedish scientists gave salmon cocaine · 10 MB · com transcrição ✅
+- [x] `20260511-cf651f61` 2026-05-11 · Without this pill, lots of people would be dead · 14 MB · com transcrição ✅
+- [x] `20260508-dea0dd63` 2026-05-08 · Hantavirus: the risks, the science and what you need to know · 12 MB · com transcrição ✅
+- [x] `20260506-e11e8ff3` 2026-05-06 · How science is taking tripping mainstream · 12 MB · com transcrição ✅
 - [ ] `20260505-25bc93e5` 2026-05-05 · This medical condition stumped doctors for years · 14 MB · com transcrição
 - [ ] `20260504-7590f955` 2026-05-04 · The secret behind clownfish stripes and more fishy fascinations · 12 MB · com transcrição
 - [ ] `20260501-af92c85f` 2026-05-01 · Coffee is complex. Can science standardize it for the better? · 10 MB · com transcrição

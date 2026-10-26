@@ -63,10 +63,10 @@
    "cefr": "A1",
    "question": "Do you work from home?",
    "frames": [
-    "(Yes, I do|No, I don't)[ (every day|most of the time|sometimes|one day a week|{N2} days (a|per) week|on {DAY}|on {DAY} and {DAY}|most days)].",
+    "(Yes, I do|No, I don't)[ (every day|most of the time|sometimes|one day a week|{N2} days (a|per) week|on {DAY}|on {DAY} and {DAY}|most days|once a week|twice a week|{N2} times (a|per) week|{N2} or {N2} days (a|per) week|a few days a week|a couple of days a week)].",
     "No, I don't[ work from home].",
-    "[Yes, I do, |Yes, ]I work (from home|remotely|at home)[ (every day|most of the time|sometimes|full time|one day a week|{N2} days (a|per) week|on {DAY}|on {DAY} and {DAY}|most days)][ and (go to|work from|work at|work in) the office [the other ]{N2} days].",
-    "[No, I don't, |No, ]I work (in the office|at the office|on site|on-site|from the office)[ (every day|most of the time|full time|one day a week|{N2} days (a|per) week|on {DAY}|on {DAY} and {DAY}|most days)].",
+    "[Yes, I do, |Yes, ]I work (from home|remotely|at home)[ (every day|most of the time|sometimes|full time|one day a week|{N2} days (a|per) week|on {DAY}|on {DAY} and {DAY}|most days|once a week|twice a week|{N2} times (a|per) week|{N2} or {N2} days (a|per) week|a few days a week|a couple of days a week)][ and (go to|work from|work at|work in) the office [the other ]{N2} days].",
+    "[No, I don't, |No, ]I work (in the office|at the office|on site|on-site|from the office)[ (every day|most of the time|full time|one day a week|{N2} days (a|per) week|on {DAY}|on {DAY} and {DAY}|most days|once a week|twice a week|{N2} times (a|per) week|{N2} or {N2} days (a|per) week|a few days a week|a couple of days a week)].",
     "[Yes, ]I work from home (one day|{N2} days) (a|per) week.",
     "[Yes, ]I'm [(fully|100 percent|100) ]remote.",
     "Yes, (fully remote|100 percent remote|remote|hybrid|(one day|{N2} days) (a|per) week).",
@@ -87,7 +87,7 @@
     "Yes, I work from home two days a week."
    ],
    "theme": "work_interview",
-   "ref": "verification-2 apêndice A"
+   "ref": "verification-3 apêndice A"
   },
   {
    "rule_ids": [
@@ -187,7 +187,8 @@
     "(He's|He is|She's|She is|My best friend is) (unemployed|retired|a student|self-employed|a freelancer|a stay-at-home (mom|dad|parent)|between jobs|looking for a job|a college student|a grad student|a PhD student|a public servant|a civil servant).",
     "(He|She|My best friend) (doesn't work|isn't working|is not working|doesn't have a job|is looking for a job)[ (right now|at the moment)].",
     "He (has|owns|runs) his own (business|company|shop|store|restaurant|studio|agency|clinic|practice).",
-    "She (has|owns|runs) her own (business|company|shop|store|restaurant|studio|agency|clinic|practice)."
+    "She (has|owns|runs) her own (business|company|shop|store|restaurant|studio|agency|clinic|practice).",
+    "(He's|He is|She's|She is|My best friend is) (a|an) {JOB} in {CITY}."
    ],
    "model_answer": "She's a teacher.",
    "structure": [
@@ -199,7 +200,7 @@
     "She's an accountant."
    ],
    "theme": "people_family",
-   "ref": "verification-2 apêndice A"
+   "ref": "verification-3 apêndice A"
   },
   {
    "rule_ids": [
@@ -218,7 +219,7 @@
    "model_answer": "He lives in Campinas.",
    "structure": [
     "He/She lives in [city].",
-    "He/She lives in the [country]."
+    "He/She lives in [country]."
    ],
    "examples": [
     "She lives in the United States.",
@@ -251,8 +252,8 @@
    ],
    "model_answer": "No, it's really hot today.",
    "structure": [
-    "Yes, it's [cold] today.",
-    "No, it's [hot] today."
+    "Yes, it's [cold/chilly/freezing] today.",
+    "No, it's [hot/warm/sunny] today."
    ],
    "examples": [
     "Yes, it's very cold today.",
@@ -298,7 +299,7 @@
    "frames": [
     "[This week ]I'm working on (a|an|the|some|my|our|{NUMBER}|a few|a couple of|several) {THING}[ this week].",
     "[This week ]I'm working on (fixing|building|improving|refactoring|migrating|implementing|testing|writing|setting up|adding|updating|reviewing|debugging|optimizing|documenting|designing|integrating|deploying|automating|cleaning up) {THING}[ this week].",
-    "[This week ]I'm (fixing|building|refactoring|migrating|implementing|testing|writing|debugging|reviewing|improving|designing|developing|deploying|optimizing|documenting|integrating|automating|setting up|cleaning up|adding|updating) {THING}[ this week].",
+    "[This week ]I'm (fixing|building|refactoring|migrating|implementing|testing|writing|debugging|reviewing|improving|designing|developing|deploying|optimizing|documenting|integrating|automating|setting up|cleaning up|adding|updating|creating|preparing|learning|studying|finishing|helping|planning|investigating|rewriting|upgrading|researching|analyzing|organizing) {THING}[ this week].",
     "[This week ]I'm working on (bugs|bug fixes|performance|tests|documentation|docs|the backend|the frontend|the API|the database|the infrastructure|tech debt|technical debt|code review|code reviews|a few things|several things|nothing special|a side project)[ this week].",
     "(Mostly|Mainly) (bugs|bug fixes|tests|documentation|performance|(a|an|the|some) {THING}).",
     "(Nothing special|Not much|The usual|Nothing much)[, (mostly|mainly) (bugs|bug fixes|tests|documentation|code review|code reviews|maintenance)].",
@@ -314,7 +315,7 @@
     "This week I'm writing tests for the API."
    ],
    "theme": "work_interview",
-   "ref": "verification-2 apêndice A"
+   "ref": "verification-3 apêndice A"
   },
   {
    "rule_ids": [
@@ -323,7 +324,7 @@
    "cefr": "A2",
    "question": "How often do you go to the gym?",
    "frames": [
-    "I [(usually|normally|try to|like to) ]go [to the gym ][(at least|about|around|almost) ](every day|almost every day|every other day|every morning|every evening|once a week|twice a week|{N2} times (a|per) week|once or twice a week|two or three times a week|{N2} days a week|once a month|twice a month|{N2} times a month|on weekdays|on {DAY}|on {DAY} and {DAY}|on {DAY}, {DAY} and {DAY}|from {DAY} to {DAY}|{DAY} to {DAY}|once in a while|every now and then|whenever I can|most days|a few times a week|a couple of times a week).",
+    "I [(usually|normally|try to|like to) ]go [to the gym ][(at least|about|around|almost) ](every day|almost every day|every other day|every morning|every evening|once a week|twice a week|{N2} times (a|per) week|once or twice a week|two or three times a week|{N2} days a week|once a month|twice a month|{N2} times a month|on weekdays|on {DAY}|on {DAY} and {DAY}|on {DAY}, {DAY} and {DAY}|from {DAY} to {DAY}|{DAY} to {DAY}|once in a while|every now and then|whenever I can|most days|a few times a week|a couple of times a week|every weekend|on weekends|on the weekend|on the weekends|at the weekend|at weekends|every weekday|{N2} or {N2} times (a|per) week|{N2} or {N2} days a week|daily|every day after work).",
     "I (always|usually|often|sometimes|rarely|hardly ever|almost never|never|occasionally) go to the gym.",
     "I don't[ go[ to the gym]][ (anymore|at all|very often|much)][, I (run|swim|work out at home|play soccer|ride my bike|walk|do yoga|do crossfit|exercise at home) instead].",
     "I (work out at home|don't have a gym membership|exercise at home).",
@@ -333,14 +334,14 @@
    "model_answer": "I go to the gym three times a week.",
    "structure": [
     "I go to the gym [how often].",
-    "I always/usually/never go to the gym."
+    "I usually/sometimes/never go to the gym."
    ],
    "examples": [
     "I usually go to the gym on weekdays.",
     "I never go to the gym."
    ],
    "theme": "routine_home",
-   "ref": "verification-2 apêndice A"
+   "ref": "verification-3 apêndice A"
   },
   {
    "rule_ids": [
@@ -404,9 +405,9 @@
    "cefr": "A2",
    "question": "What do you do on weekends?",
    "frames": [
-    "[(On (weekends|the weekend|the weekends)|At (the weekend|weekends)), ]I [(usually|normally|often|sometimes|mostly|generally) ][just ]{ACTIVITY}[(,| and| and then| or| then) [I ]{ACTIVITY}][ (and|or) [I ]{ACTIVITY}][ (on weekends|on the weekend|on the weekends|at the weekend|at weekends|on {DAY}|on {DAY} (morning|afternoon|night|evening)|on {DAY} and {DAY})].",
-    "I [usually ](like to|love to) {ACTIVITY}[ (and|or) {ACTIVITY}][ on (weekends|the weekend|the weekends)].",
-    "(Not much|Nothing special|Nothing much|It depends)[, (I usually|I sometimes|sometimes I|usually I|I just|I mostly) {ACTIVITY}[ (and|or) {ACTIVITY}]]."
+    "[(On (weekends|the weekend|the weekends)|At (the weekend|weekends)), ]I [(usually|normally|often|sometimes|mostly|generally) ][just ]{ACTIVITY}[ with {COMPANION}][(,| and| and then| or| then) [I ]{ACTIVITY}[ with {COMPANION}]][ (and|or) [I ]{ACTIVITY}[ with {COMPANION}]][ (on weekends|on the weekend|on the weekends|at the weekend|at weekends|on {DAY}|on {DAY} (morning|afternoon|night|evening)|on {DAY} and {DAY})].",
+    "I [usually ](like to|love to) {ACTIVITY}[ with {COMPANION}][ (and|or) {ACTIVITY}[ with {COMPANION}]][ on (weekends|the weekend|the weekends)].",
+    "(Not much|Nothing special|Nothing much|It depends)[, (I usually|I sometimes|sometimes I|usually I|I just|I mostly) {ACTIVITY}[ with {COMPANION}][ (and|or) {ACTIVITY}[ with {COMPANION}]]]."
    ],
    "model_answer": "I usually play soccer on weekends.",
    "structure": [
@@ -417,7 +418,7 @@
     "On weekends, I usually visit my parents."
    ],
    "theme": "routine_home",
-   "ref": "verification-2 apêndice A"
+   "ref": "verification-3 apêndice A"
   },
   {
    "rule_ids": [
@@ -461,7 +462,7 @@
     "I [can ]speak {LANG}[(,| and) {LANG}][ and {LANG}].",
     "I [can ]speak [(a little|a bit of|some|basic|fluent|conversational|intermediate|a little bit of|a few words of) ]{LANG}[(,| and) {LANG}][ and (a little|a bit of|some|basic|a little bit of|conversational|intermediate|fluent|a few words of) {LANG}].",
     "I speak {LANG}[(,| and) {LANG}][,] and I'm (learning|studying) {LANG}[ and {LANG}].",
-    "I speak {LANG} [and {LANG} ](fluently|well|very well|more or less|at an intermediate level|at a basic level|at an advanced level|at intermediate level|at a beginner level|natively|a little|a bit).",
+    "I speak {LANG} [and {LANG} ](fluently|well|very well|more or less|at an intermediate level|at a basic level|at an advanced level|at intermediate level|at a beginner level|natively|a little|a bit|pretty well|quite well|fairly well|reasonably well|really well|okay|a little bit|but not very well|but not fluently|but not that well).",
     "My (native language|first language|mother tongue) is {LANG}[,][ and I [also ]speak {LANG}[ and {LANG}]].",
     "{LANG} is my (native language|first language|mother tongue)[, and I [also ]speak {LANG}[ (fluently|well|very well)]].",
     "[Just |Only ]{LANG}[(,| and) {LANG}][ and {LANG}].",
@@ -481,7 +482,7 @@
     "I speak English very well."
    ],
    "theme": "people_family",
-   "ref": "verification-2 apêndice A"
+   "ref": "verification-3 apêndice A"
   },
   {
    "rule_ids": [
@@ -521,9 +522,9 @@
    "question": "How many years of experience do you have?",
    "frames": [
     "[(I have|I've got) ][{APPROX} ]{NUMBER} years of [professional ]experience[ ((with|in) {THING}|as (a|an) {JOB})][, mostly (with|in) {THING}].",
-    "I have (a|one) year of experience[ ((with|in) {THING}|as (a|an) {JOB})].",
+    "I have (a|one|1) year of experience[ ((with|in) {THING}|as (a|an) {JOB})].",
     "I have (a year and a half|{NUMBER} and a half years) of experience[ ((with|in) {THING}|as (a|an) {JOB})].",
-    "I've (been working|worked|been) (as (a|an) {JOB}|with {THING}|in {THING}|(a|an) {JOB}) (for [(about|around|over|more than|almost) ]{NUMBER} years|since {YEAR}).",
+    "I've (been working|worked|been) (as (a|an) {JOB}|with {THING}|in {THING}|(a|an) {JOB}) (for [(about|around|over|more than|almost) ]{NUMBER} years[ now]|since {YEAR}).",
     "[(About|Around|Over|Almost|More than|Nearly) ]{NUMBER} years[ (in total|in the industry|as (a|an) {JOB}|with {THING}|more or less|or so)].",
     "I started[ (working|coding|programming|my career|in tech|as (a|an) {JOB})] in {YEAR}[, so [(about|around|almost) ]{NUMBER} years].",
     "I've been (in (the industry|tech|software|IT|this field)|doing this|coding|programming) for [(about|around|over|almost) ]{NUMBER} years.",
@@ -542,7 +543,7 @@
     "I've been working as a developer for five years.",
     "I have about ten years of experience."
    ],
-   "ref": "verification-2 apêndice A"
+   "ref": "verification-3 apêndice A"
   },
   {
    "theme": "work_interview",
@@ -561,7 +562,7 @@
     "I'm (a|an|the) {JOB} (on|in) the {THING} team[ {EMPLOYER}].",
     "I'm (a|an) {JOB}, (mostly|mainly) {THING}.",
     "I'm (self-employed|a freelancer|freelance|a contractor|an independent contractor|unemployed|between jobs|looking for a job|a student|retired)[ (right now|at the moment|currently)].",
-    "I'm (CTO|CEO|COO|CFO|VP of {THING}|head of {THING}|director of {THING})[ (at|of) ({ORG_NAME}|(a|an) {WORKPLACE})]."
+    "I'm [the ](CTO|CEO|COO|CFO|VP of {THING}|head of {THING}|director of {THING})[ (at|of) ({ORG_NAME}|(a|an|the) {WORKPLACE})]."
    ],
    "model_answer": "I'm a senior backend developer at a fintech.",
    "structure": [
@@ -572,7 +573,7 @@
     "I'm a tech lead at a startup.",
     "I'm the CTO at a small startup."
    ],
-   "ref": "verification-2 apêndice A"
+   "ref": "verification-3 apêndice A"
   },
   {
    "theme": "work_interview",
@@ -643,10 +644,10 @@
     "(My|Our) team has [{APPROX} ]{NUMBER} (people|members|developers|engineers|devs)[, including me].",
     "We have [{APPROX} ]{NUMBER} (people|developers|engineers|devs) (on|in) (my|our|the) team.",
     "We have {NUMBER} (developers|engineers|devs|people) and {NUMBER} (designers|testers|QAs|product managers|PMs|managers|analysts)[ (on|in) (my|our|the) team].",
-    "(We're|It's) a [(small|big|large|pretty small|pretty big|fairly small|really small|very small) ]team[ of [(about|around) ]{NUMBER}[ (people|developers|engineers)]][, [{APPROX} ]{NUMBER} (people|of us)].",
+    "(We're|It's) a [(small|big|large|medium|medium sized|mid sized|medium size|mid size|pretty small|pretty big|fairly small|really small|very small) ]team[ of [(about|around) ]{NUMBER}[ (people|developers|engineers)]][, [{APPROX} ]{NUMBER} (people|of us)].",
     "[(About|Around|Only|Just|More than|Over|Almost) ]{NUMBER}[ (people|of us|developers|engineers)][, (including me|more or less|or so)].",
     "[(Pretty|Quite|Very|Really) ](Small|Big)[, (about|around) {NUMBER} (people|of us)].",
-    "(It's|We're|My team is|Our team is|The team is) (small|big|large|pretty small|pretty big|quite small|quite big|very small|very big|really small|really big|not very big|not that big|not too big|not big)[, [{APPROX} ]{NUMBER} (people|of us)].",
+    "(It's|We're|My team is|Our team is|The team is) (small|big|large|medium sized|mid sized|pretty small|pretty big|quite small|quite big|very small|very big|really small|really big|not very big|not that big|not too big|not big)[, [{APPROX} ]{NUMBER} (people|of us)].",
     "(Not very big|Not that big|Not too big|Not big)[, [{APPROX} ]{NUMBER} (people|of us)]."
    ],
    "model_answer": "There are six people on my team.",
@@ -658,7 +659,7 @@
     "It's a small team, about five people.",
     "There are twelve of us."
    ],
-   "ref": "verification-2 apêndice A"
+   "ref": "verification-3 apêndice A"
   },
   {
    "theme": "work_interview",
@@ -702,7 +703,7 @@
     "(Yes|Sure|Yes, I am|Of course)[,] I'm (available|free) tomorrow[ (morning|afternoon|evening)][, (what time|when|what time works for you)].",
     "[Yes, ]tomorrow[ (morning|afternoon|evening)] (works|is fine|is good|is perfect|is great)[ for me][, (what time|when|what time works for you)].",
     "(Yes|Sure), that works[ for me].",
-    "[(No|Sorry|Unfortunately|I'm afraid)[,] ](I'm not available|I'm not free|I can't|I'm busy|I'm booked|I have meetings all day|I'm out of the office|I'm off|I'm traveling) tomorrow[, (but I am on {DAY}|but I'm (free|available) on {DAY}|but I can on {DAY}|how about {DAY}|would {DAY} work|could we do {DAY}|can we do {DAY}|what about {DAY}|but {DAY} works)].",
+    "[(No|Sorry|Unfortunately|I'm afraid)[,] ](I'm not available|I'm not free|I can't|I'm busy|I'm booked|I have meetings all day|I'm out of the office|I'm off|I'm traveling) tomorrow[, (but I am on {DAY}|but I'm (free|available) on {DAY}[ (morning|afternoon|evening)]|but I'm (free|available) on {DAY} (and|or) {DAY}|but I'm (free|available) (next week|any day next week|the day after tomorrow|on {DAY} after {TIME}|on {DAY} at {TIME})|but I can on {DAY}|how about {DAY}|would {DAY} work|could we do {DAY}|can we do {DAY}|what about {DAY}|but {DAY} works)].",
     "(I'm afraid not|Unfortunately not|Unfortunately, no|No, sorry|Sorry, no)[, (how about {DAY}|{DAY} works|but {DAY} works|would {DAY} work|but I'm free on {DAY})].",
     "[(No|Sorry), ]tomorrow (doesn't work|isn't good|is not good|isn't great|is not great|is a bit difficult|is difficult)[ for me][, (how about {DAY}|could we do {DAY}|but {DAY} does|but {DAY} works)].",
     "(Yes|Sure), (any time|anytime) (is fine|works|is good)[ for me]."
@@ -717,7 +718,7 @@
     "Yes, I'm free tomorrow afternoon.",
     "Sorry, I'm busy tomorrow, but I'm free on Thursday."
    ],
-   "ref": "verification-2 apêndice A"
+   "ref": "verification-3 apêndice A"
   }
  ],
  "chunks": [

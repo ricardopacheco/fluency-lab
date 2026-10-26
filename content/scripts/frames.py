@@ -33,7 +33,7 @@ _NUMBER = r"(?:\d+|(?:%s)(?:[ -](?:%s))?)" % ("|".join(NUMBER_WORDS), "|".join(N
 _ORG_END = r"(?: (?:since|for|ago|in|at|on|is|am|are)\b|$)"
 _PLACE_END = r"(?: (?:since|for|ago|in|at|on|with|and|to|from|of|the|a|an|is|are|was|were|now|too|also|very|really|near|close|as|not)\b|$)"
 PATTERNS = {
-    "TIME": r"(?:%s(?: \d{2}| (?:oh )?(?:five|ten|fifteen|twenty|twenty five|thirty|thirty five|forty|forty five|fifty|fifty five))?(?: o'clock)?(?: ?(?:am|pm|in the morning|in the afternoon|in the evening|at night))?|noon|midnight|half past %s|quarter (?:past|to) %s)" % (_NUMBER, _NUMBER, _NUMBER),
+    "TIME": r"(?:%s(?: \d{2}| (?:oh )?(?:five|ten|fifteen|twenty|twenty five|thirty|thirty five|forty|forty five|fifty|fifty five))?(?: o'clock)?(?: ?(?:am|pm|in the morning|in the afternoon|in the evening|at night))?|noon|midnight|half past %s|(?:a )?quarter (?:past|to|after|of) %s)" % (_NUMBER, _NUMBER, _NUMBER),
     "DAY": r"(?:%s)s?" % "|".join(DAYS),
     "NUMBER": _NUMBER,
     "N2": r"(?:[2-9]|[1-9]\d|two|three|four|five|six|seven|eight|nine|ten|fifteen|twenty|thirty|forty|fifty|sixty|ninety)",

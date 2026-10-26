@@ -2,39 +2,39 @@
 
 Licença: © Quanta Magazine / Simons Foundation: uso pessoal. Marque `[x]` no que quer baixar e rode `python3 pipeline/catalog.py fetch`.
 
-Total: 77 · marcados: 30 (3.2 GB) · já baixados: 0
+Total: 77 · marcados: 30 (3.2 GB) · já baixados: 30
 
-- [x] `20261015-5a3d3046` 2026-10-15 · How Do Fungi Keep the Planet Healthy? · 136 MB · com transcrição
-- [x] `20261001-280639a4` 2026-10-01 · What Does the Fourth Dimension Actually Look Like? · 128 MB · com transcrição
-- [x] `20260917-b87575aa` 2026-09-17 · Where Does the Quantum World End and Ours Begin? · 114 MB · com transcrição
-- [x] `20260903-8922ba7f` 2026-09-03 · Live from ICM 2026: What Is Math For in the Age of AI? · 128 MB · com transcrição
-- [x] `20260820-3fd29779` 2026-08-20 · Are We Thinking Correctly about AI Intelligence? · 125 MB · com transcrição
-- [x] `20260806-549b3561` 2026-08-06 · How Does Touch Lead To Pain Or Pleasure? · 133 MB · com transcrição
-- [x] `20260723-fbc942e7` 2026-07-23 · How Fast Is the Universe Really Expanding? · 155 MB · com transcrição
-- [x] `20260709-29564ffc` 2026-07-09 · Will We Ever Find Alien Civilizations? · 129 MB · com transcrição
-- [x] `20260625-5be9e749` 2026-06-25 · What Is the Positive Grassmannian and Why Does It Show Up Everywhere? · 124 MB · com transcrição
-- [x] `20260611-4c2244e7` 2026-06-11 · What’s the Future of Gene Editing? · 123 MB · com transcrição
-- [x] `20260604-d790595f` 2026-06-04 · More Conversations, Complex Questions, and Bold Ideas in Season Five of ‘The Joy of Why’ · 3 MB · com transcrição
-- [x] `20250821-a94a11ba` 2025-08-21 · Do Beautiful Birds Have an Evolutionary Advantage? · 111 MB · com transcrição
-- [x] `20250807-c6e0c3af` 2025-08-07 · How Can Math Protect Our Data? · 95 MB · com transcrição
-- [x] `20250724-eec0d441` 2025-07-24 · Why Did The Universe Begin? · 125 MB · com transcrição
-- [x] `20250710-c74f6d5b` 2025-07-10 · How Can Regional Models Advance Climate Science? · 108 MB · com transcrição
-- [x] `20250626-23e02f9b` 2025-06-26 · How Does Graph Theory Shape Our World? · 82 MB · com transcrição
-- [x] `20250612-bb280bfd` 2025-06-12 · Does Form Really Shape Function? · 114 MB · com transcrição
-- [x] `20250529-d301cb6d` 2025-05-29 · Will We Ever Prove String Theory? · 117 MB · com transcrição
-- [x] `20250515-adf49770` 2025-05-15 · How Did Geometry Create Modern Physics? · 111 MB · com transcrição
-- [x] `20250501-a7e96a9d` 2025-05-01 · Will AI Ever Understand Language Like Humans? · 100 MB · com transcrição
-- [x] `20250417-43628e56` 2025-04-17 · Can Quantum Gravity Be Created in the Lab? · 102 MB · com transcrição
-- [x] `20250403-37905c4f` 2025-04-03 · What Is the True Promise of Quantum Computing? · 93 MB · com transcrição
-- [x] `20250320-ab8865e0` 2025-03-20 · How Did Multicellular Life Evolve? · 111 MB · com transcrição
+- [x] `20261015-5a3d3046` 2026-10-15 · How Do Fungi Keep the Planet Healthy? · 137 MB · com transcrição ✅
+- [x] `20261001-280639a4` 2026-10-01 · What Does the Fourth Dimension Actually Look Like? · 128 MB · com transcrição ✅
+- [x] `20260917-b87575aa` 2026-09-17 · Where Does the Quantum World End and Ours Begin? · 114 MB · com transcrição ✅
+- [x] `20260903-8922ba7f` 2026-09-03 · Live from ICM 2026: What Is Math For in the Age of AI? · 128 MB · com transcrição ✅
+- [x] `20260820-3fd29779` 2026-08-20 · Are We Thinking Correctly about AI Intelligence? · 125 MB · com transcrição ✅
+- [x] `20260806-549b3561` 2026-08-06 · How Does Touch Lead To Pain Or Pleasure? · 133 MB · com transcrição ✅
+- [x] `20260723-fbc942e7` 2026-07-23 · How Fast Is the Universe Really Expanding? · 155 MB · com transcrição ✅
+- [x] `20260709-29564ffc` 2026-07-09 · Will We Ever Find Alien Civilizations? · 130 MB · com transcrição ✅
+- [x] `20260625-5be9e749` 2026-06-25 · What Is the Positive Grassmannian and Why Does It Show Up Everywhere? · 124 MB · com transcrição ✅
+- [x] `20260611-4c2244e7` 2026-06-11 · What’s the Future of Gene Editing? · 124 MB · com transcrição ✅
+- [x] `20260604-d790595f` 2026-06-04 · More Conversations, Complex Questions, and Bold Ideas in Season Five of ‘The Joy of Why’ · 4 MB · com transcrição ✅
+- [x] `20250821-a94a11ba` 2025-08-21 · Do Beautiful Birds Have an Evolutionary Advantage? · 111 MB · com transcrição ✅
+- [x] `20250807-c6e0c3af` 2025-08-07 · How Can Math Protect Our Data? · 95 MB · com transcrição ✅
+- [x] `20250724-eec0d441` 2025-07-24 · Why Did The Universe Begin? · 125 MB · com transcrição ✅
+- [x] `20250710-c74f6d5b` 2025-07-10 · How Can Regional Models Advance Climate Science? · 108 MB · com transcrição ✅
+- [x] `20250626-23e02f9b` 2025-06-26 · How Does Graph Theory Shape Our World? · 82 MB · com transcrição ✅
+- [x] `20250612-bb280bfd` 2025-06-12 · Does Form Really Shape Function? · 114 MB · com transcrição ✅
+- [x] `20250529-d301cb6d` 2025-05-29 · Will We Ever Prove String Theory? · 117 MB · com transcrição ✅
+- [x] `20250515-adf49770` 2025-05-15 · How Did Geometry Create Modern Physics? · 111 MB · com transcrição ✅
+- [x] `20250501-a7e96a9d` 2025-05-01 · Will AI Ever Understand Language Like Humans? · 101 MB · com transcrição ✅
+- [x] `20250417-43628e56` 2025-04-17 · Can Quantum Gravity Be Created in the Lab? · 102 MB · com transcrição ✅
+- [x] `20250403-37905c4f` 2025-04-03 · What Is the True Promise of Quantum Computing? · 93 MB · com transcrição ✅
+- [x] `20250320-ab8865e0` 2025-03-20 · How Did Multicellular Life Evolve? · 111 MB · com transcrição ✅
 - [ ] `20250313-3a59def7` 2025-03-13 · S4 Preview: More Big Questions and No Sasquatches · 43 MB · sem transcrição
-- [x] `20241219-cf6aefd8` 2024-12-19 · How Will We Know We’re Not Alone? · 91 MB · com transcrição
-- [x] `20241205-9741b9ae` 2024-12-05 · How Is Cell Death Essential to Life? · 94 MB · com transcrição
-- [x] `20241121-bf2eb1dd` 2024-11-21 · What Can Birdsong Teach Us About Human Language? · 101 MB · com transcrição
-- [x] `20241107-52f21c89` 2024-11-07 · How Is AI Changing the Science of Prediction? · 89 MB · com transcrição
-- [x] `20241024-a52ca020` 2024-10-24 · Why Is It So Hard to Define a Species? · 73 MB · com transcrição
-- [x] `20241010-22013220` 2024-10-10 · How Can Math Help Beat Cancer? · 103 MB · com transcrição
-- [x] `20240926-97acae6e` 2024-09-26 · What Can Cave Life Tell Us About Alien Ecosystems? · 107 MB · com transcrição
+- [x] `20241219-cf6aefd8` 2024-12-19 · How Will We Know We’re Not Alone? · 91 MB · com transcrição ✅
+- [x] `20241205-9741b9ae` 2024-12-05 · How Is Cell Death Essential to Life? · 94 MB · com transcrição ✅
+- [x] `20241121-bf2eb1dd` 2024-11-21 · What Can Birdsong Teach Us About Human Language? · 102 MB · com transcrição ✅
+- [x] `20241107-52f21c89` 2024-11-07 · How Is AI Changing the Science of Prediction? · 89 MB · com transcrição ✅
+- [x] `20241024-a52ca020` 2024-10-24 · Why Is It So Hard to Define a Species? · 73 MB · com transcrição ✅
+- [x] `20241010-22013220` 2024-10-10 · How Can Math Help Beat Cancer? · 103 MB · com transcrição ✅
+- [x] `20240926-97acae6e` 2024-09-26 · What Can Cave Life Tell Us About Alien Ecosystems? · 108 MB · com transcrição ✅
 - [ ] `20240919-d9fc7d16` 2024-09-19 · From Sidedoor — Cosmic Journey I: "Stellar Buffoonery" · 50 MB · sem transcrição
 - [ ] `20240912-c3d79805` 2024-09-12 · Can Thermodynamics Go Quantum? · 103 MB · com transcrição
 - [ ] `20240829-19859284` 2024-08-29 · Do We Need a New Theory of Gravity? · 102 MB · com transcrição

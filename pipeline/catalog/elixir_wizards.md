@@ -2,70 +2,70 @@
 
 Licença: © SmartLogic: uso pessoal. Marque `[x]` no que quer baixar e rode `python3 pipeline/catalog.py fetch`.
 
-Total: 209 · marcados: 60 (4.3 GB) · já baixados: 0
+Total: 209 · marcados: 60 (4.3 GB) · já baixados: 60
 
-- [x] `20260723-6273b96c` 2026-07-23 · What Changed and What Remains True with James Gray · 32 MB · com transcrição
-- [x] `20260716-1ce54991` 2026-07-16 · Owning Your AI Stack with Zach Daniel · 30 MB · com transcrição
-- [x] `20260709-2f727bef` 2026-07-09 · What Should Software Remember? with Flora Petterson · 25 MB · com transcrição
-- [x] `20260702-d6e2db9b` 2026-07-02 · The State of Career Growth in Elixir with Bruce Tate · 28 MB · com transcrição
-- [x] `20260625-d0d8f4a9` 2026-06-25 · The State of the Open Internet with Mallory Knodel · 32 MB · com transcrição
-- [x] `20260618-faf62160` 2026-06-18 · The State of the Power Grid with Mike Ratliff · 27 MB · com transcrição
-- [x] `20260611-88c56ca6` 2026-06-11 · Curiosity, Courage, and the Human Side of Software with Ellyse Cedeno · 30 MB · com transcrição
-- [x] `20260604-18f7f73c` 2026-06-04 · The Missing GitHub Status Page with Marek Šuppa · 21 MB · com transcrição
-- [x] `20260528-df9d1df5` 2026-05-28 · The State of Code Quality with Saša Jurić · 107 MB · com transcrição
-- [x] `20260521-c1574327` 2026-05-21 · Cloud Fragility & Distributed Systems with Somtochi Onyekwere · 89 MB · com transcrição
-- [x] `20260514-918a2d74` 2026-05-14 · The State of Hiring and Jobs in Elixir with Greg Medland · 98 MB · com transcrição
-- [x] `20260507-7912dadc` 2026-05-07 · Supervised State Replication in Elixir with Micah Cooper · 91 MB · com transcrição
-- [x] `20260430-3a3a4727` 2026-04-30 · The State of Security in Elixir with Holden Oullette · 81 MB · com transcrição
-- [x] `20250828-e80edff6` 2025-08-28 · Enter the Elixirverse: Season 14 Wrap-Up · 66 MB · com transcrição
-- [x] `20250814-53e85e0b` 2025-08-14 · Elixir DevOps & Interoperability with Dan Ivovich and Charles Suggs · 91 MB · com transcrição
-- [x] `20250807-26c4d530` 2025-08-07 · Vibe Coding the LoopedIn Crochet App with Kimberly Erni & Pei Pei Wang · 77 MB · com transcrição
-- [x] `20250731-b05fef0f` 2025-07-31 · Python in Elixir Apps with Victor Björklund · 68 MB · com transcrição
-- [x] `20250724-527f0a2d` 2025-07-24 · Explorer: Data Frames in Elixir with Chris Grainger · 83 MB · com transcrição
-- [x] `20250717-83b9f980` 2025-07-17 · Nix for Elixir Apps with Norbert (NobbZ) Melzer · 80 MB · com transcrição
-- [x] `20250710-81793283` 2025-07-10 · Set Theoretic Types in Elixir with José Valim · 89 MB · com transcrição
-- [x] `20250703-76996012` 2025-07-03 · SDUI at Scale: GraphQL & Elixir at Cars.com with Zack Kayser · 48 MB · com transcrição
-- [x] `20250626-da8be13c` 2025-06-26 · Rustler: Bridging Elixir and Rust with Sonny Scroggin · 48 MB · com transcrição
-- [x] `20250619-d9b66dca` 2025-06-19 · Nx and Machine Learning in Elixir with Sean Moriarity · 43 MB · com transcrição
-- [x] `20250612-a2438239` 2025-06-12 · LangChain: LLM Integration for Elixir Apps with Mark Ericksen · 38 MB · com transcrição
-- [x] `20250605-ee3877bd` 2025-06-05 · Blue Heron: Bluetooth Low Energy (BLE) for Elixir & Nerves with Connor Rigby · 46 MB · com transcrição
-- [x] `20250529-5b94fa1f` 2025-05-29 · Zigler: Zig NIFs for Elixir with Isaac Yonemoto · 42 MB · com transcrição
-- [x] `20241226-83a13aed` 2024-12-26 · Building an Open Vehicle Control System using Elixir and Nerves with Marc, Thibault, and Loïc · 106 MB · com transcrição
-- [x] `20241219-a131388c` 2024-12-19 · Creating Horizon: Deploy Elixir Phoenix Apps on FreeBSD with Jim Freeze · 87 MB · com transcrição
-- [x] `20241212-f076bb86` 2024-12-12 · Telemetry & Observability for Elixir Apps at Cars.com with Zack Kayser & Ethan Gunderson · 83 MB · com transcrição
+- [x] `20260723-6273b96c` 2026-07-23 · What Changed and What Remains True with James Gray · 32 MB · com transcrição ✅
+- [x] `20260716-1ce54991` 2026-07-16 · Owning Your AI Stack with Zach Daniel · 30 MB · com transcrição ✅
+- [x] `20260709-2f727bef` 2026-07-09 · What Should Software Remember? with Flora Petterson · 25 MB · com transcrição ✅
+- [x] `20260702-d6e2db9b` 2026-07-02 · The State of Career Growth in Elixir with Bruce Tate · 27 MB · com transcrição ✅
+- [x] `20260625-d0d8f4a9` 2026-06-25 · The State of the Open Internet with Mallory Knodel · 32 MB · com transcrição ✅
+- [x] `20260618-faf62160` 2026-06-18 · The State of the Power Grid with Mike Ratliff · 26 MB · com transcrição ✅
+- [x] `20260611-88c56ca6` 2026-06-11 · Curiosity, Courage, and the Human Side of Software with Ellyse Cedeno · 30 MB · com transcrição ✅
+- [x] `20260604-18f7f73c` 2026-06-04 · The Missing GitHub Status Page with Marek Šuppa · 21 MB · com transcrição ✅
+- [x] `20260528-df9d1df5` 2026-05-28 · The State of Code Quality with Saša Jurić · 107 MB · com transcrição ✅
+- [x] `20260521-c1574327` 2026-05-21 · Cloud Fragility & Distributed Systems with Somtochi Onyekwere · 89 MB · com transcrição ✅
+- [x] `20260514-918a2d74` 2026-05-14 · The State of Hiring and Jobs in Elixir with Greg Medland · 98 MB · com transcrição ✅
+- [x] `20260507-7912dadc` 2026-05-07 · Supervised State Replication in Elixir with Micah Cooper · 91 MB · com transcrição ✅
+- [x] `20260430-3a3a4727` 2026-04-30 · The State of Security in Elixir with Holden Oullette · 81 MB · com transcrição ✅
+- [x] `20250828-e80edff6` 2025-08-28 · Enter the Elixirverse: Season 14 Wrap-Up · 65 MB · com transcrição ✅
+- [x] `20250814-53e85e0b` 2025-08-14 · Elixir DevOps & Interoperability with Dan Ivovich and Charles Suggs · 92 MB · com transcrição ✅
+- [x] `20250807-26c4d530` 2025-08-07 · Vibe Coding the LoopedIn Crochet App with Kimberly Erni & Pei Pei Wang · 77 MB · com transcrição ✅
+- [x] `20250731-b05fef0f` 2025-07-31 · Python in Elixir Apps with Victor Björklund · 68 MB · com transcrição ✅
+- [x] `20250724-527f0a2d` 2025-07-24 · Explorer: Data Frames in Elixir with Chris Grainger · 83 MB · com transcrição ✅
+- [x] `20250717-83b9f980` 2025-07-17 · Nix for Elixir Apps with Norbert (NobbZ) Melzer · 80 MB · com transcrição ✅
+- [x] `20250710-81793283` 2025-07-10 · Set Theoretic Types in Elixir with José Valim · 88 MB · com transcrição ✅
+- [x] `20250703-76996012` 2025-07-03 · SDUI at Scale: GraphQL & Elixir at Cars.com with Zack Kayser · 48 MB · com transcrição ✅
+- [x] `20250626-da8be13c` 2025-06-26 · Rustler: Bridging Elixir and Rust with Sonny Scroggin · 48 MB · com transcrição ✅
+- [x] `20250619-d9b66dca` 2025-06-19 · Nx and Machine Learning in Elixir with Sean Moriarity · 43 MB · com transcrição ✅
+- [x] `20250612-a2438239` 2025-06-12 · LangChain: LLM Integration for Elixir Apps with Mark Ericksen · 38 MB · com transcrição ✅
+- [x] `20250605-ee3877bd` 2025-06-05 · Blue Heron: Bluetooth Low Energy (BLE) for Elixir & Nerves with Connor Rigby · 45 MB · com transcrição ✅
+- [x] `20250529-5b94fa1f` 2025-05-29 · Zigler: Zig NIFs for Elixir with Isaac Yonemoto · 42 MB · com transcrição ✅
+- [x] `20241226-83a13aed` 2024-12-26 · Building an Open Vehicle Control System using Elixir and Nerves with Marc, Thibault, and Loïc · 105 MB · com transcrição ✅
+- [x] `20241219-a131388c` 2024-12-19 · Creating Horizon: Deploy Elixir Phoenix Apps on FreeBSD with Jim Freeze · 87 MB · com transcrição ✅
+- [x] `20241212-f076bb86` 2024-12-12 · Telemetry & Observability for Elixir Apps at Cars.com with Zack Kayser & Ethan Gunderson · 83 MB · com transcrição ✅
 - [ ] `20241205-ad086ab4` 2024-12-05 · Scaling the Daylite Apple-Native CRM Using Elixir with AJ · 102 MB · sem transcrição
-- [x] `20241128-8111fde4` 2024-11-28 · Creating the Castmagic AI-Powered Content Workflow Platform with Justin Tormey · 69 MB · com transcrição
-- [x] `20241121-4ec953f3` 2024-11-21 · Creating the Standd AI-Native Due Diligence Platform with Stephen Solka · 95 MB · com transcrição
-- [x] `20241114-489818a8` 2024-11-14 · Creating the WebAuthn Components Library for Phoenix LiveView Apps with Owen Bickford · 84 MB · com transcrição
-- [x] `20241107-58dc8e04` 2024-11-07 · Creating a Terrestrial Telescope using Nerves & LiveView with Lucas Sifoni · 73 MB · com transcrição
-- [x] `20241031-49bdb173` 2024-10-31 · Creating a Local-First Offline-Enabled LiveView PWA with Tony Dang · 70 MB · com transcrição
-- [x] `20241024-124af3cf` 2024-10-24 · Creating VintageCell: Nerves, PCBs, and GenStateMachine with Bryan Green · 43 MB · com transcrição
-- [x] `20241017-4d3f1ece` 2024-10-17 · Creating the Igniter Code Generation Framework with Zach Daniel · 77 MB · com transcrição
-- [x] `20240723-f7d4cd4e` 2024-07-23 · Elixir Wizards X Thinking Elixir ElixirConf 2024 Hype-isode · 87 MB · com transcrição
-- [x] `20240530-762298e3` 2024-05-30 · "The Past is Your Teacher" with Alicia Brindisi and Bri LaVorgna · 65 MB · com transcrição
-- [x] `20240523-af74bd60` 2024-05-23 · "So You've Been Hired" with Emma Whamond and Micaela Cunha · 90 MB · com transcrição
-- [x] `20240516-92e820e1` 2024-05-16 · "From Inspiration to Execution" with Camber Griffin · 88 MB · com transcrição
-- [x] `20240509-ea28f2e7` 2024-05-09 · "DevOps: From Code to Cloud" with Dan Ivovich · 85 MB · com transcrição
-- [x] `20240502-075ddc92` 2024-05-02 · "Printing is Ugly" with Joel Meador and Charles Suggs · 92 MB · com transcrição
-- [x] `20240425-82328b77` 2024-04-25 · "Keeping it Fresh" with Bilal Hankins and Anna Dorigo · 70 MB · com transcrição
-- [x] `20240418-40e648d4` 2024-04-18 · "Saga of a Gnarly Report" with Owen and Dan · 98 MB · com transcrição
-- [x] `20240411-e28a37a7` 2024-04-11 · "Whose Tailwind is it Anyway?" with Ava Slivkoff · 94 MB · com transcrição
-- [x] `20240404-a8e3a84c` 2024-04-04 · "You've Got a Job to Do" with Joel Meador · 65 MB · com transcrição
-- [x] `20240328-58dd7bb0` 2024-03-28 · "Discovery Discoveries" with Alicia Brindisi and Bri LaVorgna · 64 MB · com transcrição
-- [x] `20240321-02c8b88f` 2024-03-21 · "Testing 1, 2, 3" with Joel Meador and Charles Suggs · 67 MB · com transcrição
+- [x] `20241128-8111fde4` 2024-11-28 · Creating the Castmagic AI-Powered Content Workflow Platform with Justin Tormey · 69 MB · com transcrição ✅
+- [x] `20241121-4ec953f3` 2024-11-21 · Creating the Standd AI-Native Due Diligence Platform with Stephen Solka · 95 MB · com transcrição ✅
+- [x] `20241114-489818a8` 2024-11-14 · Creating the WebAuthn Components Library for Phoenix LiveView Apps with Owen Bickford · 84 MB · com transcrição ✅
+- [x] `20241107-58dc8e04` 2024-11-07 · Creating a Terrestrial Telescope using Nerves & LiveView with Lucas Sifoni · 73 MB · com transcrição ✅
+- [x] `20241031-49bdb173` 2024-10-31 · Creating a Local-First Offline-Enabled LiveView PWA with Tony Dang · 70 MB · com transcrição ✅
+- [x] `20241024-124af3cf` 2024-10-24 · Creating VintageCell: Nerves, PCBs, and GenStateMachine with Bryan Green · 43 MB · com transcrição ✅
+- [x] `20241017-4d3f1ece` 2024-10-17 · Creating the Igniter Code Generation Framework with Zach Daniel · 77 MB · com transcrição ✅
+- [x] `20240723-f7d4cd4e` 2024-07-23 · Elixir Wizards X Thinking Elixir ElixirConf 2024 Hype-isode · 87 MB · com transcrição ✅
+- [x] `20240530-762298e3` 2024-05-30 · "The Past is Your Teacher" with Alicia Brindisi and Bri LaVorgna · 65 MB · com transcrição ✅
+- [x] `20240523-af74bd60` 2024-05-23 · "So You've Been Hired" with Emma Whamond and Micaela Cunha · 90 MB · com transcrição ✅
+- [x] `20240516-92e820e1` 2024-05-16 · "From Inspiration to Execution" with Camber Griffin · 88 MB · com transcrição ✅
+- [x] `20240509-ea28f2e7` 2024-05-09 · "DevOps: From Code to Cloud" with Dan Ivovich · 85 MB · com transcrição ✅
+- [x] `20240502-075ddc92` 2024-05-02 · "Printing is Ugly" with Joel Meador and Charles Suggs · 92 MB · com transcrição ✅
+- [x] `20240425-82328b77` 2024-04-25 · "Keeping it Fresh" with Bilal Hankins and Anna Dorigo · 70 MB · com transcrição ✅
+- [x] `20240418-40e648d4` 2024-04-18 · "Saga of a Gnarly Report" with Owen and Dan · 98 MB · com transcrição ✅
+- [x] `20240411-e28a37a7` 2024-04-11 · "Whose Tailwind is it Anyway?" with Ava Slivkoff · 94 MB · com transcrição ✅
+- [x] `20240404-a8e3a84c` 2024-04-04 · "You've Got a Job to Do" with Joel Meador · 65 MB · com transcrição ✅
+- [x] `20240328-58dd7bb0` 2024-03-28 · "Discovery Discoveries" with Alicia Brindisi and Bri LaVorgna · 64 MB · com transcrição ✅
+- [x] `20240321-02c8b88f` 2024-03-21 · "Testing 1, 2, 3" with Joel Meador and Charles Suggs · 67 MB · com transcrição ✅
 - [ ] `20240111-b4b42cd9` 2024-01-11 · Creating a Language: Elixir vs. Roc with José Valim and Richard Feldman (Elixir Wizards X Software Unscripted Podcast) · 100 MB · sem transcrição
-- [x] `20240104-bcb1e0e4` 2024-01-04 · Package Management in Elixir vs. JavaScript with Wojtek Mach & Amal Hussein · 105 MB · com transcrição
-- [x] `20231228-e110b128` 2023-12-28 · Communities in Tech with Camille Clayton & Scott Tolinski · 94 MB · com transcrição
-- [x] `20231221-e1b6e85a` 2023-12-21 · Actor Model and Concurrent Processing in Elixir vs. Clojure and Ruby with Xiang Ji & Nathan Hessler · 93 MB · com transcrição
-- [x] `20231214-1125c6cb` 2023-12-14 · Static Code Analysis in Elixir vs. Ruby with René Föhring & Marc-André Lafortune · 89 MB · com transcrição
-- [x] `20231207-dd2f78bc` 2023-12-07 · Web Development Frameworks: Elixir and Phoenix vs. Ruby on Rails with Owen Bickford & Dan Ivovich · 81 MB · com transcrição
-- [x] `20231130-34c22f05` 2023-11-30 · Garbage Collection in Erlang vs JVM/Akka with Manuel Rubio & Dan Plyukhin · 86 MB · com transcrição
-- [x] `20231123-36da05d2` 2023-11-23 · Machine Learning in Elixir vs. Python, SQL, and Matlab with Katelynn Burns & Alexis Carpenter · 61 MB · com transcrição
-- [x] `20231116-f6a6e3bc` 2023-11-16 · Embedded Systems in Elixir vs. C, C++, and Java with Connor Rigby & Taylor Barto · 90 MB · com transcrição
-- [x] `20231109-00ecc963` 2023-11-09 · ECS / Game Development with Elixir vs. Python, JavaScript, React with Dorian Iacobescu & Daniel Luu · 80 MB · com transcrição
-- [x] `20231102-16fc28a1` 2023-11-02 · Learning a Language: Elixir vs. JavaScript with Yohana Tesfazgi & Wes Bos · 82 MB · com transcrição
-- [x] `20231026-a24a7282` 2023-10-26 · HTTP Requests in Elixir vs. JavaScript with Yordis Prieto & Stephen Chudleigh · 98 MB · com transcrição
-- [x] `20231019-479496d1` 2023-10-19 · Season 11 Kickoff: The Hosts Discuss Branching Out from Elixir to Compare Notes · 63 MB · com transcrição
+- [x] `20240104-bcb1e0e4` 2024-01-04 · Package Management in Elixir vs. JavaScript with Wojtek Mach & Amal Hussein · 105 MB · com transcrição ✅
+- [x] `20231228-e110b128` 2023-12-28 · Communities in Tech with Camille Clayton & Scott Tolinski · 94 MB · com transcrição ✅
+- [x] `20231221-e1b6e85a` 2023-12-21 · Actor Model and Concurrent Processing in Elixir vs. Clojure and Ruby with Xiang Ji & Nathan Hessler · 93 MB · com transcrição ✅
+- [x] `20231214-1125c6cb` 2023-12-14 · Static Code Analysis in Elixir vs. Ruby with René Föhring & Marc-André Lafortune · 89 MB · com transcrição ✅
+- [x] `20231207-dd2f78bc` 2023-12-07 · Web Development Frameworks: Elixir and Phoenix vs. Ruby on Rails with Owen Bickford & Dan Ivovich · 81 MB · com transcrição ✅
+- [x] `20231130-34c22f05` 2023-11-30 · Garbage Collection in Erlang vs JVM/Akka with Manuel Rubio & Dan Plyukhin · 86 MB · com transcrição ✅
+- [x] `20231123-36da05d2` 2023-11-23 · Machine Learning in Elixir vs. Python, SQL, and Matlab with Katelynn Burns & Alexis Carpenter · 61 MB · com transcrição ✅
+- [x] `20231116-f6a6e3bc` 2023-11-16 · Embedded Systems in Elixir vs. C, C++, and Java with Connor Rigby & Taylor Barto · 90 MB · com transcrição ✅
+- [x] `20231109-00ecc963` 2023-11-09 · ECS / Game Development with Elixir vs. Python, JavaScript, React with Dorian Iacobescu & Daniel Luu · 80 MB · com transcrição ✅
+- [x] `20231102-16fc28a1` 2023-11-02 · Learning a Language: Elixir vs. JavaScript with Yohana Tesfazgi & Wes Bos · 82 MB · com transcrição ✅
+- [x] `20231026-a24a7282` 2023-10-26 · HTTP Requests in Elixir vs. JavaScript with Yordis Prieto & Stephen Chudleigh · 98 MB · com transcrição ✅
+- [x] `20231019-479496d1` 2023-10-19 · Season 11 Kickoff: The Hosts Discuss Branching Out from Elixir to Compare Notes · 63 MB · com transcrição ✅
 - [ ] `20230608-2478c43d` 2023-06-08 · José Valim, Guillaume Duboc, and Giuseppe Castagna on the Future of Types in Elixir · 94 MB · com transcrição
 - [ ] `20230601-3e198641` 2023-06-01 · Chris McCord and Jason Stiebs on the Future of Phoenix · 85 MB · com transcrição
 - [ ] `20230525-233b3ea9` 2023-05-25 · Sean Moriarity on the Future of Machine Learning with Elixir · 92 MB · com transcrição

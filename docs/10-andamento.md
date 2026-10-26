@@ -15,6 +15,10 @@ Ao retomar, comece por aqui. Ao encerrar uma sessão, atualize este arquivo. As 
   - `structure`: 1 a 3 modelos com lacunas (*I'm a/an [job].*), mostrados depois de uma resposta não reconhecida.
   - `examples`: 2 bons exemplos, que somados à resposta modelo dão 3, de situações diferentes.
   - O build confere que cada exemplo e cada estrutura preenchida com um valor típico (`STRUCTURE_FILL` em `build_week01.py`) casam com um molde e não disparam regra fixa.
+- **3ª verificação** (`verification-3.md`, Fable), aplicada com o OK do usuário em 2026-10-25: das 25 perguntas, 10 estavam certas e 15 foram corrigidas.
+  - **Erro de conteúdo do Claude:** a estrutura "He/She lives in the [country]." ensinava *the* antes de país (*in the Brazil*). Virou "He/She lives in [country].", e o valor de teste passou a ser *Brazil*, porque *United States* era a exceção que deixava o build passar.
+  - **Outras estruturas:** a do W01-062 troca *always* por *sometimes* (*always* não responde *How often?*); a do W01-059 virou opções de escolha (*[cold/chilly/freezing]*).
+  - **13 respostas certas que o molde não reconhecia:** *twice a week*, *a quarter to seven*, *the CTO of*, *French bread*, *with my kids*, *pretty well* etc. A lista nova COMPANION entrou em `slots.json`.
 - **O que mudou na verificação 1, em relação à versão verificada antes:** 34 itens ficaram iguais e 66 mudaram:
   - 5 frases novas em português → inglês: W01-005, 006, 013, 019 e 025;
   - 9 frases português → inglês corrigidas;
@@ -35,9 +39,10 @@ Ao retomar, comece por aqui. Ao encerrar uma sessão, atualize este arquivo. As 
   - erradas: 42 pegas por regra fixa, 170 não reconhecidas (vão para a revisão) e nenhuma aceita;
   - **a bateria não é cega:** foi escrita por quem conhecia os moldes.
 - **Bateria cega** (`frame-battery-blind.jsonl`, 402 certas e 200 erradas, escrita por um agente que não viu os moldes). Rodar com `eval_frames.py --battery content/packs/week-01/frame-battery-blind.jsonl`:
-  - certas: 157 aceitas (39%; eram 136 antes da 2ª verificação) e 245 não reconhecidas, sem falso positivo das regras fixas;
-  - erradas: 27 pegas por regra fixa, 163 não reconhecidas e **10 aceitas como certas**.
-  - **As 10 aceitas** passam pelas lacunas abertas, que o usuário decidiu manter:
+  - certas: 166 aceitas (41%; eram 136 antes da 2ª verificação e 157 antes da 3ª) e 236 não reconhecidas, sem falso positivo das regras fixas;
+  - erradas: 27 pegas por regra fixa, 162 não reconhecidas e **11 aceitas como certas**.
+  - **A 11ª veio da 3ª verificação:** *I'm preparing a presentation to the Friday*, porque o verbo *preparing* entrou no W01-061 seguido da lacuna aberta. O verificador não viu esse caso nas respostas que ele mesmo escreveu.
+  - **As outras 10 aceitas** passam pelas lacunas abertas, que o usuário decidiu manter:
     - profissão: *I'm a medical*, *engineer of software*, *chef of kitchen*, *analyst of systems*, *backend developer pleno*;
     - tarefa: *a relatory*;
     - lugar: *near of my house*;
@@ -45,6 +50,10 @@ Ao retomar, comece por aqui. Ao encerrar uma sessão, atualize este arquivo. As 
   - A 2ª verificação fechou 4 das 10 da rodada anterior e abriu 4 novas (*near of* e as 3 do *because*). Nas respostas que o próprio Fable escreveu, ele mediu 0 erradas aceitas: a mesma lição da bateria anterior.
   - **Para medir de novo depois de mudar os moldes, use uma bateria cega nova.** Quem já viu os erros desta não escreve mais às cegas.
   - Foi por causa da bateria cega que o usuário mudou a decisão: o não reconhecido não conta, e a estrutura aparece depois dele ([03](03-requisitos-do-app.md#respostas-pessoais-moldes)).
+- **Bateria cega nova** (`frame-battery-blind-2.jsonl`, 400 certas e 200 erradas, escrita em 2026-10-25 por outro agente que não viu os moldes, depois da 3ª verificação). Medida uma vez, sem mexer nos moldes por causa dela:
+  - certas: 202 aceitas (50%) e 198 não reconhecidas, sem falso positivo das regras fixas;
+  - erradas: 26 pegas por regra fixa, 163 não reconhecidas e **11 aceitas como certas** (5,5%), todas pelas lacunas abertas: *He's a lawyer very good*, *a new funcionality*, *for process payments*, *the datas*, *a developer pleno*, *near of my house*, *my current role is of tech lead*, *very complicate*, *very stressing*, *see my colleagues personally*, *for to study*;
+  - a regra fixa nova do *Yes, I'm.* pegou a resposta.
 - **Regras fixas:** 92 no total, com 0 falso positivo no conjunto de referência e 0 disparo das novas no Tatoeba (`content/linters/EVAL.md`).
   - As 3 novas da 2ª verificação:
     - LN-FOR-BASE-VERB (*for improve*), ligada à R-VP-PURPOSE;
@@ -53,8 +62,9 @@ Ao retomar, comece por aqui. Ao encerrar uma sessão, atualize este arquivo. As 
   - LN-JOB-MODIFIER-AFTER e LN-ADJ-AFTER-NOUN foram ampliadas: *developer Python*, *role is developer backend*, *a project very important*.
 - **Regras** (`content/rules/verification/changes-v0.2.3.json`):
   - R-WO-ADJ-NOUN voltou a `reviewed`, com a fonte do British Council;
-  - R-WO-FREQ-ADV ganhou a frase "*Sometimes* can also start or end the sentence" e voltou a `draft`. O texto do Fable dizia que *always* e *never* não abrem a frase, o que é falso no imperativo (*Always check your code*), e ficou de fora;
-  - R-EXPERIENCE-AS é nova e está em `draft`. O Claude acrescentou *with* + área ou ferramenta, porque a resposta modelo do W01-069 usa *experience with backend development*.
+  - R-WO-FREQ-ADV ganhou a frase "*Sometimes* can also start or end the sentence". O texto do Fable dizia que *always* e *never* não abrem a frase, o que é falso no imperativo (*Always check your code*), e ficou de fora;
+  - R-EXPERIENCE-AS é nova. O Claude acrescentou *with* + área ou ferramenta, porque a resposta modelo do W01-069 usa *experience with backend development*;
+  - depois da 3ª verificação, as duas passaram a `reviewed` (`changes-v0.2.4.json`), e a R-EXPERIENCE-AS ganhou a frase sobre o britânico *experience of*. Agora as 135 regras estão `reviewed`.
 - **Normalizador** (`golden-set/scripts/gs_common.py`): OK = okay e % = percent.
 
 **Downloads** (`pipeline/catalog.py`, `pipeline/feeds.json` e as listas marcáveis em `pipeline/catalog/*.md`):
@@ -68,7 +78,7 @@ Ao retomar, comece por aqui. Ao encerrar uma sessão, atualize este arquivo. As 
 - **No TED:** o feed também traz episódios de outros podcasts da TED (Audio Collective) sem transcrição. Agora eles aparecem como "sem transcrição" e não podem ser selecionados.
 - **Não rode dois `fetch` ao mesmo tempo.** O manifesto agora é relido antes de cada gravação, e o `fetch` registra arquivos que já estavam completos no disco, mas é melhor evitar.
 - As transcrições da BBC não são palavra por palavra (aviso da própria BBC). Isso importa para shadowing e para o alinhamento com o áudio.
-- **Fontes novas** (item 46): os adaptadores estão prontos e a seleção inicial está marcada, mas nada foi baixado ainda.
+- **Fontes novas** (item 46): adaptadores prontos e a seleção inicial baixada em 2026-10-25: 221 episódios, 10,8 GB, conferidos com o manifesto (áudio e transcrição). Um episódio do Short Wave falhou por tempo esgotado e veio na segunda rodada.
 
   | Fonte (`id`) | Como acha a transcrição | Com transcrição | Marcados |
   |---|---|---|---|
@@ -90,19 +100,19 @@ Ao retomar, comece por aqui. Ao encerrar uma sessão, atualize este arquivo. As 
 
 ## Próximos passos, em ordem
 
-1. **Verificação do que ainda está em `draft`** (independente, com fontes; disparada em 2026-10-25, o relatório vai para `content/packs/week-01/verification-3.md`; depois, trazer as correções para o usuário decidir):
-   - a estrutura e os bons exemplos das 25 perguntas pessoais: correção, naturalidade, nível A1–A2 e se a estrutura ensina a regra do item;
-   - a R-WO-FREQ-ADV (frase do *sometimes*);
-   - a R-EXPERIENCE-AS (nova, com o *with* acrescentado pelo Claude).
-2. **Status da lição 1:** decidir com o usuário o que passa a `reviewed`. As frases, as transformações e as frases-ponte já passaram por duas verificações; os moldes ainda deixam passar os 10 erros da bateria cega.
-3. **Baixar a seleção das fontes novas** (221 episódios, 10,8 GB; a estimativa anterior era ~9 GB). O download começou em 2026-10-25 com `python3 pipeline/catalog.py fetch --only signals_threads short_wave elixir_wizards joy_of_why`, que retoma de onde parou se for interrompido. No fim, conferir as falhas e o manifesto.
+1. **Status da lição 1:** o usuário decidiu em 2026-10-25: tudo passa a `reviewed`, e a resposta aceita por uma lacuna aberta também vai para a revisão diária. O Claude está aplicando.
+2. **Tabela de contrações** com a didática de pronúncia (item 44). Decidido em 2026-10-25:
+   - núcleo + reduções, ~70 fichas;
+   - aproximação americana, com uma forma britânica quando muda muito;
+   - áudio depois, no app;
+   - chave de leitura e formato da amostra aprovados.
 
-4. **Tabela de contrações** com a didática de pronúncia (item 44).
-5. **Lembretes extras** para o usuário decidir (ele pediu sugestões):
+   Em andamento: o Claude escreve as fichas e mostra antes de gravar.
+3. **Lembretes extras** para o usuário decidir (ele pediu sugestões):
    - revisão diária e auditoria semanal (preparar o pacote para o Claude);
    - backup atrasado ou com falha.
-6. **Dicas de ouro na conversa** (item 48): decidir as salvaguardas propostas em [03](03-requisitos-do-app.md#conversa). São três: cartão ao lado da conversa, biblioteca de dicas revisadas e áudio real do material local (um "YouGlish local") antes da voz sintética.
-7. **Pendentes antigos:** mínimo de material por tema (item 30), importador (item 2), dicionário híbrido, nível CEFR nos itens do conjunto de referência (item 25).
+4. **Dicas de ouro na conversa** (item 48): decidir as salvaguardas propostas em [03](03-requisitos-do-app.md#conversa). São três: cartão ao lado da conversa, biblioteca de dicas revisadas e áudio real do material local (um "YouGlish local") antes da voz sintética.
+5. **Pendentes antigos:** mínimo de material por tema (item 30), importador (item 2), dicionário híbrido, nível CEFR nos itens do conjunto de referência (item 25).
 
 ## Comandos úteis
 

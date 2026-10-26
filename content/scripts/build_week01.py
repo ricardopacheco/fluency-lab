@@ -46,7 +46,7 @@ NUM = r"(?:\d+|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety)(?:[- ](?:o
 # Valor típico de cada lacuna da estrutura: preenchida, a estrutura precisa casar com um molde.
 STRUCTURE_FILL = {"job": "backend developer", "company": "Nubank", "kind of company": "software company",
                   "how often": "three days a week", "time": "seven", "age": "38", "city": "Campinas",
-                  "country": "United States", "cold": "cold", "hot": "hot", "number": "eight", "a task": "a new feature",
+                  "country": "Brazil", "number": "eight", "a task": "a new feature",
                   "verb + -ing": "fixing", "something": "a bug", "food": "coffee", "activity": "play soccer",
                   "language": "English", "how well": "very well", "people": "my wife", "role": "CTO",
                   "technology": "Elixir", "reason": "I can focus better", "when": "next week", "day": "Friday"}

@@ -2815,6 +2815,486 @@
     "transcript": "https://corecursive.com/the-hutter-prize/",
     "url": "https://traffic.libsyn.com/secure/corecursive/the-hutter-prize.mp3?dest-id=628353"
   },
+  "data/feeds/elixir_wizards/20231019-479496d1/audio.mp3": {
+    "license": "© SmartLogic: uso pessoal",
+    "sha256": "52565510aebb7ee9e6276f97339004056ae457912c40c986595352c585d54f6d",
+    "size": 63307034,
+    "source": "elixir_wizards",
+    "transcript": "https://assets.fireside.fm/file/fireside-images-2024/podcasts/transcripts/0/03a50f66-dc5e-4da4-ab6e-31895b6d4c9e/episodes/1/19574ee8-cc0e-41f2-8175-e681913b5962/transcript.txt",
+    "url": "https://aphid.fireside.fm/d/1437767933/03a50f66-dc5e-4da4-ab6e-31895b6d4c9e/19574ee8-cc0e-41f2-8175-e681913b5962.mp3"
+  },
+  "data/feeds/elixir_wizards/20231026-a24a7282/audio.mp3": {
+    "license": "© SmartLogic: uso pessoal",
+    "sha256": "bc5c07ccc37be849fd6163ab591f19cc9cf312564176dcacd2a68ecc49d8f707",
+    "size": 97654424,
+    "source": "elixir_wizards",
+    "transcript": "https://assets.fireside.fm/file/fireside-images-2024/podcasts/transcripts/0/03a50f66-dc5e-4da4-ab6e-31895b6d4c9e/episodes/7/737a8ab1-50ff-4583-a522-5fb800630190/transcript.txt",
+    "url": "https://aphid.fireside.fm/d/1437767933/03a50f66-dc5e-4da4-ab6e-31895b6d4c9e/737a8ab1-50ff-4583-a522-5fb800630190.mp3"
+  },
+  "data/feeds/elixir_wizards/20231102-16fc28a1/audio.mp3": {
+    "license": "© SmartLogic: uso pessoal",
+    "sha256": "0f681c913f5a2c1bc84934ad162b7a7866628dd2285ab5153ea550adfe73df3d",
+    "size": 81866995,
+    "source": "elixir_wizards",
+    "transcript": "https://assets.fireside.fm/file/fireside-images-2024/podcasts/transcripts/0/03a50f66-dc5e-4da4-ab6e-31895b6d4c9e/episodes/f/fd070ca3-8e25-4103-bb6f-b9d7d33bb58e/transcript.txt",
+    "url": "https://aphid.fireside.fm/d/1437767933/03a50f66-dc5e-4da4-ab6e-31895b6d4c9e/fd070ca3-8e25-4103-bb6f-b9d7d33bb58e.mp3"
+  },
+  "data/feeds/elixir_wizards/20231109-00ecc963/audio.mp3": {
+    "license": "© SmartLogic: uso pessoal",
+    "sha256": "cd1c56c3b53a4a0b20e4779df4d2b1ddf0362da8daa359c80da0abcaeabc3b51",
+    "size": 79915551,
+    "source": "elixir_wizards",
+    "transcript": "https://assets.fireside.fm/file/fireside-images-2024/podcasts/transcripts/0/03a50f66-dc5e-4da4-ab6e-31895b6d4c9e/episodes/e/e7b0c0a5-8be2-4fee-8001-9f2c26d2340e/transcript.txt",
+    "url": "https://aphid.fireside.fm/d/1437767933/03a50f66-dc5e-4da4-ab6e-31895b6d4c9e/e7b0c0a5-8be2-4fee-8001-9f2c26d2340e.mp3"
+  },
+  "data/feeds/elixir_wizards/20231116-f6a6e3bc/audio.mp3": {
+    "license": "© SmartLogic: uso pessoal",
+    "sha256": "5fd441ea7733fcf96e3bb4a7913bb499086836942ca1e0b4882d7f521300f657",
+    "size": 90015074,
+    "source": "elixir_wizards",
+    "transcript": "https://assets.fireside.fm/file/fireside-images-2024/podcasts/transcripts/0/03a50f66-dc5e-4da4-ab6e-31895b6d4c9e/episodes/0/0514b4ca-f510-4f2b-8239-d10a45a3c8f4/transcript.txt",
+    "url": "https://aphid.fireside.fm/d/1437767933/03a50f66-dc5e-4da4-ab6e-31895b6d4c9e/0514b4ca-f510-4f2b-8239-d10a45a3c8f4.mp3"
+  },
+  "data/feeds/elixir_wizards/20231123-36da05d2/audio.mp3": {
+    "license": "© SmartLogic: uso pessoal",
+    "sha256": "8b87cd3470d7218b7edbb4fdeca42fcf3ffe6c54951e52a3ff6656a6c7d37572",
+    "size": 60819929,
+    "source": "elixir_wizards",
+    "transcript": "https://assets.fireside.fm/file/fireside-images-2024/podcasts/transcripts/0/03a50f66-dc5e-4da4-ab6e-31895b6d4c9e/episodes/3/31baa548-33e5-414d-9cdf-3290b74cc440/transcript.txt",
+    "url": "https://aphid.fireside.fm/d/1437767933/03a50f66-dc5e-4da4-ab6e-31895b6d4c9e/31baa548-33e5-414d-9cdf-3290b74cc440.mp3"
+  },
+  "data/feeds/elixir_wizards/20231130-34c22f05/audio.mp3": {
+    "license": "© SmartLogic: uso pessoal",
+    "sha256": "6c03afaeef01ec745926fd8996fcd82fe5dafec44d024a86a29517661c974523",
+    "size": 85707984,
+    "source": "elixir_wizards",
+    "transcript": "https://assets.fireside.fm/file/fireside-images-2024/podcasts/transcripts/0/03a50f66-dc5e-4da4-ab6e-31895b6d4c9e/episodes/6/6b4f5ae2-100c-4660-a780-5c2b1fb1cd32/transcript.txt",
+    "url": "https://aphid.fireside.fm/d/1437767933/03a50f66-dc5e-4da4-ab6e-31895b6d4c9e/6b4f5ae2-100c-4660-a780-5c2b1fb1cd32.mp3"
+  },
+  "data/feeds/elixir_wizards/20231207-dd2f78bc/audio.mp3": {
+    "license": "© SmartLogic: uso pessoal",
+    "sha256": "5da74f4b8cbffcd3d62a2e3c021e8dcf2d1e3905071c005150ea0b5be3d41721",
+    "size": 80874529,
+    "source": "elixir_wizards",
+    "transcript": "https://assets.fireside.fm/file/fireside-images-2024/podcasts/transcripts/0/03a50f66-dc5e-4da4-ab6e-31895b6d4c9e/episodes/9/9a040776-e4b5-46a1-bedb-c2aaaa7fa246/transcript.txt",
+    "url": "https://aphid.fireside.fm/d/1437767933/03a50f66-dc5e-4da4-ab6e-31895b6d4c9e/9a040776-e4b5-46a1-bedb-c2aaaa7fa246.mp3"
+  },
+  "data/feeds/elixir_wizards/20231214-1125c6cb/audio.mp3": {
+    "license": "© SmartLogic: uso pessoal",
+    "sha256": "151d262912dfe5c9d38a11e6703fd6962a96bad9645f41e1541fb1a82d6000d6",
+    "size": 89243527,
+    "source": "elixir_wizards",
+    "transcript": "https://assets.fireside.fm/file/fireside-images-2024/podcasts/transcripts/0/03a50f66-dc5e-4da4-ab6e-31895b6d4c9e/episodes/2/20be544f-afde-4f0a-9219-d89869ae1cda/transcript.txt",
+    "url": "https://aphid.fireside.fm/d/1437767933/03a50f66-dc5e-4da4-ab6e-31895b6d4c9e/20be544f-afde-4f0a-9219-d89869ae1cda.mp3"
+  },
+  "data/feeds/elixir_wizards/20231221-e1b6e85a/audio.mp3": {
+    "license": "© SmartLogic: uso pessoal",
+    "sha256": "7979c5b3f54d131e7d9c131ec24e3c163cb277d3ad23f5831b9ee7b62134e757",
+    "size": 92974001,
+    "source": "elixir_wizards",
+    "transcript": "https://assets.fireside.fm/file/fireside-images-2024/podcasts/transcripts/0/03a50f66-dc5e-4da4-ab6e-31895b6d4c9e/episodes/a/a017c45b-4f07-4c00-b4ed-f7c4bf616af2/transcript.txt",
+    "url": "https://aphid.fireside.fm/d/1437767933/03a50f66-dc5e-4da4-ab6e-31895b6d4c9e/a017c45b-4f07-4c00-b4ed-f7c4bf616af2.mp3"
+  },
+  "data/feeds/elixir_wizards/20231228-e110b128/audio.mp3": {
+    "license": "© SmartLogic: uso pessoal",
+    "sha256": "dd8e8efa9296552b88a45bade1161af18794b252d3c0da966967cfe66ffa2b64",
+    "size": 93792487,
+    "source": "elixir_wizards",
+    "transcript": "https://assets.fireside.fm/file/fireside-images-2024/podcasts/transcripts/0/03a50f66-dc5e-4da4-ab6e-31895b6d4c9e/episodes/8/89defd26-c2d3-49b5-8fb0-fe0c03c7e38a/transcript.txt",
+    "url": "https://aphid.fireside.fm/d/1437767933/03a50f66-dc5e-4da4-ab6e-31895b6d4c9e/89defd26-c2d3-49b5-8fb0-fe0c03c7e38a.mp3"
+  },
+  "data/feeds/elixir_wizards/20240104-bcb1e0e4/audio.mp3": {
+    "license": "© SmartLogic: uso pessoal",
+    "sha256": "399bdfaaaf30d6222cfa3a8991dc03a86a87e668c30074c1d989d845c68c1c21",
+    "size": 104651736,
+    "source": "elixir_wizards",
+    "transcript": "https://assets.fireside.fm/file/fireside-images-2024/podcasts/transcripts/0/03a50f66-dc5e-4da4-ab6e-31895b6d4c9e/episodes/c/c96dad62-e720-45c1-b3ee-66dd59f8c451/transcript.txt",
+    "url": "https://aphid.fireside.fm/d/1437767933/03a50f66-dc5e-4da4-ab6e-31895b6d4c9e/c96dad62-e720-45c1-b3ee-66dd59f8c451.mp3"
+  },
+  "data/feeds/elixir_wizards/20240321-02c8b88f/audio.mp3": {
+    "license": "© SmartLogic: uso pessoal",
+    "sha256": "4eecefdec4e1d307aac5d52bd1a90683fab35016acadb9bf6e68f233aae45238",
+    "size": 67019211,
+    "source": "elixir_wizards",
+    "transcript": "https://assets.fireside.fm/file/fireside-images-2024/podcasts/transcripts/0/03a50f66-dc5e-4da4-ab6e-31895b6d4c9e/episodes/4/4753d6e4-fa7b-44f9-9a65-1eb707407b23/transcript.txt",
+    "url": "https://aphid.fireside.fm/d/1437767933/03a50f66-dc5e-4da4-ab6e-31895b6d4c9e/4753d6e4-fa7b-44f9-9a65-1eb707407b23.mp3"
+  },
+  "data/feeds/elixir_wizards/20240328-58dd7bb0/audio.mp3": {
+    "license": "© SmartLogic: uso pessoal",
+    "sha256": "e9e43501ea4e6573b2d1ff13681857f994781b950d68322e4d66cc0bb04963e2",
+    "size": 63630314,
+    "source": "elixir_wizards",
+    "transcript": "https://assets.fireside.fm/file/fireside-images-2024/podcasts/transcripts/0/03a50f66-dc5e-4da4-ab6e-31895b6d4c9e/episodes/b/b9a950af-a55c-4a4f-9bad-da2623fee154/transcript.txt",
+    "url": "https://aphid.fireside.fm/d/1437767933/03a50f66-dc5e-4da4-ab6e-31895b6d4c9e/b9a950af-a55c-4a4f-9bad-da2623fee154.mp3"
+  },
+  "data/feeds/elixir_wizards/20240404-a8e3a84c/audio.mp3": {
+    "license": "© SmartLogic: uso pessoal",
+    "sha256": "8b034f481d11b9032e207a581ec070ff7149e017f43b0a04cd7fb0bea923ff87",
+    "size": 65385974,
+    "source": "elixir_wizards",
+    "transcript": "https://assets.fireside.fm/file/fireside-images-2024/podcasts/transcripts/0/03a50f66-dc5e-4da4-ab6e-31895b6d4c9e/episodes/4/43524988-7fb9-47c0-b4be-39d5b1df4432/transcript.txt",
+    "url": "https://aphid.fireside.fm/d/1437767933/03a50f66-dc5e-4da4-ab6e-31895b6d4c9e/43524988-7fb9-47c0-b4be-39d5b1df4432.mp3"
+  },
+  "data/feeds/elixir_wizards/20240411-e28a37a7/audio.mp3": {
+    "license": "© SmartLogic: uso pessoal",
+    "sha256": "2491a01926706cd60a0ab578b2aa49ed1d01decc739882ecbdd91ec6fb3680f6",
+    "size": 93939923,
+    "source": "elixir_wizards",
+    "transcript": "https://assets.fireside.fm/file/fireside-images-2024/podcasts/transcripts/0/03a50f66-dc5e-4da4-ab6e-31895b6d4c9e/episodes/b/b6ac3502-4549-4104-92fd-f11de5c49acf/transcript.txt",
+    "url": "https://aphid.fireside.fm/d/1437767933/03a50f66-dc5e-4da4-ab6e-31895b6d4c9e/b6ac3502-4549-4104-92fd-f11de5c49acf.mp3"
+  },
+  "data/feeds/elixir_wizards/20240418-40e648d4/audio.mp3": {
+    "license": "© SmartLogic: uso pessoal",
+    "sha256": "3ea54c39e614fabb304fdfb5fec69794bea7f823404e7b134d530d35303ef96d",
+    "size": 97988739,
+    "source": "elixir_wizards",
+    "transcript": "https://assets.fireside.fm/file/fireside-images-2024/podcasts/transcripts/0/03a50f66-dc5e-4da4-ab6e-31895b6d4c9e/episodes/f/f0d1daa0-bc06-4daf-b6c9-c37a12357821/transcript.txt",
+    "url": "https://aphid.fireside.fm/d/1437767933/03a50f66-dc5e-4da4-ab6e-31895b6d4c9e/f0d1daa0-bc06-4daf-b6c9-c37a12357821.mp3"
+  },
+  "data/feeds/elixir_wizards/20240425-82328b77/audio.mp3": {
+    "license": "© SmartLogic: uso pessoal",
+    "sha256": "8b04bdf1db62d4cbe83a48effbffd3312dd764f91c5f68d63d864f97b60694ab",
+    "size": 70379277,
+    "source": "elixir_wizards",
+    "transcript": "https://assets.fireside.fm/file/fireside-images-2024/podcasts/transcripts/0/03a50f66-dc5e-4da4-ab6e-31895b6d4c9e/episodes/3/3235b5a1-f01f-4364-b9c4-408406c0fb08/transcript.txt",
+    "url": "https://aphid.fireside.fm/d/1437767933/03a50f66-dc5e-4da4-ab6e-31895b6d4c9e/3235b5a1-f01f-4364-b9c4-408406c0fb08.mp3"
+  },
+  "data/feeds/elixir_wizards/20240502-075ddc92/audio.mp3": {
+    "license": "© SmartLogic: uso pessoal",
+    "sha256": "494599445be1866283a36db1a27b4e50f4b840b34c08253908927dee656c2d81",
+    "size": 91646018,
+    "source": "elixir_wizards",
+    "transcript": "https://assets.fireside.fm/file/fireside-images-2024/podcasts/transcripts/0/03a50f66-dc5e-4da4-ab6e-31895b6d4c9e/episodes/8/866cd912-54c7-431a-a337-26586888dab5/transcript.txt",
+    "url": "https://aphid.fireside.fm/d/1437767933/03a50f66-dc5e-4da4-ab6e-31895b6d4c9e/866cd912-54c7-431a-a337-26586888dab5.mp3"
+  },
+  "data/feeds/elixir_wizards/20240509-ea28f2e7/audio.mp3": {
+    "license": "© SmartLogic: uso pessoal",
+    "sha256": "23449c0a88d382fe09d9fe73355bf9956c877531555c463d054ac1b426393366",
+    "size": 85334279,
+    "source": "elixir_wizards",
+    "transcript": "https://assets.fireside.fm/file/fireside-images-2024/podcasts/transcripts/0/03a50f66-dc5e-4da4-ab6e-31895b6d4c9e/episodes/7/731a954e-747f-42b4-970a-abf92832411f/transcript.txt",
+    "url": "https://aphid.fireside.fm/d/1437767933/03a50f66-dc5e-4da4-ab6e-31895b6d4c9e/731a954e-747f-42b4-970a-abf92832411f.mp3"
+  },
+  "data/feeds/elixir_wizards/20240516-92e820e1/audio.mp3": {
+    "license": "© SmartLogic: uso pessoal",
+    "sha256": "c922e92a199910fc846fa32eb4f0acc8eb66bd766b4c8f873c8c0f4fcf241287",
+    "size": 87594233,
+    "source": "elixir_wizards",
+    "transcript": "https://assets.fireside.fm/file/fireside-images-2024/podcasts/transcripts/0/03a50f66-dc5e-4da4-ab6e-31895b6d4c9e/episodes/2/2a125320-7cac-4121-a6f8-1084685ba231/transcript.txt",
+    "url": "https://aphid.fireside.fm/d/1437767933/03a50f66-dc5e-4da4-ab6e-31895b6d4c9e/2a125320-7cac-4121-a6f8-1084685ba231.mp3"
+  },
+  "data/feeds/elixir_wizards/20240523-af74bd60/audio.mp3": {
+    "license": "© SmartLogic: uso pessoal",
+    "sha256": "282b69ac9afcd56fba862e116f6a5e0df51e276879c7d13791978126b1b8e8fc",
+    "size": 89801991,
+    "source": "elixir_wizards",
+    "transcript": "https://assets.fireside.fm/file/fireside-images-2024/podcasts/transcripts/0/03a50f66-dc5e-4da4-ab6e-31895b6d4c9e/episodes/5/59b94bdf-b422-4c9c-8960-6f6e6606ccd2/transcript.txt",
+    "url": "https://aphid.fireside.fm/d/1437767933/03a50f66-dc5e-4da4-ab6e-31895b6d4c9e/59b94bdf-b422-4c9c-8960-6f6e6606ccd2.mp3"
+  },
+  "data/feeds/elixir_wizards/20240530-762298e3/audio.mp3": {
+    "license": "© SmartLogic: uso pessoal",
+    "sha256": "d2c1ed3c540dff1c0e10d46ef11c7c67f2c7503e8edf166ac87f0a74cbb1c895",
+    "size": 64541673,
+    "source": "elixir_wizards",
+    "transcript": "https://assets.fireside.fm/file/fireside-images-2024/podcasts/transcripts/0/03a50f66-dc5e-4da4-ab6e-31895b6d4c9e/episodes/6/648f4aa3-63db-4b39-882b-b1f6c0353a43/transcript.txt",
+    "url": "https://aphid.fireside.fm/d/1437767933/03a50f66-dc5e-4da4-ab6e-31895b6d4c9e/648f4aa3-63db-4b39-882b-b1f6c0353a43.mp3"
+  },
+  "data/feeds/elixir_wizards/20240723-f7d4cd4e/audio.mp3": {
+    "license": "© SmartLogic: uso pessoal",
+    "sha256": "8141a5d5cdaae92981cd1c7507ba21e54e10b4c7d61a49e00ad9c2f0133ae36d",
+    "size": 87267723,
+    "source": "elixir_wizards",
+    "transcript": "https://assets.fireside.fm/file/fireside-images-2024/podcasts/transcripts/0/03a50f66-dc5e-4da4-ab6e-31895b6d4c9e/episodes/e/e949c9e7-2cd1-4f95-87bd-102312007081/transcript.txt",
+    "url": "https://aphid.fireside.fm/d/1437767933/03a50f66-dc5e-4da4-ab6e-31895b6d4c9e/e949c9e7-2cd1-4f95-87bd-102312007081.mp3"
+  },
+  "data/feeds/elixir_wizards/20241017-4d3f1ece/audio.mp3": {
+    "license": "© SmartLogic: uso pessoal",
+    "sha256": "4524050dc1bf6066fda1a27ba34d12a1aa928ad4e888a23c9bcb101d1f99464f",
+    "size": 77119473,
+    "source": "elixir_wizards",
+    "transcript": "https://assets.fireside.fm/file/fireside-images-2024/podcasts/transcripts/0/03a50f66-dc5e-4da4-ab6e-31895b6d4c9e/episodes/1/1690d1d5-3359-4ede-8932-46c4bb244eef/transcript.txt",
+    "url": "https://aphid.fireside.fm/d/1437767933/03a50f66-dc5e-4da4-ab6e-31895b6d4c9e/1690d1d5-3359-4ede-8932-46c4bb244eef.mp3"
+  },
+  "data/feeds/elixir_wizards/20241024-124af3cf/audio.mp3": {
+    "license": "© SmartLogic: uso pessoal",
+    "sha256": "e9afb8bf082a87b60264640ab83d7c9cbf04ceec3086c66dd3424cec614b26db",
+    "size": 42696754,
+    "source": "elixir_wizards",
+    "transcript": "https://assets.fireside.fm/file/fireside-images-2024/podcasts/transcripts/0/03a50f66-dc5e-4da4-ab6e-31895b6d4c9e/episodes/5/51406e56-b785-416b-a0f9-71bcfd4154a6/transcript.txt",
+    "url": "https://aphid.fireside.fm/d/1437767933/03a50f66-dc5e-4da4-ab6e-31895b6d4c9e/51406e56-b785-416b-a0f9-71bcfd4154a6.mp3"
+  },
+  "data/feeds/elixir_wizards/20241031-49bdb173/audio.mp3": {
+    "license": "© SmartLogic: uso pessoal",
+    "sha256": "a60f638a03fa9e551ff2966e7f4563fcdee311017aada878c3326dd5a151c2a4",
+    "size": 70393557,
+    "source": "elixir_wizards",
+    "transcript": "https://assets.fireside.fm/file/fireside-images-2024/podcasts/transcripts/0/03a50f66-dc5e-4da4-ab6e-31895b6d4c9e/episodes/d/d9fc7e4d-0d1a-44d1-8183-0ee2048030a6/transcript.txt",
+    "url": "https://aphid.fireside.fm/d/1437767933/03a50f66-dc5e-4da4-ab6e-31895b6d4c9e/d9fc7e4d-0d1a-44d1-8183-0ee2048030a6.mp3"
+  },
+  "data/feeds/elixir_wizards/20241107-58dc8e04/audio.mp3": {
+    "license": "© SmartLogic: uso pessoal",
+    "sha256": "04329ebf34313e19e9d15e699e24b6a91d346c664ba8f85fe68f16c97cf591d1",
+    "size": 72795039,
+    "source": "elixir_wizards",
+    "transcript": "https://assets.fireside.fm/file/fireside-images-2024/podcasts/transcripts/0/03a50f66-dc5e-4da4-ab6e-31895b6d4c9e/episodes/9/9a9a82c5-f173-4ad7-91c7-b6dfd6adfa0a/transcript.txt",
+    "url": "https://aphid.fireside.fm/d/1437767933/03a50f66-dc5e-4da4-ab6e-31895b6d4c9e/9a9a82c5-f173-4ad7-91c7-b6dfd6adfa0a.mp3"
+  },
+  "data/feeds/elixir_wizards/20241114-489818a8/audio.mp3": {
+    "license": "© SmartLogic: uso pessoal",
+    "sha256": "e484fd19b6e4f679ca2e1328baa5f67985a36c6cfd543a662904a90bc7cb1ed0",
+    "size": 83816549,
+    "source": "elixir_wizards",
+    "transcript": "https://assets.fireside.fm/file/fireside-images-2024/podcasts/transcripts/0/03a50f66-dc5e-4da4-ab6e-31895b6d4c9e/episodes/f/fcc73e6e-2092-4a59-b47b-52f4a489bed4/transcript.txt",
+    "url": "https://aphid.fireside.fm/d/1437767933/03a50f66-dc5e-4da4-ab6e-31895b6d4c9e/fcc73e6e-2092-4a59-b47b-52f4a489bed4.mp3"
+  },
+  "data/feeds/elixir_wizards/20241121-4ec953f3/audio.mp3": {
+    "license": "© SmartLogic: uso pessoal",
+    "sha256": "9578236858451ba36f15ca735096943b8ba30a33af4ae8c5099219860e04190e",
+    "size": 94648162,
+    "source": "elixir_wizards",
+    "transcript": "https://assets.fireside.fm/file/fireside-images-2024/podcasts/transcripts/0/03a50f66-dc5e-4da4-ab6e-31895b6d4c9e/episodes/5/5a07a78d-3d46-44d2-8350-cd8f0a8139f8/transcript.txt",
+    "url": "https://aphid.fireside.fm/d/1437767933/03a50f66-dc5e-4da4-ab6e-31895b6d4c9e/5a07a78d-3d46-44d2-8350-cd8f0a8139f8.mp3"
+  },
+  "data/feeds/elixir_wizards/20241128-8111fde4/audio.mp3": {
+    "license": "© SmartLogic: uso pessoal",
+    "sha256": "3d934c3e5af0b6489dd34475b5038e09ad97659f2a469b31d249b006259f204a",
+    "size": 69402787,
+    "source": "elixir_wizards",
+    "transcript": "https://assets.fireside.fm/file/fireside-images-2024/podcasts/transcripts/0/03a50f66-dc5e-4da4-ab6e-31895b6d4c9e/episodes/b/b5986064-a9f7-40f9-9931-10db7af17e14/transcript.txt",
+    "url": "https://aphid.fireside.fm/d/1437767933/03a50f66-dc5e-4da4-ab6e-31895b6d4c9e/b5986064-a9f7-40f9-9931-10db7af17e14.mp3"
+  },
+  "data/feeds/elixir_wizards/20241212-f076bb86/audio.mp3": {
+    "license": "© SmartLogic: uso pessoal",
+    "sha256": "81b6b1e7f4e7c11b6e9e8129e43754c81fd14576f6c7ad992f1643290244f186",
+    "size": 82897866,
+    "source": "elixir_wizards",
+    "transcript": "https://assets.fireside.fm/file/fireside-images-2024/podcasts/transcripts/0/03a50f66-dc5e-4da4-ab6e-31895b6d4c9e/episodes/0/0fd8471e-c80e-4683-8410-e06ece191a31/transcript.txt",
+    "url": "https://aphid.fireside.fm/d/1437767933/03a50f66-dc5e-4da4-ab6e-31895b6d4c9e/0fd8471e-c80e-4683-8410-e06ece191a31.mp3"
+  },
+  "data/feeds/elixir_wizards/20241219-a131388c/audio.mp3": {
+    "license": "© SmartLogic: uso pessoal",
+    "sha256": "b99b98f68cae115d4fa5e47f269d9b03053fd73b155e4af2ff0c876cc8717b5a",
+    "size": 86959327,
+    "source": "elixir_wizards",
+    "transcript": "https://assets.fireside.fm/file/fireside-images-2024/podcasts/transcripts/0/03a50f66-dc5e-4da4-ab6e-31895b6d4c9e/episodes/c/c04de5e0-2475-4142-b98f-f80779747f0d/transcript.txt",
+    "url": "https://aphid.fireside.fm/d/1437767933/03a50f66-dc5e-4da4-ab6e-31895b6d4c9e/c04de5e0-2475-4142-b98f-f80779747f0d.mp3"
+  },
+  "data/feeds/elixir_wizards/20241226-83a13aed/audio.mp3": {
+    "license": "© SmartLogic: uso pessoal",
+    "sha256": "f61bcf4ae3100a926e558a7a9779907f6cc601575a490e3642110bfca105c0f0",
+    "size": 105497843,
+    "source": "elixir_wizards",
+    "transcript": "https://assets.fireside.fm/file/fireside-images-2024/podcasts/transcripts/0/03a50f66-dc5e-4da4-ab6e-31895b6d4c9e/episodes/3/3657c934-7196-4133-948a-d186b2482df7/transcript.txt",
+    "url": "https://aphid.fireside.fm/d/1437767933/03a50f66-dc5e-4da4-ab6e-31895b6d4c9e/3657c934-7196-4133-948a-d186b2482df7.mp3"
+  },
+  "data/feeds/elixir_wizards/20250529-5b94fa1f/audio.mp3": {
+    "license": "© SmartLogic: uso pessoal",
+    "sha256": "120508323f659fe79fb9a1a685ad92f6a2826c3686bf4d38757d11507c159d7c",
+    "size": 42069240,
+    "source": "elixir_wizards",
+    "transcript": "https://assets.fireside.fm/file/fireside-images-2024/podcasts/transcripts/0/03a50f66-dc5e-4da4-ab6e-31895b6d4c9e/episodes/f/f9ba6a94-b5b3-4b26-abf3-279ab8a0bad9/transcript.txt",
+    "url": "https://aphid.fireside.fm/d/1437767933/03a50f66-dc5e-4da4-ab6e-31895b6d4c9e/f9ba6a94-b5b3-4b26-abf3-279ab8a0bad9.mp3"
+  },
+  "data/feeds/elixir_wizards/20250605-ee3877bd/audio.mp3": {
+    "license": "© SmartLogic: uso pessoal",
+    "sha256": "d19ae5fa0d0e8c122b4a74a48d62a4903db52bc6fa8c2ea8f039f18f1ef906d1",
+    "size": 45270544,
+    "source": "elixir_wizards",
+    "transcript": "https://assets.fireside.fm/file/fireside-images-2024/podcasts/transcripts/0/03a50f66-dc5e-4da4-ab6e-31895b6d4c9e/episodes/a/aa979def-5968-427f-aca6-b048de31ddf3/transcript.txt",
+    "url": "https://aphid.fireside.fm/d/1437767933/03a50f66-dc5e-4da4-ab6e-31895b6d4c9e/aa979def-5968-427f-aca6-b048de31ddf3.mp3"
+  },
+  "data/feeds/elixir_wizards/20250612-a2438239/audio.mp3": {
+    "license": "© SmartLogic: uso pessoal",
+    "sha256": "75972b0048a93427c7750df827a5fcd7819c3cb8e0cdaa9d89e033a293bb134c",
+    "size": 37568180,
+    "source": "elixir_wizards",
+    "transcript": "https://assets.fireside.fm/file/fireside-images-2024/podcasts/transcripts/0/03a50f66-dc5e-4da4-ab6e-31895b6d4c9e/episodes/8/8707c422-2959-4052-a493-ba96183ba07e/transcript.txt",
+    "url": "https://aphid.fireside.fm/d/1437767933/03a50f66-dc5e-4da4-ab6e-31895b6d4c9e/8707c422-2959-4052-a493-ba96183ba07e.mp3"
+  },
+  "data/feeds/elixir_wizards/20250619-d9b66dca/audio.mp3": {
+    "license": "© SmartLogic: uso pessoal",
+    "sha256": "99be766d8024695daf827cb4bb5e6bc535187e7e0fec9e3bffceab63c3286570",
+    "size": 43282125,
+    "source": "elixir_wizards",
+    "transcript": "https://assets.fireside.fm/file/fireside-images-2024/podcasts/transcripts/0/03a50f66-dc5e-4da4-ab6e-31895b6d4c9e/episodes/5/53f845b4-fada-46fc-ada0-0449ce84fb6a/transcript.txt",
+    "url": "https://aphid.fireside.fm/d/1437767933/03a50f66-dc5e-4da4-ab6e-31895b6d4c9e/53f845b4-fada-46fc-ada0-0449ce84fb6a.mp3"
+  },
+  "data/feeds/elixir_wizards/20250626-da8be13c/audio.mp3": {
+    "license": "© SmartLogic: uso pessoal",
+    "sha256": "5887730e5e964f9deec5129898663a6ec4a887ce725bad3cdd2b2de15d433b97",
+    "size": 47831395,
+    "source": "elixir_wizards",
+    "transcript": "https://assets.fireside.fm/file/fireside-images-2024/podcasts/transcripts/0/03a50f66-dc5e-4da4-ab6e-31895b6d4c9e/episodes/8/817d0e9a-7634-4bdd-a220-6b8667f0c572/transcript.txt",
+    "url": "https://aphid.fireside.fm/d/1437767933/03a50f66-dc5e-4da4-ab6e-31895b6d4c9e/817d0e9a-7634-4bdd-a220-6b8667f0c572.mp3"
+  },
+  "data/feeds/elixir_wizards/20250703-76996012/audio.mp3": {
+    "license": "© SmartLogic: uso pessoal",
+    "sha256": "a3cb0a561d7c7cb5ac7fbc2899c6ed75b501b00c0e01d2fe2348860964cf8c67",
+    "size": 48056574,
+    "source": "elixir_wizards",
+    "transcript": "https://assets.fireside.fm/file/fireside-images-2024/podcasts/transcripts/0/03a50f66-dc5e-4da4-ab6e-31895b6d4c9e/episodes/a/a1f823ee-32ed-47d0-8571-bae12c48ac78/transcript.txt",
+    "url": "https://aphid.fireside.fm/d/1437767933/03a50f66-dc5e-4da4-ab6e-31895b6d4c9e/a1f823ee-32ed-47d0-8571-bae12c48ac78.mp3"
+  },
+  "data/feeds/elixir_wizards/20250710-81793283/audio.mp3": {
+    "license": "© SmartLogic: uso pessoal",
+    "sha256": "cf3bc733c638aff3853b68ae36fbf21fe37fc478392c46a34eb8fa461bfd3bb0",
+    "size": 88410219,
+    "source": "elixir_wizards",
+    "transcript": "https://assets.fireside.fm/file/fireside-images-2024/podcasts/transcripts/0/03a50f66-dc5e-4da4-ab6e-31895b6d4c9e/episodes/2/2f60d0c5-cf49-484b-bdbc-5dd2cf3c3a55/transcript.txt",
+    "url": "https://aphid.fireside.fm/d/1437767933/03a50f66-dc5e-4da4-ab6e-31895b6d4c9e/2f60d0c5-cf49-484b-bdbc-5dd2cf3c3a55.mp3"
+  },
+  "data/feeds/elixir_wizards/20250717-83b9f980/audio.mp3": {
+    "license": "© SmartLogic: uso pessoal",
+    "sha256": "b50f0aea7d75b2f84b9b05e2500aa84acc445cf40daa16a96073adc7d9369115",
+    "size": 79887934,
+    "source": "elixir_wizards",
+    "transcript": "https://assets.fireside.fm/file/fireside-images-2024/podcasts/transcripts/0/03a50f66-dc5e-4da4-ab6e-31895b6d4c9e/episodes/6/6e6e0640-adc7-4174-b610-d0d8926f2b7e/transcript.txt",
+    "url": "https://aphid.fireside.fm/d/1437767933/03a50f66-dc5e-4da4-ab6e-31895b6d4c9e/6e6e0640-adc7-4174-b610-d0d8926f2b7e.mp3"
+  },
+  "data/feeds/elixir_wizards/20250724-527f0a2d/audio.mp3": {
+    "license": "© SmartLogic: uso pessoal",
+    "sha256": "fa882e660b7d0698bf820e0f5b5cc8134acaf4033658f3b296eb8bd7e1718817",
+    "size": 83164511,
+    "source": "elixir_wizards",
+    "transcript": "https://assets.fireside.fm/file/fireside-images-2024/podcasts/transcripts/0/03a50f66-dc5e-4da4-ab6e-31895b6d4c9e/episodes/6/6042bbd7-5491-4ee9-b080-8b1c58a270e6/transcript.txt",
+    "url": "https://aphid.fireside.fm/d/1437767933/03a50f66-dc5e-4da4-ab6e-31895b6d4c9e/6042bbd7-5491-4ee9-b080-8b1c58a270e6.mp3"
+  },
+  "data/feeds/elixir_wizards/20250731-b05fef0f/audio.mp3": {
+    "license": "© SmartLogic: uso pessoal",
+    "sha256": "c205336bcc549cfd4411e7bd29443c39f31e3417b4bf3a478b5cee25698f2ae7",
+    "size": 68044232,
+    "source": "elixir_wizards",
+    "transcript": "https://assets.fireside.fm/file/fireside-images-2024/podcasts/transcripts/0/03a50f66-dc5e-4da4-ab6e-31895b6d4c9e/episodes/c/cf1b7aa3-a808-4496-ae0d-164677fde998/transcript.txt",
+    "url": "https://aphid.fireside.fm/d/1437767933/03a50f66-dc5e-4da4-ab6e-31895b6d4c9e/cf1b7aa3-a808-4496-ae0d-164677fde998.mp3"
+  },
+  "data/feeds/elixir_wizards/20250807-26c4d530/audio.mp3": {
+    "license": "© SmartLogic: uso pessoal",
+    "sha256": "78fef9382dee1f56c17dfc59f88fb1b65c17e65b017ba4be55af37d41ace9f42",
+    "size": 77154532,
+    "source": "elixir_wizards",
+    "transcript": "https://assets.fireside.fm/file/fireside-images-2024/podcasts/transcripts/0/03a50f66-dc5e-4da4-ab6e-31895b6d4c9e/episodes/8/8e86ed88-31de-4bff-8690-aa3647c64df4/transcript.txt",
+    "url": "https://aphid.fireside.fm/d/1437767933/03a50f66-dc5e-4da4-ab6e-31895b6d4c9e/8e86ed88-31de-4bff-8690-aa3647c64df4.mp3"
+  },
+  "data/feeds/elixir_wizards/20250814-53e85e0b/audio.mp3": {
+    "license": "© SmartLogic: uso pessoal",
+    "sha256": "65d467e27afeeec6fea2d47ff69a0f96afc33fcaa50de9a4a91070be4f17820f",
+    "size": 91504693,
+    "source": "elixir_wizards",
+    "transcript": "https://assets.fireside.fm/file/fireside-images-2024/podcasts/transcripts/0/03a50f66-dc5e-4da4-ab6e-31895b6d4c9e/episodes/2/2cd38cac-a0db-4e41-b4d6-fa80b8133a45/transcript.txt",
+    "url": "https://aphid.fireside.fm/d/1437767933/03a50f66-dc5e-4da4-ab6e-31895b6d4c9e/2cd38cac-a0db-4e41-b4d6-fa80b8133a45.mp3"
+  },
+  "data/feeds/elixir_wizards/20250828-e80edff6/audio.mp3": {
+    "license": "© SmartLogic: uso pessoal",
+    "sha256": "056b9c7f99866638187e0c4020af1c554968e051e8065594ea58843682392940",
+    "size": 65368490,
+    "source": "elixir_wizards",
+    "transcript": "https://assets.fireside.fm/file/fireside-images-2024/podcasts/transcripts/0/03a50f66-dc5e-4da4-ab6e-31895b6d4c9e/episodes/b/be038024-7c7c-402f-9025-ae51a8002c84/transcript.txt",
+    "url": "https://aphid.fireside.fm/d/1437767933/03a50f66-dc5e-4da4-ab6e-31895b6d4c9e/be038024-7c7c-402f-9025-ae51a8002c84.mp3"
+  },
+  "data/feeds/elixir_wizards/20260430-3a3a4727/audio.mp3": {
+    "license": "© SmartLogic: uso pessoal",
+    "sha256": "49edd232c2996b44aa2b322b18e8068273b93aa4db725d7a8b37f25565635a87",
+    "size": 81169092,
+    "source": "elixir_wizards",
+    "transcript": "https://assets.fireside.fm/file/fireside-images-2024/podcasts/transcripts/0/03a50f66-dc5e-4da4-ab6e-31895b6d4c9e/episodes/e/e8e721ef-cf8f-43c9-8120-12b94ab2baab/transcript.txt",
+    "url": "https://aphid.fireside.fm/d/1437767933/03a50f66-dc5e-4da4-ab6e-31895b6d4c9e/e8e721ef-cf8f-43c9-8120-12b94ab2baab.mp3"
+  },
+  "data/feeds/elixir_wizards/20260507-7912dadc/audio.mp3": {
+    "license": "© SmartLogic: uso pessoal",
+    "sha256": "61c22ec02a82d1fbf3a9cd829a0f1134e04b21c5319e70bdf95f5973e2c01cf5",
+    "size": 90939867,
+    "source": "elixir_wizards",
+    "transcript": "https://assets.fireside.fm/file/fireside-images-2024/podcasts/transcripts/0/03a50f66-dc5e-4da4-ab6e-31895b6d4c9e/episodes/e/ed9443b4-16a8-4cf2-ac69-af6e6b9bfe4a/transcript.txt",
+    "url": "https://aphid.fireside.fm/d/1437767933/03a50f66-dc5e-4da4-ab6e-31895b6d4c9e/ed9443b4-16a8-4cf2-ac69-af6e6b9bfe4a.mp3"
+  },
+  "data/feeds/elixir_wizards/20260514-918a2d74/audio.mp3": {
+    "license": "© SmartLogic: uso pessoal",
+    "sha256": "105128b0d5f26d45372ea2740f77aab65cd09ceac8c294191ca7f2f983c69fbe",
+    "size": 97780749,
+    "source": "elixir_wizards",
+    "transcript": "https://assets.fireside.fm/file/fireside-images-2024/podcasts/transcripts/0/03a50f66-dc5e-4da4-ab6e-31895b6d4c9e/episodes/2/2ac8e5c3-e55a-4286-adc7-07570d897064/transcript.txt",
+    "url": "https://aphid.fireside.fm/d/1437767933/03a50f66-dc5e-4da4-ab6e-31895b6d4c9e/2ac8e5c3-e55a-4286-adc7-07570d897064.mp3"
+  },
+  "data/feeds/elixir_wizards/20260521-c1574327/audio.mp3": {
+    "license": "© SmartLogic: uso pessoal",
+    "sha256": "cb965d095531420df88d6a90d98c78c9d78eb9552740c6736c135664692c4230",
+    "size": 89296834,
+    "source": "elixir_wizards",
+    "transcript": "https://assets.fireside.fm/file/fireside-images-2024/podcasts/transcripts/0/03a50f66-dc5e-4da4-ab6e-31895b6d4c9e/episodes/d/dbc5a92c-f44f-4ca7-85e3-a6e7cfebb6a3/transcript.txt",
+    "url": "https://aphid.fireside.fm/d/1437767933/03a50f66-dc5e-4da4-ab6e-31895b6d4c9e/dbc5a92c-f44f-4ca7-85e3-a6e7cfebb6a3.mp3"
+  },
+  "data/feeds/elixir_wizards/20260528-df9d1df5/audio.mp3": {
+    "license": "© SmartLogic: uso pessoal",
+    "sha256": "25144da112ccc8263cbe630f308a6a20e8a32099e6a1139cff85ad9caaa6c6e6",
+    "size": 107370366,
+    "source": "elixir_wizards",
+    "transcript": "https://assets.fireside.fm/file/fireside-images-2024/podcasts/transcripts/0/03a50f66-dc5e-4da4-ab6e-31895b6d4c9e/episodes/1/177994c2-0877-4875-a6b7-4f3846778334/transcript.txt",
+    "url": "https://aphid.fireside.fm/d/1437767933/03a50f66-dc5e-4da4-ab6e-31895b6d4c9e/177994c2-0877-4875-a6b7-4f3846778334.mp3"
+  },
+  "data/feeds/elixir_wizards/20260604-18f7f73c/audio.mp3": {
+    "license": "© SmartLogic: uso pessoal",
+    "sha256": "28bfa10b8100173fb989ffaf657e2efec8065db670133ddbe88c4a7836938f7b",
+    "size": 20678991,
+    "source": "elixir_wizards",
+    "transcript": "https://assets.fireside.fm/file/fireside-images-2024/podcasts/transcripts/0/03a50f66-dc5e-4da4-ab6e-31895b6d4c9e/episodes/a/a321e1cd-671c-4a50-a01c-bad838dd2c85/transcript.txt",
+    "url": "https://aphid.fireside.fm/d/1437767933/03a50f66-dc5e-4da4-ab6e-31895b6d4c9e/a321e1cd-671c-4a50-a01c-bad838dd2c85.mp3"
+  },
+  "data/feeds/elixir_wizards/20260611-88c56ca6/audio.mp3": {
+    "license": "© SmartLogic: uso pessoal",
+    "sha256": "b67c82b579abd4ab82b8c5185b09b99e947ed308eca30823d38cb22656f23455",
+    "size": 29872138,
+    "source": "elixir_wizards",
+    "transcript": "https://assets.fireside.fm/file/fireside-images-2024/podcasts/transcripts/0/03a50f66-dc5e-4da4-ab6e-31895b6d4c9e/episodes/9/9a132285-3598-4d9c-bb1d-4afc5588603b/transcript.txt",
+    "url": "https://aphid.fireside.fm/d/1437767933/03a50f66-dc5e-4da4-ab6e-31895b6d4c9e/9a132285-3598-4d9c-bb1d-4afc5588603b.mp3"
+  },
+  "data/feeds/elixir_wizards/20260618-faf62160/audio.mp3": {
+    "license": "© SmartLogic: uso pessoal",
+    "sha256": "41b7b160f22349e8ea9d69a3ea848d81320b9774dd6febd68c7f5092b3ea7bc0",
+    "size": 26389205,
+    "source": "elixir_wizards",
+    "transcript": "https://assets.fireside.fm/file/fireside-images-2024/podcasts/transcripts/0/03a50f66-dc5e-4da4-ab6e-31895b6d4c9e/episodes/7/77dbca4c-b0fd-47a5-92d0-536474d1f87c/transcript.txt",
+    "url": "https://aphid.fireside.fm/d/1437767933/03a50f66-dc5e-4da4-ab6e-31895b6d4c9e/77dbca4c-b0fd-47a5-92d0-536474d1f87c.mp3"
+  },
+  "data/feeds/elixir_wizards/20260625-d0d8f4a9/audio.mp3": {
+    "license": "© SmartLogic: uso pessoal",
+    "sha256": "8ce163978e0fe0640ac6c60c6cfe39135efc6fcc4087caef03f15f759bc72c30",
+    "size": 31955682,
+    "source": "elixir_wizards",
+    "transcript": "https://assets.fireside.fm/file/fireside-images-2024/podcasts/transcripts/0/03a50f66-dc5e-4da4-ab6e-31895b6d4c9e/episodes/2/2cb62777-b8b6-4045-bdf0-2eab99b25aed/transcript.txt",
+    "url": "https://aphid.fireside.fm/d/1437767933/03a50f66-dc5e-4da4-ab6e-31895b6d4c9e/2cb62777-b8b6-4045-bdf0-2eab99b25aed.mp3"
+  },
+  "data/feeds/elixir_wizards/20260702-d6e2db9b/audio.mp3": {
+    "license": "© SmartLogic: uso pessoal",
+    "sha256": "ec2732830eb5f9ae3fa1da4671591e4e29545e95c4b553af03f723c1219c6311",
+    "size": 27386489,
+    "source": "elixir_wizards",
+    "transcript": "https://assets.fireside.fm/file/fireside-images-2024/podcasts/transcripts/0/03a50f66-dc5e-4da4-ab6e-31895b6d4c9e/episodes/4/4110db74-55cb-4da3-9b67-d72902378fa4/transcript.txt",
+    "url": "https://aphid.fireside.fm/d/1437767933/03a50f66-dc5e-4da4-ab6e-31895b6d4c9e/4110db74-55cb-4da3-9b67-d72902378fa4.mp3"
+  },
+  "data/feeds/elixir_wizards/20260709-2f727bef/audio.mp3": {
+    "license": "© SmartLogic: uso pessoal",
+    "sha256": "ed19d2b5452a4bcdaf7f7cc8ab96b4b6ba633dbaea71009a125eea3c43ec344b",
+    "size": 24925026,
+    "source": "elixir_wizards",
+    "transcript": "https://assets.fireside.fm/file/fireside-images-2024/podcasts/transcripts/0/03a50f66-dc5e-4da4-ab6e-31895b6d4c9e/episodes/8/80d33037-6f22-4337-9b56-ccc315394ac0/transcript.txt",
+    "url": "https://aphid.fireside.fm/d/1437767933/03a50f66-dc5e-4da4-ab6e-31895b6d4c9e/80d33037-6f22-4337-9b56-ccc315394ac0.mp3"
+  },
+  "data/feeds/elixir_wizards/20260716-1ce54991/audio.mp3": {
+    "license": "© SmartLogic: uso pessoal",
+    "sha256": "9bf801650e31c392aa9421c72dfe929ec0158fb55abafd8a7c395ed52929b801",
+    "size": 29678414,
+    "source": "elixir_wizards",
+    "transcript": "https://assets.fireside.fm/file/fireside-images-2024/podcasts/transcripts/0/03a50f66-dc5e-4da4-ab6e-31895b6d4c9e/episodes/a/ad204519-17d5-4bfd-84b3-efc51ff1b205/transcript.txt",
+    "url": "https://aphid.fireside.fm/d/1437767933/03a50f66-dc5e-4da4-ab6e-31895b6d4c9e/ad204519-17d5-4bfd-84b3-efc51ff1b205.mp3"
+  },
+  "data/feeds/elixir_wizards/20260723-6273b96c/audio.mp3": {
+    "license": "© SmartLogic: uso pessoal",
+    "sha256": "47ba50694a78ff900e16334e67ecb34984fab5fcb9db91e9ef8be3bfb24756e1",
+    "size": 31939875,
+    "source": "elixir_wizards",
+    "transcript": "https://assets.fireside.fm/file/fireside-images-2024/podcasts/transcripts/0/03a50f66-dc5e-4da4-ab6e-31895b6d4c9e/episodes/7/725dc9db-2579-4cb6-8c44-f126c51a64e0/transcript.txt",
+    "url": "https://aphid.fireside.fm/d/1437767933/03a50f66-dc5e-4da4-ab6e-31895b6d4c9e/725dc9db-2579-4cb6-8c44-f126c51a64e0.mp3"
+  },
   "data/feeds/gotime/331/audio.mp3": {
     "license": "CC BY-SA 4.0",
     "sha256": "7469190d39721fcee89cb47b355463855813f2799cc349dddf8815abaef29d9e",
@@ -2894,6 +3374,246 @@
     "source": "gotime",
     "transcript": "repo:gotime/go-time-340.md",
     "url": "https://op3.dev/e/https://cdn.changelog.com/uploads/gotime/340/go-time-340.mp3"
+  },
+  "data/feeds/joy_of_why/20240926-97acae6e/audio.mp3": {
+    "license": "© Quanta Magazine / Simons Foundation: uso pessoal",
+    "sha256": "aa4f614f239bededa79263783897ae98df72a3cef7b0add3653f6b8826f72030",
+    "size": 107555640,
+    "source": "joy_of_why",
+    "transcript": "https://www.quantamagazine.org/what-can-cave-life-tell-us-about-alien-ecosystems-20240926/",
+    "url": "https://dts.podtrac.com/redirect.mp3/tracking.swap.fm/track/sblTq32fyWAjsHzze2LG/dovetail.prxu.org/5340/e83eb33b-3375-4274-9868-aa3928c97963/JOW_-_Extremophiles_-_SEG_A_FINAL.mp3"
+  },
+  "data/feeds/joy_of_why/20241010-22013220/audio.mp3": {
+    "license": "© Quanta Magazine / Simons Foundation: uso pessoal",
+    "sha256": "cb2c403b17cc4247201947d1aceb05841db15a5ccf04426fb7d4f0112318e85c",
+    "size": 103405563,
+    "source": "joy_of_why",
+    "transcript": "https://www.quantamagazine.org/how-can-math-help-beat-cancer-20241010/",
+    "url": "https://dts.podtrac.com/redirect.mp3/tracking.swap.fm/track/sblTq32fyWAjsHzze2LG/dovetail.prxu.org/5340/599f8691-9574-4600-ba4f-b0b7a8aa1ee9/JOW_-_Math___Cancer_FinalMix_SEG_A.mp3"
+  },
+  "data/feeds/joy_of_why/20241024-a52ca020/audio.mp3": {
+    "license": "© Quanta Magazine / Simons Foundation: uso pessoal",
+    "sha256": "54865396929b6dbdeadd326fffc463617cd6b472339f653c3c4436428dd930e2",
+    "size": 73034997,
+    "source": "joy_of_why",
+    "transcript": "https://www.quantamagazine.org/why-is-it-so-hard-to-define-a-species-20241024/",
+    "url": "https://dts.podtrac.com/redirect.mp3/tracking.swap.fm/track/sblTq32fyWAjsHzze2LG/dovetail.prxu.org/5340/f61638b3-097a-444c-9423-0e9dca3c20ca/JOW_-_Species_FinalMix_SEG_A.mp3"
+  },
+  "data/feeds/joy_of_why/20241107-52f21c89/audio.mp3": {
+    "license": "© Quanta Magazine / Simons Foundation: uso pessoal",
+    "sha256": "cba543ff7208b4b3147edef77c782b54d48e45043d3eeb0bdb537dd7113658dd",
+    "size": 89128457,
+    "source": "joy_of_why",
+    "transcript": "https://www.quantamagazine.org/how-is-ai-changing-the-science-of-prediction-20241107/",
+    "url": "https://dts.podtrac.com/redirect.mp3/tracking.swap.fm/track/sblTq32fyWAjsHzze2LG/dovetail.prxu.org/5340/a24d50a8-e671-4815-b110-b4c58c30383a/JOW_-_Predictions_Without_Models__Final_SEG_A.mp3"
+  },
+  "data/feeds/joy_of_why/20241121-bf2eb1dd/audio.mp3": {
+    "license": "© Quanta Magazine / Simons Foundation: uso pessoal",
+    "sha256": "a456b7375aa3ac4158c256bf71beb9a3cf67f809d7ed3dfd9631413209791ee3",
+    "size": 101653565,
+    "source": "joy_of_why",
+    "transcript": "https://www.quantamagazine.org/what-can-birdsong-teach-us-about-human-language-20241121/",
+    "url": "https://dts.podtrac.com/redirect.mp3/tracking.swap.fm/track/sblTq32fyWAjsHzze2LG/dovetail.prxu.org/5340/dd5eb7bb-6cef-48b0-bb23-85feab6cba78/JOW_-_Bird_Song_and_Speech_FINAL_SEG_A.mp3"
+  },
+  "data/feeds/joy_of_why/20241205-9741b9ae/audio.mp3": {
+    "license": "© Quanta Magazine / Simons Foundation: uso pessoal",
+    "sha256": "82a56e7c969dae8dd00bd09fdd5b70709aed375225c3470b2bf870bbca304d79",
+    "size": 93753720,
+    "source": "joy_of_why",
+    "transcript": "https://www.quantamagazine.org/how-is-cell-death-essential-to-life-20241205/",
+    "url": "https://dts.podtrac.com/redirect.mp3/tracking.swap.fm/track/sblTq32fyWAjsHzze2LG/dovetail.prxu.org/5340/f57f05bc-c794-4cf5-8caa-e450a8dff55f/JOW_-_Cell_Death_Final_SEG_A.mp3"
+  },
+  "data/feeds/joy_of_why/20241219-cf6aefd8/audio.mp3": {
+    "license": "© Quanta Magazine / Simons Foundation: uso pessoal",
+    "sha256": "a82fdc762f47b9d90bdd8091a352c4a9f1977b73b4dfddb160f11409835dd8d8",
+    "size": 91257720,
+    "source": "joy_of_why",
+    "transcript": "https://www.quantamagazine.org/how-will-we-know-were-not-alone-20241219/",
+    "url": "https://dts.podtrac.com/redirect.mp3/tracking.swap.fm/track/sblTq32fyWAjsHzze2LG/dovetail.prxu.org/5340/0d3514f4-5b04-4960-9218-f29d3cab5b4c/JOW_-_Exoplanets_FinalMix_SEG_A_FINAL.mp3"
+  },
+  "data/feeds/joy_of_why/20250320-ab8865e0/audio.mp3": {
+    "license": "© Quanta Magazine / Simons Foundation: uso pessoal",
+    "sha256": "75561527da11dd2912d1b25222af222bc5b9b22751b2c904510cb31ed4e36fda",
+    "size": 110918531,
+    "source": "joy_of_why",
+    "transcript": "https://www.quantamagazine.org/how-did-multicellular-life-evolve-20250320/",
+    "url": "https://dts.podtrac.com/redirect.mp3/tracking.swap.fm/track/sblTq32fyWAjsHzze2LG/dovetail.prxu.org/5340/7001520f-7a2a-4be0-8de8-1bf2f3348e3b/JOW_-_Origins_of_Multicellularity_FinalMix_v04.mp3"
+  },
+  "data/feeds/joy_of_why/20250403-37905c4f/audio.mp3": {
+    "license": "© Quanta Magazine / Simons Foundation: uso pessoal",
+    "sha256": "8844c49eee4025ab605494439c12a0342149eaab108067207b613da111107092",
+    "size": 93344773,
+    "source": "joy_of_why",
+    "transcript": "https://www.quantamagazine.org/what-is-the-true-promise-of-quantum-computing-20250403/",
+    "url": "https://dts.podtrac.com/redirect.mp3/tracking.swap.fm/track/sblTq32fyWAjsHzze2LG/dovetail.prxu.org/5340/878cc1e2-3231-453a-9792-246c757e8b96/JOW_Quantum_vs__Classical_Computing_Final.mp3"
+  },
+  "data/feeds/joy_of_why/20250417-43628e56/audio.mp3": {
+    "license": "© Quanta Magazine / Simons Foundation: uso pessoal",
+    "sha256": "0ec87827494c31122debbf2c005004f594757741bc683e9ebf35cb2ee3e36db9",
+    "size": 102379330,
+    "source": "joy_of_why",
+    "transcript": "https://www.quantamagazine.org/can-quantum-gravity-be-created-in-the-lab-20250417/",
+    "url": "https://dts.podtrac.com/redirect.mp3/tracking.swap.fm/track/sblTq32fyWAjsHzze2LG/dovetail.prxu.org/5340/d28f8b8d-8c88-4ae9-801f-a74842aa635b/JOW_-_Quantum_Gravity_in_the_Lab_FinalMix_v01.mp3"
+  },
+  "data/feeds/joy_of_why/20250501-a7e96a9d/audio.mp3": {
+    "license": "© Quanta Magazine / Simons Foundation: uso pessoal",
+    "sha256": "c0ff555fb28dc4f8d92307cdb259e48a1f514ae51344dc8e62f1e80b6ac5f41d",
+    "size": 100536115,
+    "source": "joy_of_why",
+    "transcript": "https://www.quantamagazine.org/will-ai-ever-understand-language-like-humans-20250501/",
+    "url": "https://dts.podtrac.com/redirect.mp3/tracking.swap.fm/track/sblTq32fyWAjsHzze2LG/dovetail.prxu.org/5340/20290e19-10fe-4984-8622-8c28e9a8f715/JOW_Language_AI_FinalMix_v04-Part_1.mp3"
+  },
+  "data/feeds/joy_of_why/20250515-adf49770/audio.mp3": {
+    "license": "© Quanta Magazine / Simons Foundation: uso pessoal",
+    "sha256": "3126599e47089fd21cd90d4d70c12d2120f0046f86c47d7dda5d3ec1d53dcab5",
+    "size": 110964596,
+    "source": "joy_of_why",
+    "transcript": "https://www.quantamagazine.org/how-did-geometry-create-modern-physics-20250515/",
+    "url": "https://dts.podtrac.com/redirect.mp3/tracking.swap.fm/track/sblTq32fyWAjsHzze2LG/dovetail.prxu.org/5340/b94adb76-843b-4d1b-930f-f500d3850844/JOW_Yang-Hui__He_-_FINAL.mp3"
+  },
+  "data/feeds/joy_of_why/20250529-d301cb6d/audio.mp3": {
+    "license": "© Quanta Magazine / Simons Foundation: uso pessoal",
+    "sha256": "ac465694520ca8157a2ec25c9afe595549e2c241c348d77faa53190fe67d972d",
+    "size": 117049070,
+    "source": "joy_of_why",
+    "transcript": "https://www.quantamagazine.org/will-we-ever-prove-string-theory-20250529/",
+    "url": "https://dts.podtrac.com/redirect.mp3/tracking.swap.fm/track/sblTq32fyWAjsHzze2LG/dovetail.prxu.org/5340/e1e25f48-323b-426e-8aaa-e2f3cff131df/JOW_String_Theory_Mix_v02_FINAL.mp3"
+  },
+  "data/feeds/joy_of_why/20250612-bb280bfd/audio.mp3": {
+    "license": "© Quanta Magazine / Simons Foundation: uso pessoal",
+    "sha256": "4a7f7511adf6dd25c1745938cde39077606904c6dc08b9527260193e8ca7c5ae",
+    "size": 114041397,
+    "source": "joy_of_why",
+    "transcript": "https://www.quantamagazine.org/does-form-really-shape-function-20250612/",
+    "url": "https://dts.podtrac.com/redirect.mp3/tracking.swap.fm/track/sblTq32fyWAjsHzze2LG/dovetail.prxu.org/5340/d8dfacf4-dde6-4f66-902c-e28fa27f1092/JOW_Form___Function_FinalMix_v02.mp3"
+  },
+  "data/feeds/joy_of_why/20250626-23e02f9b/audio.mp3": {
+    "license": "© Quanta Magazine / Simons Foundation: uso pessoal",
+    "sha256": "404ca0aa93d8b150211e82a66d20c4193ef0c4730d009aea163f2b5a34b423d9",
+    "size": 82412293,
+    "source": "joy_of_why",
+    "transcript": "https://www.quantamagazine.org/how-does-graph-theory-shape-our-world-20250626/",
+    "url": "https://dts.podtrac.com/redirect.mp3/tracking.swap.fm/track/sblTq32fyWAjsHzze2LG/dovetail.prxu.org/5340/c173b41c-9391-48b1-a126-f8639ec4869b/JOW_Graph_Theory_-_Maria_Chudnovsky_Final.mp3"
+  },
+  "data/feeds/joy_of_why/20250710-c74f6d5b/audio.mp3": {
+    "license": "© Quanta Magazine / Simons Foundation: uso pessoal",
+    "sha256": "26c8b79124ac8090f616d721322f6da23bbfec108c67758125b6cfa680a667fa",
+    "size": 108435963,
+    "source": "joy_of_why",
+    "transcript": "https://www.quantamagazine.org/how-can-regional-models-advance-climate-science-20250710/",
+    "url": "https://dts.podtrac.com/redirect.mp3/tracking.swap.fm/track/sblTq32fyWAjsHzze2LG/dovetail.prxu.org/5340/0144acce-f504-4bba-bb18-4f9ad7e7271d/JOW_-_Land_Use__Climate_Change_Mix_v02.mp3"
+  },
+  "data/feeds/joy_of_why/20250724-eec0d441/audio.mp3": {
+    "license": "© Quanta Magazine / Simons Foundation: uso pessoal",
+    "sha256": "865e8bef7739dbaae1085c6842022d58c6321cc4ffec13166f737eece113124b",
+    "size": 125405875,
+    "source": "joy_of_why",
+    "transcript": "https://www.quantamagazine.org/why-did-the-universe-begin-20250724/",
+    "url": "https://dts.podtrac.com/redirect.mp3/tracking.swap.fm/track/sblTq32fyWAjsHzze2LG/dovetail.prxu.org/5340/248c71ad-68b7-40eb-8d7d-91058f94a5ed/JOW_Thomas_Hertog_Final.mp3"
+  },
+  "data/feeds/joy_of_why/20250807-c6e0c3af/audio.mp3": {
+    "license": "© Quanta Magazine / Simons Foundation: uso pessoal",
+    "sha256": "7889094d61abca33e46b0e5ab55f831794703b42fffeaf349448025e5de123af",
+    "size": 95436605,
+    "source": "joy_of_why",
+    "transcript": "https://www.quantamagazine.org/how-can-math-protect-our-data-20250807/",
+    "url": "https://dts.podtrac.com/redirect.mp3/tracking.swap.fm/track/sblTq32fyWAjsHzze2LG/dovetail.prxu.org/5340/b8a5643f-78a6-45bd-a301-ff6ee1b2eba9/JOW_-_Error_Correcting_Code_Final.mp3"
+  },
+  "data/feeds/joy_of_why/20250821-a94a11ba/audio.mp3": {
+    "license": "© Quanta Magazine / Simons Foundation: uso pessoal",
+    "sha256": "3190655a735b0e8e399b1831194b5cdcf0f15ff5aab6d6e5cd63d43d01f5936a",
+    "size": 110913720,
+    "source": "joy_of_why",
+    "transcript": "https://www.quantamagazine.org/do-beautiful-birds-have-an-evolutionary-advantage-20250821/",
+    "url": "https://dts.podtrac.com/redirect.mp3/tracking.swap.fm/track/sblTq32fyWAjsHzze2LG/dovetail.prxu.org/5340/eb40d90f-41d8-4f56-83cc-fb2cd525604b/JOW_Evolution_of_Birds_Final.mp3"
+  },
+  "data/feeds/joy_of_why/20260604-d790595f/audio.mp3": {
+    "license": "© Quanta Magazine / Simons Foundation: uso pessoal",
+    "sha256": "20b77c9e0e3dc761589f2c1c35fafc045969a6b8c3f4301688d62deff48e70c2",
+    "size": 3573240,
+    "source": "joy_of_why",
+    "transcript": "https://www.quantamagazine.org/more-conversations-complex-questions-and-bold-ideas-in-season-five-of-the-joy-of-why-20260604/",
+    "url": "https://dts.podtrac.com/redirect.mp3/tracking.swap.fm/track/sblTq32fyWAjsHzze2LG/dovetail.prxu.org/5340/5a8a3511-b87a-4c30-ba05-e9505c94c746/JOW_-_Season_5_Trailer_FINAL.mp3"
+  },
+  "data/feeds/joy_of_why/20260611-4c2244e7/audio.mp3": {
+    "license": "© Quanta Magazine / Simons Foundation: uso pessoal",
+    "sha256": "b895ae4efc357eeb4b74de185252253d3fafc1bc48bdf363536aeb9171a7b7aa",
+    "size": 123723977,
+    "source": "joy_of_why",
+    "transcript": "https://www.quantamagazine.org/whats-the-future-of-gene-editing-20260611/",
+    "url": "https://dts.podtrac.com/redirect.mp3/tracking.swap.fm/track/sblTq32fyWAjsHzze2LG/dovetail.prxu.org/5340/70e3d5d0-cd60-4471-bc81-e7b521611d56/The_Future_of_Gene_Editing_w_Jennifer_Doudna_FINAL.mp3"
+  },
+  "data/feeds/joy_of_why/20260625-5be9e749/audio.mp3": {
+    "license": "© Quanta Magazine / Simons Foundation: uso pessoal",
+    "sha256": "9e21ba448fc8402304264176a080f3665b074c62e32c142568236d6512da7f66",
+    "size": 124465097,
+    "source": "joy_of_why",
+    "transcript": "https://www.quantamagazine.org/what-is-the-positive-grassmannian-and-why-does-it-show-up-everywhere-20260625/",
+    "url": "https://dts.podtrac.com/redirect.mp3/tracking.swap.fm/track/sblTq32fyWAjsHzze2LG/dovetail.prxu.org/5340/4de02bfb-95c4-40ac-aa60-aeca8d4a7817/JOW_Positive_Grassmannian_w_Lauren_Williams_FINAL.mp3"
+  },
+  "data/feeds/joy_of_why/20260709-29564ffc/audio.mp3": {
+    "license": "© Quanta Magazine / Simons Foundation: uso pessoal",
+    "sha256": "16e04d73116a0900bc09058d4ff24ee25885465fc6d082111e85db71af3816d6",
+    "size": 129691336,
+    "source": "joy_of_why",
+    "transcript": "https://www.quantamagazine.org/will-we-ever-find-alien-civilizations-20260709/",
+    "url": "https://dts.podtrac.com/redirect.mp3/tracking.swap.fm/track/sblTq32fyWAjsHzze2LG/dovetail.prxu.org/5340/eeb8c0f4-bda6-4e91-8554-de55f7d6f6f5/JOW_Astrobiology__Exomoons_w__David_Kipping_FINAL.mp3"
+  },
+  "data/feeds/joy_of_why/20260723-fbc942e7/audio.mp3": {
+    "license": "© Quanta Magazine / Simons Foundation: uso pessoal",
+    "sha256": "d48996299f691e0f55e4233b0c2e5774a4659b9b5b80d1d315951a7c6ff0500c",
+    "size": 155149581,
+    "source": "joy_of_why",
+    "transcript": "https://www.quantamagazine.org/how-fast-is-the-universe-really-expanding-20260723/",
+    "url": "https://dts.podtrac.com/redirect.mp3/tracking.swap.fm/track/sblTq32fyWAjsHzze2LG/dovetail.prxu.org/5340/c2127c43-9a3f-4a5a-ac3a-47810cafc8bd/JOW_-_Cracks_in_the_Standard_Model_w__Adam_Riess_Mix_v02.mp3"
+  },
+  "data/feeds/joy_of_why/20260806-549b3561/audio.mp3": {
+    "license": "© Quanta Magazine / Simons Foundation: uso pessoal",
+    "sha256": "4a1d6c3ee9bc9b88112e4216746c2f3186a0d2c23721334b0459fa0aee12f9dc",
+    "size": 133075327,
+    "source": "joy_of_why",
+    "transcript": "https://www.quantamagazine.org/how-does-touch-lead-to-pain-or-pleasure-20260806/",
+    "url": "https://dts.podtrac.com/redirect.mp3/tracking.swap.fm/track/sblTq32fyWAjsHzze2LG/dovetail.prxu.org/5340/b17a334a-f671-44df-bfc3-75f0c939de07/JOW_-_Pain_and_Touch_Pathways_FINAL.mp3"
+  },
+  "data/feeds/joy_of_why/20260820-3fd29779/audio.mp3": {
+    "license": "© Quanta Magazine / Simons Foundation: uso pessoal",
+    "sha256": "6f7953798817220c3f7f4674560a41d47ad86aaa110a83d07a71d292572cf211",
+    "size": 125422199,
+    "source": "joy_of_why",
+    "transcript": "https://www.quantamagazine.org/are-we-thinking-correctly-about-ai-intelligence-20260820/",
+    "url": "https://dts.podtrac.com/redirect.mp3/tracking.swap.fm/track/sblTq32fyWAjsHzze2LG/dovetail.prxu.org/5340/2f24e110-c7d4-4e5b-8365-21ff422da188/JOW_AI_w__Melanie_Mitchell_FINAL.mp3"
+  },
+  "data/feeds/joy_of_why/20260903-8922ba7f/audio.mp3": {
+    "license": "© Quanta Magazine / Simons Foundation: uso pessoal",
+    "sha256": "d520fe4f924faa1ac097973871366bebf3850563d4ab39e62f05d45d4fca953f",
+    "size": 128048761,
+    "source": "joy_of_why",
+    "transcript": "https://www.quantamagazine.org/live-from-icm-2026-what-is-math-for-in-the-age-of-ai-20260903/",
+    "url": "https://dts.podtrac.com/redirect.mp3/tracking.swap.fm/track/sblTq32fyWAjsHzze2LG/dovetail.prxu.org/5340/1dd57d6c-02c2-46ec-9925-1fc3ec7e21fa/JOW_AI___Math_Live_Show_FinalMix_v04.mp3"
+  },
+  "data/feeds/joy_of_why/20260917-b87575aa/audio.mp3": {
+    "license": "© Quanta Magazine / Simons Foundation: uso pessoal",
+    "sha256": "fec95ca339bd322f93108d15a72ee301bff65d52fb1af8b4e866006607fb906c",
+    "size": 114079822,
+    "source": "joy_of_why",
+    "transcript": "https://www.quantamagazine.org/where-does-the-quantum-world-end-and-ours-begin-20260917/",
+    "url": "https://dts.podtrac.com/redirect.mp3/tracking.swap.fm/track/sblTq32fyWAjsHzze2LG/dovetail.prxu.org/5340/001d6258-d409-4871-9813-77a42b323267/JOW_Quantum_Decoherence_w_Jonathan_Halliwell_FINAL.mp3"
+  },
+  "data/feeds/joy_of_why/20261001-280639a4/audio.mp3": {
+    "license": "© Quanta Magazine / Simons Foundation: uso pessoal",
+    "sha256": "35e77f998ae80db98b8477740c39e7279888af72c91cd4d20ae6ab77b8b7f082",
+    "size": 128260931,
+    "source": "joy_of_why",
+    "transcript": "https://www.quantamagazine.org/what-does-the-fourth-dimension-actually-look-like-20261001/",
+    "url": "https://dts.podtrac.com/redirect.mp3/tracking.swap.fm/track/sblTq32fyWAjsHzze2LG/dovetail.prxu.org/5340/d5c1600e-1d0e-4e9c-a594-8315ffbad26f/JOW_-_4D_topology_w_Maggie_Miller_FINAL.mp3"
+  },
+  "data/feeds/joy_of_why/20261015-5a3d3046/audio.mp3": {
+    "license": "© Quanta Magazine / Simons Foundation: uso pessoal",
+    "sha256": "7cece62e6aa3e2e992483350a66616a199507e0ba9967234ae6d812b99d38380",
+    "size": 136722377,
+    "source": "joy_of_why",
+    "transcript": "https://www.quantamagazine.org/how-do-fungi-keep-the-planet-healthy-20261015/",
+    "url": "https://dts.podtrac.com/redirect.mp3/tracking.swap.fm/track/sblTq32fyWAjsHzze2LG/dovetail.prxu.org/5340/5319f71a-fd84-4008-b29b-32dedadc0d70/JOW_-_Mycorrhizal_Networks_w_Toby_Kiers_FINAL.mp3"
   },
   "data/feeds/jsparty/340/audio.mp3": {
     "license": "CC BY-SA 4.0",
@@ -3134,6 +3854,1054 @@
     "source": "shipit",
     "transcript": "repo:shipit/ship-it-135.md",
     "url": "https://op3.dev/e/https://cdn.changelog.com/uploads/shipit/135/ship-it-135.mp3"
+  },
+  "data/feeds/short_wave/20260506-e11e8ff3/audio.mp3": {
+    "license": "NPR: For Personal Use Only",
+    "sha256": "82f4c531a41b5a81ea470e470710599bebc5174a6c810e48ba6105ce85a32c48",
+    "size": 12431394,
+    "source": "short_wave",
+    "transcript": "https://www.npr.org/transcripts/nx-s1-5812505",
+    "url": "https://npr.simplecastaudio.com/72da6803-9aa4-4e2e-a973-3bc436f0e9fa/episodes/7aa0a402-d61a-48a2-a28e-8ff9724bb340/audio/128/default.mp3"
+  },
+  "data/feeds/short_wave/20260508-dea0dd63/audio.mp3": {
+    "license": "NPR: For Personal Use Only",
+    "sha256": "901b8959949b8ad6fded22f935d25cb071d4c1029d44cc7bec243d99fe7613a7",
+    "size": 12442260,
+    "source": "short_wave",
+    "transcript": "https://www.npr.org/transcripts/nx-s1-5811917",
+    "url": "https://npr.simplecastaudio.com/72da6803-9aa4-4e2e-a973-3bc436f0e9fa/episodes/a027747a-29bb-43d7-a492-6a75692f512c/audio/128/default.mp3"
+  },
+  "data/feeds/short_wave/20260511-cf651f61/audio.mp3": {
+    "license": "NPR: For Personal Use Only",
+    "sha256": "76e14f8a3a2ce328812a5873ae4c2fdf4fe08147458e0069a81c0024559ad4fb",
+    "size": 13883384,
+    "source": "short_wave",
+    "transcript": "https://www.npr.org/transcripts/nx-s1-5812534",
+    "url": "https://npr.simplecastaudio.com/72da6803-9aa4-4e2e-a973-3bc436f0e9fa/episodes/13593f12-f06c-4972-8b31-ef34e0f44738/audio/128/default.mp3"
+  },
+  "data/feeds/short_wave/20260512-109260a9/audio.mp3": {
+    "license": "NPR: For Personal Use Only",
+    "sha256": "b7a2f2bc7b3056fe982c07f7faf655ff2040c90f236b8116d748c41a4d3d88b7",
+    "size": 9693761,
+    "source": "short_wave",
+    "transcript": "https://www.npr.org/transcripts/nx-s1-5802939",
+    "url": "https://npr.simplecastaudio.com/72da6803-9aa4-4e2e-a973-3bc436f0e9fa/episodes/da1abfbb-2e8a-4a1d-86fb-4d883803b121/audio/128/default.mp3"
+  },
+  "data/feeds/short_wave/20260513-ee32bbb8/audio.mp3": {
+    "license": "NPR: For Personal Use Only",
+    "sha256": "36bc8ba6d03a1bb03438b2d36a9cba6151a6aedc9186208c6c9b62d695cd44f7",
+    "size": 11526512,
+    "source": "short_wave",
+    "transcript": "https://www.npr.org/transcripts/nx-s1-5815048",
+    "url": "https://npr.simplecastaudio.com/72da6803-9aa4-4e2e-a973-3bc436f0e9fa/episodes/9d2c8fdd-f41a-412f-b16a-e46185bf27de/audio/128/default.mp3"
+  },
+  "data/feeds/short_wave/20260515-2b545704/audio.mp3": {
+    "license": "NPR: For Personal Use Only",
+    "sha256": "8469cd217c56f26bcc7495368e6c3eba0bf2bdaf3c66343b8b808ba690b42152",
+    "size": 10122169,
+    "source": "short_wave",
+    "transcript": "https://www.npr.org/transcripts/nx-s1-5815266",
+    "url": "https://npr.simplecastaudio.com/72da6803-9aa4-4e2e-a973-3bc436f0e9fa/episodes/907a460f-2366-47c6-8140-ffbe59cb936e/audio/128/default.mp3"
+  },
+  "data/feeds/short_wave/20260518-c555e97e/audio.mp3": {
+    "license": "NPR: For Personal Use Only",
+    "sha256": "0fd37df905ebebc09d8c4e26165f824a33947adb506ca87d688ab5a2d91e6eb7",
+    "size": 13726231,
+    "source": "short_wave",
+    "transcript": "https://www.npr.org/transcripts/nx-s1-5825024",
+    "url": "https://npr.simplecastaudio.com/72da6803-9aa4-4e2e-a973-3bc436f0e9fa/episodes/b7a101e3-7342-4182-a6c7-0c21782095ab/audio/128/default.mp3"
+  },
+  "data/feeds/short_wave/20260519-aef17e50/audio.mp3": {
+    "license": "NPR: For Personal Use Only",
+    "sha256": "1f9c7863f44335029ef200af47013f978d22be53e42d1ab00b943913927bf584",
+    "size": 13880040,
+    "source": "short_wave",
+    "transcript": "https://www.npr.org/transcripts/nx-s1-5753795",
+    "url": "https://npr.simplecastaudio.com/72da6803-9aa4-4e2e-a973-3bc436f0e9fa/episodes/444fb65f-ec84-45e4-9e03-8aa44bafb1b5/audio/128/default.mp3"
+  },
+  "data/feeds/short_wave/20260520-2b5b9458/audio.mp3": {
+    "license": "NPR: For Personal Use Only",
+    "sha256": "f694e2c7b71d92591c6f4fb7191a6cbd0f6c25a9e6d35ae5b0b93421b5f34bd3",
+    "size": 12985607,
+    "source": "short_wave",
+    "transcript": "https://www.npr.org/transcripts/nx-s1-5825759",
+    "url": "https://npr.simplecastaudio.com/72da6803-9aa4-4e2e-a973-3bc436f0e9fa/episodes/ce543ce2-566e-43e9-bc83-357fbaa54e19/audio/128/default.mp3"
+  },
+  "data/feeds/short_wave/20260522-8e164732/audio.mp3": {
+    "license": "NPR: For Personal Use Only",
+    "sha256": "06ef0332552636644bef92c6c469b4d3aac8c8ea9cdc489a893a7542c34399ab",
+    "size": 11542394,
+    "source": "short_wave",
+    "transcript": "https://www.npr.org/transcripts/nx-s1-5777691",
+    "url": "https://npr.simplecastaudio.com/72da6803-9aa4-4e2e-a973-3bc436f0e9fa/episodes/f911c177-2142-45fc-a7ce-a419882105f1/audio/128/default.mp3"
+  },
+  "data/feeds/short_wave/20260525-56e2d496/audio.mp3": {
+    "license": "NPR: For Personal Use Only",
+    "sha256": "856f51bcec5f933db53fe7197f1b28e499d007bd72097f83e6ab89c1eb1b9b92",
+    "size": 12590218,
+    "source": "short_wave",
+    "transcript": "https://www.npr.org/transcripts/nx-s1-5833198",
+    "url": "https://npr.simplecastaudio.com/72da6803-9aa4-4e2e-a973-3bc436f0e9fa/episodes/36fe793c-8d1a-470b-af0d-2a29ea80b7be/audio/128/default.mp3"
+  },
+  "data/feeds/short_wave/20260526-d7129820/audio.mp3": {
+    "license": "NPR: For Personal Use Only",
+    "sha256": "1cf10b94263f2e9ca8cbc651f1d06d84cfb204a8bde5ae2fd4dddaef6a7bfbcb",
+    "size": 11397406,
+    "source": "short_wave",
+    "transcript": "https://www.npr.org/transcripts/nx-s1-5818448",
+    "url": "https://npr.simplecastaudio.com/72da6803-9aa4-4e2e-a973-3bc436f0e9fa/episodes/2c99e1f4-131b-4a03-aac6-9e2256c8e4d2/audio/128/default.mp3"
+  },
+  "data/feeds/short_wave/20260527-29b36d69/audio.mp3": {
+    "license": "NPR: For Personal Use Only",
+    "sha256": "914a0508ba36f0f60e2d66cd7d350aabfdb62eb89f3fa53c03357a78a51f2524",
+    "size": 11515227,
+    "source": "short_wave",
+    "transcript": "https://www.npr.org/transcripts/nx-s1-5806598",
+    "url": "https://npr.simplecastaudio.com/72da6803-9aa4-4e2e-a973-3bc436f0e9fa/episodes/f71097e9-3151-4492-a71f-0a0b37fe5c62/audio/128/default.mp3"
+  },
+  "data/feeds/short_wave/20260529-c506b7cd/audio.mp3": {
+    "license": "NPR: For Personal Use Only",
+    "sha256": "f84233ca50a7423a3c0b9537652234893eda949f083a8754e9b0761c55321a9a",
+    "size": 9397846,
+    "source": "short_wave",
+    "transcript": "https://www.npr.org/transcripts/nx-s1-5830286",
+    "url": "https://npr.simplecastaudio.com/72da6803-9aa4-4e2e-a973-3bc436f0e9fa/episodes/34dfb091-409b-448f-944c-359e6a00a057/audio/128/default.mp3"
+  },
+  "data/feeds/short_wave/20260601-982e89dd/audio.mp3": {
+    "license": "NPR: For Personal Use Only",
+    "sha256": "ccc451e21406d50db1d9eb9a7e89b1d052cad97a63301e16803af05dd2f14259",
+    "size": 12300572,
+    "source": "short_wave",
+    "transcript": "https://www.npr.org/transcripts/nx-s1-5823736",
+    "url": "https://npr.simplecastaudio.com/72da6803-9aa4-4e2e-a973-3bc436f0e9fa/episodes/74e72ed6-1e69-4ce6-afd5-ae9bd73e6a86/audio/128/default.mp3"
+  },
+  "data/feeds/short_wave/20260602-538a5ac1/audio.mp3": {
+    "license": "NPR: For Personal Use Only",
+    "sha256": "700067e6da3b9c7baa79f3be8ba4ac018cc8030bdd2f27c7167749a0bc87a94a",
+    "size": 11714594,
+    "source": "short_wave",
+    "transcript": "https://www.npr.org/transcripts/nx-s1-5843175",
+    "url": "https://npr.simplecastaudio.com/72da6803-9aa4-4e2e-a973-3bc436f0e9fa/episodes/5a22e87a-872b-4c97-bf98-40d4801498e6/audio/128/default.mp3"
+  },
+  "data/feeds/short_wave/20260603-ad62c285/audio.mp3": {
+    "license": "NPR: For Personal Use Only",
+    "sha256": "026f5e75ef80a1271d8ad782a6044273707f69590ba909bad1ea928e6eb85f5f",
+    "size": 9059717,
+    "source": "short_wave",
+    "transcript": "https://www.npr.org/transcripts/nx-s1-5829853",
+    "url": "https://npr.simplecastaudio.com/72da6803-9aa4-4e2e-a973-3bc436f0e9fa/episodes/f1c6078b-43ee-49c2-884a-ecd1204c0c32/audio/128/default.mp3"
+  },
+  "data/feeds/short_wave/20260605-8102441b/audio.mp3": {
+    "license": "NPR: For Personal Use Only",
+    "sha256": "fdabab7f7965504ae23092404fb27bdd417ed95f130009e5efb82a47925bd25d",
+    "size": 13093023,
+    "source": "short_wave",
+    "transcript": "https://www.npr.org/transcripts/nx-s1-5818527",
+    "url": "https://npr.simplecastaudio.com/72da6803-9aa4-4e2e-a973-3bc436f0e9fa/episodes/46c2bbb3-6551-4586-872c-91314ca872ef/audio/128/default.mp3"
+  },
+  "data/feeds/short_wave/20260608-60870b8f/audio.mp3": {
+    "license": "NPR: For Personal Use Only",
+    "sha256": "22faa905bc9dd66ec1c523a93da8d89f273ba7ddeb6a38d232f59e036c50f728",
+    "size": 13718708,
+    "source": "short_wave",
+    "transcript": "https://www.npr.org/transcripts/nx-s1-5847933",
+    "url": "https://npr.simplecastaudio.com/72da6803-9aa4-4e2e-a973-3bc436f0e9fa/episodes/7fb282ad-7afc-4348-a7d9-75ab45788c20/audio/128/default.mp3"
+  },
+  "data/feeds/short_wave/20260609-5fec2ede/audio.mp3": {
+    "license": "NPR: For Personal Use Only",
+    "sha256": "3703193ff8d89185054763c7962cae2b5a75724b1b7ec7b2694b31d3c38e9030",
+    "size": 13635116,
+    "source": "short_wave",
+    "transcript": "https://www.npr.org/transcripts/nx-s1-5823864",
+    "url": "https://npr.simplecastaudio.com/72da6803-9aa4-4e2e-a973-3bc436f0e9fa/episodes/d9e14ab3-2861-4c7f-9cf5-066ba2cf7151/audio/128/default.mp3"
+  },
+  "data/feeds/short_wave/20260610-d35cae03/audio.mp3": {
+    "license": "NPR: For Personal Use Only",
+    "sha256": "6315c3099f881f280ebb21f94e4847d13e066ed434d0349131eb90b72b8d21cb",
+    "size": 10978985,
+    "source": "short_wave",
+    "transcript": "https://www.npr.org/transcripts/nx-s1-5819822",
+    "url": "https://npr.simplecastaudio.com/72da6803-9aa4-4e2e-a973-3bc436f0e9fa/episodes/c1f032be-323f-4337-889a-cd6f0a1e3774/audio/128/default.mp3"
+  },
+  "data/feeds/short_wave/20260612-72d2f296/audio.mp3": {
+    "license": "NPR: For Personal Use Only",
+    "sha256": "1c437490e9fad77a90243ed0e56766ca49a5c7af5cd0720bb68152d3e26d757c",
+    "size": 9123665,
+    "source": "short_wave",
+    "transcript": "https://www.npr.org/transcripts/nx-s1-5852208",
+    "url": "https://npr.simplecastaudio.com/72da6803-9aa4-4e2e-a973-3bc436f0e9fa/episodes/a7fbbed5-3e55-4157-8375-e0b5ed05840e/audio/128/default.mp3"
+  },
+  "data/feeds/short_wave/20260615-f3d04e9e/audio.mp3": {
+    "license": "NPR: For Personal Use Only",
+    "sha256": "be7cd7bdab89a1a44110f7d7df6a6ef6628196e21ad16deaca6c2d773090974c",
+    "size": 10079955,
+    "source": "short_wave",
+    "transcript": "https://www.npr.org/transcripts/nx-s1-5826898",
+    "url": "https://npr.simplecastaudio.com/72da6803-9aa4-4e2e-a973-3bc436f0e9fa/episodes/6ccfd9b2-a3a7-48b2-81e0-b69dc7c19229/audio/128/default.mp3"
+  },
+  "data/feeds/short_wave/20260616-7e255d35/audio.mp3": {
+    "license": "NPR: For Personal Use Only",
+    "sha256": "f3a538054837bbfabe6c17629461e9d18802cff139dfbe4690af2be49319a878",
+    "size": 9943700,
+    "source": "short_wave",
+    "transcript": "https://www.npr.org/transcripts/nx-s1-5846602",
+    "url": "https://npr.simplecastaudio.com/72da6803-9aa4-4e2e-a973-3bc436f0e9fa/episodes/f39b3623-5442-4e73-8061-a62f0eb16dc3/audio/128/default.mp3"
+  },
+  "data/feeds/short_wave/20260617-5a35efa5/audio.mp3": {
+    "license": "NPR: For Personal Use Only",
+    "sha256": "d83c633badf50797e3114b5d8f2d6da5b0c578c647a3a7f340cb6e4da9506c07",
+    "size": 12121268,
+    "source": "short_wave",
+    "transcript": "https://www.npr.org/transcripts/nx-s1-5814725",
+    "url": "https://npr.simplecastaudio.com/72da6803-9aa4-4e2e-a973-3bc436f0e9fa/episodes/22fa7eef-9038-4d79-9bc0-e4bc3246995e/audio/128/default.mp3"
+  },
+  "data/feeds/short_wave/20260619-e70a0e06/audio.mp3": {
+    "license": "NPR: For Personal Use Only",
+    "sha256": "65aedac94de36e74e55e543e5a177d5d3dd0205894cc11b2e2f488cb47643298",
+    "size": 10424771,
+    "source": "short_wave",
+    "transcript": "https://www.npr.org/transcripts/nx-s1-5856562",
+    "url": "https://npr.simplecastaudio.com/72da6803-9aa4-4e2e-a973-3bc436f0e9fa/episodes/ef4fc72d-15bb-4d3f-9f8e-c71a66dfe022/audio/128/default.mp3"
+  },
+  "data/feeds/short_wave/20260622-5377a99c/audio.mp3": {
+    "license": "NPR: For Personal Use Only",
+    "sha256": "e439fa422c03526b92b52d644d4fed4831e380be1331ab5b290864c9e479cc3f",
+    "size": 13224680,
+    "source": "short_wave",
+    "transcript": "https://www.npr.org/transcripts/nx-s1-5819876",
+    "url": "https://npr.simplecastaudio.com/72da6803-9aa4-4e2e-a973-3bc436f0e9fa/episodes/49e89222-2fc6-48a2-a208-61cb94200b08/audio/128/default.mp3"
+  },
+  "data/feeds/short_wave/20260623-fd9373f9/audio.mp3": {
+    "license": "NPR: For Personal Use Only",
+    "sha256": "008cf000e70e9db05f167df244d8c5250a8fe0367508885c6784bfc0d5e8412c",
+    "size": 12232027,
+    "source": "short_wave",
+    "transcript": "https://www.npr.org/transcripts/nx-s1-5851643",
+    "url": "https://npr.simplecastaudio.com/72da6803-9aa4-4e2e-a973-3bc436f0e9fa/episodes/67e34bbb-b2c5-45bc-afd4-605b9589bc04/audio/128/default.mp3"
+  },
+  "data/feeds/short_wave/20260624-13816a9b/audio.mp3": {
+    "license": "NPR: For Personal Use Only",
+    "sha256": "add20e46732744a9771c72fd7527d9d257497bb9c6db99c8e3c22979cbdaa342",
+    "size": 10272216,
+    "source": "short_wave",
+    "transcript": "https://www.npr.org/transcripts/nx-s1-5866497",
+    "url": "https://npr.simplecastaudio.com/72da6803-9aa4-4e2e-a973-3bc436f0e9fa/episodes/79af362f-e4e1-417b-b182-0d8bdccec005/audio/128/default.mp3"
+  },
+  "data/feeds/short_wave/20260626-10345bf9/audio.mp3": {
+    "license": "NPR: For Personal Use Only",
+    "sha256": "802af696af16e5d2951bcd3a664a6edf78fd4064c016ec83ff7eb6356babf172",
+    "size": 9117813,
+    "source": "short_wave",
+    "transcript": "https://www.npr.org/transcripts/nx-s1-5871273",
+    "url": "https://npr.simplecastaudio.com/72da6803-9aa4-4e2e-a973-3bc436f0e9fa/episodes/eab19d4a-fed0-4123-bf84-fd26174dd5b3/audio/128/default.mp3"
+  },
+  "data/feeds/short_wave/20260629-8b0a3d07/audio.mp3": {
+    "license": "NPR: For Personal Use Only",
+    "sha256": "5429d304a4fa984b1f300c716bf3d8ed984a70cd82e433b30f5b45e2287d2a52",
+    "size": 13223008,
+    "source": "short_wave",
+    "transcript": "https://www.npr.org/transcripts/nx-s1-5855413",
+    "url": "https://npr.simplecastaudio.com/72da6803-9aa4-4e2e-a973-3bc436f0e9fa/episodes/89bd6459-f131-4b2a-8253-49c38620516f/audio/128/default.mp3"
+  },
+  "data/feeds/short_wave/20260630-9950b546/audio.mp3": {
+    "license": "NPR: For Personal Use Only",
+    "sha256": "b663260e0bcff7969136db3a2b07d8b895a6a87e76ffd838b8785a6dc77a89b4",
+    "size": 12711426,
+    "source": "short_wave",
+    "transcript": "https://www.npr.org/transcripts/nx-s1-5843195",
+    "url": "https://npr.simplecastaudio.com/72da6803-9aa4-4e2e-a973-3bc436f0e9fa/episodes/c3501483-08c1-4b21-b2bd-ba29963c598d/audio/128/default.mp3"
+  },
+  "data/feeds/short_wave/20260701-c8e5ca95/audio.mp3": {
+    "license": "NPR: For Personal Use Only",
+    "sha256": "a6e016e39306c68dc4d176780c6a4cc05bd885ce0cf3b7617c5147e7d26903af",
+    "size": 13463335,
+    "source": "short_wave",
+    "transcript": "https://www.npr.org/transcripts/nx-s1-5874794",
+    "url": "https://npr.simplecastaudio.com/72da6803-9aa4-4e2e-a973-3bc436f0e9fa/episodes/2184ceb0-7836-49b6-8a11-25ede68d15ff/audio/128/default.mp3"
+  },
+  "data/feeds/short_wave/20260703-a4ec5ac6/audio.mp3": {
+    "license": "NPR: For Personal Use Only",
+    "sha256": "6b600b44fcec2827bbe46c3338f8b830495e30afd405a0cf9c1e6a86bbd6f2f7",
+    "size": 12790420,
+    "source": "short_wave",
+    "transcript": "https://www.npr.org/transcripts/nx-s1-5879300",
+    "url": "https://npr.simplecastaudio.com/72da6803-9aa4-4e2e-a973-3bc436f0e9fa/episodes/f97833fe-5ada-4520-8910-c141f2130f44/audio/128/default.mp3"
+  },
+  "data/feeds/short_wave/20260706-c4624fce/audio.mp3": {
+    "license": "NPR: For Personal Use Only",
+    "sha256": "2b53f412e9d7a29ac393355406fcc25a0b26a2a0e2f7065c4e81c3659620f0a0",
+    "size": 13534388,
+    "source": "short_wave",
+    "transcript": "https://www.npr.org/transcripts/nx-s1-5821267",
+    "url": "https://npr.simplecastaudio.com/72da6803-9aa4-4e2e-a973-3bc436f0e9fa/episodes/674b52c8-a114-43cc-8d69-016bc7093c52/audio/128/default.mp3"
+  },
+  "data/feeds/short_wave/20260707-d8518f63/audio.mp3": {
+    "license": "NPR: For Personal Use Only",
+    "sha256": "bcb4c653a36f37d69e239a8e00905878116ac2fd5ac28e17b53114558e00903d",
+    "size": 10942623,
+    "source": "short_wave",
+    "transcript": "https://www.npr.org/transcripts/nx-s1-5830039",
+    "url": "https://npr.simplecastaudio.com/72da6803-9aa4-4e2e-a973-3bc436f0e9fa/episodes/34a58b33-12ff-47bb-aa8b-4ad9c8f1cefd/audio/128/default.mp3"
+  },
+  "data/feeds/short_wave/20260708-6a850c06/audio.mp3": {
+    "license": "NPR: For Personal Use Only",
+    "sha256": "5024959144a12630748d8b7d63b3da846d5e892b96cb31c3817c39fe70850be2",
+    "size": 11009078,
+    "source": "short_wave",
+    "transcript": "https://www.npr.org/transcripts/nx-s1-5879365",
+    "url": "https://npr.simplecastaudio.com/72da6803-9aa4-4e2e-a973-3bc436f0e9fa/episodes/107a0613-e856-4583-889e-e324435a7cbe/audio/128/default.mp3"
+  },
+  "data/feeds/short_wave/20260710-cc1d4f2a/audio.mp3": {
+    "license": "NPR: For Personal Use Only",
+    "sha256": "bbd0737950cf31068f896efc187ae5bbf902040046a9713426c1576d3d9a648d",
+    "size": 9091064,
+    "source": "short_wave",
+    "transcript": "https://www.npr.org/transcripts/nx-s1-5877431",
+    "url": "https://npr.simplecastaudio.com/72da6803-9aa4-4e2e-a973-3bc436f0e9fa/episodes/476b921f-66a2-49b6-bfb0-7b4bc99323eb/audio/128/default.mp3"
+  },
+  "data/feeds/short_wave/20260713-69ccd826/audio.mp3": {
+    "license": "NPR: For Personal Use Only",
+    "sha256": "b6cc3353e86eee1d33b9a2d98ea9ff1a61bf2f54133702c33c476bb39d6ec8dd",
+    "size": 12582277,
+    "source": "short_wave",
+    "transcript": "https://www.npr.org/transcripts/nx-s1-5812660",
+    "url": "https://npr.simplecastaudio.com/72da6803-9aa4-4e2e-a973-3bc436f0e9fa/episodes/c5c05a80-fad9-4802-8456-ee703e18a946/audio/128/default.mp3"
+  },
+  "data/feeds/short_wave/20260714-71d4dd4e/audio.mp3": {
+    "license": "NPR: For Personal Use Only",
+    "sha256": "61d16dd6fe19741e518902149f6e2b6a22df8c217137acbf79e62a41531ba755",
+    "size": 12782479,
+    "source": "short_wave",
+    "transcript": "https://www.npr.org/transcripts/nx-s1-5879494",
+    "url": "https://npr.simplecastaudio.com/72da6803-9aa4-4e2e-a973-3bc436f0e9fa/episodes/5bc4064c-8931-4cc2-93b1-cc7b6cb5c6aa/audio/128/default.mp3"
+  },
+  "data/feeds/short_wave/20260715-a1b799d1/audio.mp3": {
+    "license": "NPR: For Personal Use Only",
+    "sha256": "1fb3ef4475c5ff395b015bac9a5ec111a1e31ae576510cb9a791c786ccbfe036",
+    "size": 13324154,
+    "source": "short_wave",
+    "transcript": "https://www.npr.org/transcripts/nx-s1-5887478",
+    "url": "https://npr.simplecastaudio.com/72da6803-9aa4-4e2e-a973-3bc436f0e9fa/episodes/41783631-c378-486b-a41e-58a4385ac83b/audio/128/default.mp3"
+  },
+  "data/feeds/short_wave/20260717-3503940b/audio.mp3": {
+    "license": "NPR: For Personal Use Only",
+    "sha256": "d3166272bd3538e0516b08542bc676a2fd8c33d4b7f6b6a1047fd7f80ab94c40",
+    "size": 12827201,
+    "source": "short_wave",
+    "transcript": "https://www.npr.org/transcripts/nx-s1-5893475",
+    "url": "https://npr.simplecastaudio.com/72da6803-9aa4-4e2e-a973-3bc436f0e9fa/episodes/f6d85deb-d40e-4626-ad61-39473572581a/audio/128/default.mp3"
+  },
+  "data/feeds/short_wave/20260720-846915be/audio.mp3": {
+    "license": "NPR: For Personal Use Only",
+    "sha256": "eb578a764f2894ac4be42142fcdc6a9deec560becfb0e1e859a0b510d96a574f",
+    "size": 13233039,
+    "source": "short_wave",
+    "transcript": "https://www.npr.org/transcripts/nx-s1-5884889",
+    "url": "https://npr.simplecastaudio.com/72da6803-9aa4-4e2e-a973-3bc436f0e9fa/episodes/818fb6dd-c830-4096-ad1d-6f3d9d9cb29c/audio/128/default.mp3"
+  },
+  "data/feeds/short_wave/20260721-f4eafcc9/audio.mp3": {
+    "license": "NPR: For Personal Use Only",
+    "sha256": "d222dfd1f2e0f42c40cb125ec8754f9512a048511cb27add59aaca8330f0ed34",
+    "size": 10186953,
+    "source": "short_wave",
+    "transcript": "https://www.npr.org/transcripts/nx-s1-5896330",
+    "url": "https://npr.simplecastaudio.com/72da6803-9aa4-4e2e-a973-3bc436f0e9fa/episodes/1b8298f1-afcb-4ee3-9002-f3e030967a28/audio/128/default.mp3"
+  },
+  "data/feeds/short_wave/20260722-ea1ac994/audio.mp3": {
+    "license": "NPR: For Personal Use Only",
+    "sha256": "760a0711d22c68125a72d316cebb54b58de9cb7bf2218cc6abf523d9de44605b",
+    "size": 12363266,
+    "source": "short_wave",
+    "transcript": "https://www.npr.org/transcripts/nx-s1-5897484",
+    "url": "https://npr.simplecastaudio.com/72da6803-9aa4-4e2e-a973-3bc436f0e9fa/episodes/458fba9d-d4a2-444e-a1f7-298f72ae72cb/audio/128/default.mp3"
+  },
+  "data/feeds/short_wave/20260724-8a146dca/audio.mp3": {
+    "license": "NPR: For Personal Use Only",
+    "sha256": "9409f0225e013ac468bf755c6fb2678059f5c4783edd115889169ad6bc51bf6d",
+    "size": 9179253,
+    "source": "short_wave",
+    "transcript": "https://www.npr.org/transcripts/nx-s1-5901114",
+    "url": "https://npr.simplecastaudio.com/72da6803-9aa4-4e2e-a973-3bc436f0e9fa/episodes/49bc7ab4-9586-41b6-850c-c0ecc6616e8f/audio/128/default.mp3"
+  },
+  "data/feeds/short_wave/20260727-5f1073ef/audio.mp3": {
+    "license": "NPR: For Personal Use Only",
+    "sha256": "7545aedb006ff41278ba512cf9991d86e66829053430a39a63b9a42c49a239aa",
+    "size": 10001797,
+    "source": "short_wave",
+    "transcript": "https://www.npr.org/transcripts/nx-s1-5810969",
+    "url": "https://npr.simplecastaudio.com/72da6803-9aa4-4e2e-a973-3bc436f0e9fa/episodes/d712c008-ad3f-417a-aa11-92b2a0deb664/audio/128/default.mp3"
+  },
+  "data/feeds/short_wave/20260728-29f0ecea/audio.mp3": {
+    "license": "NPR: For Personal Use Only",
+    "sha256": "39719f703f9e85b80908adbe961db08bd7e177b43cadcc9135cb4329d57f3154",
+    "size": 13131475,
+    "source": "short_wave",
+    "transcript": "https://www.npr.org/transcripts/nx-s1-5903001",
+    "url": "https://npr.simplecastaudio.com/72da6803-9aa4-4e2e-a973-3bc436f0e9fa/episodes/21550541-05c7-464b-8742-61ba0f401237/audio/128/default.mp3"
+  },
+  "data/feeds/short_wave/20260729-ef0b5c76/audio.mp3": {
+    "license": "NPR: For Personal Use Only",
+    "sha256": "5a4618c0ffcb7501544fa380c4dd0a88cc8d1ec3a14762d1bae0618303b1f27b",
+    "size": 12818424,
+    "source": "short_wave",
+    "transcript": "https://www.npr.org/transcripts/nx-s1-5909367",
+    "url": "https://npr.simplecastaudio.com/72da6803-9aa4-4e2e-a973-3bc436f0e9fa/episodes/dd54f085-5b01-4dd6-8601-3737d4e2dfe8/audio/128/default.mp3"
+  },
+  "data/feeds/short_wave/20260731-5d20df64/audio.mp3": {
+    "license": "NPR: For Personal Use Only",
+    "sha256": "e10afc370c98957f9b86acbb514dadbea0339a511d0ba4c562cb41f8425c7896",
+    "size": 11633927,
+    "source": "short_wave",
+    "transcript": "https://www.npr.org/transcripts/nx-s1-5887659",
+    "url": "https://npr.simplecastaudio.com/72da6803-9aa4-4e2e-a973-3bc436f0e9fa/episodes/631438f0-267f-4f5b-bfc4-74dfb98ae435/audio/128/default.mp3"
+  },
+  "data/feeds/short_wave/20260803-975bb139/audio.mp3": {
+    "license": "NPR: For Personal Use Only",
+    "sha256": "a6965b710305d0ddd6959536a48c03353e6dd9ad588211018dc9be7fe3a02e18",
+    "size": 11974982,
+    "source": "short_wave",
+    "transcript": "https://www.npr.org/transcripts/nx-s1-5814724",
+    "url": "https://npr.simplecastaudio.com/72da6803-9aa4-4e2e-a973-3bc436f0e9fa/episodes/f22c3e89-cb69-4759-92b8-036e07bfb415/audio/128/default.mp3"
+  },
+  "data/feeds/short_wave/20260804-35934907/audio.mp3": {
+    "license": "NPR: For Personal Use Only",
+    "sha256": "a59a40eb605c736a03910d303675919952556e86a11b0d40f547de04fcd72da8",
+    "size": 12962620,
+    "source": "short_wave",
+    "transcript": "https://www.npr.org/transcripts/nx-s1-5900965",
+    "url": "https://npr.simplecastaudio.com/72da6803-9aa4-4e2e-a973-3bc436f0e9fa/episodes/a98e30ac-55bb-4a38-b7f6-2931c9d6e6bc/audio/128/default.mp3"
+  },
+  "data/feeds/short_wave/20260805-1c0f4dc9/audio.mp3": {
+    "license": "NPR: For Personal Use Only",
+    "sha256": "142639717628d994d32f2e8f679c5579d3b01ee1a9bfee40a304e9abd0c6c5ea",
+    "size": 11209281,
+    "source": "short_wave",
+    "transcript": "https://www.npr.org/transcripts/nx-s1-5913854",
+    "url": "https://npr.simplecastaudio.com/72da6803-9aa4-4e2e-a973-3bc436f0e9fa/episodes/31fc9190-26bb-44dc-bb3b-794a0acff68c/audio/128/default.mp3"
+  },
+  "data/feeds/short_wave/20260807-438215dd/audio.mp3": {
+    "license": "NPR: For Personal Use Only",
+    "sha256": "f0db3404ba1f168a55ff3314090d2fc848b3093a5859a7e7d6170255f3843c15",
+    "size": 12105385,
+    "source": "short_wave",
+    "transcript": "https://www.npr.org/transcripts/nx-s1-5875414",
+    "url": "https://npr.simplecastaudio.com/72da6803-9aa4-4e2e-a973-3bc436f0e9fa/episodes/7d2620b0-b2f6-4929-91a1-2a46da55c872/audio/128/default.mp3"
+  },
+  "data/feeds/short_wave/20260808-6df908c9/audio.mp3": {
+    "license": "NPR: For Personal Use Only",
+    "sha256": "41ede5222fba2084157cc6743f59b3f5db8148e9595bad375a1ab75ed2e93f1e",
+    "size": 16475567,
+    "source": "short_wave",
+    "transcript": "https://www.npr.org/transcripts/nx-s1-5909430",
+    "url": "https://npr.simplecastaudio.com/72da6803-9aa4-4e2e-a973-3bc436f0e9fa/episodes/f2872a20-137f-4c94-a3d9-e9b2eddd5f6a/audio/128/default.mp3"
+  },
+  "data/feeds/short_wave/20260810-824d1392/audio.mp3": {
+    "license": "NPR: For Personal Use Only",
+    "sha256": "96ba074353752998b7bfe30249f6d7d8e6b2a2c4c739e780dc9e8c2576abd18d",
+    "size": 13478381,
+    "source": "short_wave",
+    "transcript": "https://www.npr.org/transcripts/nx-s1-5923990",
+    "url": "https://npr.simplecastaudio.com/72da6803-9aa4-4e2e-a973-3bc436f0e9fa/episodes/a3fd708e-55cc-476a-ad3c-808b416e57f9/audio/128/default.mp3"
+  },
+  "data/feeds/short_wave/20260811-4e0e67af/audio.mp3": {
+    "license": "NPR: For Personal Use Only",
+    "sha256": "e35af1b3db4b70d8d02b60d17fa0acb904819a1091ce4474845ef0de4d5790cf",
+    "size": 11518153,
+    "source": "short_wave",
+    "transcript": "https://www.npr.org/transcripts/nx-s1-5918514",
+    "url": "https://npr.simplecastaudio.com/72da6803-9aa4-4e2e-a973-3bc436f0e9fa/episodes/752003a8-614b-42c3-88d5-89afac88d8e0/audio/128/default.mp3"
+  },
+  "data/feeds/short_wave/20260812-b6e31f94/audio.mp3": {
+    "license": "NPR: For Personal Use Only",
+    "sha256": "90be10b5866c26ef625f3a788258194c780907c452ece0398abf04a2970c308e",
+    "size": 11793170,
+    "source": "short_wave",
+    "transcript": "https://www.npr.org/transcripts/nx-s1-5913976",
+    "url": "https://npr.simplecastaudio.com/72da6803-9aa4-4e2e-a973-3bc436f0e9fa/episodes/97cd7641-b15b-4fc0-a3eb-1b5623634985/audio/128/default.mp3"
+  },
+  "data/feeds/short_wave/20260813-0d3d55c6/audio.mp3": {
+    "license": "NPR: For Personal Use Only",
+    "sha256": "bacf28d8859b91a87ed9f09556bf9153f334f8022335f0e44c181357ef430510",
+    "size": 11977072,
+    "source": "short_wave",
+    "transcript": "https://www.npr.org/transcripts/nx-s1-5929288",
+    "url": "https://npr.simplecastaudio.com/72da6803-9aa4-4e2e-a973-3bc436f0e9fa/episodes/1d54b7b0-6412-4a2d-926b-3788e5a7bf69/audio/128/default.mp3"
+  },
+  "data/feeds/short_wave/20260814-bd1e630a/audio.mp3": {
+    "license": "NPR: For Personal Use Only",
+    "sha256": "05f650da7b069b1118312d34abf1f6654c14900f48932b618b1079291aff2233",
+    "size": 11715847,
+    "source": "short_wave",
+    "transcript": "https://www.npr.org/transcripts/nx-s1-5928981",
+    "url": "https://npr.simplecastaudio.com/72da6803-9aa4-4e2e-a973-3bc436f0e9fa/episodes/35884acb-b390-4844-ad78-16c05d6065d8/audio/128/default.mp3"
+  },
+  "data/feeds/short_wave/20260817-68662b31/audio.mp3": {
+    "license": "NPR: For Personal Use Only",
+    "sha256": "45e096ab08eaaa659ef37b5bf1b0a94af2284b1e488a180e3be69018bf6155f0",
+    "size": 14374904,
+    "source": "short_wave",
+    "transcript": "https://www.npr.org/transcripts/nx-s1-5844635",
+    "url": "https://npr.simplecastaudio.com/72da6803-9aa4-4e2e-a973-3bc436f0e9fa/episodes/06d9fd30-af71-47e4-b663-06eb28904e9c/audio/128/default.mp3"
+  },
+  "data/feeds/short_wave/20260818-8c10d709/audio.mp3": {
+    "license": "NPR: For Personal Use Only",
+    "sha256": "dc74a5dc9bf18f1b12ee2829633b4e29726fbbd542dc5d258affa2e1853db75e",
+    "size": 11942381,
+    "source": "short_wave",
+    "transcript": "https://www.npr.org/transcripts/nx-s1-5887624",
+    "url": "https://npr.simplecastaudio.com/72da6803-9aa4-4e2e-a973-3bc436f0e9fa/episodes/9769546e-f6c6-40bb-b072-6f68458719a5/audio/128/default.mp3"
+  },
+  "data/feeds/short_wave/20260819-301a3f0c/audio.mp3": {
+    "license": "NPR: For Personal Use Only",
+    "sha256": "e932044abb3c97ff5390f4116b0d817c0edaea594bbac6e1f30def0471b81ea1",
+    "size": 14264145,
+    "source": "short_wave",
+    "transcript": "https://www.npr.org/transcripts/nx-s1-5935460",
+    "url": "https://npr.simplecastaudio.com/72da6803-9aa4-4e2e-a973-3bc436f0e9fa/episodes/7d8daa3b-75f9-4145-9812-2ec7170161ac/audio/128/default.mp3"
+  },
+  "data/feeds/short_wave/20260821-86ba759f/audio.mp3": {
+    "license": "NPR: For Personal Use Only",
+    "sha256": "a783194a22ab8615b3cf59fc14bb8aece3b4edf5cfa7f14810749b1185073eb4",
+    "size": 11755554,
+    "source": "short_wave",
+    "transcript": "https://www.npr.org/transcripts/nx-s1-5931541",
+    "url": "https://npr.simplecastaudio.com/72da6803-9aa4-4e2e-a973-3bc436f0e9fa/episodes/be5b4316-9719-4728-8ac0-b2b420000376/audio/128/default.mp3"
+  },
+  "data/feeds/short_wave/20260824-4d1d0f70/audio.mp3": {
+    "license": "NPR: For Personal Use Only",
+    "sha256": "9b04f263af0ff94d7446fa8b183e87657a19fb34a173152b35c530a19698150f",
+    "size": 13451632,
+    "source": "short_wave",
+    "transcript": "https://www.npr.org/transcripts/nx-s1-5896440",
+    "url": "https://npr.simplecastaudio.com/72da6803-9aa4-4e2e-a973-3bc436f0e9fa/episodes/49b43b29-85de-4479-9d1e-6353065e2abc/audio/128/default.mp3"
+  },
+  "data/feeds/short_wave/20260825-11a5d283/audio.mp3": {
+    "license": "NPR: For Personal Use Only",
+    "sha256": "5fda5dab84a5196b50523713859457ea6729059c5ff27c1855167995b2693c70",
+    "size": 11131166,
+    "source": "short_wave",
+    "transcript": "https://www.npr.org/transcripts/nx-s1-5935565",
+    "url": "https://npr.simplecastaudio.com/72da6803-9aa4-4e2e-a973-3bc436f0e9fa/episodes/54bc8a44-5502-40b7-9e2a-a66009a3ad16/audio/128/default.mp3"
+  },
+  "data/feeds/short_wave/20260826-5db49735/audio.mp3": {
+    "license": "NPR: For Personal Use Only",
+    "sha256": "a69c93ebfaacedc6975d521e734f9fa3483c3956ef28e9fb38f16e7f2ed2529d",
+    "size": 11970385,
+    "source": "short_wave",
+    "transcript": "https://www.npr.org/transcripts/nx-s1-5807708",
+    "url": "https://npr.simplecastaudio.com/72da6803-9aa4-4e2e-a973-3bc436f0e9fa/episodes/02027688-bab9-4193-b6a0-8cae4b207ca3/audio/128/default.mp3"
+  },
+  "data/feeds/short_wave/20260828-949a2bc3/audio.mp3": {
+    "license": "NPR: For Personal Use Only",
+    "sha256": "0a775c8e8e1e88215d2c4278a9a31b8728e2f2baaa525afc47cfe1454c0e40d1",
+    "size": 12989369,
+    "source": "short_wave",
+    "transcript": "https://www.npr.org/transcripts/nx-s1-5935626",
+    "url": "https://npr.simplecastaudio.com/72da6803-9aa4-4e2e-a973-3bc436f0e9fa/episodes/0dce5ef3-e265-401c-b7d5-78ea9086385c/audio/128/default.mp3"
+  },
+  "data/feeds/short_wave/20260831-125a2700/audio.mp3": {
+    "license": "NPR: For Personal Use Only",
+    "sha256": "c03e43d8127ece4e8ee336b062a81b6a8ca26f5e78009ba1d104dce8ae2dc222",
+    "size": 14425895,
+    "source": "short_wave",
+    "transcript": "https://www.npr.org/transcripts/nx-s1-5944383",
+    "url": "https://npr.simplecastaudio.com/72da6803-9aa4-4e2e-a973-3bc436f0e9fa/episodes/f186c998-4b4c-47fc-b2cb-41b9ecbe75b5/audio/128/default.mp3"
+  },
+  "data/feeds/short_wave/20260901-7e8c122c/audio.mp3": {
+    "license": "NPR: For Personal Use Only",
+    "sha256": "e90d7703e9e9fec8eb7f3f7ec4afc78a942994179822cdf4b462415be4923995",
+    "size": 12648357,
+    "source": "short_wave",
+    "transcript": "https://www.npr.org/transcripts/nx-s1-5910654",
+    "url": "https://npr.simplecastaudio.com/72da6803-9aa4-4e2e-a973-3bc436f0e9fa/episodes/1494d472-70de-4b30-a3f1-b6a8a651bc82/audio/128/default.mp3"
+  },
+  "data/feeds/short_wave/20260902-375af424/audio.mp3": {
+    "license": "NPR: For Personal Use Only",
+    "sha256": "a846da715dcfcfccdaaa57ebae716c88168c6938e636f461ee8b8b9bd4f08e31",
+    "size": 11998806,
+    "source": "short_wave",
+    "transcript": "https://www.npr.org/transcripts/nx-s1-5896292",
+    "url": "https://npr.simplecastaudio.com/72da6803-9aa4-4e2e-a973-3bc436f0e9fa/episodes/e00f51f0-c2f9-4860-9772-8fc83ba7873e/audio/128/default.mp3"
+  },
+  "data/feeds/short_wave/20260904-df4d82cb/audio.mp3": {
+    "license": "NPR: For Personal Use Only",
+    "sha256": "f67433b4d8bc350b509bdd7286d57e84766b6629ced6ef80ccbfe2fd170afed7",
+    "size": 14169686,
+    "source": "short_wave",
+    "transcript": "https://www.npr.org/transcripts/nx-s1-5945241",
+    "url": "https://npr.simplecastaudio.com/72da6803-9aa4-4e2e-a973-3bc436f0e9fa/episodes/a8866710-9516-4062-bd0e-f02b001aa88a/audio/128/default.mp3"
+  },
+  "data/feeds/short_wave/20260907-93079869/audio.mp3": {
+    "license": "NPR: For Personal Use Only",
+    "sha256": "3d8b1ada98005def877232f48dca9376fd6edf4bd41840d6fdc14fe5ee9bc60e",
+    "size": 13351740,
+    "source": "short_wave",
+    "transcript": "https://www.npr.org/transcripts/nx-s1-5959775",
+    "url": "https://npr.simplecastaudio.com/72da6803-9aa4-4e2e-a973-3bc436f0e9fa/episodes/b2d9238c-b8c8-4d15-accd-23b8759d0aee/audio/128/default.mp3"
+  },
+  "data/feeds/short_wave/20260908-a6ad3218/audio.mp3": {
+    "license": "NPR: For Personal Use Only",
+    "sha256": "a1cddaf1af0a53b3d414cc3fc569810c0bd97ac13691c9b0c483048acf137ac4",
+    "size": 11017856,
+    "source": "short_wave",
+    "transcript": "https://www.npr.org/transcripts/nx-s1-5948030",
+    "url": "https://npr.simplecastaudio.com/72da6803-9aa4-4e2e-a973-3bc436f0e9fa/episodes/ed2ecd1b-9960-4d89-9021-24be6b383400/audio/128/default.mp3"
+  },
+  "data/feeds/short_wave/20260909-5d7237bf/audio.mp3": {
+    "license": "NPR: For Personal Use Only",
+    "sha256": "676fd69eaf9570eb8637b404a131364c84b9cbce6d38130f98c6f22f199b742b",
+    "size": 13612964,
+    "source": "short_wave",
+    "transcript": "https://www.npr.org/transcripts/nx-s1-5958289",
+    "url": "https://npr.simplecastaudio.com/72da6803-9aa4-4e2e-a973-3bc436f0e9fa/episodes/4d397d7c-2ed6-49b8-b4ec-04248d55dc34/audio/128/default.mp3"
+  },
+  "data/feeds/short_wave/20260911-a1234246/audio.mp3": {
+    "license": "NPR: For Personal Use Only",
+    "sha256": "ca3a0fe22426a18ee1c37f4625c98538757b4b9e395bb2556d91b00f4e6eacf7",
+    "size": 12878192,
+    "source": "short_wave",
+    "transcript": "https://www.npr.org/transcripts/nx-s1-5935588",
+    "url": "https://npr.simplecastaudio.com/72da6803-9aa4-4e2e-a973-3bc436f0e9fa/episodes/f34f7f77-05f1-40a6-b682-7fbecfc5a522/audio/128/default.mp3"
+  },
+  "data/feeds/short_wave/20260914-13a374bf/audio.mp3": {
+    "license": "NPR: For Personal Use Only",
+    "sha256": "df4631b545407c015dfca73c856426e54774a139e8f323ae8e5a20eb6ea752ae",
+    "size": 13239309,
+    "source": "short_wave",
+    "transcript": "https://www.npr.org/transcripts/nx-s1-5818478",
+    "url": "https://npr.simplecastaudio.com/72da6803-9aa4-4e2e-a973-3bc436f0e9fa/episodes/f6ce454d-d6e7-4773-9b72-e18a40291170/audio/128/default.mp3"
+  },
+  "data/feeds/short_wave/20260915-9180828a/audio.mp3": {
+    "license": "NPR: For Personal Use Only",
+    "sha256": "77b58544ad9111a15777dc0bb35ae869ecf75a2f991d1e3cbd42cd4bb55902be",
+    "size": 12894492,
+    "source": "short_wave",
+    "transcript": "https://www.npr.org/transcripts/nx-s1-5847020",
+    "url": "https://npr.simplecastaudio.com/72da6803-9aa4-4e2e-a973-3bc436f0e9fa/episodes/8dda708c-7a0c-486e-b517-689d17d7c644/audio/128/default.mp3"
+  },
+  "data/feeds/short_wave/20260916-6d88d8e4/audio.mp3": {
+    "license": "NPR: For Personal Use Only",
+    "sha256": "737e4b354459e858f8df016b94793bf7255125bf0a5bd688cc38dedaaa31e18c",
+    "size": 12959276,
+    "source": "short_wave",
+    "transcript": "https://www.npr.org/transcripts/nx-s1-5968717",
+    "url": "https://npr.simplecastaudio.com/72da6803-9aa4-4e2e-a973-3bc436f0e9fa/episodes/fb33d0f3-6b17-424d-946c-ef7a888099a4/audio/128/default.mp3"
+  },
+  "data/feeds/short_wave/20260918-c0cbcd20/audio.mp3": {
+    "license": "NPR: For Personal Use Only",
+    "sha256": "6de9eeb3f28a3deefea8c713260d7d7c8e0e612e40341561d5ab7a5cce555fe8",
+    "size": 14379501,
+    "source": "short_wave",
+    "transcript": "https://www.npr.org/transcripts/nx-s1-5971154",
+    "url": "https://npr.simplecastaudio.com/72da6803-9aa4-4e2e-a973-3bc436f0e9fa/episodes/75926fb0-6c54-49fb-a4f4-44901aa2fa69/audio/128/default.mp3"
+  },
+  "data/feeds/short_wave/20260919-fbd9f134/audio.mp3": {
+    "license": "NPR: For Personal Use Only",
+    "sha256": "10c7f6411efa70e5e562b64d35354f974e1eb91f19487fc1d9b94b93205343c8",
+    "size": 10541425,
+    "source": "short_wave",
+    "transcript": "https://www.npr.org/transcripts/nx-s1-5968677",
+    "url": "https://npr.simplecastaudio.com/72da6803-9aa4-4e2e-a973-3bc436f0e9fa/episodes/280cc23f-b5ca-41af-9ec4-8f51101ca6fb/audio/128/default.mp3"
+  },
+  "data/feeds/short_wave/20260922-81536db9/audio.mp3": {
+    "license": "NPR: For Personal Use Only",
+    "sha256": "997e35ba40eb798045ed59193fb36efde56fd636201cec7fe96a8ebc03703f0e",
+    "size": 12244984,
+    "source": "short_wave",
+    "transcript": "https://www.npr.org/transcripts/nx-s1-5968850",
+    "url": "https://npr.simplecastaudio.com/72da6803-9aa4-4e2e-a973-3bc436f0e9fa/episodes/b86ef78d-e61d-4d89-822d-f0b1147d9341/audio/128/default.mp3"
+  },
+  "data/feeds/short_wave/20260923-ff570ecb/audio.mp3": {
+    "license": "NPR: For Personal Use Only",
+    "sha256": "389daf1362e33d0a98ad007f776765167a6aae49f72a75895770efdb4ee7dd61",
+    "size": 13743785,
+    "source": "short_wave",
+    "transcript": "https://www.npr.org/transcripts/nx-s1-5974052",
+    "url": "https://npr.simplecastaudio.com/72da6803-9aa4-4e2e-a973-3bc436f0e9fa/episodes/042f306b-3241-4610-838c-bfa3ce7a1b55/audio/128/default.mp3"
+  },
+  "data/feeds/short_wave/20260925-9ef623b5/audio.mp3": {
+    "license": "NPR: For Personal Use Only",
+    "sha256": "7801415851b467b140a6f905b0b22fcdd52dd17eab0eaa2bf198faa40ae49f46",
+    "size": 12018032,
+    "source": "short_wave",
+    "transcript": "https://www.npr.org/transcripts/nx-s1-5953022",
+    "url": "https://npr.simplecastaudio.com/72da6803-9aa4-4e2e-a973-3bc436f0e9fa/episodes/4a7dd3ff-a325-45f0-9ddb-183108a64806/audio/128/default.mp3"
+  },
+  "data/feeds/short_wave/20260928-e490e28d/audio.mp3": {
+    "license": "NPR: For Personal Use Only",
+    "sha256": "087476b29d592fd09913d98e77652510ea0426715fd7d3ed3225d359a698cbe8",
+    "size": 13436167,
+    "source": "short_wave",
+    "transcript": "https://www.npr.org/transcripts/nx-s1-5980105",
+    "url": "https://npr.simplecastaudio.com/72da6803-9aa4-4e2e-a973-3bc436f0e9fa/episodes/fe8e85b1-c0f6-4c58-9a28-0cb35fdd706d/audio/128/default.mp3"
+  },
+  "data/feeds/short_wave/20260929-490f9374/audio.mp3": {
+    "license": "NPR: For Personal Use Only",
+    "sha256": "9e21f92c4e40d9610ca9ec0fdf9b0286e06b1386b2675d99d9c194b19f072064",
+    "size": 13968647,
+    "source": "short_wave",
+    "transcript": "https://www.npr.org/transcripts/nx-s1-5958510",
+    "url": "https://npr.simplecastaudio.com/72da6803-9aa4-4e2e-a973-3bc436f0e9fa/episodes/aa8093c3-ee49-44b4-848b-39593ad7df9c/audio/128/default.mp3"
+  },
+  "data/feeds/short_wave/20260930-2618962a/audio.mp3": {
+    "license": "NPR: For Personal Use Only",
+    "sha256": "eb88f6871389bf68b67cdcbe00a45a912c4acd9690b3bb2291e39dbf85406a1e",
+    "size": 13276507,
+    "source": "short_wave",
+    "transcript": "https://www.npr.org/transcripts/nx-s1-5978106",
+    "url": "https://npr.simplecastaudio.com/72da6803-9aa4-4e2e-a973-3bc436f0e9fa/episodes/5bc17927-1be6-4514-bc2c-308925959415/audio/128/default.mp3"
+  },
+  "data/feeds/short_wave/20261002-674f17ff/audio.mp3": {
+    "license": "NPR: For Personal Use Only",
+    "sha256": "d8b3e62eebedaf656f252e4efc152a5231fbeddd99df08017bc8b95803a9ed5a",
+    "size": 9593451,
+    "source": "short_wave",
+    "transcript": "https://www.npr.org/transcripts/nx-s1-5978037",
+    "url": "https://npr.simplecastaudio.com/72da6803-9aa4-4e2e-a973-3bc436f0e9fa/episodes/10b5b4d0-96df-4772-8f0f-1ca57f15c81d/audio/128/default.mp3"
+  },
+  "data/feeds/short_wave/20261005-9dffb6a7/audio.mp3": {
+    "license": "NPR: For Personal Use Only",
+    "sha256": "464aec298db75a7ab76d172cf35cb6205455aac17125edf2450a05d6afdf77d7",
+    "size": 13331260,
+    "source": "short_wave",
+    "transcript": "https://www.npr.org/transcripts/nx-s1-5825878",
+    "url": "https://npr.simplecastaudio.com/72da6803-9aa4-4e2e-a973-3bc436f0e9fa/episodes/cbafe760-90f2-4241-b445-85b1e18f4311/audio/128/default.mp3"
+  },
+  "data/feeds/short_wave/20261006-7fa0fbc5/audio.mp3": {
+    "license": "NPR: For Personal Use Only",
+    "sha256": "acf24a5dea2cd4c13446a2e1275035747e32644d13c0b3dda4f636a6da84fc3b",
+    "size": 12339486,
+    "source": "short_wave",
+    "transcript": "https://www.npr.org/transcripts/nx-s1-5954067",
+    "url": "https://npr.simplecastaudio.com/72da6803-9aa4-4e2e-a973-3bc436f0e9fa/episodes/71f5f934-6833-415a-a4c0-65656d4ca5fb/audio/128/default.mp3"
+  },
+  "data/feeds/short_wave/20261007-4e686ef2/audio.mp3": {
+    "license": "NPR: For Personal Use Only",
+    "sha256": "56422231ea525c75335c0735c1523f9efa080c20b289b3f17e5021c112e77fe5",
+    "size": 14058509,
+    "source": "short_wave",
+    "transcript": "https://www.npr.org/transcripts/nx-s1-5991797",
+    "url": "https://npr.simplecastaudio.com/72da6803-9aa4-4e2e-a973-3bc436f0e9fa/episodes/e9fc1098-721b-4467-94ac-a5db479e0598/audio/128/default.mp3"
+  },
+  "data/feeds/short_wave/20261009-9f77ebd8/audio.mp3": {
+    "license": "NPR: For Personal Use Only",
+    "sha256": "740ef81e62476b51a5f9dd5bba20bed6007a72a7e45c38a3d56a6987445553fb",
+    "size": 11666153,
+    "source": "short_wave",
+    "transcript": "https://www.npr.org/transcripts/nx-s1-5978061",
+    "url": "https://npr.simplecastaudio.com/72da6803-9aa4-4e2e-a973-3bc436f0e9fa/episodes/60ac9a5d-7083-4c69-b86b-fb316b73c8d6/audio/128/default.mp3"
+  },
+  "data/feeds/short_wave/20261013-c30d8806/audio.mp3": {
+    "license": "NPR: For Personal Use Only",
+    "sha256": "21c0c20746727042e3a9b63181f542b28ee23138cb63b6b72b840efb58fcc43d",
+    "size": 12812990,
+    "source": "short_wave",
+    "transcript": "https://www.npr.org/transcripts/nx-s1-5999956",
+    "url": "https://npr.simplecastaudio.com/72da6803-9aa4-4e2e-a973-3bc436f0e9fa/episodes/48714ab6-e8c4-47b4-9c26-a4f4795bd8f4/audio/128/default.mp3"
+  },
+  "data/feeds/short_wave/20261014-ca4d9b10/audio.mp3": {
+    "license": "NPR: For Personal Use Only",
+    "sha256": "b96bf1e011bde6f1a1c418a8174c75cb97ff69e238723b7c15c0eceb7138973e",
+    "size": 14982616,
+    "source": "short_wave",
+    "transcript": "https://www.npr.org/transcripts/nx-s1-5984956",
+    "url": "https://npr.simplecastaudio.com/72da6803-9aa4-4e2e-a973-3bc436f0e9fa/episodes/b3ca7f8b-a12d-4e9e-b005-342705c0c001/audio/128/default.mp3"
+  },
+  "data/feeds/short_wave/20261015-7561815b/audio.mp3": {
+    "license": "NPR: For Personal Use Only",
+    "sha256": "e011a495a7d0aef335e7a2ab1de59c8304a5016788088208b637e5a64c38611c",
+    "size": 13048762,
+    "source": "short_wave",
+    "transcript": "https://www.npr.org/transcripts/nx-s1-5983821",
+    "url": "https://npr.simplecastaudio.com/72da6803-9aa4-4e2e-a973-3bc436f0e9fa/episodes/336a9530-e802-4e39-a713-f6181cd4d6a0/audio/128/default.mp3"
+  },
+  "data/feeds/short_wave/20261016-7aae24c2/audio.mp3": {
+    "license": "NPR: For Personal Use Only",
+    "sha256": "25773d4f4f71148e743601c5c002e130e2a42486d5845c88df6102bd4ddba2a3",
+    "size": 8975707,
+    "source": "short_wave",
+    "transcript": "https://www.npr.org/transcripts/nx-s1-5994381",
+    "url": "https://npr.simplecastaudio.com/72da6803-9aa4-4e2e-a973-3bc436f0e9fa/episodes/09bed82e-04a2-420b-8de9-17db2b9dd0e3/audio/128/default.mp3"
+  },
+  "data/feeds/short_wave/20261019-4e17e9de/audio.mp3": {
+    "license": "NPR: For Personal Use Only",
+    "sha256": "63e234bdae8363bf124603a5efaab40a06cbf23973d7a494b8b1dca475c3bb05",
+    "size": 13217200,
+    "source": "short_wave",
+    "transcript": "https://www.npr.org/transcripts/nx-s1-5995406",
+    "url": "https://npr.simplecastaudio.com/72da6803-9aa4-4e2e-a973-3bc436f0e9fa/episodes/84701610-9737-4496-b60f-4033560b4473/audio/128/default.mp3"
+  },
+  "data/feeds/short_wave/20261020-2e7fa76c/audio.mp3": {
+    "license": "NPR: For Personal Use Only",
+    "sha256": "69704a9cd6f5e2b73770bdb5ae8c95992488e06f7eb7080d9a0a823966d9a58b",
+    "size": 14326003,
+    "source": "short_wave",
+    "transcript": "https://www.npr.org/transcripts/nx-s1-5991784",
+    "url": "https://npr.simplecastaudio.com/72da6803-9aa4-4e2e-a973-3bc436f0e9fa/episodes/22d170a0-3466-44ca-831b-70ca1b0d34c3/audio/128/default.mp3"
+  },
+  "data/feeds/short_wave/20261021-a8858b90/audio.mp3": {
+    "license": "NPR: For Personal Use Only",
+    "sha256": "ff165860fd43b357446c2fd42373f36a37a5a57399a60a6a321ffc3d209bab88",
+    "size": 11201801,
+    "source": "short_wave",
+    "transcript": "https://www.npr.org/transcripts/nx-s1-5953066",
+    "url": "https://npr.simplecastaudio.com/72da6803-9aa4-4e2e-a973-3bc436f0e9fa/episodes/db22198b-4a47-40fd-a9eb-cfb7ae81f1b3/audio/128/default.mp3"
+  },
+  "data/feeds/short_wave/20261023-45cb4476/audio.mp3": {
+    "license": "NPR: For Personal Use Only",
+    "sha256": "c38b922e6bb27450fbffc97dc440e1befe379a4cc7862010b1ead7a7fa62108d",
+    "size": 13842885,
+    "source": "short_wave",
+    "transcript": "https://www.npr.org/transcripts/nx-s1-5985807",
+    "url": "https://npr.simplecastaudio.com/72da6803-9aa4-4e2e-a973-3bc436f0e9fa/episodes/70d14efb-5797-4acd-b8aa-a16f9e9963b9/audio/128/default.mp3"
+  },
+  "data/feeds/signals_threads/20200909-a523de35/audio.mp3": {
+    "license": "© Jane Street: uso pessoal",
+    "sha256": "a6cba431da4c70b8d45d31492123d50372f554f7151a85761c326cd850c86c54",
+    "size": 56924798,
+    "source": "signals_threads",
+    "transcript": "https://signalsandthreads.com/programmable-hardware/",
+    "url": "https://cdn.simplecast.com/audio/173026/173026e7-14f0-44e7-8362-8c1923903f77/cbb985e5-5af3-40a3-aa57-2bdd7e796b33/aray-final-for-publication_tc.mp3?aid=rss_feed&feed=L9810DOa"
+  },
+  "data/feeds/signals_threads/20200916-f0c895ac/audio.mp3": {
+    "license": "© Jane Street: uso pessoal",
+    "sha256": "66653ebd805e57190ccdd92a01f2b65f7abc5ebfc4add130c607cf4ff2dbb211",
+    "size": 55454456,
+    "source": "signals_threads",
+    "transcript": "https://signalsandthreads.com/build-systems",
+    "url": "https://cdn.simplecast.com/audio/173026/173026e7-14f0-44e7-8362-8c1923903f77/71b75e20-921b-457e-b41a-d96490a4c72e/amokhov-final-for-publication-v2_tc.mp3?aid=rss_feed&feed=L9810DOa"
+  },
+  "data/feeds/signals_threads/20200923-44e10341/audio.mp3": {
+    "license": "© Jane Street: uso pessoal",
+    "sha256": "644137c8b99488b82ad5a646b08b3be358260775f3f280f3ba803bd215e86c06",
+    "size": 59670326,
+    "source": "signals_threads",
+    "transcript": "https://signalsandthreads.com/multicast-and-the-markets",
+    "url": "https://cdn.simplecast.com/audio/173026e7-14f0-44e7-8362-8c1923903f77/episodes/eeadbf30-90f6-444c-9981-68b636264624/audio/af8d5a0e-a5fe-41a0-8bd7-6d1b8ad42a1b/default_tc.mp3?aid=rss_feed&feed=L9810DOa"
+  },
+  "data/feeds/signals_threads/20200930-278a3452/audio.mp3": {
+    "license": "© Jane Street: uso pessoal",
+    "sha256": "adeb5b924636e43cb30700a6b7512d90547a715594c92f211363aab8d2b2500a",
+    "size": 67476149,
+    "source": "signals_threads",
+    "transcript": "https://signalsandthreads.com/multicast-and-the-markets",
+    "url": "https://cdn.simplecast.com/audio/173026e7-14f0-44e7-8362-8c1923903f77/episodes/2872d176-cc81-4cb9-8d13-c03cc50820e3/audio/c33d01b3-9b94-4de1-8e89-b74d680e33bc/default_tc.mp3?aid=rss_feed&feed=L9810DOa"
+  },
+  "data/feeds/signals_threads/20201007-7c7a2a0a/audio.mp3": {
+    "license": "© Jane Street: uso pessoal",
+    "sha256": "a70b7bc5a92a9cbd3905a8ebc9f195138dfef144363d70dbaae2b2df618b7b05",
+    "size": 57172736,
+    "source": "signals_threads",
+    "transcript": "https://signalsandthreads.com/multicast-and-the-markets",
+    "url": "https://cdn.simplecast.com/audio/173026e7-14f0-44e7-8362-8c1923903f77/episodes/b0aa836b-f58e-42b8-b67e-edbd1f91cc82/audio/2c7f5d59-d987-4a89-b53f-5def6ac5706a/default_tc.mp3?aid=rss_feed&feed=L9810DOa"
+  },
+  "data/feeds/signals_threads/20201014-b63a3a68/audio.mp3": {
+    "license": "© Jane Street: uso pessoal",
+    "sha256": "57cbc7173cb41b274c0f12f6b24bda45caadb65da41844210920a24240d0e0f5",
+    "size": 42690086,
+    "source": "signals_threads",
+    "transcript": "https://signalsandthreads.com/multicast-and-the-markets",
+    "url": "https://cdn.simplecast.com/audio/173026e7-14f0-44e7-8362-8c1923903f77/episodes/da1b16b5-5f6d-421b-89da-5d9d45af3e11/audio/07d381e4-3f70-4419-b987-884f4893c7ee/default_tc.mp3?aid=rss_feed&feed=L9810DOa"
+  },
+  "data/feeds/signals_threads/20201021-d087a70d/audio.mp3": {
+    "license": "© Jane Street: uso pessoal",
+    "sha256": "08f12e11d83e3e6e2bc51da9db29b118da691b982bb9db156bda3a0d2c3acce1",
+    "size": 65266304,
+    "source": "signals_threads",
+    "transcript": "https://signalsandthreads.com/multicast-and-the-markets",
+    "url": "https://cdn.simplecast.com/audio/173026e7-14f0-44e7-8362-8c1923903f77/episodes/991d5acb-ec74-4b8b-a64d-5474661b8ee0/audio/60b4fc9c-3e81-4fb3-a695-ae433b0ad204/default_tc.mp3?aid=rss_feed&feed=L9810DOa"
+  },
+  "data/feeds/signals_threads/20201028-2c886e3f/audio.mp3": {
+    "license": "© Jane Street: uso pessoal",
+    "sha256": "6855b27b736e16c5b2f9078fca5a74e0fc7b9fd1a9a0751b764dc314fdf87040",
+    "size": 61056128,
+    "source": "signals_threads",
+    "transcript": "https://signalsandthreads.com/multicast-and-the-markets",
+    "url": "https://cdn.simplecast.com/audio/173026e7-14f0-44e7-8362-8c1923903f77/episodes/8ccf0f2d-6f8a-4143-b554-a0ec7266a412/audio/e8fcef07-2bf0-4be2-b96a-4fb56e105516/default_tc.mp3?aid=rss_feed&feed=L9810DOa"
+  },
+  "data/feeds/signals_threads/20201106-230baddc/audio.mp3": {
+    "license": "© Jane Street: uso pessoal",
+    "sha256": "259d2e9e4e1fd5c406142166ed8461f496978fd5fcf3545b722768fe423ec886",
+    "size": 60346496,
+    "source": "signals_threads",
+    "transcript": "https://signalsandthreads.com/multicast-and-the-markets",
+    "url": "https://cdn.simplecast.com/audio/173026e7-14f0-44e7-8362-8c1923903f77/episodes/1d116f50-ddae-434f-915d-93597e2f5747/audio/e0787819-fcbf-4f70-918c-0dbeddd837f3/default_tc.mp3?aid=rss_feed&feed=L9810DOa"
+  },
+  "data/feeds/signals_threads/20210901-b39c71ed/audio.mp3": {
+    "license": "© Jane Street: uso pessoal",
+    "sha256": "4a15059aed8cc4009ecedcaacd0f4f0e17e18943ce2b9a130b263eeb36f841b4",
+    "size": 58520576,
+    "source": "signals_threads",
+    "transcript": "https://signalsandthreads.com/writing-technically/",
+    "url": "https://cdn.simplecast.com/audio/173026e7-14f0-44e7-8362-8c1923903f77/episodes/72b40a37-73d2-44d4-98c4-2e1ddbe8d503/audio/387cf624-27fc-4fc8-9581-7c1ba2c9e3ad/default_tc.mp3?aid=rss_feed&feed=L9810DOa"
+  },
+  "data/feeds/signals_threads/20211006-fd1c2bd0/audio.mp3": {
+    "license": "© Jane Street: uso pessoal",
+    "sha256": "ba2643d452fd41a23570485c6a27759222c49fd330c9cbdc59b6a67f13f33a55",
+    "size": 57658496,
+    "source": "signals_threads",
+    "transcript": "https://signalsandthreads.com/building-a-ui-framework",
+    "url": "https://cdn.simplecast.com/audio/173026e7-14f0-44e7-8362-8c1923903f77/episodes/f38a9a21-a8fd-4b30-a864-96e1f6389920/audio/a2771d8b-09d4-400f-9408-6456346995f0/default_tc.mp3?aid=rss_feed&feed=L9810DOa"
+  },
+  "data/feeds/signals_threads/20211103-f070ef40/audio.mp3": {
+    "license": "© Jane Street: uso pessoal",
+    "sha256": "3703a7bb124ea5a7753790f99c5b373bb1a480236893060703a3acf57dbc4e0d",
+    "size": 58737920,
+    "source": "signals_threads",
+    "transcript": "https://signalsandthreads.com/what-is-an-operating-system",
+    "url": "https://cdn.simplecast.com/audio/173026e7-14f0-44e7-8362-8c1923903f77/episodes/4de0fdb0-33a2-4906-b6b8-1a3312c8d737/audio/c72d11e8-66c5-47c8-a8e1-32bbd8aba0e0/default_tc.mp3?aid=rss_feed&feed=L9810DOa"
+  },
+  "data/feeds/signals_threads/20220105-bb847083/audio.mp3": {
+    "license": "© Jane Street: uso pessoal",
+    "sha256": "2a4006ada7f5bef0157cac7d2f776e9981eb8d77d2ecd7768cdd84fbdcacaaed",
+    "size": 79260640,
+    "source": "signals_threads",
+    "transcript": "https://signalsandthreads.com/memory-management",
+    "url": "https://cdn.simplecast.com/audio/173026e7-14f0-44e7-8362-8c1923903f77/episodes/916f613d-5b83-4110-9a64-ab0818cc7f45/audio/7e950034-5521-4a15-a1e9-5e3d2f5b22fe/default_tc.mp3?aid=rss_feed&feed=L9810DOa"
+  },
+  "data/feeds/signals_threads/20220420-792d54d8/audio.mp3": {
+    "license": "© Jane Street: uso pessoal",
+    "sha256": "a400b6a3c08770c8fab025539a38411052c53fd7cae89146fdc9806499647a94",
+    "size": 69261803,
+    "source": "signals_threads",
+    "transcript": "https://signalsandthreads.com/state-machine-replication-and-why-you-should-care",
+    "url": "https://cdn.simplecast.com/audio/173026e7-14f0-44e7-8362-8c1923903f77/episodes/44e13bde-6193-48b1-8511-1e63395403eb/audio/90ff94ea-c874-4a6a-9cfb-572b4100cc85/default_tc.mp3?aid=rss_feed&feed=L9810DOa"
+  },
+  "data/feeds/signals_threads/20220912-06a57c9f/audio.mp3": {
+    "license": "© Jane Street: uso pessoal",
+    "sha256": "cd438a51c69d6a928dbe7390f195e915ab2580079f09c4423af770bc52738622",
+    "size": 58052137,
+    "source": "signals_threads",
+    "transcript": "https://signalsandthreads.com/swapping-the-engine-out-of-a-moving-race-car",
+    "url": "https://cdn.simplecast.com/audio/173026e7-14f0-44e7-8362-8c1923903f77/episodes/dfe789c9-4362-4376-8721-7fbfc6d2cf41/audio/2e70d46a-075e-4f21-a591-09f5340715d8/default_tc.mp3?aid=rss_feed&feed=L9810DOa"
+  },
+  "data/feeds/signals_threads/20230518-ba005847/audio.mp3": {
+    "license": "© Jane Street: uso pessoal",
+    "sha256": "14da5bef93d66b44fb52efdaa400a00eaa134ccd8ad12d3877ba49649299c6ac",
+    "size": 57247106,
+    "source": "signals_threads",
+    "transcript": "https://signalsandthreads.com/future-of-programming",
+    "url": "https://cdn.simplecast.com/audio/173026e7-14f0-44e7-8362-8c1923903f77/episodes/e40321ed-5530-4dbd-a204-f36bddcc9e60/audio/4edf90ca-1f75-4bc1-90aa-533c1d3db7ad/default_tc.mp3?aid=rss_feed&feed=L9810DOa"
+  },
+  "data/feeds/signals_threads/20230815-d2c9afbb/audio.mp3": {
+    "license": "© Jane Street: uso pessoal",
+    "sha256": "e1ed021941d48410bfdf1f8507f8fe5e6d4d7d3b386303c95b815741b40ce6e7",
+    "size": 59792937,
+    "source": "signals_threads",
+    "transcript": "https://signalsandthreads.com/a-poets-guide-to-product-management",
+    "url": "https://cdn.simplecast.com/audio/173026e7-14f0-44e7-8362-8c1923903f77/episodes/1fe67c22-fac0-4777-955d-7239520ff2c9/audio/87c6a41f-d07c-4e1e-911b-883fc2449be1/default_tc.mp3?aid=rss_feed&feed=L9810DOa"
+  },
+  "data/feeds/signals_threads/20231128-55e5a0d0/audio.mp3": {
+    "license": "© Jane Street: uso pessoal",
+    "sha256": "13129ed061cb93c84f384f05450e82c60a1bb945a41cf23a1a805da93d137bb2",
+    "size": 53345499,
+    "source": "signals_threads",
+    "transcript": "https://signalsandthreads.com/performance-engineering-on-hard-mode/",
+    "url": "https://cdn.simplecast.com/audio/173026e7-14f0-44e7-8362-8c1923903f77/episodes/dd74aa9e-bd49-435f-b9e4-244f504c2245/audio/ca861882-aa91-4c3d-b8b2-18dd0132862a/default_tc.mp3?aid=rss_feed&feed=L9810DOa"
+  },
+  "data/feeds/signals_threads/20240712-308c0962/audio.mp3": {
+    "license": "© Jane Street: uso pessoal",
+    "sha256": "9e7649b693850253e3328ac1146ebbed17b4919e374b6b260449350d067fc268",
+    "size": 61055591,
+    "source": "signals_threads",
+    "transcript": "https://signalsandthreads.com/from-the-lab-to-the-trading-floor",
+    "url": "https://cdn.simplecast.com/audio/173026e7-14f0-44e7-8362-8c1923903f77/episodes/bc46e0b6-022a-4cff-901e-b548389cf63c/audio/912091b0-d56e-413f-8929-f266fd2b5beb/default_tc.mp3?aid=rss_feed&feed=L9810DOa"
+  },
+  "data/feeds/signals_threads/20241007-841940fe/audio.mp3": {
+    "license": "© Jane Street: uso pessoal",
+    "sha256": "9f057bb229a114208fe3f7d9701e766050656c343654902058b09c87b12aeb1a",
+    "size": 51695395,
+    "source": "signals_threads",
+    "transcript": "https://signalsandthreads.com/solving-puzzles-in-production",
+    "url": "https://cdn.simplecast.com/audio/173026e7-14f0-44e7-8362-8c1923903f77/episodes/c7e2c837-d7ec-47c0-9ee6-a4fbc93a8b9c/audio/5759055c-f0c6-4d3a-b4b1-1f8229f51790/default_tc.mp3?aid=rss_feed&feed=L9810DOa"
+  },
+  "data/feeds/signals_threads/20241014-e2b4b1ac/audio.mp3": {
+    "license": "© Jane Street: uso pessoal",
+    "sha256": "13380e724762996ddbf70ce01ce89f0e2dda0b1f53b0132567fc9cf7a7ebb926",
+    "size": 63723842,
+    "source": "signals_threads",
+    "transcript": "https://signalsandthreads.com/the-uncertain-art-of-accelerating-ml-models",
+    "url": "https://cdn.simplecast.com/audio/173026e7-14f0-44e7-8362-8c1923903f77/episodes/a1913937-4d31-4322-881a-28c91c47d113/audio/1cc87c80-9b19-4f22-88cc-7bfa1178dcf3/default_tc.mp3?aid=rss_feed&feed=L9810DOa"
+  },
+  "data/feeds/signals_threads/20250312-951c91b7/audio.mp3": {
+    "license": "© Jane Street: uso pessoal",
+    "sha256": "29c7286f0fac72f0507eb8503c19c3edaf90f1ce61b6f9417814e18cc002d7a9",
+    "size": 57371281,
+    "source": "signals_threads",
+    "transcript": "https://signalsandthreads.com/finding-signal-in-the-noise/",
+    "url": "https://cdn.simplecast.com/audio/173026e7-14f0-44e7-8362-8c1923903f77/episodes/ecc587de-3a66-4fbd-b70e-b377d7ce9672/audio/33a511f7-2a4a-4214-9e7d-2bb389130229/default_tc.mp3?aid=rss_feed&feed=L9810DOa"
+  },
+  "data/feeds/signals_threads/20250528-3eae29e9/audio.mp3": {
+    "license": "© Jane Street: uso pessoal",
+    "sha256": "ce8f02fa2b26a39ac5fd705d9bbb62a1bd21024c62b1143956cabfa1abf9a0de",
+    "size": 76474941,
+    "source": "signals_threads",
+    "transcript": "https://signalsandthreads.com/building-tools-for-traders",
+    "url": "https://cdn.simplecast.com/audio/173026e7-14f0-44e7-8362-8c1923903f77/episodes/a78cac00-7c72-4279-91f7-1ca440f84115/audio/b4918219-ceb4-4a40-8646-b5456adb4a10/default_tc.mp3?aid=rss_feed&feed=L9810DOa"
+  },
+  "data/feeds/signals_threads/20250725-7d4ef8d5/audio.mp3": {
+    "license": "© Jane Street: uso pessoal",
+    "sha256": "f1a8b33dde6852f20ad9b59f73da1f1e8f5ca01f279d73edae4008fbc9cad277",
+    "size": 56427529,
+    "source": "signals_threads",
+    "transcript": "https://signalsandthreads.com/the-thermodynamics-of-trading",
+    "url": "https://cdn.simplecast.com/audio/173026e7-14f0-44e7-8362-8c1923903f77/episodes/87e54873-8df0-4896-8f9d-c7413f40d6e3/audio/29504133-a7d5-41c7-9c47-10ed9f39608b/default_tc.mp3?aid=rss_feed&feed=L9810DOa"
+  },
+  "data/feeds/signals_threads/20250903-fa2e462b/audio.mp3": {
+    "license": "© Jane Street: uso pessoal",
+    "sha256": "c837ec2968e8016564e7f8493b5b963dfdd6e82ef39d70ff98e8061574493412",
+    "size": 70048401,
+    "source": "signals_threads",
+    "transcript": "https://signalsandthreads.com/why-ml-needs-a-new-programming-language",
+    "url": "https://cdn.simplecast.com/audio/173026e7-14f0-44e7-8362-8c1923903f77/episodes/837f2c41-c663-42c0-a9b4-9031484d9b8d/audio/5f33ca32-5c55-434f-8718-0f33770db9cc/default_tc.mp3?aid=rss_feed&feed=L9810DOa"
+  },
+  "data/feeds/signals_threads/20260317-848085cb/audio.mp3": {
+    "license": "© Jane Street: uso pessoal",
+    "sha256": "29246f7a1948dba944a4011ee662c63b1adb8f48054ed0104ea0f1522781426c",
+    "size": 104099047,
+    "source": "signals_threads",
+    "transcript": "https://signalsandthreads.com/why-testing-is-hard-and-how-to-fix-it",
+    "url": "https://cdn.simplecast.com/media/audio/transcoded/60c74513-f6b4-4cd9-b731-9362bc93aac5/173026e7-14f0-44e7-8362-8c1923903f77/episodes/audio/group/0a599908-e4bf-4daf-b1cd-a6cf40c5895d/group-item/b6ceedf1-3bbc-492b-b0d9-6f197f3b518a/128_default_tc.mp3?aid=rss_feed&feed=L9810DOa"
+  },
+  "data/feeds/signals_threads/20260601-6f22ffdb/audio.mp3": {
+    "license": "© Jane Street: uso pessoal",
+    "sha256": "2e1b3fd991ccb4a2548b06a11ab999b180eb1f8c78a59b7a3a23b96e0492703f",
+    "size": 91891518,
+    "source": "signals_threads",
+    "transcript": "https://signalsandthreads.com/the-network-as-a-program/",
+    "url": "https://cdn.simplecast.com/media/audio/transcoded/60c74513-f6b4-4cd9-b731-9362bc93aac5/173026e7-14f0-44e7-8362-8c1923903f77/episodes/audio/group/5ff98771-d927-4fc2-8a48-176b4a80fec4/group-item/96231c05-c318-4275-ab95-59c06d879ee1/128_default_tc.mp3?aid=rss_feed&feed=L9810DOa"
+  },
+  "data/feeds/signals_threads/20260624-17118c8d/audio.mp3": {
+    "license": "© Jane Street: uso pessoal",
+    "sha256": "0afc489393439ff85d9f2a7703113ea259098bfb1d7b0815eb04a9cb416d2089",
+    "size": 92461676,
+    "source": "signals_threads",
+    "transcript": "https://signalsandthreads.com/building-a-data-warehouse-from-scratch/",
+    "url": "https://cdn.simplecast.com/media/audio/transcoded/60c74513-f6b4-4cd9-b731-9362bc93aac5/173026e7-14f0-44e7-8362-8c1923903f77/episodes/audio/group/f7c1b96e-5c40-4411-a6bf-c35aeff6cfa7/group-item/19d1c8b9-bbad-4cd5-9a24-dc28de7f925d/128_default_tc.mp3?aid=rss_feed&feed=L9810DOa"
+  },
+  "data/feeds/signals_threads/20260902-e536ad01/audio.mp3": {
+    "license": "© Jane Street: uso pessoal",
+    "sha256": "7280574eed16e3cbee5341e0c8ffe050402d3ce4e2ca598cfc60a01bab814e71",
+    "size": 86567292,
+    "source": "signals_threads",
+    "transcript": "https://signalsandthreads.com/wrestling-the-world-into-rows",
+    "url": "https://cdn.simplecast.com/media/audio/transcoded/60c74513-f6b4-4cd9-b731-9362bc93aac5/173026e7-14f0-44e7-8362-8c1923903f77/episodes/audio/group/a906f789-8787-4186-a58e-20eeb371c95a/group-item/3cf82ac6-9889-48e6-92c8-43db80866664/128_default_tc.mp3?aid=rss_feed&feed=L9810DOa"
+  },
+  "data/feeds/signals_threads/20260923-f7b6e483/audio.mp3": {
+    "license": "© Jane Street: uso pessoal",
+    "sha256": "58f56e652ba0877b962c800067c84e38ee96fecfad97834312ee7ab5ecae7c7f",
+    "size": 94403463,
+    "source": "signals_threads",
+    "transcript": "https://signalsandthreads.com/learning-goals-and-the-goals-of-learning-teaching-in-the-age-of-ai",
+    "url": "https://cdn.simplecast.com/media/audio/transcoded/60c74513-f6b4-4cd9-b731-9362bc93aac5/173026e7-14f0-44e7-8362-8c1923903f77/episodes/audio/group/3600555a-75c1-4b25-b343-3bde67c8607c/group-item/bcd9d439-94c8-4ab1-a526-61593e5f8ca5/128_default_tc.mp3?aid=rss_feed&feed=L9810DOa"
+  },
+  "data/feeds/signals_threads/20261016-ec3b2126/audio.mp3": {
+    "license": "© Jane Street: uso pessoal",
+    "sha256": "6b44f96d220e3282f4ad019531eb0cb55ab9f7411cbc4d8126a6f62311fced2e",
+    "size": 105725839,
+    "source": "signals_threads",
+    "transcript": "https://signalsandthreads.com/the-changing-craft-of-programming/",
+    "url": "https://cdn.simplecast.com/media/audio/transcoded/60c74513-f6b4-4cd9-b731-9362bc93aac5/173026e7-14f0-44e7-8362-8c1923903f77/episodes/audio/group/afe14ed6-3813-4c90-846e-369e4179eec2/group-item/d867e361-548f-4e5f-aa6f-146df1c4d393/128_default_tc.mp3?aid=rss_feed&feed=L9810DOa"
   },
   "data/feeds/ted_audio/20260716-6eea807c/audio.mp3": {
     "license": "CC BY-NC-ND 4.0",
