@@ -17,7 +17,7 @@ Plano de estudos e web app local para praticar **fala em inglês** à exaustão,
 | [01 – Perfil e objetivos](docs/01-perfil-e-objetivos.md) | Quem, para quê, onde trava, restrições, dispositivos |
 | [02 – Plano de estudos](docs/02-plano-de-estudos.md) | Rotina diária e semanal, alvos, o que fazer antes do app, medição |
 | [03 – Requisitos do app](docs/03-requisitos-do-app.md) | Módulos, correção, ouvinte exigente, estatísticas |
-| [04 – Revisão e confiança](docs/04-revisao-e-confianca.md) | Modelo em 4 camadas, revisão diária, auditoria semanal, pseudonimização |
+| [04 – Revisão e confiança](docs/04-revisao-e-confianca.md) | Modelo em 4 camadas, revisão diária, auditoria semanal, o que sai da rede |
 | [05 – Arquitetura](docs/05-arquitetura.md) | Hardware, stack, latência, dados, riscos |
 | [06 – Fontes de conteúdo](docs/06-fontes-de-conteudo.md) | Listas, frases, áudios, licenças |
 | [07 – Pontos em aberto](docs/07-pontos-em-aberto.md) | O que ainda falta decidir |

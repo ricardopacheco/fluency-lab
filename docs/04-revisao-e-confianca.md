@@ -113,15 +113,9 @@ A revisão roda por conversa no Claude Code, coberta pela assinatura (plano 5x).
 - Os seus áudios nunca saem: nenhuma IA externa os ouve, nem o Claude nem os agentes dele. O áudio gerado pela IA local e o áudio do conteúdo podem ser ouvidos por uma IA externa.
 - Antes de sair, uma tela de prévia mostra exatamente o que vai.
 
-## Pseudonimização (dados pessoais trocados por falsos)
+## Sem pseudonimização
 
-- **Dicionário pessoal local.** Você cadastra o que é sensível e o substituto de cada item: nomes de pessoas, endereço, telefone, e-mail, documentos, saúde e família.
-- **Troca consistente.** O mesmo dado real vira sempre o mesmo dado falso, então o contexto continua fazendo sentido de uma sessão para outra.
-- **Mesmo gênero e mesmo tipo.** "My wife Ana" vira "my wife Laura", nunca "Lucas". Senão a revisão de he/she e his/her sai errada, e his/her é um erro típico de brasileiro.
-- **Datas e números ficam**, a menos que estejam marcados como sensíveis, porque o tempo verbal depende deles (*since 2020*). A data de nascimento é trocada por outra no mesmo formato.
-- **Rede de segurança.** Uma detecção automática local marca na prévia o que parecer dado pessoal: padrões de e-mail, telefone, CPF e CEP, mais reconhecimento de nomes.
-- **Empresas** não são trocadas, por escolha sua.
-- **A tabela real ↔ falso nunca sai** da sua máquina. Quando a revisão volta, o app desfaz a troca.
+**Decidido pelo usuário (2026-10-27):** as transcrições saem como você falou, sem troca de dados pessoais por falsos. A regra 1 protege a voz, e o texto pode ser lido por uma IA externa. Continua valendo que só sai quando você roda o comando, e que a tela de prévia mostra antes exatamente o que vai.
 
 ## Conjunto de referência (golden set)
 

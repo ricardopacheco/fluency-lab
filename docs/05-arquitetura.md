@@ -53,7 +53,7 @@ Vieram da [revisão crítica](09-revisao-critica-2026-10-24.md). Cada uma só é
 | Divisão da tarefa | (a) detectar + tipo; (b) corrigir, devolvendo só a frase, com trecho e tipo extraídos por alinhamento (ERRANT); (c) explicação = `rule_id` de uma biblioteca revisada, nunca gerada ao vivo |
 | Segunda opinião | Na hora, a correção só vale se dois corretores de famílias diferentes concordarem (ex.: Qwen + GECToR na CPU); senão, fica provisória. No relatório: autoconsistência com k=3. Conferir as licenças antes. |
 | Regressão | O mesmo serviço Python do app roda o conjunto. Registrar o digest do modelo, o hash do prompt e do schema, e o seed. Intervalos de confiança e teste pareado (McNemar) ao comparar versões. |
-| Fine-tuning | **Não agora.** As ferramentas principais exigem GPUs mais novas (Triton: CC 8.0+; Unsloth: 7.0+) e ainda não há dados rotulados de treino. Um serviço grátis na nuvem com texto pseudonimizado seria um terceiro novo, e isso é decisão de política sua. |
+| Fine-tuning | **Não agora.** As ferramentas principais exigem GPUs mais novas (Triton: CC 8.0+; Unsloth: 7.0+) e ainda não há dados rotulados de treino. Um serviço grátis na nuvem com as suas transcrições seria um terceiro novo, e isso é decisão de política sua. |
 
 ## Latência estimada
 

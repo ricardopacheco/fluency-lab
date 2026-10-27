@@ -104,7 +104,7 @@ Tudo isso é gravado e ouvido no próprio celular. Nada sai da rede.
 
 **Mês 0 (linha de base, antes do app):** a primeira rodada da medição mensal, mais o EF SET. Serve só de referência para a régua de evolução; o ponto de partida da fala continua A1–A2.
 - Gravar os 3 temas fixos (abaixo) no Poco ou no gravador. O áudio fica em casa; depois vai para `data/recordings/`, que entra no backup.
-- Quando a transcrição local estiver pronta, transcrever no Dell e medir velocidade e pausas localmente. O Claude avalia só o texto, com os dados pessoais trocados, pelos descritores de fala do *CEFR Companion Volume* (repertório, correção, coerência). A pronúncia fica com o wav2vec2 local.
+- Quando a transcrição local estiver pronta, transcrever no Dell e medir velocidade e pausas localmente. O Claude avalia só o texto (as transcrições, nunca o áudio) pelos descritores de fala do *CEFR Companion Volume* (repertório, correção, coerência). A pronúncia fica com o wav2vec2 local.
 
 **Temas fixos dos monólogos** (os mesmos todo mês, para comparar):
 1. *Tell me about yourself and your work.*

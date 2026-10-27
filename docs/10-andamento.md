@@ -33,9 +33,10 @@ Ao retomar, comece por aqui. Ao encerrar uma sessão, atualize este arquivo. Aqu
    2. onde roda a correção sem IA (normalizador, regras fixas e moldes, hoje em Python): serviço Python ou porte para Elixir;
    3. contextos do backend e *behaviours* + Mox (item 14 e [08](08-construcao-do-app.md#para-alinhar-com-você));
    4. como o app carrega o conteúdo (item 2);
-   5. pseudonimização: falta o modelo de ameaça (ponto 7 do [09](09-revisao-critica-2026-10-24.md));
-   6. sessão de design system e protótipos (item 13);
-   7. iPad mini 4 (Safari 15.8, sem atualização) e Tailwind v4, que exige Safari 16.4 ou mais novo.
+   5. sessão de design system e protótipos (item 13);
+   6. iPad mini 4 (Safari 15.8, sem atualização) e Tailwind v4, que exige Safari 16.4 ou mais novo.
+
+   A pseudonimização saiu da lista: as transcrições saem sem troca de dados (item 50).
 2. **Pré-requisito para estudar com o MVP**, que é só fala (Fase 0 do [README](../README.md#roadmap)): o Dell já está pronto para IA e pode entrar no desenvolvimento (usuário, 2026-10-27). Falta escolher e configurar o modelo de transcrição, pelo benchmark com as gravações do usuário (`golden-set/RECORDING.md`, item 8). A confirmar: HTTPS local e a CA no Poco. Quando o áudio das fichas for gerado, o usuário ouve os 210 da voz americana antes de eles entrarem.
 3. **Depois:**
    - lembretes extras e repositório remoto, adiados pelo usuário em 2026-10-27;

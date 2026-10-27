@@ -37,7 +37,7 @@
 | `Attempts` | Registrar cada tentativa com as suas métricas brutas |
 | `Stats` | Calcular evolução e prioridades a partir das tentativas |
 | `Scheduling` | Repetição espaçada: o que volta e quando |
-| `Review` | Exportar o pacote de revisão (pseudonimizado), mostrar a prévia e importar o retorno |
+| `Review` | Exportar o pacote de revisão (só texto), mostrar a prévia e importar o retorno |
 | `Speech` | Conversar com os serviços de transcrição, voz e pronúncia |
 | `Tutor` | Conversar com o LLM local (Ollama) |
 
