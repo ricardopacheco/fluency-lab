@@ -39,6 +39,8 @@ Resposta: "She works here since 2020"
 
 As explicações de regra são escritas uma vez para cada ponto de gramática e revisadas. A dica é o resumo da regra ([03](03-requisitos-do-app.md#fluxo-de-correção)).
 
+Contra o erro no ouvido, dois modelos transcrevem o mesmo áudio e as duas transcrições são julgadas. Se os resultados divergem, o app pede para repetir em vez de adivinhar ([03](03-requisitos-do-app.md#ouvinte-exigente)).
+
 ### 2. IA local só onde não tem jeito (conversa livre)
 
 - Cada correção é marcada como **provisória**.

@@ -65,7 +65,7 @@ Do momento em que você termina a gravação até o primeiro áudio da resposta,
 | LLM até a primeira frase | 0,8–1,5 s |
 | Primeira frase falada (Kokoro no processador) | 0,5–1,5 s |
 
-Nos drills não há LLM no caminho. A comparação com as respostas aceitas sai logo depois da transcrição.
+Nos drills não há LLM no caminho. A comparação com as respostas aceitas sai logo depois das duas transcrições do mesmo áudio ([03](03-requisitos-do-app.md#ouvinte-exigente)); o tempo das duas no processador ainda precisa ser medido no Dell.
 
 ## Captura de áudio
 

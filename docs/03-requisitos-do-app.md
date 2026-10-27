@@ -200,7 +200,12 @@ Se a pontuação cair de faixa, o item volta a usar o intervalo da nova faixa. O
 
 Os serviços online que você testou "entendiam" mesmo quando você falava errado. Aqui vale o contrário:
 
-- Se a transcrição está incerta ou as duas transcrições discordam, o app pede *"Sorry, could you say that again?"* em vez de adivinhar.
+- **Duas transcrições** (decisão do usuário, 2026-10-27): dois modelos diferentes transcrevem o mesmo áudio, e cada transcrição passa pelo mesmo julgamento (regras fixas, depois lista ou moldes).
+  - Se as duas dão o mesmo resultado, ele vale. Uma divergência que não muda o resultado (*OK* ou *okay*, um *uh* a mais) é ignorada.
+  - Se dão resultados diferentes, o app não adivinha: pede *"Sorry, could you say that again?"*. Essa tentativa não conta, e a seguinte conta normalmente.
+  - Assim, só se pede repetição quando a divergência muda o resultado, sem marcar um trecho-alvo em cada item.
+  - **Limite:** se os dois modelos "corrigirem" o seu erro do mesmo jeito, ninguém percebe. Por isso o par de modelos sai do benchmark com as suas gravações, que mede o erro mantido por modelo ([07](07-pontos-em-aberto.md), item 8), e você pode contestar ([04](04-revisao-e-confianca.md#4-você-decide-no-final)).
+  - A confiança do modelo (transcrição "incerta") fica fora do MVP; volta se o benchmark mostrar que ajuda.
 - Cada pedido de repetição vira métrica: a **porcentagem de frases entendidas de primeira** mede o quanto você é inteligível.
 - Pausas, hesitações e recomeços são dados de fluência, não sujeira a descartar.
 - **Gravação** (decisão do usuário, 2026-10-27): o app não corta você numa pausa e nunca detecta sozinho o fim da fala.
