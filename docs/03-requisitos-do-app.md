@@ -364,6 +364,20 @@ Visões (decisão do usuário, 2026-10-27):
 - Nada entra nos drills sem o status "revisado".
 - **O repositório é a fonte da verdade do material** (decisão do usuário, 2026-10-27): itens, regras, fichas de contrações e listas. Eles são criados e alterados no repositório, em par, com as etapas de qualidade e um commit. Um comando gera o **pacote de conteúdo** (os arquivos que o app e o `Judge` usam, com um manifesto de versão e checksums); o app o importa para o SQLite, e o `Judge` lê o mesmo pacote. O app não edita material.
 - **O histórico de aprendizagem fica no banco do app:** tentativas, pontos, repetição espaçada, flags, estatísticas e descartes. É ele que o backup guarda ([07](07-pontos-em-aberto.md), item 37).
+
+**Regras da importação** (decisão do usuário, 2026-10-27):
+
+| # | Regra | Por quê |
+|---|---|---|
+| 1 | O pacote só leva material `reviewed`. Com qualquer item em `draft`, a importação recusa o pacote inteiro e diz qual é o item. | Falhar alto é mais seguro do que pular em silêncio |
+| 2 | Importar o mesmo pacote duas vezes não muda nada | Dá para importar de novo sem medo |
+| 3 | Um ID nunca é reaproveitado | O histórico de um ID sempre fala do mesmo exercício |
+| 4 | Nenhum item é apagado. O item que sai do pacote fica aposentado: some dos drills, mas as tentativas antigas continuam apontando para ele. | O histórico não perde nada |
+| 5 | Mudança de forma (formas aceitas, moldes, listas, exemplos, pontuação da pista): mesmo ID, versão nova, e o histórico e a repetição espaçada continuam. Mudança no sentido da pista ou no tipo: ID novo, e o antigo é aposentado. Quem decide se é forma ou sentido é o par, ao alterar o material. | O histórico antigo não descreve um exercício diferente |
+| 6 | O manifesto traz a versão do conteúdo, com data e sequência (`2026.10.27-1`), e o commit do git. Cada importação registra a versão. | É a versão que cada tentativa grava |
+| 7 | O app confere os checksums do manifesto antes de importar | Pacote corrompido ou editado à mão é recusado |
+| 8 | O `Judge` informa em cada resposta a versão que carregou. Se ela for diferente da do app, o app não julga e avisa. | Nunca se julga com as listas de outra versão |
+| 9 | O áudio modelo só é gerado para texto novo ou alterado, pela combinação de texto e voz | Não refaz todo o áudio a cada importação |
 - Importar novos dados precisa ser fácil. O formato está em [07](07-pontos-em-aberto.md).
 - Cada item guarda sua fonte e sua licença.
 

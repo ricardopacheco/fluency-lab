@@ -32,7 +32,7 @@ Ao retomar, comece por aqui. Ao encerrar uma sessão, atualize este arquivo. Aqu
    1. ~~escopo do MVP~~: **decidido** em 2026-10-27, ponto por ponto (item 49). O MVP não usa LLM;
    2. ~~onde roda a correção sem IA~~: **decidido**, num serviço Python, com o mesmo código do pipeline de conteúdo (item 51);
    3. ~~organização do backend~~: **decidido**, 10 contextos, *behaviours* com Mox e contratos em JSON (item 14);
-   4. como o app carrega o conteúdo (item 2): a fonte da verdade e o fluxo estão decididos; faltam as regras da importação, a documentação dos formatos e o importador fácil;
+   4. como o app carrega o conteúdo (item 2): a fonte da verdade, o fluxo e as regras da importação estão decididos; faltam a documentação dos formatos e o importador fácil;
    5. sessão de design system e protótipos (item 13).
 
    Saíram da lista: a pseudonimização, porque as transcrições saem sem troca de dados (item 50), e a compatibilidade do Tailwind v4 com navegadores antigos, porque o navegador é o Chrome atual (2026-10-27).
