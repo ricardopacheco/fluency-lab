@@ -25,7 +25,7 @@ O que a pesquisa sustenta:
 - **Conteúdo marcado por nível.** O vocabulário segue CEFR-J (A1–B2) e Octanove (C1–C2); a gramática segue o English Grammar Profile e o CEFR-J Grammar Profile ([06](06-fontes-de-conteudo.md)).
 - **80/20 por nível:** 80% do conteúdo no nível atual e 20% no nível seguinte. O nível sobe quando os padrões do nível atual atingem domínio.
   - **Nível atual** é o nível de **fala** medido pelo app; não contam testes antigos nem o vocabulário que você entende. Começa no básico: 80% A1–A2 e 20% B1.
-  - Vocabulário e escuta bons fazem o básico andar rápido: com 100% de acerto o intervalo dobra, e o que já está automático sai da frente em poucos dias.
+  - Vocabulário e escuta bons fazem o básico andar rápido: com 100% de acerto o intervalo cresce pelo fator do SM-2 (2,5 no começo), e o que já está automático sai da frente em poucos dias.
 - **Dois níveis de domínio:**
   - **Por padrão:** primeiro acertar (≥95%), depois ganhar velocidade, depois a pronúncia ([03](03-requisitos-do-app.md#domínio-em-estágios)).
   - **Por nível CEFR:** a maior parte dos padrões do nível dominada, mais a avaliação mensal compatível com os descritores do nível.

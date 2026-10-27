@@ -174,15 +174,22 @@ A tabela está em `content/contractions/contractions.json`, e a revisão legíve
 | Errou de novo | 0 |
 | Repetição obrigatória depois de ver a resposta | Não conta (é treino) |
 
-| Média do dia (arredondada para baixo) | O item volta em |
-|---|---|
-| < 50% | 1 dia |
-| 50–79% | 2 dias |
-| 80–94% | 4 dias |
-| 95–99% | 7 dias |
-| 100% | O dobro do último intervalo: 7 → 14 → 30 → 60 dias |
+**Intervalos pelo algoritmo SM-2** (decisão do usuário, 2026-10-27; Wozniak, [SuperMemo](https://super-memory.com/english/ol/sm2.htm)). A pontuação do dia vira a qualidade *q* do SM-2, de 0 a 5:
 
-Se a pontuação cair de faixa, o item volta a usar o intervalo da nova faixa. Os números ficam numa configuração, não no código, para serem ajustados depois.
+| Média do dia (arredondada para baixo) | *q* | Sentido no SM-2 |
+|---|---|---|
+| 100% | 5 | Resposta perfeita |
+| 95–99% | 4 | Certa, depois de hesitar |
+| 80–94% | 3 | Certa, com muita dificuldade |
+| 50–79% | 2 | Errada, mas a certa parecia fácil |
+| 1–49% | 1 | Errada, mas lembrou da certa |
+| 0% | 0 | Branco |
+
+- **Fator de facilidade (EF):** cada item tem o seu, que começa em 2,5. Depois de cada dia praticado, EF' = EF + (0,1 − (5 − *q*) × (0,08 + (5 − *q*) × 0,02)), com mínimo de 1,3.
+- **Intervalos:** 1 dia, depois 6 dias, depois o intervalo anterior × EF, arredondado para cima.
+- **Abaixo de 3:** as repetições do item recomeçam (1 dia, 6 dias…), sem mudar o EF.
+- **No fim do dia:** os itens com *q* abaixo de 4 são repetidos de novo, até chegarem a 4.
+- A tabela de conversão é proposta do Claude, a partir das descrições de *q*. Ela, o EF inicial e o mínimo ficam numa configuração, não no código, para serem ajustados depois.
 
 ## Domínio em estágios
 
