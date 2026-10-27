@@ -22,7 +22,7 @@ Ao retomar, comece por aqui. Ao encerrar uma sessão, atualize este arquivo. Aqu
 **Downloads** (`pipeline/`): 961 episódios, conferidos com o manifesto. A licença e os avisos de cada fonte ficam em `feeds.json`; o detalhe por fonte sai do `catalog.py status`.
 - Os 14 episódios que faltam da BBC não têm página no site e ficam na lista com a nota "falhou".
 
-**Lembretes:** `reminders/fluency-lab.ics`, gerado por `reminders/make_ics.py`, para importar no calendário do celular.
+**Lembretes:** `reminders/fluency-lab.ics`, gerado por `reminders/make_ics.py`, para adicionar ao calendário do celular.
 
 **Medição do mês 0:** falta o usuário gravar os 3 monólogos e fazer o EF SET ([02](02-plano-de-estudos.md#medição)).
 
@@ -32,7 +32,7 @@ Ao retomar, comece por aqui. Ao encerrar uma sessão, atualize este arquivo. Aqu
    1. ~~escopo do MVP~~: **decidido** em 2026-10-27, ponto por ponto (item 49). O MVP não usa LLM;
    2. ~~onde roda a correção sem IA~~: **decidido**, num serviço Python, com o mesmo código do pipeline de conteúdo (item 51);
    3. ~~organização do backend~~: **decidido**, 10 contextos, *behaviours* com Mox e contratos em JSON (item 14);
-   4. como o app carrega o conteúdo (item 2): a fonte da verdade, o fluxo, as regras da importação e o lugar da documentação dos formatos (`data/README.md`) estão decididos; falta o importador fácil;
+   4. ~~como o app carrega o material~~: **decidido**, o repositório é a fonte do material, o app carrega o pacote de conteúdo, e o `data/README.md` documenta os formatos (item 53). Backup e restauração, fáceis, entram no MVP (item 2);
    5. sessão de design system e protótipos (item 13).
 
    Saíram da lista: a pseudonimização, porque as transcrições saem sem troca de dados (item 50), e a compatibilidade do Tailwind v4 com navegadores antigos, porque o navegador é o Chrome atual (2026-10-27).

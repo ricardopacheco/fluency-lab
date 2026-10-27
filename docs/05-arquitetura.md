@@ -9,7 +9,7 @@
  Caddy (TLS interno) ─── Dell 7567 · Arch/Omarchy · Docker ───────────────
    │
    ▼
- Phoenix LiveView (Elixir) ─── SQLite (Ecto) + storage/ (S3 local: áudio, imports, exports)
+ Phoenix LiveView (Elixir) ─── SQLite (Ecto) + storage/ (S3 local: áudio, revisão, backup)
    │  HTTP interno
    ├── judge normalizador, regras fixas e moldes (sem IA)                    [CPU]
    ├── stt   Parakeet TDT → exibição · Parakeet CTC / wav2vec2 CTC → prova   [CPU]
@@ -80,11 +80,11 @@ Nos drills não há LLM no caminho. A comparação com as respostas aceitas sai 
 
 ## Dados e backup
 
-- **Os dados privados ficam em `storage/`**, na raiz do projeto e fora do git (decisão do usuário, 2026-10-27): o banco SQLite com o histórico, as gravações do usuário, o áudio gerado, as importações, as exportações e os arquivos do backup. Não confundir com `data/`, que é o material commitado ([08](08-construcao-do-app.md#estrutura-do-repositório)).
-- **Os arquivos** (áudio, importações, exportações) ficam num serviço compatível com S3, usado pelo Elixir e pelo Python. Ele roda no Dell, na rede de casa, por causa das regras 1 e 2; a ferramenta será decidida depois.
-- Backup automático, só com o que é nosso: a rotina gera os arquivos para reimportar, e você os guarda num dispositivo local. Nada vai para a nuvem ([07](07-pontos-em-aberto.md), item 37). A restauração é testada.
+- **Os dados privados ficam em `storage/`**, na raiz do projeto e fora do git (decisão do usuário, 2026-10-27): o banco SQLite com o histórico, as gravações do usuário, o áudio gerado, os pacotes da revisão e os arquivos do backup. Não confundir com `data/`, que é o material commitado ([08](08-construcao-do-app.md#estrutura-do-repositório)).
+- **Os arquivos** (áudio, pacotes da revisão, backups) ficam num serviço compatível com S3, usado pelo Elixir e pelo Python. Ele roda no Dell, na rede de casa, por causa das regras 1 e 2; a ferramenta será decidida depois.
+- Backup automático, só com o que é nosso: a rotina gera os arquivos da restauração, e você os guarda num dispositivo local. Nada vai para a nuvem ([07](07-pontos-em-aberto.md), item 37). A restauração é testada.
 - Mudar de máquina é copiar `storage/` e rodar `docker compose up`.
-- Exportação e importação em formato aberto (JSON ou CSV).
+- O backup é em formato aberto (JSON ou CSV), e a restauração lê esse mesmo formato.
 
 ## Riscos
 

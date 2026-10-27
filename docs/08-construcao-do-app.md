@@ -60,12 +60,13 @@ Decididos pelo usuário em 2026-10-27 ([07](07-pontos-em-aberto.md), item 14).
 
 | Contexto | Única responsabilidade |
 |---|---|
-| `Content` | Importar e versionar o pacote de conteúdo gerado do repositório ([03](03-requisitos-do-app.md#conteúdo)): itens, regras, fichas de contrações e listas, com fonte e licença. Na importação, pede o áudio modelo e guarda o resultado da checagem e a aprovação do usuário no áudio das fichas. |
+| `Content` | Carregar e versionar o pacote de conteúdo gerado do repositório ([03](03-requisitos-do-app.md#conteúdo)): itens, regras, fichas de contrações e listas, com fonte e licença. Na carga, pede o áudio modelo e guarda o resultado da checagem e a aprovação do usuário no áudio das fichas. |
 | `Drills` | Conduzir o drill: pista → gravação → julgamento → dica → nova tentativa → bons exemplos, incluindo os pedidos de repetição do ouvinte exigente |
 | `Attempts` | Registrar cada tentativa com tudo o que ela grava ([03](03-requisitos-do-app.md#estatísticas-sempre-gravadas)). Calcula pausas e flags a partir dos tempos por palavra que o Python devolve, com os limites em vigor, e guarda a revisão das flags. |
 | `Scheduling` | Repetição espaçada: o que volta e quando |
 | `Stats` | Montar as visões (hoje, por item, semana). Só lê. |
-| `Review` | Exportar o pacote de revisão (só texto), mostrar a prévia e importar o retorno |
+| `Review` | Gerar o pacote da revisão (só texto), mostrar a prévia e aplicar o retorno |
+| `Backup` | Gerar o backup dos dados privados de `storage/` e fazer a restauração ([07](07-pontos-em-aberto.md), item 2) |
 | `Settings` | Os valores configuráveis, com histórico de versões. Cada tentativa aponta a versão que valia. |
 | `Judge` | Falar com o serviço Python de julgamento (item 51) |
 | `Speech` | Falar com os serviços de transcrição e de voz; a pronúncia entra na Fase 2 |

@@ -10,7 +10,7 @@ Web app na rede local, aberta no Google Chrome (PC e Poco), para prática exaust
 |---|---|---|
 | Drills | Pista PT → EN, transformação de frase, pergunta pessoal e frase-ponte | Na hora, com respostas aceitas e moldes pré-validados |
 | Shadowing | Protocolo de 5 passos com áudio nativo | Nota por som (o texto é conhecido) |
-| Monólogo 4/3/2 | O mesmo tema em 4, 3 e 2 min; também gravações importadas | Relatório no fim |
+| Monólogo 4/3/2 | O mesmo tema em 4, 3 e 2 min; também gravações recebidas pela pasta de entrada | Relatório no fim |
 | Conversa | Simulação de entrevista, roleplay e conversa livre | Relatório no fim, provisório até a revisão |
 | Ditado *(proposto)* | Ouvir um áudio novo e escrever | Comparação com a transcrição |
 | HVPT *(proposto)* | Identificar os sons-alvo em muitas vozes | Na hora (a resposta é conhecida) |
@@ -20,7 +20,7 @@ Web app na rede local, aberta no Google Chrome (PC e Poco), para prática exaust
 
 - Pista visual ou sonora → você fala → o app compara com as respostas aceitas.
 - **Só fala** (decisão do usuário, 2026-10-27): falar treina falar ([02](02-plano-de-estudos.md#princípios)). Digitar existe só na transcrição falsa, para os testes e para o ambiente de desenvolvimento, e não grava estatística de estudo.
-- **Áudio modelo** (decisão do usuário, 2026-10-27): voz sintética do Kokoro, gerada na importação do conteúdo, com a voz americana por padrão e a britânica como opção. O app marca sempre que é voz sintética.
+- **Áudio modelo** (decisão do usuário, 2026-10-27): voz sintética do Kokoro, gerada na carga do pacote de conteúdo, com a voz americana por padrão e a britânica como opção. O app marca sempre que é voz sintética.
   - **Onde toca:** na pista da transformação e na pergunta pessoal; na resposta destacada do passo 3 e na repetição em voz alta; nos bons exemplos, depois do acerto. As pistas em português (PT → EN e frase-ponte) não têm áudio.
   - **Checagem:** cada áudio gerado é transcrito pelos dois modelos do [ouvinte exigente](#ouvinte-exigente) e comparado com o texto, e o que não bate não entra. Isso pega palavra trocada ou omitida, não tonicidade nem vogal errada. A regra 1 permitiria uma IA externa ouvir esse áudio, porque é gerado pela IA local, mas as ferramentas do Claude neste projeto não leem áudio. A conferência dos sons pelo dicionário de pronúncia vem com o serviço de fonemas, na Fase 2.
   - **Áudio real** entra na Fase 2: o Tatoeba tem gravação com licença liberada (CC BY-NC-ND 3.0) e texto idêntico para 71 dos 446 textos da lição 1, mas sem o sotaque informado. Outras fontes de áudio real prontas ainda serão pesquisadas.
@@ -281,7 +281,7 @@ A velocidade é ajustável: 0,8× ou 1,0×.
 - Lembretes, histórico e adiamentos ficam no SQLite, para sobreviver a reinícios. ETS só como cache, se precisar.
 - Ações: feito, adiar, pular.
 
-**Até o app existir:** o arquivo `reminders/fluency-lab.ics`, gerado por `reminders/make_ics.py`, importado no calendário do celular.
+**Até o app existir:** o arquivo `reminders/fluency-lab.ics`, gerado por `reminders/make_ics.py`, adicionado ao calendário do celular.
 
 ## Perguntas em inglês *(ideia do usuário, prioridade alta)*
 
@@ -340,13 +340,15 @@ Cada tentativa registra, desde o primeiro dia (decisão do usuário, 2026-10-27)
 - **Pronúncia:** nota por som, na Fase 2, com o serviço de fonemas.
 - **Áudio enviado:** fica guardado só no servidor local.
 
+**Por dia:** o tempo praticado, somando todas as entradas no app, comparado com a meta de até 3h. É uma métrica fundamental (decisão do usuário, 2026-10-27; [07](07-pontos-em-aberto.md), item 3).
+
 Visões (decisão do usuário, 2026-10-27):
 
 | Visão | O que mostra | Quando |
 |---|---|---|
-| Hoje | Itens que vencem e já feitos, a média do dia, o que volta amanhã e as flags a revisar. É a tela de entrada do estudo. | MVP |
+| Hoje | O tempo praticado hoje e a meta, itens que vencem e já feitos, a média do dia, o que volta amanhã e as flags a revisar. É a tela de entrada do estudo. | MVP |
 | Por item | A mesma conversa feita 20 vezes vira uma curva de evolução: a pontuação do dia ao longo das datas, o intervalo atual e os indícios (tempo até a primeira palavra, pausas, descartes), com os pontos que não melhoram em destaque | MVP |
-| Semana | A régua de evolução: média da semana, itens praticados, regras que mais dispararam (os tipos de erro), itens que mais voltaram (o difícil) e itens que se afastaram rápido (o aprendido rápido) | MVP |
+| Semana | A régua de evolução: tempo praticado por dia, média da semana, itens praticados, regras que mais dispararam (os tipos de erro), itens que mais voltaram (o difícil) e itens que se afastaram rápido (o aprendido rápido) | MVP |
 | Alvos da semana | O progresso nos alvos escolhidos na auditoria semanal | Quando a auditoria semanal entrar |
 | Prioridades | O que mais se repete e o que estagnou | Quando houver semanas de dados |
 
@@ -362,28 +364,28 @@ Visões (decisão do usuário, 2026-10-27):
 - **Padrão de qualidade:** o material escrito ou selecionado pelo Claude precisa estar 100% correto ([CLAUDE.md](../CLAUDE.md)).
 - **Formatura:** quando a conversa com a IA atingir o nível excelente (meta C1–C2), o app sugere passar a conversar com nativos, fora do projeto.
 - Nada entra nos drills sem o status "revisado".
-- **O repositório é a fonte da verdade do material** (decisão do usuário, 2026-10-27): itens, regras, fichas de contrações e listas. Eles são criados e alterados no repositório, em par, com as etapas de qualidade e um commit. Um comando gera o **pacote de conteúdo** (os arquivos que o app e o `Judge` usam, com um manifesto de versão e checksums); o app o importa para o SQLite, e o `Judge` lê o mesmo pacote. O app não edita material.
+- **O repositório é a fonte da verdade do material** (decisão do usuário, 2026-10-27): itens, regras, fichas de contrações e listas. Eles são criados e alterados no repositório, em par, com as etapas de qualidade e um commit. Um comando gera o **pacote de conteúdo** (os arquivos que o app e o `Judge` usam, com um manifesto de versão e checksums); o app o carrega no SQLite, e o `Judge` lê o mesmo pacote. O app não edita material.
 - **O histórico de aprendizagem fica no banco do app:** tentativas, pontos, repetição espaçada, flags, estatísticas e descartes. É ele que o backup guarda ([07](07-pontos-em-aberto.md), item 37).
 
-**Regras da importação** (decisão do usuário, 2026-10-27):
+**Regras da carga do pacote** (decisão do usuário, 2026-10-27):
 
 | # | Regra | Por quê |
 |---|---|---|
-| 1 | O pacote só leva material `reviewed`. Com qualquer item em `draft`, a importação recusa o pacote inteiro e diz qual é o item. | Falhar alto é mais seguro do que pular em silêncio |
-| 2 | Importar o mesmo pacote duas vezes não muda nada | Dá para importar de novo sem medo |
+| 1 | O pacote só leva material `reviewed`. Com qualquer item em `draft`, a carga recusa o pacote inteiro e diz qual é o item. | Falhar alto é mais seguro do que pular em silêncio |
+| 2 | Carregar o mesmo pacote duas vezes não muda nada | Dá para carregar de novo sem medo |
 | 3 | Um ID nunca é reaproveitado | O histórico de um ID sempre fala do mesmo exercício |
 | 4 | Nenhum item é apagado. O item que sai do pacote fica aposentado: some dos drills, mas as tentativas antigas continuam apontando para ele. | O histórico não perde nada |
 | 5 | Mudança de forma (formas aceitas, moldes, listas, exemplos, pontuação da pista): mesmo ID, versão nova, e o histórico e a repetição espaçada continuam. Mudança no sentido da pista ou no tipo: ID novo, e o antigo é aposentado. Quem decide se é forma ou sentido é o par, ao alterar o material. | O histórico antigo não descreve um exercício diferente |
-| 6 | O manifesto traz a versão do conteúdo, com data e sequência (`2026.10.27-1`), e o commit do git. Cada importação registra a versão. | É a versão que cada tentativa grava |
-| 7 | O app confere os checksums do manifesto antes de importar | Pacote corrompido ou editado à mão é recusado |
+| 6 | O manifesto traz a versão do conteúdo, com data e sequência (`2026.10.27-1`), e o commit do git. Cada carga registra a versão. | É a versão que cada tentativa grava |
+| 7 | O app confere os checksums do manifesto antes de carregar | Pacote corrompido ou editado à mão é recusado |
 | 8 | O `Judge` informa em cada resposta a versão que carregou. Se ela for diferente da do app, o app não julga e avisa. | Nunca se julga com as listas de outra versão |
-| 9 | O áudio modelo só é gerado para texto novo ou alterado, pela combinação de texto e voz | Não refaz todo o áudio a cada importação |
-- Importar novos dados precisa ser fácil. O formato está em [07](07-pontos-em-aberto.md).
+| 9 | O áudio modelo só é gerado para texto novo ou alterado, pela combinação de texto e voz | Não refaz todo o áudio a cada carga |
+- Os formatos dos arquivos do material ficam no `data/README.md`, escrito na reorganização das pastas ([08](08-construcao-do-app.md#estrutura-do-repositório)).
 - Cada item guarda sua fonte e sua licença.
 
 ## Dados
 
-- Backup automático, tudo numa pasta só, fácil de levar para outra máquina e com exportação em formato aberto. Os arquivos gerados servem para reimportar e ficam num dispositivo local, nunca na nuvem.
+- Backup automático, tudo numa pasta só, fácil de levar para outra máquina, em formato aberto. O backup e a restauração precisam ser fáceis e entram no MVP ([07](07-pontos-em-aberto.md), item 2). Os arquivos gerados servem para a restauração e ficam num dispositivo local, nunca na nuvem.
 - O áudio fica só no servidor local, com retenção configurável. O padrão é guardar tudo, menos a gravação descartada antes do envio, que é apagada na hora.
 
 ## Dispositivos
@@ -394,6 +396,6 @@ O navegador é o Google Chrome atual, no PC e no celular (decisão do usuário, 
 |---|---|---|
 | PC (Morefine S500+, com headset) | Prática principal | MVP |
 | Poco X7 Pro | Prática fragmentada e gravador | MVP |
-| Gravador digital | Gravações importadas depois, pela pasta de entrada | Fase 3 |
+| Gravador digital | Gravações recebidas depois, pela pasta de entrada | Fase 3 |
 
 O microfone só funciona em página com HTTPS, então o PC e o Poco precisam da CA do HTTPS local instalada ([05](05-arquitetura.md#componentes)).

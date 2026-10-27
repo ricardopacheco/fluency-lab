@@ -1,6 +1,6 @@
 # 06 — Fontes de conteúdo
 
-O uso é pessoal e local, nunca redistribuído. Mesmo assim, cada item importado guarda a fonte e a licença. A pesquisa é de outubro de 2026.
+O uso é pessoal e local, nunca redistribuído. Mesmo assim, cada item do material guarda a fonte e a licença. A pesquisa é de outubro de 2026.
 
 **Modos:**
 - **T:** transformação

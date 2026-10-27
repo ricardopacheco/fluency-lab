@@ -5,7 +5,6 @@
 - Desenvolvedor experiente, nativo em pt-BR.
 - Inglês entre B1 e B2 em testes anteriores. Está voltando a praticar agora.
 - Pontos fortes: vocabulário e leitura, depois de anos de livros e séries legendadas em inglês.
-- Já faz o curso do Mairo Vergara, hoje no módulo 02 (fundamentos). A rotina é: aula sobre um texto → frases no Anki → áudio nativo e playlist. Leva de 1h a 1h30 por dia.
 
 ## Objetivos
 
@@ -38,7 +37,7 @@
 ## Restrições
 
 - Até **3h por dia**, todos os dias, inclusive fins de semana, em blocos fragmentados de 15 a 30 min.
-- O Mairo fica **dentro** das 3h. É uma suposição, listada em [07](07-pontos-em-aberto.md). Com isso sobram uns ~1h30 para o plano novo.
+- **Praticar o máximo possível, de forma intensa.** Como o dia a dia nem sempre deixa, a meta é de até 3h por dia. O tempo praticado no dia é uma métrica fundamental: se você entrar várias vezes no dia, os tempos se somam (decisão do usuário, 2026-10-27; [07](07-pontos-em-aberto.md), item 3).
 - O tempo de desenvolvimento do app **não conta** nas 3h.
 - Sotaque-alvo **americano**, com o britânico também quando houver.
 - **Escopo:** treino exaustivo com IA local. Conversas ao vivo com pessoas acontecem fora do projeto, por outros apps gratuitos.
@@ -50,4 +49,4 @@
 | Dell 7567 (Arch/Omarchy, 32 GB, GTX 1050 Ti 4 GB) | Servidor de IA do app |
 | Morefine S500+ com headset | Prática principal, no Google Chrome |
 | Poco X7 Pro | Prática fragmentada, no Google Chrome, e gravador do dia a dia |
-| Gravador digital | Monólogos offline, importados depois |
+| Gravador digital | Monólogos offline, recebidos depois pela pasta de entrada |

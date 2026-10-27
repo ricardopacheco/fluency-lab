@@ -4,7 +4,7 @@
 
 O que a pesquisa sustenta:
 
-- **As quatro vertentes de Paul Nation:** um curso equilibrado divide o tempo entre ouvir e ler com foco no sentido, falar e escrever com foco no sentido, estudar a língua e treinar fluência. O Mairo já cobre boa parte da entrada (input) e do estudo da língua. O plano novo foca em **produção e fluência**.
+- **As quatro vertentes de Paul Nation:** um curso equilibrado divide o tempo entre ouvir e ler com foco no sentido, falar e escrever com foco no sentido, estudar a língua e treinar fluência. O plano foca em **produção e fluência**; a entrada vem da escuta (shadowing, ditado e escuta solta).
 - **Automatização (DeKeyser):** a habilidade é específica, ou seja, falar treina falar. Os drills precisam ser falados, em tempo real, e a pista deve **obrigar a escolher a forma**: *yesterday* pede um tempo verbal, *since 2020* pede outro.
 - **Correção:** nos drills, na hora (dica → nova tentativa → resposta com regra curta → repetir). Na conversa, relatório no fim.
 - **Repetição espaçada guiada pela pontuação (modelo do usuário):**
@@ -35,15 +35,16 @@ O que a pesquisa sustenta:
 
   O Claude só lê texto. Por isso a nota dele vem junto com as métricas locais de velocidade, pausas e pronúncia, nunca sozinha.
 
-## Orçamento diário (3h)
+## Orçamento diário (até 3h)
+
+A ideia é praticar o máximo possível; como o dia a dia nem sempre deixa, a meta é de até 3h por dia, e o tempo praticado no dia é uma métrica fundamental ([01](01-perfil-e-objetivos.md#restrições)).
 
 | Bloco | Tempo | O quê |
 |---|---|---|
-| Mairo Vergara | ~1h30 | Aula, Anki e playlist, como hoje |
-| Plano novo | ~1h30 | Os blocos de 15 min abaixo, em ordem de prioridade |
+| Prática | até 3h | Os blocos abaixo, em ordem de prioridade |
 | Bônus (fora das 3h) | livre | Escuta durante as tarefas de casa |
 
-### Blocos do plano novo (~90 min, podem ser fragmentados)
+### Blocos (~90 min, podem ser fragmentados)
 
 | Prioridade | Bloco | Min | Detalhe |
 |---|---|---|---|
