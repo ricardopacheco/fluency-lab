@@ -1,0 +1,50 @@
+{
+  "version": "0.2",
+  "error_types": {
+    "verb_tense": "Wrong tense for the meaning (e.g. 'I work here since 2020', 'Yesterday I go').",
+    "verb_form": "Wrong verb form after an auxiliary or modal, or wrong morphology (e.g. 'didn't went', 'can speaks', 'must to', 'I am agree', 'losed').",
+    "agreement": "Subject-verb agreement (e.g. 'He work', 'She don't', 'People is').",
+    "auxiliary": "Missing or wrong auxiliary (do/does/did/be/have) in questions, negatives or continuous forms (e.g. 'Where you work?', 'I going to').",
+    "verb_pattern": "Wrong complement pattern: -ing vs to-infinitive, object + infinitive, indirect object order (e.g. 'I want that you go', 'enjoy to work', 'explained me the problem').",
+    "subject": "Missing subject, usually 'it' (e.g. 'Is raining').",
+    "there_be": "'have' used for existence instead of 'there is/are' (e.g. 'Have many people here').",
+    "be_have": "be/have confusion from Portuguese 'ter' and 'estar com': age, hunger, cold, pain (e.g. 'I have 30 years', 'I'm with a headache').",
+    "preposition": "Wrong, missing or extra preposition (e.g. 'depends of', 'in Monday', 'go to home').",
+    "article": "Wrong, missing or extra article (e.g. 'I'm developer', 'The life is short').",
+    "noun_number": "Plural or countability error (e.g. 'informations', 'advices', 'childrens').",
+    "pronoun": "Wrong pronoun or possessive, especially his/her (e.g. 'Maria and his husband').",
+    "word_order": "Wrong word order, including indirect questions and adverb or adjective position (e.g. 'Do you know where is it?').",
+    "comparison": "Wrong comparative or superlative (e.g. 'more easy', 'more better').",
+    "false_friend": "Portuguese-like word with a different meaning in English (e.g. 'actually' for 'atualmente').",
+    "word_choice": "Wrong word or collocation (e.g. 'make a question', 'say me', 'I'm boring' for 'bored').",
+    "negation": "Wrong negative structure (e.g. 'I no like', 'don't know nothing').",
+    "structure": "Sentence structure copied from Portuguese that needs rephrasing (e.g. 'It's five years that I work here')."
+  },
+  "themes": {
+    "present": "Present simple and continuous, third-person -s, do/does",
+    "past": "Past simple, irregular verbs, did",
+    "present_perfect": "Present perfect vs past simple, since/for",
+    "future": "will, going to, present for future, time and if clauses",
+    "prepositions": "Prepositions of time and place, dependent prepositions",
+    "verb_patterns": "-ing vs to-infinitive, object + infinitive",
+    "modals": "can, must, should, have to, polite requests",
+    "connectors": "because, so, although, despite, while",
+    "calques": "Portuguese structures: missing subject, 'have' for existence, age and feelings",
+    "articles": "a/an/the and zero article",
+    "nouns": "Plural and uncountable nouns",
+    "pronouns": "his/her/their",
+    "word_order": "Indirect questions, adverbs, adjectives",
+    "comparison": "Comparatives",
+    "false_friends": "False cognates (Portuguese meaning in mind)",
+    "word_choice": "Collocations and word choice",
+    "negation": "Negatives and agreement with negatives",
+    "natural_speech": "Correct informal speech that models tend to over-correct",
+    "advanced_structures": "Conditionals, wish, passive, used to",
+    "questions": "Asking questions: inversion, do-support, subject vs object questions, indirect and tag questions"
+  },
+  "tags": {
+    "question": "The sentence is a question; used to track question-asking across themes"
+  },
+  "levels": ["core", "advanced"],
+  "varieties": ["both", "us", "uk"]
+}

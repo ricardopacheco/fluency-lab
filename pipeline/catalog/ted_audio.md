@@ -1,0 +1,2852 @@
+# TED Talks (áudio)
+
+Licença: CC BY-NC-ND 4.0. Marque `[x]` no que quer baixar e rode `python3 pipeline/catalog.py fetch`.
+
+Total: 2846 · marcados: 100 (1.8 GB) · já baixados: 100
+
+- [ ] `20261025-b175dcd0` 2026-10-25 · Sunday Pick: Unlocking Your Power at Work: Kara Swisher on how to get what you want | from Fixable · 34 MB · sem transcrição
+- [x] `20261024-3cc77c30` 2026-10-24 · The pursuit of happiness requires free time | Danielle Roberts · 31 MB · com transcrição ✅
+- [x] `20261023-9a86e0d6` 2026-10-23 · Can you spot the lies in your news feed? | Laura Smythe · 14 MB · com transcrição ✅
+- [x] `20261022-bb829ca8` 2026-10-22 · I can't speak. Here's how I get people to listen | Jessica Irwin · 9 MB · com transcrição ✅
+- [x] `20261021-0bf5992d` 2026-10-21 · How would you design your dream city? | James Rojas · 14 MB · com transcrição ✅
+- [x] `20261020-cc2ad59e` 2026-10-20 · Why the best learners talk to themselves | Tania Lombrozo · 18 MB · com transcrição ✅
+- [x] `20261019-3b9eee16` 2026-10-19 · What if you could read the DNA of your future child? | Noor Siddiqui · 15 MB · com transcrição ✅
+- [ ] `20261018-1070c880` 2026-10-18 · Sunday Pick: How to reclaim your narrative (w/ Monica Lewinsky) | from How to Be a Better Human · 52 MB · sem transcrição · falhou: HTTP Error 404: Not Found
+- [x] `20261017-6c1cc146` 2026-10-17 · Inside Venezuela's uncertain path to freedom | Leopoldo López · 43 MB · com transcrição ✅
+- [x] `20261016-aa9ad3b2` 2026-10-16 · Is your body language working against you? | Cara Hale Alter · 18 MB · com transcrição ✅
+- [x] `20261015-dd0e3804` 2026-10-15 · How to stop homelessness before it starts | Jen Loving · 11 MB · com transcrição ✅
+- [x] `20261014-b8360038` 2026-10-14 · AI brain fry is real. Here’s what leaders can do | Julie Bedard · 11 MB · com transcrição ✅
+- [x] `20261013-d9332324` 2026-10-13 · Why it's so hard to listen when you disagree | Emily Kasriel · 13 MB · com transcrição ✅
+- [x] `20261012-fc5caccd` 2026-10-12 · How to make parenting less lonely | Stacey McLachlan · 20 MB · com transcrição ✅
+- [ ] `20261011-da578af5` 2026-10-11 · Sunday Pick: Can AI really teach your kids? with Leah Belsky | from WorkLife with Molly Graham · 49 MB · sem transcrição · falhou: HTTP Error 404: Not Found
+- [x] `20261010-d35a46ac` 2026-10-10 · Why the future is human ... plus AI | Sal Khan and Esther Perel · 23 MB · com transcrição ✅
+- [x] `20261009-d2f2b163` 2026-10-09 · The three words that saved my life | Blake Mycoskie · 18 MB · com transcrição ✅
+- [x] `20261008-c24c4893` 2026-10-08 · How imaginary worlds help kids learn | Anna Rainio · 17 MB · com transcrição ✅
+- [x] `20261007-f39b5dfc` 2026-10-07 · What my politically divided family teaches me | Tami Pyfer · 14 MB · com transcrição ✅
+- [x] `20261006-a44e9048` 2026-10-06 · The wonder of weightlifting | Jaime Seeman (re-release) · 13 MB · com transcrição ✅
+- [x] `20261005-48f8373f` 2026-10-05 · The secret to lasting love | Eli J Finkel · 15 MB · com transcrição ✅
+- [ ] `20261004-4ae7d213` 2026-10-04 · Sunday Pick: All the lonely people | from Corner Piece · 33 MB · sem transcrição · falhou: HTTP Error 404: Not Found
+- [x] `20261003-64e30b91` 2026-10-03 · The joy of foraging your own food | Alexis Nikole Nelson · 49 MB · com transcrição ✅
+- [x] `20261002-6d8149d7` 2026-10-02 · Why we should design cities like Disney | Zach DeBoer · 17 MB · com transcrição ✅
+- [x] `20261001-d22408f1` 2026-10-01 · Are your dealbreakers sabotaging your love life? | Amy Chan · 17 MB · com transcrição ✅
+- [x] `20260930-792e1304` 2026-09-30 · AI and the end of loneliness | Paul Bloom · 71 MB · com transcrição ✅
+- [x] `20260929-f66fbdef` 2026-09-29 · How to break down barriers and not accept limits | Candace Parker · 13 MB · com transcrição ✅
+- [x] `20260928-4ee09fb7` 2026-09-28 · Why I’m building libraries inside prisons | Reginald Dwayne Betts · 14 MB · com transcrição ✅
+- [x] `20260927-fb6bd419` 2026-09-27 · How to break through fear and become a leader | Valerie Montgomery Rice · 17 MB · com transcrição ✅
+- [x] `20260926-3ec6f164` 2026-09-26 · How to escape your obsession with productivity | Rebecca McMackin and Catherine Price · 29 MB · com transcrição ✅
+- [x] `20260925-6809fd7a` 2026-09-25 · I thought I was lazy. Turns out I had a sleep disorder | Lindsay Scola · 11 MB · com transcrição ✅
+- [x] `20260924-53e67d2d` 2026-09-24 · Inside the "play labs" helping refugee kids heal | Erum Mariam · 14 MB · com transcrição ✅
+- [x] `20260923-faee38ac` 2026-09-23 · Why we blew up four dams — and saved a river | Amy Bowers Cordalis · 36 MB · com transcrição ✅
+- [x] `20260922-9086c6eb` 2026-09-22 · What makes a good game? | Eric Zimmerman · 14 MB · com transcrição ✅
+- [x] `20260921-769fce66` 2026-09-21 · How to clean up the world's dirtiest industry | Joojin Kim · 13 MB · com transcrição ✅
+- [x] `20260920-d040a3c3` 2026-09-20 · The secret to mastering life's biggest transitions | Bruce Feiler · 21 MB · com transcrição ✅
+- [x] `20260919-feb3efc8` 2026-09-19 · How tech will (and won't) replace your doctor | Zack Abbott and Dhruv Khullar · 28 MB · com transcrição ✅
+- [x] `20260918-30b27dcf` 2026-09-18 · How to make AI companies pay your energy bill | Ari Matusiak · 15 MB · com transcrição ✅
+- [x] `20260917-de245421` 2026-09-17 · How to use tech to outsmart dictators | Leopoldo López · 21 MB · com transcrição ✅
+- [x] `20260916-f1dea27c` 2026-09-16 · Campaigns spend millions to influence voters. This works better | Katie Paris · 13 MB · com transcrição ✅
+- [x] `20260915-3a4b09a8` 2026-09-15 · The wiggly wonder of music | Jacob Collier · 12 MB · com transcrição ✅
+- [x] `20260914-92e223a7` 2026-09-14 · How AI unleashed (not replaced) my creativity | Kelly A. Boesch · 9 MB · com transcrição ✅
+- [x] `20260913-3ecc53cd` 2026-09-13 · How to turn setbacks into success | Amy Shoenthal · 19 MB · com transcrição ✅
+- [x] `20260912-3a8437c9` 2026-09-12 · Why is it so hard for men to open up? A journalist and an entrepreneur answer | Joshua Johnson and Blake Mycoskie · 29 MB · com transcrição ✅
+- [x] `20260911-dcd485d4` 2026-09-11 · The gravity-defying future of manufacturing | Schendy Kernizan · 26 MB · com transcrição ✅
+- [x] `20260910-77a4ea27` 2026-09-10 · News tells you what happened. Drawing shows you how it felt | George Butler · 11 MB · com transcrição ✅
+- [x] `20260909-302beaa6` 2026-09-09 · How bullying spreads — and how social bravery stops it | Amy Cuddy · 17 MB · com transcrição ✅
+- [x] `20260908-d7118934` 2026-09-08 · How the wealth gap is reshaping politics | Xochitl Gonzalez · 13 MB · com transcrição ✅
+- [x] `20260907-1dc5f887` 2026-09-07 · Every kid needs a champion | Rita Pierson · 9 MB · com transcrição ✅
+- [x] `20260907-af0fc6c2` 2026-09-07 · How to make learning as addictive as social media | Luis von Ahn · 14 MB · com transcrição ✅
+- [x] `20260907-42abbd0c` 2026-09-07 · 4 steps to unlock your kid’s math potential | Shalinee Sharma · 13 MB · com transcrição ✅
+- [x] `20260907-70bdbe36` 2026-09-07 · How video games can level up the way you learn | Kris Alexander · 14 MB · com transcrição ✅
+- [x] `20260907-960ca4e5` 2026-09-07 · How schools can nurture every student's genius | Trish Millines Dziko · 17 MB · com transcrição ✅
+- [x] `20260906-fe4e9a83` 2026-09-06 · Grit: The power of passion and perseverance | Angela Lee Duckworth · 10 MB · com transcrição ✅
+- [x] `20260905-8ad813bd` 2026-09-05 · What's the biggest barrier to thriving? A philosopher and a space architect answer | Ariel Ekblaw and Meghan Sullivan · 15 MB · com transcrição ✅
+- [x] `20260904-4ae43236` 2026-09-04 · Meet the youngest-ever mayor in Japan's history | Ryosuke Takashima · 33 MB · com transcrição ✅
+- [x] `20260903-fb3c62ec` 2026-09-03 · The missing half of music history | Gabriella Di Laccio · 10 MB · com transcrição ✅
+- [x] `20260902-112d04ec` 2026-09-02 · How to tap into your awareness -- and why meditation is easier than you think | Yongey Mingyur Rinpoche · 12 MB · com transcrição ✅
+- [x] `20260901-91acd99a` 2026-09-01 · The 60 seconds that make or break a conversation | Chris Fenning · 13 MB · com transcrição ✅
+- [x] `20260831-d002d80f` 2026-08-31 · This is what the birth of the universe sounded like | Mark Whittle · 15 MB · com transcrição ✅
+- [ ] `20260830-bca29d71` 2026-08-30 · Sunday Pick: How to quit (and why it matters) with Anthony Klotz | from Fixable · 45 MB · sem transcrição · falhou: HTTP Error 404: Not Found
+- [x] `20260829-256cdf04` 2026-08-29 · The art of the novel | Ann Patchett · 53 MB · com transcrição ✅
+- [ ] `20260828-4d162efe` 2026-08-28 · Who controls your city's money? | Trinity Tran · 37 MB · sem transcrição · falhou: HTTP Error 404: Not Found
+- [x] `20260827-a76abbe7` 2026-08-27 · The shape-shifting sounds of the accordion | Maria Telesheva · 13 MB · com transcrição ✅
+- [x] `20260826-2670f4cf` 2026-08-26 · Dolly Parton is burning up, not burning out | from WorkLife with Adam Grant · 27 MB · com transcrição ✅
+- [x] `20260825-df1e97d8` 2026-08-25 · How 180 strangers built a library together | Rebecca Toh · 13 MB · com transcrição ✅
+- [x] `20260824-f67a16ac` 2026-08-24 · How to fix Africa's learning crisis | Rapelang Rabana · 34 MB · com transcrição ✅
+- [ ] `20260823-cec49b89` 2026-08-23 · Sunday Pick: How to mentally reset when you’re stressed out (w/ Dr Jenny Taitz) | How to Be a Better Human · 39 MB · sem transcrição · falhou: HTTP Error 404: Not Found
+- [x] `20260822-296fa8a1` 2026-08-22 · How to make learning impossibly fun | Mark Rober · 42 MB · com transcrição ✅
+- [x] `20260821-0260bca4` 2026-08-21 · Is AI turning us all into the same person? | Sandra Matz · 16 MB · com transcrição ✅
+- [x] `20260820-2453e0e2` 2026-08-20 · Why you need the growth mindset of a weed | Stephen Nobles · 18 MB · com transcrição ✅
+- [x] `20260819-cdbb37a0` 2026-08-19 · How I’m helping thousands rebuild their lives after prison | Susan Burton · 14 MB · com transcrição ✅
+- [x] `20260818-71aed220` 2026-08-18 · How AI is breaking the internet (and what to do about it) | Matthew Prince · 15 MB · com transcrição ✅
+- [x] `20260817-940b5707` 2026-08-17 · We’ve solved many medical mysteries. Where are the cures? | Saloni Dattani · 13 MB · com transcrição ✅
+- [ ] `20260816-6ab5c3cc` 2026-08-16 · Lessons: What to do when you get “layered” at work | WorkLife with Molly Graham · 26 MB · sem transcrição · falhou: HTTP Error 404: Not Found
+- [x] `20260815-b2738527` 2026-08-15 · 3 steps to turn everyday get-togethers into transformative gatherings | Priya Parker · 12 MB · com transcrição ✅
+- [x] `20260815-bf3364ab` 2026-08-15 · A guerrilla gardener in South Central LA | Ron Finley · 13 MB · com transcrição ✅
+- [x] `20260815-a6aac774` 2026-08-15 · 3 ways community creates a healthy life | Olivia Affuso · 11 MB · com transcrição ✅
+- [x] `20260815-fc29ef0d` 2026-08-15 · 3 skills every middle school boy needs | Jerome Hunter · 11 MB · com transcrição ✅
+- [x] `20260815-8272720a` 2026-08-15 · The power of gaming together in a lonely world | Laura Miele · 11 MB · com transcrição ✅
+- [x] `20260814-c2277b76` 2026-08-14 · The creative genius of sneaker design | Salehe Bembury · 17 MB · com transcrição ✅
+- [x] `20260813-5264c05f` 2026-08-13 · "Bridge Over Troubled Water" — like you've never heard it before | MAS Vocal · 10 MB · com transcrição ✅
+- [ ] `20260812-ac363a99` 2026-08-12 · The hidden power of sad songs and rainy days | Susan Cain and Min Kym · 18 MB · sem transcrição · falhou: HTTP Error 404: Not Found
+- [x] `20260811-27f1289e` 2026-08-11 · How satellites and AI can protect the planet | Robbie Schingler · 16 MB · com transcrição ✅
+- [x] `20260810-2ac0ee24` 2026-08-10 · How citizens (not politicians) are building the future | Jon Alexander · 12 MB · com transcrição ✅
+- [ ] `20260809-cc221a09` 2026-08-09 · Sunday Pick: How to solve your problems through drawing (w/ Liana Finck) | How to Be a Better Human · 35 MB · sem transcrição · falhou: HTTP Error 404: Not Found
+- [x] `20260808-9bdcbaaa` 2026-08-08 · Our last, best chance to cool the Earth | Bill McKibben · 33 MB · com transcrição ✅
+- [x] `20260807-33cc186a` 2026-08-07 · The infodemic — and the scientists fighting against it | Jessica Malaty Rivera · 21 MB · com transcrição ✅
+- [x] `20260806-61f4d65a` 2026-08-06 · How gratitude rewires your brain | Christina Costa · 13 MB · com transcrição ✅
+- [x] `20260805-9ee24b80` 2026-08-05 · How I turn joy into art | Yinka Ilori · 11 MB · com transcrição ✅
+- [x] `20260804-f5f1d682` 2026-08-04 · The four steps to hearing hard feedback gracefully | Chris Wheatley · 14 MB · com transcrição ✅
+- [x] `20260803-9e47aa0b` 2026-08-03 · Idiots are everywhere. Here's how to cope | Joshua Johnson · 9 MB · com transcrição ✅
+- [ ] `20260802-f9d9a104` 2026-08-02 · Sunday Pick: How to Survive a Losing Team | Good Sport · 29 MB · sem transcrição · falhou: HTTP Error 404: Not Found
+- [x] `20260801-5136e4f3` 2026-08-01 · Two wars, no clear exit plan. Now what? | Ian Bremmer · 38 MB · com transcrição ✅
+- [x] `20260731-937127d8` 2026-07-31 · Why economic inequality is the biggest threat to democracy | Sally Kohn · 19 MB · com transcrição ✅
+- [x] `20260730-7575f631` 2026-07-30 · How doodling unlocks your imagination | Joe Whale · 8 MB · com transcrição ✅
+- [x] `20260729-8625082e` 2026-07-29 · The gift and power of emotional courage | Susan David (re-release) · 19 MB · com transcrição ✅
+- [x] `20260728-2e47e570` 2026-07-28 · What music is for | Wallis Bird · 36 MB · com transcrição ✅
+- [x] `20260727-78b128d8` 2026-07-27 · What's your leadership language? | Rosita Najmi (re-release) · 11 MB · com transcrição ✅
+- [ ] `20260726-32942c28` 2026-07-26 · Sunday Pick: The Office’s Rainn Wilson on meaning and happiness | ReThinking with Adam Grant · 46 MB · sem transcrição · falhou: HTTP Error 404: Not Found
+- [x] `20260725-08a8a3c7` 2026-07-25 · A cosmologist's guide to the end of the universe | Katie Mack and Debbie Millman · 22 MB · com transcrição ✅
+- [x] `20260724-89eb4b8f` 2026-07-24 · How to get past the "messy middle" of a big change | Mary Martin · 14 MB · com transcrição ✅
+- [x] `20260723-fad43ac2` 2026-07-23 · A street librarian's quest to bring books to everyone | Storybook Maze (re-release) · 11 MB · com transcrição ✅
+- [x] `20260722-fd97d9ff` 2026-07-22 · How I built a machine that feeds millions | Felix Brooks-church · 17 MB · com transcrição ✅
+- [x] `20260721-a9a0ffe4` 2026-07-21 · Why Big Tech is incompatible with democracy | Bruno Giussani · 21 MB · com transcrição ✅
+- [x] `20260720-e5416863` 2026-07-20 · Why AI is an even bigger deal than you think | Reed Hastings · 18 MB · com transcrição ✅
+- [ ] `20260719-3987a713` 2026-07-19 · Sunday Pick: Why you should try improv comedy (w/ Rick Andrews) | How to Be a Better Human · 39 MB · sem transcrição
+- [x] `20260718-6923d588` 2026-07-18 · The Mystery of Sea Creatures (1/5): A coral reef love story | Ayana Elizabeth Johnson · 9 MB · com transcrição ✅
+- [x] `20260718-71b132d9` 2026-07-18 · The Mystery of Sea Creatures (2/5): A giant Jurassic sea dragon, unearthed | Dean R. Lomax · 15 MB · com transcrição ✅
+- [x] `20260718-fdef0a7e` 2026-07-18 · The Mystery of Sea Creatures (3/5): Could an orca give a TED Talk? | Karen Bakker · 15 MB · com transcrição ✅
+- [x] `20260718-8d18fabc` 2026-07-18 · The Mystery of Sea Creatures (4/5): Are we interrupting the kinky sex lives of fish? | Marah J. Hardt · 14 MB · com transcrição ✅
+- [ ] `20260718-c6c146fa` 2026-07-18 · The Mystery of Sea Creatures (5/5): The fantastically weird world of photosynthetic sea slugs | Michael Middlebrooks · 12 MB · sem transcrição
+- [x] `20260717-7457320b` 2026-07-17 · The power of imagination — onstage and off | Suki Hillier · 12 MB · com transcrição ✅
+- [x] `20260716-6eea807c` 2026-07-16 · Can a camera on every corner make us safer? | Garrett Langley · 17 MB · com transcrição ✅
+- [ ] `20260715-85560c4b` 2026-07-15 · Why AI will never replace a great teacher | Matt Wu · 15 MB · com transcrição
+- [ ] `20260714-f4eafd58` 2026-07-14 · How AI is discovering athletes that human scouts miss | Richard Felton-Thomas (re-release) · 13 MB · com transcrição
+- [ ] `20260713-481d42de` 2026-07-13 · How surveillance tech erodes your privacy | Jen Golbeck · 13 MB · com transcrição
+- [ ] `20260712-ac34d100` 2026-07-12 · Sunday Pick: Finding Purpose: Why you should stop chasing your “dream job” (w/ Emily the Recruiter) | Fixable · 44 MB · sem transcrição
+- [ ] `20260711-550fb7c2` 2026-07-11 · Why depression isn't what you think | Lisa Monteggia · 15 MB · com transcrição
+- [ ] `20260710-a8ea7f09` 2026-07-10 · The deadly threat affecting millions — and how to prevent it | Drew McCartor · 16 MB · com transcrição
+- [ ] `20260709-4e350bc8` 2026-07-09 · Why winning doesn't always equal success | Valorie Kondos Field (re-release) · 17 MB · com transcrição
+- [ ] `20260708-65c2b393` 2026-07-08 · Confessions of an accidental killer | Gregg Ward · 13 MB · com transcrição
+- [ ] `20260707-643e958f` 2026-07-07 · Does working hard really make you a good person? | Azim Shariff (re-release) · 14 MB · com transcrição
+- [ ] `20260706-eaf7545f` 2026-07-06 · The kind of AI we actually need | Van Jones · 18 MB · com transcrição
+- [ ] `20260705-786f3e49` 2026-07-05 · Why you fear the unknown — and what it can teach you | Maya Shankar, Simone Stolzoff · 50 MB · com transcrição
+- [ ] `20260704-bb3777cd` 2026-07-04 · Why democracy requires renewal | Michael Dimock · 16 MB · com transcrição
+- [ ] `20260703-f177f4f1` 2026-07-03 · The path to mathematical superintelligence | Tudor Achim · 15 MB · com transcrição
+- [ ] `20260702-e20ccbc0` 2026-07-02 · An immersive record of what the LA fires left behind | Nonny de la Peña · 12 MB · com transcrição
+- [ ] `20260701-de9ebc58` 2026-07-01 · Why countries should measure dreams and ambitions (just like GDP) | Lance Katigbak · 11 MB · com transcrição
+- [ ] `20260630-cf18b4d0` 2026-06-30 · How play boosts your creativity and resilience | Katina Bajaj · 14 MB · com transcrição
+- [ ] `20260629-b6736639` 2026-06-29 · You know this song (but the orchestra doesn't) | Jacob Collier and VSO School of Music Orchestra · 16 MB · com transcrição
+- [ ] `20260628-05d3e309` 2026-06-28 · The unexpected wonders of my son's short life | James G. Robinson | Your Body on Tech · 48 MB · sem transcrição
+- [ ] `20260627-a8361964` 2026-06-27 · The case for making art in a crisis | Yiyun Kang | Your Body on Tech · 41 MB · sem transcrição
+- [ ] `20260626-345cbfff` 2026-06-26 · Can Ozempic end addiction? | Dhruv Khullar | Your Body on Tech · 44 MB · sem transcrição
+- [ ] `20260625-e924603c` 2026-06-25 · Why I’m obsessed with health wearables (and you should be too) | Michael Snyder | Your Body on Tech · 47 MB · sem transcrição
+- [ ] `20260624-d9ce1f85` 2026-06-24 · Your vaccine questions deserve real answers | Kizzmekia Corbett | Your Body on Tech · 46 MB · sem transcrição
+- [ ] `20260623-2603c81b` 2026-06-23 · What we're getting wrong about teens and tech | Candice Odgers | Your Body on Tech · 52 MB · sem transcrição
+- [ ] `20260622-20210be3` 2026-06-22 · What sitting all day does to your brain and body | Keith Diaz | Your Body on Tech · 45 MB · sem transcrição
+- [ ] `20260621-32e54c3b` 2026-06-21 · Why living online is leaving us exhausted — and what actually helps (with Manoush Zomorodi and Elise Hu) · 40 MB · sem transcrição
+- [ ] `20260620-4ea40119` 2026-06-20 · Why overtourism could ruin your next vacation | Suresh Subudhi · 13 MB · com transcrição
+- [ ] `20260619-b49cf1e9` 2026-06-19 · The mission to safeguard Black history in the US | Julieanna L. Richardson (re-release) · 17 MB · com transcrição
+- [ ] `20260618-14be53aa` 2026-06-18 · How to raise kids who question AI | Randi Williams · 18 MB · com transcrição
+- [ ] `20260617-e89b7936` 2026-06-17 · Save it to your desktop! | Alan Resnick · 12 MB · com transcrição
+- [ ] `20260616-58b12a91` 2026-06-16 · How to feng shui your fridge — and other happy climate hacks | Jiaying Zhao (re-release) · 14 MB · sem transcrição
+- [ ] `20260615-578b87f2` 2026-06-15 · Reddit's model for a better internet | Steve Huffman · 16 MB · com transcrição
+- [ ] `20260614-1719e556` 2026-06-14 · Sunday Pick: The Data Center Next Door with Dr. Jacoby Wilson | from TED Tech · 28 MB · sem transcrição
+- [ ] `20260613-a86743ba` 2026-06-13 · The human cell is wildly complex. Can AI decode it? | Silvana Konermann · 19 MB · com transcrição
+- [ ] `20260612-3dfcc16c` 2026-06-12 · Talks on Love Playlist (1/5): Your relationship expectations could be holding you back | Stephanie R. Yates-Anyabwile · 10 MB · com transcrição
+- [ ] `20260612-f5149b59` 2026-06-12 · Talks on Love Playlist (2/5): Even healthy couples fight — the difference is how | Julie and John Gottman · 19 MB · com transcrição
+- [ ] `20260612-40145496` 2026-06-12 · Talks on Love Playlist (3/5): The relationship between sex and imagination | Gina Gutierrez · 11 MB · com transcrição
+- [ ] `20260612-935e339d` 2026-06-12 · Talks on Love Playlist (4/5): A queer vision of love and marriage | Tiq Milan and Kim Katrin · 19 MB · com transcrição
+- [ ] `20260612-3f06e105` 2026-06-12 · Talks on Love Playlist (5/5): Why friendship can be just as meaningful as romantic love | Rhaina Cohen · 10 MB · com transcrição
+- [ ] `20260611-37c18269` 2026-06-11 · Origami, the ancient art form solving modern problems | Miles Wu · 10 MB · com transcrição
+- [ ] `20260610-ffdfe7ff` 2026-06-10 · How Community Notes reduce viral misinformation | Keith Coleman, Jay Baxter · 27 MB · com transcrição
+- [ ] `20260609-7f6f7d24` 2026-06-09 · How to build a career you actually love | Bill Gurley · 20 MB · com transcrição
+- [ ] `20260608-dda2fe51` 2026-06-08 · We’re keeping the ocean wild — and you can join us | Sylvia A. Earle · 37 MB · com transcrição
+- [ ] `20260607-ecafbed9` 2026-06-07 · Sunday Pick: In celebration of Pride Month | from Design Matters · 43 MB · sem transcrição
+- [ ] `20260606-fdd83603` 2026-06-06 · Inside Dubai's mission to build the city of the future | His Excellency Khalfan Belhoul, Whitney Pennington Rodgers · 14 MB · com transcrição
+- [ ] `20260605-d3f3e6a7` 2026-06-05 · Your invitation to become a philanthropist | Sara Lomelin (re-release) · 16 MB · com transcrição
+- [ ] `20260604-18792883` 2026-06-04 · Why the best ideas come from play | Maxwell Pearce · 12 MB · com transcrição
+- [ ] `20260603-81c26e9c` 2026-06-03 · Why you should disappoint your parents | Desiree Akhavan (re-release) · 11 MB · com transcrição
+- [ ] `20260602-9e1a2140` 2026-06-02 · The love of my life (and why I need to share it with you) | Ann Patchett · 36 MB · com transcrição
+- [ ] `20260601-50990a91` 2026-06-01 · How to escape the smartphone doom loop | Larz May, Elise Hu · 17 MB · com transcrição
+- [ ] `20260531-4a1f4e64` 2026-05-31 · Sunday Pick: Kristen Bell on delivering honesty with empathy | from ReThinking with Adam Grant · 41 MB · sem transcrição
+- [ ] `20260530-8fa14dde` 2026-05-30 · The counterintuitive secret of leadership | Jessica Kriegel · 14 MB · com transcrição
+- [ ] `20260529-63895907` 2026-05-29 · How screens stole childhood — and how to get it back | Jonathan Haidt · 20 MB · com transcrição
+- [ ] `20260528-3d296e6e` 2026-05-28 · The invisible infrastructure in the sky | Adam Bry · 11 MB · com transcrição
+- [ ] `20260527-71dba143` 2026-05-27 · My $60 million science experiment | Mark Rober · 15 MB · com transcrição
+- [ ] `20260526-e78aacf2` 2026-05-26 · The missing ingredient in every peace deal | Hiba Qasas · 32 MB · com transcrição
+- [ ] `20260525-6594f9ea` 2026-05-25 · How to set the right goals and stay motivated | Ayelet Fishbach (re-release) · 18 MB · com transcrição
+- [ ] `20260524-7731f79f` 2026-05-24 · How to prevent burnout (w/ Master Fixer Guy Winch) | from Fixable · 33 MB · sem transcrição
+- [ ] `20260523-7abaa833` 2026-05-23 · How to be smarter about the news | Ian Bremmer · 51 MB · com transcrição
+- [ ] `20260522-a2bc1ddf` 2026-05-22 · How to stand out in the ocean of AI slop | Mick Mahler · 10 MB · com transcrição
+- [ ] `20260521-a6e400c0` 2026-05-21 · How I set myself free | Keke Palmer · 17 MB · com transcrição
+- [ ] `20260520-d79c5112` 2026-05-20 · The problem with streaming — and the case for physical media | Tom Rizzuto · 10 MB · com transcrição
+- [ ] `20260519-e4e1f437` 2026-05-19 · The simple habit for a happier social life | Nicholas Epley · 16 MB · com transcrição
+- [ ] `20260518-e1249a51` 2026-05-18 · Life lessons from the DJ booth | ELEW · 9 MB · com transcrição
+- [ ] `20260517-16288621` 2026-05-17 · Sunday Pick: What are allergies — and how to get rid of them with Dr. Zachary Rubin | from TED Health · 31 MB · sem transcrição
+- [ ] `20260516-4101cb4e` 2026-05-16 · Why I love my bad days | Alexi Pappas · 31 MB · com transcrição
+- [ ] `20260515-7c1fe4b9` 2026-05-15 · How to give feedback that lands | Dr Renee St Jacques · 14 MB · com transcrição
+- [ ] `20260514-091b0bf6` 2026-05-14 · Why humans should merge with AI | D Scott Phoenix · 14 MB · com transcrição
+- [ ] `20260513-79d061b3` 2026-05-13 · A simple solution to fix workplace miscommunication | Melissa M. Mikus · 12 MB · com transcrição
+- [ ] `20260512-cc487489` 2026-05-12 · The wildlife sanctuary you can visit from anywhere | Maya Higa · 11 MB · com transcrição
+- [ ] `20260511-4609818c` 2026-05-11 · Waymo's case for a driverless future | Tekedra Mawakana, Sal Khan · 20 MB · com transcrição
+- [ ] `20260510-ec47a910` 2026-05-10 · Sunday Pick: How Adam Grant uses data and intuition to make life decisions | from WorkLife with Molly Graham · 43 MB · sem transcrição
+- [ ] `20260509-31c1ba3a` 2026-05-09 · Forget the corporate ladder — winners take risks | Molly Graham (re-release and interview) · 46 MB · com transcrição
+- [ ] `20260508-f1ace3da` 2026-05-08 · All it takes is 10 mindful minutes | Andy Puddicombe (re-release) · 11 MB · com transcrição
+- [ ] `20260507-2d9025f0` 2026-05-07 · What really won the trillion-dollar Supreme Court case | Neal Kumar Katyal · 19 MB · com transcrição
+- [ ] `20260506-00740f89` 2026-05-06 · How moms shape the world | Anna Malaika Tubbs (re-release) · 15 MB · com transcrição
+- [ ] `20260505-f47d209b` 2026-05-05 · Why social health is key to happiness and longevity | Kasley Killam (re-release) · 11 MB · com transcrição
+- [ ] `20260504-9bcc7903` 2026-05-04 · The rising cost of dissent in America | Miles Taylor · 20 MB · com transcrição
+- [ ] `20260503-5e8a69ba` 2026-05-03 · Sunday Pick: Are you feeling emotionally stuck? Here’s How to get past it (w/ Yowei Shaw) | from How to Be a Better Human · 41 MB · sem transcrição
+- [ ] `20260502-c6f59cb1` 2026-05-02 · How to invite creativity into your life | Rose B. Simpson, Debbie Millman · 19 MB · com transcrição
+- [ ] `20260501-834c495f` 2026-05-01 · Why AI isn't going to become conscious | Anil Seth · 17 MB · com transcrição
+- [ ] `20260430-5bb85862` 2026-04-30 · Reimagining traditional architecture for modern needs | Riyad Joucka · 10 MB · com transcrição
+- [ ] `20260429-29f5dae6` 2026-04-29 · The "hot shot rule" to help you become a better leader | Kat Cole (re-release) · 10 MB · com transcrição
+- [ ] `20260428-322f3408` 2026-04-28 · The fleeting euphoria of success | Debbie Millman · 10 MB · com transcrição
+- [ ] `20260427-3a4a372d` 2026-04-27 · How to google your symptoms without freaking out | John Whyte · 15 MB · com transcrição
+- [ ] `20260426-b90d57eb` 2026-04-26 · Sunday Pick: Min Jin Lee | from Design Matters · 69 MB · sem transcrição
+- [ ] `20260425-2b2ef604` 2026-04-25 · What you discover when you really listen | Hrishikesh Hirway (re-release and interview) · 48 MB · com transcrição
+- [ ] `20260424-a3f1132f` 2026-04-24 · What Kosovo can teach the world about freedom | Vjosa Osmani Sadriu · 19 MB · com transcrição
+- [ ] `20260423-450739a1` 2026-04-23 · Beware the power of prediction | Carissa Véliz · 14 MB · com transcrição
+- [ ] `20260422-693d6a57` 2026-04-22 · A cheat sheet for accelerating clean energy | Kimiko Hirata · 12 MB · com transcrição
+- [ ] `20260421-7fa2b20f` 2026-04-21 · To love is to be brave | Kelly Corrigan (re-release) · 13 MB · com transcrição
+- [ ] `20260420-ce80970a` 2026-04-20 · The problem with billionaires — and the debut of True Net Worth | Randall Lane · 11 MB · com transcrição
+- [ ] `20260419-cb94d87a` 2026-04-19 · Sunday Pick: How a special seaweed is lowering methane emissions—one cow burp at a time | from Speed & Scale · 26 MB · sem transcrição
+- [ ] `20260418-68171c66` 2026-04-18 · 3 questions to build resilience — and change the world | Sister True Dedication · 18 MB · com transcrição
+- [ ] `20260417-986f14de` 2026-04-17 · How I created OpenClaw, the breakthrough AI agent | Peter Steinberger · 18 MB · com transcrição
+- [ ] `20260416-71f86cf1` 2026-04-16 · A plan to stop AI from automating our decline | Gina Raimondo · 18 MB · com transcrição
+- [ ] `20260415-0de8d56e` 2026-04-15 · Why do you love your favorite songs? | Scarlet Keys (re-release) · 21 MB · com transcrição
+- [ ] `20260414-c128ea22` 2026-04-14 · What I got wrong about changing the world | Malala Yousafzai · 13 MB · com transcrição
+- [ ] `20260413-dacc41a3` 2026-04-13 · The accidental brilliance of makeshift signs | Kate Canales · 15 MB · com transcrição
+- [ ] `20260412-29c11a7f` 2026-04-12 · Sunday Pick: Sci-fi writer Andy Weir doesn't love writing | from ReThinking with Adam Grant · 41 MB · sem transcrição
+- [ ] `20260411-c9002d40` 2026-04-11 · A whale’s-eye-view of the ocean | Eric Stackpole · 40 MB · com transcrição
+- [ ] `20260410-bde041df` 2026-04-10 · Talks to Motivate You Playlist (1/10): My year of saying yes to everything | Shonda Rhimes · 20 MB · com transcrição
+- [ ] `20260410-766ee727` 2026-04-10 · Talks to Motivate You Playlist (2/10): The three secrets of resilient people | Lucy Hone · 17 MB · com transcrição
+- [ ] `20260410-75959d7c` 2026-04-10 · Talks to Motivate You Playlist (3/10): Is perfectionism just procrastination in disguise? | Jon Youshaei · 8 MB · com transcrição
+- [ ] `20260410-d5709e26` 2026-04-10 · Talks to Motivate You Playlist (4/10): How to do laundry when you're depressed | KC Davis · 15 MB · com transcrição
+- [ ] `20260410-16070245` 2026-04-10 · Talks to Motivate You Playlist (5/10): Let your ambition light you up, not burn you out | Tarveen Forrester · 9 MB · com transcrição
+- [ ] `20260410-e21bfc12` 2026-04-10 · Talks to Motivate You Playlist (6/10): How to speak up — even when you don’t want to | Sarah Crawford-Bohl · 14 MB · com transcrição
+- [ ] `20260410-4c0e190c` 2026-04-10 · Talks to Motivate You Playlist (7/10): Let curiosity lead | Yara Shahidi · 14 MB · com transcrição
+- [ ] `20260410-864306ae` 2026-04-10 · Talks to Motivate You Playlist (8/10): How to discover your authentic self — at any age | Bevy Smith · 17 MB · com transcrição
+- [ ] `20260410-57995dc8` 2026-04-10 · Talks to Motivate You Playlist (9/10): Get comfortable with being uncomfortable | Luvvie Ajayi Jones · 13 MB · com transcrição
+- [ ] `20260410-fe3de4a7` 2026-04-10 · Talks to Motivate You Playlist (10/10): Why you should stop setting goals (yes, really) | Emmanuel Acho · 13 MB · com transcrição
+- [ ] `20260409-3411cddd` 2026-04-09 · The anti-CEO playbook | Hamdi Ulukaya (re-release) · 19 MB · com transcrição
+- [ ] `20260408-1b7d9b40` 2026-04-08 · The single most important parenting strategy | Becky Kennedy (re-release) · 15 MB · com transcrição
+- [ ] `20260407-3e3aa6e8` 2026-04-07 · The art and science of wine tasting | Qian Janice Wang · 15 MB · com transcrição
+- [ ] `20260406-4c779c82` 2026-04-06 · The nurse who can smell Parkinson’s | Joy Milne · 19 MB · com transcrição
+- [ ] `20260405-4f111754` 2026-04-05 · Sunday Pick: What to do when your beliefs are challenged (w/ Tenelle Porter) | from How to Be a Better Human · 35 MB · sem transcrição
+- [ ] `20260404-30d45169` 2026-04-04 · Where joy hides and how to find it | Ingrid Fetell Lee (re-release) · 15 MB · com transcrição
+- [ ] `20260403-79d66260` 2026-04-03 · How I imitate nature's voices | Snow Raven (re-release) · 10 MB · com transcrição
+- [ ] `20260402-96155b6f` 2026-04-02 · I let DaddyGPT parent my kids. Here's what I learned | Stephen Remedios · 13 MB · com transcrição
+- [ ] `20260401-b0d5b22c` 2026-04-01 · 5 practical ways to take control of your life | Jim VandeHei · 13 MB · com transcrição
+- [ ] `20260331-59e9e8b5` 2026-03-31 · Why I must come out | Geena Rocero (re-release) · 11 MB · com transcrição
+- [ ] `20260330-e003c101` 2026-03-30 · Stress resets, the ultimate mental health hack | Jenny Taitz · 13 MB · com transcrição
+- [ ] `20260329-758bc1ee` 2026-03-29 · Sunday Pick: Unsolicited Advice: How to handle layoffs with care | from Fixable · 25 MB · sem transcrição
+- [ ] `20260328-2a5dc360` 2026-03-28 · 3 things I wish I knew when I was broke | Vivian Tu · 37 MB · com transcrição
+- [ ] `20260327-0765c4a2` 2026-03-27 · Why the world is still not built for women | Virginia Santy · 15 MB · com transcrição
+- [ ] `20260326-04ae6a2e` 2026-03-26 · The magical, mesmerizing migration of monarch butterflies | Jaime Rojo (re-release) · 13 MB · com transcrição
+- [ ] `20260325-4d08cc7d` 2026-03-25 · My bank called in the middle of my TED Talk | Mike Albo · 8 MB · com transcrição
+- [ ] `20260324-5e9ef709` 2026-03-24 · 3 ways to create a truly original design | Lope Gutierrez-Ruiz · 8 MB · com transcrição
+- [ ] `20260323-66bb468b` 2026-03-23 · Life on the frontlines of war reporting | Jane Ferguson (re-release) · 15 MB · com transcrição
+- [ ] `20260322-ff70f957` 2026-03-22 · Sunday Pick: 20th Anniversary celebration with renowned poets Eileen Myles, Elizabeth Alexander, Sarah Kay, and Amber Tamblyn | from Design Matters · 55 MB · sem transcrição
+- [ ] `20260321-31390ec4` 2026-03-21 · How to tune your inner voice | Rhonda Ross, Daniel Alexander Jones · 22 MB · com transcrição
+- [ ] `20260320-42830922` 2026-03-20 · Joy will find you — if you let it | David Larbi · 7 MB · com transcrição
+- [ ] `20260319-8394a2a1` 2026-03-19 · The 6 eras of NBA fashion — from restrained to radical | Mitchell S. Jackson · 11 MB · com transcrição
+- [ ] `20260318-b9b4e721` 2026-03-18 · I taught rats to drive. They taught me to enjoy the ride | Kelly Lambert · 16 MB · com transcrição
+- [ ] `20260317-8af4eef2` 2026-03-17 · Is luck random — or can you cultivate it? | Christian Busch · 15 MB · com transcrição
+- [ ] `20260316-a142c7ce` 2026-03-16 · How to make transportation quieter, cleaner and cheaper | Doreen Orishaba · 12 MB · com transcrição
+- [ ] `20260315-1059c657` 2026-03-15 · Sunday Pick: Margaret Atwood on what AI can’t replace | from ReThinking with Adam Grant · 42 MB · sem transcrição
+- [ ] `20260314-d7ca1a83` 2026-03-14 · Why you should keep a list of what makes you laugh | Chris Duffy · 52 MB · com transcrição
+- [ ] `20260313-137d5e42` 2026-03-13 · The sneaky language tricks cults use to influence you | Amanda Montell · 27 MB · com transcrição
+- [ ] `20260312-7fa4ea89` 2026-03-12 · 3 habits to practice curiosity — and escape your phone | Nayeema Raza · 21 MB · com transcrição
+- [ ] `20260311-666cff37` 2026-03-11 · The award for best comedy wildlife photo goes to... | Tom Sullam · 14 MB · com transcrição
+- [ ] `20260310-414dd086` 2026-03-10 · What would your "deathbed self" tell you today? | Lauren Deeley · 8 MB · com transcrição
+- [ ] `20260309-c34babdd` 2026-03-09 · Do you talk to yourself? Here’s how to harness your inner voice | Ethan Kross (re-release) · 14 MB · com transcrição
+- [ ] `20260308-f2cbf72e` 2026-03-08 · Sunday Pick: Interview: Aging, menopause, and rethinking fashion for comfort in midlife with Stacy London | from TED Health · 51 MB · sem transcrição
+- [ ] `20260307-283fe42f` 2026-03-07 · Love, intimacy and connection in the age of AI | Bryony Cole · 44 MB · com transcrição
+- [ ] `20260306-f7d94483` 2026-03-06 · Conservation: a love story | Elsaphan Njora · 11 MB · com transcrição
+- [ ] `20260305-b9d81c21` 2026-03-05 · Fight for justice — even if you don't live to see it | Golriz Lucina (re-release) · 11 MB · com transcrição
+- [ ] `20260304-afec5854` 2026-03-04 · 4 relationship traps that lead to burnout | Eric Quintane · 18 MB · com transcrição
+- [ ] `20260303-80b83d9e` 2026-03-03 · My year living with a robot | Emily Kate Genatowski · 15 MB · com transcrição
+- [ ] `20260302-a75640ce` 2026-03-02 · The attack on Iran — why now? | Ian Bremmer · 45 MB · com transcrição
+- [ ] `20260301-bf1473a5` 2026-03-01 · Sunday Pick: Matt Damon on solving one of the planet’s biggest problems, in partnership with Gary White | from ReThinking with Adam Grant · 29 MB · sem transcrição
+- [ ] `20260228-e7f11779` 2026-02-28 · What to do when you’re told there’s nothing left to try | David Fajgenbaum and Kiah Williams · 29 MB · com transcrição
+- [ ] `20260227-aa7d3a38` 2026-02-27 · The tiny organisms transforming farming | Karsten Temme · 11 MB · com transcrição
+- [ ] `20260226-a7bf89e0` 2026-02-26 · Jermaine Dupri on the art of making a hit | On the Spot · 12 MB · com transcrição
+- [ ] `20260225-baf9bce9` 2026-02-25 · The story you're not hearing about AI data centers | Ayșe Coskun · 13 MB · com transcrição
+- [ ] `20260224-4789ea68` 2026-02-24 · The controversial climate tool funding real change | Sandeep Roy Choudhury · 10 MB · com transcrição
+- [ ] `20260223-b09f023f` 2026-02-23 · A surprisingly effective way to fight misinformation | Dave Jorgenson · 15 MB · com transcrição
+- [ ] `20260222-9b5e45ac` 2026-02-22 · Sunday Pick: The science of raising kids (Part 2): How to raise healthy kids with Dr. Shari Barkin | from TED Health · 40 MB · sem transcrição
+- [ ] `20260221-57c3b392` 2026-02-21 · Why pursuing happiness makes you ... less happy | Emily Esfahani Smith · 38 MB · com transcrição
+- [ ] `20260220-5aaa0581` 2026-02-20 · How to turn off work thoughts during your free time | Guy Winch (re-release) · 13 MB · com transcrição
+- [ ] `20260219-2f6cc346` 2026-02-19 · How to be a great listener | Maegan Stephens, Nicole Lowenbraun · 13 MB · com transcrição
+- [ ] `20260218-135715b7` 2026-02-18 · What you know that AI doesn’t | Priyanka Vergadia · 11 MB · com transcrição
+- [ ] `20260217-17a41790` 2026-02-17 · Why I want to bring lions back to my village | Seif Hamisi · 11 MB · com transcrição
+- [ ] `20260216-c2369106` 2026-02-16 · The new science of eyewitness memory | John Wixted · 18 MB · com transcrição
+- [ ] `20260215-31ab27f8` 2026-02-15 · Sunday Pick: How to find true love (w/ Francesca Hogi) | from How to Be a Better Human · 38 MB · sem transcrição
+- [ ] `20260214-1b8cc144` 2026-02-14 · The AI-generated intimacy crisis | Bryony Cole · 16 MB · com transcrição
+- [ ] `20260213-7cf51b25` 2026-02-13 · The doctor on a mission to build a healthier South Sudan | Yohanis Riek · 28 MB · com transcrição
+- [ ] `20260212-01f11469` 2026-02-12 · The pressure that makes Olympians perform worse | Dominique Condo · 13 MB · com transcrição
+- [ ] `20260211-f8d6bc3d` 2026-02-11 · How competition is stifling AI breakthroughs | Llion Jones · 16 MB · com transcrição
+- [ ] `20260210-c6236727` 2026-02-10 · The 6 essential ingredients of loving relationships | Sara Nasserzadeh · 11 MB · com transcrição
+- [ ] `20260209-3f906f90` 2026-02-09 · The brilliance of bridges and roads that repair themselves | Mark Miodownik · 11 MB · com transcrição
+- [ ] `20260208-157028eb` 2026-02-08 · Sunday Pick: The Truth About "The Zone" (with Steph Curry) | Good Sport · 34 MB · sem transcrição
+- [ ] `20260207-6a7fc0f2` 2026-02-07 · A songwriting battle with my AI clone | Jason "Poo Bear" Boyd, Elise Hu · 34 MB · com transcrição
+- [ ] `20260206-bec6a03d` 2026-02-06 · A different way to measure success in health care | Andrew Bastawrous · 32 MB · com transcrição
+- [ ] `20260205-8da229df` 2026-02-05 · Will AI take your job in the next 10 years? Wrong question | Vinciane Beauchene · 13 MB · com transcrição
+- [ ] `20260204-16e6fab7` 2026-02-04 · What ancestral intelligence can teach us about AI | Nanjira Sambuli · 9 MB · com transcrição
+- [ ] `20260203-1c1806c1` 2026-02-03 · 1 thing you can do today to be happier | Sonja Lyubomirsky · 22 MB · com transcrição
+- [ ] `20260202-e5d76811` 2026-02-02 · In defense of hip-hop | Roland Fryer · 13 MB · com transcrição
+- [ ] `20260201-72cd0f31` 2026-02-01 · Sunday Pick: How to think critically about history — and why it matters (w/ David Ikard) · 29 MB · sem transcrição
+- [ ] `20260131-8acb7a5c` 2026-01-31 · The language you're fluent in — but forgot how to hear | Louis VI · 18 MB · com transcrição
+- [ ] `20260130-62af925a` 2026-01-30 · Why can't we better prepare for extreme weather? | Catherine Nakalembe · 11 MB · com transcrição
+- [ ] `20260129-9e59ed65` 2026-01-29 · How to become a K-pop superstar — in 7 minutes | Charlene Kaye · 9 MB · com transcrição
+- [ ] `20260128-1599375f` 2026-01-28 · What happened when I started scoring my life every day | Chris Musser · 12 MB · com transcrição
+- [ ] `20260127-1c7731f3` 2026-01-27 · The purity test that's killing clean energy | Riddhima Yadav · 10 MB · com transcrição
+- [ ] `20260126-86d20d6c` 2026-01-26 · Are you spending your money wisely? | Wolfgang Schnellbaecher · 11 MB · com transcrição
+- [ ] `20260125-5006bc95` 2026-01-25 · Sunday Pick: Unsolicited Advice: How to get your mojo back at work | Fixable · 36 MB · sem transcrição
+- [ ] `20260124-c4b183c5` 2026-01-24 · How to power the world 24/7 — without oil | Cindy Taff · 11 MB · com transcrição
+- [ ] `20260123-78bae13f` 2026-01-23 · What I learned from cooking my way across a continent | Dieuveil Malonga · 23 MB · com transcrição
+- [ ] `20260122-7f462d52` 2026-01-22 · How I found resilience as my life fell apart | Jane Marie Chen · 11 MB · com transcrição
+- [ ] `20260121-7bbdb080` 2026-01-21 · How to raise kids who can handle hard things | Kathryn Hecht · 18 MB · com transcrição
+- [ ] `20260120-0fc7c15c` 2026-01-20 · 3 possible futures for AI — which will we choose? | Alvin W. Graylin, Manoush Zomorodi · 11 MB · com transcrição
+- [ ] `20260119-d5f5334a` 2026-01-19 · The missing piece in climate action (it's not what you think) | Yi Li · 9 MB · com transcrição
+- [ ] `20260118-e15555e7` 2026-01-18 · Sunday Pick: Interview: What happens to your brain without any social contact? with Dr. Vivek Murthy · 38 MB · sem transcrição
+- [ ] `20260117-625a01fb` 2026-01-17 · The art (and science) of stop-motion animation | Brian McLean · 16 MB · com transcrição
+- [ ] `20260116-b76ebe92` 2026-01-16 · The brilliance of bacteria (and how they combat waste) | Patricia Aymà Maldonado · 25 MB · com transcrição
+- [ ] `20260115-175de050` 2026-01-15 · Would you take a pill that made you love everyone? | Meghan Sullivan · 10 MB · com transcrição
+- [ ] `20260114-76b47cb5` 2026-01-14 · Let's build AI data centers in space | Philip Johnston · 13 MB · com transcrição
+- [ ] `20260113-abea8224` 2026-01-13 · Can you picture things in your mind? I can't | Alex Rosenthal · 9 MB · com transcrição
+- [ ] `20260112-49a632d0` 2026-01-12 · What gets lost when we treat conversations like transactions | Khaya Dlanga · 15 MB · com transcrição
+- [ ] `20260111-cbaf604a` 2026-01-11 · Sunday Pick: Why your brain is an unreliable narrator (w/ Aparna Nancherla) | How to Be a Better Human · 36 MB · sem transcrição
+- [ ] `20260110-7834bd19` 2026-01-10 · Silence, the universal medicine | Pico Iyer · 12 MB · com transcrição
+- [ ] `20260110-e01eada5` 2026-01-10 · Beyond the Talk: Pico Iyer on silence and stillness · 17 MB · sem transcrição
+- [ ] `20260109-769848eb` 2026-01-09 · Why I spend hours sketching in conflict zones | George Butler · 31 MB · com transcrição
+- [ ] `20260108-4c2e1cbb` 2026-01-08 · Is inviting everyone to the meeting holding back global cooperation? | Qahir Dhanani · 11 MB · com transcrição
+- [ ] `20260107-66ab8a35` 2026-01-07 · How to introduce yourself — and get hired | Rebecca Okamoto · 11 MB · com transcrição
+- [ ] `20260106-f545e910` 2026-01-06 · The biggest global risks for 2026 | Ian Bremmer · 50 MB · com transcrição
+- [ ] `20260105-b67514e7` 2026-01-05 · Sitting all day is killing you — here's what to do about it | Manoush Zomorodi · 12 MB · com transcrição
+- [ ] `20260104-99f002e2` 2026-01-04 · Sunday Pick: Building atomic habits with James Clear | from ReThinking with Adam Grant · 38 MB · sem transcrição
+- [ ] `20260103-04a43e35` 2026-01-03 · Interview: What happens in your brain when you pay attention? with Dr. Sasha Hamdani | from TED Health · 35 MB · sem transcrição
+- [ ] `20260102-a2ef0f7a` 2026-01-02 · How to live a meaningful life | Brian S. Lowery (re-release) · 15 MB · com transcrição
+- [ ] `20260101-3be7cb9a` 2026-01-01 · A 3-step guide to believing in yourself | Sheryl Lee Ralph (re-release) · 16 MB · com transcrição
+- [ ] `20251231-be1176c7` 2025-12-31 · An ode to living on Earth | Oliver Jeffers (re-release) · 12 MB · com transcrição
+- [ ] `20251230-a0c610f1` 2025-12-30 · How to prepare yourself for 2026 (with 3 lessons from TED-Ed) · 18 MB · sem transcrição
+- [ ] `20251229-78871e3c` 2025-12-29 · How art transforms brokenness into beauty | Lily Yeh (re-release) · 14 MB · com transcrição
+- [ ] `20251228-42d6ddc0` 2025-12-28 · Sunday Pick: 2025 Staff Picks - Best of How to Be a Better Human · 28 MB · sem transcrição
+- [ ] `20251227-aa96cd40` 2025-12-27 · 4 kinds of regret -- and what they teach you about yourself | Daniel H. Pink (re-release) · 23 MB · com transcrição
+- [ ] `20251226-67c25a53` 2025-12-26 · Why your life needs novelty, no matter your age | Kenneth Chabert (re-release) · 9 MB · com transcrição
+- [ ] `20251225-a0009999` 2025-12-25 · The spiritual wisdom we need for a planet in crisis | Tariq Al-Olaimy · 15 MB · com transcrição
+- [ ] `20251224-bde9e944` 2025-12-24 · What successful negotiators do differently | Kathryn Valentine · 9 MB · com transcrição
+- [ ] `20251223-923efc10` 2025-12-23 · AI's next frontier isn't where you might expect | Hardy Pemhiwa · 15 MB · com transcrição
+- [ ] `20251222-9662ec59` 2025-12-22 · This is how kids should be learning with AI | Priya Lakhani · 12 MB · com transcrição
+- [ ] `20251221-f6475819` 2025-12-21 · What 2025 Taught Us—And Where 2026 Is Taking Us · 54 MB · sem transcrição
+- [ ] `20251220-8948065e` 2025-12-20 · The case for spending more time with your friends | Rhaina Cohen · 46 MB · com transcrição
+- [ ] `20251219-71796945` 2025-12-19 · How to make AI a force for good in climate | Amen Ra Mashariki and Manoush Zomorodi · 12 MB · com transcrição
+- [ ] `20251218-d4558e69` 2025-12-18 · Why are people starting to sound like ChatGPT? | Adam Aleksic · 26 MB · com transcrição
+- [ ] `20251217-5ec7b3ff` 2025-12-17 · This movie changes every time you watch it | Gary Hustwit · 13 MB · com transcrição
+- [ ] `20251216-d3bc7ef9` 2025-12-16 · AI is coming for your job. Now what? | Vlad Tenev · 16 MB · com transcrição
+- [ ] `20251215-5730faf4` 2025-12-15 · The trap of win-lose thinking (and how to escape it) | John Mackey · 12 MB · com transcrição
+- [ ] `20251214-967c6e9b` 2025-12-14 · Sunday Pick: How to beat impostor syndrome | from Fixable · 40 MB · sem transcrição
+- [ ] `20251213-22b848db` 2025-12-13 · This revolutionary moment in space exploration | Chris Hadfield · 41 MB · com transcrição
+- [ ] `20251212-377b1edc` 2025-12-12 · Is the AI bubble about to burst? | Henrik Zeberg · 18 MB · com transcrição
+- [ ] `20251211-e82ac6da` 2025-12-11 · The question that saved my company from bankruptcy | Sharon Price John · 12 MB · com transcrição
+- [ ] `20251210-c6fbca38` 2025-12-10 · Why I attempt the world's most dangerous stunts | Michelle Khare · 14 MB · com transcrição
+- [ ] `20251209-b5c90bfb` 2025-12-09 · Schools urgently need a redesign. Here's how | Aylon Samouha · 11 MB · com transcrição
+- [ ] `20251208-19fd21df` 2025-12-08 · The surprisingly simple reason teams fail | Tessa West · 17 MB · com transcrição
+- [ ] `20251207-3a2ec544` 2025-12-07 · TED Talks Daily Book Club: Embrace your limitations | Oliver Burkeman · 35 MB · com transcrição
+- [ ] `20251206-7fcca975` 2025-12-06 · The ethical case for taking on the climate crisis | Al Gore, Wanjira Mathai & Karenna Gore (TED Countdown House) · 51 MB · com transcrição
+- [ ] `20251205-894b524d` 2025-12-05 · How ibogaine could treat depression and anxiety | Nolan Williams · 16 MB · com transcrição
+- [ ] `20251204-ee76e280` 2025-12-04 · Why are we demolishing homes during a housing crisis? | Olaf Grawert · 14 MB · com transcrição
+- [ ] `20251203-fe6175e5` 2025-12-03 · How we built Watch Duty, the lifesaving wildfire alert app | John Mills · 23 MB · com transcrição
+- [ ] `20251202-895a878b` 2025-12-02 · How I found resilience through artistry | Misty Copeland · 13 MB · com transcrição
+- [ ] `20251201-6e4d3984` 2025-12-01 · An art movement built on ancestral wisdom | Jackie Lebo · 15 MB · com transcrição
+- [ ] `20251130-45d41103` 2025-11-30 · Sunday Pick: Tech Solutions (#3): How one of China’s biggest tech companies is tackling carbon removal (with Xu Hao) · 23 MB · sem transcrição
+- [ ] `20251129-f0e702da` 2025-11-29 · Can AI uplift entrepreneurs that traditional banks reject? | Mercedes Bidart · 16 MB · com transcrição
+- [ ] `20251128-d6382bdc` 2025-11-28 · "The Minister of Loneliness" | Sarah Kay · 6 MB · com transcrição
+- [ ] `20251127-f82ce7e9` 2025-11-27 · The daily practice that could rewire your brain | Timm Chiusano · 10 MB · com transcrição
+- [ ] `20251126-11c8c6ad` 2025-11-26 · Will AI make humans useless? | Akram Awad · 13 MB · com transcrição
+- [ ] `20251125-60d0db15` 2025-11-25 · How AI is unearthing hidden scientific knowledge | Sara Beery · 14 MB · com transcrição
+- [ ] `20251124-2267a720` 2025-11-24 · How the fridge changed food | Nicola Twilley · 13 MB · com transcrição
+- [ ] `20251123-bdb7c3a7` 2025-11-23 · Sunday Pick: How to love your hometown (w/ Hanif Abdurraqib & Sarah Kay) | How to Be a Better Human · 15 MB · sem transcrição
+- [ ] `20251122-320924bb` 2025-11-22 · 4 hard truths about capitalism and climate | Steve Howard · 16 MB · com transcrição
+- [ ] `20251121-3b891c55` 2025-11-21 · The army of autonomous robots restoring nature | Tom Chi · 19 MB · com transcrição
+- [ ] `20251120-2ca01dda` 2025-11-20 · The thrill of not knowing all the answers | Harini Bhat · 9 MB · com transcrição
+- [ ] `20251119-62df20af` 2025-11-19 · How to communicate with your dog, from a Westminster champion | Jennifer Crank · 13 MB · com transcrição
+- [ ] `20251118-4e11a68d` 2025-11-18 · Wicked's costume designer on how to tell stories with clothes | Paul Tazewell · 12 MB · com transcrição
+- [ ] `20251117-25dec15f` 2025-11-17 · How to see (and stop) deforestation from space | Tasso Azevedo · 10 MB · com transcrição
+- [ ] `20251116-1b82f5d7` 2025-11-16 · TED Talks Daily Book Club: Human Nature: Nine Ways to Feel About Our Changing Planet | Kate Marvel · 40 MB · sem transcrição
+- [ ] `20251115-22bd18dc` 2025-11-15 · How to stop AI from killing your critical thinking | Advait Sarkar · 15 MB · com transcrição
+- [ ] `20251114-b5d444ff` 2025-11-14 · How to unlock your flirting superpowers | Francesca Hogi · 12 MB · com transcrição
+- [ ] `20251113-530245a7` 2025-11-13 · How climate shocks could break the economy | Edmond Rhys Jones · 13 MB · com transcrição
+- [ ] `20251112-0621e188` 2025-11-12 · Two US governors — a Democrat and a Republican — on why there's hope for democracy | Matt Meyer and J. Kevin Stitt · 20 MB · com transcrição
+- [ ] `20251111-8871e85c` 2025-11-11 · My journey to thank all the people responsible for my morning coffee | A.J. Jacobs (re-release) · 16 MB · com transcrição
+- [ ] `20251110-b46156ed` 2025-11-10 · These AI devices protect nature in real time | Juan M. Lavista Ferres · 9 MB · com transcrição
+- [ ] `20251109-3de17a8d` 2025-11-09 · Sunday Pick: Tech Solutions (#1): The affordable tech that will revolutionize farming (with Samir Ibrahim and Josephine Waweru) · 24 MB · sem transcrição
+- [ ] `20251108-de943f84` 2025-11-08 · My identity is a superpower — not an obstacle | America Ferrera (re-release) · 15 MB · com transcrição
+- [ ] `20251107-0a4c1d59` 2025-11-07 · Why your blood should flow like ketchup | Sean Farrington · 11 MB · com transcrição
+- [ ] `20251106-520469ae` 2025-11-06 · 3 tips to make your world beautifully wild | Isabella Tree · 13 MB · com transcrição
+- [ ] `20251104-4337a162` 2025-11-04 · Everything you need to know about AI agents | Swami Sivasubramanian · 19 MB · com transcrição
+- [ ] `20251103-b7cd91c3` 2025-11-03 · How AI can solve its own energy crisis | Varun Sivaram · 14 MB · com transcrição
+- [ ] `20251102-a76904bd` 2025-11-02 · Sunday Pick: How to use your muscles — or risk losing them | How to Be a Better Human · 44 MB · sem transcrição
+- [ ] `20251101-65f393aa` 2025-11-01 · How to build your confidence — and spark it in others | Brittany Packnett Cunningham (re-release) · 15 MB · com transcrição
+- [ ] `20251031-79aedeec` 2025-10-31 · How to empower the next generation of pilots | Refilwe Ledwaba · 27 MB · com transcrição
+- [ ] `20251030-418871a0` 2025-10-30 · We’re doing AI all wrong. Here’s how to get it right | Sasha Luccioni · 12 MB · com transcrição
+- [ ] `20251029-4d2e50d7` 2025-10-29 · How to measure the planet’s heartbeat | Yadvinder Malhi · 15 MB · sem transcrição
+- [ ] `20251028-20be02f9` 2025-10-28 · What if you could talk to your favorite character in a movie? | Christoph Lassner · 14 MB · com transcrição
+- [ ] `20251027-7f7bba9c` 2025-10-27 · The surprising science of adolescent brains | Jennifer Pfeifer · 16 MB · com transcrição
+- [ ] `20251026-0aaa1055` 2025-10-26 · TED Talks Daily Book Club: You are not alone in your loneliness | Jonny Sun (re-release) · 12 MB · com transcrição
+- [ ] `20251025-79dd55cf` 2025-10-25 · Give yourself permission to be creative | Ethan Hawke (re-release) · 9 MB · com transcrição
+- [ ] `20251024-3c39889e` 2025-10-24 · How satellites are supporting farmers across Africa | Catherine Nakalembe · 32 MB · com transcrição
+- [ ] `20251023-32380bdf` 2025-10-23 · Touchdown! The flag football movement is here | Troy Vincent Sr. · 12 MB · com transcrição
+- [ ] `20251022-e0a2d24d` 2025-10-22 · How to pull the emergency brake on global warming | Mohamed A. Sultan · 13 MB · com transcrição
+- [ ] `20251021-3eeadf8b` 2025-10-21 · The art of reading minds | Oz Pearlman · 16 MB · com transcrição
+- [ ] `20251020-95d3e779` 2025-10-20 · Inside the mind of a newborn baby | Claudia Passos Ferreira · 11 MB · com transcrição
+- [ ] `20251019-81582b03` 2025-10-19 · Why change is so scary — and how to unlock its potential | Maya Shankar (re-release) · 15 MB · com transcrição
+- [ ] `20251018-2f16ef48` 2025-10-18 · The difference between healthy and unhealthy love | Katie Hood (re-release) · 12 MB · com transcrição
+- [ ] `20251017-5478d42e` 2025-10-17 · The new era of AI-powered protein design | César Ramírez-Sarmiento · 26 MB · com transcrição
+- [ ] `20251016-cd8819f6` 2025-10-16 · What it’s really like to win the lottery | Matt Pitcher · 13 MB · com transcrição
+- [ ] `20251015-f0f2192b` 2025-10-15 · Tax the rich — and save the planet | Esther Duflo · 12 MB · com transcrição
+- [ ] `20251014-2946c7a2` 2025-10-14 · A pastry chef works his chocolatier magic — live | Amaury Guichon · 11 MB · com transcrição
+- [ ] `20251013-da6178cb` 2025-10-13 · The flourishing future of women's sports | Kate Johnson · 14 MB · com transcrição
+- [ ] `20251012-9a315ce8` 2025-10-12 · TED Talks Daily Book Club: Essential questions to ask your future self | Meg Jay (re-release) · 12 MB · com transcrição
+- [ ] `20251011-88db6476` 2025-10-11 · How to raise confident kids in an age of anxiety | Lenore Skenazy · 42 MB · com transcrição
+- [ ] `20251010-c422c90e` 2025-10-10 · The hidden cost of buying gold | Claudia Vega · 32 MB · com transcrição
+- [ ] `20251009-5c072a89` 2025-10-09 · How we’re turning pollution into toys, toothpaste and more | Xu Hao · 14 MB · com transcrição
+- [ ] `20251008-5e66ccca` 2025-10-08 · The best thing that could happen to the energy industry | Matt Tilleard · 13 MB · com transcrição
+- [ ] `20251007-0a935499` 2025-10-07 · Inside the Gaza peace plan | Ian Bremmer · 38 MB · com transcrição
+- [ ] `20251006-6fdadc02` 2025-10-06 · Beyond the Talk: Deja Foxx on finding alternative online spaces · 26 MB · sem transcrição
+- [ ] `20251006-2172ec49` 2025-10-06 · Going viral taught me the internet is broken — but fixable | Deja Foxx · 11 MB · com transcrição
+- [ ] `20251005-931b1a9e` 2025-10-05 · Sunday Pick: How Texas became America’s biggest producer of wind energy | Speed & Scale · 27 MB · sem transcrição
+- [ ] `20251003-4bf31367` 2025-10-03 · Can AI make us more human? A social psychologist and a business leader answer | Heidi Grant and Barry Cooper · 26 MB · com transcrição
+- [ ] `20251002-732cbdae` 2025-10-02 · What separates us from chimpanzees? | Jane Goodall · 27 MB · com transcrição
+- [ ] `20251001-ff54246a` 2025-10-01 · 3 simple ways to build stronger relationships at work | Alyssa Birnbaum · 16 MB · com transcrição
+- [ ] `20250930-6bda6da9` 2025-09-30 · This TED Talk is full of bad ideas | Gabe Whaley · 12 MB · com transcrição
+- [ ] `20250929-787e3313` 2025-09-29 · How Dolly Parton led me to an epiphany | Jad Abumrad (re-release) · 14 MB · com transcrição
+- [ ] `20250928-ac49b56c` 2025-09-28 · TED Talks Daily Book Club: How to Be Free: A Proven Guide to Escaping Life’s Hidden Prisons | Shaka Senghor · 43 MB · sem transcrição
+- [ ] `20250926-65a0e595` 2025-09-26 · How do you turn hope into action? A doctor and a public health expert answer | David Fajgenbaum and Celina de Sola · 31 MB · com transcrição
+- [ ] `20250925-b259ee4f` 2025-09-25 · Inside India's astonishing solar revolution | Kanika Chawla · 10 MB · com transcrição
+- [ ] `20250924-b9d35c0e` 2025-09-24 · The emerging science of finding critical metals | Mfikeyi Makayi · 10 MB · sem transcrição
+- [ ] `20250923-570e8e0d` 2025-09-23 · Inside WWE's storytelling machine | Paul "Triple H" Levesque · 33 MB · sem transcrição
+- [ ] `20250922-bac9a1e7` 2025-09-22 · How we took on an oil giant — and won | Melinda Janki · 12 MB · com transcrição
+- [ ] `20250922-e79c9524` 2025-09-22 · Sunday Pick: Mexico City | Far Flung · 22 MB · sem transcrição
+- [ ] `20250920-41bb3f33` 2025-09-20 · (#1) Elise’s Top Ten: The psychology of your future self | Dan Gilbert · 9 MB · com transcrição
+- [ ] `20250920-6235665a` 2025-09-20 · (#2) Elise’s Top Ten: You don't actually know what your future self wants | Shankar Vedantam · 16 MB · com transcrição
+- [ ] `20250920-ce546c03` 2025-09-20 · (#3) Elise’s Top Ten: If I should have a daughter ... | Sarah Kay · 20 MB · com transcrição
+- [ ] `20250920-96a844f7` 2025-09-20 · (#4) Elise’s Top Ten: The power of vulnerability | Brené Brown · 21 MB · com transcrição
+- [ ] `20250920-4276f0e5` 2025-09-20 · (#5) Elise’s Top Ten: The new political story that could change everything | George Monbiot · 17 MB · com transcrição
+- [ ] `20250920-f37da993` 2025-09-20 · (#6) Elise’s Top Ten: Racism has a cost for everyone | Heather C. McGhee · 16 MB · com transcrição
+- [ ] `20250920-14fa51ff` 2025-09-20 · (#7) Elise’s Top Ten: The ghastly tragedy of the suburbs | James Howard Kunstler · 19 MB · com transcrição
+- [ ] `20250920-53983f27` 2025-09-20 · (#8) Elise’s Top Ten: Change your story, change your life | Lori Gottlieb · 18 MB · com transcrição
+- [ ] `20250920-a9533fd0` 2025-09-20 · (#9) Elise’s Top Ten: Rethinking infidelity ... a talk for anyone who has ever loved | Esther Perel · 22 MB · com transcrição
+- [ ] `20250920-1a12b442` 2025-09-20 · (#10) Elise’s Top Ten: What almost dying taught me about living | Suleika Jaouad · 19 MB · com transcrição
+- [ ] `20250919-22b70f8e` 2025-09-19 · How do you rethink how the world works? An entrepreneur and an engineer answer | Yancey Strickler and Jenny Du · 25 MB · com transcrição
+- [ ] `20250918-42b29ae4` 2025-09-18 · The link between evolution and language | Richard Dawkins · 22 MB · com transcrição
+- [ ] `20250917-e5e2ae96` 2025-09-17 · How video games can power up your parenting | Hannah Boquet · 15 MB · com transcrição
+- [ ] `20250916-d353fe66` 2025-09-16 · The grassroots movement transforming public safety | Aqeela Sherrills · 13 MB · com transcrição
+- [ ] `20250915-a404f781` 2025-09-15 · Will climate change make your home uninsurable? | Amy Barnes · 10 MB · com transcrição
+- [ ] `20250914-8c7f400a` 2025-09-14 · Sunday Pick: How to have curious conversations in dangerously divided times (w/ Mónica Guzmán) | How to Be a Better Human · 38 MB · sem transcrição
+- [ ] `20250913-5391d124` 2025-09-13 · How will new tech shape your life? A roboticist and a political strategist answer | Bradley Tusk and Ali Kashani · 25 MB · com transcrição
+- [ ] `20250912-6e93baa8` 2025-09-12 · The life-saving secrets in your baby's DNA | Robert C. Green · 12 MB · com transcrição
+- [ ] `20250911-20acdfba` 2025-09-11 · Floating farms, sponge cities and the climate solutions already working | Harjeet Singh · 12 MB · sem transcrição
+- [ ] `20250910-2ff0b846` 2025-09-10 · Why we need to know our lives matter | Jennifer Wallace · 14 MB · com transcrição
+- [ ] `20250909-4279ea8d` 2025-09-09 · How digital culture is reshaping our faces and bodies | Elise Hu (re-release) · 8 MB · com transcrição
+- [ ] `20250908-63ad743f` 2025-09-08 · How nearly dying helped me discover my own cure (and many more) | David Fajgenbaum · 15 MB · com transcrição
+- [ ] `20250907-91139f4b` 2025-09-07 · Beyond the Talk: Salome Agbaroji and Samora Pinderhughes on the intersection of art and AI · 57 MB · sem transcrição
+- [ ] `20250906-a083117c` 2025-09-06 · What will the future of art look like? A visual effects artist and a curator answer | Rob Bredow and Nora Atkinson · 26 MB · com transcrição
+- [ ] `20250905-dce010d1` 2025-09-05 · How to end factory farming | Lewis Bollard · 12 MB · com transcrição
+- [ ] `20250904-61718c96` 2025-09-04 · How displaced people are driving local economies | Julienne Oyler · 10 MB · com transcrição
+- [ ] `20250903-d7c33c0c` 2025-09-03 · Most countries fail at clean energy. Here’s how mine succeeded | Sebastián Kind · 12 MB · com transcrição
+- [ ] `20250902-f1d56685` 2025-09-02 · What’s behind the rise of far right politics in Europe | Daphne Halikiopoulou · 10 MB · com transcrição
+- [ ] `20250901-fbd8774f` 2025-09-01 · How labor unions shape society | Margaret Levi (re-release) · 17 MB · com transcrição
+- [ ] `20250831-d8ba9478` 2025-08-31 · Sunday Pick: How to stop devoting yourself to your job (w/ Sarah Jaffe) | How to Be a Better Human · 40 MB · sem transcrição
+- [ ] `20250830-60a6c84a` 2025-08-30 · Do schools kill creativity? | Sir Ken Robinson (re-release) · 20 MB · com transcrição
+- [ ] `20250829-232cfd59` 2025-08-29 · "The Unprompted," a poem that AI will never understand | Salome Agbaroji · 6 MB · com transcrição
+- [ ] `20250828-84b72f4e` 2025-08-28 · Want to make change? Let young people tell their stories | Anshul Tewari · 11 MB · com transcrição
+- [ ] `20250827-3200b46c` 2025-08-27 · Could we detect breast cancer with a fingerprint? | Simona Francese · 13 MB · com transcrição
+- [ ] `20250826-8987a4ae` 2025-08-26 · Why you should spend less time with your kids | Lenore Skenazy · 14 MB · com transcrição
+- [ ] `20250825-88d7dcb7` 2025-08-25 · How AI could generate new life-forms | Eric Nguyen · 13 MB · com transcrição
+- [ ] `20250824-015d444b` 2025-08-24 · TED Talks Daily Book Club: Intentional Ambition: Redefining Your Work for Greater Joy, Freedom, and Fulfillment | Rha Goddess · 52 MB · com transcrição
+- [ ] `20250823-170e9193` 2025-08-23 · Why having fun is the secret to a healthier life | Catherine Price (re-release) · 13 MB · com transcrição
+- [ ] `20250822-587e27a4` 2025-08-22 · What sex, soap and alcohol taught me about making an impact | Myriam Sidibe · 11 MB · com transcrição
+- [ ] `20250821-87e1326d` 2025-08-21 · The missing piece in the story of migration | Sonia Shah and Zeke Hernandez · 58 MB · com transcrição
+- [ ] `20250820-37e6e288` 2025-08-20 · The science of making fruits and veggies last longer | Jenny Du · 13 MB · com transcrição
+- [ ] `20250819-53be6456` 2025-08-19 · 300 years of classical music in 18 minutes | Joshua Bell · 19 MB · com transcrição
+- [ ] `20250818-885eedd8` 2025-08-18 · The world's first "nature superpower" | Ilona Szabó de Carvalho · 10 MB · com transcrição
+- [ ] `20250817-9a57b7d6` 2025-08-17 · Sunday Pick: After the Glory Fades | Good Sport · 36 MB · sem transcrição
+- [ ] `20250816-a8b1fce0` 2025-08-16 · Why venting doesn’t help you deal with anger | Jennifer Parlamis · 16 MB · com transcrição
+- [ ] `20250815-811501a0` 2025-08-15 · Why your zip code shouldn’t determine your lifespan | Dion Dawson · 26 MB · com transcrição
+- [ ] `20250814-664f2eb0` 2025-08-14 · A practical guide to taking control of your life | Cate Hall · 10 MB · com transcrição
+- [ ] `20250813-987077eb` 2025-08-13 · A multigenerational musical journey | Yijia Tu · 11 MB · com transcrição
+- [ ] `20250812-94674e4a` 2025-08-12 · A corporate job isn’t the only path to success. Here’s where to look next | Anuj Tanna · 13 MB · com transcrição
+- [ ] `20250811-44512ed6` 2025-08-11 · How common knowledge shapes the world | Steven Pinker · 15 MB · com transcrição
+- [ ] `20250810-2b65e632` 2025-08-10 · Sunday Pick: Protecting your time with Linda Babcock | WorkLife with Adam Grant · 35 MB · sem transcrição
+- [ ] `20250809-62a43f73` 2025-08-09 · How to preserve your private life in the age of social media | Bryce Dallas Howard (re-release) · 11 MB · sem transcrição
+- [ ] `20250808-e7a9b603` 2025-08-08 · A bold idea to rebuild the working class | Molly Hemstreet · 23 MB · com transcrição
+- [ ] `20250807-9f1a9feb` 2025-08-07 · Is AI ruining music? | Dustin Ballard · 13 MB · com transcrição
+- [ ] `20250805-779f0f0a` 2025-08-05 · The powerful promise of Earth’s harshest places | Lei Zhang · 14 MB · com transcrição
+- [ ] `20250804-a8a757d9` 2025-08-04 · How ethics can help you make better decisions | Michael Schur (re-release) · 13 MB · com transcrição
+- [ ] `20250803-8274567a` 2025-08-03 · Sunday Pick: Ai Weiwei | Design Matters · 49 MB · sem transcrição
+- [ ] `20250801-8f683f00` 2025-08-01 · Life is hard. Art helps | Liana Finck (re-release) · 8 MB · com transcrição
+- [ ] `20250731-0f80b788` 2025-07-31 · How to recapture the joy of the early internet | Michael Sun · 12 MB · com transcrição
+- [ ] `20250730-1e3586fe` 2025-07-30 · The blueprint for serving a million school lunches — every day | Wawira Njiru · 11 MB · com transcrição
+- [ ] `20250729-20949eea` 2025-07-29 · The multidimensional magic of modern maps | Peter Wilczynski · 7 MB · com transcrição
+- [ ] `20250728-063a5f12` 2025-07-28 · A small nation’s surprising solution to unemployment | James Mnyupe · 13 MB · com transcrição
+- [ ] `20250727-51504ae5` 2025-07-27 · Sunday Pick: Unsolicited Advice: How to get your mojo back at work | Fixable · 36 MB · sem transcrição
+- [ ] `20250726-255bf17b` 2025-07-26 · Go ahead, dream about the future | Charlie Jane Anders (re-release) · 13 MB · com transcrição
+- [ ] `20250725-0805fd75` 2025-07-25 · Why building new proteins from scratch is our new superpower | David Baker · 31 MB · com transcrição
+- [ ] `20250724-be5a8ed2` 2025-07-24 · Are we heading toward World War III? | Heni Ozi Cukier · 19 MB · com transcrição
+- [ ] `20250723-cb2b1435` 2025-07-23 · How to get people to do what you want | Barry Sonnenfeld · 14 MB · com transcrição
+- [ ] `20250722-90ee5aa5` 2025-07-22 · 700 million people still live without electricity. Here’s how to fix that | Jacqueline Novogratz · 14 MB · com transcrição
+- [ ] `20250721-fd944613` 2025-07-21 · What silence can teach you about sound | Dallas Taylor (re-release) · 14 MB · com transcrição
+- [ ] `20250720-bb893f3e` 2025-07-20 · Sunday Pick: How to be a better friend (w/ Rhaina Cohen) | How to Be a Better Human · 38 MB · sem transcrição
+- [ ] `20250719-7cc9d414` 2025-07-19 · Stories of photographing monumental people -- from Michelle Obama to Stephen Hawking | Platon · 19 MB · com transcrição
+- [ ] `20250718-3ff7d955` 2025-07-18 · The jokes AI won’t tell | Jena Friedman · 10 MB · com transcrição
+- [ ] `20250717-f8944ba0` 2025-07-17 · Why good people become bad bosses | Jamie Woolf and Christopher Bell · 13 MB · com transcrição
+- [ ] `20250716-136477de` 2025-07-16 · We don't "move on" from grief. We move forward with it | Nora McInerny (re-release) · 16 MB · com transcrição
+- [ ] `20250715-246602f4` 2025-07-15 · Why you should be able to vote on your phone | Bradley Tusk · 12 MB · com transcrição
+- [ ] `20250714-7559f71a` 2025-07-14 · An unexpected plan for peace in the Middle East | Nada Majdalani · 13 MB · com transcrição
+- [ ] `20250713-85b84171` 2025-07-13 · Sunday Pick: Barcelona: streetwear with a political twist | Far Flung · 30 MB · sem transcrição
+- [ ] `20250712-3b6b7be1` 2025-07-12 · How to find humor in life's absurdity | Maira Kalman (re-release) · 13 MB · com transcrição
+- [ ] `20250711-d8b10914` 2025-07-11 · The most powerful predictor of team success | Rafael Chiuzi · 16 MB · com transcrição
+- [ ] `20250710-c16715d6` 2025-07-10 · A story of moral imagination and bold entrepreneurship | Sitoyo Lopokoiyit and Jacqueline Novogratz · 19 MB · com transcrição
+- [ ] `20250709-0a4c6776` 2025-07-09 · "Marigolds," a poem about wonder | Safiya Sinclair · 9 MB · com transcrição
+- [ ] `20250708-0b449dd2` 2025-07-08 · The miraculous device that saved my farm — and changed my life | Josephine Waweru · 10 MB · com transcrição
+- [ ] `20250707-e4d2adb6` 2025-07-07 · The inside story of Notre-Dame’s incredible reconstruction | Philippe Villeneuve · 13 MB · com transcrição
+- [ ] `20250706-e6c72a28` 2025-07-06 · Sunday Pick: The Science of Recharging on Weekends and Vacations | ReThinking with Adam Grant · 29 MB · sem transcrição
+- [ ] `20250705-40d4457b` 2025-07-05 · The habit that could improve your career (and your life) | Paul Catchlove (re-release) · 12 MB · com transcrição
+- [ ] `20250704-45201ca9` 2025-07-04 · A firework ladder to the sky — and the magic of explosive art | Cai Guo-Qiang (re-release) · 14 MB · com transcrição
+- [ ] `20250703-7a94c8d3` 2025-07-03 · What happens when your dog uses the internet | Ilyena Hirskyj-Douglas · 15 MB · com transcrição
+- [ ] `20250702-cf119e69` 2025-07-02 · Beyond the Talk: Hany Farid on trust in the age of AI · 20 MB · sem transcrição
+- [ ] `20250702-a2ddcbb7` 2025-07-02 · How to spot fake AI photos | Hany Farid · 13 MB · com transcrição
+- [ ] `20250701-a91d1f84` 2025-07-01 · The fire-breathing dragon-horse sparking wonder in a city near you | Frédette Lampre · 11 MB · com transcrição
+- [ ] `20250630-c1a97fb1` 2025-06-30 · Why climate action is unstoppable — and "climate realism" is a myth | Al Gore · 24 MB · com transcrição
+- [ ] `20250629-1bdd07a1` 2025-06-29 · TED Talks Daily Book Club: A Little Daylight Left | Sarah Kay · 46 MB · com transcrição
+- [ ] `20250627-7f79521b` 2025-06-27 · I'll probably lose my job to AI. Here's why that's OK | Megan J. McArdle · 10 MB · com transcrição
+- [ ] `20250626-c5e10195` 2025-06-26 · The autism spectrum isn't what you think it is | Chloé Hayden · 13 MB · com transcrição
+- [ ] `20250625-144775b9` 2025-06-25 · The razor-thin line between contagion and connection | Dan Taberski · 14 MB · com transcrição
+- [ ] `20250624-951eba30` 2025-06-24 · Let's get real about free speech | Greg Lukianoff · 13 MB · com transcrição
+- [ ] `20250623-ad56b0cb` 2025-06-23 · The US bombed Iran. Now what? | TED Explains the World with Ian Bremmer · 46 MB · com transcrição
+- [ ] `20250622-6da77a2b` 2025-06-22 · Sunday Pick: Kara Swisher | Design Matters · 70 MB · sem transcrição
+- [ ] `20250621-5029a79b` 2025-06-21 · How do you prepare for jobs that don't exist yet? A work expert and a YouTuber answer | Jon Youshaei and Michelle Weise · 28 MB · com transcrição
+- [ ] `20250620-9ae7852f` 2025-06-20 · Is your partner "the one?" Wrong question | George Blair-West · 16 MB · com transcrição
+- [ ] `20250619-95d6ec9b` 2025-06-19 · What is Juneteenth, and why is it important? | Karlos Hill and Soraya Field Fiorio · 7 MB · com transcrição
+- [ ] `20250618-d7e71f36` 2025-06-18 · A musical duet with AI herself | Todd Almond and Donna Murphy · 11 MB · com transcrição
+- [ ] `20250617-70970e68` 2025-06-17 · The big idea funding forest conservation | Andika Putraditama · 11 MB · com transcrição
+- [ ] `20250616-97444114` 2025-06-16 · Forget hustle culture. Behold the Artist Corporation | Yancey Strickler · 11 MB · com transcrição
+- [ ] `20250615-9d3794a0` 2025-06-15 · Sunday Pick: Why you should get good at being bad | Fixable · 25 MB · sem transcrição
+- [ ] `20250614-2946164b` 2025-06-14 · How do you stop caring what others think? A filmmaker and a therapist answer | Baron Ryan and Stephanie R. Yates-Anyabwile · 27 MB · com transcrição
+- [ ] `20250613-57d70782` 2025-06-13 · How to lead with radical candor | Kim Scott · 16 MB · com transcrição
+- [ ] `20250612-59a7f7af` 2025-06-12 · The case for making art when the world is on fire | Amie McNee · 14 MB · com transcrição
+- [ ] `20250611-eac21300` 2025-06-11 · The surprising power of your nature photos | Scott Loarie · 13 MB · com transcrição
+- [ ] `20250610-28f4043e` 2025-06-10 · Inside a dark web kill list | Carl Miller · 15 MB · com transcrição
+- [ ] `20250609-6b3121fd` 2025-06-09 · What introverts wish everyone else knew | Shalewa Sharpe · 11 MB · com transcrição
+- [ ] `20250608-65e05c6d` 2025-06-08 · Information Inoculation: Why we need to fight misinformation about vaccines | TED Health · 44 MB · sem transcrição
+- [ ] `20250607-bb44f955` 2025-06-07 · How can creativity help us heal? A doctor and a cartoonist answer | Amy Baxter and Navied Mahdavian · 24 MB · com transcrição
+- [ ] `20250606-8c4c97c4` 2025-06-06 · The fine art of fibbing | Athena Kugblenu · 10 MB · com transcrição
+- [ ] `20250605-0b7fe163` 2025-06-05 · A new lifeline for the world's coral reefs | Theresa Fyffe · 10 MB · com transcrição
+- [ ] `20250604-79147e99` 2025-06-04 · Why Ukraine's drone attack on Russia changes war forever | Ian Bremmer · 45 MB · com transcrição
+- [ ] `20250603-0cc68b36` 2025-06-03 · Beyond the Talk: Lei Cheng on the value of freedom · 21 MB · sem transcrição
+- [ ] `20250603-ad458634` 2025-06-03 · What I learned about freedom in a secret Chinese prison | Lei Cheng · 12 MB · com transcrição
+- [ ] `20250602-324e4773` 2025-06-02 · Can AI help us speak with wolves? | Jeffrey T. Reed · 12 MB · com transcrição
+- [ ] `20250601-39abb18c` 2025-06-01 · Sunday Pick: How do you approach gender as a parent? (with LB Hannahs) | How to Be a Better Human · 36 MB · sem transcrição
+- [ ] `20250531-5606b23e` 2025-05-31 · How do you take the right risks? A photographer and brand builder answer | David Suh and Molly Graham · 28 MB · com transcrição
+- [ ] `20250530-493f9ed7` 2025-05-30 · Beyond the Talk: Ariel Ekblaw on space-based technology and architecture · 21 MB · sem transcrição
+- [ ] `20250530-3f50cd04` 2025-05-30 · How to build in space for life on Earth | Ariel Ekblaw · 12 MB · com transcrição
+- [ ] `20250528-64f7da28` 2025-05-28 · Why does uncertainty bother us so much? | Adam Kucharski · 12 MB · com transcrição
+- [ ] `20250527-8766ea14` 2025-05-27 · The future isn't just coded — it's built | Lauren Dunford · 12 MB · com transcrição
+- [ ] `20250526-9fe231a7` 2025-05-26 · Let your garden grow wild | Rebecca McMackin · 14 MB · com transcrição
+- [ ] `20250525-1040c849` 2025-05-25 · Sunday Pick: How to say no | WorkLife with Adam Grant · 35 MB · sem transcrição
+- [ ] `20250524-105a188d` 2025-05-24 · A comedian's take on how to save democracy | Jordan Klepper · 9 MB · com transcrição
+- [ ] `20250523-45db3423` 2025-05-23 · Is this the time of monsters — or miracles? | Angus Hervey · 12 MB · com transcrição
+- [ ] `20250522-4dc2681d` 2025-05-22 · Why love is harder in a second language | Magdalena Hoeller · 17 MB · com transcrição
+- [ ] `20250521-7a697e89` 2025-05-21 · This is what the future of media looks like | Hamish McKenzie · 12 MB · com transcrição
+- [ ] `20250520-9f4bfa2c` 2025-05-20 · The catastrophic risks of AI — and a safer path | Yoshua Bengio · 15 MB · com transcrição
+- [ ] `20250519-3003bb86` 2025-05-19 · How to make climate stories impossible to ignore | Katherine Dunn · 11 MB · com transcrição
+- [ ] `20250518-32b9f955` 2025-05-18 · TED Talks Daily Book Club: Start With Why, 15th Anniversary Edition | Simon Sinek · 35 MB · sem transcrição
+- [ ] `20250517-321337ff` 2025-05-17 · The economic opportunity hidden in the climate transition | Marielle Remillard · 13 MB · com transcrição
+- [ ] `20250516-80875551` 2025-05-16 · What if the climate movement felt like a house party? | Matthew Phillips · 10 MB · com transcrição
+- [ ] `20250515-0139b5f0` 2025-05-15 · The AI revolution is underhyped | Eric Schmidt · 26 MB · com transcrição
+- [ ] `20250514-6e950aab` 2025-05-14 · The delicious potential of rescuing wasted food | Jasmine Crowe-Houston · 15 MB · com transcrição
+- [ ] `20250513-46ee9b9e` 2025-05-13 · Are we cooked? How social media shapes your language | Adam Aleksic · 15 MB · sem transcrição
+- [ ] `20250512-060ab4f0` 2025-05-12 · How I make vegan food sexy | Pinky Cole · 19 MB · com transcrição
+- [ ] `20250511-3c4753c1` 2025-05-11 · Sunday Pick: The poetry of Nepal's bridges | Far Flung · 28 MB · sem transcrição
+- [ ] `20250510-17521a50` 2025-05-10 · The poetry of family | Duncan Keegan (Kelly Corrigan takeover) · 28 MB · com transcrição
+- [ ] `20250509-a8d22992` 2025-05-09 · Can AI help with the chaos of family life? | Avni Patel Thompson (Kelly Corrigan takeover) · 26 MB · com transcrição
+- [ ] `20250508-c9393c71` 2025-05-08 · A parent's guide to raising kids after loss | Andy Laats (Kelly Corrigan takeover) · 27 MB · com transcrição
+- [ ] `20250507-1301089b` 2025-05-07 · You are the bridge to the next generation | Ndinini Kimesera Sikar (Kelly Corrigan takeover) · 27 MB · com transcrição
+- [ ] `20250506-cbbb0cd1` 2025-05-06 · Are we still human if robots help raise our babies? | Sarah Blaffer Hrdy (Kelly Corrigan takeover) · 24 MB · com transcrição
+- [ ] `20250505-93780f4f` 2025-05-05 · The mental health AI chatbot made for real life | Alison Darcy (Kelly Corrigan takeover) · 30 MB · com transcrição
+- [ ] `20250504-79291464` 2025-05-04 · What role will AI play in family life? | Kelly Corrigan’s TED Talks Daily takeover · 30 MB · sem transcrição
+- [ ] `20250503-3554ecfa` 2025-05-03 · The artist-driven innovation behind the films we love | Rob Bredow · 14 MB · com transcrição
+- [ ] `20250502-7afd09e9` 2025-05-02 · How art helped me grapple with grief | Navied Mahdavian · 8 MB · com transcrição
+- [ ] `20250501-4747c9ea` 2025-05-01 · Beyond the Talk: Tristan Harris on seeing the dangers of AI clearly · 21 MB · sem transcrição
+- [ ] `20250501-e04c1685` 2025-05-01 · Why AI is our ultimate test and greatest invitation | Tristan Harris · 16 MB · com transcrição
+- [ ] `20250430-06324e62` 2025-04-30 · Where in the world is Trump taking us? | TED Explains the World with Ian Bremmer · 54 MB · com transcrição
+- [ ] `20250429-b17deaf6` 2025-04-29 · A new vision of healthy masculinity | Davonte Green · 13 MB · com transcrição
+- [ ] `20250428-3197f1b4` 2025-04-28 · Feeling stressed? The answer isn’t to “just relax” | Aditi Nerurkar · 56 MB · com transcrição
+- [ ] `20250427-9733a3db` 2025-04-27 · Sunday Pick: How poetry builds teenagers' confidence (w/ Youth Poet Laureate Naisha Randhar) | How to Be a Better Human · 40 MB · sem transcrição
+- [ ] `20250426-95160c21` 2025-04-26 · The climate movement needs new stories — here's mine | Fenton Lutunatabua · 9 MB · com transcrição
+- [ ] `20250424-1df804e9` 2025-04-24 · The AI arsenal that could stop World War III | Palmer Luckey · 16 MB · com transcrição
+- [ ] `20250423-7fa18d18` 2025-04-23 · The role of art and forgiveness in democracy | Marc Bamuthi Joseph and Wendy Whelan · 17 MB · com transcrição
+- [ ] `20250422-bb21cae8` 2025-04-22 · Your inner fire is your greatest strength | Xiye Bastida · 12 MB · com transcrição
+- [ ] `20250421-a0d2708a` 2025-04-21 · Why the only future worth building includes everyone | His Holiness Pope Francis · 19 MB · com transcrição
+- [ ] `20250420-8059d7c1` 2025-04-20 · TED Talks Daily Book Club: Love Letter to a Garden | Debbie Millman · 39 MB · sem transcrição
+- [ ] `20250419-e2d405aa` 2025-04-19 · How music helped me live through long COVID | Joshua Roman · 18 MB · com transcrição
+- [ ] `20250418-f73d9725` 2025-04-18 · The hidden cost of the green transition's mineral rush | Galina Angarova · 15 MB · com transcrição
+- [ ] `20250417-e3c1ddc2` 2025-04-17 · The next computer? Your glasses | Shahram Izadi · 16 MB · com transcrição
+- [ ] `20250416-f9002b17` 2025-04-16 · Stop telling single people to get married | Peter McGraw · 12 MB · com transcrição
+- [ ] `20250415-4c439914` 2025-04-15 · OpenAI's Sam Altman talks ChatGPT, AI agents and superintelligence — live at TED2025 · 46 MB · com transcrição
+- [ ] `20250414-d3cb2349` 2025-04-14 · Why thinking about death helps you live a better life | Alua Arthur · 19 MB · com transcrição
+- [ ] `20250413-a0e70709` 2025-04-13 · Can big tech and privacy coexist? | Carole Cadwalladr and Chris Anderson · 34 MB · com transcrição
+- [ ] `20250412-cb07fc94` 2025-04-12 · Sunday Pick: The art of vulnerability and connection with comedian Mae Martin | ReThinking with Adam Grant · 35 MB · sem transcrição
+- [ ] `20250411-fdefc4c4` 2025-04-11 · Meet NEO, your robot butler in training | Bernt Børnich · 14 MB · com transcrição
+- [ ] `20250410-1b95d373` 2025-04-10 · This is what a digital coup looks like | Carole Cadwalladr · 18 MB · com transcrição
+- [ ] `20250409-03d38613` 2025-04-09 · Why are we sending critical metals to the dump? | Jeff More · 7 MB · com transcrição
+- [ ] `20250408-71925565` 2025-04-08 · Norse mythology’s climate lessons for the future | Lauren Fadiman · 8 MB · com transcrição
+- [ ] `20250407-f70ab987` 2025-04-07 · Parkour! How the sport keeps your body and mind fit | Taylor Lynn Carpenter · 7 MB · com transcrição
+- [ ] `20250406-d5406a8f` 2025-04-06 · Sunday Pick: How to mix business and family | Fixable · 32 MB · sem transcrição
+- [ ] `20250405-62f4b1f3` 2025-04-05 · The brilliance of "Bluey" — and why parents love it, too | Sarina Petersen · 15 MB · com transcrição
+- [ ] `20250404-b1549c2d` 2025-04-04 · The best way to lower Earth’s temperature — fast | Daniel Zavala-Araiza · 10 MB · com transcrição
+- [ ] `20250403-b0dc14d2` 2025-04-03 · The rise of China's homegrown brands — and why they matter | Roger Hu · 8 MB · com transcrição
+- [ ] `20250401-a25cfccd` 2025-04-01 · How disgust drives your politics | Cindy Kam · 17 MB · com transcrição
+- [ ] `20250331-56e7e069` 2025-03-31 · Is parenting advice leading to more anxious kids? | Mathilde H. Ross · 10 MB · com transcrição
+- [ ] `20250330-4f6975b4` 2025-03-30 · Sunday Pick: What happens to sex in midlife? A look at the "bedroom gap" | TED Health · 34 MB · sem transcrição
+- [ ] `20250329-161cf47f` 2025-03-29 · Work is broken. Gen Z can help fix it | Amanda Schneider · 13 MB · com transcrição
+- [ ] `20250328-3df3f765` 2025-03-28 · Why joy and flexibility are good for business | Rosie Sargeant · 8 MB · com transcrição
+- [ ] `20250327-02458e4d` 2025-03-27 · How industrial fishing sinks communities | Lamin Jassey · 9 MB · com transcrição
+- [ ] `20250326-0112bc8b` 2025-03-26 · A fresh approach to resolving conflicts | Darya Shaikh · 9 MB · com transcrição
+- [ ] `20250324-92c564bb` 2025-03-24 · The key to navigating change with confidence | Kristy Ellmer · 14 MB · com transcrição
+- [ ] `20250323-f68015a4` 2025-03-23 · TED Talks Daily Book Club: Talk to Me | Rich Benjamin · 40 MB · sem transcrição
+- [ ] `20250322-d8c4fa18` 2025-03-22 · An NBA champion's advice on being a top teammate | Shane Battier · 12 MB · com transcrição
+- [ ] `20250321-af2e043e` 2025-03-21 · A survival guide for musicians in the age of AI | Harvey Mason jr. · 14 MB · com transcrição
+- [ ] `20250320-c8c400af` 2025-03-20 · Is generosity the most underrated leadership skill? | Joe Davis · 8 MB · com transcrição
+- [ ] `20250319-7f1fcf0c` 2025-03-19 · An ethicist's guide to living a good life | Ira Bedzow · 25 MB · com transcrição
+- [ ] `20250318-9987d22d` 2025-03-18 · The science behind dramatically better conversations | Charles Duhigg · 13 MB · com transcrição
+- [ ] `20250317-965b461d` 2025-03-17 · How to see the future coming — and prepare for it | Jane McGonigal · 7 MB · com transcrição
+- [ ] `20250316-62f4b07e` 2025-03-16 · Sunday Pick: How to set boundaries and find peace (w/ Nedra Glover Tawwab) | How to Be a Better Human · 34 MB · sem transcrição
+- [ ] `20250315-9d407dcf` 2025-03-15 · A guide to self-love for skeptics | Dan Harris · 56 MB · com transcrição
+- [ ] `20250314-eef0e7d4` 2025-03-14 · How AI models steal creative work — and what to do about it | Ed Newton-Rex · 16 MB · com transcrição
+- [ ] `20250313-659ecc8a` 2025-03-13 · A concrete plan for sustainable cement | Ryan Gilliam · 7 MB · com transcrição
+- [ ] `20250312-109768f1` 2025-03-12 · What you're missing by focusing on the average | Sharon Zicherman · 7 MB · com transcrição
+- [ ] `20250311-a0f6b25f` 2025-03-11 · How light and code can transform a city | Leo Villareal · 10 MB · com transcrição
+- [ ] `20250310-f4f35db2` 2025-03-10 · The 7 pillars of unlocking potential | Anirudh Krishna · 14 MB · com transcrição
+- [ ] `20250309-8a3be04b` 2025-03-09 · Sunday Pick: The Past and Future of Gender in Sport | Good Sport · 28 MB · sem transcrição
+- [ ] `20250308-62364b4f` 2025-03-08 · How to make anxiety your friend | David H. Rosmarin · 15 MB · com transcrição
+- [ ] `20250307-1f8ad6dd` 2025-03-07 · Can AI match the human brain? | Surya Ganguli · 16 MB · com transcrição
+- [ ] `20250306-db6586c9` 2025-03-06 · What you can learn crossing the ocean in a canoe | Lehua Kamalu · 19 MB · com transcrição
+- [ ] `20250305-1a2e64d1` 2025-03-05 · How to finance the future of farming | Berry Marttin · 10 MB · com transcrição
+- [ ] `20250304-ea95892f` 2025-03-04 · How to handle grief at work and beyond | Meredith Wilson Parfet · 12 MB · com transcrição
+- [ ] `20250303-6d368062` 2025-03-03 · Why smell matters more than you think | Paule Joseph · 14 MB · com transcrição
+- [ ] `20250302-768b0b1d` 2025-03-02 · Sunday Pick: Cancelling cancel culture with Loretta Ross | ReThinking with Adam Grant · 36 MB · sem transcrição
+- [ ] `20250301-5fef9167` 2025-03-01 · Will AI make us the last generation to read and write? | Victor Riparbelli · 16 MB · com transcrição
+- [ ] `20250228-1154ad89` 2025-02-28 · Where DEI falls short — and how to rethink it | Y-Vonne Hutchinson · 7 MB · com transcrição
+- [ ] `20250227-1aaed4c1` 2025-02-27 · Trump, Europe, Ukraine and the uncertain world order | Ian Bremmer · 58 MB · com transcrição
+- [ ] `20250226-f6751e5d` 2025-02-26 · Lessons from history for a better future | Roman Krznaric · 14 MB · com transcrição
+- [ ] `20250225-d11f4b5c` 2025-02-25 · How to tame your advice monster | Michael Bungay Stanier · 15 MB · com transcrição
+- [ ] `20250223-037f375f` 2025-02-23 · Sunday Pick: How to find connection – and love – in everyday life (w/ Barbara Fredrickson) | How to Be a Better Human · 32 MB · sem transcrição
+- [ ] `20250222-f6fe0721` 2025-02-22 · TED Explores: Food for the Future | TED Countdown · 23 MB · sem transcrição
+- [ ] `20250221-f5603939` 2025-02-21 · Feeling stuck on climate change? Here’s what to do | Kris De Meyer · 14 MB · com transcrição
+- [ ] `20250220-a3e93d0d` 2025-02-20 · The food that fertilizes itself | Giles E.D. Oldroyd · 11 MB · com transcrição
+- [ ] `20250219-9eb2b698` 2025-02-19 · A fresh approach to international development | Faisal Saeed Al Mutar · 6 MB · com transcrição
+- [ ] `20250218-500da0aa` 2025-02-18 · Collagen's dirty secret — and its clean future | Fei Luo · 8 MB · com transcrição
+- [ ] `20250217-14ce18b4` 2025-02-17 · What if AI could spot your lies? | Riccardo Loconte · 16 MB · com transcrição
+- [ ] `20250216-172d5237` 2025-02-16 · A bold new chapter for TED | Chris Anderson · 57 MB · com transcrição
+- [ ] `20250215-7cefa4f1` 2025-02-15 · How little experiments can lead to big success | Emmanuel Acho and David Epstein · 52 MB · com transcrição
+- [ ] `20250214-04dfe939` 2025-02-14 · How to divorce as allies, not enemies | Allison O'Brien · 11 MB · com transcrição
+- [ ] `20250213-9f0eb906` 2025-02-13 · How AI will answer questions we haven't thought to ask | Aravind Srinivas · 12 MB · com transcrição
+- [ ] `20250212-23da17ce` 2025-02-12 · Why joy is a serious way to take action | Pattie Gonia · 10 MB · com transcrição
+- [ ] `20250211-e0fe3a71` 2025-02-11 · The power shift US politics needs | Anathea Chino · 10 MB · com transcrição
+- [ ] `20250210-4f4a3442` 2025-02-10 · Embrace your main character energy with Natasha Rothwell | On the Spot · 12 MB · com transcrição
+- [ ] `20250209-b87f034c` 2025-02-09 · Sunday Pick: A Healthier You: A cardiologist's guide to protecting your heart | TED Health · 24 MB · sem transcrição
+- [ ] `20250208-72fdc4e7` 2025-02-08 · Why daylight is the secret to great sleep | Christine Blume · 10 MB · com transcrição
+- [ ] `20250207-09cfaeb2` 2025-02-07 · The unique love between humans and dogs | Elias Weiss Friedman · 12 MB · com transcrição
+- [ ] `20250206-a63f609a` 2025-02-06 · Love, trust and marketing in the age of AI | Amaryllis Liampoti · 10 MB · com transcrição
+- [ ] `20250203-fb45dbb5` 2025-02-03 · Why do some bodies respond differently to disease? | Erika Moore · 15 MB · com transcrição
+- [ ] `20250202-9f708fb5` 2025-02-02 · Sunday Pick: A Black Utopia In North Carolina | Far Flung · 52 MB · sem transcrição
+- [ ] `20250201-09e10474` 2025-02-01 · AI won't plateau — if we give it time to think | Noam Brown · 13 MB · com transcrição
+- [ ] `20250131-fba81eaa` 2025-01-31 · The high-wire act of unlocking clean energy | Jason Huang · 13 MB · com transcrição
+- [ ] `20250130-24851fec` 2025-01-30 · The secret to telling a great story — in less than 60 seconds | Jenny Hoyos · 4 MB · com transcrição
+- [ ] `20250129-325600a1` 2025-01-29 · Why body language is the key to self-expression — and hot selfies | David Suh · 10 MB · com transcrição
+- [ ] `20250128-d54dddfa` 2025-01-28 · Are we alone in the universe? We're close to finding out | Lisa Kaltenegger · 11 MB · com transcrição
+- [ ] `20250126-b90d4087` 2025-01-26 · Sunday Pick: Sam Altman on the future of AI and humanity | ReThinking with Adam Grant · 39 MB · sem transcrição
+- [ ] `20250125-0dd832e7` 2025-01-25 · 6 ways to make better connections online | Margaux Miller · 12 MB · com transcrição
+- [ ] `20250124-a568d76f` 2025-01-24 · How AI is decoding ancient scrolls | Julian Schilliger and Youssef Nader · 13 MB · com transcrição
+- [ ] `20250123-65d53a8a` 2025-01-23 · Can salad dressing transform capitalism? | Alex Amouyel · 12 MB · com transcrição
+- [ ] `20250122-ed7d53d1` 2025-01-22 · Climate progress isn't a sprint — it's a marathon | Greg De Temmerman · 12 MB · com transcrição
+- [ ] `20250121-15afde1f` 2025-01-21 · Confessions of a recovering people pleaser | Baron Ryan · 9 MB · com transcrição
+- [ ] `20250120-42ec00fc` 2025-01-20 · I’m a conservative — and I care about the climate, too | Danielle Butcher Franz · 9 MB · com transcrição
+- [ ] `20250119-b747330a` 2025-01-19 · Sunday Pick: Why kindness is the secret to a successful business | Fixable · 31 MB · sem transcrição
+- [ ] `20250118-f71a0bad` 2025-01-18 · Can AI companions help heal loneliness? | Eugenia Kuyda · 13 MB · com transcrição
+- [ ] `20250116-0688e811` 2025-01-16 · The art of marketing — for good | Raja Rajamannar · 15 MB · com transcrição
+- [ ] `20250115-c14e3b2b` 2025-01-15 · How distributed work can unlock your potential | Avani Prabhakar · 12 MB · com transcrição
+- [ ] `20250114-eb3eaf25` 2025-01-14 · A hospital in the cloud bringing health care anywhere in the world | Mohamed Aburawi · 17 MB · com transcrição
+- [ ] `20250113-4f2ec631` 2025-01-13 · Solar energy is even cheaper than you think | Jenny Chase · 9 MB · com transcrição
+- [ ] `20250112-7daa96a3` 2025-01-12 · Sunday Pick: Design Matters | Colin Greenwood · 34 MB · sem transcrição
+- [ ] `20250111-5dfdfa49` 2025-01-11 · The biggest global risks for 2025 | Ian Bremmer · 27 MB · com transcrição
+- [ ] `20250110-333c26a3` 2025-01-10 · Does your heartbeat shape your sense of time? | Irena Arslanova · 10 MB · com transcrição
+- [ ] `20250109-e9c1fbe6` 2025-01-09 · The potential US TikTok ban — and what's at stake | Clay Shirky · 37 MB · com transcrição
+- [ ] `20250108-a786c6d4` 2025-01-08 · Why violence is rising with global temperatures | Peter Schwartzstein · 6 MB · com transcrição
+- [ ] `20250107-2cff6dce` 2025-01-07 · How AI can bridge the Deaf and hearing worlds | Adam Munder · 6 MB · com transcrição
+- [ ] `20250106-bee9d396` 2025-01-06 · How to feed 10 billion people — without destroying nature | Andy Jarvis · 11 MB · com transcrição
+- [ ] `20250105-7861b612` 2025-01-05 · Sunday Pick: Can I speed up my metabolism? | Body Stuff · 31 MB · sem transcrição
+- [ ] `20250104-f111fbc4` 2025-01-04 · How community-led research drives social change | Monica Malta · 8 MB · com transcrição
+- [ ] `20250103-ffcd97c6` 2025-01-03 · What does poverty look like on a plate? | Huiyi Lin · 15 MB · com transcrição
+- [ ] `20250102-ee5eb3f6` 2025-01-02 · How to reclaim your life from work | Simone Stolzoff · 10 MB · com transcrição
+- [ ] `20250101-2cd766a4` 2025-01-01 · The 1-minute secret to forming a new habit | Christine Carter · 12 MB · com transcrição
+- [ ] `20241231-e0807446` 2024-12-31 · 12 truths I learned from life and writing | Anne Lamott · 16 MB · com transcrição
+- [ ] `20241230-129eda24` 2024-12-30 · Why you should start thinking about death | How to Be a Better Human · 35 MB · sem transcrição
+- [ ] `20241229-5d0c2752` 2024-12-29 · Sunday Pick: How to be productive without burning out with Cal Newport | ReThinking · 41 MB · sem transcrição
+- [ ] `20241228-0a87752b` 2024-12-28 · Why you should make a spectacle out of life with Lear deBessonet | How to Be a Better Human · 36 MB · sem transcrição
+- [ ] `20241227-8b860dff` 2024-12-27 · Break the bad news bubble (Part 2) | Angus Hervey · 9 MB · com transcrição
+- [ ] `20241226-57de3f83` 2024-12-26 · The mind-reading potential of AI | Chin-Teng Lin · 13 MB · com transcrição
+- [ ] `20241225-386190e4` 2024-12-25 · Why do we kiss under mistletoe? | Carlos Reif · 5 MB · com transcrição
+- [ ] `20241224-a940e8fc` 2024-12-24 · Can AI master the art of humor? | Bob Mankoff · 13 MB · com transcrição
+- [ ] `20241223-1a4b244f` 2024-12-23 · How to protect your emotional health during the holidays | Guy Winch · 55 MB · com transcrição
+- [ ] `20241222-d10cdd84` 2024-12-22 · Sunday Pick: Friction 101: How to make the right things easier and wrong things harder | Fixable · 36 MB · sem transcrição
+- [ ] `20241221-98b91282` 2024-12-21 · What's our relationship to AI? It's complicated | AC Coppens, Kasley Killam and Apolinário Passos · 79 MB · com transcrição
+- [ ] `20241220-88f032ac` 2024-12-20 · The greatest show on Earth — for kids who need it most | Sahba Aminikia · 19 MB · com transcrição
+- [ ] `20241219-3d40c243` 2024-12-19 · 3 reasons to take risks like a teenager | Adriana Galván · 8 MB · com transcrição
+- [ ] `20241218-5b5935c3` 2024-12-18 · The absurd inequality of climate work — and how to fix it | Joshua Amponsem · 11 MB · com transcrição
+- [ ] `20241217-9f089808` 2024-12-17 · Can you love your body — and still want to change it? | Gabriella Lascano · 10 MB · com transcrição
+- [ ] `20241216-b6d3d6f7` 2024-12-16 · How to make big decisions in challenging circumstances | Jonathan Reimer · 15 MB · com transcrição
+- [ ] `20241215-7cb5a5f1` 2024-12-15 · Sunday Pick: Humanity’s first AI election with WIRED's Vittoria Elliott | The TED AI Show · 38 MB · sem transcrição
+- [ ] `20241214-4d54e802` 2024-12-14 · Unions for climate action! | Payton M. Wilkins · 10 MB · com transcrição
+- [ ] `20241213-acb26473` 2024-12-13 · Want to give a great presentation? Use ugly sketches | Martin J. Eppler · 12 MB · com transcrição
+- [ ] `20241211-603c54fb` 2024-12-11 · Why your body fights weight loss | Katherine Saunders · 12 MB · com transcrição
+- [ ] `20241210-88945795` 2024-12-10 · This refrigerator is saving lives | Norah Magero · 10 MB · com transcrição
+- [ ] `20241209-025e026a` 2024-12-09 · How your childhood toys tell your life story | Chris Byrne · 8 MB · com transcrição
+- [ ] `20241208-f187d391` 2024-12-08 · Sunday Pick: A Healthier You: A 5-step guide to better doctor visits | TED Health · 7 MB · sem transcrição
+- [ ] `20241207-e5035022` 2024-12-07 · The trick to powerful public speaking | Lawrence Bernstein · 10 MB · com transcrição
+- [ ] `20241206-3631983a` 2024-12-06 · How a deepfake almost ruined my political career | Cara Hunter · 9 MB · com transcrição
+- [ ] `20241205-6d9315c4` 2024-12-05 · The real-world danger of online myths | Vidhya Ramalingam · 9 MB · com transcrição
+- [ ] `20241202-415ea7fd` 2024-12-02 · How AI is saving billions of years of human research time | Max Jaderberg · 11 MB · com transcrição
+- [ ] `20241201-b0280767` 2024-12-01 · Sunday Pick: How many friends do I need? · 12 MB · sem transcrição
+- [ ] `20241130-d4d8e78a` 2024-11-30 · Can Europe win the age of AI? | Thomas Dohmke · 13 MB · com transcrição
+- [ ] `20241128-81aa5b54` 2024-11-28 · Why aren't there more Native American restaurants? | Sean Sherman · 11 MB · com transcrição
+- [ ] `20241127-56ad907c` 2024-11-27 · Our savory, spicy, significant relationship with food | June Jo Lee · 6 MB · com transcrição
+- [ ] `20241126-f90e4360` 2024-11-26 · Can curiosity heal division? | Scott Shigeoka · 6 MB · com transcrição
+- [ ] `20241124-b6d4e656` 2024-11-24 · Sunday Pick: Yuval Noah Harari on what history teaches us about justice and peace · 25 MB · sem transcrição
+- [ ] `20241123-a334cdfe` 2024-11-23 · Is AI progress stuck? | Jennifer Golbeck · 8 MB · com transcrição
+- [ ] `20241122-13211f03` 2024-11-22 · The foods humanity forgot — and how we're bringing them back | Helianti Hilman · 5 MB · com transcrição
+- [ ] `20241120-7018ba8c` 2024-11-20 · How to be an "apocalyptic optimist" | Dana R. Fisher · 7 MB · com transcrição
+- [ ] `20241119-8f10c296` 2024-11-19 · Ask dumb questions, embrace mistakes — and other lessons on innovation | Dave Raggio · 5 MB · com transcrição
+- [ ] `20241118-db29c786` 2024-11-18 · A mouse with two dads — and a new frontier for biology | Katsuhiko Hayashi · 6 MB · com transcrição
+- [ ] `20241117-3d79f8c2` 2024-11-17 · Sunday Pick: Unsolicited Advice: Can the Democratic Party move fast and fix things? · 19 MB · sem transcrição
+- [ ] `20241116-0df7aea4` 2024-11-16 · A menu of foods we might lose forever | Sam Kass · 8 MB · com transcrição
+- [ ] `20241115-704fec51` 2024-11-15 · Why spending smarter beats bigger budgets | Karthik Muralidharan · 8 MB · com transcrição
+- [ ] `20241114-cdabfca9` 2024-11-14 · K-pop, cutting-edge tech and other ways Asia is shaping the world | Neeraj Aggarwal · 7 MB · com transcrição
+- [ ] `20241113-a19eabef` 2024-11-13 · From prison to purpose through wildland firefighting | Royal Ramey · 11 MB · com transcrição
+- [ ] `20241111-3f8fd4da` 2024-11-11 · Trump’s 2024 election win — and what’s next | Ian Bremmer · 28 MB · com transcrição
+- [ ] `20241110-2177a8a5` 2024-11-10 · Sunday Pick: The meaning of embodiment w/ Prentis Hemphill | How to Be a Better Human · 23 MB · sem transcrição
+- [ ] `20241108-af556eaf` 2024-11-08 · 3 practices for wisdom and wholeness | Krista Tippett · 9 MB · com transcrição
+- [ ] `20241107-c7b86d93` 2024-11-07 · Listen to your intuition — it can help you navigate the future | Hrund Gunnsteinsdóttir · 6 MB · com transcrição
+- [ ] `20241106-3cdcf959` 2024-11-06 · Why you think you look bad in photos | Teri Hofford · 9 MB · com transcrição
+- [ ] `20241105-b8107078` 2024-11-05 · Democracy is being tested. Citizen assemblies can help | Ketakandriana Rafitoson · 13 MB · com transcrição
+- [ ] `20241104-5f11e58f` 2024-11-04 · Luxury, not landfill — the waste-free future of fashion | Joon Silverstein · 8 MB · com transcrição
+- [ ] `20241103-4183eda8` 2024-11-03 · Sunday Pick: How to change your workplace | WorkLife with Adam Grant · 21 MB · sem transcrição
+- [ ] `20241102-4b40febd` 2024-11-02 · How AI could hack democracy | Lawrence Lessig · 13 MB · com transcrição
+- [ ] `20241101-297d2ec5` 2024-11-01 · How to defend democracy — and fight autocracy | Leopoldo Lopez · 12 MB · com transcrição
+- [ ] `20241031-a211d9b9` 2024-10-31 · 5 ways leaders can adapt to shifting geopolitics | Nikolaus S. Lang · 9 MB · com transcrição
+- [ ] `20241030-82295c28` 2024-10-30 · Poetry and music that reaches across the digital void | Elle Cordova · 5 MB · com transcrição
+- [ ] `20241029-958c4cd1` 2024-10-29 · The tipping point I got wrong | Malcolm Gladwell · 11 MB · com transcrição
+- [ ] `20241028-2e02acd0` 2024-10-28 · A lens on Georgia's survival in the shadow of a superpower | Daro Sulakauri · 8 MB · com transcrição
+- [ ] `20241027-087fdc8d` 2024-10-27 · Sunday Pick: How to be an adult — and how to raise one | How to Be a Better Human · 21 MB · sem transcrição
+- [ ] `20241026-3ba49622` 2024-10-26 · Why don’t vampires cast reflections? | Eric Nuzum · 7 MB · com transcrição
+- [ ] `20241025-65fb98cb` 2024-10-25 · Networking doesn't have to feel gross | Daniel Hallak · 9 MB · com transcrição
+- [ ] `20241024-9e14ec90` 2024-10-24 · Your empty wine bottle could help rebuild coastlines | Franziska Trautmann · 6 MB · com transcrição
+- [ ] `20241023-5f6df86f` 2024-10-23 · How a worm could save humanity from bad AI | Ramin Hasani · 8 MB · com transcrição
+- [ ] `20241022-b24c909e` 2024-10-22 · A food system that fights climate change — instead of causing it | Gonzalo Muñoz · 6 MB · com transcrição
+- [ ] `20241021-7933cc86` 2024-10-21 · Could we replace data centers with … plant DNA? | Cliff Kapono and Keolu Fox · 7 MB · com transcrição
+- [ ] `20241020-e7574c71` 2024-10-20 · Sunday Pick: The secret to success isn’t power – it’s status · 20 MB · sem transcrição
+- [ ] `20241019-dbf84187` 2024-10-19 · Why creativity thrives on challenges | Jon M. Chu · 35 MB · com transcrição
+- [ ] `20241018-83771596` 2024-10-18 · Will the end of economic growth come by design — or disaster? | Gaya Herrington · 8 MB · com transcrição
+- [ ] `20241017-04e24101` 2024-10-17 · A sonic journey through the universe | Felipe Sánchez Luna · 7 MB · com transcrição
+- [ ] `20241016-cfd38055` 2024-10-16 · What long COVID taught me about life (and data) | Giorgia Lupi · 8 MB · com transcrição
+- [ ] `20241015-8d4ebc63` 2024-10-15 · A medical mythbuster's mission to improve health care | Joel Bervell · 12 MB · com transcrição
+- [ ] `20241014-6f1015d4` 2024-10-14 · Harris vs. Trump — and what’s at stake for the world | Ian Bremmer · 33 MB · com transcrição
+- [ ] `20241013-9e46cf19` 2024-10-13 · Sunday Pick: Unsolicited Advice: Why is Amazon dragging its employees back into the office? · 19 MB · sem transcrição
+- [ ] `20241012-2b2d3ee4` 2024-10-12 · Is someone you love suffering in silence? Here's what to do | Gus Worland · 8 MB · com transcrição
+- [ ] `20241011-661280a9` 2024-10-11 · How to fight (and win) an information war | Peter Pomerantsev · 11 MB · com transcrição
+- [ ] `20241010-941c89cf` 2024-10-10 · How regenerative agriculture brings life back to the land | Gabe Brown · 10 MB · com transcrição
+- [ ] `20241008-4dc38a05` 2024-10-08 · The probe on a mission to touch the Sun | Nour E. Rawafi · 14 MB · com transcrição
+- [ ] `20241007-74e62fb3` 2024-10-07 · What’s next for immersive storytelling? | Mark Grimmer · 8 MB · com transcrição
+- [ ] `20241006-e9d233f0` 2024-10-06 · Sunday Pick: An Indigenous Mixtape from Lima, Peru · 27 MB · sem transcrição
+- [ ] `20241005-dad00498` 2024-10-05 · The otters of Singapore — and other unexpected wildlife thriving in cities | Philip Johns · 8 MB · com transcrição
+- [ ] `20241004-2aa6fbc2` 2024-10-04 · The hidden forces behind your food choices | Sarah Lake · 6 MB · com transcrição
+- [ ] `20241003-c8282f62` 2024-10-03 · The power of personalization in the age of AI | Mark Abraham · 8 MB · com transcrição
+- [ ] `20241002-ce94d9dd` 2024-10-02 · Everything is improvisation — including this TED Talk | Reggie Watts · 6 MB · com transcrição
+- [ ] `20241001-54865088` 2024-10-01 · How to come together in a meaningful way | Priya Parker · 22 MB · com transcrição
+- [ ] `20240930-245d84e5` 2024-09-30 · How quadratic funding could finance your dreams | Kevin Owocki · 7 MB · com transcrição
+- [ ] `20240929-efed4551` 2024-09-29 · Sunday Pick: The UN is speaking up about AI — here's what they're saying · 33 MB · com transcrição
+- [ ] `20240928-6acc08b7` 2024-09-28 · What makes a good life? A neuroscientist and a global financial CEO answer | TED Intersections · 18 MB · com transcrição
+- [ ] `20240927-c4f32d7a` 2024-09-27 · Can AI preserve your most precious memories? | Pau Aleikum Garcia · 8 MB · com transcrição
+- [ ] `20240926-91676442` 2024-09-26 · Break the bad news bubble (Part 1) | Angus Hervey · 13 MB · com transcrição
+- [ ] `20240925-f396434b` 2024-09-25 · The sweet future of vertical farming | Hiroki Koga · 7 MB · com transcrição
+- [ ] `20240924-30d0eb83` 2024-09-24 · How to make your cat happier — in 3 minutes | Nicky Trevorrow · 8 MB · com transcrição
+- [ ] `20240923-d67b2d24` 2024-09-23 · Capitalism broke the climate. Now it can fix it | Akshat Rathi · 8 MB · com transcrição
+- [ ] `20240922-f291050f` 2024-09-22 · Sunday Pick: Vibe Check with Elise Hu · 30 MB · sem transcrição
+- [ ] `20240921-c4948b2d` 2024-09-21 · What’s the future of food? A chef and a cardiologist answer | TED Intersections · 15 MB · com transcrição
+- [ ] `20240920-2162f34e` 2024-09-20 · A bold plan to rewild the Earth — at massive scale | Kristine McDivitt Tompkins · 8 MB · com transcrição
+- [ ] `20240919-1d4fdd69` 2024-09-19 · Can dogs detect the next pandemic before it begins? | Glen J. Golden · 9 MB · com transcrição
+- [ ] `20240918-5b55adfa` 2024-09-18 · Time traveling with AI to connect with lost loved ones | Amy Kurzweil · 12 MB · com transcrição
+- [ ] `20240917-63836cda` 2024-09-17 · The rise of virtual humans — and what they mean for the future | Sara Giusto · 6 MB · com transcrição
+- [ ] `20240915-2c5984c6` 2024-09-15 · TED Talks Daily Book Club | Are smartphones ruining childhood? | Jonathan Haidt · 23 MB · com transcrição
+- [ ] `20240914-2bb40054` 2024-09-14 · What makes us human in the age of AI? A psychologist and a technologist answer | TED Intersections · 16 MB · com transcrição
+- [ ] `20240913-017c6369` 2024-09-13 · The recipe for a healthy climate starts at the dinner table | Anthony Myint · 8 MB · com transcrição
+- [ ] `20240912-73617995` 2024-09-12 · The arrest of Telegram CEO Pavel Durov — and why you should care | Eli Pariser · 32 MB · com transcrição
+- [ ] `20240911-2b8497fa` 2024-09-11 · To end extreme poverty, give cash — not advice | Rory Stewart · 9 MB · com transcrição
+- [ ] `20240910-53f211fb` 2024-09-10 · Can math help repair democracy? | Sam Wang · 7 MB · com transcrição
+- [ ] `20240909-b5383792` 2024-09-09 · How to find laughter anywhere | Chris Duffy · 5 MB · com transcrição
+- [ ] `20240908-0de2bc05` 2024-09-08 · Sunday Pick: Could your new best friend be an AI-powered NPC? | The TED AI Show · 19 MB · sem transcrição
+- [ ] `20240907-8c317512` 2024-09-07 · What does it take to create change? An artist and a conservationist answer | TED Intersections · 15 MB · com transcrição
+- [ ] `20240906-e1c1d78d` 2024-09-06 · A controversial play — and what it taught me about the psychology of climate | David Finnigan · 11 MB · com transcrição
+- [ ] `20240905-5fe498d1` 2024-09-05 · How to turn the tables on food waste | Dana Gunders · 8 MB · com transcrição
+- [ ] `20240904-2b33a9ea` 2024-09-04 · 3 skills every middle school boy needs | Jerome Hunter · 6 MB · com transcrição
+- [ ] `20240903-27f4640d` 2024-09-03 · How to ask for more — and get it | Alex Carter · 9 MB · com transcrição
+- [ ] `20240902-453c71d5` 2024-09-02 · Why do Americans and Canadians celebrate Labor Day? | Kenneth C. Davis · 3 MB · com transcrição
+- [ ] `20240901-48fcaeb6` 2024-09-01 · Sunday Pick: How to spot a bully in the workplace | Fixable · 21 MB · com transcrição
+- [ ] `20240831-eeb92d39` 2024-08-31 · TED Intersections: What makes you "you"? An actor and a neuroscientist answer | Yara Shahidi and Anil Seth · 14 MB · com transcrição
+- [ ] `20240830-d889a614` 2024-08-30 · The case for good jobs — and why they're good for business too | Zeynep Ton · 9 MB · com transcrição
+- [ ] `20240829-b666a6e6` 2024-08-29 · How testosterone and culture shape behavior | Carole K. Hooven · 9 MB · com transcrição
+- [ ] `20240828-6ef3e6e4` 2024-08-28 · The beautiful paradoxes of a multicultural identity | Farhad Mohit · 4 MB · com transcrição
+- [ ] `20240827-beb1c9f7` 2024-08-27 · Want to get ahead at work? Risk the awkward moments | Henna Pryor · 10 MB · com transcrição
+- [ ] `20240826-547c38c3` 2024-08-26 · The invisible networks shaping your everyday life | Deb Chachra · 9 MB · com transcrição
+- [ ] `20240825-fc7f033c` 2024-08-25 · TED Talks Daily Book Club: The Anxious Generation | Jonathan Haidt · 38 MB · sem transcrição
+- [ ] `20240824-be705d59` 2024-08-24 · Yes, you can be an entrepreneur too | Saamra Mekuria-Grillo · 7 MB · com transcrição
+- [ ] `20240823-b7b8ade2` 2024-08-23 · Meet our planet's hidden defenders | Anjan Sundaram · 7 MB · com transcrição
+- [ ] `20240822-7b3d20eb` 2024-08-22 · How to empower farmers — and nourish the planet | Agnes Kalibata · 7 MB · com transcrição
+- [ ] `20240821-a227de2d` 2024-08-21 · How to prevent — or stop — a war | Gabrielle Rifkind · 8 MB · com transcrição
+- [ ] `20240820-ae28314f` 2024-08-20 · How to end malaria once and for all | Abdoulaye Diabaté · 8 MB · com transcrição
+- [ ] `20240818-69cb45b8` 2024-08-18 · Sunday Pick: How to develop the habits you want – and get rid of the ones you don’t · 21 MB · sem transcrição
+- [ ] `20240817-438fbec6` 2024-08-17 · The missing piece of the clean energy transition | Sheila Ngozi Oparaocha · 7 MB · com transcrição
+- [ ] `20240816-70278cc7` 2024-08-16 · How entrepreneurs can unlock their full potential | Jay Bailey · 9 MB · com transcrição
+- [ ] `20240815-20ab9220` 2024-08-15 · The intersection of war and climate change | Victor Ochen · 7 MB · com transcrição
+- [ ] `20240814-c60d4ecd` 2024-08-14 · The tipping points of climate change — and where we stand | Johan Rockström · 11 MB · com transcrição
+- [ ] `20240813-5e824e6d` 2024-08-13 · Are your coping mechanisms healthy? | Andrew Miki · 7 MB · com transcrição
+- [ ] `20240812-11ce2c4a` 2024-08-12 · The astonishing future of immersive live entertainment | Willie Williams · 9 MB · com transcrição
+- [ ] `20240811-6fc6705b` 2024-08-11 · Sunday Pick: How to survive a losing team · 18 MB · sem transcrição
+- [ ] `20240810-d5a68126` 2024-08-10 · The breakthrough power of young leaders | Mohan Sivaloganathan · 8 MB · com transcrição
+- [ ] `20240809-c820f881` 2024-08-09 · An anthem for peace and justice from Israeli and Palestinian youth | Jerusalem Youth Chorus · 5 MB · com transcrição
+- [ ] `20240808-916476cc` 2024-08-08 · The innovators building Africa's thriving tech scene | Peace Itimi · 5 MB · com transcrição
+- [ ] `20240807-06477f7a` 2024-08-07 · The Olympic spirit — and how you can tap into it | Allyson Felix · 31 MB · com transcrição
+- [ ] `20240806-bad9d6e0` 2024-08-06 · How to disagree with respect — not hate | Spencer J. Cox · 8 MB · com transcrição
+- [ ] `20240805-89c5960f` 2024-08-05 · The unsung heroes putting climate solutions into practice | Aline Sousa · 5 MB · com transcrição
+- [ ] `20240804-2cfccdbe` 2024-08-04 · Sunday Pick: How free solo climber Alex Honnold faces fear · 26 MB · sem transcrição
+- [ ] `20240803-62292f48` 2024-08-03 · The ancient origins of the Olympics | Armand D'Angour · 3 MB · com transcrição
+- [ ] `20240801-de760c56` 2024-08-01 · Why isn't the climate movement voting? | Nathaniel Stinnett · 8 MB · com transcrição
+- [ ] `20240731-783daeb1` 2024-07-31 · The secret to finding your ideal workplace | Marion Campan · 10 MB · com transcrição
+- [ ] `20240729-562f2651` 2024-07-29 · The secret force for limitless energy? Lasers | Tammy Ma · 9 MB · com transcrição
+- [ ] `20240728-a9ae16a4` 2024-07-28 · TED Talks Daily Book Club: Come Together | Emily Nagoski · 19 MB · sem transcrição
+- [ ] `20240727-a634e10b` 2024-07-27 · How buildings can improve life — inside and out | Doris Sung · 7 MB · com transcrição
+- [ ] `20240726-dbcf0921` 2024-07-26 · War journalism should be rooted in empathy — not violence | Bel Trew · 10 MB · com transcrição
+- [ ] `20240725-11c4ad8f` 2024-07-25 · The problem with food and climate — and how to fix it | Jonathan Foley · 8 MB · com transcrição
+- [ ] `20240724-439246c5` 2024-07-24 · The satellite helping slow climate change — right now | Millie Chu Baird · 5 MB · com transcrição
+- [ ] `20240723-83ad6b25` 2024-07-23 · What to do when you offend someone | Lambers Fisher · 8 MB · com transcrição
+- [ ] `20240722-649edfda` 2024-07-22 · What's possible when the arts belong to everybody | Lear deBessonet with Brian Stokes Mitchell · 10 MB · com transcrição
+- [ ] `20240721-039b7786` 2024-07-21 · Sunday Pick: How much water do you actually need a day? · 21 MB · sem transcrição
+- [ ] `20240720-5234af30` 2024-07-20 · How to claim your leadership power | Michael Timms · 8 MB · sem transcrição
+- [ ] `20240719-c12e5b5d` 2024-07-19 · Bravery, brilliance and RuPaul Charles | On the Spot · 6 MB · sem transcrição
+- [ ] `20240718-ce0fecff` 2024-07-18 · Why young people are worse off than their parents — and what to do about it | Scott Galloway and Chris Anderson · 34 MB · sem transcrição
+- [ ] `20240717-d0ba058d` 2024-07-17 · Quantum computers aren’t what you think — they’re cooler | Hartmut Neven · 7 MB · com transcrição
+- [ ] `20240716-83ab1911` 2024-07-16 · Can America come together after the Trump assassination attempt? | Ian Bremmer · 23 MB · com transcrição
+- [ ] `20240715-0444b30a` 2024-07-15 · My search for proof aliens exist | Avi Loeb · 10 MB · com transcrição
+- [ ] `20240714-66a87673` 2024-07-14 · Sunday Pick: Mexico City · 13 MB · sem transcrição
+- [ ] `20240713-8cc3ed82` 2024-07-13 · How farmworkers are fighting extreme heat | Jon Esformes and Gerardo Reyes Chávez · 10 MB · com transcrição
+- [ ] `20240712-69cfc0d7` 2024-07-12 · 3 ideas for communicating across the political divide | Isaac Saul · 8 MB · com transcrição
+- [ ] `20240711-fa5139a9` 2024-07-11 · The alchemy of pop | Kesha · 8 MB · com transcrição
+- [ ] `20240710-7e73f1ed` 2024-07-10 · The fight over minerals for green energy — and a better way forward | Saleem Ali · 8 MB · com transcrição
+- [ ] `20240709-76b3c917` 2024-07-09 · AI that connects the digital and physical worlds | Anima Anandkumar · 7 MB · com transcrição
+- [ ] `20240708-13888ecf` 2024-07-08 · Lessons from my father’s final days | Laurel Braitman · 9 MB · com transcrição
+- [ ] `20240707-3bd32021` 2024-07-07 · Reducing toxic polarization – one conversation at a time | Dave Isay · 11 MB · sem transcrição
+- [ ] `20240706-4f4cc062` 2024-07-06 · The secret ingredients of great hospitality | Will Guidara · 9 MB · com transcrição
+- [ ] `20240705-9be9cf85` 2024-07-05 · Could psychedelics help patients in therapy? | Benjamin Lewis · 8 MB · com transcrição
+- [ ] `20240704-009b37f7` 2024-07-04 · Democracy requires disagreement. Here's how to do it better | Bret Stephens and Yordanos Eyoel · 10 MB · com transcrição
+- [ ] `20240703-8d3fcf8a` 2024-07-03 · Magic and wonder in the age of AI | David Kwong · 9 MB · com transcrição
+- [ ] `20240701-d9d81a30` 2024-07-01 · Next up for AI? Dancing robots | Catie Cuan · 6 MB · com transcrição
+- [ ] `20240630-e2413d91` 2024-06-30 · TED Talks Daily Book Club: Horse Barbie | Geena Rocero · 26 MB · sem transcrição
+- [ ] `20240628-1c320b33` 2024-06-28 · Lessons from people already adapting to the climate crisis | Dorcas Naishorua · 6 MB · com transcrição
+- [ ] `20240627-05e36a61` 2024-06-27 · The hidden danger of lead in soil | Yvette Cabrera · 8 MB · com transcrição
+- [ ] `20240626-1a4a0953` 2024-06-26 · The last 6 decades of AI — and what comes next | Ray Kurzweil · 8 MB · com transcrição
+- [ ] `20240625-5d21ef04` 2024-06-25 · How you could see inside your body — with a micro-robot | Alex Luebke, Vivek Kumbhari · 6 MB · com transcrição
+- [ ] `20240624-24e55dd3` 2024-06-24 · A scientific breakthrough that could transform how we produce food | David Friedberg · 40 MB · com transcrição
+- [ ] `20240623-fc2ac0cb` 2024-06-23 · Sunday Pick: Canadian Prime Minister Justin Trudeau on facing impostor syndrome and taking criticism · 24 MB · com transcrição
+- [ ] `20240622-c7f60b9a` 2024-06-22 · Why US laws must expand beyond the nuclear family | Diana Adams · 12 MB · com transcrição
+- [ ] `20240620-1c8dd589` 2024-06-20 · Is cultivated meat the future of food? | Uma Valeti · 9 MB · com transcrição
+- [ ] `20240619-56c4056d` 2024-06-19 · A master chef's take on food, culture and community | Marcus Samuelsson · 34 MB · com transcrição
+- [ ] `20240617-75a0b6bf` 2024-06-17 · How to spot authoritarianism — and choose democracy | Ian Bassin · 11 MB · com transcrição
+- [ ] `20240616-6c9e71d0` 2024-06-16 · Sunday Pick: Fixable Live - A conversation with Scott Galloway · 20 MB · sem transcrição
+- [ ] `20240615-adc3a5d9` 2024-06-15 · A second chance for fathers to connect with their kids | Charles C. Daniels, Jr. · 13 MB · com transcrição
+- [ ] `20240614-8b344fcd` 2024-06-14 · Why you should talk about your anxiety at work | Adam Whybrew · 8 MB · com transcrição
+- [ ] `20240613-817ebe62` 2024-06-13 · Why AI needs a "nutrition label" | Kasia Chmielinski · 9 MB · com transcrição
+- [ ] `20240612-6bfed289` 2024-06-12 · Entertainment is getting an AI upgrade | Kylan Gibbs · 6 MB · com transcrição
+- [ ] `20240610-53cece3f` 2024-06-10 · What DEI gets wrong — and how to do it right | Paolo Gaudiano · 9 MB · com transcrição
+- [ ] `20240609-3850c7af` 2024-06-09 · Sunday Pick: Design Matters with Carrie Brownstein · 38 MB · sem transcrição
+- [ ] `20240608-ad815b30` 2024-06-08 · 12 predictions for the future of technology | Vinod Khosla · 6 MB · com transcrição
+- [ ] `20240607-b908d2fd` 2024-06-07 · Why broken hearts hurt — and what heals them | Yoram Yovell · 8 MB · com transcrição
+- [ ] `20240606-a0db5db2` 2024-06-06 · How to use venture capital for good | Freada Kapor Klein · 9 MB · com transcrição
+- [ ] `20240605-2280c1e6` 2024-06-05 · A snack’s journey from the farm to your mouth | Aruna Rangachar Pohl · 9 MB · com transcrição
+- [ ] `20240604-46b62c16` 2024-06-04 · Your right to repair AI systems | Rumman Chowdhury · 7 MB · com transcrição
+- [ ] `20240603-b0f19caa` 2024-06-03 · The difference between false empathy and true support | Chezare A. Warren · 6 MB · com transcrição
+- [ ] `20240602-8436237c` 2024-06-02 · Sunday Pick: What really went down at OpenAI and the future of regulation w/ Helen Toner · 25 MB · sem transcrição
+- [ ] `20240601-0555eb2c` 2024-06-01 · How to imagine a better future for democracy | adrienne maree brown and Baratunde Thurston · 10 MB · com transcrição
+- [ ] `20240531-75d0516d` 2024-05-31 · An optimist's take on reskilling in the age of AI | Sagar Goel · 6 MB · com transcrição
+- [ ] `20240530-6eec9233` 2024-05-30 · My quest to cure prion disease — before it's too late | Sonia Vallabh · 11 MB · com transcrição
+- [ ] `20240529-d11efeec` 2024-05-29 · Be courageous! A call to speak up for what you believe | Bari Weiss · 14 MB · com transcrição
+- [ ] `20240528-0474f41a` 2024-05-28 · The problem with being "too nice" at work | Tessa West · 11 MB · com transcrição
+- [ ] `20240526-7a31edbf` 2024-05-26 · Sunday Pick: How to make a fan — from F1 to Banana Ball · 20 MB · sem transcrição
+- [ ] `20240525-5ab0b2fc` 2024-05-25 · How a "Hi Level" mindset helps you realize your potential | Cordae · 8 MB · com transcrição
+- [ ] `20240524-31584143` 2024-05-24 · Are we celebrating the wrong leaders? | Martin Gutmann · 10 MB · com transcrição
+- [ ] `20240523-6c1f4aa1` 2024-05-23 · With AI, anyone can be a coder now | Thomas Dohmke · 9 MB · com transcrição
+- [ ] `20240522-ff617afb` 2024-05-22 · The good news you might have missed | Angus Hervey · 6 MB · com transcrição
+- [ ] `20240521-5d6db2d0` 2024-05-21 · How to fight for democracy in the shadow of autocracy | Fatma Karume · 10 MB · com transcrição
+- [ ] `20240520-5ac64ce4` 2024-05-20 · The luminous mystery of fireflies | Wan Faridah Akmal Jusoh · 8 MB · com transcrição
+- [ ] `20240519-ccb33186` 2024-05-19 · Sunday Pick: Why people and AI make good business partners · 10 MB · sem transcrição
+- [ ] `20240518-b20d6c8a` 2024-05-18 · How fantasy worlds can spark real change | Annalee Newitz · 9 MB · com transcrição
+- [ ] `20240517-44d71176` 2024-05-17 · The science of lifespan — and the impact of your five senses | Christi Gendron · 7 MB · com transcrição
+- [ ] `20240516-ee11e49a` 2024-05-16 · The workers rebuilding communities after natural disasters | Saket Soni · 8 MB · com transcrição
+- [ ] `20240515-374224a2` 2024-05-15 · With spatial intelligence, AI will understand the real world | Fei-Fei Li · 9 MB · com transcrição
+- [ ] `20240514-0e800db6` 2024-05-14 · Why the world needs more builders — and less "us vs. them" | Daniel Lubetzky · 13 MB · com transcrição
+- [ ] `20240513-71f46538` 2024-05-13 · An activist investor on challenging the status quo | Bill Ackman · 15 MB · com transcrição
+- [ ] `20240512-f479ca90` 2024-05-12 · Sunday Pick: How to care for the people who take care of us (w/ Ai-jen Poo) · 24 MB · sem transcrição
+- [ ] `20240511-5383f624` 2024-05-11 · 1 simple question that could improve women's health | Meryam Sugulle · 10 MB · com transcrição
+- [ ] `20240510-42d54990` 2024-05-10 · How aerosols brighten clouds — and cool the planet | Sarah J. Doherty · 8 MB · com transcrição
+- [ ] `20240509-ac4a6c48` 2024-05-09 · How far away is a ceasefire? An update on Gaza and the Rafah invasion | Ian Bremmer · 29 MB · com transcrição
+- [ ] `20240508-fed6facb` 2024-05-08 · Welcome to the world of audio computers | Jason Rugolo · 8 MB · com transcrição
+- [ ] `20240507-6fca184b` 2024-05-07 · Why US politics is broken — and how to fix it | Andrew Yang · 7 MB · com transcrição
+- [ ] `20240506-e658aae9` 2024-05-06 · The US has a teacher shortage — here's how to fix it | Randy Seriguchi Jr. · 7 MB · com transcrição
+- [ ] `20240505-702b7934` 2024-05-05 · Sunday Pick: The Redemption of Jar Jar Binks · 19 MB · com transcrição
+- [ ] `20240504-7f43aca0` 2024-05-04 · An updated action plan for solving the climate crisis — and a look at progress to date | Ryan Panchadsaram, Anjali Grover and David Biello · 7 MB · com transcrição
+- [ ] `20240502-91abac70` 2024-05-02 · How the US is destroying young people's future | Scott Galloway · 11 MB · com transcrição
+- [ ] `20240501-ea06147e` 2024-05-01 · How to govern AI — even if it's hard to predict | Helen Toner · 8 MB · com transcrição
+- [ ] `20240430-6f96a024` 2024-04-30 · My epic journey becoming the fastest person to paddle around Australia | Bonnie Hancock · 6 MB · com transcrição
+- [ ] `20240429-9564a0c9` 2024-04-29 · How AI is unlocking the secrets of nature and the universe | Demis Hassabis · 15 MB · com transcrição
+- [ ] `20240428-0251a68c` 2024-04-28 · Sunday Pick: The perils of following your career passion · 21 MB · sem transcrição
+- [ ] `20240427-ee784a8d` 2024-04-27 · A climate solution? The wisdom passed down through generations | Louise Mabulo · 5 MB · com transcrição
+- [ ] `20240426-a6d8873d` 2024-04-26 · The secret ingredient of business success | Pete Stavros · 8 MB · com transcrição
+- [ ] `20240425-518aea72` 2024-04-25 · How to live with fire | Oral McGuire · 7 MB · com transcrição
+- [ ] `20240424-59cdb431` 2024-04-24 · The weird and wonderful art of Niceaunties | Niceaunties · 11 MB · com transcrição
+- [ ] `20240423-5b7d58e2` 2024-04-23 · The art of persuasive storytelling | Kelly D. Parker · 8 MB · com transcrição
+- [ ] `20240422-eb66e103` 2024-04-22 · What is an AI anyway? | Mustafa Suleyman · 13 MB · com transcrição
+- [ ] `20240421-0b0bd95e` 2024-04-21 · Sunday Pick: Unsolicited Advice — Boeing and how to lead in a crisis · 12 MB · sem transcrição
+- [ ] `20240420-01e30c17` 2024-04-20 · Can cannabis help you sleep? Here's the science | Jen Walsh · 7 MB · com transcrição
+- [ ] `20240419-c5b9fd89` 2024-04-19 · How AI will step off the screen and into the real world | Daniela Rus · 7 MB · com transcrição
+- [ ] `20240418-83f9d0f3` 2024-04-18 · How to be an active citizen and spark change | Gabriel Marmentini · 6 MB · com transcrição
+- [ ] `20240417-39936945` 2024-04-17 · A Palestinian and an Israeli, face to face | Aziz Abu Sarah and Maoz Inon · 10 MB · com transcrição
+- [ ] `20240416-b50b0277` 2024-04-16 · What you can do to stop economic crime | Hanjo Seibert · 6 MB · com transcrição
+- [ ] `20240415-eac0aa38` 2024-04-15 · Ideas change everything — and what's next for TED | Chris Anderson and Monique Ruff-Bell · 13 MB · com transcrição
+- [ ] `20240414-7f3c4b87` 2024-04-14 · Sunday Pick: How Bill Gates spends $9 billion a year · 31 MB · sem transcrição
+- [ ] `20240413-55d67337` 2024-04-13 · How to find joy in climate action | Ayana Elizabeth Johnson · 7 MB · com transcrição
+- [ ] `20240412-07ea5e80` 2024-04-12 · Why great leaders take humor seriously | Jennifer Aaker and Naomi Bagdonas · 6 MB · com transcrição
+- [ ] `20240410-fc88bff7` 2024-04-10 · Where does your sense of self come from? A scientific look | Anil Ananthaswamy · 8 MB · com transcrição
+- [ ] `20240409-8f996526` 2024-04-09 · A new national park to reclaim Indigenous land | Tracie Revis · 5 MB · com transcrição
+- [ ] `20240408-f436306d` 2024-04-08 · Can AI catch criminals at sea? | Dyhia Belhabib · 7 MB · com transcrição
+- [ ] `20240407-23f00e11` 2024-04-07 · Sunday Pick: The bias behind your undiagnosed chronic pain · 12 MB · com transcrição
+- [ ] `20240406-a10fd11a` 2024-04-06 · There's more to life than being happy | Emily Esfahani Smith · 8 MB · com transcrição
+- [ ] `20240405-33930c4e` 2024-04-05 · What happens to sex in midlife? A look at the "bedroom gap" | Maria Sophocles · 8 MB · com transcrição
+- [ ] `20240404-93fb4c4b` 2024-04-04 · A futuristic vision for Latin America, rooted in ancient design | Catalina Lotero · 7 MB · com transcrição
+- [ ] `20240403-8bf20783` 2024-04-03 · How to spot a cult | Sarah Edmondson · 11 MB · com transcrição
+- [ ] `20240402-5f17f343` 2024-04-02 · Want to succeed in business? Find a problem to solve | Anthony Tan and Amane Dannouni · 11 MB · com transcrição
+- [ ] `20240331-bdd23c24` 2024-03-31 · Sunday Pick: ALOK is microdosing creativity and rejecting norms · 23 MB · sem transcrição
+- [ ] `20240329-22f0e5cc` 2024-03-29 · The human cost of coal mining in China | Xiaojun "Tom" Wang · 9 MB · com transcrição
+- [ ] `20240328-b20ea768` 2024-03-28 · How to live with economic doomsaying | Philipp Carlsson-Szlezak · 6 MB · com transcrição
+- [ ] `20240326-6032a215` 2024-03-26 · Why don't we have better robots yet? | Ken Goldberg · 7 MB · com transcrição
+- [ ] `20240325-1e2f1fa8` 2024-03-25 · 3 steps to better connect with your fellow humans | Amber Cabral · 8 MB · com transcrição
+- [ ] `20240324-6411604a` 2024-03-24 · TED's Sunday Pick: The Spermageddon is coming · 18 MB · com transcrição
+- [ ] `20240323-dd05755b` 2024-03-23 · The benefits of not being a jerk to yourself | Dan Harris · 8 MB · com transcrição
+- [ ] `20240322-354b5afd` 2024-03-22 · How business leaders can renew democracy | Daniella Ballou-Aares · 7 MB · com transcrição
+- [ ] `20240321-3bbd0948` 2024-03-21 · How to choose clothes for longevity, not the landfill | Diarra Bousso · 7 MB · com transcrição
+- [ ] `20240320-a49ebbec` 2024-03-20 · AI and the paradox of self-replacing workers · 6 MB · com transcrição
+- [ ] `20240319-5e31974a` 2024-03-19 · 5 lessons on happiness — from pop fame to poisonous snakes | Mike Posner · 11 MB · com transcrição
+- [ ] `20240318-5c266632` 2024-03-18 · Dear fellow refugees, here's how I found resilience | Chantale Zuzi Leader · 7 MB · com transcrição
+- [ ] `20240317-8a25b4ad` 2024-03-17 · Is menopause the beginning of the end? | Body Stuff with Dr. Jen Gunter · 19 MB · sem transcrição
+- [ ] `20240316-4b3e1dda` 2024-03-16 · The creative power of your intuition | Bozoma Saint John · 8 MB · com transcrição
+- [ ] `20240315-91f446ee` 2024-03-15 · The miracle of organ donation — and a breakthrough for the future | Abbas Ardehali · 6 MB · com transcrição
+- [ ] `20240314-644aa0fc` 2024-03-14 · Meet mini-grids — the clean energy solution bringing power to millions | Tombo Banda · 6 MB · com transcrição
+- [ ] `20240313-31e3b39d` 2024-03-13 · How a sanctuary for self-expression can change lives | Lindsay Morris and Reed J. Williams · 10 MB · com transcrição
+- [ ] `20240312-ce0f626e` 2024-03-12 · A path to social safety for migrant workers | Ashif Shaikh · 5 MB · com transcrição
+- [ ] `20240311-48c5d533` 2024-03-11 · 3 mysteries of the universe — and a new force that might explain them | Alex Keshavarzi · 7 MB · com transcrição
+- [ ] `20240310-504cd30e` 2024-03-10 · How to outsmart bias at work | Fixable · 22 MB · com transcrição
+- [ ] `20240308-74bcda0e` 2024-03-08 · Why are women still taken less seriously than men? | Mary Ann Sieghart · 8 MB · com transcrição
+- [ ] `20240307-7639601a` 2024-03-07 · The unsung heroes fighting malnutrition | Shruthi Baskaran-Makanju · 8 MB · com transcrição
+- [ ] `20240306-98061f62` 2024-03-06 · How to find creativity and purpose in the face of adversity | Suleika Jaouad · 24 MB · com transcrição
+- [ ] `20240305-1bcdb574` 2024-03-05 · How to bridge political divides — from two friends on opposing sides | Samar Ali and Clint Brewer · 11 MB · com transcrição
+- [ ] `20240304-898b91ec` 2024-03-04 · How business can improve the world, not just the bottom line | Esha Chhabra · 7 MB · com transcrição
+- [ ] `20240303-3fa20b52` 2024-03-03 · What will you do with your one wild and precious planet? | How to Be a Better Human · 21 MB · com transcrição
+- [ ] `20240302-50a84475` 2024-03-02 · The billion-dollar problem in education | Tanishia Lavette Williams · 8 MB · com transcrição
+- [ ] `20240301-9112f5d9` 2024-03-01 · How AI and democracy can fix each other | Divya Siddarth · 7 MB · com transcrição
+- [ ] `20240229-992840c6` 2024-02-29 · A meditation on Rumi and the power of poetry | Leili Anvar · 6 MB · com transcrição
+- [ ] `20240228-d0c10105` 2024-02-28 · What's the point of digital fashion? | Karinna Grant · 7 MB · com transcrição
+- [ ] `20240227-1378c379` 2024-02-27 · How poop turns into forests | Ludmila Rattis · 5 MB · com transcrição
+- [ ] `20240226-617087ac` 2024-02-26 · How clicking a single link can cost millions | Ryan Pullen · 9 MB · com transcrição
+- [ ] `20240225-c512d495` 2024-02-25 · The artists re-framing Chicago | Far Flung with Saleem Reshamwala · 21 MB · com transcrição
+- [ ] `20240224-4e0567da` 2024-02-24 · The 5 tenets of turning pain into power | Christine Schuler Deschryver · 7 MB · com transcrição
+- [ ] `20240223-746c1df8` 2024-02-23 · TED is 40 — here's how it all started | Chris Anderson and Richard Saul Wurman · 33 MB · com transcrição
+- [ ] `20240222-21113069` 2024-02-22 · Can nanoparticles help fight hunger? | Christy L. Haynes · 7 MB · com transcrição
+- [ ] `20240221-a4c53783` 2024-02-21 · Is climate change slowing down the ocean? | Susan Lozier · 6 MB · com transcrição
+- [ ] `20240220-59326be4` 2024-02-20 · How to design for dignity during times of war | Slava Balbek · 7 MB · com transcrição
+- [ ] `20240219-ad8e5176` 2024-02-19 · The Herds, a vast act of theater to spark climate action | Amir Nizar Zuabi · 6 MB · com transcrição
+- [ ] `20240218-d2aa2843` 2024-02-18 · Hidden Figures author Margot Lee Shetterly on reframing the stories we tell | ReThinking with Adam Grant · 23 MB · com transcrição
+- [ ] `20240217-58c057e0` 2024-02-17 · An Israeli and a Palestinian talk peace, dignity and safety | Ali Abu Awwad and Ami Dar · 26 MB · com transcrição
+- [ ] `20240216-5cf8d2aa` 2024-02-16 · What the world can learn from Ukraine's fight for democracy | Olesya Khromeychuk · 7 MB · com transcrição
+- [ ] `20240215-63522ac0` 2024-02-15 · When you inform women, you transform lives | Paige Alexander · 6 MB · com transcrição
+- [ ] `20240214-3f5c4673` 2024-02-14 · True love — and the myth of "happily ever after" | Francesca Hogi · 2 MB · com transcrição
+- [ ] `20240213-0186bec7` 2024-02-13 · How sci-fi informs our climate future — and what to do next | Zainab Usman · 6 MB · com transcrição
+- [ ] `20240212-62bc7565` 2024-02-12 · Life's an obstacle course — here's how to navigate it | Maryam Banikarim · 7 MB · com transcrição
+- [ ] `20240211-fe12c335` 2024-02-11 · The hidden world of stadium deals | Good Sport · 18 MB · com transcrição
+- [ ] `20240210-88eadbaf` 2024-02-10 · An NFL quarterback on overcoming setbacks and self-doubt | Alex Smith · 8 MB · com transcrição
+- [ ] `20240209-62fd0d87` 2024-02-09 · The next grand challenge for AI | Jim Fan · 6 MB · com transcrição
+- [ ] `20240208-33562bde` 2024-02-08 · The climate solutions worth funding — now | Jonathan Foley · 6 MB · com transcrição
+- [ ] `20240207-b119568d` 2024-02-07 · 6 tips on being a successful entrepreneur | John Mullins · 9 MB · com transcrição
+- [ ] `20240206-dc7f2949` 2024-02-06 · What makes someone vote against their political party? | Sarah Longwell · 7 MB · com transcrição
+- [ ] `20240205-5e6b207e` 2024-02-05 · Wild, intricate sculptures — made out of my hair | Laetitia Ky · 5 MB · com transcrição
+- [ ] `20240204-098f2cfa` 2024-02-04 · How to think critically about history — and why it matters | How to Be a Better Human · 17 MB · com transcrição
+- [ ] `20240202-75a68430` 2024-02-02 · How babies think about danger | Shari Liu · 5 MB · com transcrição
+- [ ] `20240201-697d9a19` 2024-02-01 · Lessons from the past on adapting to climate change | Laprisha Berry Daniels · 6 MB · com transcrição
+- [ ] `20240131-bc333ecd` 2024-01-31 · Leadership in the age of AI | Paul Hudson and Lindsay Levin · 11 MB · com transcrição
+- [ ] `20240130-3aaa7c7e` 2024-01-30 · A reframing of masculinity, rooted in empathy | Gary Barker · 8 MB · com transcrição
+- [ ] `20240129-26facc34` 2024-01-29 · What if a simple blood test could detect cancer? | Hani Goodarzi · 5 MB · com transcrição
+- [ ] `20240126-394b3090` 2024-01-26 · Could AI give you X-ray vision? | Tara Boroushaki · 4 MB · com transcrição
+- [ ] `20240125-20b96ffc` 2024-01-25 · Can a simple brick be the next great battery? | John O'Donnell · 6 MB · com transcrição
+- [ ] `20240124-e6b49957` 2024-01-24 · Advice for leaders on creating a culture of belonging | Melonie D. Parker · 11 MB · com transcrição
+- [ ] `20240123-445a22ea` 2024-01-23 · Your creative superpowers can help protect democracy | Sofia Ongele · 6 MB · com transcrição
+- [ ] `20240122-81e06e8c` 2024-01-22 · Do gut microbes control your personality? | Kathleen McAuliffe · 6 MB · com transcrição
+- [ ] `20240120-6b654c8a` 2024-01-20 · The beauty of wildlife — and an artistic call to protect it | Isabella Kirkland · 6 MB · com transcrição
+- [ ] `20240119-373a2628` 2024-01-19 · How film changes the way we see the world | Ava DuVernay · 11 MB · com transcrição
+- [ ] `20240117-6ba2debd` 2024-01-17 · What if advertising was honest? | Sylvester Chauke · 7 MB · com transcrição
+- [ ] `20240115-efb08d40` 2024-01-15 · AI's single point of failure | Rob Toews · 7 MB · com transcrição
+- [ ] `20240113-d3013f53` 2024-01-13 · TED Explores: A New Climate Vision · 18 MB · com transcrição
+- [ ] `20240112-ddb9d460` 2024-01-12 · How to build democracy — in an authoritarian country | Tessza Udvarhelyi · 8 MB · com transcrição
+- [ ] `20240111-9214cd55` 2024-01-11 · What happens when we deny people abortions? | Diana Greene Foster · 9 MB · com transcrição
+- [ ] `20240110-72a7ed45` 2024-01-10 · The US vs. itself — and other top global risks in 2024 | Ian Bremmer · 26 MB · com transcrição
+- [ ] `20240109-c503e3a4` 2024-01-09 · It's time for infectious generosity. Here's how | Chris Anderson · 12 MB · com transcrição
+- [ ] `20240108-85b1489a` 2024-01-08 · Is alternative meat the recipe for a healthier planet? | Tao Zhang · 7 MB · com transcrição
+- [ ] `20240106-9ea4e3ac` 2024-01-06 · Enough red tape — we need to say yes to clean energy | Rich Powell · 7 MB · com transcrição
+- [ ] `20240105-138438c0` 2024-01-05 · Don't be a jerk to your barista — and other thoughts on frontline work | Adriann Negreros · 8 MB · com transcrição
+- [ ] `20240104-d3250ee2` 2024-01-04 · The vital data you flush down the toilet | Newsha Ghaeli · 6 MB · com transcrição
+- [ ] `20240101-6c00e195` 2024-01-01 · Why you should embrace mediocrity | Crispin Thurlow · 6 MB · com transcrição
+- [ ] `20231229-0ea1ddf3` 2023-12-29 · The science of happiness with Laurie Santos | How to Be a Better Human · 22 MB · com transcrição
+- [ ] `20231228-7a667d56` 2023-12-28 · Mind, body, spirit (part 1) | TED Radio Hour · 10 MB · com transcrição
+- [ ] `20231227-d66148dd` 2023-12-27 · Rick Rubin | Design Matters with Debbie Millman · 37 MB · com transcrição
+- [ ] `20231226-586b9eb3` 2023-12-26 · ChatGPT did not title this podcast | ReThinking with Adam Grant · 33 MB · com transcrição
+- [ ] `20231225-1af00699` 2023-12-25 · What it's like to find your birth parent | Am I Normal? with Mona Chalabi · 13 MB · com transcrição
+- [ ] `20231222-a9fd5fe7` 2023-12-22 · How to keep AI under control | Max Tegmark · 6 MB · com transcrição
+- [ ] `20231221-37e8cdb6` 2023-12-21 · Why businesses need a dreamer's magic and a doer's realism | Beth Viner · 7 MB · com transcrição
+- [ ] `20231220-ca6f88e8` 2023-12-20 · When AI can fake reality, who can you trust? | Sam Gregory · 8 MB · com transcrição
+- [ ] `20231219-d1c80e58` 2023-12-19 · My mission to change the narrative of mental health | Glenn Close · 7 MB · com transcrição
+- [ ] `20231218-3b07e217` 2023-12-18 · Why AI will spark exponential economic growth | Cathie Wood · 8 MB · com transcrição
+- [ ] `20231216-6211036e` 2023-12-16 · What happens as we die? | Kathryn Mannix · 9 MB · com transcrição
+- [ ] `20231215-e8c4fe86` 2023-12-15 · How to build a global pro-democracy movement | Yordanos Eyoel · 8 MB · com transcrição
+- [ ] `20231214-29bf9c16` 2023-12-14 · Why helping people makes you happy | Asha Curran · 8 MB · com transcrição
+- [ ] `20231213-b3785e8b` 2023-12-13 · Time is running out on climate change. The metaverse could help | Cedrik Neike · 6 MB · com transcrição
+- [ ] `20231212-4dd68089` 2023-12-12 · The transformative potential of AGI — and when it might arrive | Shane Legg and Chris Anderson · 10 MB · com transcrição
+- [ ] `20231211-118312ff` 2023-12-11 · Life lessons from Beethoven's Symphony No. 9 | Benjamin Zander · 11 MB · com transcrição
+- [ ] `20231209-81a4dddf` 2023-12-09 · How stress drains your brain — and what to do about it | Nicole Byers · 6 MB · com transcrição
+- [ ] `20231208-9c1427bf` 2023-12-08 · The dark side of competition in AI | Liv Boeree · 7 MB · com transcrição
+- [ ] `20231207-9323b332` 2023-12-07 · What will happen to marketing in the age of AI? | Jessica Apotheker · 7 MB · com transcrição
+- [ ] `20231205-954ccd82` 2023-12-05 · How to stop the next pandemic? Stop deforestation | Neil Vora · 6 MB · com transcrição
+- [ ] `20231204-4f568d33` 2023-12-04 · Democracy works — we just need better leaders | Lindiwe Mazibuko · 8 MB · com transcrição
+- [ ] `20231202-c22f27eb` 2023-12-02 · A playbook on financing climate solutions | Nili Gilbert and David Blood · 8 MB · com transcrição
+- [ ] `20231201-fc4350d3` 2023-12-01 · The science behind how sickness shapes your mood | Keely Muscatell · 9 MB · com transcrição
+- [ ] `20231130-d499bcf5` 2023-11-30 · How to harness abundant, clean energy for 10 billion people | Julio Friedmann · 8 MB · com transcrição
+- [ ] `20231129-3dd692b3` 2023-11-29 · Can we hack photosynthesis to feed the world? | Steve Long · 7 MB · com transcrição
+- [ ] `20231127-42dc313e` 2023-11-27 · The case for a new Great Migration in the US | Charles M. Blow · 8 MB · com transcrição
+- [ ] `20231125-a7fb5732` 2023-11-25 · Are you really as good at something as you think? | Robin Kramer · 6 MB · com transcrição
+- [ ] `20231124-465b2d59` 2023-11-24 · Why you shouldn't trust boredom | Kevin H. Gary · 7 MB · com transcrição
+- [ ] `20231123-cf8ba3c1` 2023-11-23 · The exciting, perilous journey toward AGI | Ilya Sutskever · 8 MB · com transcrição
+- [ ] `20231122-470409d9` 2023-11-22 · When Biden met Xi (and what's going on with the US and China) | Ian Bremmer · 26 MB · com transcrição
+- [ ] `20231121-fb20dcce` 2023-11-21 · A crash course in making political change | Katie Fahey · 9 MB · com transcrição
+- [ ] `20231120-8a9c0188` 2023-11-20 · Meet methane, the invisible climate villain | Marcelo Mena · 6 MB · com transcrição
+- [ ] `20231118-1535ef9b` 2023-11-18 · How to think computationally about AI, the universe and everything | Stephen Wolfram · 10 MB · com transcrição
+- [ ] `20231117-c41f2b78` 2023-11-17 · The secret perks of driving electric | Cynthia Williams · 7 MB · com transcrição
+- [ ] `20231116-9b7add6f` 2023-11-16 · A case for color blindness | Coleman Hughes · 8 MB · com transcrição
+- [ ] `20231115-2098b063` 2023-11-15 · The real gold of our economy is in our hands | Salvatore Cali · 7 MB · com transcrição
+- [ ] `20231114-ef78dc71` 2023-11-14 · Why you should ditch deadly fossil-fuel appliances | Donnel Baird · 7 MB · com transcrição
+- [ ] `20231113-59979684` 2023-11-13 · An economy powered by sun and wind — it's almost here | Kala Constantino · 4 MB · com transcrição
+- [ ] `20231111-9d1fc14f` 2023-11-11 · Returning to school mid-career? Here's what you need to know | Candice Neveu · 7 MB · com transcrição
+- [ ] `20231110-38346527` 2023-11-10 · The unexpected way spirituality connects to climate change | Gopal D. Patel · 6 MB · com transcrição
+- [ ] `20231109-e2828ba6` 2023-11-09 · It's time to rethink the role of First Lady | Irina Karamanos Adrian · 8 MB · com transcrição
+- [ ] `20231108-f6639637` 2023-11-08 · Artificial skin? We made it — here's why | Anna Maria Coclite · 6 MB · com transcrição
+- [ ] `20231107-db303b15` 2023-11-07 · Photographing nature beyond the limits of human perception | Doris Mitsch · 7 MB · com transcrição
+- [ ] `20231106-15a52c7e` 2023-11-06 · Is technology our savior — or our slayer? | Ruha Benjamin · 7 MB · com transcrição
+- [ ] `20231103-0b66705e` 2023-11-03 · Regeneration can restore a broken world | Paul Hawken · 7 MB · com transcrição
+- [ ] `20231102-a66f1734` 2023-11-02 · The powerful possibilities of recycling the world's batteries | Emma Nehrenheim · 6 MB · com transcrição
+- [ ] `20231101-408e9c64` 2023-11-01 · The power of unconventional thinking | David McWilliams · 11 MB · com transcrição
+- [ ] `20231031-e94572af` 2023-10-31 · AI is dangerous, but not for the reasons you think | Sasha Luccioni · 7 MB · com transcrição
+- [ ] `20231030-6dab6c05` 2023-10-30 · How comedy helps us deal with hard truths | Roy Wood Jr. · 22 MB · com transcrição
+- [ ] `20231028-15295dfe` 2023-10-28 · My quest to end the horror of gun violence in the US | Lucy McBath · 8 MB · sem transcrição
+- [ ] `20231027-38a9554e` 2023-10-27 · A simple way to inspire your team | David Burkus · 7 MB · com transcrição
+- [ ] `20231025-82072352` 2023-10-25 · How to Be a Better Human: How to stop finding your self-worth through your job (w/ Gloria Chan Packer) · 21 MB · com transcrição
+- [ ] `20231024-321f0e5c` 2023-10-24 · A cleaner world could start in a rice field | Jim Whitaker and Jessica Whitaker Allen · 8 MB · com transcrição
+- [ ] `20231023-976bc015` 2023-10-23 · The ordinary people doing extraordinary things in Ukraine | Oleksandra Matviichuk · 9 MB · com transcrição
+- [ ] `20231021-2ca78e01` 2023-10-21 · The joy of learning random things on Wikipedia | Annie Rauwerda · 7 MB · com transcrição
+- [ ] `20231020-ab755565` 2023-10-20 · Let's reframe cancel culture | Sarah Jones · 9 MB · com transcrição
+- [ ] `20231019-986254a7` 2023-10-19 · To support people at work, focus on needs — not identity | Gabrielle Novacek · 7 MB · com transcrição
+- [ ] `20231018-0b61a494` 2023-10-18 · Fixable: How to self-promote without shame (w/ Chris Duffy) · 19 MB · com transcrição
+- [ ] `20231016-4b16676e` 2023-10-16 · What does "wealth" mean to you? | Aisha Nyandoro · 8 MB · com transcrição
+- [ ] `20231014-2099a2c0` 2023-10-14 · The tech we need to fight workplace ageism | Piyachart Phiromswad · 6 MB · com transcrição
+- [ ] `20231013-e67a2326` 2023-10-13 · Lessons from my father, Alexey Navalny | Dasha Navalnaya · 7 MB · com transcrição
+- [ ] `20231012-72e39887` 2023-10-12 · We actually have a shot at stopping the climate crisis | Asmeret Asefaw Berhe · 5 MB · com transcrição
+- [ ] `20231011-98c74c4a` 2023-10-11 · Why Meetings Suck and How to Fix Them | WorkLife with Adam Grant · 20 MB · com transcrição
+- [ ] `20231010-cd03c105` 2023-10-10 · The Israel-Hamas war — and what it means for the world | Ian Bremmer · 29 MB · com transcrição
+- [ ] `20231009-8c0ce90f` 2023-10-09 · Work has changed. Why haven't resumes? | Nicos Marcou · 7 MB · com transcrição
+- [ ] `20231007-15346ed9` 2023-10-07 · How business can drive solutions to social problems | Carlos Rodríguez-Pastor · 11 MB · com transcrição
+- [ ] `20231006-29feec2a` 2023-10-06 · How to fix fashion and protect the planet | Amy Powney · 6 MB · com transcrição
+- [ ] `20231005-d0760aff` 2023-10-05 · The Encyclopedia of Invisibility — a home for lost stories | Tavares Strachan · 6 MB · com transcrição
+- [ ] `20231004-dda6977e` 2023-10-04 · You don't actually know what your future self wants | TED Business · 13 MB · com transcrição
+- [ ] `20231003-4e0b8b81` 2023-10-03 · 10 lessons I learned from being a nerd | Jordan Dinwiddie · 6 MB · com transcrição
+- [ ] `20231002-b84fb5c1` 2023-10-02 · The truth about human population decline | Jennifer D. Sciubba · 7 MB · com transcrição
+- [ ] `20230929-1cef88ca` 2023-09-29 · This country runs on 98 percent renewable energy | Ramón Méndez Galain · 9 MB · com transcrição
+- [ ] `20230928-913abebc` 2023-09-28 · The world's rarest diseases — and how they impact everyone | Anna Greka · 8 MB · com transcrição
+- [ ] `20230927-a1c41335` 2023-09-27 · Why I gave my teenage daughter a vibrator | Robin Buckley · 7 MB · com transcrição
+- [ ] `20230926-c27d031e` 2023-09-26 · CRISPR's next advance is bigger than you think | Jennifer Doudna · 5 MB · com transcrição
+- [ ] `20230925-87df41cf` 2023-09-25 · How I found myself -- by impersonating other people | Melissa Villaseñor · 8 MB · com transcrição
+- [ ] `20230922-bd8307ae` 2023-09-22 · Are we the last generation -- or the first sustainable one? | Hannah Ritchie · 13 MB · com transcrição
+- [ ] `20230921-50819469` 2023-09-21 · The simple solution to fast fashion | Josephine Philips · 5 MB · com transcrição
+- [ ] `20230920-46785fa8` 2023-09-20 · Can AI help solve the climate crisis? | Sims Witherspoon · 8 MB · com transcrição
+- [ ] `20230919-975a9054` 2023-09-19 · How to supercharge renewables and energize the world | Rebecca Collyer · 4 MB · com transcrição
+- [ ] `20230918-eef35d9c` 2023-09-18 · Can the US and China take on climate change together? | Changhua Wu · 8 MB · com transcrição
+- [ ] `20230915-ad1534f3` 2023-09-15 · An extreme weather report from America's weatherman | Al Roker · 6 MB · com transcrição
+- [ ] `20230914-5ff8e9b6` 2023-09-14 · How to solve the world's biggest problems | Natalie Cargill · 10 MB · com transcrição
+- [ ] `20230912-9831dcdc` 2023-09-12 · Birds aren't real? How a conspiracy takes flight | Peter McIndoe · 8 MB · com transcrição
+- [ ] `20230911-013ccd03` 2023-09-11 · Does more freedom at work mean more fulfillment? | Sarah Aviram · 7 MB · com transcrição
+- [ ] `20230908-aba60cce` 2023-09-08 · Our creative relationship with AI is just beginning | K Allado-McDowell · 3 MB · com transcrição
+- [ ] `20230907-5b00cfff` 2023-09-07 · How to take the BS out of business speak | Bob Wiltfong · 11 MB · com transcrição
+- [ ] `20230905-f2fb2651` 2023-09-05 · How to hack your brain when you're in pain | Amy Baxter · 10 MB · com transcrição
+- [ ] `20230904-b72ffd49` 2023-09-04 · How to Be a Better Human: How labor unions create worker power · 21 MB · com transcrição
+- [ ] `20230901-d71ae0fd` 2023-09-01 · How "digital twins" could help us predict the future | Karen Willcox · 9 MB · com transcrição
+- [ ] `20230831-2021bf91` 2023-08-31 · The AI-powered tools supercharging your imagination | Bilawal Sidhu · 4 MB · com transcrição
+- [ ] `20230830-005dcaff` 2023-08-30 · Why rivals are working together to transform shipping | Bo Cerup-Simonsen · 5 MB · com transcrição
+- [ ] `20230829-45906922` 2023-08-29 · The first-ever cargo ship powered by green fuel | Morten Bo Christiansen · 6 MB · com transcrição
+- [ ] `20230828-222b1fa9` 2023-08-28 · The dream of digital ownership, powered by the metaverse | Yat Siu · 7 MB · com transcrição
+- [ ] `20230825-144067f4` 2023-08-25 · The "adjacent possible" -- and how it explains human innovation | Stuart Kauffman · 7 MB · com transcrição
+- [ ] `20230824-c5c695a4` 2023-08-24 · How AI art could enhance humanity's collective memory | Refik Anadol · 3 MB · com transcrição
+- [ ] `20230823-7fa46cf8` 2023-08-23 · What's it like to be a giant sequoia tree? | Ersin Han Ersin · 10 MB · com transcrição
+- [ ] `20230822-b118eabd` 2023-08-22 · The molecular love story that could help power the world | Olivia Breese · 7 MB · com transcrição
+- [ ] `20230821-70ca3ef4` 2023-08-21 · How to meet your child's difficult behavior with compassion | Yvonne Newbold · 11 MB · com transcrição
+- [ ] `20230818-2a431a6d` 2023-08-18 · A 3-part plan to take on extreme heat waves | Eleni Myrivili · 9 MB · com transcrição
+- [ ] `20230817-5865782d` 2023-08-17 · The climate crisis is expensive -- here's who should pay for it | Avinash Persaud · 8 MB · com transcrição
+- [ ] `20230816-ba916f01` 2023-08-16 · A flavorful field guide to foraging | Alexis Nikole Nelson · 10 MB · com transcrição
+- [ ] `20230815-8119fa4c` 2023-08-15 · A mysterious design that appears across millennia | Terry Moore · 4 MB · com transcrição
+- [ ] `20230814-2a784363` 2023-08-14 · Is the US headed towards another civil war? | Barbara F. Walter · 8 MB · com transcrição
+- [ ] `20230810-4c286008` 2023-08-10 · The case for a 4-day work week | Juliet Schor · 10 MB · com transcrição
+- [ ] `20230809-7fd021d0` 2023-08-09 · How targeted ads might just save your life | Sandersan Onie · 7 MB · com transcrição
+- [ ] `20230808-20c165de` 2023-08-08 · In the age of AI art, what can originality look like? | Eileen Isagon Skyers · 4 MB · com transcrição
+- [ ] `20230807-6cb4fc86` 2023-08-07 · What the fossil fuel industry doesn't want you to know | Al Gore · 15 MB · com transcrição
+- [ ] `20230804-527bc374` 2023-08-04 · The magic of a creative career | Michael Sheen · 10 MB · com transcrição
+- [ ] `20230803-5e56ca90` 2023-08-03 · Climate action is on the cusp of exponential growth | Simon Stiell · 5 MB · com transcrição
+- [ ] `20230802-1e03b6fb` 2023-08-02 · Why I built my own time machine | Lucas Rizzotto · 7 MB · com transcrição
+- [ ] `20230801-56e60a93` 2023-08-01 · The power of an image -- and the mind behind it | Misan Harriman · 8 MB · com transcrição
+- [ ] `20230731-d59c751d` 2023-07-31 · The beauty of building with mud and trash | Vinu Daniel · 8 MB · com transcrição
+- [ ] `20230728-3ced7140` 2023-07-28 · Blindness isn't a tragic binary -- it's a rich spectrum | Andrew Leland · 4 MB · com transcrição
+- [ ] `20230727-656ce87e` 2023-07-27 · Can global food companies make the shift to regenerative agriculture? | Steve Presley · 7 MB · com transcrição
+- [ ] `20230726-5ef56235` 2023-07-26 · How to make sure materials get reused — again and again | Garry Cooper · 8 MB · com transcrição
+- [ ] `20230724-c12ae5af` 2023-07-24 · Episode 1: The Internet's First Main Character? | The Redemption of Jar Jar Binks · 19 MB · com transcrição
+- [ ] `20230721-90a6e469` 2023-07-21 · The tree-growing movement restoring Africa's vital landscapes | Wanjira Mathai · 6 MB · com transcrição
+- [ ] `20230720-5f48d3cc` 2023-07-20 · How to be a leader for climate justice | David Lammy and Justin J. Pearson · 8 MB · com transcrição
+- [ ] `20230719-8e5d8c6f` 2023-07-19 · The growing megafire crisis -- and how to contain it | George T. Whitesides · 7 MB · com transcrição
+- [ ] `20230718-b8de77f6` 2023-07-18 · Is remote work better than being in the office? It's complicated | Mark Mortensen · 5 MB · com transcrição
+- [ ] `20230714-ca95cdb2` 2023-07-14 · Why are we making pizza boxes out of endangered trees? | Nicole Rycroft · 5 MB · com transcrição
+- [ ] `20230713-df564420` 2023-07-13 · Detroit's climate crisis -- and how to build a resilient future everywhere | Anika Goss · 6 MB · com transcrição
+- [ ] `20230712-2fcd76de` 2023-07-12 · The renewable energy revolution happening in Ukraine | Maxim Timchenko · 4 MB · com transcrição
+- [ ] `20230711-f726b170` 2023-07-11 · Will superintelligent AI end the world? | Eliezer Yudkowsky · 7 MB · com transcrição
+- [ ] `20230710-09ceb963` 2023-07-10 · War, AI and the new global arms race | Alexandr Wang · 6 MB · com transcrição
+- [ ] `20230707-7cf7ca45` 2023-07-07 · School is just the start. Here's how to help girls succeed for life | Angeline Murimirwa · 5 MB · com transcrição
+- [ ] `20230705-0f669546` 2023-07-05 · How life on Earth adapts to you and me | Shane Campbell-Staton · 7 MB · com transcrição
+- [ ] `20230704-7f8cc704` 2023-07-04 · How to Be a Better Human: How to embrace – and challenge – the idea of "beauty" (w / Elise Hu) · 20 MB · com transcrição
+- [ ] `20230703-1d03114f` 2023-07-03 · How your company can gain a global talent advantage | Johann Daniel Harnoss · 7 MB · com transcrição
+- [ ] `20230630-595e8331` 2023-06-30 · How to unleash your inner maximalism through costume | Machine Dazzle · 8 MB · com transcrição
+- [ ] `20230629-e13a0f1a` 2023-06-29 · A liberating vision of identity that transcends labels | Jioji Ravulo · 10 MB · com transcrição
+- [ ] `20230628-f4fa7cd3` 2023-06-28 · How to fund real change in your community | Rebecca Darwent · 8 MB · com transcrição
+- [ ] `20230627-4bbb90ca` 2023-06-27 · A powerful new neurotech tool for augmenting your mind | Conor Russomanno · 8 MB · com transcrição
+- [ ] `20230626-26544f0f` 2023-06-26 · A modern argument for the rights of animals | Peter Singer · 20 MB · com transcrição
+- [ ] `20230624-63dd1177` 2023-06-24 · Kung Fu, Star Trek and the many paths to spirituality | Rainn Wilson · 17 MB · com transcrição
+- [ ] `20230623-69692295` 2023-06-23 · Why Iranians are cutting their hair for "Woman, Life, Freedom" | Sahar Zand · 8 MB · com transcrição
+- [ ] `20230622-29553a0e` 2023-06-22 · Why are we so bad at reporting good news? | Angus Hervey · 10 MB · com transcrição
+- [ ] `20230620-041683fd` 2023-06-20 · How to solve the education crisis for boys and men | Richard Reeves · 10 MB · com transcrição
+- [ ] `20230616-82ef65de` 2023-06-16 · No. You cannot touch my hair! | Mena Fombo · 8 MB · com transcrição
+- [ ] `20230615-f6b6145a` 2023-06-15 · How to weave a cultural legacy through storytelling | Cohen Bradley · 6 MB · com transcrição
+- [ ] `20230614-1d03001d` 2023-06-14 · The next global superpower isn't who you think | Ian Bremmer · 13 MB · com transcrição
+- [ ] `20230613-db900a74` 2023-06-13 · "STILL C U" / "Figures" | Jessie Reyez · 7 MB · com transcrição
+- [ ] `20230612-79aaa6f9` 2023-06-12 · Why is it so hard to get effective birth control in the US? | Mark Edwards · 4 MB · com transcrição
+- [ ] `20230609-8f5f6524` 2023-06-09 · The natural building blocks of sustainable architecture | Michael Green · 7 MB · com transcrição
+- [ ] `20230608-ee04d4c1` 2023-06-08 · The outlaws of the ocean -- and how we're reeling them in | Tony Long · 5 MB · com transcrição
+- [ ] `20230607-a3cbd305` 2023-06-07 · Nature, art and magical blocks of flying concrete | Lonneke Gordijn · 7 MB · com transcrição
+- [ ] `20230606-321064dd` 2023-06-06 · How wireless energy from space could power everything | Ali Hajimiri · 6 MB · com transcrição
+- [ ] `20230605-15fdb3d5` 2023-06-05 · Can we recreate the voice of a 3,000-year-old mummy? | David M. Howard · 6 MB · com transcrição
+- [ ] `20230602-c37b2682` 2023-06-02 · How to design a school for the future | Punya Mishra · 6 MB · com transcrição
+- [ ] `20230601-04f53790` 2023-06-01 · The poetry of everyday language | Julián Delgado Lopera · 9 MB · com transcrição
+- [ ] `20230531-73185718` 2023-05-31 · 5 steps to fix any problem at work | Anne Morriss · 7 MB · com transcrição
+- [ ] `20230530-e3c50dc4` 2023-05-30 · Your right to mental privacy in the age of brain-sensing tech | Nita Farahany · 8 MB · com transcrição
+- [ ] `20230529-3d4cda6d` 2023-05-29 · Could we treat Alzheimer's with light and sound? | Li-Huei Tsai · 8 MB · sem transcrição
+- [ ] `20230526-8d7804da` 2023-05-26 · The dinosaur detectives of real-life Jurassic parks | Martin Lockley · 7 MB · com transcrição
+- [ ] `20230525-ce2f4d33` 2023-05-25 · Are life-saving medicines hiding in the world's coldest places? | Normand Voyer · 7 MB · com transcrição
+- [ ] `20230524-6ebe9614` 2023-05-24 · A foster care system where every child has a loving home | Sixto Cancel · 7 MB · com transcrição
+- [ ] `20230522-38f09968` 2023-05-22 · The timeless, ancient language of art | Wangechi Mutu · 14 MB · com transcrição
+- [ ] `20230519-afa0aa0a` 2023-05-19 · The incredible creativity of deepfakes -- and the worrying future of AI | Tom Graham · 6 MB · com transcrição
+- [ ] `20230518-ad041fb4` 2023-05-18 · What makes a "good college" -- and why it matters | Cecilia M. Orphan · 7 MB · com transcrição
+- [ ] `20230517-8c693f4d` 2023-05-17 · Lessons from losing my mind | Andy Dunn · 9 MB · com transcrição
+- [ ] `20230516-a19c33d3` 2023-05-16 · 3 ways your money can fight climate change | Veronica Chau · 8 MB · com transcrição
+- [ ] `20230515-360e0063` 2023-05-15 · What the world can learn from China's innovation playbook | Keyu Jin · 8 MB · com transcrição
+- [ ] `20230512-ca6516b7` 2023-05-12 · The urgent risks of runaway AI -- and what to do about them | Gary Marcus · 7 MB · com transcrição
+- [ ] `20230510-1c5aba93` 2023-05-10 · How "second chance" laws could transform the US justice system | Sheena Meade · 5 MB · com transcrição
+- [ ] `20230509-7cc2e2ff` 2023-05-09 · The disappearing computer -- and a world where you can take AI everywhere | Imran Chaudhri · 8 MB · com transcrição
+- [ ] `20230508-e1fa0b3f` 2023-05-08 · 4 ways to have healthy conversations about race | Afrika Afeni Mills · 5 MB · com transcrição
+- [ ] `20230505-84e1c71d` 2023-05-05 · "Woman, Life, Freedom" in Iran -- and what it means for the rest of the world | Golshifteh Farahani · 3 MB · com transcrição
+- [ ] `20230504-71263cfa` 2023-05-04 · How poetry unlocked my superpowers | Keenan Scott II · 8 MB · com transcrição
+- [ ] `20230503-fd2d027e` 2023-05-03 · 3 money lessons from infamous scam artists | J Mase III · 8 MB · com transcrição
+- [ ] `20230502-f2658013` 2023-05-02 · The science behind how parents affect child development | Yuko Munakata · 10 MB · com transcrição
+- [ ] `20230501-e0232ed5` 2023-05-01 · How AI could save (not destroy) education | Sal Khan · 8 MB · com transcrição
+- [ ] `20230428-11e261a7` 2023-04-28 · Why AI is incredibly smart -- and shockingly stupid | Yejin Choi · 10 MB · com transcrição
+- [ ] `20230427-a05f9f95` 2023-04-27 · The story that shapes your relationship with nature | Damon Gameau · 9 MB · com transcrição
+- [ ] `20230426-54d67822` 2023-04-26 · Pussy Riot's powerful message to Vladimir Putin | Nadya Tolokonnikova · 8 MB · com transcrição
+- [ ] `20230425-75ba6942` 2023-04-25 · TikTok's CEO on its future — and what makes its algorithm different | Shou Chew · 23 MB · com transcrição
+- [ ] `20230424-a85c1d07` 2023-04-24 · How modern audiences can talk about aging art | Margaret Hall · 6 MB · com transcrição
+- [ ] `20230423-e476407a` 2023-04-23 · Fixable: Kelli - “How do I deal with a communication breakdown?" · 17 MB · com transcrição
+- [ ] `20230420-a3605aa1` 2023-04-20 · The inside story of ChatGPT's astonishing potential | Greg Brockman · 14 MB · com transcrição
+- [ ] `20230419-a9957b35` 2023-04-19 · How to help employees with disabilities thrive | Tiffany Yu · 3 MB · com transcrição
+- [ ] `20230418-cdf4e62a` 2023-04-18 · Mangroves, storm walls and other ways to protect coasts from climate change | Dave Sivaprasad · 5 MB · com transcrição
+- [ ] `20230413-9fcef65f` 2023-04-13 · Language shouldn't be a barrier to climate action | Sophia Kianni · 4 MB · com transcrição
+- [ ] `20230412-0f2c8401` 2023-04-12 · 4 ways to make hybrid work better for everyone | Tsedal Neeley · 3 MB · com transcrição
+- [ ] `20230411-3b69e5d5` 2023-04-11 · What to do when there's a polar bear in your backyard | Alysa McCall · 7 MB · com transcrição
+- [ ] `20230410-68eee08c` 2023-04-10 · Are you an ethical true crime fan? 4 questions to ask | Lindsey A. Sherrill · 8 MB · com transcrição
+- [ ] `20230407-8aa5f48d` 2023-04-07 · The rise of the "trauma essay" in college applications | Tina Yong · 8 MB · com transcrição
+- [ ] `20230406-773bca1e` 2023-04-06 · What will the dream car of the future be like? | Alex Koster · 7 MB · com transcrição
+- [ ] `20230405-c6b7538e` 2023-04-05 · 5 steps to building a personal brand you feel good about | Marcos Salazar · 4 MB · com transcrição
+- [ ] `20230404-441f6b57` 2023-04-04 · A faster way to get to a clean energy future | Ramez Naam · 9 MB · com transcrição
+- [ ] `20230331-7d8bda01` 2023-03-31 · Why autism is often missed in women and girls | Kate Kahle · 8 MB · com transcrição
+- [ ] `20230330-f5c1023b` 2023-03-30 · Does AI actually understand us? | Alona Fyshe · 6 MB · com transcrição
+- [ ] `20230329-56aea4d0` 2023-03-29 · The unexpected key to boosting your productivity | Dan Shipper · 4 MB · com transcrição
+- [ ] `20230328-afc17a2e` 2023-03-28 · How music can help you find peace after loss | Steven Sharp Nelson · 6 MB · com transcrição
+- [ ] `20230327-0cf12bca` 2023-03-27 · How do we get the world off fossil fuels quickly and fairly? | TED Countdown Dilemma Series · 21 MB · sem transcrição
+- [ ] `20230324-07038819` 2023-03-24 · Why all dogs are good dogs | Alexandra Horowitz · 18 MB · com transcrição
+- [ ] `20230323-8918e5ed` 2023-03-23 · How to keep your hometown from becoming a ghost town | · 10 MB · com transcrição
+- [ ] `20230322-c060dbfc` 2023-03-22 · How to calm your anxiety, from a neuroscientist | Wendy Suzuki · 5 MB · com transcrição
+- [ ] `20230321-b85f7b0b` 2023-03-21 · What happens to gas stations when the world goes electric? | Emily Grubert · 5 MB · sem transcrição
+- [ ] `20230320-338490ea` 2023-03-20 · You deserve the right to repair your stuff | Gay Gordon-Byrne · 7 MB · com transcrição
+- [ ] `20230316-005a7928` 2023-03-16 · The surprising psychology behind your urge to break the rules | Paul Bloom · 7 MB · com transcrição
+- [ ] `20230315-161169f1` 2023-03-15 · Your 3-step guide to setting better boundaries at work | Nedra Glover Tawwab · 4 MB · com transcrição
+- [ ] `20230314-23cbcf2f` 2023-03-14 · Who owns the internet of the future? | Ordinary Things · 11 MB · com transcrição
+- [ ] `20230313-dda0a5bc` 2023-03-13 · 3 elements of true fun -- and how to have more of it | Catherine Price · 13 MB · com transcrição
+- [ ] `20230312-370cf6c1` 2023-03-12 · How to Be a Team Player – Without Burning Out | Rob Cross · 4 MB · sem transcrição
+- [ ] `20230310-9fc1cbd3` 2023-03-10 · Gourmet food for the final frontier | Phnam Bagley · 6 MB · com transcrição
+- [ ] `20230308-6f55bd64` 2023-03-08 · What if women built the world they want to see? | Emily Pilloton-Lam · 7 MB · com transcrição
+- [ ] `20230307-9a400d9b` 2023-03-07 · The clean energy hub of the future | Rebekah Shirley · 5 MB · com transcrição
+- [ ] `20230304-e1672599` 2023-03-04 · How to quit your job -- without ruining your career | Gala Jackson · 4 MB · com transcrição
+- [ ] `20230303-8f9609f8` 2023-03-03 · How one small idea led to $1 million of paid water bills | Tiffani Ashley Bell · 7 MB · com transcrição
+- [ ] `20230302-be89000d` 2023-03-02 · How to escape the cynicism trap | Jamil Zaki · 8 MB · com transcrição
+- [ ] `20230301-11140803` 2023-03-01 · The nostalgia behind your favorite Chinese food | Vincent Yeow Lim · 6 MB · com transcrição
+- [ ] `20230228-1341c691` 2023-02-28 · The fascinating physics of insect pee | Saad Bhamla · 5 MB · com transcrição
+- [ ] `20230227-d7ab272b` 2023-02-27 · 3 steps to getting what you want in a negotiation | Ruchi Sinha · 3 MB · com transcrição
+- [ ] `20230224-de8c34fe` 2023-02-24 · What women athletes need to unlock their full potential | Kate Ackerman · 10 MB · com transcrição
+- [ ] `20230223-fc0d85af` 2023-02-23 · The surprising climate benefits of sharing your stuff | Tessa Clarke · 7 MB · com transcrição
+- [ ] `20230222-3617526a` 2023-02-22 · 4 proven ways to kick your procrastination habit | Ayelet Fishbach · 18 MB · com transcrição
+- [ ] `20230221-98d2decd` 2023-02-21 · The massive machines cleaning Earth's atmosphere | Jan Wurzbacher · 7 MB · com transcrição
+- [ ] `20230220-12855d43` 2023-02-20 · 3 rules to help you build a successful business | Julissa Prado · 3 MB · sem transcrição
+- [ ] `20230217-dac5fc17` 2023-02-17 · 3 steps to help kids process traumatic events | Kristen Nguyen · 7 MB · com transcrição
+- [ ] `20230216-006aaa80` 2023-02-16 · What if buildings created energy instead of consuming it? | Ksenia Petrichenko · 8 MB · com transcrição
+- [ ] `20230215-e5f4a5c2` 2023-02-15 · How everyday interactions shape your future | Mesmin Destin · 10 MB · com transcrição
+- [ ] `20230214-d7b45181` 2023-02-14 · The science of falling in love | Shannon Odell · 3 MB · com transcrição
+- [ ] `20230213-6a61b8c6` 2023-02-13 · 3 steps of anxiety overload -- and how you can take back control | Lisa Damour · 13 MB · sem transcrição
+- [ ] `20230212-310503ef` 2023-02-12 · What working parents really need from workplaces | Angela Garbes · 3 MB · com transcrição
+- [ ] `20230210-64c424bf` 2023-02-10 · Something in the Water: Where Do Great Athletes Come From? | Good Sport · 21 MB · com transcrição
+- [ ] `20230208-95e66a12` 2023-02-08 · Is democracy doomed? The global fight for our future | Timothy Snyder · 20 MB · sem transcrição
+- [ ] `20230207-c2b701af` 2023-02-07 · A for-profit mindset for nonprofit success | Tolu Oyekan · 8 MB · sem transcrição
+- [ ] `20230206-4e986fbb` 2023-02-06 · 5 tips for dealing with meeting overload | Cindy Solomon · 3 MB · com transcrição
+- [ ] `20230203-6ca8888b` 2023-02-03 · Could fungi actually be the key to humanity's survival? | David Andrew Quist · 9 MB · com transcrição
+- [ ] `20230202-b4ce6ecb` 2023-02-02 · The secret to making new friends as an adult | Marisa Franco · 19 MB · com transcrição
+- [ ] `20230201-92ac7eb5` 2023-02-01 · How Black queer culture shaped history | Channing Gerard Joseph · 5 MB · com transcrição
+- [ ] `20230131-b0a1ac0b` 2023-01-31 · The fairy tales of the fossil fuel industry -- and a better climate story | Luisa Neubauer · 6 MB · com transcrição
+- [ ] `20230130-15388f17` 2023-01-30 · How to participate in your own legal defense | Lam Ho · 4 MB · com transcrição
+- [ ] `20230127-c3796757` 2023-01-27 · 5 values for repairing the harms of colonialism | Jing Corpuz · 8 MB · com transcrição
+- [ ] `20230126-174cc1c2` 2023-01-26 · The ecstasy of Eskista, an ancient Ethiopian dance | Melaku Belay · 5 MB · com transcrição
+- [ ] `20230125-fcb3b432` 2023-01-25 · Hidden connections that transcend borders and defy stereotypes | Aparna Bharadwaj · 7 MB · com transcrição
+- [ ] `20230124-9535cc01` 2023-01-24 · How millennials and Gen Z can invest in a better future | Miguel Goncalves · 6 MB · com transcrição
+- [ ] `20230123-04064be1` 2023-01-23 · The one question every aspiring leader needs to ask | Constance Hockaday · 4 MB · com transcrição
+- [ ] `20230120-fadf2001` 2023-01-20 · The case for free, universal basic services | Aaron Bastani · 12 MB · com transcrição
+- [ ] `20230118-e222bbb9` 2023-01-18 · Can we feed ourselves without devouring the planet? | George Monbiot · 10 MB · com transcrição
+- [ ] `20230117-acfd1cbd` 2023-01-17 · How to recognize privilege – and uplift those without it | Mariam Veiszadeh · 8 MB · com transcrição
+- [ ] `20230116-54dbec43` 2023-01-16 · Using your voice is a political choice | Amanda Gorman · 5 MB · com transcrição
+- [ ] `20230113-887fc18d` 2023-01-13 · How bad data traps people in the US justice system | Clementine Jacoby · 4 MB · com transcrição
+- [ ] `20230112-22da30d7` 2023-01-12 · The sustainable brilliance of Indigenous design | Manu Peni · 7 MB · com transcrição
+- [ ] `20230111-017a81cc` 2023-01-11 · Why nurses are key to medical innovation | Ben Gran · 10 MB · com transcrição
+- [ ] `20230110-270f85f6` 2023-01-10 · The secret to a happy life -- lessons from 8 decades of research | Robert Waldinger · 18 MB · com transcrição
+- [ ] `20230109-d0348179` 2023-01-09 · What the discovery of exoplanets reveals about the universe | Jessie Christiansen · 4 MB · com transcrição
+- [ ] `20230106-43f9ec1c` 2023-01-06 · How to harness the ancient partnership between forests and fungi | Colin Averill · 7 MB · com transcrição
+- [ ] `20230103-864a5e9d` 2023-01-03 · How to design climate-resilient buildings | Alyssa-Amor Gibbons · 9 MB · com transcrição
+- [ ] `20230102-e4f94e22` 2023-01-02 · You can do better than a New Year's resolution | How to Be a Better Human · 23 MB · com transcrição
+- [ ] `20221230-4c768ce3` 2022-12-30 · The deep time walk | Outrage + Optimism · 30 MB · com transcrição
+- [ ] `20221229-4c455b8c` 2022-12-29 · The problem with setting goals, with NFL linebacker Emmanuel Acho | ReThinking with Adam Grant · 24 MB · com transcrição
+- [ ] `20221228-08a2f6c9` 2022-12-28 · The emotions behind your money habits | TED Business · 9 MB · com transcrição
+- [ ] `20221227-19a44620` 2022-12-27 · How to predict the future with Jane McGonigal · 24 MB · com transcrição
+- [ ] `20221226-e9eff2a7` 2022-12-26 · 2022 - The Stories We Loved (and a Few Others) | After Hours · 32 MB · com transcrição
+- [ ] `20221223-a5a59ff1` 2022-12-23 · How play helps a kid's brain grow | Jesse Ilhardt · 8 MB · com transcrição
+- [ ] `20221222-32e7eee2` 2022-12-22 · Africa's path to clean mobility -- driven by motorcycles | Adetayo Bamiduro · 4 MB · com transcrição
+- [ ] `20221221-cba74c69` 2022-12-21 · The internet's accessibility problem -- and how to fix it | Clive Loseby · 7 MB · com transcrição
+- [ ] `20221220-7fc38367` 2022-12-20 · The board game getting kids excited about school | Joel Baraka · 7 MB · com transcrição
+- [ ] `20221219-d5730bfa` 2022-12-19 · Are insect brains the secret to great AI? | Frances S. Chance · 6 MB · com transcrição
+- [ ] `20221216-6774e4aa` 2022-12-16 · Why joy is a state of mind | Angélique Kidjo and Femi Oke · 11 MB · com transcrição
+- [ ] `20221215-3a4019e8` 2022-12-15 · A creative approach to community climate action | Xavier Cortada · 7 MB · com transcrição
+- [ ] `20221214-82e584ff` 2022-12-14 · 5 hiring tips every company (and job seeker) should know | Nithya Vaduganathan · 5 MB · com transcrição
+- [ ] `20221213-7e832831` 2022-12-13 · Can the metaverse bring us closer to wildlife? | Gautam Shah · 4 MB · com transcrição
+- [ ] `20221212-12ec2cfd` 2022-12-12 · The billion-dollar pollution solution humanity needs right now | Stacy Kauk · 8 MB · com transcrição
+- [ ] `20221209-45d83b68` 2022-12-09 · Are video calls the best we can do in the age of the metaverse? | Josephine Eyre · 8 MB · com transcrição
+- [ ] `20221208-78fb04b9` 2022-12-08 · How great leaders take on uncertainty | Anjali Sud and Stephanie Mehta · 15 MB · com transcrição
+- [ ] `20221207-8e2a2329` 2022-12-07 · How Indigenous guardians protect the planet and humanity | Valérie Courtois · 8 MB · com transcrição
+- [ ] `20221205-f80eee72` 2022-12-05 · How can we escape soaring energy bills? Stop using fossil fuels | Tessa Khan · 4 MB · com transcrição
+- [ ] `20221202-859f43de` 2022-12-02 · A disability-inclusive future of work | Ryan Gersava · 4 MB · com transcrição
+- [ ] `20221201-b8650401` 2022-12-01 · How to tackle the stigma of living with HIV | Gareth Thomas · 7 MB · com transcrição
+- [ ] `20221130-80211e34` 2022-11-30 · Why you feel anxious socializing (and what to do about it) | Fallon Goodman · 10 MB · com transcrição
+- [ ] `20221129-57dd2080` 2022-11-29 · The bad math of the fossil fuel industry | Tzeporah Berman · 8 MB · com transcrição
+- [ ] `20221128-f1c321cf` 2022-11-28 · The fight for freedom in Iran and Ukraine | Christiane Amanpour · 18 MB · com transcrição
+- [ ] `20221125-1a1c9cf2` 2022-11-25 · What a living whale is worth -- and why the economy should protect nature | Ralph Chami · 9 MB · com transcrição
+- [ ] `20221124-b0548742` 2022-11-24 · Whose land are you on? What to know about the Indigenous Land Back movement | Lindsey Schneider · 6 MB · com transcrição
+- [ ] `20221123-c957d418` 2022-11-23 · How to turn around a city | Irma L. Olguin Jr. · 8 MB · com transcrição
+- [ ] `20221122-db18876b` 2022-11-22 · 3 steps to build peace and create meaningful change | Georgette Bennett · 7 MB · com transcrição
+- [ ] `20221121-0b7b80a1` 2022-11-21 · Meet the mysterious "monsters" of the deep sea | Alan Jamieson · 7 MB · com transcrição
+- [ ] `20221118-ee77a798` 2022-11-18 · Why people love watching sports | Kate Fagan · 9 MB · com transcrição
+- [ ] `20221117-4fa5046f` 2022-11-17 · The danger and devotion of fighting for women in Afghanistan | Tamana Ayazi and Kat Craig · 12 MB · com transcrição
+- [ ] `20221116-7a389914` 2022-11-16 · How to find your voice for climate action | Fehinti Balogun · 6 MB · com transcrição
+- [ ] `20221115-7891f79c` 2022-11-15 · Great leadership is a network, not a hierarchy | Gitte Frederiksen · 8 MB · com transcrição
+- [ ] `20221114-5d60532e` 2022-11-14 · Do you really need 8 hours of sleep every night? | Body Stuff with Dr. Jen Gunter · 3 MB · com transcrição
+- [ ] `20221111-c8fb7771` 2022-11-11 · A colorful case for outside-the-box thinking on identity | Olivia Vinckier · 4 MB · com transcrição
+- [ ] `20221110-f7666901` 2022-11-10 · The young climate activists moving Africa into the future | Vanessa Nakate and Mary Robinson · 16 MB · com transcrição
+- [ ] `20221109-fb2d5c15` 2022-11-09 · How global virtual communities can help kids achieve their dreams | Matthew Garcia · 6 MB · com transcrição
+- [ ] `20221108-09a610b9` 2022-11-08 · The future of machines that move like animals | Robert Katzschmann · 5 MB · com transcrição
+- [ ] `20221107-3210d909` 2022-11-07 · 5 lessons on building an emissions-free city | Heidi Sørensen · 9 MB · com transcrição
+- [ ] `20221104-6787f5b4` 2022-11-04 · Is there a role for carbon credits in the transition to a fair, net-zero future? | TED Countdown · 19 MB · com transcrição
+- [ ] `20221103-0f8071a0` 2022-11-03 · A moral blueprint for reimagining capitalism | Manish Bhardwaj · 9 MB · com transcrição
+- [ ] `20221102-2f5d5d63` 2022-11-02 · A virus-resistant organism -- and what it could mean for the future | Jason W. Chin · 7 MB · com transcrição
+- [ ] `20221101-d1e2d517` 2022-11-01 · The marvels and mysteries revealed by the James Webb Space Telescope | Heidi Hammel and Nadia Drake · 17 MB · com transcrição
+- [ ] `20221028-2569536a` 2022-10-28 · How to transform your climate concern into action | Jane Fonda · 15 MB · com transcrição
+- [ ] `20221027-bf8bb4e0` 2022-10-27 · How to outthink your competition -- with a lesson from sports | Rasmus Ankersen · 10 MB · com transcrição
+- [ ] `20221025-b6a82fd0` 2022-10-25 · What you can learn from people who disagree with you | Shreya Joshi · 7 MB · com transcrição
+- [ ] `20221024-f2ad0915` 2022-10-24 · A new social contract for global climate justice | Huma Yusuf · 7 MB · com transcrição
+- [ ] `20221021-5e868af2` 2022-10-21 · An Indigenous perspective on humanity's survival on Earth | Jupta Itoewaki · 9 MB · com transcrição
+- [ ] `20221020-f2b2a4ef` 2022-10-20 · We need leaders who boldly champion inclusion | June Sarpong · 9 MB · com transcrição
+- [ ] `20221019-d93cc8ba` 2022-10-19 · How your sense of smell helps you savor flavor | Body Stuff · 2 MB · com transcrição
+- [ ] `20221018-68af1e5e` 2022-10-18 · How video games can use their power for good | Noah Raford · 9 MB · com transcrição
+- [ ] `20221017-290144fd` 2022-10-17 · The truth about faking orgasms | Karen Gurney · 7 MB · com transcrição
+- [ ] `20221013-77a84e36` 2022-10-13 · How to squeeze all the juice out of retirement | Riley Moynes · 8 MB · com transcrição
+- [ ] `20221012-9e961589` 2022-10-12 · The art of paying attention | Wendy MacNaughton · 7 MB · com transcrição
+- [ ] `20221011-f141c0af` 2022-10-11 · 4 ways to design a disability-friendly future | Meghan Hussey · 6 MB · com transcrição
+- [ ] `20221007-b5b0fcb6` 2022-10-07 · Climate action’s hidden opportunities for women | Zineb Sqalli · 8 MB · com transcrição
+- [ ] `20221005-9d4ebd0a` 2022-10-05 · Creative ways to get kids to thrive in school | Olympia Della Flora · 8 MB · com transcrição
+- [ ] `20221004-b5b970b6` 2022-10-04 · Lasting conservation, led by Indigenous heritage | Adjany Costa · 4 MB · com transcrição
+- [ ] `20221003-6a0189e1` 2022-10-03 · 5 parenting tips for raising resilient, self-reliant kids | Tameka Montgomery · 11 MB · com transcrição
+- [ ] `20220930-0be6bbba` 2022-09-30 · How to revitalize a neighborhood -- without gentrification | Bree Jones · 4 MB · com transcrição
+- [ ] `20220929-7f40f684` 2022-09-29 · The online community supporting queer Africans | Okong’o Kinyanjui · 6 MB · com transcrição
+- [ ] `20220928-75359502` 2022-09-28 · Work is not your family | Gloria Chan Packer · 10 MB · com transcrição
+- [ ] `20220927-9ffe736c` 2022-09-27 · How AI could empower any business | Andrew Ng · 7 MB · com transcrição
+- [ ] `20220926-421d3734` 2022-09-26 · How to build for human life on Mars | Melodie Yashar · 7 MB · com transcrição
+- [ ] `20220923-e2c22d7e` 2022-09-23 · Is there a link between cancer and heart disease? | Nicholas Leeper · 8 MB · com transcrição
+- [ ] `20220922-1fea3484` 2022-09-22 · Is the pandemic actually over? It's complicated | Anthony Fauci · 18 MB · com transcrição
+- [ ] `20220921-94b69d3f` 2022-09-21 · You don't have to leave your neighborhood to live in a better one | Majora Carter · 13 MB · com transcrição
+- [ ] `20220919-2efd7a0e` 2022-09-19 · Nuclear power is our best hope to ditch fossil fuels | Isabelle Boemeke · 7 MB · com transcrição
+- [ ] `20220916-0b2ea671` 2022-09-16 · How dancing can unleash your inner joy | Ryan Heffington · 3 MB · com transcrição
+- [ ] `20220915-0e2eb011` 2022-09-15 · When the world is burning, is art a waste of time? | R. Alan Brooks · 8 MB · com transcrição
+- [ ] `20220914-0f122cc5` 2022-09-14 · How to lead in the new era of employee activism | Megan Reitz · 10 MB · com transcrição
+- [ ] `20220913-c8a6fe6a` 2022-09-13 · The affordable, 3D-printed bionics of the future | Enzo Romero · 4 MB · com transcrição
+- [ ] `20220912-7141db31` 2022-09-12 · The shift we need to stop mass surveillance | Albert Fox Cahn · 4 MB · com transcrição
+- [ ] `20220909-ca9a599f` 2022-09-09 · What's your happiness score? | Dominic Price · 9 MB · com transcrição
+- [ ] `20220908-fe51967e` 2022-09-08 · How green hydrogen could end the fossil fuel era | Vaitea Cowan · 6 MB · com transcrição
+- [ ] `20220907-0892dde9` 2022-09-07 · What if you could sing in your favorite musician's voice? | Holly Herndon · 6 MB · com transcrição
+- [ ] `20220905-03194abb` 2022-09-05 · Fun, fierce and fantastical African art | Wanuri Kahiu · 3 MB · com transcrição
+- [ ] `20220902-6331c3a7` 2022-09-02 · What capitalism gets right -- and governments get wrong | Katherine Mangu-Ward · 7 MB · com transcrição
+- [ ] `20220831-f596c3b9` 2022-08-31 · The root cause of undiagnosed pain | Sheetal DeCaria · 8 MB · com transcrição
+- [ ] `20220830-7b87f20a` 2022-08-30 · The most powerful yet overlooked resource in schools | Heejae Lim · 4 MB · com transcrição
+- [ ] `20220829-83561d17` 2022-08-29 · How to transform the chemical industry -- one reaction at a time | Miguel A. Modestino · 6 MB · com transcrição
+- [ ] `20220826-179a0dfa` 2022-08-26 · Empathy is not endorsement | Dylan Marron · 7 MB · com transcrição
+- [ ] `20220825-10ab75ae` 2022-08-25 · Why the price of insulin is a danger to diabetics | Brooke Bennett · 10 MB · com transcrição
+- [ ] `20220824-f8a57dce` 2022-08-24 · How we're reverse engineering the human brain in the lab | Sergiu P. Pasca · 7 MB · com transcrição
+- [ ] `20220823-f6403b2a` 2022-08-23 · Is humanity smart enough to survive itself? | Jeanette Winterson · 12 MB · com transcrição
+- [ ] `20220822-e1edb4c0` 2022-08-22 · How to stop the metaverse from becoming the internet's bad sequel | Micaela Mantegna · 4 MB · com transcrição
+- [ ] `20220819-410f10ec` 2022-08-19 · Art that imagines new ways of living with machines | Anicka Yi · 5 MB · com transcrição
+- [ ] `20220818-7191d628` 2022-08-18 · How to build an equitable and just climate future | Peggy Shepard · 7 MB · com transcrição
+- [ ] `20220816-6c303825` 2022-08-16 · The problem with plastics -- and how to start cleaning up the mess | Patricia Villarrubia-Gómez · 6 MB · com transcrição
+- [ ] `20220815-7c919dca` 2022-08-15 · What it takes to make change | Jacqueline Novogratz · 9 MB · com transcrição
+- [ ] `20220812-ae32b37a` 2022-08-12 · Writing, comedy and storytelling in a messed-up world | Maeve Higgins · 21 MB · com transcrição
+- [ ] `20220810-8020110c` 2022-08-10 · Storytelling in a data-hooked world | The TED Interview · 17 MB · com transcrição
+- [ ] `20220809-5055e5f6` 2022-08-09 · Being You: A New Science of Consciousness | Anil Seth · 11 MB · com transcrição
+- [ ] `20220808-1cd43244` 2022-08-08 · The Island of Missing Trees | Elif Shafak · 18 MB · com transcrição
+- [ ] `20220805-19e50eed` 2022-08-05 · How will Icelandic survive the digital age? | Far Flung · 26 MB · com transcrição
+- [ ] `20220804-77d04809` 2022-08-04 · The Menopause Manifesto | Jen Gunter · 22 MB · com transcrição
+- [ ] `20220803-dce8c653` 2022-08-03 · Discovering my love of words | Jacqueline Woodson · 20 MB · com transcrição
+- [ ] `20220802-131de888` 2022-08-02 · Your Turn: How to Be an Adult | Julie Lythcott-Haims · 13 MB · com transcrição
+- [ ] `20220801-78c00cd0` 2022-08-01 · A photographic journey through the Taliban's takeover of Afghanistan | Kiana Hayeri · 5 MB · sem transcrição
+- [ ] `20220801-f1dc2950` 2022-08-01 · The meaning of home – and the joy of traveling | Pico Iyer · 13 MB · com transcrição
+- [ ] `20220728-0fccede3` 2022-07-28 · How the US fails working parents -- and what they need to thrive | Reshma Saujani · 10 MB · com transcrição
+- [ ] `20220727-89c71bb0` 2022-07-27 · The US can move past immigration prisons -- and towards justice | César Cuauhtémoc García Hernández · 7 MB · com transcrição
+- [ ] `20220726-11d4b250` 2022-07-26 · Could a DAO build the next great city? | Scott Fitsimones · 7 MB · com transcrição
+- [ ] `20220725-e75206a9` 2022-07-25 · The future of fashion -- made from mushrooms | Dan Widmaier · 6 MB · com transcrição
+- [ ] `20220722-e3700631` 2022-07-22 · A new understanding of human history and the roots of inequality | David Wengrow · 11 MB · com transcrição
+- [ ] `20220719-d2151928` 2022-07-19 · How hip-hop can make climate action cool | Samir Ibrahim, MyVerse and Kristen Warren · 6 MB · com transcrição
+- [ ] `20220718-4cdf1b96` 2022-07-18 · A 3-part plan to take on extreme heat waves | Eleni Myrivili · 9 MB · com transcrição
+- [ ] `20220715-596b1141` 2022-07-15 · How to write less but say more | Jim VandeHei · 9 MB · com transcrição
+- [ ] `20220714-0eea6643` 2022-07-14 · The profound power of gratitude and "living eulogies" | Andrea Driessen · 8 MB · com transcrição
+- [ ] `20220713-64bb1a7a` 2022-07-13 · Where on Earth will people live in the future? | Parag Khanna · 10 MB · com transcrição
+- [ ] `20220712-b6693359` 2022-07-12 · The eco-creators helping the climate through social media | Zahra Biabani · 5 MB · com transcrição
+- [ ] `20220711-a6d60384` 2022-07-11 · How we could solve the dark matter mystery | Chanda Prescod-Weinstein · 8 MB · com transcrição
+- [ ] `20220708-62dc1706` 2022-07-08 · My 105 days in Taliban prison -- and a call to aid Afghanistan | Safi Rauf · 6 MB · com transcrição
+- [ ] `20220706-e69a0243` 2022-07-06 · The rise of boring architecture -- and the case for radically human buildings | Thomas Heatherwick · 9 MB · com transcrição
+- [ ] `20220705-92adddc3` 2022-07-05 · How to alter the perception of mental health care in Russia | Olga Kitaina · 4 MB · com transcrição
+- [ ] `20220704-ced28d83` 2022-07-04 · The blind spots of the green energy transition | Olivia Lazard · 11 MB · com transcrição
+- [ ] `20220703-368423ff` 2022-07-03 · Caracas' magic bus | Far Flung · 18 MB · com transcrição
+- [ ] `20220701-cc587cb4` 2022-07-01 · How data-driven journalism illuminates patterns of injustice | Alison Killing · 8 MB · com transcrição
+- [ ] `20220630-7d7ccbb5` 2022-06-30 · The humans at the center of the US immigration debate | Ali Noorani · 8 MB · com transcrição
+- [ ] `20220629-96eaa21f` 2022-06-29 · Why healthy soil matters now more than ever | Jane Zelikova · 6 MB · com transcrição
+- [ ] `20220628-db751eea` 2022-06-28 · An invitation to reexamine your familiar world | Gillian Tett · 8 MB · com transcrição
+- [ ] `20220627-13d981ab` 2022-06-27 · Why art is a tool for hope (with JR) | How to Be a Better Human · 18 MB · com transcrição
+- [ ] `20220624-32c0f5ac` 2022-06-24 · Africa’s great carbon valley -- and how to end energy poverty | James Irungu Mwangi · 9 MB · sem transcrição
+- [ ] `20220623-802de0d1` 2022-06-23 · SpaceX's supersized Starship rocket -- and the future of galactic exploration | Jennifer Heldmann · 8 MB · sem transcrição
+- [ ] `20220622-80d72b68` 2022-06-22 · What happens to people's donated eggs and sperm after they die? | Ellen Trachman · 8 MB · sem transcrição
+- [ ] `20220621-9b6b6bed` 2022-06-21 · How to find joy in climate action | Ayana Elizabeth Johnson · 7 MB · sem transcrição
+- [ ] `20220617-cb0eb2ec` 2022-06-17 · The actual cost of preventing climate breakdown | Yuval Noah Harari · 7 MB · com transcrição
+- [ ] `20220615-ca578614` 2022-06-15 · The link between sex and imagination | Gina Gutierrez · 6 MB · sem transcrição
+- [ ] `20220614-52b5589f` 2022-06-14 · 5 ethical principles for digitizing humanitarian aid | Aarathi Krishnan · 8 MB · com transcrição
+- [ ] `20220610-fc08a36d` 2022-06-10 · How Black girls can reclaim their voice in music | Kyra Gaunt · 5 MB · com transcrição
+- [ ] `20220609-3277aff4` 2022-06-09 · Esports and the new era of play | James Hodge · 7 MB · com transcrição
+- [ ] `20220608-6609302d` 2022-06-08 · A sci-fi story of climate optimism | Vandana Singh · 6 MB · com transcrição
+- [ ] `20220607-b8d0f568` 2022-06-07 · The brain science (and benefits) of ASMR | Craig Richard · 6 MB · com transcrição
+- [ ] `20220604-9f0968b6` 2022-06-04 · Why bittersweet emotions underscore life's beauty | Susan Cain · 10 MB · com transcrição
+- [ ] `20220603-17d09bc6` 2022-06-03 · Build your own metaverse -- and share it! | Agnes Larsson · 7 MB · com transcrição
+- [ ] `20220601-27859d61` 2022-06-01 · A brain implant that turns your thoughts into text | Tom Oxley · 7 MB · com transcrição
+- [ ] `20220531-e43f51ea` 2022-05-31 · How innovation and technology can fight global hunger | Bernhard Kowatsch · 4 MB · com transcrição
+- [ ] `20220530-6005f0b1` 2022-05-30 · Wikipedia's enduring, nuanced perspective on truth | Katherine Maher · 9 MB · com transcrição
+- [ ] `20220529-3527f8fa` 2022-05-29 · How to manage your stress like an ER doctor | Darria Long · 10 MB · com transcrição
+- [ ] `20220528-091930c0` 2022-05-28 · Our longing for cosmic truth and poetic beauty | Maria Popova · 4 MB · com transcrição
+- [ ] `20220527-082d1266` 2022-05-27 · The future of US reproductive rights after Roe v. Wade | Mary Ziegler, Loretta J. Ross, Erika Bachiochi, Joshua Prager · 38 MB · com transcrição
+- [ ] `20220526-27cb4639` 2022-05-26 · A flavorful field guide to foraging | Alexis Nikole Nelson · 10 MB · com transcrição
+- [ ] `20220525-ec6c8c3e` 2022-05-25 · 3 ways to make flying more climate-friendly | Ryah Whalen · 6 MB · com transcrição
+- [ ] `20220524-5a4d11ae` 2022-05-24 · How is your city tackling the climate crisis? | Marvin Rees · 9 MB · com transcrição
+- [ ] `20220522-ebc6e22a` 2022-05-22 · Breaking up with perfectionism | WorkLife with Adam Grant · 26 MB · com transcrição
+- [ ] `20220521-0e08986c` 2022-05-21 · The real reason you feel so busy (and what to do about it) | Dorie Clark · 5 MB · com transcrição
+- [ ] `20220519-f606c824` 2022-05-19 · How great leaders innovate -- responsibly | Ken Chenault · 8 MB · com transcrição
+- [ ] `20220518-0fed54c1` 2022-05-18 · The workplace, redefined by women of color | Deepa Purushothaman · 12 MB · com transcrição
+- [ ] `20220517-f87cabf8` 2022-05-17 · A creator-led internet, built on blockchain | Adam Mosseri · 8 MB · com transcrição
+- [ ] `20220516-d15cd4fb` 2022-05-16 · The local guardians protecting African lions | Resson Kantai Duff · 8 MB · com transcrição
+- [ ] `20220515-1b697eaa` 2022-05-15 · Listen now: Season 2 | Body Stuff with Jen Gunter · 1 MB · com transcrição
+- [ ] `20220514-f312375f` 2022-05-14 · The future of the food ecosystem -- and the power of your plate | Ndidi Okonkwo Nwuneli · 7 MB · com transcrição
+- [ ] `20220513-23c99adf` 2022-05-13 · The crime-fighting power of cross-border investigative journalism | Bektour Iskender · 6 MB · com transcrição
+- [ ] `20220512-aadc7613` 2022-05-12 · How to stop banks from investing in dirty energy | Lucie Pinson · 7 MB · sem transcrição
+- [ ] `20220510-4e521ffb` 2022-05-10 · My long walk across India for women's freedom | Srishti Bakshi · 6 MB · com transcrição
+- [ ] `20220509-e95ab5b3` 2022-05-09 · The most powerful untapped resource in health care | Shahed Alam and Edith Elliott · 6 MB · com transcrição
+- [ ] `20220508-b58c7627` 2022-05-08 · A bold plan for transforming access to the US social safety net | Amanda Renteria · 6 MB · com transcrição
+- [ ] `20220507-bd43e467` 2022-05-07 · A transparent, easy way for smallholder farmers to save | Anushka Ratnayake · 6 MB · com transcrição
+- [ ] `20220506-d1a9e3a4` 2022-05-06 · An election redesign to restore trust in US democracy | Tiana Epps-Johnson · 9 MB · com transcrição
+- [ ] `20220505-b1ad63ba` 2022-05-05 · Mental health care that disrupts cycles of violence | Celina de Sola · 5 MB · com transcrição
+- [ ] `20220504-017c7bae` 2022-05-04 · How ancient Arctic carbon threatens everyone on the planet | Sue Natali · 8 MB · com transcrição
+- [ ] `20220503-17b021cc` 2022-05-03 · Why Indigenous forest guardianship is crucial to climate action | Nonette Royo · 6 MB · com transcrição
+- [ ] `20220502-00eadfcb` 2022-05-02 · A safe pathway to resettlement for migrants and refugees | Becca Heller · 10 MB · com transcrição
+- [ ] `20220429-1dc4b9af` 2022-04-29 · Why people and AI make good business partners | Shervin Khodabandeh · 7 MB · com transcrição
+- [ ] `20220428-6cebd290` 2022-04-28 · The restorative power of medical tattoos | Becky Barker · 9 MB · com transcrição
+- [ ] `20220427-fcc8ae54` 2022-04-27 · The breakthrough science of mRNA medicine | Melissa J. Moore · 10 MB · com transcrição
+- [ ] `20220426-06217298` 2022-04-26 · The funding gap in start-up investing | Temie Giwa-Tubosun · 5 MB · com transcrição
+- [ ] `20220425-1611aed6` 2022-04-25 · A future worth getting excited about | Elon Musk · 15 MB · com transcrição
+- [ ] `20220422-30e25312` 2022-04-22 · We can make COVID-19 the last pandemic | Bill Gates · 9 MB · com transcrição
+- [ ] `20220421-4ef80a33` 2022-04-21 · A new economic model for protecting tropical forests | Nat Keohane · 6 MB · com transcrição
+- [ ] `20220420-ccba5db9` 2022-04-20 · An Olympic champion's unwavering advocacy for mothers in sports | · 6 MB · com transcrição
+- [ ] `20220419-ec009daa` 2022-04-19 · A vision for sustainable energy in Africa | Chibeze Ezekiel · 5 MB · com transcrição
+- [ ] `20220415-66a1d35b` 2022-04-15 · Elon Musk talks Twitter, Tesla and the future — live at TED2022 · 26 MB · sem transcrição
+- [ ] `20220414-16f16004` 2022-04-14 · Ukraine's fight to keep educating its children | Zoya Lytvyn · 5 MB · com transcrição
+- [ ] `20220413-7939ca51` 2022-04-13 · The likability dilemma for women leaders | Robin Hauser · 6 MB · sem transcrição
+- [ ] `20220412-d01e2179` 2022-04-12 · Stand with Ukraine in the fight against evil | Garry Kasparov · 9 MB · com transcrição
+- [ ] `20220411-ace8b41b` 2022-04-11 · We could kickstart life on another planet. Should we? | Betül Kaçar · 7 MB · com transcrição
+- [ ] `20220410-45774ee4` 2022-04-10 · Listen now: Season 5 | WorkLife with Adam Grant · 2 MB · sem transcrição
+- [ ] `20220408-a46e2ac0` 2022-04-08 · The rhythm and rhyme of memory, solitude and community | Rosanne Cash · 7 MB · com transcrição
+- [ ] `20220407-7a3f7e71` 2022-04-07 · NFTs, the metaverse and the future of digital art | Elizabeth Strickler · 7 MB · com transcrição
+- [ ] `20220406-c2c59547` 2022-04-06 · 5 promising factors propelling climate action | Gabriel Kra · 7 MB · com transcrição
+- [ ] `20220405-29c23dac` 2022-04-05 · The deep sea's medicinal secrets | Sam Afoullouss · 8 MB · com transcrição
+- [ ] `20220404-76bdec2b` 2022-04-04 · Live drawings of the human experience | Jarrett J. Krosoczka · 5 MB · com transcrição
+- [ ] `20220402-6bda8c9e` 2022-04-02 · What it's like to be a war refugee | Zarlasht Halaimzai · 8 MB · com transcrição
+- [ ] `20220401-87d99d31` 2022-04-01 · The 100 tampons NASA (almost) sent to space -- and other absurd songs | Marcia Belsky · 8 MB · com transcrição
+- [ ] `20220331-39a53d92` 2022-03-31 · What my gender transition taught me about womanhood | Paula Stone Williams · 9 MB · com transcrição
+- [ ] `20220330-c929c07f` 2022-03-30 · How webtoons are changing movies and TV | Hyeonmi Kim · 5 MB · com transcrição
+- [ ] `20220329-27809529` 2022-03-29 · 3 ways to find hope in hopeless times | Wajahat Ali · 11 MB · com transcrição
+- [ ] `20220328-b87c6611` 2022-03-28 · Goats, blockchain and the future of money | Fariel Salahuddin · 6 MB · com transcrição
+- [ ] `20220327-809e1e88` 2022-03-27 · How science fiction can shape our reality | Your Undivided Attention · 17 MB · sem transcrição
+- [ ] `20220326-1a033679` 2022-03-26 · The creativity and community behind fanfiction | Cecilia Aragon · 9 MB · com transcrição
+- [ ] `20220325-0e8695a8` 2022-03-25 · Why all melodies should be free for musicians to use | Damien Riehl · 9 MB · com transcrição
+- [ ] `20220324-06feffa0` 2022-03-24 · The African swamp protecting Earth's environment | Vera Songwe · 5 MB · com transcrição
+- [ ] `20220323-cb68dcf6` 2022-03-23 · 3 reasons for optimism in difficult times | Kevin Kelly · 6 MB · com transcrição
+- [ ] `20220321-c686aad5` 2022-03-21 · Powerful photos that honor the lives of overlooked women | Smita Sharma · 6 MB · com transcrição
+- [ ] `20220320-73e14b4a` 2022-03-20 · The counterintuitive psychology of insurance | Orit Tykocinski · 9 MB · com transcrição
+- [ ] `20220318-f27ab43f` 2022-03-18 · The real hotbed of innovation (hint: it’s not big cities) | Xiaowei R. Wang · 5 MB · com transcrição
+- [ ] `20220317-f2c536a6` 2022-03-17 · The power of purpose in business | Ashley M. Grice · 6 MB · com transcrição
+- [ ] `20220316-a3409ffd` 2022-03-16 · Climate change isn't a distant threat -- it's our reality | Selina Neirok Leem · 4 MB · com transcrição
+- [ ] `20220315-aaaae249` 2022-03-15 · 3 things men can do to promote gender equity | Jimmie Briggs · 6 MB · com transcrição
+- [ ] `20220314-02fdea15` 2022-03-14 · The radical potential of self-evolving robots | Emma Hart · 6 MB · com transcrição
+- [ ] `20220312-5d544ab0` 2022-03-12 · How to design mosquitoes out of cities | Cameron Webb · 10 MB · com transcrição
+- [ ] `20220311-785fa4de` 2022-03-11 · What the war in Ukraine means for the global order | Ian Bremmer · 29 MB · com transcrição
+- [ ] `20220310-025f046b` 2022-03-10 · How Black mothers influence America | Anna Malaika Tubbs · 13 MB · com transcrição
+- [ ] `20220309-dcacfc88` 2022-03-09 · How to share public money fairly | Maja Bosnic · 7 MB · com transcrição
+- [ ] `20220308-201643fc` 2022-03-08 · "A seat at the table" isn't the solution for gender equity | Lilly Singh · 12 MB · com transcrição
+- [ ] `20220307-4a8e693e` 2022-03-07 · 3 ways your company's data can jump-start climate action | Massimo Russo · 6 MB · com transcrição
+- [ ] `20220305-ca64ae42` 2022-03-05 · A next-generation solution to the climate crisis | Nkosilathi Nyathi · 5 MB · com transcrição
+- [ ] `20220303-3740162d` 2022-03-03 · What seaweed and cow burps have to do with climate action | Ermias Kebreab · 6 MB · com transcrição
+- [ ] `20220302-a5fc50c5` 2022-03-02 · The war in Ukraine could change everything | Yuval Noah Harari · 29 MB · com transcrição
+- [ ] `20220301-6d02d6e6` 2022-03-01 · My secret to creating real magic | Christina Tosi · 13 MB · com transcrição
+- [ ] `20220228-5522fc7b` 2022-02-28 · The carbonless fuel that could change how we ship goods | Maria Gallucci · 5 MB · com transcrição
+- [ ] `20220227-19c3d2b6` 2022-02-27 · Salvation | Conversations with People Who Hate Me · 12 MB · com transcrição
+- [ ] `20220223-f8e85fbe` 2022-02-23 · Are ad agencies, PR firms and lobbyists destroying the climate? | Solitaire Townsend · 6 MB · com transcrição
+- [ ] `20220222-3553eed9` 2022-02-22 · The "greenhouse-in-a-box" empowering farmers in India | Sathya Raghu Mokkapati · 6 MB · com transcrição
+- [ ] `20220221-7f53bcdb` 2022-02-21 · What you can do to prevent Alzheimer's | Lisa Genova · 13 MB · com transcrição
+- [ ] `20220220-d18e830b` 2022-02-20 · A playful approach to creating music | TED Radio Hour · 12 MB · com transcrição
+- [ ] `20220218-a06569e6` 2022-02-18 · Climate action needs new frontline leadership | Ozawa Bineshi Albert · 8 MB · com transcrição
+- [ ] `20220217-304f957b` 2022-02-17 · How play can spark new ideas for your business | Martin Reeves · 7 MB · com transcrição
+- [ ] `20220216-df9dc8ee` 2022-02-16 · Why is China appointing judges to combat climate change? | James K. Thornton · 7 MB · com transcrição
+- [ ] `20220215-2b1271f1` 2022-02-15 · The tragedy of air pollution -- and an urgent demand for clean air | Rosamund Adoo-Kissi-Debrah · 5 MB · com transcrição
+- [ ] `20220213-e2c51d3e` 2022-02-13 · The evolution of marriage with Esther Perel | Design Matters with Debbie Millman · 22 MB · com transcrição
+- [ ] `20220211-9d0472f2` 2022-02-11 · How film created hope after the Beirut port explosion | Mounia Akl · 8 MB · com transcrição
+- [ ] `20220209-e0732947` 2022-02-09 · How to fix the "bugs" in the net-zero code | Lucas Joppa · 7 MB · com transcrição
+- [ ] `20220208-4d4b1b8c` 2022-02-08 · The ocean’s ingenious climate solutions | Susan Ruffo · 6 MB · com transcrição
+- [ ] `20220207-75e45e85` 2022-02-07 · The origins of blackface and modern Black stereotypes | Dwan Reece · 4 MB · com transcrição
+- [ ] `20220204-8bd4fa40` 2022-02-04 · Got millet? How marketing could improve the lives of African farmers | Zoë Karl-Waithaka · 7 MB · com transcrição
+- [ ] `20220203-a5a6241a` 2022-02-03 · How wind energy could power Earth ... and 17 other planets | Dan Jørgensen · 7 MB · com transcrição
+- [ ] `20220202-856c75a0` 2022-02-02 · The legacy of racial injustice in the US criminal legal system | Nick Turner and Whitney Pennington Rodgers · 10 MB · com transcrição
+- [ ] `20220201-4f799823` 2022-02-01 · Sex education should start with consent | Kaz · 7 MB · com transcrição
+- [ ] `20220131-c2bed678` 2022-01-31 · How to provide cooling for everyone -- without warming the planet | Rachel Kyte · 7 MB · com transcrição
+- [ ] `20220128-d7490cbf` 2022-01-28 · The mind-bending art of deep time | Katie Paterson · 4 MB · com transcrição
+- [ ] `20220127-08fafd43` 2022-01-27 · A different understanding of American patriotism | Deval Patrick · 10 MB · com transcrição
+- [ ] `20220126-9b670e22` 2022-01-26 · 4 ways to redefine power at work to include women of color | Rha Goddess and Deepa Purushothaman · 8 MB · com transcrição
+- [ ] `20220125-16eccb45` 2022-01-25 · The new reality of fashion is digital | Gala Marija Vrbanic · 3 MB · com transcrição
+- [ ] `20220123-76983581` 2022-01-23 · Nick Offerman | Design Matters with Debbie Millman · 38 MB · com transcrição
+- [ ] `20220122-63520ce7` 2022-01-22 · How to fix broken supply chains | Dustin Burke · 7 MB · com transcrição
+- [ ] `20220120-03ec0700` 2022-01-20 · Woolly pigs, high tech and other ingenious ways to take carbon out of the air | Gabrielle Walker · 7 MB · com transcrição
+- [ ] `20220119-3f3f34e7` 2022-01-19 · How “radical hospitality” can change the lives of the formerly incarcerated | Reuben Jonathan Miller · 11 MB · com transcrição
+- [ ] `20220118-0913878d` 2022-01-18 · The unexpected, underwater plant fighting climate change | Carlos M. Duarte · 8 MB · com transcrição
+- [ ] `20220112-a02bf1be` 2022-01-12 · How comic strips create better health care | Sam Hester · 6 MB · com transcrição
+- [ ] `20220111-31590962` 2022-01-11 · How to realistically decarbonize the oil and gas industry | Bjørn Otto Sverdrup · 8 MB · com transcrição
+- [ ] `20220110-744c3f75` 2022-01-10 · How biochar removes CO2 from the air -- and helps farmers thrive | Axel Reinaud · 7 MB · com transcrição
+- [ ] `20220108-cf784020` 2022-01-08 · The architectural mastermind behind modern Singapore | Liu Thai Ker · 10 MB · com transcrição
+- [ ] `20220107-5bbd4905` 2022-01-07 · A vision of sustainable liberation for justice-impacted people | Brittany K. Barnett · 8 MB · com transcrição
+- [ ] `20220106-ae4c2087` 2022-01-06 · What makes a job "good" -- and the case for investing in people | Warren Valdmanis · 7 MB · com transcrição
+- [ ] `20220104-c5097fd3` 2022-01-04 · How to protect your mental well-being online -- from a Gen-Zer | Peachy Liv · 7 MB · com transcrição
+- [ ] `20220103-649e547f` 2022-01-03 · Do you need to do a detox? | Body Stuff with Dr. Jen Gunter · 20 MB · com transcrição
+- [ ] `20220101-aa44e2f0` 2022-01-01 · How every child can thrive by five | Molly Wright · 3 MB · sem transcrição
+- [ ] `20211231-3de3f810` 2021-12-31 · The life-changing power of assistive technologies | Jane Velkovski · 8 MB · com transcrição
+- [ ] `20211230-1c511645` 2021-12-30 · A bold plan to protect 30 percent of the Earth's surface and ocean floor | Enric Sala · 5 MB · com transcrição
+- [ ] `20211229-c5037416` 2021-12-29 · A king cobra bite -- and a scientific discovery | Gowri Shankar · 4 MB · com transcrição
+- [ ] `20211228-130a725d` 2021-12-28 · The need for family reunification -- to make families whole again | Elizabeth Zion · 8 MB · com transcrição
+- [ ] `20211227-eb6e877b` 2021-12-27 · The mighty power and flavor of plants | Derek Sarno · 3 MB · com transcrição
+- [ ] `20211224-e1c6bcfe` 2021-12-24 · "Being Human" | Naima Penniman · 3 MB · com transcrição
+- [ ] `20211223-359ea3fe` 2021-12-23 · Why a free and fair internet is more vital than ever | Priscilla Chomba-Kinywa · 6 MB · com transcrição
+- [ ] `20211222-54e6e3d4` 2021-12-22 · The dreams and details of a green shipping revolution | Jim Hagemann Snabe · 7 MB · com transcrição
+- [ ] `20211220-65cb8e1e` 2021-12-20 · Use your voice, vote and wallet for climate action | Halla Tómasdóttir · 9 MB · com transcrição
+- [ ] `20211218-ed185eab` 2021-12-18 · 3 ways to lower the barriers to higher education | Adrian K. Haugabrook · 8 MB · com transcrição
+- [ ] `20211217-1fff8f2e` 2021-12-17 · The global risk of flooding — and how to turn the tide | Virginia Smith · 7 MB · com transcrição
+- [ ] `20211216-e62fb13d` 2021-12-16 · Siri, Alexa, Google ... what comes next? | Karen Lellouche Tordjman · 7 MB · com transcrição
+- [ ] `20211215-f00fdf5c` 2021-12-15 · A new way to help young people with their mental health | Tom Osborn · 4 MB · com transcrição
+- [ ] `20211214-13167ab1` 2021-12-14 · A vision of sustainable housing for all of humanity | Vishaan Chakrabarti · 7 MB · com transcrição
+- [ ] `20211213-ecf9b7d4` 2021-12-13 · 3 ways to prepare society for the next pandemic | Jennifer B. Nuzzo · 9 MB · com transcrição
+- [ ] `20211212-f08706a2` 2021-12-12 · 4 steps to hiring fairly -- and supporting criminal justice reform | Nyra Jordan · 9 MB · com transcrição
+- [ ] `20211210-cb264355` 2021-12-10 · Education is a fundamental right for every child | Makhtoum Abdalla · 6 MB · com transcrição
+- [ ] `20211209-c2f55da3` 2021-12-09 · How going to Mars improves life on Earth | Eric Hinterman · 6 MB · com transcrição
+- [ ] `20211208-c8d9b654` 2021-12-08 · The end of Roe v. Wade -- and what comes next | Kathryn Kolbert · 10 MB · com transcrição
+- [ ] `20211207-40dd4659` 2021-12-07 · How to end the pandemic -- and prepare for the next | Maria Van Kerkhove · 13 MB · com transcrição
+- [ ] `20211206-cdbb1a3a` 2021-12-06 · Community investment is the missing piece of climate action | Dawn Lippert · 7 MB · com transcrição
+- [ ] `20211203-920ae1c0` 2021-12-03 · The dream of educating Afghan girls lives on | Shabana Basij-Rasikh · 10 MB · com transcrição
+- [ ] `20211201-d13aa9b8` 2021-12-01 · The value of kindness at work | James Rhee · 10 MB · com transcrição
+- [ ] `20211130-6992e767` 2021-11-30 · The powerful women on the front lines of climate action | Farwiza Farhan · 5 MB · com transcrição
+- [ ] `20211129-a276333b` 2021-11-29 · Ancient wisdom for healing the planet | Shweta Narayan · 6 MB · com transcrição
+- [ ] `20211125-8135f5c7` 2021-11-25 · The forest is our teacher. It's time to respect it | Nemonte Nenquimo · 5 MB · com transcrição
+- [ ] `20211123-3a99746d` 2021-11-23 · An action plan for solving the climate crisis | John Doerr and Ryan Panchadsaram · 7 MB · com transcrição
+- [ ] `20211122-15a71e79` 2021-11-22 · The science of preserving sight | Joshua Chu-Tan · 8 MB · com transcrição
+- [ ] `20211119-f88f593a` 2021-11-19 · Your self-driving robotaxi is almost here | Aicha Evans · 6 MB · com transcrição
+- [ ] `20211118-5d482b03` 2021-11-18 · A program to empower Black teachers in the US | Larry Irvin · 4 MB · com transcrição
+- [ ] `20211117-fa66d7e1` 2021-11-17 · An ever-evolving map of everything on Earth | Jack Dangermond · 4 MB · com transcrição
+- [ ] `20211116-50b677e7` 2021-11-16 · The crucial intersection of climate and capital | Nili Gilbert · 6 MB · com transcrição
+- [ ] `20211113-87033e37` 2021-11-13 · Super speed, magnetic levitation and the vision behind the hyperloop | Josh Giegel · 5 MB · com transcrição
+- [ ] `20211112-68d84e06` 2021-11-12 · Tracking the whole world’s carbon emissions -- with satellites and AI | Gavin McCormick · 6 MB · com transcrição
+- [ ] `20211111-edf0e4df` 2021-11-11 · The rise of predatory scams — and how to prevent them | Jane Walsh · 9 MB · com transcrição
+- [ ] `20211110-31e3f9b9` 2021-11-10 · How your brain invents your “self” | Anil Seth · 14 MB · com transcrição
+- [ ] `20211109-4bea4cf7` 2021-11-09 · How small countries can make a big impact on climate change | Nicola Sturgeon · 6 MB · com transcrição
+- [ ] `20211108-9fcaaab8` 2021-11-08 · How to reduce bias in your workplace | Kim Scott and Trier Bryant · 4 MB · com transcrição
+- [ ] `20211106-920f2881` 2021-11-06 · A simple solution to maintaining life-saving vaccines | Nithya Ramanathan · 4 MB · com transcrição
+- [ ] `20211104-1ccf2763` 2021-11-04 · A tailored history of who wears what -- and why | Richard Thompson Ford · 7 MB · com transcrição
+- [ ] `20211103-0ee7ed44` 2021-11-03 · Why paternity leave benefits everyone | Shu Matsuo Post · 4 MB · com transcrição
+- [ ] `20211102-10aeaec7` 2021-11-02 · How to make radical climate action the new normal | Al Gore · 9 MB · com transcrição
+- [ ] `20211101-a0277ed1` 2021-11-01 · The fastest way to slow climate change now | Ilissa Ocko · 6 MB · com transcrição
+- [ ] `20211031-b805ef62` 2021-10-31 · The haunting truth of ghost stories | Coya Paz Brownrigg · 7 MB · com transcrição
+- [ ] `20211030-67396505` 2021-10-30 · A new perspective on the journey to net-zero | Amina J. Mohammed · 5 MB · com transcrição
+- [ ] `20211029-9cb40f02` 2021-10-29 · AI isn’t as smart as you think -- but it could be | Jeff Dean · 8 MB · com transcrição
+- [ ] `20211027-0a796334` 2021-10-27 · How platform co-ops democratize work | Trebor Scholz · 8 MB · com transcrição
+- [ ] `20211026-c063d0c6` 2021-10-26 · Can China achieve its ambitious climate pledges? | Hongqiao Liu · 6 MB · com transcrição
+- [ ] `20211025-1af4a2d7` 2021-10-25 · Visions for the future | Kai-Fu Lee and Chen Qiufan · 18 MB · com transcrição
+- [ ] `20211023-95524e96` 2021-10-23 · How your nature photos can help protect wild animals | Tanya Berger-Wolf · 6 MB · com transcrição
+- [ ] `20211022-02cecdee` 2021-10-22 · 3 tips for leaders to get the future of work right | Debbie Lovich · 8 MB · com transcrição
+- [ ] `20211021-7207d736` 2021-10-21 · A close-to-home solution for accessible childcare | Chris Bennett · 6 MB · com transcrição
+- [ ] `20211020-0049a449` 2021-10-20 · How much clean electricity do we really need? | Solomon Goldstein-Rose · 6 MB · com transcrição
+- [ ] `20211019-a4bae743` 2021-10-19 · How we could eat real meat without harming animals | Isha Datar · 8 MB · com transcrição
+- [ ] `20211018-5248d000` 2021-10-18 · Introducing: Am I Normal? with Mona Chalabi · 2 MB · com transcrição
+- [ ] `20211015-6d9e53c9` 2021-10-15 · The first step towards more inclusive dermatology | Jenna C. Lester · 4 MB · com transcrição
+- [ ] `20211014-eeffa656` 2021-10-14 · The billion-dollar campaign to electrify transport | Monica Araya · 7 MB · com transcrição
+- [ ] `20211012-e67ea932` 2021-10-12 · A roadmap for young changemakers | Melati Wijsen · 5 MB · com transcrição
+- [ ] `20211008-6e8f641f` 2021-10-08 · How humanity doubled life expectancy in a century | Steven Johnson · 7 MB · com transcrição
+- [ ] `20211007-8ac2caf9` 2021-10-07 · A more accurate way to calculate emissions | Charlotte Degot · 6 MB · com transcrição
+- [ ] `20211006-f0175b74` 2021-10-06 · The brain science of obesity | Mads Tang-Christensen · 6 MB · com transcrição
+- [ ] `20211005-8b6d10f6` 2021-10-05 · How NFTs are building the internet of the future | Kayvon Tehranian · 6 MB · com transcrição
+- [ ] `20211004-393e709f` 2021-10-04 · Want to truly succeed? Lift others up as you climb to the top | Amber Hikes · 4 MB · com transcrição
+- [ ] `20210930-1461facb` 2021-09-30 · The Black history of twerking -- and how it taught me self-love | Lizzo · 8 MB · com transcrição
+- [ ] `20210929-a8efc2b9` 2021-09-29 · Why the passport needs an upgrade | Karoli Hindriks · 6 MB · com transcrição
+- [ ] `20210928-3161fb11` 2021-09-28 · How employers steal from workers — and get away with it | Rebecca Galemba · 6 MB · com transcrição
+- [ ] `20210927-4c5333d9` 2021-09-27 · 3 rules for better work-life balance | Ashley Whillans · 4 MB · com transcrição
+- [ ] `20210924-46db6b9f` 2021-09-24 · Could you recover from illness ... using your own stem cells? | Nabiha Saklayen · 6 MB · com transcrição
+- [ ] `20210923-c730ee80` 2021-09-23 · Has Apple Peaked? Plus, Celebrities Changing Hollywood | After Hours · 25 MB · com transcrição
+- [ ] `20210922-7e0ec94e` 2021-09-22 · The genetic rescue of Earth’s endangered species | Ryan Phelan · 8 MB · com transcrição
+- [ ] `20210921-df470c0b` 2021-09-21 · The link between inequality and anxiety | Richard Wilkinson · 4 MB · com transcrição
+- [ ] `20210920-552ba8d4` 2021-09-20 · Planet City -- a sci-fi vision of an astonishing regenerative future | Liam Young · 6 MB · com transcrição
+- [ ] `20210917-5d3748ca` 2021-09-17 · The untapped energy source that could power the planet | Jamie C. Beard · 9 MB · com transcrição
+- [ ] `20210915-5c547d46` 2021-09-15 · The trans story includes you | Nicole Maines · 8 MB · com transcrição
+- [ ] `20210914-9cf7799f` 2021-09-14 · The false link between body ideals and health | Nancy N. Chen · 6 MB · com transcrição
+- [ ] `20210913-59a9c774` 2021-09-13 · A smart bra for better heart health | Alicia Chong Rodriguez · 4 MB · com transcrição
+- [ ] `20210910-0083e254` 2021-09-10 · The mind-bending reality of the universe | Katie Mack · 9 MB · com transcrição
+- [ ] `20210909-df833c1c` 2021-09-09 · The big myth of government deficits | Stephanie Kelton · 9 MB · com transcrição
+- [ ] `20210908-8681666c` 2021-09-08 · A sci-fi vision of life in 2041 | Chen Qiufan · 5 MB · com transcrição
+- [ ] `20210907-41edc05b` 2021-09-07 · How to stop languishing and start finding flow | Adam Grant · 8 MB · com transcrição
+- [ ] `20210907-4606cfe7` 2021-09-07 · When local news dies, so does democracy | Chuck Plunkett · 7 MB · com transcrição
+- [ ] `20210903-93833b78` 2021-09-03 · How language shapes the way we think | Lera Boroditsky · 7 MB · com transcrição
+- [ ] `20210902-708bea6f` 2021-09-02 · The unpaid work that GDP ignores -- and why it really counts | Marilyn Waring · 11 MB · com transcrição
+- [ ] `20210901-6bd544f5` 2021-09-01 · A taste of Mexico’s ancient chocolate-making tradition | Germán Santillán · 4 MB · com transcrição
+- [ ] `20210830-6f58bb28` 2021-08-30 · A future with fewer cars | Freeman H. Shen · 4 MB · com transcrição
+- [ ] `20210827-730d4672` 2021-08-27 · Your insecurities aren't what you think they are | WorkLife with Adam Grant · 25 MB · com transcrição
+- [ ] `20210826-59438efb` 2021-08-26 · Can we choose to fall out of love? | Dessa · 7 MB · com transcrição
+- [ ] `20210825-505a8c36` 2021-08-25 · How to design the life you want | TEDx SHORTS · 4 MB · com transcrição
+- [ ] `20210824-853391ad` 2021-08-24 · This could be why you're depressed or anxious | Johann Hari · 13 MB · com transcrição
+- [ ] `20210823-c398c4db` 2021-08-23 · How playing an instrument benefits your brain | Anita Collins · 3 MB · com transcrição
+- [ ] `20210820-a8e2a865` 2021-08-20 · What's normal anxiety and what's an anxiety disorder? | Body Stuff with Dr. Jen Gunter · 22 MB · com transcrição
+- [ ] `20210819-590877e8` 2021-08-19 · You can grow new brain cells. Here's how | Sandrine Thuret · 6 MB · com transcrição
+- [ ] `20210818-d61f5eda` 2021-08-18 · The benefits of a bilingual brain | Mia Nacamulli · 3 MB · com transcrição
+- [ ] `20210817-5f49e317` 2021-08-17 · How to pave a new career path | Elise Hu and Debbie Millman · 17 MB · com transcrição
+- [ ] `20210816-0949d558` 2021-08-16 · The brain-changing benefits of exercise | Wendy Suzuki · 7 MB · com transcrição
+- [ ] `20210813-ae722de7` 2021-08-13 · What happens to the plastic you throw away? | TED Climate · 7 MB · com transcrição
+- [ ] `20210812-21b55151` 2021-08-12 · Walk with Little Amal, a theatrical journey celebrating the refugee experience | Amir Nizar Zuabi · 4 MB · com transcrição
+- [ ] `20210811-c8ea583f` 2021-08-11 · How COVID-19 reshaped US cities | Kevin J. Krizek · 6 MB · com transcrição
+- [ ] `20210810-a71663f3` 2021-08-10 · An interactive map to track (and end) pollution in China | Ma Jun · 7 MB · com transcrição
+- [ ] `20210809-e222faba` 2021-08-09 · Why are stolen African artifacts still in Western museums? | Jim Chuchu · 3 MB · com transcrição
+- [ ] `20210806-491ebed5` 2021-08-06 · The deadly molecule that could signal alien life | Clara Sousa-Silva · 5 MB · com transcrição
+- [ ] `20210805-af024266` 2021-08-05 · The tiny balls of fat that could revolutionize medicine | Kathryn A. Whitehead · 8 MB · com transcrição
+- [ ] `20210804-674430e6` 2021-08-04 · Don’t call people out -- call them in | Loretta J. Ross · 9 MB · com transcrição
+- [ ] `20210803-f080777d` 2021-08-03 · Meet the scientist couple driving an mRNA vaccine revolution | Uğur Şahin and Özlem Türeci · 13 MB · com transcrição
+- [ ] `20210802-77a04808` 2021-08-02 · Remembering climate change ... a message from the year 2071 | Kim Stanley Robinson · 6 MB · com transcrição
+- [ ] `20210729-d18a4963` 2021-07-29 · The informal settlements reshaping the world | Jota Samper · 9 MB · com transcrição
+- [ ] `20210728-53c81b23` 2021-07-28 · What you need to know about stalkerware | Eva Galperin · 8 MB · com transcrição
+- [ ] `20210727-6efed4ef` 2021-07-27 · The radical, revolutionary resilience of Black joy | Miracle Jones · 7 MB · com transcrição
+- [ ] `20210726-40bc7b53` 2021-07-26 · 3 rules for a zero-carbon world | Nigel Topping · 8 MB · com transcrição
+- [ ] `20210723-24449012` 2021-07-23 · Are wild animals really “wild”? | Emma Marris · 8 MB · com transcrição
+- [ ] `20210720-4ad7e303` 2021-07-20 · The (de)colonizing of beauty | Sasha Sarago · 7 MB · com transcrição
+- [ ] `20210719-024fe8c4` 2021-07-19 · Why COP26 is our best chance for a greener future | Alok Sharma · 5 MB · com transcrição
+- [ ] `20210716-88160b42` 2021-07-16 · 3 myths about racism that keep the US from progress | Candis Watts Smith · 6 MB · com transcrição
+- [ ] `20210715-0e53d5e5` 2021-07-15 · How racial bias works -- and how to disrupt it | Jennifer L. Eberhardt · 9 MB · com transcrição
+- [ ] `20210714-1e460295` 2021-07-14 · The missing 96 percent of the universe | Claire Malone · 6 MB · com transcrição
+- [ ] `20210713-d58f0218` 2021-07-13 · 3 ways to create a menopause-friendly work culture | Andrea Berchowitz · 6 MB · com transcrição
+- [ ] `20210709-87c4e01b` 2021-07-09 · Documentary films that explore trauma -- and make space for healing | Almudena Toral · 4 MB · com transcrição
+- [ ] `20210708-4a85f9cb` 2021-07-08 · Why you think you're right -- even if you're wrong | Julia Galef · 7 MB · com transcrição
+- [ ] `20210707-c0ca3f74` 2021-07-07 · What should humans take to space (and leave behind)? | Jorge Mañes Rubio · 6 MB · com transcrição
+- [ ] `20210705-e9e54192` 2021-07-05 · A simple strategy to reclaim your time | TEDx SHORTS · 4 MB · com transcrição
+- [ ] `20210704-9b851925` 2021-07-04 · What you might not know about the Declaration of Independence | Kenneth C. Davis · 2 MB · com transcrição
+- [ ] `20210702-ce26eae0` 2021-07-02 · How music streaming transformed songwriting | Björn Ulvaeus · 11 MB · com transcrição
+- [ ] `20210701-9aefe3c1` 2021-07-01 · How to turn grit into a lifelong habit | Angela Duckworth · 37 MB · com transcrição
+- [ ] `20210630-da049088` 2021-06-30 · The infinite alchemy of storytelling | Zahra Al-Mahdi · 3 MB · com transcrição
+- [ ] `20210629-5299e886` 2021-06-29 · Why we're more honest with machines than people | Anne Scherer · 7 MB · com transcrição
+- [ ] `20210628-3b63989a` 2021-06-28 · The renewable heating system right below your feet | Kathy Hannun · 4 MB · com transcrição
+- [ ] `20210625-f0338b99` 2021-06-25 · What to do when climate change feels unstoppable | Clover Hogan · 8 MB · com transcrição
+- [ ] `20210624-19bae171` 2021-06-24 · How deepfakes undermine truth and threaten democracy | Danielle Citron · 9 MB · com transcrição
+- [ ] `20210623-9c7673e0` 2021-06-23 · Maternal and child health is a human right | Aparna Hegde · 5 MB · com transcrição
+- [ ] `20210622-600d6e92` 2021-06-22 · The search for microscopic aliens | Sarah Rugheimer · 4 MB · com transcrição
+- [ ] `20210621-d2949501` 2021-06-21 · What your money habits reveal about you | Robert A. Belle · 5 MB · com transcrição
+- [ ] `20210618-6f5e2dd8` 2021-06-18 · How marijuana reform could repair, reclaim and restore communities | Khadijah Tribble · 6 MB · com transcrição
+- [ ] `20210617-7cfcf550` 2021-06-17 · How to find meaning after loss | David Kessler · 8 MB · com transcrição
+- [ ] `20210616-3bd4a8fb` 2021-06-16 · A new approach to defending the human rights of migrants | Itamar Mann · 4 MB · com transcrição
+- [ ] `20210615-fbd12630` 2021-06-15 · How to be a professional troublemaker | Luvvie Ajayi Jones · 8 MB · com transcrição
+- [ ] `20210614-dad15207` 2021-06-14 · How to empower people to solve their own legal problems | Rohan Pavuluri · 4 MB · com transcrição
+- [ ] `20210611-92f3d88d` 2021-06-11 · A queer journey from shame to self-love | Crystal Rasmussen · 6 MB · com transcrição
+- [ ] `20210610-602566bb` 2021-06-10 · The real-life superheroes helping Syrian refugees | Feras Fayyad · 4 MB · com transcrição
+- [ ] `20210609-dca173a4` 2021-06-09 · A feminist reimagining of Kenya's public transport | Naomi Mwaura · 4 MB · com transcrição
+- [ ] `20210608-78e5ee99` 2021-06-08 · How to support yourself (and others) through grief | Nina Westbrook · 4 MB · com transcrição
+- [ ] `20210607-2630673b` 2021-06-07 · The future diagnostic lab ... inside your body | Aaron Morris · 4 MB · com transcrição
+- [ ] `20210604-6cc712e9` 2021-06-04 · The multibillion-dollar US prison industry -- and how to dismantle it | Bianca Tylek · 4 MB · com transcrição
+- [ ] `20210603-72739535` 2021-06-03 · How to deal with the anxiety of being stereotyped | Valerie Purdie-Greenaway · 7 MB · com transcrição
+- [ ] `20210602-84f78ebc` 2021-06-02 · Who judges the judges? | Jessica Kerr · 8 MB · sem transcrição
+- [ ] `20210601-7e9d38d8` 2021-06-01 · Playful, wondrous public spaces built for community and possibility | Matthew Mazzotta · 3 MB · com transcrição
+- [ ] `20210531-1807293a` 2021-05-31 · Climate change will displace millions. Here's how we prepare | Colette Pichon Battle · 8 MB · com transcrição
+- [ ] `20210528-bb41cb5f` 2021-05-28 · The rigged test of leadership | Sophie Williams · 8 MB · com transcrição
+- [ ] `20210527-01a86020` 2021-05-27 · What farmers need to be modern, climate-friendly and profitable | Beth Ford · 9 MB · com transcrição
+- [ ] `20210526-04db248a` 2021-05-26 · How dirt bikes and STEM ignite ingenuity in Baltimore | Brittany Young · 4 MB · com transcrição
+- [ ] `20210525-68c0b721` 2021-05-25 · Electronic pills that could transform how we treat disease | Khalil Ramadi · 3 MB · com transcrição
+- [ ] `20210524-759003b9` 2021-05-24 · The death of the universe -- and what it means for life | Katie Mack · 4 MB · com transcrição
+- [ ] `20210521-891d80d7` 2021-05-21 · The cure for burnout (hint: it isn’t self-care) | Emily Nagoski and Amelia Nagoski · 11 MB · com transcrição
+- [ ] `20210520-d7096cb9` 2021-05-20 · How NASA invented a ventilator for COVID-19 ... in 37 days | Dan Goods · 5 MB · com transcrição
+- [ ] `20210519-f297cde0` 2021-05-19 · Introducing Body Stuff with Dr. Jen Gunter | TED Audio Collective · 2 MB · com transcrição
+- [ ] `20210518-58b10862` 2021-05-18 · "Squiggly" careers and the end of the traditional path | Sarah Ellis, Helen Tupper · 6 MB · com transcrição
+- [ ] `20210517-0e5a21df` 2021-05-17 · Better cybersecurity starts with honesty and accountability | Nadya Bartol · 6 MB · com transcrição
+- [ ] `20210513-688ccb0f` 2021-05-13 · How to discover your "why" in difficult times | Simon Sinek · 9 MB · com transcrição
+- [ ] `20210512-d0491f2f` 2021-05-12 · The case for co-ops, the invisible giant of the economy | Anu Puusa · 7 MB · com transcrição
+- [ ] `20210510-8fe83624` 2021-05-10 · How COVID-19 transformed the future of medicine | Daniel Kraft · 9 MB · com transcrição
+- [ ] `20210506-99913a2b` 2021-05-06 · Why children of immigrants experience guilt -- and strategies to cope | Sahaj Kaur Kohli · 6 MB · com transcrição
+- [ ] `20210505-96a7b4b9` 2021-05-05 · The future of flying is electrifying | Cory Combs · 3 MB · com transcrição
+- [ ] `20210504-78d0be74` 2021-05-04 · 7 tools for building a business people trust | Marcos Aguiar · 8 MB · com transcrição
+- [ ] `20210503-ac51cd9b` 2021-05-03 · Women and girls, you are part of the climate solution | Rumaitha Al Busaidi · 3 MB · com transcrição
+- [ ] `20210430-7ab5b4d9` 2021-04-30 · Mystery Episode | TED Audio Collective · 1 MB · sem transcrição
+- [ ] `20210429-62bfdc77` 2021-04-29 · What frogs in hot water can teach us about thinking again | Adam Grant · 10 MB · com transcrição
+- [ ] `20210428-2e465f68` 2021-04-28 · Why I'm done trying to be "man enough" | Justin Baldoni · 10 MB · com transcrição
+- [ ] `20210427-75f17ef9` 2021-04-27 · The intergenerational wisdom woven into Indigenous stories | Tai Simpson · 11 MB · com transcrição
+- [ ] `20210426-e08da342` 2021-04-26 · Why you should get paid for your data | Jennifer Zhu Scott · 9 MB · com transcrição
+- [ ] `20210424-c93f52da` 2021-04-24 · Earth's original inhabitants — and their role in combating climate change | Steven Allison · 6 MB · com transcrição
+- [ ] `20210423-e895040c` 2021-04-23 · The race to build AI that benefits humanity with Sam Altman | The TED Interview · 42 MB · com transcrição
+- [ ] `20210422-0203a649` 2021-04-22 · How to talk about climate change so people actually care | John Marshall · 5 MB · com transcrição
+- [ ] `20210421-82305f30` 2021-04-21 · How your memory works -- and why forgetting is totally OK | Lisa Genova · 13 MB · com transcrição
+- [ ] `20210420-d59fcb1e` 2021-04-20 · The global cooperation that accelerated the COVID-19 vaccines | Kiran Mazumdar-Shaw · 9 MB · com transcrição
+- [ ] `20210419-b6d3d525` 2021-04-19 · Can we learn to talk to sperm whales? | David Gruber · 4 MB · com transcrição
+- [ ] `20210417-053e953e` 2021-04-17 · Why good ideas get trapped in the valley of death -- and how to rescue them | TED-Ed · 3 MB · com transcrição
+- [ ] `20210416-9c58eb2e` 2021-04-16 · WorkLife with Adam Grant: Navigating career turbulence · 21 MB · com transcrição
+- [ ] `20210415-f57c9575` 2021-04-15 · Why corporate diversity programs fail — and how small tweaks can have big impact | Joan C. Williams · 9 MB · com transcrição
+- [ ] `20210414-695d8260` 2021-04-14 · A NASA astronaut’s lessons on fear, confidence and preparing for spaceflight | Megan McArthur · 7 MB · com transcrição
+- [ ] `20210413-a4de31a6` 2021-04-13 · 4 myths and misunderstandings about doing business in Africa | Nomava Zanazo · 8 MB · com transcrição
+- [ ] `20210412-dac5da12` 2021-04-12 · The giant leaps in language technology — and who's left behind | Kalika Bali · 10 MB · com transcrição
+- [ ] `20210410-7e1a1ad7` 2021-04-10 · The material that could change the world... for a third time | TED-Ed · 4 MB · com transcrição
+- [ ] `20210409-f4da7d27` 2021-04-09 · Mantua Townshi‪p‬ | Far Flung with Saleem Reshamwala · 22 MB · com transcrição
+- [ ] `20210408-62da832d` 2021-04-08 · How we can curb climate change by spending two percent more on everything | Jens Burchardt · 7 MB · com transcrição
+- [ ] `20210407-3367293a` 2021-04-07 · How to welcome surprise and mystery into your post-pandemic life | Esther Perel · 10 MB · com transcrição
+- [ ] `20210406-c63910fe` 2021-04-06 · US politics isn't broken. It's fixed | Katherine M. Gehl · 10 MB · com transcrição
+- [ ] `20210405-fb260f57` 2021-04-05 · The exploitation of US college athletes | Tim Nevius · 6 MB · com transcrição
+- [ ] `20210402-58193964` 2021-04-02 · Manoush Zomorodi: Step 1: The Puls‪e‬ · 13 MB · com transcrição
+- [ ] `20210401-f4b20b3b` 2021-04-01 · An honest history of an ancient and "nasty" word | Kate Lister · 11 MB · sem transcrição
+- [ ] `20210331-938b2d89` 2021-03-31 · Language around gender and identity evolves (and always has) | Archie Crowley · 8 MB · com transcrição
+- [ ] `20210330-ea2651ad` 2021-03-30 · The future of psychedelic-assisted psychotherapy | Rick Doblin · 9 MB · com transcrição
+- [ ] `20210326-d86fef17` 2021-03-26 · What science taught me about being a Muslim drag quee‪n‬ | Amrou Al-Kadhi · 3 MB · com transcrição
+- [ ] `20210325-1d971b94` 2021-03-25 · An election system that puts voters (not politicians) first | Amber McReynolds · 7 MB · com transcrição
+- [ ] `20210324-65e461af` 2021-03-24 · Why I photograph the quiet moments of grief and loss | Caroline Catlin · 8 MB · com transcrição
+- [ ] `20210323-67b7a6cf` 2021-03-23 · Possible futures from the intersection of nature, tech and society | Natsai Audrey Chieza · 6 MB · com transcrição
+- [ ] `20210322-d6581dcb` 2021-03-22 · The innovations we need to avoid a climate disaster | Bill Gates · 28 MB · com transcrição
+- [ ] `20210319-a41b60ae` 2021-03-19 · The power of spaces | Michael Murphy · 8 MB · com transcrição
+- [ ] `20210318-22b5f45a` 2021-03-18 · Online learning could change academia — for good | Tyler Dewitt · 9 MB · com transcrição
+- [ ] `20210317-8166e05b` 2021-03-17 · How to have constructive conversations | Julia Dhar · 7 MB · com transcrição
+- [ ] `20210316-6382c26e` 2021-03-16 · How synthetic biology can improve our health, food and materials | Emily Leproust · 7 MB · com transcrição
+- [ ] `20210315-4fd3e66a` 2021-03-15 · What if mental health workers responded to emergency calls? | Leslie Herod · 6 MB · com transcrição
+- [ ] `20210312-e624a314` 2021-03-12 · How to challenge conventional wisdom -- and change any industry | How to Be a Better Human · 17 MB · com transcrição
+- [ ] `20210311-33b2a545` 2021-03-11 · 4 lessons the pandemic taught us about work, life and balance | Patty McCord · 5 MB · com transcrição
+- [ ] `20210310-ca4754a0` 2021-03-10 · What is deep tech? A look at how it could shape the future | Antoine Gourévitch · 7 MB · com transcrição
+- [ ] `20210309-4ddb2b07` 2021-03-09 · Love, sorrow and the emotions that power climate action | Knut Ivar Bjørlykhaug · 8 MB · com transcrição
+- [ ] `20210308-369b3b26` 2021-03-08 · The myth of bringing your full, authentic self to work | Jodi-Ann Burey · 10 MB · com transcrição
+- [ ] `20210305-6553d0d3` 2021-03-05 · Should we cry at work? | TED Business · 15 MB · com transcrição
+- [ ] `20210304-42478a69` 2021-03-04 · Climate change is our reality. Here’s how we’re taking action | Al Gore, Gloria Kasang Bulus, Nana Firman, Ximena Loría and Tim Guinee · 5 MB · com transcrição
+- [ ] `20210303-79430327` 2021-03-03 · My mother's final wish — and the right to die with dignity | Elaine Fong · 13 MB · com transcrição
+- [ ] `20210302-f35baa85` 2021-03-02 · How compassion could save your strained relationships | Betty Hart · 7 MB · com transcrição
+- [ ] `20210301-8bd39828` 2021-03-01 · The real life skills you need to master video games | William Collis · 7 MB · com transcrição
+- [ ] `20210226-43cfcd85` 2021-02-26 · Design Matters with Debbie Millman: Cheryl Strayed · 34 MB · com transcrição
+- [ ] `20210225-c2d14271` 2021-02-25 · The value of your humanity in an automated future | Kevin Roose · 7 MB · com transcrição
+- [ ] `20210224-37953877` 2021-02-24 · The people who caused the climate crisis aren't the ones who will solve it | Angela Mahecha Adrar · 8 MB · com transcrição
+- [ ] `20210223-28be4666` 2021-02-23 · Why there's no such thing as objective reality | Greg Anderson · 10 MB · com transcrição
+- [ ] `20210222-6f944af7` 2021-02-22 · You don't need aliens to make history interesting | Sarah Kurnick · 7 MB · com transcrição
+- [ ] `20210219-9bdcff91` 2021-02-19 · The US is back in the Paris Agreement. What’s next? | John Kerry and Al Gore · 23 MB · com transcrição
+- [ ] `20210218-47e65b9c` 2021-02-18 · How technology has changed what it's like to be deaf | Rebecca Knill · 9 MB · com transcrição
+- [ ] `20210217-a675b3be` 2021-02-17 · How theater weathers wars, outlasts empires and survives pandemics | Cara Greene Epstein · 9 MB · com transcrição
+- [ ] `20210216-6804ae99` 2021-02-16 · I let algorithms randomize my life for two years | Max Hawkins · 7 MB · com transcrição
+- [ ] `20210215-50f61851` 2021-02-15 · The political power of being a good neighbor | Michael Tubbs · 11 MB · com transcrição
+- [ ] `20210212-8d635568` 2021-02-12 · The hidden history found in your teeth | Carolyn Freiwald · 7 MB · com transcrição
+- [ ] `20210211-08fc1d5e` 2021-02-11 · The paradigm shift toward equitable tech access across Africa | ’Gbenga Sesan · 7 MB · com transcrição
+- [ ] `20210210-fbaebdd0` 2021-02-10 · Community-powered solutions to the climate crisis | Rahwa Ghirmatzion and Zelalem Adefris · 3 MB · com transcrição
+- [ ] `20210209-e73509ad` 2021-02-09 · The promise of quantum computers | Matt Langione · 8 MB · com transcrição
+- [ ] `20210208-6c908e4e` 2021-02-08 · A concrete idea to reduce carbon emissions | Karen Scrivener · 3 MB · com transcrição
+- [ ] `20210205-615fedf4` 2021-02-05 · How a green economy could work for you | Angela Francis · 7 MB · com transcrição
+- [ ] `20210204-dca34122` 2021-02-04 · How technology changes our sense of right and wrong | Juan Enriquez · 5 MB · com transcrição
+- [ ] `20210203-00d5ecd1` 2021-02-03 · The surprising connection between brain injuries and crime | Kim Gorgens · 7 MB · com transcrição
+- [ ] `20210202-2264d98c` 2021-02-02 · How a geospatial nervous system could help us design a better future | Jack Dangermond · 12 MB · com transcrição
+- [ ] `20210129-935e29eb` 2021-01-29 · What a cactus taught me about prickly emotions | Jessica Woods · 7 MB · com transcrição
+- [ ] `20210128-1263f3ca` 2021-01-28 · My journey mapping the uncharted world | Tawanda Kanhema · 5 MB · com transcrição
+- [ ] `20210127-8ed15e76` 2021-01-27 · What COVID-19 revealed about US schools — and 4 ways to rethink education | Nora Flanagan · 7 MB · com transcrição
+- [ ] `20210126-02535eb2` 2021-01-26 · The joy of shopping -- and how to recapture it online | Nimisha Jain · 7 MB · com transcrição
+- [ ] `20210125-655099d1` 2021-01-25 · The 15-minute city | Carlos Moreno · 5 MB · com transcrição
+- [ ] `20210122-132c6da4` 2021-01-22 · Dare to lead as your authentic self | Tracy Young · 4 MB · com transcrição
+- [ ] `20210120-f7efa574` 2021-01-20 · 3 ways to upgrade democracy for the 21st century | Max Rashbrooke · 9 MB · com transcrição
+- [ ] `20210119-69b7b1d5` 2021-01-19 · How a strong creative industry helps economies thrive | Mehret Mandefro · 6 MB · com transcrição
+- [ ] `20210118-4a0c5318` 2021-01-18 · The US needs a radical revolution of values | Dr. Bernice King · 4 MB · com transcrição
+- [ ] `20210116-3881fdc6` 2021-01-16 · Humanity's planet-shaping powers -- and what they mean for the future | Achim Steiner · 6 MB · com transcrição
+- [ ] `20210115-adad1b9f` 2021-01-15 · How bad data keeps us from good AI | Mainak Mazumdar · 6 MB · com transcrição
+- [ ] `20210114-2c3cf15c` 2021-01-14 · How your brain responds to stories — and why they're crucial for leaders | Karen Eber · 9 MB · com transcrição
+- [ ] `20210113-73f80348` 2021-01-13 · 4 tips to kickstart honest conversations at work | Betsy Kauffman · 6 MB · com transcrição
+- [ ] `20210112-71b814cf` 2021-01-12 · How carbon capture networks could help curb climate change | Bas Sudmeijer · 7 MB · com transcrição
+- [ ] `20210111-7c8013a8` 2021-01-11 · 6 essential lessons for women leaders | Julia Gillard and Ngozi Okonjo-Iweala · 6 MB · com transcrição
+- [ ] `20210109-34c77167` 2021-01-09 · The counterintuitive way to be more persuasive | Niro Sivanathan · 7 MB · com transcrição
+- [ ] `20210108-17c7ba20` 2021-01-08 · How AI can help shatter barriers to equality | Jamila Gordon · 4 MB · com transcrição
+- [ ] `20210106-a9e12bba` 2021-01-06 · How to turn moments into momentum | Renee Montgomery · 3 MB · com transcrição
+- [ ] `20210105-8e2c0a8d` 2021-01-05 · 3 ways companies can support grieving employees | Tilak Mandadi · 8 MB · com transcrição
+- [ ] `20210104-2aff3490` 2021-01-04 · How we could make carbon-negative concrete | Tom Schuler · 3 MB · com transcrição
+- [ ] `20210101-0a2fb8d8` 2021-01-01 · 3 questions to ask yourself about everything you do | Stacey Abrams · 8 MB · com transcrição
+- [ ] `20201231-67e8c3df` 2020-12-31 · What your sleep patterns say about your relationship | TEDxShorts · 6 MB · com transcrição
+- [ ] `20201230-4d1fdc8d` 2020-12-30 · How we can actually pay people enough -- with Paypal CEO Dan Schulman | TED Business · 13 MB · com transcrição
+- [ ] `20201229-68108b3d` 2020-12-29 · The joy of taking out the trash | Aparna Nancherla · 3 MB · com transcrição
+- [ ] `20201228-9a3ee132` 2020-12-28 · The fight for civil rights and freedom | John Lewis and Bryan Stevenson · 14 MB · com transcrição
+- [ ] `20201225-e4bee09a` 2020-12-25 · An Indigenous Mixtape from Lima, Peru | Far Flung · 28 MB · com transcrição
+- [ ] `20201224-245959ef` 2020-12-24 · The shadow pandemic of domestic violence during COVID-19 | Kemi DaSilva-Ibru · 4 MB · com transcrição
+- [ ] `20201223-71549d6d` 2020-12-23 · Why lakes and rivers should have the same rights as humans | Kelsey Leonard · 8 MB · com transcrição
+- [ ] `20201222-686ac78f` 2020-12-22 · How to practice effectively...for just about anything | Annie Bosler and Don Greene · 3 MB · com transcrição
+- [ ] `20201221-1bd9a621` 2020-12-21 · Fossil fuel companies know how to stop global warming. Why don't they? | Myles Allen · 7 MB · com transcrição
+- [ ] `20201218-689f43c7` 2020-12-18 · 6 big ethical questions about the future of AI | Genevieve Bell · 9 MB · com transcrição
+- [ ] `20201217-c971c5c2` 2020-12-17 · Financial inclusion, the digital divide and other thoughts on the future of money | Ajay Banga · 13 MB · com transcrição
+- [ ] `20201216-f2ed19c6` 2020-12-16 · Who counts as a speaker of a language? | Anna Babel · 7 MB · com transcrição
+- [ ] `20201215-26e5394b` 2020-12-15 · An innovative way to support children with special needs | Billy Samuel Mwape · 8 MB · com transcrição
+- [ ] `20201214-bedf461d` 2020-12-14 · How to be an upstander instead of a bystander | Angélique Parisot-Potter · 4 MB · com transcrição
+- [ ] `20201211-6d5ebe5d` 2020-12-11 · A strategy for supporting and listening to others | Jeremy Brewer · 5 MB · com transcrição
+- [ ] `20201210-0d265ae0` 2020-12-10 · Why monkeys (and humans) are wired for fairness | Sarah Brosnan · 7 MB · com transcrição
+- [ ] `20201209-6d0eecd5` 2020-12-09 · How creative writing can help you through life's hardest moments | Sakinah Hofler · 9 MB · com transcrição
+- [ ] `20201208-a7f78b25` 2020-12-08 · The legacy of matriarchs in the Yukon First Nations | Kluane Adamek · 4 MB · com transcrição
+- [ ] `20201207-dde75c86` 2020-12-07 · Globalization is ending. What’s next? | Mike O’Sullivan · 8 MB · com transcrição
+- [ ] `20201204-e60a4e62` 2020-12-04 · It takes a community to eradicate hate | Wale Elegbede · 7 MB · com transcrição
+- [ ] `20201203-4db92442` 2020-12-03 · The role of business in nurturing long-term diversity and inclusion | Rosalind G. Brewer · 14 MB · com transcrição
+- [ ] `20201202-0627a1bb` 2020-12-02 · An aerialist on listening to your body’s signals | Adie Delaney · 4 MB · sem transcrição
+- [ ] `20201201-65c35564` 2020-12-01 · What is a weapon in the Information Age? | Sharon Weinberger · 7 MB · com transcrição
+- [ ] `20201130-d76e8950` 2020-11-30 · The city planting a million trees in two years | Yvonne Aki-Sawyerr · 3 MB · com transcrição
+- [ ] `20201126-9c3ffe80` 2020-11-26 · What happens in your brain when you taste food | Camilla Arndal Andersen · 9 MB · com transcrição
+- [ ] `20201125-971210a0` 2020-11-25 · A magical mantra for nurturing a blissful life | JayaShri Maathaa · 3 MB · com transcrição
+- [ ] `20201124-970357a2` 2020-11-24 · How your emotions change the shape of your heart | Sandeep Jauhar · 10 MB · com transcrição
+- [ ] `20201123-2cf68682` 2020-11-23 · The mood-boosting power of crying | Kathy Mendias · 7 MB · com transcrição
+- [ ] `20201120-ea0c21ec` 2020-11-20 · How COVID-19 human challenge trials work -- and why I volunteered | Sophie Rose · 4 MB · com transcrição
+- [ ] `20201119-4a1afde5` 2020-11-19 · How quinoa can help combat hunger and malnutrition | Cedric Habiyaremye · 5 MB · com transcrição
+- [ ] `20201118-cf1d0638` 2020-11-18 · What happens after we develop a COVID-19 vaccine? | Johanna Benesty · 7 MB · com transcrição
+- [ ] `20201117-a98e71ab` 2020-11-17 · How the new generation of Latinx voters could change US elections | María Teresa Kumar · 7 MB · com transcrição
+- [ ] `20201116-811cab8d` 2020-11-16 · India's historic opportunity to industrialize using clean energy | Varun Sivaram · 7 MB · com transcrição
+- [ ] `20201113-3023de04` 2020-11-13 · To future generations of women, you are the roots of change | Gloria Steinem and Pat Mitchell · 8 MB · com transcrição
+- [ ] `20201112-2379f572` 2020-11-12 · How to be fearless in the face of authoritarianism | Sviatlana Tsikhanouskaya · 4 MB · com transcrição
+- [ ] `20201111-f1d895cf` 2020-11-11 · To save the climate, we have to reimagine capitalism | Rebecca Henderson · 5 MB · com transcrição
+- [ ] `20201110-88170b1f` 2020-11-10 · Theranos, whistleblowing and speaking truth to power | Erika Cheung · 11 MB · com transcrição
+- [ ] `20201109-275496e0` 2020-11-09 · The energy Africa needs to develop -- and fight climate change | Rose M. Mutiso · 4 MB · com transcrição
+- [ ] `20201106-d786d49c` 2020-11-06 · I stepped out of grief -- by dancing with fire | Danielle Torley · 8 MB · com transcrição
+- [ ] `20201105-4d0738b0` 2020-11-05 · Lessons on leaving the world better than you found it | Sophie Howe · 4 MB · com transcrição
+- [ ] `20201104-492a863e` 2020-11-04 · "A Bird Made of Birds" | Sarah Kay · 3 MB · com transcrição
+- [ ] `20201103-47cf2c99` 2020-11-03 · What's a snollygoster? A short lesson in political speak | Mark Forsyth · 4 MB · com transcrição
+- [ ] `20201102-11d255db` 2020-11-02 · The radical act of choosing common ground | Nisha Anand · 10 MB · com transcrição
+- [ ] `20201101-41a36b22` 2020-11-01 · How to decarbonize the grid and electrify everything | John Doerr and Hal Harvey · 13 MB · com transcrição
+- [ ] `20201031-bbd493d1` 2020-10-31 · What crows teach us about death | Kaeli Swift · 7 MB · com transcrição
+- [ ] `20201030-b753c280` 2020-10-30 · How to foster productive and responsible debate | Ishan Bhabha · 6 MB · com transcrição
+- [ ] `20201029-6d6b0b19` 2020-10-29 · The case for stubborn optimism on climate | Christiana Figueres · 5 MB · com transcrição
+- [ ] `20201028-fa3a3a0a` 2020-10-28 · The Great Migration and the power of a single decision | Isabel Wilkerson · 11 MB · com transcrição
+- [ ] `20201027-a9a92c20` 2020-10-27 · Climate change is becoming a problem you can taste | Amanda Little · 8 MB · com transcrição
+- [ ] `20201026-610d3e69` 2020-10-26 · What if a US presidential candidate refuses to concede after an election? | Van Jones · 10 MB · com transcrição
+- [ ] `20201024-3b46ce3b` 2020-10-24 · Sexual assault, shame and teaching kids to ask for help | Kristin Jones · 8 MB · com transcrição
+- [ ] `20201023-331e7d64` 2020-10-23 · How to be a good ancestor | Roman Krznaric · 5 MB · com transcrição
+- [ ] `20201022-14cfd60e` 2020-10-22 · How to reduce the wealth gap between Black and white Americans | Kedra Newsom Reeves · 7 MB · com transcrição
+- [ ] `20201021-09aeca58` 2020-10-21 · Apple's promise to be carbon neutral by 2030 | Lisa Jackson and Liz Ogbu · 3 MB · com transcrição
+- [ ] `20201020-05d97f18` 2020-10-20 · How businesses can serve everyone, not just shareholders | Dame Vivian Hunt · 9 MB · com transcrição
+- [ ] `20201019-75f11f22` 2020-10-19 · Amazon's climate pledge: to be net-zero by 2040 | Dave Clark and Kara Hurst · 4 MB · sem transcrição
+- [ ] `20201018-8fbcbe60` 2020-10-18 · The race to a zero-emission world starts now | António Guterres · 4 MB · sem transcrição
+- [ ] `20201017-b7327a0d` 2020-10-17 · The global movement to restore nature's biodiversity | Thomas Crowther · 7 MB · sem transcrição
+- [ ] `20201016-500203c1` 2020-10-16 · Make your actions on climate reflect your words | Severn Cullis-Suzuki · 5 MB · sem transcrição
+- [ ] `20201015-c018e7af` 2020-10-15 · 10 years to transform the future of humanity -- or destabilize the planet | Johan Rockström · 5 MB · sem transcrição
+- [ ] `20201014-b1ce990a` 2020-10-14 · Europe's plan to become the first carbon-neutral continent | Ursula von der Leyen · 4 MB · sem transcrição
+- [ ] `20201013-b5df2f83` 2020-10-13 · Environmental justice is racial justice | David Lammy · 6 MB · sem transcrição
+- [ ] `20201012-f213cd08` 2020-10-12 · How cities are detoxing transportation | Monica Araya · 7 MB · com transcrição
+- [ ] `20201011-1d2b4ea4` 2020-10-11 · Our moral imperative to act on climate change -- and 3 steps we can take | His Holiness Pope Francis · 8 MB · sem transcrição
+- [ ] `20201010-05ff2461` 2020-10-10 · This decade calls for Earthshots to repair our planet | Prince William · 5 MB · sem transcrição
+- [ ] `20201009-6fda7d50` 2020-10-09 · Climate Mindset | TED Radio Hour · 7 MB · sem transcrição
+- [ ] `20201008-b73c6c62` 2020-10-08 · Civilization on the Moon -- and what it means for life on Earth | Jessy Kate Schingler · 7 MB · com transcrição
+- [ ] `20201007-1eb46c1c` 2020-10-07 · What kids can teach adults about asking for help | YeYoon Kim · 5 MB · com transcrição
+- [ ] `20201006-3711f924` 2020-10-06 · We need to track the world's water like we track the weather | Sonaar Luthra · 8 MB · com transcrição
+- [ ] `20201005-fb1c2d3c` 2020-10-05 · Gerrymandering: How drawing jagged lines can impact an election | Christina Greer · 2 MB · com transcrição
+- [ ] `20201002-e0428243` 2020-10-02 · Racism thrives on silence — speak up! | Dexter Dias · 12 MB · com transcrição
+- [ ] `20201001-7d1baf57` 2020-10-01 · Can seaweed help curb global warming? | Tim Flannery · 8 MB · com transcrição
+- [ ] `20200930-fb928969` 2020-09-30 · The lie that invented racism | John Biewen · 11 MB · com transcrição
+- [ ] `20200929-8de6f6fb` 2020-09-29 · A global movement to solve global problems | Colombe Cahen-Salvador · 6 MB · com transcrição
+- [ ] `20200928-4d8d9ddb` 2020-09-28 · The ancient, earth-friendly wisdom of Mongolian nomads | Khulan Batkhuyag · 7 MB · com transcrição
+- [ ] `20200925-f1068f62` 2020-09-25 · 3 secrets to Netflix’s success | Reed Hastings · 17 MB · com transcrição
+- [ ] `20200924-74664941` 2020-09-24 · Why we must confront hard historical truths | Hasan Kwame Jeffries · 8 MB · com transcrição
+- [ ] `20200923-b1676bf5` 2020-09-23 · How do US Supreme Court justices get appointed | Peter Paccone · 3 MB · com transcrição
+- [ ] `20200922-0412842f` 2020-09-22 · How your personality shapes your politics | Dannagal G. Young · 6 MB · com transcrição
+- [ ] `20200921-55a82a95` 2020-09-21 · Why I fight for climate justice | Xiye Bastida · 5 MB · com transcrição
+- [ ] `20200918-7e77e73f` 2020-09-18 · Does your vote count? The Electoral College explained | Christina Greer · 3 MB · com transcrição
+- [ ] `20200917-114cc8d7` 2020-09-17 · Why you should define your fears instead of your goals | Tim Ferriss · 8 MB · com transcrição
+- [ ] `20200916-e556ffd2` 2020-09-16 · Why do we blame individuals for economic crises? | Liene Ozoliņa · 9 MB · com transcrição
+- [ ] `20200915-bc9bd98b` 2020-09-15 · What if lifesaving prescriptions were affordable for all? | Kiah Williams · 5 MB · com transcrição
+- [ ] `20200914-9305d92d` 2020-09-14 · How social inequality fuels political division | Keith Payne · 8 MB · com transcrição
+- [ ] `20200911-ffbc28e0` 2020-09-11 · How to win an argument (at the US Supreme Court, or anywhere) | Neal Katyal · 10 MB · com transcrição
+- [ ] `20200910-f10874ed` 2020-09-10 · A lesson in turning adversaries into allies | Leah Garcés · 8 MB · com transcrição
+- [ ] `20200909-5e4f30a2` 2020-09-09 · What it takes to make change | Jacqueline Novogratz · 9 MB · com transcrição
+- [ ] `20200908-b3c01e4b` 2020-09-08 · How Facebook profits from polarization | Yaël Eisenstat · 8 MB · com transcrição
+- [ ] `20200904-017ac74a` 2020-09-04 · 4 steps for ending extreme poverty | Shameran Abed · 5 MB · com transcrição
+- [ ] `20200903-98121162` 2020-09-03 · How do daily habits lead to political violence? | Christiane-Marie Abu Sarah · 9 MB · com transcrição
+- [ ] `20200902-8dc58144` 2020-09-02 · Dignity isn't a privilege. It's a worker's right | Abigail Disney · 7 MB · com transcrição
+- [ ] `20200901-f2eb8d39` 2020-09-01 · Why specializing early doesn't always mean career success | David Epstein · 8 MB · sem transcrição
+- [ ] `20200828-ee832979` 2020-08-28 · What Saturn's most mysterious moon could teach us about the origins of life | Elizabeth "Zibi" Turtle · 4 MB · com transcrição
+- [ ] `20200826-b62fa053` 2020-08-26 · What it means to be intersex — and how the false sex binary harms us | Susannah Temko · 9 MB · com transcrição
+- [ ] `20200825-a90e4057` 2020-08-25 · The tyranny of merit | Michael Sandel · 6 MB · com transcrição
+- [ ] `20200824-ba26980e` 2020-08-24 · How animals, bugs and plants are evolving in cities | Menno Schilthuizen · 8 MB · com transcrição
+- [ ] `20200821-e6fbe35f` 2020-08-21 · Stop dancing to the sound of your oppression | Madame Gandhi · 4 MB · com transcrição
+- [ ] `20200820-5c846ef5` 2020-08-20 · Big data, small farms and a tale of two tomatoes | Erin Baumgartner · 9 MB · com transcrição
+- [ ] `20200819-80138088` 2020-08-19 · Grief and love in the animal kingdom | Barbara J. King · 9 MB · com transcrição
+- [ ] `20200818-3043c6ab` 2020-08-18 · How to use family dinner to teach politics | Hajer Sharief · 7 MB · com transcrição
+- [ ] `20200817-fc3a39f2` 2020-08-17 · How you can help map the world's most vulnerable places | Rebecca Firth · 5 MB · com transcrição
+- [ ] `20200814-3ea84656` 2020-08-14 · Love Letters To Strangers | Hannah Brencher · 3 MB · com transcrição
+- [ ] `20200813-86314e82` 2020-08-13 · When is a pandemic over? | Alex Rosenthal · 4 MB · com transcrição
+- [ ] `20200812-9e8f1e43` 2020-08-12 · What silence can teach you about sound | Dallas Taylor · 13 MB · com transcrição
+- [ ] `20200811-231ddbeb` 2020-08-11 · 3 questions to ask yourself about US citizenship | Jose Antonio Vargas · 6 MB · com transcrição
+- [ ] `20200810-185376ea` 2020-08-10 · Let's scan the whole planet with LiDAR | Chris Fisher · 8 MB · com transcrição
+- [ ] `20200807-8ca13126` 2020-08-07 · How every movie trailer gets made | Twenty Thousand Hertz · 27 MB · com transcrição
+- [ ] `20200805-5a28c72c` 2020-08-05 · The secrets of learning a new language | Lydia Machova · 7 MB · com transcrição
+- [ ] `20200804-8053d1c0` 2020-08-04 · How to raise a black son in America | Clint Smith · 3 MB · com transcrição
+- [ ] `20200803-0779634a` 2020-08-03 · A stock market for social justice | ZigZag · 24 MB · com transcrição
+- [ ] `20200731-1ca10adc` 2020-07-31 · Rewriting the script(ure) | Pindrop · 29 MB · com transcrição
+- [ ] `20200730-734ab5e1` 2020-07-30 · How your brain's executive function works -- and how to improve it | Sabine Doebel · 5 MB · com transcrição
+- [ ] `20200729-9555d104` 2020-07-29 · How to overcome our biases? Walk boldly toward them | Vernā Myers · 11 MB · com transcrição
+- [ ] `20200728-1a259afd` 2020-07-28 · How shocking events can spark positive change | Naomi Klein · 10 MB · com transcrição
+- [ ] `20200727-baaa1b68` 2020-07-27 · The secret soundtrack of the sea | TEDxSHORTS · 4 MB · com transcrição
+- [ ] `20200724-dd99cb1e` 2020-07-24 · Can light stop the coronavirus? | David Brenner · 12 MB · sem transcrição
+- [ ] `20200722-7e1a2d64` 2020-07-22 · How to use love to repair social inequality | Chloé Valdary · 11 MB · com transcrição
+- [ ] `20200721-651b3ed7` 2020-07-21 · A comprehensive, neighborhood-based response to COVID-19 | Kwame Owusu-Kesse · 4 MB · com transcrição
+- [ ] `20200720-e0b13386` 2020-07-20 · Stop making mass shooters famous | Tom Teves · 9 MB · com transcrição
+- [ ] `20200720-9d1470ea` 2020-07-20 · How city mayors are taking action on climate change | Eric Garcetti · 10 MB · com transcrição
+- [ ] `20200718-071381ff` 2020-07-18 · Activism, changemakers and hope for the future | Malala Yousafzai · 15 MB · com transcrição
+- [ ] `20200717-85ddde16` 2020-07-17 · Want a more just world? Be an unlikely ally | Nita Mosby Tyler · 6 MB · com transcrição
+- [ ] `20200716-a9b76954` 2020-07-16 · What if you could help decide how the government spends public funds? | Shari Davis · 7 MB · com transcrição
+- [ ] `20200715-511bb7ba` 2020-07-15 · The colorful critter world of microbes in Antarctica | Ariel Waldman · 4 MB · com transcrição
+- [ ] `20200715-8f3cd326` 2020-07-15 · A blueprint for reparations in the US | William "Sandy" Darity · 19 MB · com transcrição
+- [ ] `20200713-664077cf` 2020-07-13 · What happens when biology becomes technology? | Christina Agapakis · 7 MB · com transcrição
+- [ ] `20200710-a2a94a7b` 2020-07-10 · You Have the Rite" | Marc Bamuthi Joseph · 5 MB · com transcrição
+- [ ] `20200709-7078d9e2` 2020-07-09 · Every day you live, you impact the planet | Jane Goodall + Chris Anderson · 15 MB · com transcrição
+- [ ] `20200708-3896bcf6` 2020-07-08 · A friendly, autonomous robot that delivers your food | Ali Kashani · 5 MB · com transcrição
+- [ ] `20200707-f89f932d` 2020-07-07 · How the pandemic will shape the near future | Bill Gates · 14 MB · com transcrição
+- [ ] `20200706-aec4fa0a` 2020-07-06 · Africa is a sleeping giant -- I’m trying to wake it up | Adeola Fayehun · 4 MB · com transcrição
+- [ ] `20200703-2a085947` 2020-07-03 · The new urgency of climate change | Al Gore · 25 MB · com transcrição
+- [ ] `20200702-dfc8c692` 2020-07-02 · Scenes from a Black trans life | D-L Stewart · 9 MB · com transcrição
+- [ ] `20200701-109de31f` 2020-07-01 · What foods did your ancestors love? | Aparna Pallavi · 9 MB · com transcrição
+- [ ] `20200630-5cb10fd7` 2020-06-30 · Stop being a bystander in your own life | Tracy Edwards · 7 MB · com transcrição
+- [ ] `20200629-439c9c7c` 2020-06-29 · How we can build sustainable, equitable cities after the pandemic | Vishaan Chakrabarti · 11 MB · com transcrição
+- [ ] `20200627-c984c202` 2020-06-27 · The case to infect volunteers with COVID-19 to accelerate vaccine testing | Nir Eyal · 10 MB · com transcrição
+- [ ] `20200626-2038d5a7` 2020-06-26 · How women will lead us to freedom, justice and peace | H.E. Ellen Johnson Sirleaf · 9 MB · com transcrição
+- [ ] `20200624-88b736c5` 2020-06-24 · How to support and celebrate living artists | Swizz Beatz · 5 MB · com transcrição
+- [ ] `20200623-854a5072` 2020-06-23 · Why colonialist stereotypes persist — and how to stop romanticizing history | Farish Ahmad-Noor · 8 MB · com transcrição
+- [ ] `20200622-4811363c` 2020-06-22 · How to deconstruct racism, one headline at a time | Baratunde Thurston · 10 MB · com transcrição
+- [ ] `20200617-dd5cdbe6` 2020-06-17 · Hunting for dinosaurs showed me our place in the universe | Kennet Lacovara · 10 MB · sem transcrição
+- [ ] `20200616-8476a5b4` 2020-06-16 · My secret to staying focused under pressure | Russell Wilson · 4 MB · sem transcrição
+- [ ] `20200615-9507bcf3` 2020-06-15 · 3 secrets of resilient people | Lucy Hone · 10 MB · sem transcrição
+- [ ] `20200613-618b7b79` 2020-06-13 · How to build an antiracist world | Ibram X. Kendi · 31 MB · com transcrição
+- [ ] `20200612-cea1a972` 2020-06-12 · How drawing can set you free | Shantell Martin · 5 MB · com transcrição
+- [ ] `20200612-c3feddfa` 2020-06-12 · What tech companies know about your kids | Veronica Barassi · 7 MB · com transcrição
+- [ ] `20200611-ebc5957f` 2020-06-11 · Bangkok · 18 MB · sem transcrição
+- [ ] `20200610-d708b8db` 2020-06-10 · How to turn your dissatisfaction into action | Yvonne Aki-Sawyerr · 7 MB · com transcrição
+- [ ] `20200609-c57fe39d` 2020-06-09 · We need to green the economy while restarting it | Nigel Topping · 13 MB · sem transcrição
+- [ ] `20200608-ec9b88e3` 2020-06-08 · 5 steps to remove yourself from drama at work | Anastasia Penright · 9 MB · com transcrição
+- [ ] `20200605-1e4ac6b9` 2020-06-05 · The path to ending systemic racism in the US | Dr. Phillip Atiba Goff, Rashad Robinson, Dr. Bernice King, Anthony D. Romero · 22 MB · com transcrição
+- [ ] `20200605-f851a8fa` 2020-06-05 · Part 2: The path to ending systemic racism in the US | Dr. Phillip Atiba Goff, Rashad Robinson, Dr. Bernice King, Anthony D. Romero · 18 MB · com transcrição
+- [ ] `20200604-b761b426` 2020-06-04 · How to support witnesses of harassment and build healthier workplaces | Julia Shaw · 7 MB · com transcrição
+- [ ] `20200603-1b4a1eda` 2020-06-03 · The urgency of intersectionality | Kimberlé Crenshaw · 12 MB · com transcrição
+- [ ] `20200601-c931e832` 2020-06-01 · The true cost of financial dependence | Estelle Gibson · 5 MB · com transcrição
+- [ ] `20200530-935f7eb4` 2020-05-30 · My story of love and loss as a transracial adoptee | Sara Jones · 8 MB · com transcrição
+- [ ] `20200529-0c4a8d5e` 2020-05-29 · Let's make the world wild again | Kristine Tompkins · 10 MB · com transcrição
+- [ ] `20200528-120716af` 2020-05-28 · Autofocusing reading glasses of the future | Nitish Padmanaban · 4 MB · com transcrição
+- [ ] `20200527-15641eaf` 2020-05-27 · The secret weapon against pandemics | Georges C. Benjamin · 13 MB · com transcrição
+- [ ] `20200526-e198a2d7` 2020-05-26 · A COVID-19 “exit” strategy to end lockdown and reopen the economy | Uri Alon · 8 MB · com transcrição
+- [ ] `20200525-cb4b42d0` 2020-05-25 · 10 ways to have a better conversation | Celeste Headlee · 7 MB · com transcrição
+- [ ] `20200522-0e6f59d8` 2020-05-22 · Actionable solutions to support the mental health of US veterans | Charles P. Smith · 6 MB · com transcrição
+- [ ] `20200521-a2dcc611` 2020-05-21 · The Real Reason You Procrastinate · 22 MB · com transcrição
+- [ ] `20200519-f878cd5c` 2020-05-19 · Can we edit memories? | Amy Milton · 10 MB · com transcrição
+- [ ] `20200518-f7dd3f60` 2020-05-18 · To overcome challenges, stop comparing yourself to others | Dean Furness · 8 MB · com transcrição
+- [ ] `20200515-a0b7a1c0` 2020-05-15 · The case for student mental health days | Hailey Hardcastle · 5 MB · com transcrição
+- [ ] `20200514-6589ce26` 2020-05-14 · Restoring human dignity at the US southern border | Norma Pimentel · 8 MB · com transcrição
+- [ ] `20200513-5741a0ef` 2020-05-13 · How to manage your stress like an ER doctor | Darria Long · 7 MB · com transcrição
+- [ ] `20200512-17ed648f` 2020-05-12 · How The Bail Project is reforming criminal justice in the US | Robin Steinberg and Manoush Zomorodi · 11 MB · com transcrição
+- [ ] `20200511-697968cd` 2020-05-11 · A virus detection network to stop the next pandemic | Pardis Sabeti and Christian Happi · 4 MB · com transcrição
+- [ ] `20200509-69b73c79` 2020-05-09 · The mental health benefits of storytelling for health care workers | Laurel Braitman · 6 MB · com transcrição
+- [ ] `20200508-be68cd85` 2020-05-08 · How American and Chinese values shaped the coronavirus response | Huang Hung · 8 MB · com transcrição
+- [ ] `20200507-7d8a54cc` 2020-05-07 · How face surveillance threatens your privacy and freedom | Kade Crockford · 8 MB · com transcrição
+- [ ] `20200506-c449e5ec` 2020-05-06 · The cost of workplace stress -- and how to reduce it | Rob Cooke · 7 MB · com transcrição
+- [ ] `20200505-98a4c98a` 2020-05-05 · How we're using AI to discover new antibiotics | Jim Collins · 5 MB · com transcrição
+- [ ] `20200501-70682060` 2020-05-01 · How boredom can lead to your most brilliant ideas | Manoush Zomorodi · 10 MB · com transcrição
+- [ ] `20200430-0ca4e6b3` 2020-04-30 · Who are you, really? The puzzle of personality | Brian Little · 9 MB · com transcrição
+- [ ] `20200429-e49812bf` 2020-04-29 · How to overcome apathy and find your power | Dolores Huerta · 8 MB · com transcrição
+- [ ] `20200428-5a1f56a1` 2020-04-28 · How "policing for profit" undermines your rights | Dick M. Carpenter II · 8 MB · com transcrição
+- [ ] `20200427-8c65ebad` 2020-04-27 · Crisis support for the world, one text away | Nancy Lublin · 7 MB · com transcrição
+- [ ] `20200424-6fa48fa7` 2020-04-24 · A global pandemic calls for global solutions | Larry Brilliant · 10 MB · com transcrição
+- [ ] `20200423-bf925c1d` 2020-04-23 · How to shift your mindset and choose your future | Tom Rivett-Carnac · 10 MB · com transcrição
+- [ ] `20200421-71d96323` 2020-04-21 · What's missing from the American immigrant narrative | Elizabeth Camarillo Gutierrez · 7 MB · com transcrição
+- [ ] `20200420-d943739a` 2020-04-20 · An evolutionary perspective on human health and disease | Lara Durgavich · 10 MB · com transcrição
+- [ ] `20200417-92c970c9` 2020-04-17 · How to co parent as allies, not adversaries | Shaka Senghor and Ebony Roberts · 9 MB · com transcrição
+- [ ] `20200415-31bb6be7` 2020-04-15 · Regain control in an unpredictable world | Checking In with Susan David · 9 MB · sem transcrição
+- [ ] `20200414-541fd455` 2020-04-14 · A history of Indigenous languages — and how to revitalize them | Lindsay Morcom · 8 MB · com transcrição
+- [ ] `20200413-36de4a2a` 2020-04-13 · Why sleep matters now more than ever | Matt Walker · 16 MB · com transcrição
+- [ ] `20200410-643211fe` 2020-04-10 · A monkey economy as irrational as ours | Laurie Santos · 12 MB · com transcrição
+- [ ] `20200409-74d3803a` 2020-04-09 · The tech we need to end the pandemic and restart the economy | Danielle Allen · 15 MB · com transcrição
+- [ ] `20200408-7bf45164` 2020-04-08 · How understanding divorce can help your marriage | Jeannie Suk Gersen · 7 MB · com transcrição
+- [ ] `20200407-1d0d60ed` 2020-04-07 · It's OK to feel overwhelmed. Here's what to do next | Elizabeth Gilbert · 16 MB · com transcrição
+- [ ] `20200406-fbf48223` 2020-04-06 · In uncertain times, think like a mother | Yifat Susskind · 7 MB · com transcrição
+- [ ] `20200403-3b8ad289` 2020-04-03 · The intangible effects of walls | Alexandra Auer · 7 MB · com transcrição
+- [ ] `20200403-6e4eaacc` 2020-04-03 · What it's really like to have autism | Ethan Lisi · 6 MB · com transcrição
+- [ ] `20200402-8ccca249` 2020-04-02 · Indigenous wisdom should be at the heart of climate activism | Hindou Oumarou Ibrahim · 8 MB · com transcrição
+- [ ] `20200401-7ce3b0c3` 2020-04-01 · How you can help save the monarch butterfly -- and the planet | Mary Ellen Hannibal · 7 MB · com transcrição
+- [ ] `20200331-5b55af6a` 2020-03-31 · Simple, effective tech to connect communities in crisis | Johanna Figueira · 6 MB · com transcrição
+- [ ] `20200330-2d701197` 2020-03-30 · How forgiveness can create a more just legal system | Martha Minow · 9 MB · com transcrição
+- [ ] `20200327-6636ca9f` 2020-03-27 · What the world can learn from China’s response to the coronavirus | Gary Liu · 35 MB · com transcrição
+- [ ] `20200326-6effcdc4` 2020-03-26 · 2 questions to uncover your passion -- and turn it into a career | Noeline Kirabo · 7 MB · com transcrição
+- [ ] `20200325-a7cf4c67` 2020-03-25 · How we must respond to the COVID-19 pandemic | Bill Gates · 31 MB · com transcrição
+- [ ] `20200324-ccab1d9e` 2020-03-24 · How to be your best self in times of crisis | Susan David · 28 MB · sem transcrição
+- [ ] `20200323-bbb484d2` 2020-03-23 · The weird history of the "sex chromosomes" | Molly Webster · 8 MB · com transcrição
+- [ ] `20200320-8fb6b395` 2020-03-20 · Go ahead, dream about the future | Charlie Jane Anders · 7 MB · com transcrição
+- [ ] `20200319-b512cbce` 2020-03-19 · How repaying loans with social service transforms communities | Angie Murimirwa · 7 MB · com transcrição
+- [ ] `20200318-9a79b2c0` 2020-03-18 · How you can support farmers in the US | Eric Sannerud · 5 MB · com transcrição
+- [ ] `20200317-9a7fff64` 2020-03-17 · A fascinating time capsule of human feelings toward AI | Lucy Farey-Jones · 3 MB · com transcrição
+- [ ] `20200316-aa29153c` 2020-03-16 · A campaign for period positivity | Ananya Grover · 5 MB · com transcrição
+- [ ] `20200313-3ccd8a58` 2020-03-13 · How we could change the planet's climate future | David Wallace-Wells · 7 MB · com transcrição
+- [ ] `20200312-79e70c04` 2020-03-12 · Why it's so hard to talk about the N-word | Elizabeth Stordeur Pryor · 12 MB · com transcrição
+- [ ] `20200311-e4ead648` 2020-03-11 · The dangers of a noisy ocean -- and how we can quiet it down | Nicola Jones · 8 MB · com transcrição
+- [ ] `20200310-afa1afa9` 2020-03-10 · How menopause affects the brain | Lisa Mosconi · 7 MB · com transcrição
+- [ ] `20200309-9652f19f` 2020-03-09 · What happens when a Silicon Valley technologist works for the government | Matt Cutts · 3 MB · com transcrição
+- [ ] `20200309-7a79fe78` 2020-03-09 · France Villarta: The legacy of gender equality and fluidity in the Philippines · 7 MB · com transcrição
+- [ ] `20200306-b213ec57` 2020-03-06 · How women are revolutionizing Rwanda | Agnes Binagwaho · 7 MB · com transcrição
+- [ ] `20200305-d36e90e0` 2020-03-05 · What investigating neural pathways can reveal about mental health | Kay M. Tye · 7 MB · com transcrição
+- [ ] `20200305-ea978db5` 2020-03-05 · How a miniaturized atomic clock could revolutionize space exploration | Jill Seubert · 7 MB · com transcrição
+- [ ] `20200304-ee5c343b` 2020-03-04 · What we do (and don't) know about the coronavirus | David Heymann · 6 MB · com transcrição
+- [ ] `20200302-2e4592fc` 2020-03-02 · How to turn climate anxiety into action | Renée Lertzman · 8 MB · com transcrição
+- [ ] `20200227-1ce10cf8` 2020-02-27 · How bumble bees inspired a network of tiny museums | Amanda Schochet · 7 MB · com transcrição
+- [ ] `20200226-9d3b821c` 2020-02-26 · 3 ways to uproot a culture of corruption | Wanjira Mathai · 6 MB · com transcrição
+- [ ] `20200225-2ddcc2d6` 2020-02-25 · How to design gender bias out of your workplace | Sara Sanford · 8 MB · sem transcrição
+- [ ] `20200225-91bf328d` 2020-02-25 · Management lessons from Chinese business and philosophy | Fang Ruan · 7 MB · sem transcrição
+- [ ] `20200224-70c3b408` 2020-02-24 · Why having a birth certificate is a human right | Kristen Wenz · 5 MB · com transcrição
+- [ ] `20200221-4c39dce8` 2020-02-21 · A love story about the power of art as organizing | Aja Monet and Phillip Agnew · 7 MB · com transcrição
+- [ ] `20200219-bf83975d` 2020-02-19 · The beautiful, hard work of co-parenting | Joel Leon · 6 MB · com transcrição
+- [ ] `20200218-baa502cf` 2020-02-18 · A brief tour of the last 4 billion years (dinosaurs not included) | Lauren Sallan · 5 MB · com transcrição
+- [ ] `20200218-181400e4` 2020-02-18 · For the love of fangirls | Yve Blake · 7 MB · com transcrição
+- [ ] `20200217-1e478b60` 2020-02-17 · How to disagree productively and find common ground | Julia Dhar · 9 MB · com transcrição
+- [ ] `20200214-8f286f79` 2020-02-14 · How symbols and brands shape our humanity | Debbie Millman · 8 MB · com transcrição
+- [ ] `20200213-2798b617` 2020-02-13 · How teachers can help students navigate trauma | Lisa Godwin · 9 MB · com transcrição
+- [ ] `20200212-4393c38d` 2020-02-12 · What a nun can teach a scientist about ecology | Victoria Gill · 8 MB · com transcrição
+- [ ] `20200211-a262187b` 2020-02-11 · How online marketplaces can help local economies, not hurt them | Amane Dannouni · 8 MB · com transcrição
+- [ ] `20200210-c9046046` 2020-02-10 · How to find the person who can help you get ahead at work | Carla Harris · 8 MB · com transcrição
+- [ ] `20200207-288a587b` 2020-02-07 · How bees can keep the peace between elephants and humans | Lucy King · 8 MB · com transcrição
+- [ ] `20200206-5cd67ec5` 2020-02-06 · Why fascism is so tempting -- and how your data could power it | Yuval Noah Harari · 11 MB · com transcrição
+- [ ] `20200205-87a42142` 2020-02-05 · The science of friction -- and its surprising impact on our lives | Jennifer Vail · 7 MB · com transcrição
+- [ ] `20200204-a9f0c7fb` 2020-02-04 · Museums should honor the everyday, not just the extraordinary | Ariana Curtis · 7 MB · com transcrição
+- [ ] `20200203-0578f184` 2020-02-03 · The real story of Rosa Parks — and why we need to confront myths about black history | David Ikard · 11 MB · com transcrição
+- [ ] `20200131-6969636d` 2020-01-31 · A powerful way to unleash your natural creativity | Tim Harford · 11 MB · com transcrição
+- [ ] `20200130-31151ea5` 2020-01-30 · The most important thing you can do to fight climate change: talk about it | Katharine Hayhoe · 10 MB · com transcrição
+- [ ] `20200129-3d4fff02` 2020-01-29 · How humans and AI can work together to create better businesses | Sylvain Duranton · 9 MB · com transcrição
+- [ ] `20200128-47fd27f4` 2020-01-28 · A new type of medicine, custom-made with tiny proteins | Christopher Bahl · 3 MB · com transcrição
+- [ ] `20200127-77d8491c` 2020-01-27 · My story of magic, kindness and survival during the Holocaust · 7 MB · com transcrição
+- [ ] `20200127-cf397e1a` 2020-01-27 · 3 psychological tricks to help you save money | Wendy De La Rosa · 4 MB · com transcrição
+- [ ] `20200124-e352fa9d` 2020-01-24 · What ocean microbes reveal about the changing climate | Angelicque White · 8 MB · com transcrição
+- [ ] `20200123-67d9f075` 2020-01-23 · Does photographing a moment steal the experience from you? | Erin Sullivan · 5 MB · com transcrição
+- [ ] `20200122-bddc5675` 2020-01-22 · A personal health coach for those living with chronic diseases | Priscilla Pemu · 5 MB · com transcrição
+- [ ] `20200121-c106f2c4` 2020-01-21 · Are indoor vertical farms the future of agriculture? | Stuart Oda · 6 MB · com transcrição
+- [ ] `20200121-338a2a9d` 2020-01-21 · A path to security for the world’s deadliest countries | Rachel Kleinfeld · 9 MB · com transcrição
+- [ ] `20200120-6ebf9aeb` 2020-01-20 · 8 lessons on building a company people enjoy working for | Patty McCord · 3 MB · com transcrição
+- [ ] `20200117-98313105` 2020-01-17 · Why can't we talk about periods? | Jen Gunter · 7 MB · com transcrição
+- [ ] `20200116-4d2a47ae` 2020-01-16 · Why are drug prices so high? Investigating the outdated US patent system | Priti Krishtel · 8 MB · com transcrição
+- [ ] `20200115-5786b21f` 2020-01-15 · How supply chain transparency can help the planet | Markus Mutz · 8 MB · com transcrição
+- [ ] `20200114-7d484f15` 2020-01-14 · How guest worker visas could transform the US immigration system | David J. Bier · 7 MB · com transcrição
+- [ ] `20200114-4dc5e94c` 2020-01-14 · The perks of being a pirate | Tom Nash · 5 MB · com transcrição
+- [ ] `20200113-57d1b176` 2020-01-13 · Why "biofabrication" is the next industrial revolution | Suzanne Lee · 7 MB · com transcrição
+- [ ] `20200113-26e50b0e` 2020-01-13 · Why you should bring your whole self to work | Dan Clay · 3 MB · com transcrição
+- [ ] `20200109-8e990986` 2020-01-09 · What a digital government looks like | Anna Piperal · 8 MB · com transcrição
+- [ ] `20200108-fd27586f` 2020-01-08 · This is the side hustle revolution | Nicaila Matthews Okome · 2 MB · com transcrição
+- [ ] `20200107-2c463962` 2020-01-07 · The urgent case for antibiotic-free animals | Leon Marchal · 7 MB · com transcrição
+- [ ] `20200106-bc48717f` 2020-01-06 · The past, present and future of nicotine addiction | Mitch Zeller · 11 MB · com transcrição
+- [ ] `20200103-1ccf89d9` 2020-01-03 · The "opportunity gap" in US public education -- and how to close it | Anindya Kundu · 5 MB · com transcrição
+- [ ] `20200102-7f711ca0` 2020-01-02 · To challenge the status quo, find a “co-conspirator” | Ipsita Dasgupta · 7 MB · com transcrição
+- [ ] `20200102-1de36b02` 2020-01-02 · Dangerous times call for dangerous women | Pat Mitchell · 10 MB · com transcrição
+- [ ] `20200101-287b1b1a` 2020-01-01 · Sleep is your superpower | Matt Walker · 11 MB · com transcrição
+- [ ] `20191231-c5372eda` 2019-12-31 · Helping others makes us happier — but it matters how we do it · 8 MB · com transcrição
+- [ ] `20191230-5f878b0b` 2019-12-30 · Why working from home is good for business | Matt Mullenweg · 3 MB · com transcrição
+- [ ] `20191227-2187dde5` 2019-12-27 · How civilization could destroy itself -- and 4 ways we could prevent it | Nick Bostrom · 13 MB · com transcrição
+- [ ] `20191226-b73b4bc5` 2019-12-26 · How we can protect truth in the age of misinformation | Sinan Aral · 9 MB · com transcrição
+- [ ] `20191224-22effb43` 2019-12-24 · 7 common questions about workplace romance | Amy Nicole Baker · 4 MB · com transcrição
+- [ ] `20191223-b339cb9d` 2019-12-23 · The beautiful balance between courage and fear | Cara E. Yar Khan · 6 MB · com transcrição
+- [ ] `20191221-059dbf24` 2019-12-21 · How we can turn the tide on climate | Christiana Figueres and Chris Anderson · 38 MB · com transcrição
+- [ ] `20191218-e4daa3a0` 2019-12-18 · To help solve global problems, look to developing countries | Bright Simons · 6 MB · com transcrição
+- [ ] `20191218-5f90c414` 2019-12-18 · Jasmine Crowe: What we’re getting wrong in the fight to end hunger · 7 MB · com transcrição
+- [ ] `20191217-eda87a15` 2019-12-17 · Your body was forged in the spectacular death of stars | Enrico Ramirez-Ruiz · 9 MB · com transcrição
+- [ ] `20191216-e3578816` 2019-12-16 · How the gut microbes you're born with affect your lifelong health | Henna-Maria Uusitupa · 7 MB · com transcrição
+- [ ] `20191216-2f6fd3e4` 2019-12-16 · This is what makes employees happy at work | Michael C. Bush · 3 MB · com transcrição
+- [ ] `20191212-3f4a7438` 2019-12-12 · A guide to collaborative leadership | Lorna Davis · 9 MB · com transcrição
+- [ ] `20191211-33611cc7` 2019-12-11 · An honest look at price, innovation and who powers the economy | Mariana Mazzucato · 11 MB · com transcrição
+- [ ] `20191210-cce41fca` 2019-12-10 · Why I protest for climate justice | Jane Fonda · 9 MB · com transcrição
+- [ ] `20191209-e09474d9` 2019-12-09 · The increasing pace of modern life -- and how we can adapt | Kathryn Bouskill · 6 MB · com transcrição
+- [ ] `20191206-faed5e45` 2019-12-06 · The profound power of an authentic apology | Eve Ensler · 5 MB · com transcrição
+- [ ] `20191205-7a7e38ec` 2019-12-05 · A video game that helps us understand loneliness | Cornelia Geppert · 8 MB · com transcrição
+- [ ] `20191204-e549cd0f` 2019-12-04 · The problem of light pollution -- and 5 ridiculously easy ways to fix it | Kelsey Johnson · 8 MB · com transcrição
+- [ ] `20191203-e5739ff9` 2019-12-03 · Want to change the world? Learn the art of fundraising | Kara Logan Berlin · 10 MB · com transcrição
+- [ ] `20191202-188833d5` 2019-12-02 · How I'm using biological data to tell better stories -- and spark social change | Heidi Boisvert · 5 MB · com transcrição
+- [ ] `20191129-070c0548` 2019-11-29 · A healthy economy should be designed to thrive, not growth | Kate Raworth · 10 MB · com transcrição
+- [ ] `20191127-faf589c0` 2019-11-27 · How smartphones really work | Cathy Mulzer · 8 MB · com transcrição
+- [ ] `20191126-9d60bf68` 2019-11-26 · How you can use impostor syndrome to your benefit | Mike Cannon-Brookes · 8 MB · com transcrição
+- [ ] `20191125-9b535af2` 2019-11-25 · 3 questions we should ask about nuclear weapons | Emma Belcher · 8 MB · com transcrição
+- [ ] `20191122-b8087885` 2019-11-22 · The search for our solar system's ninth planet | Mike Brown · 8 MB · com transcrição
+- [ ] `20191121-4ccf5a90` 2019-11-21 · How to save a language from extinction | Daniel Bögre Udell · 4 MB · com transcrição
+- [ ] `20191120-94f6ea3f` 2019-11-20 · A creative solution for the water crisis in Flint, Michigan | LaToya Ruby Frazier · 7 MB · com transcrição
+- [ ] `20191119-d52ffdfa` 2019-11-19 · For better health care, embrace irrationality | David Asch · 10 MB · com transcrição
+- [ ] `20191118-cbbcf720` 2019-11-18 · How to change your behavior for the better | Dan Ariely · 9 MB · com transcrição
+- [ ] `20191115-b371279f` 2019-11-15 · Why gender-based marketing is bad for business | Gaby Barrios · 7 MB · com transcrição
+- [ ] `20191114-baff543d` 2019-11-14 · What's really happening at the US-Mexico border -- and how we can do better | Erika Pinheiro · 9 MB · com transcrição
+- [ ] `20191113-bc56716c` 2019-11-13 · How can we support the emotional wellbeing of teachers? | Sydney Jensen · 7 MB · com transcrição
+- [ ] `20191113-ebfbc1a5` 2019-11-13 · Cryptographers, quantum computers and the war for information | Craig Costello · 10 MB · com transcrição
+- [ ] `20191111-88c4fc3e` 2019-11-11 · Hope and justice for women who’ve survived ISIS | Rabiaa El Garani · 9 MB · com transcrição
+- [ ] `20191108-24c192c1` 2019-11-08 · A historical musical that examines black identity in the 1901 World's Fair | Amma Y. Ghartey-Tagoe Kootin · 7 MB · com transcrição
+- [ ] `20191107-b1c2fdf9` 2019-11-07 · What obligation do social media platforms have to the greater good? | Eli Pariser · 10 MB · com transcrição
+- [ ] `20191106-e33a1a43` 2019-11-06 · Our immigration conversation is broken -- here’s how to have a better one | Paul A. Kramer · 10 MB · com transcrição
+- [ ] `20191105-352f01e6` 2019-11-05 · What happens to people in solitary confinement | Laura Rovner · 7 MB · com transcrição
+- [ ] `20191104-92e4ebba` 2019-11-04 · The business case for working with your toughest critics | Bob Langert · 9 MB · com transcrição
+- [ ] `20191101-34b7c5a9` 2019-11-01 · The next software revolution: programming biological cells | Sara-Jane Dunn · 9 MB · com transcrição
+- [ ] `20191031-f9cea165` 2019-10-31 · What vaccinating vampire bats can teach us about pandemics | Daniel Streicker · 9 MB · com transcrição
+- [ ] `20191031-4d2e343d` 2019-10-31 · What productive conflict can offer a workplace | Jess Kutch · 4 MB · com transcrição
+- [ ] `20191030-451390fa` 2019-10-30 · Lessons from fungi on markets and economics | Toby Kiers · 10 MB · com transcrição
+- [ ] `20191029-aba4150a` 2019-10-29 · The price of a "clean" internet | Hans Block and Moritz Riesewieck · 8 MB · com transcrição
+- [ ] `20191029-3e648ae0` 2019-10-29 · The medical potential of AI and metabolites | Leila Pirhaji · 3 MB · com transcrição
+- [ ] `20191028-519f23b2` 2019-10-28 · How to bring affordable, sustainable electricity to Africa | Rose M. Mutiso · 8 MB · com transcrição
+- [ ] `20191025-d92865f8` 2019-10-25 · The revolutionary power of diverse thought | Elif Shafak · 14 MB · com transcrição
+- [ ] `20191024-ee407dbf` 2019-10-24 · How you can help transform the internet into a place of trust | Claire Wardle · 6 MB · com transcrição
+- [ ] `20191024-97702ae8` 2019-10-24 · The link between fishing cats and mangrove forest conservation | Ashwin Naidu · 3 MB · com transcrição
+- [ ] `20191023-8f9745f9` 2019-10-23 · The pride and power of representation in film | Jon M. Chu · 9 MB · com transcrição
+- [ ] `20191023-5e7ba03a` 2019-10-23 · How motivation can fix public systems | Abhishek Gopalka · 9 MB · com transcrição
+- [ ] `20191022-fde952d4` 2019-10-22 · Fashion that celebrates all body types -- boldly and unapologetically | Becca McCharen-Tran · 5 MB · com transcrição
+- [ ] `20191021-62bf2d20` 2019-10-21 · Why we have an emotional connection to robots | Kate Darling · 7 MB · com transcrição
+- [ ] `20191018-c22e7e6e` 2019-10-18 · An app that helps incarcerated people stay connected to their families | Marcus Bullock · 9 MB · sem transcrição
+- [ ] `20191017-b8249c84` 2019-10-17 · How a handful of fishing villages sparked a marine conservation revolution | Alasdair Harris · 7 MB · com transcrição
+- [ ] `20191016-5856edd6` 2019-10-16 · A circular economy for salt that keeps rivers clean | Tina Arrowood · 8 MB · com transcrição
+- [ ] `20191015-b7997b3f` 2019-10-15 · How family separation at the US-Mexico border affects children’s mental health | Luis H. Zayas · 9 MB · com transcrição
+- [ ] `20191015-d420847a` 2019-10-15 · How we can eliminate child sexual abuse material from the internet | Julie Cordua · 8 MB · com transcrição
+- [ ] `20191014-9c81cc70` 2019-10-14 · The cosmic war between monotony and creativity | David Deutsch · 9 MB · com transcrição
+- [ ] `20191010-5b41a6bd` 2019-10-10 · What Bruce Lee can teach us about living fully | Shannon Lee · 7 MB · com transcrição
+- [ ] `20191010-bce030ba` 2019-10-10 · Laura Boykin: How we're using DNA tech to help farmers fight crop diseases 10, 2019 · 7 MB · com transcrição
+- [ ] `20191009-fdc9894d` 2019-10-09 · A personal plea for humanity at the US-Mexico border | Juan Enriquez · 6 MB · com transcrição
+- [ ] `20191009-ffe93f07` 2019-10-09 · A radical plan to end plastic waste | Andrew Forrest · 9 MB · sem transcrição
+- [ ] `20191008-25b394dd` 2019-10-08 · How we’re helping local reporters turn important stories into national news | Gangadhar Patil · 3 MB · com transcrição
+- [ ] `20191008-3c00628d` 2019-10-08 · The transformative power of video games | Herman Narula · 7 MB · com transcrição
+- [ ] `20191007-061a6a0e` 2019-10-07 · An ancient rock suggests a new theory for how life started | Tara Djokic · 6 MB · com transcrição
+- [ ] `20191005-41b3c42d` 2019-10-05 · Why language is humanity’s greatest invention | David Peterson · 9 MB · com transcrição
+- [ ] `20191004-7edb86fe` 2019-10-04 · Innovation is the antidote to corruption | Efosa Ojomo · 7 MB · com transcrição
+- [ ] `20191002-8b45508d` 2019-10-02 · What the US health care system assumes about you | Mitchell Katz · 10 MB · com transcrição
+- [ ] `20191001-8686d31c` 2019-10-01 · How community-led conservation can save wildlife | Moreangels Mbizah · 3 MB · com transcrição
+- [ ] `20191001-9a0ed265` 2019-10-01 · Why you should shop at your local farmers market | Mohammad Modarres · 4 MB · com transcrição
+- [ ] `20190930-92f6fb4f` 2019-09-30 · Four billion years of evolution in six minutes | Prosanta Chakrabarty · 4 MB · com transcrição
+- [ ] `20190927-146e8858` 2019-09-27 · You may be accidentally investing in cigarette companies | Bronwyn King · 9 MB · com transcrição
+- [ ] `20190926-9bafb75d` 2019-09-26 · A wall won’t solve America’s border problems | Will Hurd · 11 MB · com transcrição
+- [ ] `20190925-351c3db8` 2019-09-25 · How we’re building the world’s largest family tree | Yaniv Erlich · 6 MB · com transcrição
+- [ ] `20190924-9d428726` 2019-09-24 · How couples can sustain a strong sexual connection for a lifetime | Emily Nagoski · 6 MB · com transcrição
+- [ ] `20190923-128ef599` 2019-09-23 · A bold plan to empower 1.6 million out-of-school girls in India | Safeena Husain · 6 MB · com transcrição
+- [ ] `20190919-612e0f53` 2019-09-19 · 4 questions you should always ask your doctor | Christer Mjåset · 7 MB · com transcrição
+- [ ] `20190917-81d76e4b` 2019-09-17 · How we use astrophysics to study earthbound problems | Federica Bianco · 3 MB · com transcrição
+- [ ] `20190916-bec98c42` 2019-09-16 · How climate change could make our food less nutritious | Kristie Ebi · 7 MB · com transcrição
+- [ ] `20190913-d13a5b9e` 2019-09-13 · The dirty secret of capitalism -- and a new way forward | Nick Hanauer · 10 MB · com transcrição
+- [ ] `20190913-0237ccd3` 2019-09-13 · Community-powered criminal justice reform | Raj Jayadev · 8 MB · com transcrição
+- [ ] `20190912-0cf61d1c` 2019-09-12 · What reading slowly taught me about writing | Jacqueline Woodson · 7 MB · com transcrição
+- [ ] `20190910-036dc538` 2019-09-10 · A “living drug” that could change the way we treat cancer | Carl June · 9 MB · com transcrição
+- [ ] `20190909-aabeeeeb` 2019-09-09 · How we can turn racism into a solvable problem -- and improve policing | Phillip Atiba Goff · 8 MB · com transcrição
+- [ ] `20190906-a15632b2` 2019-09-06 · Why I became a climate activist -- and why you should too | Luisa Neubauer · 11 MB · com transcrição
+- [ ] `20190905-a5a49aba` 2019-09-05 · Inside the bizarre world of internet trolls and propagandists | Andrew Marantz · 9 MB · com transcrição
+- [ ] `20190904-492d7bd1` 2019-09-04 · How to teach teenagers to think critically about porn | Emily F. Rothman · 9 MB · com transcrição
+- [ ] `20190903-6b2082f1` 2019-09-03 · What happened when we paired up thousands of strangers to talk politics | Jochen Wegner · 8 MB · com transcrição
+- [ ] `20190903-ca69d329` 2019-09-03 · A climate change solution that’s right under our feet | Asmeret Asefaw Berhe · 8 MB · com transcrição
+- [ ] `20190901-17d04d7b` 2019-09-01 · Emergency medicine for our climate fever | Kelly Wanser · 8 MB · com transcrição
+- [ ] `20190830-625f8ae4` 2019-08-30 · How I escaped North Korea -- and found freedom | Yeonmi Park · 7 MB · com transcrição
+- [ ] `20190829-0ee554b6` 2019-08-29 · How I help people understand vitiligo | Lee Thomas · 8 MB · com transcrição
+- [ ] `20190828-cec3a7e3` 2019-08-28 · How technology can fight extremism and online harassment | Yasmin Green · 8 MB · com transcrição
+- [ ] `20190827-36bf83af` 2019-08-27 · How climate change affects your mental health | Britt Wray · 5 MB · com transcrição
+- [ ] `20190826-2aa729f8` 2019-08-26 · How the West can adapt to a rising Asia | Kishore Mahbubani · 11 MB · com transcrição
+- [ ] `20190823-82cb9cb0` 2019-08-23 · Ping-pong and the riddle of victory | Pico Iyer · 8 MB · com transcrição
+- [ ] `20190822-f0d8b7e3` 2019-08-22 · The power to think ahead in a reckless age | Bina Venkataraman · 8 MB · com transcrição
+- [ ] `20190821-e81d2cd0` 2019-08-21 · Family, hope and resilience on the migrant trail | Jon Lowenstein · 8 MB · com transcrição
+- [ ] `20190820-fe982879` 2019-08-20 · How craving attention makes you less creative | Joseph Gordon-Levitt · 8 MB · com transcrição
+- [ ] `20190819-685c1d3d` 2019-08-19 · The surprising ingredient that makes businesses work better | Marco Alverà · 9 MB · com transcrição
+- [ ] `20190816-efefee00` 2019-08-16 · The history of human emotions | Tiffany Watt Smith · 9 MB · com transcrição
+- [ ] `20190815-bdb9a37e` 2019-08-15 · Looking for a job? Highlight your ability, not your experience | Jason Shen · 4 MB · com transcrição
+- [ ] `20190814-25e47caf` 2019-08-14 · A new way to remove CO2 from the atmosphere | Jennifer Wilcox · 9 MB · com transcrição
+- [ ] `20190813-fe1445dd` 2019-08-13 · Why I train grandmothers to treat depression | Dixon Chibanda · 7 MB · com transcrição
+- [ ] `20190812-8156dc28` 2019-08-12 · How to tame your wandering mind | Amishi Jha · 11 MB · com transcrição
+- [ ] `20190809-238b0255` 2019-08-09 · Be humble -- and other lessons from the philosophy of water | Raymond Tang · 6 MB · com transcrição
+- [ ] `20190808-3d1db291` 2019-08-08 · Want to change the world? Start by being brave enough to care | Cleo Wade · 7 MB · com transcrição
+- [ ] `20190807-2a7d9a13` 2019-08-07 · Want to get great at something? Get a coach | Atul Gawande · 10 MB · com transcrição
+- [ ] `20190806-d594c5d9` 2019-08-06 · How to get back to work after a career break | Carol Fishman Cohen · 7 MB · com transcrição
+- [ ] `20190805-afc6a4d2` 2019-08-05 · Everything you think you know about addiction is wrong | Johann Hari · 9 MB · com transcrição
+- [ ] `20190801-f7bcb12f` 2019-08-01 · The human skills we need in an unpredictable world | Margaret Heffernan · 10 MB · com transcrição
+- [ ] `20190731-5effefbc` 2019-07-31 · What it was like to grow up under China's one-child policy | Nanfu Wang · 4 MB · com transcrição
+- [ ] `20190730-d6e86b0a` 2019-07-30 · How policewomen make communities safer | Ivonne Roman · 4 MB · com transcrição
+- [ ] `20190729-22b3eb12` 2019-07-29 · Why governments should prioritize well-being | Nicola Sturgeon · 6 MB · com transcrição
+- [ ] `20190725-6981d332` 2019-07-25 · The world's "Third Pole" is melting away. Here's how we can stop it from disappearing | Tshering Tobgay · 9 MB · com transcrição
+- [ ] `20190724-82c1c831` 2019-07-24 · When in life are you most likely to succeed? | Albert-László Barabási · 9 MB · com transcrição
+- [ ] `20190722-99ed1327` 2019-07-22 · The architectural wonder of impermanent cities | Rahul Mehrotra · 8 MB · com transcrição
+- [ ] `20190719-033fddf0` 2019-07-19 · What explains the rise of humans? | Yuval Noah Harari · 11 MB · com transcrição
+- [ ] `20190718-b8185cb9` 2019-07-18 · How we can improve maternal healthcare -- before, during and after pregnancy | Elizabeth Howell · 9 MB · com transcrição
+- [ ] `20190717-09af8324` 2019-07-17 · A new way to get every child ready for kindergarten | Claudia Miner · 5 MB · com transcrição
+- [ ] `20190716-1099d23a` 2019-07-16 · The fundamental right to seek asylum | Melanie Nezer · 7 MB · com transcrição
+- [ ] `20190715-23f5c45b` 2019-07-15 · The fascinating places scientists aren't exploring | Ella Al-Shamahi · 9 MB · com transcrição
+- [ ] `20190712-44497c4b` 2019-07-12 · How I'm using film to end honor killings in Pakistan | Sharmeen Obaid-Chinoy · 7 MB · com transcrição
+- [ ] `20190711-901708e9` 2019-07-11 · How we're honoring people overlooked by history | Amy Padnani · 7 MB · com transcrição
+- [ ] `20190710-e77acaa7` 2019-07-10 · Why it's worth listening to people we disagree with | Zachary R. Wood · 7 MB · com transcrição
+- [ ] `20190706-fdfbf4cf` 2019-07-06 · The price of shame | Monica Lewinsky · 14 MB · com transcrição
+- [ ] `20190705-e109312a` 2019-07-05 · 3 ways to measure your adaptability -- and how to improve it | Natalie Fratto · 4 MB · com transcrição
+- [ ] `20190704-3fa8d3e4` 2019-07-04 · American bipartisan politics can be saved — here's how | Bob Inglis · 7 MB · com transcrição
+- [ ] `20190703-bf7bef22` 2019-07-03 · A vision for the future of Sierra Leone | Julius Maada Bio · 10 MB · com transcrição
+- [ ] `20190702-02fb056b` 2019-07-02 · Space traffic is our next wicked environmental problem | Moriba Jah · 3 MB · com transcrição
+- [ ] `20190701-f242dcfd` 2019-07-01 · 3 lessons of revolutionary love in a time of rage | Valarie Kaur · 13 MB · com transcrição
+- [ ] `20190629-b945e40f` 2019-06-29 · My wish: Protect our oceans | Sylvia Earle · 11 MB · com transcrição
+- [ ] `20190628-459441cb` 2019-06-28 · The next big thing is coming from the Bronx, again | Jon Gray · 5 MB · com transcrição
+- [ ] `20190626-a389a86e` 2019-06-26 · How to ask for help -- and get a "yes" | Heidi Grant · 7 MB · com transcrição
+- [ ] `20190625-603eb226` 2019-06-25 · Why we need to fight misinformation about vaccines | Ethan Lindenberger · 5 MB · com transcrição
+- [ ] `20190624-75da7763` 2019-06-24 · Why kids need to learn about gender and sexuality | Lindsay Amer · 5 MB · com transcrição
+- [ ] `20190622-6eace735` 2019-06-22 · What will future jobs look like? | Andrew McAfee · 9 MB · com transcrição
+- [ ] `20190620-8cad5778` 2019-06-20 · The power of introverts | Susan Cain · 12 MB · com transcrição
+- [ ] `20190618-6d727af4` 2019-06-18 · How synthetic biology could wipe out humanity -- and how we can stop it | Rob Reid · 10 MB · com transcrição
+- [ ] `20190617-e92284de` 2019-06-17 · 5 challenges we could solve by designing new proteins | David Baker · 6 MB · com transcrição
+- [ ] `20190613-4f16194e` 2019-06-13 · How AI can save our humanity | Kai-Fu Lee · 9 MB · com transcrição
+- [ ] `20190612-7d7b1952` 2019-06-12 · Why we get mad -- and why it's healthy | Ryan Martin · 8 MB · com transcrição
+- [ ] `20190610-ac55f261` 2019-06-10 · The mysterious microbes living deep inside the earth -- and how they could help humanity | Karen Lloyd · 7 MB · com transcrição
+- [ ] `20190608-92c3d0bc` 2019-06-08 · An ingenious proposal for scaling up marine protection | Mark Tercek · 3 MB · com transcrição
+- [ ] `20190607-397b95f0` 2019-06-07 · The most detailed map of galaxies, black holes and stars ever made | Juna Kollmeier · 7 MB · com transcrição
+- [ ] `20190606-4668f105` 2019-06-06 · The healing power of reading | Michelle Kuo · 11 MB · com transcrição
+- [ ] `20190605-82094fe4` 2019-06-05 · The lies our culture tells us about what matters -- and a better way to live | David Brooks · 9 MB · com transcrição
+- [ ] `20190604-c0e9fb64` 2019-06-04 · "Everything happens for a reason" -- and other lies I've loved | Kate Bowler · 9 MB · com transcrição
+- [ ] `20190603-4383abed` 2019-06-03 · The art of asking | Amanda Palmer · 8 MB · com transcrição
+- [ ] `20190531-0cbd0989` 2019-05-31 · The story we tell about millennials -- and who we leave out | Reniqua Allen · 7 MB · com transcrição
+- [ ] `20190530-387938b0` 2019-05-30 · What it takes to launch a telescope | Erika Hamden · 4 MB · com transcrição
+- [ ] `20190528-5a5f7564` 2019-05-28 · This bacteria eats plastic | Morgan Vague · 6 MB · com transcrição
+- [ ] `20190527-96f892d6` 2019-05-27 · My descent into America's neo-Nazi movement -- and how I got out | Christian Picciolini · 12 MB · com transcrição
+- [ ] `20190524-70772cee` 2019-05-24 · What prosecutors and incarcerated people can learn from each other | Jarrell Daniels · 7 MB · com transcrição
+- [ ] `20190521-540cc8ee` 2019-05-21 · The next global agricultural revolution | Bruce Friedrich · 3 MB · com transcrição
+- [ ] `20190521-d4c88126` 2019-05-21 · Mosquitos, malaria and education | Bill Gates · 12 MB · com transcrição
+- [ ] `20190516-c890f747` 2019-05-16 · Roger McNamee takes on big tech · 35 MB · com transcrição
+- [ ] `20190515-f5d9e0e2` 2019-05-15 · What you should know about vaping and e-cigarettes | Suchitra Krishnan-Sarin · 9 MB · com transcrição
+- [ ] `20190513-1f1a9e47` 2019-05-13 · The surprisingly charming science of your gut | Giulia Enders · 9 MB · com transcrição
+- [ ] `20190509-2d78832d` 2019-05-09 · The case for having kids | Wajahat Ali · 7 MB · com transcrição
+- [ ] `20190508-c6428a00` 2019-05-08 · The crisis of leadership -- and a new way forward | Halla Tómasdóttir and Bryn Freedman · 9 MB · com transcrição
+- [ ] `20190507-79c15412` 2019-05-07 · How to revive your belief in democracy | Eric Liu · 9 MB · com transcrição
+- [ ] `20190503-c1bf48e1` 2019-05-03 · How to transform apocalypse fatigue into action on global warming | Per Espen Stoknes · 9 MB · com transcrição
+- [ ] `20190502-d7d950a6` 2019-05-02 · How supercharged plants could slow climate change | Joanne Chory · 8 MB · com transcrição
+- [ ] `20190501-042fdc1a` 2019-05-01 · Why we ignore obvious problems -- and how to act on them | Michele Wucker · 6 MB · com transcrição
+- [ ] `20190430-8c3767e6` 2019-04-30 · How to recover from activism burnout | Yana Buhrer Tavanier · 5 MB · com transcrição
+- [ ] `20190429-483b62b2` 2019-04-29 · How I broke comedy | Hannah Gadsby · 11 MB · com transcrição
+- [ ] `20190424-ce06c8c1` 2019-04-24 · How generational stereotypes hold us back at work | Leah Georges · 7 MB · com transcrição
+- [ ] `20190423-c783661d` 2019-04-23 · Can we cure genetic diseases by rewriting DNA? | David R. Liu · 10 MB · com transcrição
+- [ ] `20190422-bf442504` 2019-04-22 · A personal air-quality tracker that lets you know what you're breathing | Romain Lacombe · 3 MB · com transcrição
+- [ ] `20190419-fb47e521` 2019-04-19 · How hip-hop helps us understand science | Danielle N. Lee · 5 MB · com transcrição
+- [ ] `20190417-f32a6793` 2019-04-17 · How Twitter needs to change | Jack Dorsey · 15 MB · com transcrição
+- [ ] `20190416-0f8846ed` 2019-04-16 · Facebook's role in Brexit -- and the threat to democracy | Carole Cadwalladr · 9 MB · com transcrição
+- [ ] `20190415-7ed2ab7e` 2019-04-15 · Empower a girl, transform a community | Kakenya Ntaiya · 8 MB · com transcrição
+- [ ] `20190412-2bb2761f` 2019-04-12 · 3 lessons on starting a movement from a self-defense trailblazer | Rana Abdelhamid · 7 MB · com transcrição
+- [ ] `20190411-1b0eeb03` 2019-04-11 · How risk-taking changes a teenager's brain | Kashfia Rahman · 7 MB · com transcrição
+- [ ] `20190410-759f5e70` 2019-04-10 · Wearable tech that helps you navigate by touch | Keith Kirkland · 4 MB · com transcrição
+- [ ] `20190408-196db9d1` 2019-04-08 · How to lead a conversation between people who disagree | Eve Pearlman · 6 MB · com transcrição
+- [ ] `20190405-d3dd4968` 2019-04-05 · An AI smartwatch that detects seizures and saves lives | Rosalind Picard · 10 MB · com transcrição
+- [ ] `20190404-f6b7e041` 2019-04-04 · What refugees need to resettle | Muhammed Idris · 4 MB · com transcrição
+- [ ] `20190403-f60809a6` 2019-04-03 · A Parkland teacher's homework for us all | Diane Wolk-Rogers · 10 MB · com transcrição
+- [ ] `20190402-8ca08f76` 2019-04-02 · How does income affect childhood brain development? | Kimberly Noble · 7 MB · com transcrição
+- [ ] `20190401-33f2dd1f` 2019-04-01 · How sci-fi inspired us to go to the Moon | Alexander MacDonald · 8 MB · com transcrição
+- [ ] `20190329-c1626a70` 2019-03-29 · Can we regenerate heart muscle with stem cells? | Chuck Murry · 9 MB · com transcrição
+- [ ] `20190328-dfc13b96` 2019-03-28 · A short history of trans people's long fight for equality | Samy Nour Younes · 4 MB · com transcrição
+- [ ] `20190327-e3ad4b42` 2019-03-27 · To detect diseases earlier, let's speak bacteria's secret language | Fatima AlZahra'a Alatraktchi · 7 MB · com transcrição
+- [ ] `20190326-d1a40085` 2019-03-26 · A new class of drug that could prevent depression and PTSD | Rebecca Brachman · 3 MB · com transcrição
+- [ ] `20190325-719e14d2` 2019-03-25 · The surprising habits of original thinkers | Adam Grant · 9 MB · com transcrição
+- [ ] `20190320-af6e2772` 2019-03-20 · What's killing bees -- and how to save them | Noah Wilson-Rich · 8 MB · com transcrição
+- [ ] `20190319-8a5c7ba4` 2019-03-19 · 3 lessons on success from an Arab businesswoman | Leila Hoteit · 8 MB · com transcrição
+- [ ] `20190318-8ace4407` 2019-03-18 · The secret to scientific discoveries? Making mistakes | Phil Plait · 7 MB · com transcrição
+- [ ] `20190315-4801e5d4` 2019-03-15 · How to keep human biases out of AI | Kriti Sharma · 7 MB · com transcrição
+- [ ] `20190314-21a2f88b` 2019-03-14 · Our dangerous quest to perfect ourselves | Thomas Curran · 9 MB · com transcrição
+- [ ] `20190313-03ff80c4` 2019-03-13 · Where did the Moon come from? A new theory | Sarah T. Stewart · 7 MB · com transcrição
+- [ ] `20190312-20e56dce` 2019-03-12 · The creative power of misfits | WorkLife with Adam Grant · 25 MB · com transcrição
+- [ ] `20190311-88bf6e5a` 2019-03-11 · The "dementia village" that's redefining elder care | Yvonne van Amerongen · 6 MB · com transcrição
+- [ ] `20190308-020d12cc` 2019-03-08 · We should all be feminists | Chimamanda Ngozi Adichie · 18 MB · com transcrição
+- [ ] `20190307-40bfcca1` 2019-03-07 · The most powerful woman you've never heard of | T. Morgan Dixon and Vanessa Garrison · 8 MB · com transcrição
+- [ ] `20190306-5421f044` 2019-03-06 · How we can store digital data in DNA | Dina Zielinski · 8 MB · com transcrição
+- [ ] `20190305-180e7ad2` 2019-03-05 · A bold idea to replace politicians | César Hidalgo · 8 MB · com transcrição
+- [ ] `20190304-b3856d37` 2019-03-04 · How I'm making bricks out of ashes and rubble in Gaza | Majd Mashharawi · 6 MB · com transcrição
+- [ ] `20190301-8935d95f` 2019-03-01 · How a new species of ancestors is changing our theory of human evolution | Juliet Brophy · 7 MB · sem transcrição
+- [ ] `20190228-c92a26e8` 2019-02-28 · Is your country at risk of becoming a dictatorship? Here's how to know | Farida Nabourema · 7 MB · com transcrição
+- [ ] `20190227-9204b465` 2019-02-27 · The self-assembling computer chips of the future | Karl Skjonnemand · 7 MB · com transcrição
+- [ ] `20190226-070816de` 2019-02-26 · A juror's reflections on the death penalty | Lindy Lou Isonhood · 10 MB · com transcrição
+- [ ] `20190225-d1286534` 2019-02-25 · An architect's subversive reimagining of the US-Mexico border wall | Ronald Rael · 7 MB · com transcrição
+- [ ] `20190221-1053961f` 2019-02-21 · How education helped me rewrite my life | Ashweetha Shetty · 6 MB · com transcrição
+- [ ] `20190220-f47c3de8` 2019-02-20 · How to teach kids to talk about taboo topics | Liz Kleinrock · 7 MB · com transcrição
+- [ ] `20190220-97ec7435` 2019-02-20 · What if all US health care costs were transparent? | Jeanne Pinder · 4 MB · com transcrição
+- [ ] `20190219-0bfc6df3` 2019-02-19 · What is the meaning of work? | Roy Bahat and Bryn Freedman · 7 MB · com transcrição
+- [ ] `20190218-b9a1578b` 2019-02-18 · Lessons from past presidents | Doris Kearns Goodwin · 11 MB · com transcrição
+- [ ] `20190215-7c406295` 2019-02-15 · The age of genetic wonder | Juan Enriquez · 11 MB · com transcrição
+- [ ] `20190213-fe896408` 2019-02-13 · 3 ways to practice civility | Steven Petrow · 9 MB · com transcrição
+- [ ] `20190212-fd81d3cc` 2019-02-12 · How doctors can help low-income patients (and still make a profit) | P.J. Parmar · 6 MB · com transcrição
+- [ ] `20190212-7e723f7c` 2019-02-12 · Why noise is bad for your health -- and what you can do about it | Mathias Basner · 6 MB · com transcrição
+- [ ] `20190211-a5a68522` 2019-02-11 · How women in Pakistan are creating political change | Shad Begum · 8 MB · com transcrição
+- [ ] `20190208-50e58f84` 2019-02-08 · America's forgotten working class | J.D. Vance · 9 MB · com transcrição
+- [ ] `20190207-9dc95fff` 2019-02-07 · What your breath could reveal about your health | Julian Burschka · 8 MB · com transcrição
+- [ ] `20190206-785ffe62` 2019-02-06 · How we can help the "forgotten middle" reach their full potential | Danielle R. Moss · 8 MB · com transcrição
+- [ ] `20190205-38c0acf8` 2019-02-05 · The uncomplicated truth about women's sexuality | Sarah Barmak · 7 MB · com transcrição
+- [ ] `20190204-afb705c4` 2019-02-04 · How do we learn to work with intelligent machines? | Matt Beane · 6 MB · com transcrição
+- [ ] `20190201-83df6180` 2019-02-01 · How we can start to heal the pain of racial division | Ruby Sales · 12 MB · com transcrição
+- [ ] `20190131-cb2ad0b5` 2019-01-31 · An astronaut's story of curiosity, perspective and change | Leland Melvin · 8 MB · com transcrição
+- [ ] `20190131-9a4e3f48` 2019-01-31 · The way we think about biological sex is wrong | Emily Quinn · 9 MB · com transcrição
+- [ ] `20190130-10cd7a8c` 2019-01-30 · The disarming case to act right now on climate change | Greta Thunberg · 7 MB · com transcrição
+- [ ] `20190130-fb1a4f49` 2019-01-30 · Reflections from a lifetime fighting to end child poverty | Marian Wright Edelman. · 9 MB · com transcrição
+- [ ] `20190129-d722e92e` 2019-01-29 · Can we solve global warming? Lessons from how we protected the ozone layer | Sean Davis · 6 MB · com transcrição
+- [ ] `20190128-b34faf1f` 2019-01-28 · The power of women's anger | Soraya Chemaly · 7 MB · com transcrição
+- [ ] `20190124-489ca9ad` 2019-01-24 · Ray Kurzweil on what the future holds next · 23 MB · com transcrição
+- [ ] `20190123-dc9ce36b` 2019-01-23 · What's needed to bring the US voting system into the 21st century | Tiana Epps-Johnson · 7 MB · com transcrição
+- [ ] `20190122-b21eaa49` 2019-01-22 · How to transform sinking cities into landscapes that fight floods | Kotchakorn Voraakhom · 8 MB · com transcrição
+- [ ] `20190121-bdb4ba47` 2019-01-21 · How to resolve racially stressful situations | Howard C. Stevenson · 11 MB · com transcrição
+- [ ] `20190118-e8373e73` 2019-01-18 · The political progress women have made -- and what's next | Cecile Richards · 10 MB · com transcrição
+- [ ] `20190117-ced89c1c` 2019-01-17 · A life-saving device that detects silent heart attacks | Akash Manoj · 5 MB · com transcrição
+- [ ] `20190117-4c8c4ac4` 2019-01-17 · Embrace the strange magic of your true self | Casey Gerald · 10 MB · com transcrição
+- [ ] `20190116-9e221bd5` 2019-01-16 · How empowering women and girls can help stop global warming | Katharine Wilkinson · 8 MB · com transcrição
+- [ ] `20190115-ed4ccde4` 2019-01-15 · Why black girls are targeted for punishment at school -- and how to change that | Monique W. Morris · 8 MB · com transcrição
+- [ ] `20190114-258b886b` 2019-01-14 · 3 ways to build a happy marriage and avoid divorce | George Blair-West · 7 MB · com transcrição
+- [ ] `20190111-be827052` 2019-01-11 · Quantum computing explained in 10 minutes | Shohini Ghose · 6 MB · com transcrição
+- [ ] `20190110-0f11d73b` 2019-01-10 · The biology of gender, from DNA to the brain | Karissa Sanbonmatsu · 8 MB · com transcrição
+- [ ] `20190109-88e52156` 2019-01-09 · What should electric cars sound like? | Renzo Vitale · 7 MB · com transcrição
+- [ ] `20190108-938d8d15` 2019-01-08 · How India's smartphone revolution is creating a new generation of readers and writers | Chiki Sarkar · 6 MB · com transcrição
+- [ ] `20190108-a34fae5f` 2019-01-08 · What are you willing to give up to change the way we work? | Martin Danoesastro · 8 MB · com transcrição
+- [ ] `20190107-4b5445be` 2019-01-07 · The story of a parent's transition and a son's redemption | Paula Stone Williams and Jonathan Williams · 8 MB · com transcrição
+- [ ] `20190103-21be1b6e` 2019-01-03 · How to break bad management habits before they reach the next generation of leaders | Elizabeth Lyle · 7 MB · com transcrição
+- [ ] `20190102-6e80e37c` 2019-01-02 · In the opioid crisis, here's what it takes to save a life | Jan Rader · 9 MB · com transcrição
+- [ ] `20190101-594793be` 2019-01-01 · Why the secret to success is setting the right goals | John Doerr · 7 MB · com transcrição
+- [ ] `20181231-646da930` 2018-12-31 · How language shapes the way we think | Lera Boroditsky · 9 MB · com transcrição
+- [ ] `20181228-ec8dcf3f` 2018-12-28 · You aren't at the mercy of your emotions -- your brain creates them | Lisa Feldman Barrett · 11 MB · sem transcrição
+- [ ] `20181228-d0a364de` 2018-12-28 · You aren't at the mercy of your emotions -- your brain creates them | Lisa Feldman Barrett · 11 MB · com transcrição
+- [ ] `20181227-c1a16cd0` 2018-12-27 · How we need to remake the internet | Jaron Lanier · 9 MB · com transcrição
+- [ ] `20181226-74bc5daa` 2018-12-26 · The story of 'Oumuamua, the first visitor from another star system | Karen J. Meech · 8 MB · com transcrição
+- [ ] `20181225-db82335b` 2018-12-25 · How to fix a broken heart | Guy Winch · 8 MB · com transcrição
+- [ ] `20181224-0a69ce2f` 2018-12-24 · How to build (and rebuild) trust | Frances Frei · 9 MB · com transcrição
+- [ ] `20181220-04b47193` 2018-12-20 · The real reason female entrepreneurs get less funding | Dana Kanze · 9 MB · com transcrição
+- [ ] `20181218-9a4e78bd` 2018-12-18 · How "baby bonds" could help close the wealth gap | Darrick Hamilton · 8 MB · com transcrição
+- [ ] `20181218-b2d4ac06` 2018-12-18 · How to break the cycle of toxic masculinity | Eldra Jackson · 7 MB · com transcrição
+- [ ] `20181217-3cb8922d` 2018-12-17 · The riddle of experience vs. memory | Daniel Kahneman · 12 MB · com transcrição
+- [ ] `20181213-806cacab` 2018-12-13 · How to be "Team Human" in the digital future | Douglas Rushkoff · 8 MB · com transcrição
+- [ ] `20181212-baaee1a8` 2018-12-12 · Why you should treat the tech you use at work like a colleague | Nadjia Yousif · 7 MB · com transcrição
+- [ ] `20181211-b6f30d7d` 2018-12-11 · 3 kinds bias that shape your worldview | J. Marshall Shepherd · 8 MB · com transcrição
+- [ ] `20181210-1b3fc85b` 2018-12-10 · How storytelling helps parents in prison stay connected to their kids | Alan Crickmore · 9 MB · com transcrição
+- [ ] `20181207-8d052886` 2018-12-07 · The work that makes all other work possible | Ai-jen Poo · 10 MB · com transcrição
+- [ ] `20181206-58c785d3` 2018-12-06 · Get ready for hybrid thinking | Ray Kurzweil · 6 MB · com transcrição
+- [ ] `20181205-5c8ed2ef` 2018-12-05 · How to motivate people to do good for others | Erez Yoeli · 8 MB · com transcrição
+- [ ] `20181203-3b823a0a` 2018-12-03 · Confessions of a recovering micromanager | Chieh Huang · 7 MB · com transcrição
+- [ ] `20181201-b53f882a` 2018-12-01 · Color blind or color brave? | Mellody Hobson · 9 MB · com transcrição
+- [ ] `20181130-348fc955` 2018-11-30 · Me Too is a movement, not a moment | Tarana Burke · 10 MB · com transcrição
+- [ ] `20181129-f0ff69f3` 2018-11-29 · The story of Marvel's first queer Latina superhero | Gabby Rivera · 7 MB · com transcrição
+- [ ] `20181128-ee94c6c3` 2018-11-28 · 100 solutions to climate change | Chad Frischmann · 10 MB · com transcrição
+- [ ] `20181127-1b3078fa` 2018-11-27 · When technology can read minds, how will we protect our privacy? | Nita Farahany · 8 MB · com transcrição
+- [ ] `20181126-f5aae826` 2018-11-26 · The radical possibilities of man-made DNA | Floyd E. Romesberg · 8 MB · com transcrição
+- [ ] `20181123-4950bfd0` 2018-11-23 · What if we ended the injustice of bail? | Robin Steinberg · 9 MB · com transcrição
+- [ ] `20181122-83445ccf` 2018-11-22 · Elizabeth Gilbert shows up for ... everything · 36 MB · com transcrição
+- [ ] `20181121-071fd837` 2018-11-21 · Where do your online returns go? | Aparna Mehta · 5 MB · com transcrição
+- [ ] `20181120-e57687b1` 2018-11-20 · How a fleet of wind-powered drones is changing our understanding of the ocean | Sebastien de Halleux · 8 MB · com transcrição
+- [ ] `20181117-e2d31d2a` 2018-11-17 · Is the world getting better or worse? A look at the numbers | Steven Pinker · 11 MB · com transcrição
+- [ ] `20181116-5fe9a310` 2018-11-16 · How a long-forgotten virus could help us solve the antibiotics crisis | Alexander Belcredi · 7 MB · com transcrição
+- [ ] `20181115-4ced696c` 2018-11-15 · A librarian's case against overdue book fines | Dawn Wacek · 8 MB · com transcrição
+- [ ] `20181114-6d34dc18` 2018-11-14 · Is civility a sham? | Teresa Bejan · 8 MB · com transcrição
+- [ ] `20181112-bb0f1660` 2018-11-12 · What to trust in a "post-truth" world | Alex Edmans · 11 MB · com transcrição
+- [ ] `20181110-37c936f5` 2018-11-10 · What it's like to be Muslim in America | Dalia Mogahed · 10 MB · com transcrição
+- [ ] `20181109-cd50622d` 2018-11-09 · The case for a decentralized internet | Tamas Kocsis · 6 MB · com transcrição
+- [ ] `20181108-66243e81` 2018-11-08 · The global goals we've made progress on -- and the ones we haven't | Michael Green · 9 MB · com transcrição
+- [ ] `20181107-47cc95cd` 2018-11-07 · How kids can help design cities | Mara Mintzer · 9 MB · com transcrição
+- [ ] `20181107-5eeae5e6` 2018-11-07 · How I accidentally changed the way movies get made | Franklin Leonard · 10 MB · com transcrição
+- [ ] `20181106-08f5efe7` 2018-11-06 · Why I have coffee with people who send me hate mail | Özlem Cekic · 9 MB · com transcrição
+- [ ] `20181105-26e78acb` 2018-11-05 · The case for curiosity-driven research | Suzie Sheehy · 6 MB · com transcrição
+- [ ] `20181103-95528207` 2018-11-03 · Science can answer moral questions | Sam Harris · 14 MB · com transcrição
+- [ ] `20181102-26d5aabe` 2018-11-02 · A memory scientist's advice on reporting harassment and discrimination | Julia Shaw · 6 MB · com transcrição
+- [ ] `20181101-cd34ba3e` 2018-11-01 · How to let go of being a "good" person -- and become a better person | Dolly Chugh · 7 MB · com transcrição
+- [ ] `20181031-9eaaac60` 2018-10-31 · How tech companies deceive you into giving up your data and privacy | Finn Myrstad · 7 MB · com transcrição
+- [ ] `20181030-ab9d89d9` 2018-10-30 · Is war between China and the US inevitable? | Graham Allison · 11 MB · com transcrição
+- [ ] `20181030-8f1ad5b6` 2018-10-30 · What everyday citizens can do to claim power on the internet | Fadi Chehadé and Bryn Freedman · 5 MB · com transcrição
+- [ ] `20181029-94639475` 2018-10-29 · How isolation fuels opioid addiction | Rachel Wurzman · 11 MB · com transcrição
+- [ ] `20181027-2078bfd5` 2018-10-27 · Chemical scum that dream of distant quasars | David Deutsch · 12 MB · com transcrição
+- [ ] `20181026-bd461676` 2018-10-26 · How will we survive when the population hits 10 billion? | Charles C. Mann · 8 MB · com transcrição
+- [ ] `20181025-98a41efb` 2018-10-25 · My quest to defy gravity and fly | Elizabeth Streb · 6 MB · com transcrição
+- [ ] `20181024-46571965` 2018-10-24 · Let's call "revenge porn" what it is: digital domestic violence | Darieth Chisolm · 6 MB · com transcrição
+- [ ] `20181024-08c457ed` 2018-10-24 · How we can help young people build a better future | Henrietta Fore · 9 MB · com transcrição
+- [ ] `20181023-451d6c46` 2018-10-23 · How nationalism and globalism can coexist | Wanis Kabbaj · 8 MB · com transcrição
+- [ ] `20181022-19250ff1` 2018-10-22 · How conscious investors can turn up the heat and make companies change | Vinay Shandal · 8 MB · com transcrição
+- [ ] `20181020-26b3c6dc` 2018-10-20 · Your elusive creative genius | Elizabeth Gilbert · 12 MB · com transcrição
+- [ ] `20181019-7098eb94` 2018-10-19 · What does the universe sound like? A musical tour | Matt Russo · 10 MB · com transcrição
+- [ ] `20181018-bbb3bace` 2018-10-18 · The pharmacy of the future? Personalized pills, 3D printed at home | Daniel Kraft · 7 MB · com transcrição
+- [ ] `20181017-38c67875` 2018-10-17 · 5 transformational policies for a prosperous and sustainable world | Johan Rockström · 8 MB · com transcrição
+- [ ] `20181016-1deb714e` 2018-10-16 · The key to a better malaria vaccine | Faith Osier · 4 MB · com transcrição
+- [ ] `20181015-7d6032fa` 2018-10-15 · Let's protect the oceans like national parks | David Lang · 7 MB · com transcrição
+- [ ] `20181012-60852b95` 2018-10-12 · How whistle-blowers shape history | Kelly Richmond Pope · 7 MB · com transcrição
+- [ ] `20181011-9d3282b4` 2018-10-11 · What baby boomers can learn from millennials at work -- and vice versa | Chip Conley · 8 MB · com transcrição
+- [ ] `20181010-62abc377` 2018-10-10 · What Americans agree on when it comes to health | Rebecca Onie · 8 MB · com transcrição
+- [ ] `20181009-88ce687a` 2018-10-09 · 3 ways to create a space that moves you, from a Broadway set designer | David Korins · 6 MB · com transcrição
+- [ ] `20181009-e4fb827b` 2018-10-09 · How cryptocurrency can help startups get investment capital | Ashwini Anburajan · 4 MB · com transcrição
+- [ ] `20181008-c2563d73` 2018-10-08 · How I climbed a 3,000-foot vertical cliff -- without ropes | Alex Honnold · 7 MB · com transcrição
+- [ ] `20181005-8403171a` 2018-10-05 · The secrets of spider venom | Michel Dugon · 8 MB · com transcrição
+- [ ] `20181004-3aee5df6` 2018-10-04 · 3 ways to advocate for a more inclusive workplace | Melinda Epler · 6 MB · com transcrição
+- [ ] `20181003-26e4f0f9` 2018-10-03 · Why being nice to your coworkers is good for business | Christine Porath · 9 MB · com transcrição
+- [ ] `20181002-2882f09a` 2018-10-02 · What doctors should know about gender identity | Kristie Overstreet · 9 MB · com transcrição
+- [ ] `20181002-3b858e52` 2018-10-02 · How we can make energy more affordable for low-income families | DeAndrea Salvador · 3 MB · com transcrição
+- [ ] `20181001-2b6f0256` 2018-10-01 · 3 lessons on decision-making from a poker champion | Liv Boeree · 4 MB · com transcrição
+- [ ] `20180928-3648ee03` 2018-09-28 · How to speak up for yourself | Adam Galinsky · 9 MB · com transcrição
+- [ ] `20180927-73714ea5` 2018-09-27 · How to build a thriving music scene in your city | Elizabeth Cawein · 6 MB · com transcrição
+- [ ] `20180926-f7675a06` 2018-09-26 · What happened when we tested thousands of abandoned rape kits in Detroit | Kym Worthy · 11 MB · com transcrição
+- [ ] `20180925-e55b9369` 2018-09-25 · How police and the public can create safer neighborhoods together | Tracie Keesee · 6 MB · com transcrição
+- [ ] `20180924-388816a7` 2018-09-24 · I grew up in the Westboro Baptist Church. Here's why I left | Megan Phelps-Roper · 9 MB · com transcrição
+- [ ] `20180921-19190f3f` 2018-09-21 · How I became part sea urchin | Catherine Mohr · 4 MB · com transcrição
+- [ ] `20180920-c5a367ca` 2018-09-20 · Why museums are returning cultural treasures | Chip Colwell · 8 MB · com transcrição
+- [ ] `20180920-ce97cebd` 2018-09-20 · How we could teach our bodies to heal faster | Kaitlyn Sadtler · 3 MB · com transcrição
+- [ ] `20180919-7bb0e81e` 2018-09-19 · Why the hospital of the future will be your own home | Niels van Namen · 7 MB · com transcrição
+- [ ] `20180918-d21c6d78` 2018-09-18 · The press trampled on my privacy. Here's how I took back my story | Kate Stone · 4 MB · com transcrição
+- [ ] `20180918-c22afef1` 2018-09-18 · Why we choke under pressure -- and how to avoid it | Sian Leah Beilock · 9 MB · com transcrição
+- [ ] `20180917-af09e9ef` 2018-09-17 · Your fingerprints reveal more than you think | Simona Francese · 6 MB · com transcrição
+- [ ] `20180914-1ff08d18` 2018-09-14 · 3 ways to make better decisions -- by thinking like a computer | Tom Griffiths · 7 MB · com transcrição
+- [ ] `20180913-b221a535` 2018-09-13 · How to create a world where no one dies waiting for a transplant | Luhan Yang · 8 MB · com transcrição
+- [ ] `20180913-92476a5f` 2018-09-13 · How I'm using LEGO to teach Arabic | Ghada Wali · 5 MB · com transcrição
+- [ ] `20180912-36f5cc6a` 2018-09-12 · How can we do the most good for the world? | Will MacAskill · 7 MB · com transcrição
+- [ ] `20180911-a8d2ce33` 2018-09-11 · Did the global response to 9/11 make us safer? | Benedetta Berti · 5 MB · com transcrição
+- [ ] `20180910-7c7ab344` 2018-09-10 · A new way to fund health care for the most vulnerable | Andrew Bastawrous · 7 MB · com transcrição
+- [ ] `20180910-5277bb27` 2018-09-10 · How AI could compose a personalized soundtrack to your life | Pierre Barreau · 5 MB · com transcrição
+- [ ] `20180907-756215be` 2018-09-07 · A love letter to realism in a time of grief | Mark Pollock and Simone George · 12 MB · com transcrição
+- [ ] `20180906-e4be10e5` 2018-09-06 · Let's launch a satellite to track a threatening greenhouse gas | Fred Krupp · 5 MB · com transcrição
+- [ ] `20180906-7b178685` 2018-09-06 · 3 ways businesses can fight sex trafficking | Nikki Clifton · 8 MB · com transcrição
+- [ ] `20180905-041fee03` 2018-09-05 · What commercialization is doing to cannabis | Ben Cort · 10 MB · com transcrição
+- [ ] `20180904-177fd3dc` 2018-09-04 · How data is helping us unravel the mysteries of the brain | Steve McCarroll · 11 MB · com transcrição
+- [ ] `20180903-e9f92eb9` 2018-09-03 · The new American Dream | Courtney E. Martin · 9 MB · com transcrição
+- [ ] `20180831-28ad320e` 2018-08-31 · Let's get honest about our money problems | Tammy Lally · 8 MB · com transcrição
+- [ ] `20180830-377b4b0c` 2018-08-30 · A new way to think about the transition to motherhood | Alexandra Sacks · 4 MB · com transcrição
+- [ ] `20180830-601a4908` 2018-08-30 · How I went from child refugee to international model | Halima Aden · 5 MB · com transcrição
+- [ ] `20180829-eeb5f619` 2018-08-29 · How China is (and isn't) fighting pollution and climate change | Angel Hsu · 7 MB · com transcrição
+- [ ] `20180828-c19c0c3e` 2018-08-28 · A rare galaxy that's challenging our understanding of the universe | Burçin Mutlu-Pakdil · 3 MB · com transcrição
+- [ ] `20180827-d4e5f2ed` 2018-08-27 · How art can shape America's conversation about freedom | Dread Scott · 3 MB · com transcrição
+- [ ] `20180824-d7abdb3a` 2018-08-24 · Don't fear superintelligent AI | Grady Booch · 6 MB · com transcrição
+- [ ] `20180823-c401b46a` 2018-08-23 · Don't fail fast -- fail mindfully | Leticia Gasca · 8 MB · com transcrição
+- [ ] `20180822-3686cb1e` 2018-08-22 · How to get serious about diversity and inclusion in the workplace | Janet Stovall · 7 MB · com transcrição
+- [ ] `20180821-dbebf543` 2018-08-21 · To transform child welfare, take race out of the equation | Jessica Pryce · 5 MB · com transcrição
+- [ ] `20180821-976195f7` 2018-08-21 · Why the "wrong side of the tracks" is usually the east side of cities | Stephen DeBerry · 4 MB · com transcrição
+- [ ] `20180820-ce3c630a` 2018-08-20 · How women in rural India turned courage into capital | Chetna Gala Sinha · 9 MB · com transcrição
+- [ ] `20180817-7a95df42` 2018-08-17 · How urban spaces can preserve history and build community | Walter Hood · 9 MB · com transcrição
+- [ ] `20180816-a37a7c68` 2018-08-16 · How cancer cells communicate -- and how we can slow them down | Hasini Jayatilaka · 6 MB · com transcrição
+- [ ] `20180816-24dde3e5` 2018-08-16 · What a scrapyard in Ghana can teach us about innovation | DK Osseo-Asare · 9 MB · com transcrição
+- [ ] `20180815-e653d6f7` 2018-08-15 · Why I fight for the education of refugee girls (like me) | Mary Maker · 10 MB · com transcrição
+- [ ] `20180814-79eafb94` 2018-08-14 · The little risks you can take to increase your luck | Tina Seelig · 7 MB · com transcrição
+- [ ] `20180814-8a9af7fd` 2018-08-14 · How teachers can help kids find their political voices | Sydney Chaffee · 10 MB · com transcrição
+- [ ] `20180810-e180d48c` 2018-08-10 · Who belongs in a city? | OluTimehin Adegbeye · 7 MB · com transcrição
+- [ ] `20180809-4640ce46` 2018-08-09 · A doctor's case for medical marijuana | David Casarett · 9 MB · com transcrição
+- [ ] `20180808-6026f90d` 2018-08-08 · Want to be more creative? Go for a walk | Marily Oppezzo · 3 MB · com transcrição
+- [ ] `20180731-94261c27` 2018-07-31 · There's more to life than being happy | Emily Esfahani Smith · 8 MB · com transcrição
+- [ ] `20180730-27cc5c8a` 2018-07-30 · A black man goes undercover in the alt-right | Theo E.J. Wilson · 11 MB · com transcrição
+- [ ] `20180724-84a53874` 2018-07-24 · How to stop swiping and find your person on dating apps | Christina Wallace · 3 MB · com transcrição
+- [ ] `20180724-635cc7a2` 2018-07-24 · How AI is making it easier to diagnose disease | Pratik Shah · 3 MB · com transcrição
+- [ ] `20180723-d9bb85f2` 2018-07-23 · Why doctors are offering free tax prep in their waiting rooms | Lucy Marcil · 3 MB · com transcrição
+- [ ] `20180720-c6bd4258` 2018-07-20 · How to train employees to have difficult conversations | Tamekia MizLadi Smith · 5 MB · com transcrição
+- [ ] `20180719-e7037ded` 2018-07-19 · Where are all the aliens? | Stephen Webb · 8 MB · com transcrição
+- [ ] `20180718-412d9848` 2018-07-18 · What the Russian Revolution would have looked like on social media | Mikhail Zygar · 3 MB · com transcrição
+- [ ] `20180718-03a68230` 2018-07-18 · What your smart devices know (and share) about you | Kashmir Hill and Surya Mattu · 6 MB · com transcrição
+- [ ] `20180717-7ba111da` 2018-07-17 · The power of diversity within yourself | Rebeca Hwang · 6 MB · com transcrição
+- [ ] `20180716-3bc5b7de` 2018-07-16 · The mission to create a searchable database of Earth's surface | Will Marshall · 4 MB · com transcrição
+- [ ] `20180713-14c2d6d5` 2018-07-13 · How to have better political conversations | Robb Willer · 7 MB · com transcrição
+- [ ] `20180712-58579c9e` 2018-07-12 · An honest look at the personal finance crisis | Elizabeth White · 11 MB · com transcrição
+- [ ] `20180712-f23ee326` 2018-07-12 · A new way to monitor vital signs (that can see through walls) | Dina Katabi · 8 MB · com transcrição
+- [ ] `20180711-d10c42d0` 2018-07-11 · How to build synthetic DNA and send it across the internet | Dan Gibson · 9 MB · com transcrição
+- [ ] `20180710-a9ad183f` 2018-07-10 · How we study the microbes living in your gut | Dan Knights · 6 MB · com transcrição
+- [ ] `20180710-a0c1d1a2` 2018-07-10 · How farming could employ Africa's young workforce -- and help build peace | Kola Masha · 7 MB · com transcrição
+- [ ] `20180709-f89b5222` 2018-07-09 · The rapid growth of the Chinese internet -- and where it's headed | Gary Liu · 8 MB · com transcrição
+- [ ] `20180706-30cd54ad` 2018-07-06 · A crash course in organic chemistry | Jakob Magolan · 10 MB · com transcrição
+- [ ] `20180704-fb86f3b8` 2018-07-04 · Hamilton vs. Madison and the birth of American partisanship | Noah Feldman · 9 MB · com transcrição
+- [ ] `20180703-56ad7c61` 2018-07-03 · How we're saving one of Earth's last wild places | Steve Boyes · 5 MB · com transcrição
+- [ ] `20180703-77bc90e4` 2018-07-03 · Why teens confess to crimes they didn't commit | Lindsay Malloy · 9 MB · com transcrição
+- [ ] `20180702-e20fb6e8` 2018-07-02 · The tiny creature that secretly powers the planet | Penny Chisholm · 10 MB · com transcrição
+- [ ] `20180629-2b4b3f3b` 2018-06-29 · How autonomous flying taxis could change the way you travel | Rodin Lyasoff · 5 MB · com transcrição
+- [ ] `20180628-ff76fbf7` 2018-06-28 · The agony of opioid withdrawal -- and what doctors should tell patients about it | Travis Rieder · 9 MB · com transcrição
+- [ ] `20180627-aab31588` 2018-06-27 · Bridges should be beautiful | Ian Firth · 9 MB · com transcrição
+- [ ] `20180626-e10d297f` 2018-06-26 · The symbols of systemic racism -- and how to take away their power | Paul Rucker · 4 MB · com transcrição
+- [ ] `20180626-105b0bfc` 2018-06-26 · What if we eliminated one of the world's oldest diseases? | Caroline Harper · 6 MB · com transcrição
+- [ ] `20180625-6b95bde4` 2018-06-25 · How we can design timeless cities for our collective future | Vishaan Chakrabarti · 8 MB · com transcrição
+- [ ] `20180622-3255bef5` 2018-06-22 · Why you should love gross science | Anna Rothschild · 8 MB · com transcrição
+- [ ] `20180622-df461d7d` 2018-06-22 · The nightmare videos of childrens' YouTube -- and what's wrong with the internet today | James Bridle · 10 MB · com transcrição
+- [ ] `20180621-e26d5418` 2018-06-21 · How Netflix changed entertainment -- and where it's headed | Reed Hastings · 13 MB · com transcrição
+- [ ] `20180620-aa178450` 2018-06-20 · How we can bring mental health support to refugees | Essam Daod · 3 MB · com transcrição
+- [ ] `20180619-6dad80b8` 2018-06-19 · Technology that knows what you're feeling | Poppy Crum · 8 MB · com transcrição
+- [ ] `20180618-3afbe0f2` 2018-06-18 · The surprising science of alpha males | Frans de Waal · 10 MB · com transcrição
+- [ ] `20180614-ee4eb633` 2018-06-14 · How I'm bringing queer pride to my rural village | Katlego Kolanyane-Kesupile · 4 MB · com transcrição
+- [ ] `20180614-2d32449b` 2018-06-14 · The incredible potential of flexible, soft robots | Giada Gerboni · 6 MB · com transcrição
+- [ ] `20180613-210f53e3` 2018-06-13 · How to get empowered, not overpowered, by AI | Max Tegmark · 10 MB · com transcrição
+- [ ] `20180612-f2d13423` 2018-06-12 · What we'll learn about the brain in the next century | Sam Rodriques · 8 MB · com transcrição
+- [ ] `20180612-7d0ee43f` 2018-06-12 · The journey through loss and grief | Jason B. Rosenthal · 9 MB · com transcrição
+- [ ] `20180608-0c6e12d9` 2018-06-08 · The discoveries awaiting us in the ocean's twilight zone | Heidi M. Sosik · 6 MB · com transcrição
+- [ ] `20180607-b7c0c32f` 2018-06-07 · Inside the fight against Russia's fake news empire | Olga Yurkova · 3 MB · com transcrição
+- [ ] `20180606-c2d6a87e` 2018-06-06 · Let's turn the high seas into the world's largest nature reserve | Enric Sala · 8 MB · com transcrição
+- [ ] `20180605-375d988b` 2018-06-05 · What if we replaced politicians with randomly selected people? | Brett Hennig · 6 MB · com transcrição
+- [ ] `20180605-a70fc58a` 2018-06-05 · The critical role librarians play in the opioid crisis | Chera Kowalski · 7 MB · com transcrição
+- [ ] `20180604-60a1853d` 2018-06-04 · Why theater is essential to democracy | Oskar Eustis · 8 MB · com transcrição
+- [ ] `20180601-0e6f3228` 2018-06-01 · How we can turn the cold of outer space into a renewable resource | Aaswath Raman · 8 MB · com transcrição
+- [ ] `20180531-e004c972` 2018-05-31 · How vultures can help solve crimes | Lauren Pharr · 7 MB · com transcrição
+- [ ] `20180531-533a935b` 2018-05-31 · What gardening taught me about life | tobacco brown · 4 MB · com transcrição
+- [ ] `20180530-20280689` 2018-05-30 · How we'll become cyborgs and extend human potential | Hugh Herr · 9 MB · com transcrição
+- [ ] `20180529-05663725` 2018-05-29 · A teen scientist's invention to help wounds heal | Anushka Naiknaware · 4 MB · com transcrição
+- [ ] `20180529-701b1af9` 2018-05-29 · This simple test can help kids hear better | Susan Emmett · 3 MB · com transcrição
+- [ ] `20180528-fe79162f` 2018-05-28 · How to talk to veterans about the war | Wes Moore · 9 MB · com transcrição
+- [ ] `20180525-169312e5` 2018-05-25 · Comics belong in the classroom | Gene Yang · 6 MB · com transcrição
+- [ ] `20180524-be9533d6` 2018-05-24 · How to start a conversation about suicide | Jeremy Forbes · 7 MB · com transcrição
+- [ ] `20180524-b1332530` 2018-05-24 · How to turn a group of strangers into a team | Amy Edmondson · 8 MB · com transcrição
+- [ ] `20180523-dbde903b` 2018-05-23 · How I made friends with reality | Emily Levine · 9 MB · com transcrição
+- [ ] `20180522-7c134e46` 2018-05-22 · The shocking danger of mountaintop removal -- and why it must end | Michael Hendryx · 8 MB · com transcrição
+- [ ] `20180522-36ee24ab` 2018-05-22 · What it's like to be the child of immigrants | Michael Rain · 5 MB · com transcrição
+- [ ] `20180517-8695903d` 2018-05-17 · How Pakistani women are taking the internet back | Nighat Dad · 3 MB · com transcrição
+- [ ] `20180517-d57e2e42` 2018-05-17 · The age-old sharing economies of Africa -- and why we should scale them | Robert Neuwirth · 6 MB · com transcrição
+- [ ] `20180516-46900dd9` 2018-05-16 · Scientists must be free to learn, to speak and to challenge | Kirsty Duncan · 8 MB · com transcrição
+- [ ] `20180515-4c78f4c6` 2018-05-15 · The Problem with All-Stars · 20 MB · sem transcrição
+- [ ] `20180515-435c350d` 2018-05-15 · The doctors, nurses and aid workers rebuilding Syria | Rola Hallam · 4 MB · com transcrição
+- [ ] `20180511-eb582b37` 2018-05-11 · The truth about unwanted arousal | Emily Nagoski · 9 MB · com transcrição
+- [ ] `20180510-73bd51a9` 2018-05-10 · What it's like to be a transgender dad | LB Hannahs · 8 MB · com transcrição
+- [ ] `20180509-1620845c` 2018-05-09 · Confessions of a depressed comic | Kevin Breel · 7 MB · com transcrição
+- [ ] `20180508-23ef9908` 2018-05-08 · A playful solution to the housing crisis | Sarah Murray · 7 MB · com transcrição
+- [ ] `20180508-4448e7d8` 2018-05-08 · How Baltimore called a ceasefire | Erricka Bridgeford · 7 MB · com transcrição
+- [ ] `20180507-9dafea78` 2018-05-07 · What it takes to be racially literate | Winona Guo and Priya Vulchi · 7 MB · com transcrição
+- [ ] `20180503-d3b8d918` 2018-05-03 · To design better tech, understand context | Tania Douglas · 5 MB · com transcrição
+- [ ] `20180502-009b5624` 2018-05-02 · It's time for the law to protect victims of gender violence | Laura L. Dunn · 4 MB · com transcrição
+- [ ] `20180501-1ff3ae1d` 2018-05-01 · How a male contraceptive pill could work | John Amory · 4 MB · com transcrição
+- [ ] `20180501-3b321475` 2018-05-01 · Why tech needs the humanities | Eric Berridge · 7 MB · com transcrição
+- [ ] `20180426-24335bec` 2018-04-26 · TBD | Glen Henry · 7 MB · com transcrição
+- [ ] `20180426-67057f14` 2018-04-26 · How work kept me going during my cancer treatment | Sarah Donnelly · 7 MB · com transcrição
+- [ ] `20180425-7dd493dd` 2018-04-25 · A woman's fury holds lifetimes of wisdom | Tracee Ellis-Ross · 6 MB · com transcrição
+- [ ] `20180424-306c2fe5` 2018-04-24 · Visions of Africa's future, from African filmmakers | Dayo Ogunyemi · 7 MB · com transcrição
+- [ ] `20180424-b41055b6` 2018-04-24 · War and what comes after | Clemantine Wamariya · 8 MB · com transcrição
+- [ ] `20180423-5cc6e4ea` 2018-04-23 · SpaceX's plan to fly you across the globe in 30 minutes | Gwynne Shotwell · 13 MB · com transcrição
+- [ ] `20180418-be0dcb08` 2018-04-18 · The "dead zone" of the Gulf of Mexico | Nancy Rabalais · 7 MB · com transcrição
+- [ ] `20180418-a55a99be` 2018-04-18 · The harm reduction model of drug addiction treatment | Mark Tyndall · 10 MB · com transcrição
+- [ ] `20180417-d168f72f` 2018-04-17 · A printable, flexible, organic solar cell | Hannah Bürckstümmer · 6 MB · com transcrição
+- [ ] `20180416-03a45c2a` 2018-04-16 · What's missing in the global debate over refugees | Yasin Kakande · 3 MB · com transcrição
+- [ ] `20180411-eb331b70` 2018-04-11 · How the arts help homeless youth heal and build | Malika Whitley · 4 MB · com transcrição
+- [ ] `20180410-25f54388` 2018-04-10 · How a team of chefs fed Puerto Rico after Hurricane Maria | Jose Andres · 13 MB · com transcrição
+- [ ] `20180409-8400c3cd` 2018-04-09 · The Standing Rock resistance and our fight for indigenous rights | Tara Houska · 7 MB · com transcrição
+- [ ] `20180406-24159014` 2018-04-06 · How I use the drum to tell my story | Kasiva Mutua · 8 MB · com transcrição
+- [ ] `20180405-3b6087af` 2018-04-05 · Should we create a solar shade to cool the earth? | Danny Hillis · 4 MB · com transcrição
+- [ ] `20180404-70798d2d` 2018-04-04 · To eliminate waste, we need to rediscover thrift | Andrew Dent · 6 MB · com transcrição
+- [ ] `20180403-afabe6a9` 2018-04-03 · My $500 house in Detroit -- and the neighbors who helped me rebuild it | Drew Philp · 8 MB · com transcrição
+- [ ] `20180403-0b74f868` 2018-04-03 · Math can help uncover cancer's secrets | Irina Kareva · 5 MB · com transcrição
+- [ ] `20180402-aeb849dc` 2018-04-02 · How we can teach computers to make sense of our emotions | Raphael Arar · 7 MB · com transcrição
+- [ ] `20180330-b2ff15ea` 2018-03-30 · Our fight for disability rights -- and why we're not done yet | Judith Heumann · 10 MB · com transcrição
+- [ ] `20180329-8657ead7` 2018-03-29 · Why I choose humanism over faith | Leo Igwe · 6 MB · com transcrição
+- [ ] `20180329-26eb7b5a` 2018-03-29 · The role of faith and belief in modern Africa | Ndidi Nwuneli · 8 MB · com transcrição
+- [ ] `20180328-d3f05e43` 2018-03-28 · Academic research is publicly funded -- why isn't it publicly available? | Erica Stone · 6 MB · com transcrição
+- [ ] `20180327-61c4d9e0` 2018-03-27 · How fungi recognize (and infect) plants | Mennat El Ghalid · 3 MB · com transcrição
+- [ ] `20180327-5825e948` 2018-03-27 · How quantum physics can make encryption stronger | Vikram Sharma · 7 MB · com transcrição
+- [ ] `20180326-e0ff30f4` 2018-03-26 · What if we paid doctors to keep people healthy? | Matthias Mullenbeck · 7 MB · com transcrição
+- [ ] `20180323-467b024f` 2018-03-23 · The human stories behind mass incarceration | Eve Abrams · 8 MB · com transcrição
+- [ ] `20180322-5d9cd8b1` 2018-03-22 · Dear billionaire, I give you a D-minus · 21 MB · sem transcrição
+- [ ] `20180322-b7ecb7c3` 2018-03-22 · Need a new idea? Start at the edge of what is known | Vittorio Loreto · 10 MB · com transcrição
+- [ ] `20180321-98083325` 2018-03-21 · For survivors of Ebola, the crisis isn't over | Soka Moses · 8 MB · com transcrição
+- [ ] `20180320-87e25939` 2018-03-20 · A new rite of passage for later in life | Bob Stein · 4 MB · com transcrição
+- [ ] `20180320-f1b5e781` 2018-03-20 · What if gentrification was about healing communities instead of displacing them? | Liz Ogbu · 9 MB · com transcrição
+- [ ] `20180319-af49773f` 2018-03-19 · How I use art to bridge misunderstanding | Adong Judith · 3 MB · com transcrição
+- [ ] `20180319-2dc3f8e8` 2018-03-19 · Can I have your brain? The quest for truth on concussions and CTE | Chris Nowinski · 7 MB · com transcrição
+- [ ] `20180316-934b786c` 2018-03-16 · What we can do about the culture of hate | Sally Kohn · 11 MB · com transcrição
+- [ ] `20180315-bb9312f8` 2018-03-15 · Why must artists be poor? | Hadi Eldebek · 4 MB · com transcrição
+- [ ] `20180314-01a5fabb` 2018-03-14 · 3 myths about the future of work (and why they're not true) | Daniel Susskind · 10 MB · com transcrição
+- [ ] `20180313-118b0ea7` 2018-03-13 · How to inspire every child to be a lifelong reader | Alvin Irby · 5 MB · com transcrição
+- [ ] `20180313-41379582` 2018-03-13 · What a world without prisons could look like | Deanna Van Buren · 9 MB · com transcrição
+- [ ] `20180312-75670262` 2018-03-12 · What would happen if you didn’t sleep? | Claudia Aguirre · 3 MB · com transcrição
+- [ ] `20180312-b16f611c` 2018-03-12 · Tales of passion | Isabel Allende · 11 MB · com transcrição
+- [ ] `20180309-99bb943c` 2018-03-09 · The best way to help is often just to listen | Sophie Andrews · 9 MB · com transcrição
+- [ ] `20180308-f775a04d` 2018-03-08 · To solve the world's biggest problems, invest in women and girls | Musimbi Kanyoro · 9 MB · com transcrição
+- [ ] `20180307-5d8dc62d` 2018-03-07 · The wonderful world of life in a drop of water | Simone Bianco and Tom Zimmerman · 7 MB · com transcrição
+- [ ] `20180306-9a8ac332` 2018-03-06 · How fashion helps us express who we are -- and what we stand for | Kaustav Dey · 8 MB · com transcrição
+- [ ] `20180305-7cc5ce8b` 2018-03-05 · What soccer can teach us about freedom | Marc Bamuthi Joseph · 3 MB · com transcrição
+- [ ] `20180305-b84f97a7` 2018-03-05 · What I learned when I conquered the world's toughest triathlon | Minda Dentler · 8 MB · com transcrição
+- [ ] `20180302-1fd9642f` 2018-03-02 · How to connect with depressed friends | Bill Bernat · 8 MB · com transcrição
+- [ ] `20180302-c43075b6` 2018-03-02 · How we became sisters | Felice Belle and Jennifer Murphy · 8 MB · com transcrição
+- [ ] `20180301-0237118a` 2018-03-01 · To learn is to be free | Shameem Akhtar · 8 MB · com transcrição
+- [ ] `20180301-9d9c7404` 2018-03-01 · How we look kilometers below the Antarctic ice sheet | Dustin Schroeder · 7 MB · com transcrição
+- [ ] `20180226-13c95b28` 2018-02-26 · The role of human emotions in science and research | Illona Stengel · 7 MB · com transcrição
+- [ ] `20180223-e9af5f08` 2018-02-23 · You don't have to be an expert to solve big problems | Tapiwa Chiwewe · 5 MB · com transcrição
+- [ ] `20180222-154993d8` 2018-02-22 · Refugees want empowerment, not handouts | Robert Hakiza · 4 MB · com transcrição
+- [ ] `20180222-eefbc3e3` 2018-02-22 · How to have a healthier, positive relationship to sex | Tiffany Kagure Mugo and Siphumeze Khundayi · 7 MB · com transcrição
+- [ ] `20180221-29c2d96f` 2018-02-21 · A life-saving invention that prevents human stampedes | Nilay Kulkarni · 5 MB · com transcrição
+- [ ] `20180220-52a9e53b` 2018-02-20 · How we can build AI to help humans, not hurt us | Margaret Mitchell · 6 MB · com transcrição
+- [ ] `20180219-1af1a582` 2018-02-19 · How (and why) Russia hacked the US election | Laura Galante · 6 MB · com transcrição
+- [ ] `20180216-62119275` 2018-02-16 · The secret to great opportunities? The person you haven't met yet | Tanya Menon · 9 MB · com transcrição
+- [ ] `20180215-9e0bbde0` 2018-02-15 · 3 creative ways to fix fashion's waste problem | Amit Kalra · 6 MB · com transcrição
+- [ ] `20180215-cb6db77d` 2018-02-15 · Fashion that celebrates African strength and spirit | Wale Oyejide · 3 MB · com transcrição
+- [ ] `20180213-9c2b9b02` 2018-02-13 · The virginity fraud | Nina Dølvik Brochmann and Ellen Støkken Dahl · 7 MB · com transcrição
+- [ ] `20180212-3065fb4d` 2018-02-12 · Capitalism isn't an ideology -- it's an operating system | Bhu Srinivasan · 4 MB · com transcrição
+- [ ] `20180208-e7ebfef9` 2018-02-08 · How protest is redefining democracy around the world | Zachariah Mampilly · 6 MB · com transcrição
+- [ ] `20180208-f8924de9` 2018-02-08 · This company pays kids to do their math homework | Mohamad Jebara · 8 MB · com transcrição
+- [ ] `20180207-3c7ed7e1` 2018-02-07 · How architecture can create dignity for all | John Cary · 8 MB · com transcrição
+- [ ] `20180206-403a4041` 2018-02-06 · How we can help hungry kids, one text at a time | Su Kahumbu · 5 MB · com transcrição
+- [ ] `20180206-6ce5327a` 2018-02-06 · This deep-sea mystery is changing our understanding of life | Karen Lloyd · 8 MB · com transcrição
+- [ ] `20180202-7879b25c` 2018-02-02 · How I use Minecraft to help kids with autism | Stuart Duncan · 7 MB · com transcrição
+- [ ] `20180202-27f026a8` 2018-02-02 · How I earned a law diploma while on death row | Peter Ouko · 5 MB · com transcrição
+- [ ] `20180201-eec5556b` 2018-02-01 · How we can use space technology to improve life on Earth | Danielle Wood · 7 MB · com transcrição
+- [ ] `20180201-ce41bed9` 2018-02-01 · Black life at the intersection of birth and death | Mwende "FreeQuency" Katwiwa · 5 MB · com transcrição
+- [ ] `20180131-c87c790b` 2018-01-31 · My failed mission to find God -- and what I found instead | Anjali Kumar · 10 MB · com transcrição
+- [ ] `20180130-c9d533a5` 2018-01-30 · Could the social lives of fish help us save coral reefs? | Mike Gil · 3 MB · com transcrição
+- [ ] `20180129-a08c59e7` 2018-01-29 · Why I study the most dangerous animal on earth -- mosquitoes | Fredros Okumu · 8 MB · com transcrição
+- [ ] `20180126-4c7902eb` 2018-01-26 · The thrilling potential for off-grid solar energy | Amar Inamdar · 9 MB · com transcrição
+- [ ] `20180125-5dfaf59a` 2018-01-25 · What's it like to be a robot? | Leila Takayama · 8 MB · com transcrição
+- [ ] `20180125-bf382537` 2018-01-25 · What if you could turn plastic trash into cash? | David Katz · 7 MB · com transcrição
+- [ ] `20180123-0df87add` 2018-01-23 · The dangerous evolution of HIV | Edsel Salvana · 3 MB · com transcrição
+- [ ] `20180123-206757bb` 2018-01-23 · The business benefits of doing good | Wendy Woods · 9 MB · com transcrição
+- [ ] `20180122-99141ece` 2018-01-22 · An economic case for protecting the planet | Naoko Ishii · 9 MB · com transcrição
+- [ ] `20180119-551bcdc6` 2018-01-19 · What comes after tragedy? Forgiveness | Azim Khamisa and Ples Felix · 8 MB · com transcrição
+- [ ] `20180118-2029f126` 2018-01-18 · American bipartisan politics can be saved -- here's how | Bob Inglis · 7 MB · com transcrição
+- [ ] `20180117-0c6faa29` 2018-01-17 · The hidden role informal caregivers play in health care | Scott Williams · 6 MB · com transcrição
+- [ ] `20180116-628dbde6` 2018-01-16 · Talk about your death while you're still healthy | Michelle Knox · 8 MB · com transcrição
+- [ ] `20180116-47341209` 2018-01-16 · The search for "aha!" moments | Matt Goldman · 9 MB · com transcrição
+- [ ] `20180115-6d8c2393` 2018-01-15 · We need to talk about an injustice | Bryan Stevenson · 14 MB · com transcrição
+- [ ] `20180112-f3e384ef` 2018-01-12 · How to put the power of law in people's hands | Vivek Maru · 12 MB · com transcrição
+- [ ] `20180111-6c8b26f8` 2018-01-11 · How record collectors find lost music and preserve our cultural heritage | Alexis Charpentier · 9 MB · com transcrição
+- [ ] `20180110-8a62ea70` 2018-01-10 · How we can stop Africa's scientific brain drain | Kevin Njabo · 5 MB · com transcrição
+- [ ] `20180109-d9fb447a` 2018-01-09 · Medical tech designed to meet Africa's needs | Soyapi Mumba · 4 MB · com transcrição
+- [ ] `20180109-59fa1b3c` 2018-01-09 · How adaptive clothing empowers people with disabilities | Mindy Scheier · 8 MB · com transcrição
+- [ ] `20180108-a560608e` 2018-01-08 · Inside Africa's thriving art scene | Touria El Glaoui · 5 MB · com transcrição
+- [ ] `20180105-6f968926` 2018-01-05 · Mammoths resurrected, geoengineering and other thoughts from a futurist | Stewart Brand and Chris Anderson · 18 MB · com transcrição
+- [ ] `20180104-ae2369cc` 2018-01-04 · What we don't teach kids about sex | Sue Jaye Johnson · 4 MB · com transcrição
+- [ ] `20180104-92a30277` 2018-01-04 · Our treatment of HIV has advanced. Why hasn't the stigma changed? | Arik Hartmann · 10 MB · com transcrição
+- [ ] `20180103-f1c28c8e` 2018-01-03 · 3 thoughtful ways to conserve water | Lana Mazahreh · 7 MB · com transcrição
+- [ ] `20180102-65ce20dc` 2018-01-02 · How adoption worked for me | Christopher Ategeka · 5 MB · com transcrição
+- [ ] `20171229-4012fa66` 2017-12-29 · The single biggest reason why startups succeed | Bill Gross · 4 MB · com transcrição
+- [ ] `20171228-7f02d2a8` 2017-12-28 · The untapped genius that could change science for the better | Jedidah Isler · 8 MB · com transcrição
+- [ ] `20171227-282fb5d8` 2017-12-27 · Strange answers to the psychopath test | Jon Ronson · 11 MB · com transcrição
+- [ ] `20171226-e8d83516` 2017-12-26 · How to make hard choices | Ruth Chang · 9 MB · com transcrição
+- [ ] `20171225-e5776d88` 2017-12-25 · What makes a good life? Lessons from the longest study on happiness | Robert Waldinger · 8 MB · com transcrição
+- [ ] `20171222-6ab82715` 2017-12-22 · How frustration can make us more creative | Tim Harford · 9 MB · com transcrição
+- [ ] `20171221-32764934` 2017-12-21 · "Good" and "bad" are incomplete stories we tell ourselves | Heather Lanier · 8 MB · com transcrição
+- [ ] `20171221-d7c458b9` 2017-12-21 · The next generation of African architects and designers | Christian Benimana · 8 MB · com transcrição
+- [ ] `20171220-3a9ba42e` 2017-12-20 · A mother and son united by love and art | Deborah Willis and Hank Willis Thomas · 6 MB · com transcrição
+- [ ] `20171219-59ad2de3` 2017-12-19 · The power of citizen video to create undeniable truths | Yvette Alberdingk Thijm · 8 MB · com transcrição
+- [ ] `20171219-7578ae52` 2017-12-19 · A vehicle built in Africa, for Africa | Joel Jackson · 5 MB · com transcrição
+- [ ] `20171214-c61f7a9f` 2017-12-14 · How China is changing the future of shopping | Angela Wang · 8 MB · com transcrição
+- [ ] `20171214-2189258b` 2017-12-14 · A new weapon in the fight against superbugs | David Brenner · 6 MB · com transcrição
+- [ ] `20171213-4a5ace8a` 2017-12-13 · Success stories from Kenya's first makerspace | Kamau Gachigi · 8 MB · com transcrição
+- [ ] `20171212-4254ae92` 2017-12-12 · Lessons from a solar storm chaser | Miho Janvier · 3 MB · com transcrição
+- [ ] `20171212-5fa0110c` 2017-12-12 · Free yourself from your filter bubbles | Joan Blades and John Gable · 6 MB · com transcrição
+- [ ] `20171211-0f997e0d` 2017-12-11 · Adventures of an interplanetary architect | Xavier de Kestelier · 8 MB · com transcrição
+- [ ] `20171208-cf57b7f4` 2017-12-08 · How augmented reality could change the future of surgery | Nadine Hachach-Haram · 7 MB · com transcrição
+- [ ] `20171207-04917ed8` 2017-12-07 · How urban agriculture is transforming Detroit | Devita Davison · 7 MB · com transcrição
+- [ ] `20171207-9438b5d1` 2017-12-07 · What makes something go viral? | Dao Nguyen · 6 MB · com transcrição
+- [ ] `20171206-7571d028` 2017-12-06 · How can groups make good decisions? | Mariano Sigman and Dan Ariely · 5 MB · com transcrição
+- [ ] `20171206-19fad93e` 2017-12-06 · How fake handbags fund terrorism and organized crime | Alistair Gray · 7 MB · com transcrição
+- [ ] `20171205-7bb31e79` 2017-12-05 · The brain benefits of deep sleep -- and how to get more of it | Dan Gartenberg · 4 MB · com transcrição
+- [ ] `20171130-1e5a8cb8` 2017-11-30 · A Republican mayor's plan to replace partisanship with policy | GT Bynum · 8 MB · com transcrição
+- [ ] `20171130-900a45ff` 2017-11-30 · The new generation of computers is programming itself | Sebastian Thrun and Chris Anderson · 15 MB · com transcrição
+- [ ] `20171129-7dc38047` 2017-11-29 · Fashion has a pollution problem -- can biology fix it? | Natsai Audrey Chieza · 8 MB · com transcrição
+- [ ] `20171128-03a999e1` 2017-11-28 · The future of good food in China | Matilda Ho · 3 MB · com transcrição
+- [ ] `20171128-4b0af3b8` 2017-11-28 · How we're using drones to deliver blood and save lives | Keller Rinaudo · 9 MB · com transcrição
+- [ ] `20171127-f6602faf` 2017-11-27 · The science of cells that never get old | Elizabeth Blackburn · 11 MB · com transcrição
+- [ ] `20171124-92de8324` 2017-11-24 · How to speak so that people want to listen | Julian Treasure · 6 MB · com transcrição
+- [ ] `20171122-5071a412` 2017-11-22 · An interview with the Queen of Creole Cuisine | Leah Chase · 14 MB · com transcrição
+- [ ] `20171121-851095b2` 2017-11-21 · Activism needs introverts | Sarah Corbett · 8 MB · com transcrição
+- [ ] `20171121-abfd5cee` 2017-11-21 · How Amazon, Apple, Facebook and Google manipulate our emotions | Scott Galloway · 12 MB · com transcrição
+- [ ] `20171120-5e2cac1d` 2017-11-20 · The hidden opportunities of the informal economy | Niti Bhan · 5 MB · com transcrição
+- [ ] `20171117-c050260d` 2017-11-17 · Why do I make art? To build time capsules for my heritage | Kayla Briët · 4 MB · com transcrição
+- [ ] `20171116-fc36560f` 2017-11-16 · How my dad's dementia changed my idea of death (and life) | Beth Malone · 4 MB · com transcrição
+- [ ] `20171115-b30fcd0b` 2017-11-15 · How the military fights climate change | David Titley · 5 MB · com transcrição
+- [ ] `20171114-1f387f31` 2017-11-14 · The Housing First approach to homelessness | Lloyd Pendleton · 8 MB · com transcrição
+- [ ] `20171114-e6ca9d99` 2017-11-14 · How to talk (and listen) to transgender people | Jackson Bird · 4 MB · com transcrição
+- [ ] `20171113-f2e3de8c` 2017-11-13 · What I learned serving time for a crime I didn't commit | Teresa Njoroge · 7 MB · com transcrição
+- [ ] `20171110-84d75484` 2017-11-10 · How judges can show respect | Victoria Pratt · 10 MB · com transcrição
+- [ ] `20171109-e675bbb0` 2017-11-09 · The biggest risks facing cities -- and some solutions | Robert Muggah · 10 MB · com transcrição
+- [ ] `20171109-06926125` 2017-11-09 · We should aim for perfection -- and stop fearing failure | Jon Bowers · 7 MB · com transcrição
+- [ ] `20171107-58969413` 2017-11-07 · Why wildfires have gotten worse -- and how we can stop them | Paul Hessburg · 9 MB · com transcrição
+- [ ] `20171107-420ae3be` 2017-11-07 · I survived a terrorist attack. Here's what I learned | Gill Hicks · 6 MB · com transcrição
+- [ ] `20171106-e1dd3789` 2017-11-06 · For the love of birds | Washington Wachira · 8 MB · com transcrição
+- [ ] `20171106-035f824c` 2017-11-06 · How we can end sexual harassment at work | Gretchen Carlson · 9 MB · com transcrição
+- [ ] `20171103-62f7f24c` 2017-11-03 · The global learning crisis -- and what to do about it | Amel Karboul · 9 MB · com transcrição
+- [ ] `20171101-f5629b95` 2017-11-01 · Sci-fi stories that imagine a future Africa | Nnedi Okorafor · 6 MB · com transcrição
+- [ ] `20171031-5cffe73d` 2017-10-31 · How to win at evolution and survive a mass extinction | Lauren Sallan · 4 MB · com transcrição
+- [ ] `20171031-7804e9a4` 2017-10-31 · Can we stop climate change by removing CO2 from the air? | Tim Kruger · 5 MB · com transcrição
+- [ ] `20171030-3cdb22d6` 2017-10-30 · The future of storytelling | Shonda Rhimes and Cyndi Stivers · 13 MB · com transcrição
+- [ ] `20171027-ef946e2a` 2017-10-27 · We're building a dystopia just to make people click on ads | Zeynep Tufekci · 14 MB · com transcrição
+- [ ] `20171026-6c97c0aa` 2017-10-26 · The awful logic of land mines -- and an app that helps people avoid them | Carlos Bautista · 4 MB · com transcrição
+- [ ] `20171026-b1d0b6d2` 2017-10-26 · How we'll earn money in a future without jobs | Martin Ford · 9 MB · com transcrição
+- [ ] `20171025-55d75079` 2017-10-25 · Want a more innovative company? Hire more women | Rocío Lorenzo · 7 MB · com transcrição
+- [ ] `20171024-2d0c48d2` 2017-10-24 · Why I risked my life to expose a government massacre | Anjan Sundaram · 5 MB · com transcrição
+- [ ] `20171024-446c32c2` 2017-10-24 · The world doesn't need more nuclear weapons | Erika Gregory · 9 MB · com transcrição
+- [ ] `20171024-3fd30ab5` 2017-10-24 · Want kids to learn well? Feed them well | Sam Kass · 7 MB · com transcrição
+- [ ] `20171024-a79e3d5a` 2017-10-24 · The lies we tell pregnant women | Sofia Jawed-Wessel · 8 MB · com transcrição
+- [ ] `20171024-bc095cbb` 2017-10-24 · A better way to talk about love | Mandy Len Catron · 9 MB · com transcrição
+- [ ] `20171024-b1526611` 2017-10-24 · If a story moves you, act on it | Sisonke Msimang · 8 MB · com transcrição
+- [ ] `20171024-7af959d8` 2017-10-24 · Art made of the air we breathe | Emily Parsons-Lord · 7 MB · com transcrição
+- [ ] `20171024-de295ec6` 2017-10-24 · Buildings that blend nature and city | Jeanne Gang · 7 MB · com transcrição
+- [ ] `20171024-27a016e5` 2017-10-24 · Where is cybercrime really coming from? | Caleb Barlow · 9 MB · com transcrição
+- [ ] `20171024-54242e9b` 2017-10-24 · What we don't know about Europe's Muslim kids | Deeyah Khan · 12 MB · com transcrição
+- [ ] `20171024-f3b8e1fa` 2017-10-24 · Help discover ancient ruins -- before it's too late | Sarah Parcak · 13 MB · com transcrição
+- [ ] `20171024-3cc3a53b` 2017-10-24 · My son was a Columbine shooter. This is my story | Sue Klebold · 9 MB · com transcrição
+- [ ] `20171024-697788a4` 2017-10-24 · Our story of rape and reconciliation | Thordis Elva and Tom Stranger · 12 MB · com transcrição
+- [ ] `20171024-70db04e5` 2017-10-24 · 4 ways to make a city more walkable | Jeff Speck · 11 MB · com transcrição
+- [ ] `20171024-ce6962dd` 2017-10-24 · What it's like to be a parent in a war zone | Aala El-Khani · 9 MB · com transcrição
+- [ ] `20171024-ed7f32b1` 2017-10-24 · How racism harms pregnant women -- and what can help | Miriam Zoila Pérez · 8 MB · com transcrição
+- [ ] `20171024-bd304f95` 2017-10-24 · How to practice safe sexting | Amy Adele Hasinoff · 9 MB · com transcrição
+- [ ] `20171024-1d0db90b` 2017-10-24 · 3 ways to fix a broken news industry | Lara Setrakian · 5 MB · com transcrição
+- [ ] `20171024-7d33331d` 2017-10-24 · How jails extort the poor | Salil Dudani · 8 MB · com transcrição
+- [ ] `20171024-74798033` 2017-10-24 · The racial politics of time | Brittney Cooper · 8 MB · com transcrição
+- [ ] `20171024-77a550a5` 2017-10-24 · A few ways to fix a government | Charity Wayua · 7 MB · com transcrição
+- [ ] `20171024-29cf3cd7` 2017-10-24 · The data behind Hollywood's sexism | Stacy Smith · 10 MB · com transcrição
+- [ ] `20171024-8bc13222` 2017-10-24 · This app makes it fun to pick up litter | Jeff Kirschner · 4 MB · com transcrição
+- [ ] `20171024-4ca8ec4b` 2017-10-24 · What I learned from 2,000 obituaries | Lux Narayan · 4 MB · com transcrição
+- [ ] `20171024-3eda035f` 2017-10-24 · Stories from a home for terminally ill children | Kathy Hull · 9 MB · com transcrição
+- [ ] `20171024-4348dad6` 2017-10-24 · To raise brave girls, encourage adventure | Caroline Paul · 8 MB · com transcrição
+- [ ] `20171024-76faac55` 2017-10-24 · Why women should tell the stories of humanity | Jude Kelly · 8 MB · com transcrição
+- [ ] `20171024-8dff6b43` 2017-10-24 · Beautiful new words to describe obscure emotions | John Koenig · 5 MB · com transcrição
+- [ ] `20171024-d8341cdd` 2017-10-24 · A burial practice that nourishes the planet | Caitlin Doughty · 7 MB · com transcrição
+- [ ] `20171024-5f1d2d35` 2017-10-24 · What young women believe about their own sexual pleasure | Peggy Orenstein · 10 MB · com transcrição
+- [ ] `20171024-02a1991b` 2017-10-24 · Lifelike simulations that make real-life surgery safer | Peter Weinstock · 10 MB · com transcrição
+- [ ] `20171024-fbe32b13` 2017-10-24 · Asking for help is a strength, not a weakness | Michele L. Sullivan · 7 MB · com transcrição
+- [ ] `20171024-58d8d11f` 2017-10-24 · Why civilians suffer more once a war is over | Margaret Bourdeaux · 9 MB · com transcrição
+- [ ] `20171024-f578d531` 2017-10-24 · Who would the rest of the world vote for in your country's election? | Simon Anholt · 9 MB · com transcrição
+- [ ] `20171024-a8f989c3` 2017-10-24 · A young inventor's plan to recycle Styrofoam | Ashton Cofer · 4 MB · com transcrição
+- [ ] `20171024-1eceab44` 2017-10-24 · Addiction is a disease. We should treat it like one | Michael Botticelli · 7 MB · com transcrição
+- [ ] `20171024-1e6a641d` 2017-10-24 · Know your worth, and then ask for it | Casey Brown · 5 MB · com transcrição
+- [ ] `20171024-2282164c` 2017-10-24 · How to take a picture of a black hole | Katie Bouman · 8 MB · com transcrição
+- [ ] `20171024-47aac23e` 2017-10-24 · How racism makes us sick | David R. Williams · 11 MB · com transcrição
+- [ ] `20171024-1c097b8f` 2017-10-24 · 3 ways to plan for the (very) long term | Ari Wallach · 8 MB · com transcrição
+- [ ] `20171024-6d7c4aeb` 2017-10-24 · How do you build a sacred space? | Siamak Hariri · 8 MB · com transcrição
+- [ ] `20171024-ae85e416` 2017-10-24 · How radio telescopes show us unseen galaxies | Natasha Hurley-Walker · 9 MB · com transcrição
+- [ ] `20171024-3df84d90` 2017-10-24 · A video game to cope with grief | Amy Green · 7 MB · com transcrição
+- [ ] `20171024-650941fd` 2017-10-24 · How I learned to read -- and trade stocks -- in prison | Curtis "Wall Street" Carroll · 7 MB · com transcrição
+- [ ] `20171024-39dc0afc` 2017-10-24 · How fake news does real harm | Stephanie Busari · 4 MB · com transcrição
+- [ ] `20171024-f3014996` 2017-10-24 · On tennis, love and motherhood | Serena Williams and Gayle King · 11 MB · com transcrição
+- [ ] `20171024-ee2d8a89` 2017-10-24 · Behind the lies of Holocaust denial | Deborah Lipstadt · 9 MB · com transcrição
+- [ ] `20171024-7dd3c3b9` 2017-10-24 · There's no shame in taking care of your mental health | Sangu Delle · 6 MB · com transcrição
+- [ ] `20171024-c041175e` 2017-10-24 · A summer school kids actually want to attend | Karim Abouelnaga · 4 MB · com transcrição
+- [ ] `20171024-b9059947` 2017-10-24 · A tribute to nurses | Carolyn Jones · 7 MB · com transcrição
+- [ ] `20171024-60b3213d` 2017-10-24 · A climate solution where all sides can win | Ted Halstead · 8 MB · com transcrição
+- [ ] `20171024-da692b87` 2017-10-24 · Walking as a revolutionary act of self-care | T. Morgan Dixon and Vanessa Garrison · 10 MB · com transcrição
+- [ ] `20171024-48fd1f10` 2017-10-24 · Poverty isn't a lack of character; it's a lack of cash | Rutger Bregman · 9 MB · com transcrição
+- [ ] `20171024-b9b3f089` 2017-10-24 · Why I speak up about living with epilepsy | Sitawa Wafula · 5 MB · com transcrição
+- [ ] `20171024-d8c5a425` 2017-10-24 · Don't fear intelligent machines. Work with them | Garry Kasparov · 9 MB · com transcrição
+- [ ] `20171024-fb3d3ec2` 2017-10-24 · Am I not human? A call for criminal justice reform | Marlon Peterson · 5 MB · com transcrição
+- [ ] `20171024-03d0d325` 2017-10-24 · What it's like to be a woman in Hollywood | Naomi McDougall-Jones · 10 MB · com transcrição
+- [ ] `20171024-39731fd6` 2017-10-24 · I don't want children -- stop telling me I'll change my mind | Christen Reighter · 9 MB · com transcrição
+- [ ] `20171023-c56646b3` 2017-10-23 · A pro wrestler's guide to confidence | Mike Kinney · 8 MB · com transcrição
+- [ ] `20171020-25433a92` 2017-10-20 · The powerful stories that shaped Africa | Gus Casely-Hayford · 12 MB · com transcrição
+- [ ] `20171019-4ad8ba74` 2017-10-19 · A precise, three-word address for every place on earth | Chris Sheldrick · 3 MB · com transcrição
+- [ ] `20171019-d7427c62` 2017-10-19 · Portraits that transform people into whatever they want to be | Uldus Bakhtiozina · 4 MB · com transcrição
+- [ ] `20171018-7f359416` 2017-10-18 · The new age of corporate monopolies | Margrethe Vestager · 12 MB · com transcrição
+- [ ] `20171017-28bea9e4` 2017-10-17 · We can hack our immune cells to fight cancer | Elizabeth Wayne · 3 MB · com transcrição
+- [ ] `20171017-598160f3` 2017-10-17 · What's hidden under the Greenland ice sheet? | Kristin Poinar · 5 MB · com transcrição
+- [ ] `20171016-1d92707e` 2017-10-16 · How I became an entrepreneur at 66 | Paul Tasner · 4 MB · com transcrição
+- [ ] `20171012-110aac3c` 2017-10-12 · 3 fears about screen time for kids -- and why they're not true | Sara DeWitt · 7 MB · com transcrição
+- [ ] `20171011-aef140f7` 2017-10-11 · Why jobs of the future won't feel like work | David Lee · 6 MB · com transcrição
+- [ ] `20171010-6b419057` 2017-10-10 · The forgotten art of the zoetrope | Eric Dyer · 5 MB · com transcrição
+- [ ] `20171010-4599c7b0` 2017-10-10 · Electrical experiments with plants that count and communicate | Greg Gage · 6 MB · com transcrição
+- [ ] `20171009-96472b29` 2017-10-09 · How Africa can use its traditional knowledge to make progress | Chika Ezeanya-Esiobu · 9 MB · com transcrição
+- [ ] `20171006-bc7ecfea` 2017-10-06 · How to seek truth in the era of fake news | Christiane Amanpour · 11 MB · com transcrição
+- [ ] `20171005-c23f8077` 2017-10-05 · A global food crisis may be only a decade away | Sara Menker · 11 MB · com transcrição
+- [ ] `20171005-6b5e786b` 2017-10-05 · Don't suffer from your depression in silence | Nikki Webber Allen · 4 MB · com transcrição
+- [ ] `20171004-41844cb3` 2017-10-04 · Mind-blowing, magnified portraits of insects | Levon Biss · 5 MB · com transcrição
+- [ ] `20171003-cf6bb5fe` 2017-10-03 · The magic of Khmer classical dance | Prumsodun Ok · 6 MB · com transcrição
+- [ ] `20171002-f5a7569a` 2017-10-02 · Lessons from the longest study on human development | Helen Pearson · 8 MB · com transcrição
+- [ ] `20170929-0cfb6e57` 2017-09-29 · What I learned as a prisoner in North Korea | Euna Lee · 7 MB · com transcrição
+- [ ] `20170928-e396f9c9` 2017-09-28 · What teen pregnancy looks like in Latin America | Christian Rodriguez · 3 MB · com transcrição
+- [ ] `20170928-2659c381` 2017-09-28 · The warmth and wisdom of mud buildings | Anna Heringer · 8 MB · com transcrição
+- [ ] `20170927-d19dfed3` 2017-09-27 · Future tech will give you the benefits of city life anywhere | Julio Gil · 7 MB · com transcrição
+- [ ] `20170926-f1a6c3dc` 2017-09-26 · Why people of different faiths are painting their houses of worship yellow | Nabila Alibhai · 7 MB · com transcrição
+- [ ] `20170926-de3da0a4` 2017-09-26 · The fascinating secret lives of giant clams | Mei Lin Neo · 3 MB · com transcrição
+- [ ] `20170925-8606f9a2` 2017-09-25 · The boost students need to overcome obstacles | Anindya Kundu · 4 MB · com transcrição
+- [ ] `20170922-a92354a7` 2017-09-22 · How a video game might help us build better cities | Karoliina Korppoo · 5 MB · com transcrição
+- [ ] `20170921-cfb2b9f8` 2017-09-21 · What intelligent machines can learn from a school of fish | Radhika Nagpal · 7 MB · com transcrição
+- [ ] `20170920-ee653a9d` 2017-09-20 · The most Martian place on Earth | Armando Azua-Bustos · 3 MB · com transcrição
+- [ ] `20170919-75d2cb14` 2017-09-19 · What we're missing in the debate about immigration | Duarte Geraldino · 5 MB · com transcrição
+- [ ] `20170919-c23a4807` 2017-09-19 · Why Africa must become a center of knowledge again | Olúfẹ́mi Táíwò · 8 MB · com transcrição
+- [ ] `20170918-ba659a7e` 2017-09-18 · How digital DNA could help you make better health choices | Jun Wang · 9 MB · com transcrição
+- [ ] `20170915-19f693ef` 2017-09-15 · Living sculptures that stand for history's truths | Sethembile Msezane · 8 MB · com transcrição
+- [ ] `20170914-945b9948` 2017-09-14 · Fun home experiments that teach you physics | Helen Czerski · 10 MB · com transcrição
+- [ ] `20170914-c23b9083` 2017-09-14 · The real reason manufacturing jobs are disappearing | Augie Picado · 7 MB · com transcrição
+- [ ] `20170913-4e2c968c` 2017-09-13 · A forgotten ancient grain that could help Africa prosper | Pierre Thiam · 9 MB · com transcrição
+- [ ] `20170912-3aabc47d` 2017-09-12 · What really motivates people to be honest in business | Alexander Wagner · 8 MB · com transcrição
+- [ ] `20170911-466415d7` 2017-09-11 · How our friendship survives our opposing politics | Caitlin Quattromani and Lauran Arledge · 9 MB · com transcrição
+- [ ] `20170907-41aa4418` 2017-09-07 · What it feels like to see Earth from space | Benjamin Grant · 7 MB · com transcrição
+- [ ] `20170906-22874916` 2017-09-06 · How to build a company where the best ideas win | Ray Dalio · 10 MB · com transcrição
+- [ ] `20170905-2d3659a2` 2017-09-05 · How young people join violent extremist groups -- and how to stop them | Erin Marie Saltman · 7 MB · com transcrição
+- [ ] `20170905-6ec2eb76` 2017-09-05 · A smog vacuum cleaner and other magical city designs | Daan Roosegaarde · 7 MB · com transcrição
+- [ ] `20170904-b906c0e8` 2017-09-04 · TED's secret to great public speaking | Chris Anderson · 5 MB · com transcrição
+- [ ] `20170901-c8563179` 2017-09-01 · Dare to refuse the origin myths that claim who you are | Chetan Bhatt · 12 MB · com transcrição
+- [ ] `20170831-9db2b3cc` 2017-08-31 · How your pictures can help reclaim lost history | Chance Coughenour · 7 MB · com transcrição
+- [ ] `20170831-d20ae94f` 2017-08-31 · How the US government spies on people who protest -- including you | Jennifer Granick · 9 MB · com transcrição
+- [ ] `20170830-0d44ee99` 2017-08-30 · Can a robot pass a university entrance exam? | Noriko Arai · 8 MB · com transcrição
+- [ ] `20170829-345888c2` 2017-08-29 · Why we need to end the era of orphanages | Tara Winkler · 8 MB · com transcrição
+- [ ] `20170828-d9a8c996` 2017-08-28 · When workers own companies, the economy is more resilient | Niki Okuk · 8 MB · com transcrição
+- [ ] `20170825-b5fa428c` 2017-08-25 · "The Sacred Art of the Ori" | Laolu Senbanjo · 5 MB · com transcrição
+- [ ] `20170824-a6f74fa2` 2017-08-24 · What the sugar coating on your cells is trying to tell you | Carolyn Bertozzi · 7 MB · com transcrição
+- [ ] `20170824-aa4d9c26` 2017-08-24 · What would happen if we upload our brains to computers | Robin Hanson · 7 MB · com transcrição
+- [ ] `20170823-33213a50` 2017-08-23 · A lyrical bridge between past, present and future | David Whyte · 12 MB · com transcrição
+- [ ] `20170822-14415a62` 2017-08-22 · What moral decisions should driverless cars make? | Iyad Rahwan · 8 MB · com transcrição
+- [ ] `20170822-7846ec54` 2017-08-22 · The era of blind faith in big data must end | Cathy O'Neil · 8 MB · com transcrição
+- [ ] `20170821-d97a7179` 2017-08-21 · How I found myself through music | Anika Paulson · 6 MB · com transcrição
+- [ ] `20170818-70cc8276` 2017-08-18 · The secret to living longer may be your social life | Susan Pinker · 10 MB · com transcrição
+- [ ] `20170817-094db446` 2017-08-17 · A practical way to help the homeless find work and safety | Richard J. Berry · 8 MB · com transcrição
+- [ ] `20170817-6f157717` 2017-08-17 · 7 principles for building better cities | Peter Calthorpe · 9 MB · com transcrição
+- [ ] `20170816-e5a46066` 2017-08-16 · How artists can (finally) get paid in the digital age | Jack Conte · 6 MB · com transcrição
+- [ ] `20170815-e6e21d78` 2017-08-15 · How I help free innocent people from prison | Ronald Sullivan · 7 MB · com transcrição
+- [ ] `20170814-847b4d56` 2017-08-14 · What I saw at the Ferguson protests | Damon Davis · 3 MB · com transcrição
+- [ ] `20170811-12060316` 2017-08-11 · Meet the microscopic life in your home -- and on your face | Anne Madden · 6 MB · com transcrição
+- [ ] `20170810-684ac306` 2017-08-10 · You owe it to yourself to experience a total solar eclipse | David Baron · 7 MB · com transcrição
+- [ ] `20170809-0d9befe5` 2017-08-09 · Let's end ageism | Ashton Applewhite · 7 MB · com transcrição
+- [ ] `20170808-5177b749` 2017-08-08 · How your brain decides what is beautiful | Anjan Chatterjee · 9 MB · com transcrição
+- [ ] `20170807-f743b941` 2017-08-07 · How AI can enhance our memory, work and social lives | Tom Gruber · 6 MB · com transcrição
+- [ ] `20170804-46536749` 2017-08-04 · How a computer learns to recognize objects instantly | Joseph Redmon · 5 MB · com transcrição
+- [ ] `20170803-e0b486e9` 2017-08-03 · The stories behind The New Yorker's iconic covers | Françoise Mouly · 5 MB · com transcrição
+- [ ] `20170802-1ee2bf87` 2017-08-02 · Nationalism vs. globalism: the new political divide | Yuval Noah Harari · 36 MB · com transcrição
+- [ ] `20170801-bfba5cbd` 2017-08-01 · Can art amend history? | Titus Kaphar · 7 MB · com transcrição
+- [ ] `20170731-0286d015` 2017-07-31 · Meet Spot, the robot dog that can run, hop and open doors | Marc Raibert · 9 MB · com transcrição
+- [ ] `20170728-a16f28be` 2017-07-28 · Why I still have hope for coral reefs | Kristen Marhaver · 4 MB · com transcrição
+- [ ] `20170727-e5066e01` 2017-07-27 · You smell with your body, not just your nose | Jennifer Pluznick · 4 MB · com transcrição
+- [ ] `20170726-b19bc774` 2017-07-26 · The manipulative tricks tech companies use to capture your attention | Tristan Harris · 10 MB · com transcrição
+- [ ] `20170725-ba50ca7d` 2017-07-25 · A simple new blood test that can catch cancer early | Jimmy Lin · 7 MB · com transcrição
+- [ ] `20170724-5fcf596d` 2017-07-24 · How cohousing can make us happier (and live longer) | Grace Kim · 6 MB · com transcrição
+- [ ] `20170721-25f429ae` 2017-07-21 · How I fail at being disabled | Susan Robinson · 5 MB · com transcrição
+- [ ] `20170719-c56313e7` 2017-07-19 · The human insights missing from big data | Tricia Wang · 10 MB · com transcrição
+- [ ] `20170718-ce9e0d3e` 2017-07-18 · How your brain hallucinates your conscious reality | Anil Seth · 10 MB · com transcrição
+- [ ] `20170717-11af93a9` 2017-07-17 · Can clouds buy us more time to solve climate change? | Kate Marvel · 8 MB · com transcrição
+- [ ] `20170714-594e2ff5` 2017-07-14 · Why our screens make us less happy | Adam Alter · 6 MB · com transcrição
+- [ ] `20170713-ea704c68` 2017-07-13 · What rivers can tell us about the earth's history | Liz Hajek · 7 MB · com transcrição
+- [ ] `20170711-94989b12` 2017-07-11 · How we can face the future without fear, together | Rabbi Lord Jonathan Sacks · 8 MB · com transcrição
+- [ ] `20170710-e69aeaf2` 2017-07-10 · Lifesaving scientific tools made of paper | Manu Prakash · 8 MB · com transcrição
+- [ ] `20170628-2366f0fa` 2017-06-28 · The gospel of doubt | Casey Gerald · 11 MB · com transcrição
+- [ ] `20170628-7fb7629b` 2017-06-28 · My year of living biblically | AJ Jacobs · 11 MB · com transcrição
+- [ ] `20170628-fbc2cf75` 2017-06-28 · Don't ask where I'm from, ask where I'm a local | Taiye Selasi · 10 MB · com transcrição
+- [ ] `20170628-7450ebfd` 2017-06-28 · Everyone around you has a story the world needs to hear | Dave Isay · 13 MB · com transcrição
+- [ ] `20170628-b4dc427d` 2017-06-28 · Never, ever give up | Diana Nyad · 9 MB · com transcrição
+- [ ] `20170628-80c4a8c1` 2017-06-28 · The unheard story of David and Goliath | Malcolm Gladwell · 10 MB · com transcrição
+- [ ] `20170628-5dc7ad01` 2017-06-28 · Why I love a country that once betrayed me | George Takei · 10 MB · com transcrição
+- [ ] `20170628-685c325a` 2017-06-28 · The danger of a single story | Chimamanda Ngozi Adichie · 11 MB · com transcrição
+- [ ] `20170627-5806e68a` 2017-06-27 · Why some of us don't have one true calling | Emilie Wapnick · 8 MB · com transcrição
+- [ ] `20170626-93fa1546` 2017-06-26 · The boiling river of the Amazon | Andrés Ruzo · 10 MB · com transcrição
+- [ ] `20170623-8f3094b9` 2017-06-23 · Don't feel sorry for refugees -- believe in them | Luma Mufleh · 9 MB · com transcrição
+- [ ] `20170622-eb62d274` 2017-06-22 · A celebration of natural hair | Cheyenne Cochrane · 9 MB · com transcrição
+- [ ] `20170621-989dd4d5` 2017-06-21 · Why design should include everyone | Sinéad Burke · 6 MB · com transcrição
+- [ ] `20170620-5038d359` 2017-06-20 · The refugee crisis is a test of our character | David Miliband · 11 MB · com transcrição
+- [ ] `20170619-6f1636ce` 2017-06-19 · Why we need to imagine different futures | Anab Jain · 9 MB · com transcrição
+- [ ] `20170616-c01f28c6` 2017-06-16 · Doesn't everyone deserve a chance at a good life? | Jim Yong Kim · 13 MB · com transcrição
+- [ ] `20170616-369f9bde` 2017-06-16 · "Awoo" | Sofi Tukker · 2 MB · com transcrição
+- [ ] `20170615-d7f23f3c` 2017-06-15 · Science didn't understand my kids' rare disease until I decided to study it | Sharon Terry · 9 MB · com transcrição
+- [ ] `20170614-f9813be6` 2017-06-14 · When I die, recompose me | Katrina Spade · 8 MB · com transcrição
+- [ ] `20170613-a33ffde5` 2017-06-13 · How I built a jet suit | Richard Browning · 4 MB · com transcrição
+- [ ] `20170608-8bd83861` 2017-06-08 · What happens in your brain when you pay attention? | Mehdi Ordikhani-Seyedlar · 4 MB · com transcrição
+- [ ] `20170606-763ef5b9` 2017-06-06 · Why glass towers are bad for city life -- and what we need instead | Justin Davidson · 8 MB · com transcrição
+- [ ] `20170605-6b64ecbf` 2017-06-05 · How to see past your own perspective and find truth | Michael Patrick Lynch · 9 MB · com transcrição
+- [ ] `20170602-81f8dddf` 2017-06-02 · How to design a library that makes kids want to read | Michael Bierut · 8 MB · com transcrição
+- [ ] `20170602-88b0219c` 2017-06-02 · Songs that bring history to life | Rhiannon Giddens · 9 MB · com transcrição
+- [ ] `20170601-96eb4291` 2017-06-01 · No one should die because they live too far from a doctor | Raj Panjabi · 12 MB · com transcrição
+- [ ] `20170529-663acb4f` 2017-05-29 · How pollution is changing the ocean's chemistry | Triona McGrath · 6 MB · com transcrição
+- [ ] `20170526-7cfa2f39` 2017-05-26 · How to find a wonderful idea | OK Go · 11 MB · com transcrição
+- [ ] `20170525-5286daf2` 2017-05-25 · A secret weapon against Zika and other mosquito-borne diseases | Nina Fedoroff · 9 MB · com transcrição
+- [ ] `20170524-bbe9d417` 2017-05-24 · This is what democracy looks like | Anthony D. Romero · 8 MB · com transcrição
+- [ ] `20170518-5f90f0fe` 2017-05-18 · Why school should start later for teens | Wendy Troxel · 7 MB · com transcrição
+- [ ] `20170516-91a3e55a` 2017-05-16 · What makes life worth living in the face of death | Lucy Kalanithi · 10 MB · com transcrição
+- [ ] `20170515-ed8ed290` 2017-05-15 · 3 principles for creating safer AI | Stuart Russell · 11 MB · com transcrição
+- [ ] `20170512-f1e1b36f` 2017-05-12 · Thoughts on humanity, fame and love | Shah Rukh Khan · 11 MB · com transcrição
+- [ ] `20170512-554c8b9f` 2017-05-12 · How human noise affects ocean habitats | Kate Stafford · 7 MB · com transcrição
+- [ ] `20170509-d512d0a2` 2017-05-09 · The biology of our best and worst selves | Robert Sapolsky · 9 MB · com transcrição
+- [ ] `20170430-d92aea00` 2017-04-30 · The future we're building -- and boring | Elon Musk · 25 MB · com transcrição
+- [ ] `20170425-fa445426` 2017-04-25 · Science in service to the public good | Siddhartha Roy · 9 MB · com transcrição
+- [ ] `20170413-c570c3cc` 2017-04-13 · A simple birth kit for mothers in the developing world | Zubaida Bai · 4 MB · com transcrição
+- [ ] `20170412-e470cba0` 2017-04-12 · An intergalactic guide to using a defibrillator | Todd Scott · 3 MB · com transcrição
+- [ ] `20170411-868f4b4a` 2017-04-11 · In praise of conflict | Jonathan Marks · 9 MB · com transcrição
+- [ ] `20170407-cce64510` 2017-04-07 · How we can find ourselves in data | Giorgia Lupi · 7 MB · com transcrição
+- [ ] `20170403-877cf54d` 2017-04-03 · Political common ground in a polarized United States | Gretchen Carlson, David Brooks · 29 MB · com transcrição
+- [ ] `20170331-58c5c99d` 2017-03-31 · A young poet tells the story of Darfur | Emtithal Mahmoud · 7 MB · com transcrição
+- [ ] `20170331-debbb649` 2017-03-31 · "Music for Wood and Strings" | Sō Percussion · 6 MB · com transcrição
+- [ ] `20170330-55a523ce` 2017-03-30 · How early life experience is written into DNA | Moshe Szyf · 10 MB · com transcrição
+- [ ] `20170328-99e73577` 2017-03-28 · What we don't know about mother's milk | Katie Hinde · 6 MB · com transcrição
+- [ ] `20170324-b07600e3` 2017-03-24 · 3 ways to spot a bad statistic | Mona Chalabi · 7 MB · com transcrição
+- [ ] `20170317-a436d09a` 2017-03-17 · Inside America's dead shopping malls | Dan Bell · 7 MB · com transcrição
+- [ ] `20170317-4fcfe048` 2017-03-17 · "Turceasca" | Silk Road Ensemble · 4 MB · com transcrição
+- [ ] `20170314-58746995` 2017-03-14 · Adventures of an asteroid hunter | Carrie Nugent · 4 MB · com transcrição
+- [ ] `20170309-b2873f76` 2017-03-09 · How I'm fighting bias in algorithms | Joy Buolamwini · 5 MB · com transcrição
+- [ ] `20170303-ef91b238` 2017-03-03 · A scientific approach to the paranormal | Carrie Poppy · 8 MB · com transcrição
+- [ ] `20170303-29a23e10` 2017-03-03 · "Rollercoaster" | Sara Ramirez · 3 MB · com transcrição
+- [ ] `20170227-110564d1` 2017-02-27 · Smelfies, and other experiments in synthetic biology | Ani Liu · 5 MB · com transcrição
+- [ ] `20170222-d0489f1e` 2017-02-22 · A robot that eats pollution | Jonathan Rossiter · 9 MB · com transcrição
+- [ ] `20170214-cf620d70` 2017-02-14 · An electrifying acoustic guitar performance | Rodrigo y Gabriela · 3 MB · com transcrição
+- [ ] `20170208-cb0b3f61` 2017-02-08 · New nanotech to detect cancer early | Joshua Smith · 8 MB · com transcrição
+- [ ] `20170206-03fee3ae` 2017-02-06 · The incredible inventions of intuitive AI | Maurice Conti · 9 MB · com transcrição
+- [ ] `20170203-ee086c30` 2017-02-03 · What time is it on Mars? | Nagin Cox · 8 MB · com transcrição
+- [ ] `20170201-62a09e29` 2017-02-01 · How to get better at the things you care about | Eduardo Briceño · 7 MB · com transcrição
+- [ ] `20170131-41c46855` 2017-01-31 · Why you should love statistics | Alan Smith · 8 MB · com transcrição
+- [ ] `20170127-94a588eb` 2017-01-27 · A young scientist's quest for clean water | Deepika Kurup · 5 MB · com transcrição
+- [ ] `20170123-1cd8d4c2` 2017-01-23 · The ethical dilemma of designer babies | Paul Knoepfler · 11 MB · com transcrição
+- [ ] `20170118-7682ad54` 2017-01-18 · How online abuse of women has spiraled out of control | Ashley Judd · 10 MB · com transcrição
+- [ ] `20170117-ca7f39f1` 2017-01-17 · What happens when you have a disease doctors can't diagnose | Jennifer Brea · 10 MB · com transcrição
+- [ ] `20170112-66b4edaf` 2017-01-12 · To solve old problems, study new species | Alejandro Sánchez Alvarado · 8 MB · com transcrição
+- [ ] `20170111-0d7f7fa3` 2017-01-11 · Meet the inventor of the electronic spreadsheet | Dan Bricklin · 7 MB · com transcrição
+- [ ] `20170110-2a2244b8` 2017-01-10 · The next step in nanotechnology | George Tulevski · 6 MB · com transcrição
+- [ ] `20170103-d7bf49bb` 2017-01-03 · Are you a giver or a taker? | Adam Grant · 8 MB · com transcrição

@@ -1,0 +1,1470 @@
+{
+ "note": "Regras fixas, sem IA. Os padrões rodam sobre o texto em minúsculas, com apóstrofos normalizados. {NOME} vem de lexicon.json. 'unless' descarta a frase inteira; 'unless_before' olha só o texto logo antes do trecho encontrado e precisa terminar em $. Precisão vem antes de cobertura: na dúvida, a regra não dispara e o LLM avalia. Perguntas exigem '?' sem vírgula nem ponto antes (evita orações subordinadas como 'When you work from home, ...').",
+ "linters": [
+  {
+   "id": "LN-WH-NO-AUX",
+   "rule_id": "R-PS-Q",
+   "type": "auxiliary",
+   "pattern": "^(?=[^,.!]*\\?\\s*$)\\s*(?:{WH})\\s+(?:{SUBJ})\\s+(?!(?:{AUX})\\b)(?:{VERB_BASE}|{VERB_3S})\\b",
+   "unless": [
+    "^\\s*how\\s+you\\s+doing\\b",
+    "^\\s*(?:what|where|how|who)\\s+(?:{SUBJ})\\s+\\w+(?:\\s+\\w+){0,4}\\s+(?:is|was)\\b"
+   ],
+   "tests": {
+    "hit": [
+     "Where you work?",
+     "What you mean?",
+     "Why she live there?"
+    ],
+    "miss": [
+     "Where do you work?",
+     "How you doing?",
+     "When you work from home, you save time.",
+     "When you wear shorts, what color goes with that?",
+     "Where are you?",
+     "What I want to ask is how polite should I be?"
+    ]
+   }
+  },
+  {
+   "id": "LN-WH-NO-AUX-PAST",
+   "rule_id": "R-PAST-Q",
+   "type": "auxiliary",
+   "pattern": "^(?=[^,.!]*\\?\\s*$)\\s*(?:{WH})\\s+(?:{SUBJ})\\s+(?:{VERB_PAST})\\b",
+   "tests": {
+    "hit": [
+     "Where you went last weekend?",
+     "Who you called yesterday?"
+    ],
+    "miss": [
+     "Where did you go last weekend?",
+     "When I was a baby, what could I do?"
+    ]
+   }
+  },
+  {
+   "id": "LN-HOW-MUCH-NO-AUX",
+   "rule_id": "R-PS-Q",
+   "type": "auxiliary",
+   "pattern": "^(?=[^,.!]*\\?\\s*$)\\s*how\\s+(?:much|many)\\s+(?!(?:of|{AUX}|{MODAL})\\b)\\w+\\s+(?:{SUBJ})\\s+(?!(?:{AUX})\\b)(?:{VERB_BASE}|{VERB_3S})\\b",
+   "tests": {
+    "hit": [
+     "How much time you need?"
+    ],
+    "miss": [
+     "How much time do you need?",
+     "How much do you leave for a tip?",
+     "How much will it cost?",
+     "How many of you live here?"
+    ]
+   }
+  },
+  {
+   "id": "LN-WH-BE-ORDER",
+   "rule_id": "R-WO-BE-Q",
+   "type": "word_order",
+   "pattern": "^(?=[^,.!]*\\?\\s*$)\\s*(?:{WH})\\s+(?:{SUBJ})\\s+(?:am|are|is|was|were)\\b",
+   "tests": {
+    "hit": [
+     "Why you are late?",
+     "What you are doing?"
+    ],
+    "miss": [
+     "Why are you late?",
+     "When you are ready, call me.",
+     "When you were young, what did you enjoy?"
+    ]
+   }
+  },
+  {
+   "id": "LN-WH-NEG-ORDER",
+   "rule_id": "R-WO-NEG-Q",
+   "type": "word_order",
+   "pattern": "^(?=[^,.!]*\\?\\s*$)\\s*(?:{WH})\\s+(?:{SUBJ})\\s+(?:didn't|don't|doesn't|can't|won't|isn't|aren't|wasn't|weren't|haven't|hasn't)\\b",
+   "tests": {
+    "hit": [
+     "Why you didn't call me?"
+    ],
+    "miss": [
+     "Why didn't you call me?",
+     "When you don't know, ask."
+    ]
+   }
+  },
+  {
+   "id": "LN-DO-MODAL",
+   "rule_id": "R-MODAL-Q",
+   "type": "auxiliary",
+   "pattern": "^\\s*(?:(?:{WH})\\s+)?(?:do|does|did)\\s+(?:{SUBJ_PERSON})\\s+(?:{MODAL})\\b",
+   "tests": {
+    "hit": [
+     "Do you can help me?"
+    ],
+    "miss": [
+     "Can you help me?",
+     "No matter what you do you must try.",
+     "If it did it would be something."
+    ]
+   }
+  },
+  {
+   "id": "LN-MODAL-TO",
+   "rule_id": "R-MODAL-BASE",
+   "type": "verb_form",
+   "pattern": "\\b(?:{MODAL})\\s+(?:not\\s+)?(?:(?:{SUBJ})\\s+)?to\\s+(?:{VERB_BASE})\\b",
+   "unless": [
+    "\\b(?:the|his|her|my|your|their|our|own|of|free)\\s+will\\s+to\\b",
+    "\\b(?:from|in|until|since)\\s+may\\s+to\\b"
+   ],
+   "unless_before": [
+    "\\b(?:all|everything|whatever|what|anything|best|as\\s+much\\s+as)\\s+(?:{SUBJ})\\s+$",
+    "\\bas\\s+(?:{SUBJ})\\s+$",
+    "\\b(?:his|her|my|their|our|your|its)\\s+$",
+    "\\b(?:everything|all|anything|whatever)\\s+(?:that\\s+)?(?:{SUBJ})(?:\\s+possibly)?\\s+$",
+    "\\b(?:strong|weak|free|own|good|iron|political|to|like)\\s+$"
+   ],
+   "tests": {
+    "hit": [
+     "I must to finish this today.",
+     "Can you to send me the link?",
+     "You should to rest more.",
+     "I will to call the client tomorrow."
+    ],
+    "miss": [
+     "I would like to go.",
+     "She has the will to live.",
+     "We did everything we could to save him.",
+     "I'll do whatever I can to help you.",
+     "I ran as fast as I could to catch the train.",
+     "He tried with all his might to push the door.",
+     "You need a strong will to study after work.",
+     "We did everything that we could to help him."
+    ]
+   }
+  },
+  {
+   "id": "LN-MODAL-3S",
+   "rule_id": "R-MODAL-BASE",
+   "type": "verb_form",
+   "pattern": "\\b(?:can|could|should|must|would)\\s+(?:not\\s+)?(?!needs\\b)(?:{VERB_3S})\\b",
+   "unless_before": [
+    "\\b(?:the|a|his|her|my|your|their|our|no|of|weak|strong|free|good|own)\\s+$"
+   ],
+   "tests": {
+    "hit": [
+     "He can speaks three languages."
+    ],
+    "miss": [
+     "He can speak three languages.",
+     "The can is empty.",
+     "Having no will is a handicap.",
+     "Might makes right.",
+     "I must needs do this."
+    ]
+   }
+  },
+  {
+   "id": "LN-DID-PAST",
+   "rule_id": "R-PAST-DID-BASE",
+   "type": "verb_form",
+   "pattern": "\\b(?:(?:didn't|did\\s+not)\\s+(?:{VERB_PAST})|did\\s+(?:{SUBJ_PERSON})\\s+(?:not\\s+)?(?:{VERB_PAST}))\\b",
+   "tests": {
+    "hit": [
+     "I didn't went to the meeting.",
+     "Did you saw my email?",
+     "I didn't understood the question."
+    ],
+    "miss": [
+     "I didn't go to the meeting.",
+     "Did you read it?",
+     "What you did brought shame on us.",
+     "The first thing we did was look around.",
+     "The time when he did it was not known."
+    ]
+   }
+  },
+  {
+   "id": "LN-OVERREG-PAST",
+   "rule_id": "R-PAST-IRREG",
+   "type": "verb_form",
+   "pattern": "\\b(?:losed|buyed|goed|eated|drinked|knowed|thinked|catched|teached|bringed|writed|speaked|taked|gived|comed|runned|sitted|standed|sended|spended|builded|telled|finded|feeled|keeped|meaned|sayed|maked|getted|choosed|breaked|forgetted|swimmed|drived|rided|stealed|throwed|drawed|weared|selled|falled|growed|winned|cutted|setted|hurted|letted|beginned|understanded|meeted|sleeped)\\b",
+   "tests": {
+    "hit": [
+     "I losed my keys.",
+     "She buyed a new laptop."
+    ],
+    "miss": [
+     "I lost my keys.",
+     "Bad seed must produce bad corn.",
+     "Does anyone sell leaded gasoline?",
+     "Many oval-leaved plants are poisonous."
+    ]
+   }
+  },
+  {
+   "id": "LN-PAST-MARKER-PRESENT",
+   "rule_id": "R-PAST-SIMPLE",
+   "type": "verb_tense",
+   "pattern": "^\\s*(?:yesterday|last\\s+(?:night|week|month|year|weekend|{DAYS})|(?:{NUM})\\s+(?:{TIME_UNIT})\\s+ago)\\s*,?\\s+(?:{SUBJ_PERSON})\\s+(?!(?:have|has)\\b)(?:{VERB_BASE_UNAMBIG}|{VERB_3S})\\b",
+   "tests": {
+    "hit": [
+     "Yesterday I go to the gym.",
+     "Last week she work from home."
+    ],
+    "miss": [
+     "Yesterday I went to the gym.",
+     "Last week, I was sick.",
+     "Yesterday I read a story.",
+     "Yesterday I put the gifts away."
+    ]
+   }
+  },
+  {
+   "id": "LN-WHAT-MEANS",
+   "rule_id": "R-Q-OBJECT",
+   "type": "auxiliary",
+   "pattern": "^(?=[^,.!]*\\?\\s*$)\\s*what\\s+means\\b",
+   "tests": {
+    "hit": [
+     "What means this word?"
+    ],
+    "miss": [
+     "What does this word mean?",
+     "What means the most to you is family."
+    ]
+   }
+  },
+  {
+   "id": "LN-DOES-3S",
+   "rule_id": "R-PS-Q",
+   "type": "verb_form",
+   "pattern": "\\b(?:does|did)\\s+(?:{SUBJ_PERSON})\\s+(?:{VERB_3S})\\b",
+   "tests": {
+    "hit": [
+     "Does she works on weekends?"
+    ],
+    "miss": [
+     "Does she work on weekends?",
+     "Why he did it is a mystery."
+    ]
+   }
+  },
+  {
+   "id": "LN-DOESNT-3S",
+   "rule_id": "R-PS-NEG",
+   "type": "verb_form",
+   "pattern": "\\b(?:doesn't|does\\s+not|didn't)\\s+(?:{VERB_3S})\\b(?!\\s+(?:already|always|never|just)\\b)",
+   "tests": {
+    "hit": [
+     "She doesn't works on Mondays."
+    ],
+    "miss": [
+     "She doesn't work on Mondays.",
+     "He who doesn't has already lost."
+    ]
+   }
+  },
+  {
+   "id": "LN-3S-MISSING",
+   "rule_id": "R-PS-3S",
+   "type": "agreement",
+   "pattern": "\\b(?:{SUBJ_3S})\\s+(?!be\\b)(?:{VERB_BASE_UNAMBIG})\\b(?!\\s+not\\b)",
+   "unless_before": [
+    "\\b(?:does|did|do|can|could|will|would|should|must|may|might|let|make|made|doesn't|didn't|don't|won't|can't|couldn't|shouldn't|wouldn't|mustn't|had|help|helped|see|saw|watch|watched|hear|heard|lest)\\s+$",
+    "\\b(?:suggest|suggests|suggested|recommend|recommends|recommended|insist|insists|insisted|demand|demands|demanded|require|requires|required|request|requested|propose|proposed|order|ordered|advise|advised|urge|urged|ask|asked|prefer|preferred|important|essential|necessary|vital|imperative|crucial)\\s+(?:that\\s+)?$",
+    "(?:'s|\\b(?:is|was|demanding|insisting|suggesting))\\s+$",
+    "\\b(?:and|dare|need|has|have)\\s+$"
+   ],
+   "tests": {
+    "hit": [
+     "He work from home on Fridays.",
+     "She live in Canada."
+    ],
+    "miss": [
+     "He works from home.",
+     "Does she work here?",
+     "Let her go.",
+     "I suggest that he go home.",
+     "Can he come?",
+     "He cut himself.",
+     "She put the book down.",
+     "The doctor ordered that he take a rest.",
+     "He need not worry.",
+     "What's he like?",
+     "Kate demanded he go away.",
+     "I suggested to him that she be invited.",
+     "It is natural that he think so.",
+     "Both his wife and he like it.",
+     "Need he go right now?",
+     "Has he come yet?"
+    ]
+   },
+   "unless": [
+    "\\b(?:suggest|suggested|recommend|recommended|insist|insisted|demand|demanded|require|required|request|requested|propose|proposed|order|ordered|advise|advised|urge|urged|arrange|arranged|natural|important|essential|necessary|vital|imperative|crucial)\\b[^.?!]*\\bthat\\b"
+   ]
+  },
+  {
+   "id": "LN-DONT-3S",
+   "rule_id": "R-PS-NEG",
+   "type": "agreement",
+   "pattern": "\\b(?:he|she|it)\\s+don't\\b",
+   "tests": {
+    "hit": [
+     "She don't like long meetings."
+    ],
+    "miss": [
+     "She doesn't like long meetings."
+    ]
+   }
+  },
+  {
+   "id": "LN-AM-AGREE",
+   "rule_id": "R-AGREE",
+   "type": "verb_form",
+   "pattern": "\\b(?:{BE_PERSON})\\s+(?:not\\s+)?agree\\b",
+   "tests": {
+    "hit": [
+     "I am agree with you.",
+     "I'm agree."
+    ],
+    "miss": [
+     "I agree with you."
+    ]
+   }
+  },
+  {
+   "id": "LN-PEOPLE-IS",
+   "rule_id": "R-AGR-PEOPLE",
+   "type": "agreement",
+   "pattern": "^\\s*(?:(?:the|most|some|many|these|those|brazilian|american|young|old|local)\\s+)?people\\s+(?:is|was|has)\\b",
+   "tests": {
+    "hit": [
+     "People is very friendly here."
+    ],
+    "miss": [
+     "People are very friendly here.",
+     "Visiting people is fun.",
+     "The life of the people is hard."
+    ]
+   }
+  },
+  {
+   "id": "LN-INDEF-ARE",
+   "rule_id": "R-AGR-INDEF",
+   "type": "agreement",
+   "pattern": "\\b(?:everybody|everyone|somebody|someone|nobody|anybody|anyone)\\s+are\\b",
+   "tests": {
+    "hit": [
+     "Everybody are waiting for you."
+    ],
+    "miss": [
+     "Everybody is waiting for you.",
+     "Anyone have a pen?",
+     "If anyone were to ask, I'd say no."
+    ]
+   }
+  },
+  {
+   "id": "LN-IS-WEATHER",
+   "rule_id": "R-SUBJ-IT",
+   "type": "subject",
+   "pattern": "^\\s*is\\s+(?:raining|snowing|very|so|too|really|cold|hot|sunny|windy|cloudy|freezing)\\b",
+   "unless": [
+    "\\?\\s*$"
+   ],
+   "tests": {
+    "hit": [
+     "Is raining a lot today.",
+     "Is very hot in Rio."
+    ],
+    "miss": [
+     "It's raining a lot today.",
+     "Is it raining?"
+    ]
+   }
+  },
+  {
+   "id": "LN-HAVE-AGE",
+   "rule_id": "R-BE-AGE",
+   "type": "be_have",
+   "pattern": "\\b(?:{SUBJ_PERSON})\\s+(?:have|has)\\s+(?:\\d+|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety)(?:[- ](?:one|two|three|four|five|six|seven|eight|nine))?\\s+years(?:\\s+old)?\\s*(?:[.?!,]|$|\\band\\b)",
+   "tests": {
+    "hit": [
+     "I have 30 years.",
+     "She has 25 years old."
+    ],
+    "miss": [
+     "I have 30 years of experience.",
+     "I'm 30 years old.",
+     "I have 5 years in the company now"
+    ]
+   }
+  },
+  {
+   "id": "LN-HAVE-EXIST",
+   "rule_id": "R-THERE-BE",
+   "type": "there_be",
+   "pattern": "^\\s*(?:have\\s+(?:many|much|a\\s+lot\\s+of|lots\\s+of)|has\\s+(?:many|much|a\\s+lot\\s+of|lots\\s+of|some|no|a|an))\\b",
+   "unless": [
+    "\\?\\s*$"
+   ],
+   "tests": {
+    "hit": [
+     "Have many people in the office today.",
+     "Has a bug in this function."
+    ],
+    "miss": [
+     "There are many people here.",
+     "Have many people arrived?",
+     "Have a nice weekend!",
+     "Have some tea."
+    ]
+   }
+  },
+  {
+   "id": "LN-SINCE-DURATION",
+   "rule_id": "R-SINCE-FOR",
+   "type": "preposition",
+   "pattern": "\\bsince\\s+(?:{NUM})\\s+(?:{TIME_UNIT})\\b(?!\\s+ago)",
+   "tests": {
+    "hit": [
+     "I study English since two years.",
+     "I've lived here since 5 years."
+    ],
+    "miss": [
+     "I've lived here for five years.",
+     "I've lived here since 2019."
+    ]
+   }
+  },
+  {
+   "id": "LN-SINCE-PRESENT",
+   "rule_id": "R-PP-SINCE-FOR",
+   "type": "verb_tense",
+   "pattern": "^\\s*(?:(?:i'm|you're|we're|they're|he's|she's|(?:{SUBJ_PERSON})\\s+(?:am|are|is))\\s+\\w+ing|(?:{SUBJ_PERSON})\\s+(?!(?:have|has|had)\\b)(?:{VERB_BASE}|{VERB_3S}))\\b(?:(?!\\b(?:has|have|had|'ve|that|when|because)\\b)[^.?!])*\\bsince\\s+(?:\\d{4}\\b|last\\b|yesterday\\b|(?:{DAYS})\\b|(?:{MONTHS})\\b|then\\b|childhood\\b|i\\s+was\\b|the\\s+(?:beginning|start|pandemic)\\b)",
+   "tests": {
+    "hit": [
+     "I work here since 2020.",
+     "I'm living in São Paulo since 2015.",
+     "I know him since 2010."
+    ],
+    "miss": [
+     "I've worked here since 2020.",
+     "I have worked here since 2020.",
+     "I haven't seen him since Monday.",
+     "I think since you're here we can start.",
+     "I hear he has been ill since last month."
+    ]
+   }
+  },
+  {
+   "id": "LN-PP-FINISHED",
+   "rule_id": "R-PP-FINISHED-TIME",
+   "type": "verb_tense",
+   "pattern": "\\b(?:have|has|'ve)\\s+(?:(?:{SUBJ})\\s+)?(?:already\\s+|just\\s+|ever\\s+|never\\s+)?(?:\\w+ed|{VERB_PP})\\b(?:(?!\\b(?:what|that|when|which|who|because|since|before|after|but|and|until|while|i|you|he|she|we|they|how|than)\\b)[^.?!,])*\\b(?:yesterday|(?<!the\\s)last\\s+(?:night|week|month|year|{DAYS})|ago)\\b",
+   "unless_before": [
+    "\\b(?:should|would|could|might|must|may|will|to|not|cannot|can't|couldn't|shouldn't|wouldn't|mustn't|rather)\\s*$"
+   ],
+   "tests": {
+    "hit": [
+     "I have finished it yesterday.",
+     "I have been in London last year.",
+     "I've seen him two days ago.",
+     "We've sent the invitations yesterday."
+    ],
+    "miss": [
+     "I finished it yesterday.",
+     "I've worked a lot over the last week.",
+     "I've been here since last year.",
+     "You should have told me a long time ago.",
+     "What you've just told me matches what I heard yesterday.",
+     "I'd rather have gone to the concert last night.",
+     "Have you finished the book I lent you last week?",
+     "It cannot have rained yesterday.",
+     "You should've told me yesterday.",
+     "We have had more rain this year than last year.",
+     "The village has changed a lot from how it was ten years ago."
+    ]
+   }
+  },
+  {
+   "id": "LN-PP-PAST-FORM",
+   "rule_id": "R-PP-PARTICIPLE",
+   "type": "verb_form",
+   "pattern": "\\b(?:have|has|'ve|haven't|hasn't)\\s+(?:(?:{SUBJ})\\s+)?(?:ever\\s+|never\\s+|already\\s+|just\\s+|not\\s+)?(?:{VERB_PAST_ONLY})\\b",
+   "tests": {
+    "hit": [
+     "Have you ever went to Canada?",
+     "I have came here before."
+    ],
+    "miss": [
+     "Have you ever been to Canada?",
+     "I have got a car."
+    ]
+   }
+  },
+  {
+   "id": "LN-FIRST-TIME",
+   "rule_id": "R-PP-FIRST-TIME",
+   "type": "verb_tense",
+   "pattern": "\\b(?:this\\s+is|it\\s+is|it's)\\s+the\\s+first\\s+time\\s+(?:that\\s+)?(?:{SUBJ_PERSON})\\s+(?!(?:have|has|had)\\b)(?:{VERB_BASE}|{VERB_3S})\\b",
+   "tests": {
+    "hit": [
+     "This is the first time I visit this city."
+    ],
+    "miss": [
+     "This is the first time I've visited this city.",
+     "This is the first time I have seen it.",
+     "The first time you use the app, it asks for a name."
+    ]
+   }
+  },
+  {
+   "id": "LN-HOW-LONG-TIME",
+   "rule_id": "R-HOW-LONG",
+   "type": "structure",
+   "pattern": "\\bhow\\s+long\\s+time\\b",
+   "tests": {
+    "hit": [
+     "How long time do you work here?"
+    ],
+    "miss": [
+     "How long have you worked here?"
+    ]
+   }
+  },
+  {
+   "id": "LN-ITS-YEARS-THAT",
+   "rule_id": "R-FAZ-ANOS",
+   "type": "structure",
+   "pattern": "\\b(?:it's|it\\s+is|it\\s+has\\s+been|it's\\s+been)\\s+(?:{NUM})\\s+(?:{TIME_UNIT})\\s+that\\b",
+   "tests": {
+    "hit": [
+     "It's five years that I work with Elixir."
+    ],
+    "miss": [
+     "It's been five years since I started."
+    ]
+   }
+  },
+  {
+   "id": "LN-HAS-AGO",
+   "rule_id": "R-AGO",
+   "type": "structure",
+   "pattern": "\\b(?:{VERB_PAST})\\b[^.?!]*\\bhas\\s+(?:{NUM})\\s+(?:{TIME_UNIT})\\s*(?:[.?!]|$)",
+   "tests": {
+    "hit": [
+     "I moved here has two years."
+    ],
+    "miss": [
+     "I moved here two years ago.",
+     "She has two years of experience.",
+     "A year has twelve months."
+    ]
+   }
+  },
+  {
+   "id": "LN-GOING-TO-NO-BE",
+   "rule_id": "R-FUT-GOING-TO",
+   "type": "auxiliary",
+   "pattern": "\\b(?:i|he|she|we|they)\\s+going\\s+to\\b",
+   "unless_before": [
+    "\\b(?:am|are|is|was|were|aren't|isn't|wasn't|weren't|of|to|about|for|like|imagine|mind)\\s+$",
+    "'re\\s+$",
+    "\\band\\s+$"
+   ],
+   "tests": {
+    "hit": [
+     "Next week I going to start a new project."
+    ],
+    "miss": [
+     "Next week I'm going to start a new project.",
+     "Are they going to come?",
+     "I object to them going there.",
+     "What're they going to do?",
+     "How are Tom and I going to do this?"
+    ]
+   }
+  },
+  {
+   "id": "LN-IN-DAY",
+   "rule_id": "R-PREP-TIME",
+   "type": "preposition",
+   "pattern": "\\bin\\s+(?:{DAYS})s?\\b(?!')",
+   "tests": {
+    "hit": [
+     "We have a meeting in Monday."
+    ],
+    "miss": [
+     "We have a meeting on Monday.",
+     "It was in Monday's meeting."
+    ]
+   }
+  },
+  {
+   "id": "LN-IN-DATE",
+   "rule_id": "R-PREP-TIME",
+   "type": "preposition",
+   "pattern": "\\bin\\s+(?:{MONTHS})\\s+\\d{1,2}(?:st|nd|rd|th)?\\b",
+   "tests": {
+    "hit": [
+     "I was born in March 3rd."
+    ],
+    "miss": [
+     "I was born on March 3rd.",
+     "I was born in March."
+    ]
+   }
+  },
+  {
+   "id": "LN-IN-CLOCK",
+   "rule_id": "R-PREP-TIME",
+   "type": "preposition",
+   "pattern": "\\bin\\s+\\d{1,2}(?::\\d{2})?\\s*(?:a\\.?m\\b|p\\.?m\\b|o'clock)",
+   "tests": {
+    "hit": [
+     "I'll see you in 3 p.m."
+    ],
+    "miss": [
+     "I'll see you at 3 p.m.",
+     "I'll see you in 5 minutes."
+    ]
+   }
+  },
+  {
+   "id": "LN-GO-TO-HOME",
+   "rule_id": "R-PREP-HOME",
+   "type": "preposition",
+   "pattern": "\\b(?:go|goes|went|going|gone|come|comes|came|coming|get|gets|got|getting)\\s+to\\s+home\\b(?!\\s+(?:page|screen|depot|office))",
+   "tests": {
+    "hit": [
+     "I go to home after work."
+    ],
+    "miss": [
+     "I go home after work.",
+     "Go to home page."
+    ]
+   }
+  },
+  {
+   "id": "LN-ARRIVE-TO",
+   "rule_id": "R-PREP-ARRIVE",
+   "type": "preposition",
+   "pattern": "\\barriv(?:e|es|ed|ing)\\s+to\\b(?!\\s+(?:{VERB_BASE})\\b)",
+   "tests": {
+    "hit": [
+     "I arrived to the office at nine."
+    ],
+    "miss": [
+     "I arrived at the office at nine.",
+     "We arrived to find the door locked."
+    ]
+   }
+  },
+  {
+   "id": "LN-DEPEND-OF",
+   "rule_id": "R-PREP-DEPEND",
+   "type": "preposition",
+   "pattern": "\\bdepend(?:s|ed|ing)?\\s+of\\b",
+   "tests": {
+    "hit": [
+     "It depends of the client."
+    ],
+    "miss": [
+     "It depends on the client."
+    ]
+   }
+  },
+  {
+   "id": "LN-MARRIED-WITH",
+   "rule_id": "R-PREP-MARRIED",
+   "type": "preposition",
+   "pattern": "\\bmarried\\s+with\\s+(?:a|an|my|the|his|her)\\s+(?!(?:child|children|kid|kids|son|sons|daughter|daughters|baby)\\b)\\w+",
+   "tests": {
+    "hit": [
+     "I'm married with a teacher."
+    ],
+    "miss": [
+     "I'm married to a teacher.",
+     "She's married with a child."
+    ]
+   }
+  },
+  {
+   "id": "LN-DISCUSS-ABOUT",
+   "rule_id": "R-PREP-DISCUSS",
+   "type": "preposition",
+   "pattern": "\\bdiscuss(?:es|ed|ing)?\\s+about\\b",
+   "tests": {
+    "hit": [
+     "Let's discuss about the new feature."
+    ],
+    "miss": [
+     "Let's discuss the new feature.",
+     "We had a discussion about it."
+    ]
+   }
+  },
+  {
+   "id": "LN-INTERESTED-ON",
+   "rule_id": "R-PREP-INTERESTED",
+   "type": "preposition",
+   "pattern": "\\binterested\\s+on\\b",
+   "tests": {
+    "hit": [
+     "I'm very interested on AI."
+    ],
+    "miss": [
+     "I'm very interested in AI."
+    ]
+   }
+  },
+  {
+   "id": "LN-WAIT-PRONOUN",
+   "rule_id": "R-PREP-WAIT",
+   "type": "preposition",
+   "pattern": "\\bwait(?:s|ed|ing)?\\s+(?:{OBJ})\\b(?!\\s+out\\b)",
+   "tests": {
+    "hit": [
+     "I'll wait you here until you finish."
+    ],
+    "miss": [
+     "I'll wait for you here.",
+     "Wait, you forgot this.",
+     "Let's wait them out."
+    ]
+   }
+  },
+  {
+   "id": "LN-RESPONSIBLE-OF",
+   "rule_id": "R-PREP-RESPONSIBLE",
+   "type": "preposition",
+   "pattern": "\\bresponsible\\s+of\\b",
+   "tests": {
+    "hit": [
+     "I'm responsible of the backend."
+    ],
+    "miss": [
+     "I'm responsible for the backend."
+    ]
+   }
+  },
+  {
+   "id": "LN-DIFFERENT-OF",
+   "rule_id": "R-PREP-DIFFERENT",
+   "type": "preposition",
+   "pattern": "\\bdifferent\\s+of\\b",
+   "tests": {
+    "hit": [
+     "This book is different of the movie."
+    ],
+    "miss": [
+     "This book is different from the movie."
+    ]
+   }
+  },
+  {
+   "id": "LN-THINK-IN-ING",
+   "rule_id": "R-PREP-THINK",
+   "type": "preposition",
+   "pattern": "\\bthink(?:s|ing)?\\s+in\\s+\\w+ing\\b",
+   "tests": {
+    "hit": [
+     "I'm thinking in changing jobs."
+    ],
+    "miss": [
+     "I'm thinking about changing jobs.",
+     "I'm thinking in English."
+    ]
+   }
+  },
+  {
+   "id": "LN-DESPITE-OF",
+   "rule_id": "R-PREP-DESPITE",
+   "type": "preposition",
+   "pattern": "\\bdespite\\s+of\\b",
+   "unless_before": [
+    "\\bin\\s+$"
+   ],
+   "tests": {
+    "hit": [
+     "Despite of the rain, we went out."
+    ],
+    "miss": [
+     "Despite the rain, we went out.",
+     "In spite of the rain, we went out."
+    ]
+   }
+  },
+  {
+   "id": "LN-EXPLAIN-ME",
+   "rule_id": "R-VP-EXPLAIN",
+   "type": "verb_pattern",
+   "pattern": "\\bexplain(?:s|ed|ing)?\\s+me\\b",
+   "tests": {
+    "hit": [
+     "She explained me the problem."
+    ],
+    "miss": [
+     "She explained the problem to me."
+    ]
+   }
+  },
+  {
+   "id": "LN-WANT-THAT",
+   "rule_id": "R-VP-WANT",
+   "type": "verb_pattern",
+   "pattern": "^\\s*(?:i|we|they|you|he|she)\\s+(?:really\\s+)?want(?:s|ed)?\\s+that\\s+(?:{SUBJ})\\b",
+   "tests": {
+    "hit": [
+     "I want that you review my code."
+    ],
+    "miss": [
+     "I want you to review my code.",
+     "I want that one.",
+     "Is there anything you want that you don't have?"
+    ]
+   }
+  },
+  {
+   "id": "LN-LOOK-FORWARD-BASE",
+   "rule_id": "R-VP-LOOK-FORWARD",
+   "type": "verb_pattern",
+   "pattern": "\\blook(?:s|ing|ed)?\\s+forward\\s+to\\s+(?!(?:work|miss)\\b)(?:{VERB_BASE})\\b",
+   "tests": {
+    "hit": [
+     "I look forward to hear from you."
+    ],
+    "miss": [
+     "I look forward to hearing from you.",
+     "I'm looking forward to the weekend.",
+     "I'm looking forward to Miss Cobb's return."
+    ]
+   }
+  },
+  {
+   "id": "LN-ING-VERB-TO",
+   "rule_id": "R-VP-ING-VERBS",
+   "type": "verb_pattern",
+   "pattern": "\\b(?:{ING_ONLY_VERB})\\s+to\\s+(?:{VERB_BASE})\\b",
+   "unless_before": [
+    "\\b(?:in|of|my|your|his|her|our|their|a|the|great|good|no|half|open)\\s+$"
+   ],
+   "tests": {
+    "hit": [
+     "I enjoy to work with data.",
+     "Would you mind to share your screen?"
+    ],
+    "miss": [
+     "I enjoy working with data.",
+     "Keep in mind to check your email.",
+     "I have a good mind to visit Rome."
+    ]
+   }
+  },
+  {
+   "id": "LN-LET-TO",
+   "rule_id": "R-VP-LET-MAKE",
+   "type": "verb_pattern",
+   "pattern": "\\b(?:(?:let|lets)\\s+(?:{OBJ}|it)|(?:make|makes|made)\\s+(?:{OBJ}))\\s+to\\s+(?:{VERB_BASE})\\b",
+   "tests": {
+    "hit": [
+     "Let me to explain.",
+     "It made me to laugh."
+    ],
+    "miss": [
+     "Let me explain.",
+     "We made it to the party.",
+     "Will you make it to take out?"
+    ]
+   }
+  },
+  {
+   "id": "LN-FOR-PURPOSE",
+   "rule_id": "R-VP-PURPOSE",
+   "type": "verb_pattern",
+   "pattern": "\\bfor\\s+(?:{PURPOSE_VERB})\\s+(?:a|an|the|some|milk|my|your|more|it|me|you|him|her|them)\\b",
+   "tests": {
+    "hit": [
+     "I went to the store for buy milk."
+    ],
+    "miss": [
+     "I went to the store to buy milk.",
+     "I'm looking for a job."
+    ]
+   }
+  },
+  {
+   "id": "LN-SUGGEST-OBJ-TO",
+   "rule_id": "R-VP-SUGGEST",
+   "type": "verb_pattern",
+   "pattern": "\\bsuggest(?:s|ed|ing)?\\s+(?:{OBJ})\\s+to\\b",
+   "tests": {
+    "hit": [
+     "She suggested me to use Docker."
+    ],
+    "miss": [
+     "She suggested that I use Docker.",
+     "She suggested to me that I use Docker."
+    ]
+   }
+  },
+  {
+   "id": "LN-USED-TO-ING",
+   "rule_id": "R-VP-USED-TO",
+   "type": "verb_form",
+   "pattern": "\\bused\\s+to\\s+(?!(?:bring|sing|ring|swing|sting|spring|string|cling|fling|wring)\\b)\\w+ing\\b",
+   "unless_before": [
+    "\\b(?:am|is|are|was|were|be|been|being|get|gets|got|gotten|getting|become|became|isn't|aren't|wasn't|weren't|'m|'re|'s)\\s+(?:(?:so|very|really|not|quite|completely|totally|yet|already|still|now)\\s+)*$",
+    "\\b(?:am|is|are|was|were)\\s+(?:{SUBJ})\\s+$"
+   ],
+   "tests": {
+    "hit": [
+     "I used to working at night."
+    ],
+    "miss": [
+     "I'm used to working late.",
+     "I used to work at night.",
+     "I used to bring lunch.",
+     "He isn't used to speaking Spanish yet.",
+     "She has gotten used to eating rice.",
+     "What time are you used to going to bed?"
+    ]
+   }
+  },
+  {
+   "id": "LN-BE-USED-TO-BASE",
+   "rule_id": "R-VP-USED-TO",
+   "type": "verb_pattern",
+   "pattern": "\\b(?:{BE_PERSON})\\s+(?:not\\s+)?used\\s+to\\s+(?:{VERB_BASE})\\b",
+   "tests": {
+    "hit": [
+     "I'm used to work late."
+    ],
+    "miss": [
+     "I'm used to working late.",
+     "This tool is used to deploy apps."
+    ]
+   }
+  },
+  {
+   "id": "LN-DONT-MUST",
+   "rule_id": "R-MUST-HAVE-TO",
+   "type": "auxiliary",
+   "pattern": "\\b(?:don't|doesn't|didn't|do\\s+not|does\\s+not)\\s+must\\b",
+   "tests": {
+    "hit": [
+     "We don't must use the old API."
+    ],
+    "miss": [
+     "We don't have to use the old API."
+    ]
+   }
+  },
+  {
+   "id": "LN-BECAUSE-SO",
+   "rule_id": "R-CONN-BECAUSE-SO",
+   "type": "structure",
+   "pattern": "^\\s*because\\b[^.?!]*,\\s*so\\b(?!\\s+that\\b)",
+   "tests": {
+    "hit": [
+     "Because I was tired, so I went to bed early."
+    ],
+    "miss": [
+     "Because I was tired, I went to bed early.",
+     "I was tired, so I went to bed early.",
+     "Because he ran, he fell down the stairs, so that it rolled away."
+    ]
+   }
+  },
+  {
+   "id": "LN-ALTHOUGH-BUT",
+   "rule_id": "R-CONN-ALTHOUGH-BUT",
+   "type": "structure",
+   "pattern": "^\\s*(?:although|even\\s+though|though)\\b[^.?!,]*,\\s*but\\b",
+   "tests": {
+    "hit": [
+     "Although it was late, but we kept working."
+    ],
+    "miss": [
+     "Although it was late, we kept working.",
+     "Even though they try, they're rarely right, but often lucky."
+    ]
+   }
+  },
+  {
+   "id": "LN-UNCOUNT-PLURAL",
+   "rule_id": "R-NOUN-UNCOUNT",
+   "type": "noun_number",
+   "pattern": "\\b(?:{UNCOUNT_PLURAL})\\b",
+   "tests": {
+    "hit": [
+     "I have many informations about the project.",
+     "He gave me some good advices."
+    ],
+    "miss": [
+     "He gave me some good advice."
+    ]
+   }
+  },
+  {
+   "id": "LN-A-UNCOUNT",
+   "rule_id": "R-NOUN-UNCOUNT",
+   "type": "noun_number",
+   "pattern": "\\b(?:a|an|one)\\s+(?:information|advice)\\b(?=\\s*(?:[.?!,]|$|about\\b|on\\b|from\\b|regarding\\b))",
+   "tests": {
+    "hit": [
+     "I need an information.",
+     "Can you give me an advice?"
+    ],
+    "miss": [
+     "I need some information.",
+     "We attended an information session."
+    ]
+   }
+  },
+  {
+   "id": "LN-IRREG-PLURAL-S",
+   "rule_id": "R-NOUN-IRREG-PLURAL",
+   "type": "noun_number",
+   "pattern": "\\b(?:{IRREG_PLURAL_S})\\b",
+   "tests": {
+    "hit": [
+     "I have two childrens."
+    ],
+    "miss": [
+     "I have two children.",
+     "It's a children's book."
+    ]
+   }
+  },
+  {
+   "id": "LN-MAKE-QUESTION",
+   "rule_id": "L-ASK-QUESTION",
+   "type": "word_choice",
+   "pattern": "\\b(?:make|makes|made|making)\\s+(?:a|some|one|any)\\s+questions?\\b(?=\\s*(?:[.?!,]|$|to\\b|about\\b|for\\b|on\\b))",
+   "tests": {
+    "hit": [
+     "Can I make a question?"
+    ],
+    "miss": [
+     "Can I ask a question?",
+     "They made the question harder."
+    ]
+   }
+  },
+  {
+   "id": "LN-DO-MISTAKE",
+   "rule_id": "L-MAKE-MISTAKE",
+   "type": "word_choice",
+   "pattern": "\\b(?:do|does|did|doing|done)\\s+(?:a|the|some|many|any|this|that|my|one|no)\\s+mistakes?\\b",
+   "unless": [
+    "\\?\\s*$"
+   ],
+   "tests": {
+    "hit": [
+     "I did a mistake in the query."
+    ],
+    "miss": [
+     "I made a mistake in the query.",
+     "What did the mistake cost us?"
+    ]
+   }
+  },
+  {
+   "id": "LN-SAID-ME",
+   "rule_id": "L-SAY-TELL",
+   "type": "word_choice",
+   "pattern": "\\b(?:say|says|said|saying)\\s+me\\b",
+   "unless_before": [
+    "^\\W*$"
+   ],
+   "tests": {
+    "hit": [
+     "She said me that the build failed."
+    ],
+    "miss": [
+     "She told me that the build failed.",
+     "She said to me that the build failed.",
+     "Says me.",
+     "\"Says who?\" \"Says me.\""
+    ]
+   },
+   "unless": [
+    "\\bsays\\s+(?:who|me)\\b"
+   ]
+  },
+  {
+   "id": "LN-LOSE-TRANSPORT",
+   "rule_id": "L-MISS",
+   "type": "word_choice",
+   "pattern": "\\b(?:lose|loses|lost|losing)\\s+(?:the|my|our|his|her|your|their)\\s+(?:bus|train|flight|plane)\\b(?!\\s+(?:of|ticket|tickets|pass|card)\\b)",
+   "tests": {
+    "hit": [
+     "I lost the bus this morning."
+    ],
+    "miss": [
+     "I missed the bus this morning.",
+     "I lost my train of thought.",
+     "I lost my train ticket."
+    ]
+   }
+  },
+  {
+   "id": "LN-ED-ING",
+   "rule_id": "L-ED-ING",
+   "type": "word_choice",
+   "pattern": "\\b(?:{BE_FIRST})\\s+(?:(?:very|so|really|quite)\\s+)?(?:boring|interesting|exciting|tiring|confusing|annoying)\\s+(?:with|in|about|of|by)\\b",
+   "tests": {
+    "hit": [
+     "I'm boring with this task.",
+     "I'm very interesting in machine learning."
+    ],
+    "miss": [
+     "I'm bored with this task.",
+     "This task is boring."
+    ]
+   }
+  },
+  {
+   "id": "LN-YET-ING",
+   "rule_id": "L-STILL-YET",
+   "type": "word_choice",
+   "pattern": "\\b(?:{BE_PERSON})\\s+yet\\s+\\w+ing\\b",
+   "tests": {
+    "hit": [
+     "I'm yet working on it."
+    ],
+    "miss": [
+     "I'm still working on it."
+    ]
+   }
+  },
+  {
+   "id": "LN-NO-MORE",
+   "rule_id": "L-ANYMORE",
+   "type": "word_choice",
+   "pattern": "\\b(?:don't|doesn't|didn't)\\s+(?:work|live|study|play|go|talk|smoke|use|travel|teach)\\s+(?:\\w+\\s+){1,2}(?<!\\bany\\s)more\\s*(?:[.?!]|$)",
+   "tests": {
+    "hit": [
+     "I don't work there more."
+    ],
+    "miss": [
+     "I don't work there anymore.",
+     "I don't work there any more.",
+     "I don't want more.",
+     "You'll fail if you don't study more."
+    ]
+   }
+  },
+  {
+   "id": "LN-HOW-CALL",
+   "rule_id": "R-Q-WHAT-CALL",
+   "type": "word_choice",
+   "pattern": "^\\s*how\\s+do\\s+(?:you|we|they|people)\\s+call\\s+(?:this|that|it|these|those)\\b",
+   "tests": {
+    "hit": [
+     "How do you call this in English?"
+    ],
+    "miss": [
+     "What do you call this in English?",
+     "How do you call your mom from abroad?"
+    ]
+   }
+  },
+  {
+   "id": "LN-HOW-NAME",
+   "rule_id": "R-Q-WHAT-NAME",
+   "type": "word_choice",
+   "pattern": "^\\s*how\\s+(?:is|'s)\\s+(?:your|his|her|their)\\s+name\\b",
+   "tests": {
+    "hit": [
+     "How is your name?"
+    ],
+    "miss": [
+     "What's your name?"
+    ]
+   }
+  },
+  {
+   "id": "LN-TAG-ISNT-IT",
+   "rule_id": "R-Q-TAG",
+   "type": "auxiliary",
+   "pattern": "^\\s*(?:{BE_PERSON})\\b[^?]*,\\s*isn't\\s+it\\s*\\??\\s*$",
+   "tests": {
+    "hit": [
+     "You're the new developer, isn't it?"
+    ],
+    "miss": [
+     "You're the new developer, aren't you?",
+     "It's nice, isn't it?"
+    ]
+   }
+  },
+  {
+   "id": "LN-WHO-DID-SUBJ",
+   "rule_id": "R-Q-SUBJECT",
+   "type": "auxiliary",
+   "pattern": "^\\s*(?:who|what)\\s+did\\s+(?:{VERB_BASE})\\s+(?:{OBJ}|it)\\b",
+   "tests": {
+    "hit": [
+     "Who did call you yesterday?"
+    ],
+    "miss": [
+     "Who called you yesterday?",
+     "Who did you call yesterday?"
+    ]
+   }
+  },
+  {
+   "id": "LN-INDIRECT-Q",
+   "rule_id": "R-WO-INDIRECT-Q",
+   "type": "word_order",
+   "pattern": "\\b(?:do\\s+you\\s+know|can\\s+you\\s+tell\\s+me|could\\s+you\\s+tell\\s+me|i\\s+wonder|do\\s+you\\s+remember|i\\s+don't\\s+know)\\s+(?:where|when|why|how|what\\s+time)\\s+(?:is|are|was|were|does|do|did)\\s+(?:the|a|my|your|his|her|it|he|she|they|this|that|we|you)\\b",
+   "tests": {
+    "hit": [
+     "Do you know where is the meeting room?",
+     "Can you tell me what time is it?",
+     "Do you know what time does the meeting start?"
+    ],
+    "miss": [
+     "Do you know where the meeting room is?",
+     "Can you tell me what time it is?"
+    ]
+   }
+  },
+  {
+   "id": "LN-FREQ-ADV-POS",
+   "rule_id": "R-WO-FREQ-ADV",
+   "type": "word_order",
+   "pattern": "\\b(?:i|you|we|they)\\s+(?:go|work|eat|drink|play|come|get|take|study|wake|sleep|cook)\\s+(?:{FREQ_ADV})\\s+(?:to|the|a|an|my|your|there|home|out|at|in|on)\\b",
+   "tests": {
+    "hit": [
+     "I go always to the gym."
+    ],
+    "miss": [
+     "I always go to the gym.",
+     "I have always wanted this.",
+     "I go often."
+    ]
+   }
+  },
+  {
+   "id": "LN-SPEAK-WELL-LANG",
+   "rule_id": "R-WO-VERB-OBJECT",
+   "type": "word_order",
+   "pattern": "\\bspeak(?:s)?\\s+(?:very\\s+)?(?:well|fluently|badly)\\s+(?:{LANG})\\b",
+   "tests": {
+    "hit": [
+     "I speak very well English."
+    ],
+    "miss": [
+     "I speak English very well.",
+     "I speak very good English."
+    ]
+   }
+  },
+  {
+   "id": "LN-MORE-COMP",
+   "rule_id": "R-COMP-ER",
+   "type": "comparison",
+   "pattern": "\\bmore\\s+(?:{COMPARATIVE})(?=\\s*(?:than\\b|[.?!]|$))",
+   "tests": {
+    "hit": [
+     "My new laptop is more better than the old one."
+    ],
+    "miss": [
+     "My new laptop is better than the old one.",
+     "There are more older people in the city."
+    ]
+   }
+  },
+  {
+   "id": "LN-MORE-SHORT",
+   "rule_id": "R-COMP-ER",
+   "type": "comparison",
+   "pattern": "\\bmore\\s+(?:{SHORT_ADJ})(?=\\s*(?:than\\b|[.?!]|$))",
+   "unless_before": [
+    "\\bno\\s+$"
+   ],
+   "tests": {
+    "hit": [
+     "This solution is more easy.",
+     "He is more tall than me."
+    ],
+    "miss": [
+     "This solution is easier.",
+     "We need more fast food options.",
+     "He is no more tall than I am."
+    ]
+   }
+  },
+  {
+   "id": "LN-ME-TOO-NEG",
+   "rule_id": "R-NEG-EITHER",
+   "type": "negation",
+   "pattern": "^\\s*me\\s+too\\s+(?:don't|do\\s+not|doesn't|didn't|can't|won't)\\b",
+   "tests": {
+    "hit": [
+     "Me too don't like it."
+    ],
+    "miss": [
+     "Me neither.",
+     "I don't like it either."
+    ]
+   }
+  },
+  {
+   "id": "LN-DOUBLE-NEG",
+   "rule_id": "R-NEG-DOUBLE",
+   "type": "negation",
+   "pattern": "\\b(?:don't|doesn't|didn't|can't|won't|never)\\s+(?:know|see|saw|have|has|say|said|do|did|want|need|get|got|find|found|hear|heard|tell|told|understand)\\s+(?:nothing|nobody|nowhere|no\\s+one)\\b",
+   "tests": {
+    "hit": [
+     "I don't know nothing about it."
+    ],
+    "miss": [
+     "I don't know anything about it.",
+     "I can't believe nobody came."
+    ]
+   }
+  },
+  {
+   "id": "LN-IF-WOULD",
+   "rule_id": "R-COND-2",
+   "type": "verb_tense",
+   "pattern": "^\\s*if\\s+(?:i|we|they|he|she)\\s+would\\s+(?:have\\s+(?!(?:{VERB_PP}|\\w+ed)\\b)|be\\b|know\\b|need\\b|understand\\b|live\\b|own\\b)",
+   "tests": {
+    "hit": [
+     "If I would have more time, I would learn Rust."
+    ],
+    "miss": [
+     "If I had more time, I would learn Rust.",
+     "If you would follow me, please.",
+     "If he would help you, he might come."
+    ]
+   }
+  },
+  {
+   "id": "LN-IF-WOULD-HAVE-PP",
+   "rule_id": "R-COND-3",
+   "type": "verb_tense",
+   "pattern": "^\\s*if\\s+(?:i|we|they|he|she|you)\\s+would\\s+have\\s+(?:{VERB_PP}|\\w+ed)\\b",
+   "tests": {
+    "hit": [
+     "If I would have known, I would have told you."
+    ],
+    "miss": [
+     "If I had known, I would have told you."
+    ]
+   }
+  },
+  {
+   "id": "LN-WISH-PRESENT",
+   "rule_id": "R-WISH",
+   "type": "verb_tense",
+   "pattern": "\\bwish\\s+(?:{SUBJ})\\s+(?:have|has|am|is|are|can|will|don't|doesn't)\\b",
+   "tests": {
+    "hit": [
+     "I wish I have more time."
+    ],
+    "miss": [
+     "I wish I had more time.",
+     "I wish you a happy birthday."
+    ]
+   }
+  },
+  {
+   "id": "LN-PASSIVE-BASE",
+   "rule_id": "R-PASSIVE",
+   "type": "verb_form",
+   "pattern": "\\b(?:was|were|is|are|been|be|being)\\s+(?:write|make|build|take|give|send|do|see|break|choose|speak|steal|forget|eat|draw|drive|teach|sell|buy|find|tell|show)\\s+by\\b",
+   "tests": {
+    "hit": [
+     "The report was write by Ana."
+    ],
+    "miss": [
+     "The report was written by Ana."
+    ]
+   }
+  },
+  {
+   "id": "LN-I-NO-VERB",
+   "rule_id": "R-PS-NEG",
+   "type": "negation",
+   "pattern": "\\b(?:i|you|we|they|he|she)\\s+no\\s+(?:{VERB_BASE}|{VERB_3S})\\b",
+   "tests": {
+    "hit": [
+     "I no like spicy food."
+    ],
+    "miss": [
+     "I don't like spicy food.",
+     "They no longer work here."
+    ]
+   }
+  },
+  {
+   "id": "LN-STATE-PROGRESSIVE",
+   "rule_id": "R-STATE-VERBS",
+   "type": "verb_tense",
+   "pattern": "\\b(?:{BE_PERSON})\\s+(?:knowing|owning|belonging)\\b",
+   "tests": {
+    "hit": [
+     "I'm knowing the answer."
+    ],
+    "miss": [
+     "I know the answer."
+    ]
+   }
+  },
+  {
+   "id": "LN-ART-JOB",
+   "rule_id": "R-ART-JOB",
+   "type": "article",
+   "pattern": "\\b(?:i'm|i\\s+am|he's|he\\s+is|she's|she\\s+is|you're|you\\s+are)\\s+(?:developer|engineer|designer|teacher|doctor|lawyer|programmer|manager|student|nurse|architect|consultant|analyst|tester|freelancer|writer)\\b(?![-\\w])",
+   "tests": {
+    "hit": [
+     "I'm developer."
+    ],
+    "miss": [
+     "I'm a developer."
+    ]
+   }
+  },
+  {
+   "id": "LN-THE-LIFE",
+   "rule_id": "R-ART-GENERIC",
+   "type": "article",
+   "pattern": "^\\s*the\\s+(?:life|love|happiness)\\s+(?:is|was)\\b",
+   "tests": {
+    "hit": [
+     "The life is short."
+    ],
+    "miss": [
+     "Life is short.",
+     "The life of a developer is hard."
+    ]
+   }
+  },
+  {
+   "id": "LN-A-AN",
+   "rule_id": "R-ART-AN",
+   "type": "article",
+   "special": "a_an",
+   "tests": {
+    "hit": [
+     "He is a honest person.",
+     "I waited an hour and a half for an bus."
+    ],
+    "miss": [
+     "He is an honest person.",
+     "She's a UX designer.",
+     "It's a one-time fee.",
+     "She's an engineer.",
+     "Company A is bigger than B.",
+     "A is the first letter."
+    ]
+   }
+  }
+ ]
+}

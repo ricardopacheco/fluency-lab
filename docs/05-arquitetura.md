@@ -16,7 +16,7 @@
    ├── tts   Kokoro (fallback: Piper)                                        [CPU]
    └── llm   Qwen3.5-4B Q4 via Ollama ou llama.cpp (CUDA 12)                 [GPU]
 
- Syncthing (pasta de entrada) · ntfy (lembretes) · backup
+ Syncthing (pasta de entrada) · lembretes no próprio app (WebSocket) · backup
 ```
 
 A GPU de 4 GB fica só para o LLM. Transcrição, voz e pronúncia rodam no processador.
@@ -31,13 +31,29 @@ A GPU de 4 GB fica só para o LLM. Transcrição, voz e pronúncia rodam no proc
 | Transcrição como prova | Parakeet CTC ou wav2vec2 CTC | — | CPU |
 | Pronúncia | `facebook/wav2vec2-lv-60-espeak-cv-ft` + espeak-ng. Avaliar o OpenPronounce (MIT) como ponto de partida. | Montreal Forced Aligner | CPU |
 | Voz (TTS) | Kokoro-82M via Kokoro-FastAPI, velocidade 0,8 ou 1,0, vozes US e UK | Piper | CPU |
-| LLM | Qwen3.5-4B Q4, sem modo de raciocínio, contexto de 8k | Llama 3.2 3B, Phi-4-mini, Gemma | GPU |
+| LLM (Ollama) | Candidatos, decididos pelo conjunto de referência: `qwen3:4b-instruct-2507` q4_K_M (~2,5 GB, só texto) e `qwen3.5:4b` com `think: false` (~3,3 GB; inclui encoder de visão e pode transbordar para a CPU — conferir em `ollama ps`) | `gemma3:4b`; `qwen3.5:2b` como opção rápida | GPU |
 | HTTPS na rede local | Caddy `tls internal` ou mkcert, com a CA instalada no Poco e no iPad | Let's Encrypt via DNS-01 | Dell |
 | Fim da fala | Push-to-talk no início; depois Silero VAD com tolerância maior a pausas | — | — |
 | Ingestão de gravações | Syncthing → pasta de entrada | USB | Dell |
-| Lembretes | ntfy no próprio Dell + app Android | — | Dell |
+| Lembretes | Agendador no app, SQLite e entrega por WebSocket (LiveView/PubSub) para as abas abertas, sem push ([03](03-requisitos-do-app.md#lembretes)) | `.ics` no calendário do celular (Fase 0) | Dell |
 
-**Por que o modelo CTC como prova:** ele mantém mais os erros de quem está aprendendo do que o Whisper. Detalhes em [04](04-revisao-e-confianca.md).
+**Modelo CTC como prova é uma hipótese.** A evidência de 2024 mostra vantagem clara só para um CTC treinado com fala de aprendizes; um CTC comum fica perto do Whisper ([04](04-revisao-e-confianca.md)). A escolha final sai do teste de transcrição do conjunto de referência, feito com as suas gravações (`golden-set/scripts/score_stt.py`).
+
+## IA local com Ollama (diretrizes a validar)
+
+Vieram da [revisão crítica](09-revisao-critica-2026-10-24.md). Cada uma só é adotada se melhorar as métricas do conjunto de referência.
+
+| Tema | Diretriz |
+|---|---|
+| Memória | Q4_K_M. Um 4B em Q4 vence um 2B em Q8. O cache de contexto do 4B ocupa ~144 KiB por token: `num_ctx` 4096 ≈ 576 MiB. Acima disso, avaliar `OLLAMA_KV_CACHE_TYPE=q8_0`, que exige flash attention; conferir no log se ele liga na Pascal. |
+| Saída | `format` com JSON Schema, schema repetido no prompt, enum fechado para `type` (com `none`), campos na ordem do raciocínio (trecho → tipo → correção) e `num_predict` limitado |
+| Amostragem | Correção: temperature 0 e seed fixo. Conversa: 0,7, top_p 0,8, top_k 20. |
+| Prompt | Uma tarefa por chamada, instruções curtas, exemplos no formato exato, entrada por último. Prefixo idêntico entre chamadas para reaproveitar o cache; medir `prompt_eval_duration`. |
+| Exemplos (few-shot) | 6 a 10, metade corretos (incluindo armadilhas), balanceados, alternando o último rótulo. **Nunca usar itens do conjunto de referência.** |
+| Divisão da tarefa | (a) detectar + tipo; (b) corrigir, devolvendo só a frase, com trecho e tipo extraídos por alinhamento (ERRANT); (c) explicação = `rule_id` de uma biblioteca revisada, nunca gerada ao vivo |
+| Segunda opinião | Na hora, a correção só vale se dois corretores de famílias diferentes concordarem (ex.: Qwen + GECToR na CPU); senão, fica provisória. No relatório: autoconsistência com k=3. Conferir as licenças antes. |
+| Regressão | O mesmo serviço Python do app roda o conjunto. Registrar o digest do modelo, o hash do prompt e do schema, e o seed. Intervalos de confiança e teste pareado (McNemar) ao comparar versões. |
+| Fine-tuning | **Não agora.** As ferramentas principais exigem GPUs mais novas (Triton: CC 8.0+; Unsloth: 7.0+) e ainda não há dados rotulados de treino. Um serviço grátis na nuvem com texto pseudonimizado seria um terceiro novo, e isso é decisão de política sua. |
 
 ## Latência estimada
 

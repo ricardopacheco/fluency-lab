@@ -1,0 +1,1203 @@
+# VOA Learning English: Science & Technology
+
+Licença: Domínio público (material produzido pela VOA). Marque `[x]` no que quer baixar e rode `python3 pipeline/catalog.py fetch`.
+
+Total: 1197 · marcados: 248 (1.3 GB) · já baixados: 248
+
+- [x] `7998765` 2025-03-17 · Wilbur and Orville Wright: The First Airplane · 4 MB · com transcrição ✅
+- [x] `7989189` 2025-03-12 · Methods for Protecting Earth against an Asteroid Strike · 5 MB · com transcrição ✅
+- [x] `8005741` 2025-03-11 · Total Lunar Eclipse to Turn Moon Red · 4 MB · com transcrição ✅
+- [x] `7997495` 2025-03-10 · Study Shows How Earth’s Orbit Affects Ice Ages · 4 MB · com transcrição ✅
+- [x] `8001341` 2025-03-09 · A Short History of Spacecraft Landings on the Moon · 5 MB · com transcrição ✅
+- [x] `7985890` 2025-03-08 · Scientists Link Gene to Human Speech · 4 MB · com transcrição ✅
+- [x] `7998600` 2025-03-05 · Private Lander Carrying NASA Experiments Lands on the Moon · 5 MB · com transcrição ✅
+- [x] `7990107` 2025-03-02 · New Discovery Could Explain What Gives Mars its Red Color · 5 MB · com transcrição ✅
+- [x] `7990025` 2025-02-28 · Scientists Discover Stonehenge-like Circle in Denmark · 3 MB · com transcrição ✅
+- [x] `7989321` 2025-02-27 · The Planets Gather for a Show in the Evening Sky · 3 MB · com transcrição ✅
+- [x] `7987758` 2025-02-26 · Japan’s Toyota Builds a City-like Center to Test Robotics, AI · 5 MB · com transcrição ✅
+- [x] `7979682` 2025-02-24 · American Inventors: Rocket Scientist Robert Goddard · 3 MB · com transcrição ✅
+- [x] `7981167` 2025-02-23 · What Is the Polar Vortex Weather System? · 4 MB · com transcrição ✅
+- [x] `7981777` 2025-02-22 · Space Agencies Report Increased Risk of Space Rock Striking Earth in 2032 · 6 MB · com transcrição ✅
+- [x] `7980863` 2025-02-21 · Researchers Use Chemical Examinations and Human Smell to Study Ancient Remains · 5 MB · com transcrição ✅
+- [x] `7980470` 2025-02-19 · Tech Tip: How to Block Location Tracking on your Phone · 7 MB · com transcrição ✅
+- [x] `7972798` 2025-02-18 · Airbus Delays Development of Hydrogen-Powered Aircraft · 5 MB · com transcrição ✅
+- [x] `7974949` 2025-02-17 · Thomas Edison: Inventor and Busy Team Leader · 3 MB · com transcrição ✅
+- [x] `7972838` 2025-02-16 · European Telescope Discovers ‘Einstein Ring’ in Nearby Galaxy · 6 MB · com transcrição ✅
+- [x] `7965170` 2025-02-12 · Important Terms and Ideas for Describing Artificial Intelligence · 7 MB · com transcrição ✅
+- [x] `7966519` 2025-02-11 · American Inventions: The Television · 5 MB · com transcrição ✅
+- [x] `7956047` 2025-02-10 · Researchers in Michigan Aim to Grow Stronger Apple Trees · 6 MB · com transcrição ✅
+- [x] `7964413` 2025-02-09 · Study: Asteroid Hit Created Two ‘Grand Canyons’ on Moon · 6 MB · com transcrição ✅
+- [x] `7962381` 2025-02-09 · Researchers: Oldest Evidence of Lead Pollution Found in Greece · 4 MB · com transcrição ✅
+- [x] `7957412` 2025-02-06 · Study: Millions of Europeans Could Die from Heat by end of Century · 5 MB · com transcrição ✅
+- [x] `7962942` 2025-02-05 · New US Jet Breaks Sound Barrier in First Flight Test · 7 MB · com transcrição ✅
+- [x] `7958833` 2025-02-05 · Study Finds India’s Tiger Population Doubled in 12 Years · 6 MB · com transcrição ✅
+- [x] `7953686` 2025-02-04 · Huge Iceberg Could Threaten Penguins in the South Atlantic Ocean · 6 MB · com transcrição ✅
+- [x] `7953679` 2025-02-03 · Scientists Find ‘Chorus Waves’ in Unexpected Part of Space · 2 MB · com transcrição ✅
+- [x] `7957452` 2025-02-02 · Researchers: NASA Asteroid Samples Contain ‘Building Blocks’ of Life · 7 MB · com transcrição ✅
+- [x] `7947747` 2025-01-26 · Astronauts Stay Busy on International Space Station Awaiting Flight Home · 7 MB · com transcrição ✅
+- [x] `7946074` 2025-01-22 · Meta Ends Third-party Fact-Checking, Adds ‘Community Notes’ System · 6 MB · com transcrição ✅
+- [x] `7940597` 2025-01-22 · Researchers: Female Family Ties Important to Social Networks · 2 MB · com transcrição ✅
+- [x] `7938206` 2025-01-21 · Musk: Third Person Receives Computer-Brain Connection from Neuralink · 5 MB · com transcrição ✅
+- [x] `7940481` 2025-01-19 · Two New Private Spacecraft Launch to the Moon · 7 MB · com transcrição ✅
+- [x] `7937566` 2025-01-19 · Researchers Use Lasers to Study Ancient Peruvian Mummies · 4 MB · com transcrição ✅
+- [x] `7936902` 2025-01-15 · AI Tools Drive Many New Products at the CES 2025 Electronics Show · 8 MB · com transcrição ✅
+- [x] `7935379` 2025-01-15 · European and Japanese Spacecraft Examines Mercury’s Pole · 3 MB · com transcrição ✅
+- [x] `7932240` 2025-01-12 · NASA Says Spacecraft Made Closest-Ever Pass to Sun · 7 MB · com transcrição ✅
+- [x] `7926459` 2025-01-08 · Small Businesses Say US TikTok Ban Would Hurt Them · 6 MB · com transcrição ✅
+- [x] `7922471` 2025-01-05 · 2024 Another Big Year for Space Exploration · 7 MB · com transcrição ✅
+- [x] `7922439` 2025-01-05 · The Sky Promises Many Big Events in 2025 · 4 MB · com transcrição ✅
+- [x] `7915127` 2025-01-05 · Scientists Show Baby Mammoth Preserved for 50,000 Years in Siberia · 1 MB · com transcrição ✅
+- [x] `7911207` 2025-01-01 · Scientists Use Ancient Genes to Estimate Contact Between Humans, Neanderthals · 3 MB · com transcrição ✅
+- [x] `7911616` 2025-01-01 · AI Tools Often Used for Fake Product Reviews · 8 MB · com transcrição ✅
+- [x] `7911445` 2024-12-31 · Researchers: Giant Sloths, Mastodons Lived with Humans in Americas · 8 MB · com transcrição ✅
+- [x] `7907257` 2024-12-29 · Top Technology Stories of 2024 · 7 MB · com transcrição ✅
+- [x] `7907273` 2024-12-29 · Large Chilean Frog at Risk from Climate Change · 2 MB · com transcrição ✅
+- [x] `7902911` 2024-12-26 · Study: Around Half of US Teens Always Online · 4 MB · com transcrição ✅
+- [x] `7903147` 2024-12-25 · What Were Google’s Top Searches in 2024? · 5 MB · com transcrição ✅
+- [x] `7904421` 2024-12-25 · Saturn’s Rings Might Be Much Older Than Had Been Thought · 3 MB · com transcrição ✅
+- [x] `7904410` 2024-12-23 · Researchers Hope to Bring Back American Chestnuts · 5 MB · com transcrição ✅
+- [x] `7905637` 2024-12-22 · NASA Identifies Cause of Mars Helicopter’s Final Crash · 7 MB · com transcrição ✅
+- [x] `7899193` 2024-12-22 · Robot Leads Cattle to Greener Fields · 5 MB · com transcrição ✅
+- [x] `7902936` 2024-12-18 · Tech Tip: How to Protect Communications through Encryption · 6 MB · com transcrição ✅
+- [x] `7889701` 2024-12-17 · Geothermal Development Faces Barriers in Southeast Asia · 6 MB · com transcrição ✅
+- [x] `7898840` 2024-12-16 · NASA’s James Webb Confirms Continued Expansion of the Universe · 7 MB · com transcrição ✅
+- [x] `7900218` 2024-12-15 · Europe Launches Mission to Create Simulated Solar Eclipse · 5 MB · com transcrição ✅
+- [x] `7897352` 2024-12-15 · Google Announces Solution to a Big Problem in Quantum Computing · 5 MB · com transcrição ✅
+- [x] `7893260` 2024-12-12 · Study: Ancient Americans Depended Heavily on Mammoth for Food · 6 MB · com transcrição ✅
+- [x] `7896146` 2024-12-11 · TikTok Asks Court to Block US Ban, Seeks US Supreme Court Hearing · 5 MB · com transcrição ✅
+- [x] `7895944` 2024-12-11 · European Climate Agency: 2024 Is Likely Hottest Year on Record · 5 MB · com transcrição ✅
+- [x] `7890185` 2024-12-10 · Saving Sea Turtles on Northeastern US Coast · 2 MB · com transcrição ✅
+- [x] `7887493` 2024-12-08 · New Study Examines Whether Venus Had Liquid Water · 6 MB · com transcrição ✅
+- [x] `7884614` 2024-12-08 · Rare Birth Gives Hope to Endangered Deer · 2 MB · com transcrição ✅
+- [x] `7885671` 2024-12-04 · As Space Traffic Grows, UN Calls for More International Cooperation · 5 MB · com transcrição ✅
+- [x] `7881742` 2024-12-02 · Ancient Footprints Suggest 2 Human Species Were Neighbors in Kenya 1.5 Million Years Ago · 4 MB · com transcrição ✅
+- [x] `7876418` 2024-12-02 · Microsoft’s AI ‘Agents’ Aim to Take over Many Human Duties · 6 MB · com transcrição ✅
+- [x] `7873736` 2024-12-01 · Research of Galaxies Supports Einstein’s General Theory of Relativity · 6 MB · com transcrição ✅
+- [x] `7877912` 2024-12-01 · Scientists Publish Version of a Map of Human Body Cells · 2 MB · com transcrição ✅
+- [x] `7876630` 2024-11-28 · Astronomers Study Newly Discovered Fast-forming Exoplanet · 5 MB · com transcrição ✅
+- [x] `7877959` 2024-11-28 · ‘Mini Moon’ Object Moves Away from Earth’s Orbit · 6 MB · com transcrição ✅
+- [x] `7876664` 2024-11-27 · US Proposes Measures to Limit Google after Monopoly Ruling · 5 MB · com transcrição ✅
+- [x] `7876556` 2024-11-26 · Nations Agree to $300 Billion Deal at Climate Talks · 5 MB · com transcrição ✅
+- [x] `7871248` 2024-11-25 · Fossil from Germany Provides New Details about Ancient Flying Reptiles · 4 MB · com transcrição ✅
+- [x] `7872624` 2024-11-24 · NASA Reconnects with Voyager, Longest Serving Mission in History · 7 MB · com transcrição ✅
+- [x] `7870476` 2024-11-24 · American Companies Develop Unmanned Aircraft for Crops · 7 MB · com transcrição ✅
+- [x] `7873270` 2024-11-24 · Fossil Found in Brazil Shows Birds’ Brain Development · 5 MB · com transcrição ✅
+- [x] `7869263` 2024-11-21 · ‘A Great Situation:’ Canadian Town Lives with Polar Bears · 7 MB · com transcrição ✅
+- [x] `7870613` 2024-11-20 · Social Media Service Bluesky Adds Millions of Users Since US Election · 6 MB · com transcrição ✅
+- [x] `7865098` 2024-11-18 · South Korean Team Develops Wheels That Climb over Barriers · 3 MB · com transcrição ✅
+- [x] `7865155` 2024-11-18 · Study: Hawaiian Volcano Showed Signs Two Months before Exploding · 2 MB · com transcrição ✅
+- [x] `7864381` 2024-11-17 · Study: Chinese Rover Finds Evidence of Ancient Ocean on Mars · 6 MB · com transcrição ✅
+- [x] `7862519` 2024-11-14 · Scientists Identify Misunderstanding about Uranus · 6 MB · com transcrição ✅
+- [x] `7863772` 2024-11-14 · China Builds Test Version of Nuclear Reactor for Navy · 6 MB · com transcrição ✅
+- [x] `7855408` 2024-11-13 · Australia Plans Social Media Ban for Children under 16 · 5 MB · com transcrição ✅
+- [x] `7861453` 2024-11-13 · Researchers: Huge Drop in African Elephants · 5 MB · com transcrição ✅
+- [x] `7854182` 2024-11-12 · Webb Telescope Shows a Black Hole Breaking a Theoretical Limit · 6 MB · com transcrição ✅
+- [x] `7859792` 2024-11-12 · Europe Scientists Predict Another World Heat Record · 5 MB · com transcrição ✅
+- [x] `7853775` 2024-11-11 · Japan Launches World’s First Wooden Satellite · 6 MB · com transcrição ✅
+- [x] `7854402` 2024-11-10 · Study Finds Saturn’s Moon Titan has Huge Layer of Methane-filled Ice · 6 MB · com transcrição ✅
+- [x] `7847828` 2024-11-07 · Researchers Discover Large, Ancient Mayan City · 3 MB · com transcrição ✅
+- [x] `7851220` 2024-11-07 · Europe’s Space Agency Is in Talks with SpaceX to Cut Space Junk · 5 MB · com transcrição ✅
+- [x] `7844745` 2024-11-06 · US Approves Apple AirPods to Be Used as Hearing Aids · 6 MB · com transcrição ✅
+- [x] `7851082` 2024-11-05 · Researchers Discover World’s Oldest Tadpole · 3 MB · com transcrição ✅
+- [x] `7846588` 2024-11-03 · NASA to Launch Instrument to Study Water on Moon · 6 MB · com transcrição ✅
+- [x] `7848059` 2024-11-03 · Climate Extremes Continue, Bringing Floods to Spain · 3 MB · com transcrição ✅
+- [x] `7845327` 2024-10-31 · Large Fish Thought to Have Disappeared Found in Mekong River · 5 MB · com transcrição ✅
+- [x] `7819450` 2024-10-30 · What to Do if Your Phone Is Stolen or Lost · 8 MB · com transcrição ✅
+- [x] `7830889` 2024-10-29 · New Rice May Help Farmers in Japan Face Climate Change · 5 MB · com transcrição ✅
+- [x] `7836401` 2024-10-29 · Researchers Introduce Floating Drone to Transport Goods · 4 MB · com transcrição ✅
+- [x] `7839409` 2024-10-28 · Colombian Scientists Develop Substance to Protect Bees from Chemicals · 3 MB · com transcrição ✅
+- [x] `7838118` 2024-10-27 · Scientists Discover a Brown Dwarf Identified 30 Years Ago Is Two Objects · 6 MB · com transcrição ✅
+- [x] `7832945` 2024-10-27 · Study Finds How Egg and Sperm Connect · 2 MB · com transcrição ✅
+- [x] `7835669` 2024-10-27 · Ancient Meteorite Was a 'Fertilizer Bomb' for Life on Earth · 5 MB · com transcrição ✅
+- [x] `7837729` 2024-10-26 · US Agency Issues Final Rules for Flying Air Taxis · 5 MB · com transcrição ✅
+- [x] `7830342` 2024-10-23 · Caribbean Island of Anguilla Gets Big Lift from AI · 6 MB · com transcrição ✅
+- [x] `7827577` 2024-10-22 · Big Tech Companies Aim to Develop Small Nuclear Reactors · 7 MB · com transcrição ✅
+- [x] `7830536` 2024-10-22 · Study: Deep Ocean Heatwaves Highly 'Under-reported' · 4 MB · com transcrição ✅
+- [x] `7827758` 2024-10-21 · Scientists Expect More Solar Storms, Northern Lights · 4 MB · com transcrição ✅
+- [x] `7826267` 2024-10-21 · AI Can Improve Weather Predictions if Used with Traditional Methods · 6 MB · com transcrição ✅
+- [x] `7827536` 2024-10-20 · Scientists Say They Have Bred Corals to Better Resist Warm Oceans · 7 MB · com transcrição ✅
+- [x] `7824939` 2024-10-20 · A Chinese Laboratory Aims to Study Neutrinos · 8 MB · com transcrição ✅
+- [x] `7824353` 2024-10-16 · SpaceX Calls New Starship Test a Success, Captures Rocket at Landing · 6 MB · com transcrição ✅
+- [x] `7823319` 2024-10-16 · Scientists Recreate Head of Largest Ancient Bug · 2 MB · com transcrição ✅
+- [x] `7822058` 2024-10-16 · Fossil Discovery in Brazil Could Help Explain Rise of Dinosaurs · 3 MB · com transcrição ✅
+- [x] `7810432` 2024-10-14 · Scientists Map Fruit Fly Brain to Learn Its Functions · 5 MB · com transcrição ✅
+- [x] `7818115` 2024-10-13 · Europe Launches Spacecraft to Explore Asteroid Hit by NASA · 6 MB · com transcrição ✅
+- [x] `7817374` 2024-10-13 · Study: 610 Kinds of Birds Have Disappeared in Past 130,000 Years · 5 MB · com transcrição ✅
+- [x] `7816705` 2024-10-11 · Weather Experts: ‘We Cannot Control Hurricanes’ · 4 MB · com transcrição ✅
+- [x] `7813822` 2024-10-09 · Tech Tip: Instagram’s New Tools to Protect Young Users · 6 MB · com transcrição ✅
+- [x] `7816322` 2024-10-09 · Scientists Win Nobel in Chemistry for Predicting, Designing Proteins · 7 MB · com transcrição ✅
+- [x] `7813352` 2024-10-09 · Study: US Hurricanes Much Deadlier Than Government Estimates · 6 MB · com transcrição ✅
+- [x] `7814977` 2024-10-08 · Developers of AI Methods Win Nobel Prize in Physics · 6 MB · com transcrição ✅
+- [x] `7810826` 2024-10-08 · In Changing Climate, Scientists Develop Stronger Seeds for India · 4 MB · com transcrição ✅
+- [x] `7813384` 2024-10-07 · Two Americans Win Nobel Prize in Medicine for microRNA Discovery · 6 MB · com transcrição ✅
+- [x] `7809482` 2024-10-06 · NASA Follows Asteroid Moving Closer to Earth from Sun’s Orbit · 6 MB · com transcrição ✅
+- [x] `7806705` 2024-10-06 · Study: Replanting Same Trees Cannot Replace Burned Forests · 5 MB · com transcrição ✅
+- [x] `7807786` 2024-10-03 · Argentine Town Struggles with Parrot Invasion · 3 MB · com transcrição ✅
+- [x] `7805225` 2024-10-02 · US Seeks Ban on Chinese, Russian Tech for Self-Driving Vehicles · 7 MB · com transcrição ✅
+- [x] `7806553` 2024-10-02 · Everest Growing Taller than Expected · 6 MB · com transcrição ✅
+- [x] `7800840` 2024-09-29 · Study: Water Sources on Moon More Widespread than Thought · 6 MB · com transcrição ✅
+- [x] `7797015` 2024-09-25 · New California Laws Aim to Prevent AI Harm during Elections · 6 MB · com transcrição ✅
+- [x] `7794926` 2024-09-25 · Scientists Find Energy Jets Among the Universe’s Largest Structures · 6 MB · com transcrição ✅
+- [x] `7790810` 2024-09-22 · NASA Spacecraft to Look for Signs of Life on Jupiter’s Moon Europa · 6 MB · com transcrição ✅
+- [x] `7790975` 2024-09-19 · Black Women Mathematicians Receive Congressional Medals for Space Program Work · 4 MB · com transcrição ✅
+- [x] `7762893` 2024-09-18 · US Police Try AI for Help with Crime Reports · 7 MB · com transcrição ✅
+- [x] `7772471` 2024-09-17 · Companies Grow Cocoa Beans in Lab to Produce Chocolate · 5 MB · com transcrição ✅
+- [x] `7786430` 2024-09-16 · SpaceX Crew Returns to Earth after First Private Spacewalks · 5 MB · com transcrição ✅
+- [x] `7782117` 2024-09-15 · NASA Rocket Confirms Existence of Earth’s Hidden Electric Field · 6 MB · com transcrição ✅
+- [x] `7771009` 2024-09-15 · The Debate: Will AI Take Away Many Human Jobs? · 7 MB · com transcrição ✅
+- [x] `7773244` 2024-09-14 · In Greece, Village Appears when Lake Dries Up · 4 MB · com transcrição ✅
+- [x] `7778979` 2024-09-12 · Why Is Helium Causing Problems with Spacecraft? · 6 MB · com transcrição ✅
+- [x] `7780192` 2024-09-11 · Apple Launches New iPhone ‘Built for AI’ · 6 MB · com transcrição ✅
+- [x] `7777411` 2024-09-11 · World Produces 52 Million Metric Tons of Plastic Pollution Yearly · 6 MB · com transcrição ✅
+- [x] `7777376` 2024-09-09 · Climate Group: Summer 2024 Was Hottest on Record · 6 MB · com transcrição ✅
+- [x] `7773165` 2024-09-08 · SpaceX Mission to Include First Spacewalk for Private Citizens · 7 MB · com transcrição ✅
+- [x] `7765652` 2024-09-08 · Could Electricity for Bitcoin Mining Become Energy for AI? · 6 MB · com transcrição ✅
+- [x] `7765713` 2024-09-05 · Scientists Question if Melting Ice in Antarctica Will Continue to Increase · 6 MB · com transcrição ✅
+- [x] `7765975` 2024-09-04 · Tech Tip: How to Make your Smartphone Last Longer · 7 MB · com transcrição ✅
+- [x] `7763026` 2024-09-01 · Experts Question Boeing's Space Business after Starliner Failures · 11 MB · com transcrição ✅
+- [x] `7763868` 2024-08-29 · UN Chief Issues Urgent Warning of Danger from Rising Pacific Sea Levels · 4 MB · com transcrição ✅
+- [x] `7759367` 2024-08-28 · X Changes AI tool after Pressure to Reduce Misinformation · 6 MB · com transcrição ✅
+- [x] `7754318` 2024-08-28 · Scientists Study Amazon Dolphins in Effort to Prevent Deaths · 5 MB · com transcrição ✅
+- [x] `7759047` 2024-08-28 · Humans Show Birds How to Fly South for Winter · 4 MB · com transcrição ✅
+- [x] `7757646` 2024-08-26 · Telegram Chief Pavel Durov Arrested in France · 6 MB · com transcrição ✅
+- [x] `7753047` 2024-08-25 · Instrument Launched to Measure World’s Carbon, Methane · 7 MB · com transcrição ✅
+- [x] `7750103` 2024-08-22 · Astronomy Group Joins Effort to Establish Time Zone on the Moon · 4 MB · com transcrição ✅
+- [x] `7751341` 2024-08-21 · Tech Tip: How to Keep Your Chatbot Activity More Private · 7 MB · com transcrição ✅
+- [x] `7745913` 2024-08-19 · US Reporter Caught Using AI to Create False Quotes for Stories · 6 MB · com transcrição ✅
+- [x] `7744218` 2024-08-18 · New Study Suggests Mars Has Large Underground Ocean · 6 MB · com transcrição ✅
+- [x] `7736649` 2024-08-15 · Scientists Propose Idea to Warm Mars · 5 MB · com transcrição ✅
+- [x] `7742571` 2024-08-14 · Tech Tip: Google Wallet Now Creates Digital IDs from Photos · 6 MB · com transcrição ✅
+- [x] `7736668` 2024-08-14 · Study: Hottest Oceans in 400 Years Endanger Great Barrier Reef · 2 MB · com transcrição ✅
+- [x] `7739799` 2024-08-13 · Chinese Rocket Breaks Up in Space, Releasing Hundreds of Debris Pieces · 5 MB · com transcrição ✅
+- [x] `7736449` 2024-08-12 · Study: Moon’s Thin Atmosphere Likely Formed by Meteorite Strikes · 6 MB · com transcrição ✅
+- [x] `7734914` 2024-08-12 · World's Largest 3D Printed Community Nears Completion · 4 MB · com transcrição ✅
+- [x] `7735126` 2024-08-11 · Spacecraft Problems Could Keep NASA Astronauts at Space Station until February · 5 MB · com transcrição ✅
+- [x] `7730877` 2024-08-11 · Study: Andean Glacier Shrinking at Speed Not Seen Before · 3 MB · com transcrição ✅
+- [x] `7733423` 2024-08-08 · Are Microplastics Harmful? · 4 MB · com transcrição ✅
+- [x] `7733497` 2024-08-08 · Researchers Discover Very Small Human Ancestors · 3 MB · com transcrição ✅
+- [x] `7733698` 2024-08-07 · Judge Rules Google Has Illegal Monopoly over Search · 5 MB · com transcrição ✅
+- [x] `7726181` 2024-08-07 · Ecuador’s Galapagos Islands Face Many Threats · 6 MB · com transcrição ✅
+- [x] `7730562` 2024-08-06 · Severe Drought Returns to the Amazon Earlier Than Expected · 6 MB · com transcrição ✅
+- [x] `7731778` 2024-08-06 · Algae Blamed for Sickening California Sea Lions · 3 MB · com transcrição ✅
+- [x] `7727760` 2024-08-05 · Ancient Egyptian Woman’s Suffering Frozen in Final Scream · 4 MB · com transcrição ✅
+- [x] `7725068` 2024-08-05 · Taiwanese Company Seeks to Launch Rocket from Japan · 5 MB · com transcrição ✅
+- [x] `7726382` 2024-08-04 · NASA Rover Captures Rock Showing Possible Signs of Microbial Life · 5 MB · com transcrição ✅
+- [x] `7717027` 2024-08-01 · Study: ‘Super Jupiter’ Planet Takes 100 Years to Orbit Star · 6 MB · com transcrição ✅
+- [x] `7724190` 2024-07-31 · First Online Child Safety Bill Passes US Senate · 6 MB · com transcrição ✅
+- [x] `7713189` 2024-07-28 · Study: New Evidence Suggests Earth-like Exoplanet may Hold Liquid Ocean · 7 MB · com transcrição ✅
+- [x] `7702273` 2024-07-25 · Indonesia's Nickel Mining Hurting Forests · 7 MB · com transcrição ✅
+- [x] `7711099` 2024-07-24 · Businesses Recover from Major Worldwide Tech Outage · 7 MB · com transcrição ✅
+- [x] `7711151` 2024-07-24 · Climate Agency Again Reports Hottest Day Record on Earth · 5 MB · com transcrição ✅
+- [x] `7705272` 2024-07-23 · Researchers in Brazil Say Rain Uncovered Fossil of Old Dinosaur · 5 MB · com transcrição ✅
+- [x] `7705146` 2024-07-23 · Groups Warn of Conflict Between Loggers, Tribe in Peru · 5 MB · com transcrição ✅
+- [x] `7702447` 2024-07-22 · Ukrainian Companies Develop Robotic Vehicles to Fight Russia · 6 MB · com transcrição ✅
+- [x] `7694058` 2024-07-21 · Evidence of ‘Rotten Egg’ Gas Found on Jupiter-like Exoplanet · 6 MB · com transcrição ✅
+- [x] `7703652` 2024-07-21 · Japanese Scientists Make Robot Face ‘Smile’ with Lab-Grown Skin · 3 MB · com transcrição ✅
+- [x] `7699006` 2024-07-18 · Climate Change Affects Traditional Spearfishing · 4 MB · com transcrição ✅
+- [x] `7701950` 2024-07-17 · Tech Tip: Password Manager Can Simplify Logins, Improve Security · 6 MB · com transcrição ✅
+- [x] `7700416` 2024-07-17 · Rarest Whale in World Appears on New Zealand Beach · 2 MB · com transcrição ✅
+- [x] `7700713` 2024-07-17 · Scientists Find Cave on Moon That Could House Future Explorers · 4 MB · com transcrição ✅
+- [x] `7694125` 2024-07-16 · S. Korean Beauty Industry Using AI to Develop New Products · 4 MB · com transcrição ✅
+- [x] `7694318` 2024-07-14 · NASA Researchers End One-year Mars Habitat Mission · 6 MB · com transcrição ✅
+- [x] `7686795` 2024-07-14 · Ants Can Perform Amputations to Save Lives · 5 MB · com transcrição ✅
+- [x] `7689303` 2024-07-11 · Who Were the Denisovans, Ancestors of Modern Humans? · 7 MB · com transcrição ✅
+- [x] `7689794` 2024-07-11 · US Farmers Use Tree from India to Produce Proteins and Biofuel · 6 MB · com transcrição ✅
+- [x] `7692358` 2024-07-10 · NASCAR Introduces Electric Racer to Explore Sustainable Technologies · 6 MB · com transcrição ✅
+- [x] `7686654` 2024-07-10 · Scientists Find World’s Oldest Cave Painting in Indonesia · 4 MB · com transcrição ✅
+- [x] `7689625` 2024-07-09 · Researchers: Desert Moss Could Support Colonies on Mars · 3 MB · com transcrição ✅
+- [x] `7682723` 2024-07-07 · NASA Chooses SpaceX to Build a Vehicle to Deorbit Space Station · 7 MB · com transcrição ✅
+- [x] `7684015` 2024-07-07 · Nigeria’s Solar Projects Struggle to Power the Country · 7 MB · com transcrição ✅
+- [x] `7686347` 2024-07-07 · UN Agency: China Leading AI Patents Race · 3 MB · com transcrição ✅
+- [x] `7676304` 2024-07-04 · Researchers: Protecting 1% of Earth’s Surface Would Save Rare Wildlife · 5 MB · com transcrição ✅
+- [x] `7682500` 2024-07-03 · US States to Train Workers on AI in Workplace · 6 MB · com transcrição ✅
+- [x] `7682689` 2024-07-03 · Beryl May Mark Beginning of Dangerous Hurricane Season · 5 MB · com transcrição ✅
+- [x] `7676146` 2024-07-02 · South Sudan: Home to World's Largest Land Mammal Migration · 6 MB · com transcrição ✅
+- [x] `7681973` 2024-07-02 · Chinese Researchers Develop Robot Dogs to Assist the Blind · 4 MB · com transcrição ✅
+- [x] `7675965` 2024-07-01 · Study: Ancient Pig-like Animal Shows Early Brain Development · 5 MB · com transcrição ✅
+- [x] `7676410` 2024-06-30 · Astronauts’ Return Delayed as Boeing Aims to Fix Starliner Spacecraft · 5 MB · com transcrição ✅
+- [x] `7675642` 2024-06-30 · California Energy Deal Marks Big Step for Geothermal Power · 5 MB · com transcrição ✅
+- [x] `7668276` 2024-06-27 · Nigeria’s ‘Happy City’ Is Helpless Against Rising Sea · 7 MB · com transcrição ✅
+- [x] `7674742` 2024-06-27 · Cows, Pigs Face Carbon Tax in Denmark · 5 MB · com transcrição ✅
+- [x] `7674824` 2024-06-26 · Demand for AI Computing Power Makes Nvidia a Top Valued Company · 6 MB · com transcrição ✅
+- [x] `7665557` 2024-06-26 · Scientists Discover ‘Awakening’ Center of a Distant Galaxy · 5 MB · com transcrição ✅
+- [x] `7669742` 2024-06-25 · Chinese Spacecraft Brings Moon Samples Back to Earth · 4 MB · com transcrição ✅
+- [x] `7668574` 2024-06-25 · Wild Cat Is Back from Near Extinction · 5 MB · com transcrição ✅
+- [x] `7660908` 2024-06-24 · Brazil Aims to Become Major Rare Earths Supplier · 7 MB · com transcrição ✅
+- [x] `7664089` 2024-06-23 · NASA Says Nova Explosion to Be ‘Once-in-Lifetime’ Event in Night Sky · 6 MB · com transcrição ✅
+- [x] `7661137` 2024-06-20 · Remains of a Rare Flying Reptile Dug Up in Australia · 4 MB · com transcrição ✅
+- [x] `7659640` 2024-06-19 · Apple Partners with OpenAI to Bring AI Tools to iOS Devices · 6 MB · com transcrição ✅
+- [x] `7655053` 2024-06-17 · Research Explores How Space Travel Affects Human Body · 5 MB · com transcrição ✅
+- [x] `7651381` 2024-06-16 · Small Stars Might Offer Best Environment for Earth-like Planets · 6 MB · com transcrição ✅
+- [x] `7654548` 2024-06-16 · Chinese Company Develops Robots with Facial Expressions · 3 MB · com transcrição ✅
+- [x] `7651744` 2024-06-15 · African Elephants Call, Answer to Individual Names · 4 MB · com transcrição ✅
+- [x] `7647332` 2024-06-14 · Modern Horse Traces Origin to 4200 Years Ago · 5 MB · com transcrição ✅
+- [x] `7647544` 2024-06-14 · Researchers: Climate Change Made Brazil’s Floods Twice as Likely · 3 MB · com transcrição ✅
+- [x] `7652759` 2024-06-12 · Will AI Systems Run Out of Publicly Available Data on the Internet? · 8 MB · com transcrição ✅
+- [x] `7643740` 2024-06-12 · Olympic Athletes Bring Cooling Technology to Paris Games · 5 MB · com transcrição ✅
+- [x] `7644502` 2024-06-09 · South Korea Establishes Space Agency, Targets Mars Landing · 6 MB · com transcrição ✅
+- [x] `7645871` 2024-06-09 · World’s Largest Camera for Astronomy Reaches Chilean Mountaintop · 4 MB · com transcrição ✅
+- [x] `7626128` 2024-06-07 · Australian Seed Company Tests AI Gene Editing in Wheat · 4 MB · com transcrição ✅
+- [x] `7642754` 2024-06-05 · Chinese Spacecraft Collects Samples from Far Side of Moon · 6 MB · com transcrição ✅
+- [x] `7644037` 2024-06-05 · After Delays, Boeing Launches Astronauts into Orbit · 4 MB · com transcrição ✅
+- [x] `7636481` 2024-06-04 · Researchers: Bacteria Could Help Reduce 'Greenhouse' Gas · 6 MB · com transcrição ✅
+- [x] `7636293` 2024-06-03 · NASA Spacecraft Unlocks Asteroid Dinkinesh’s History · 4 MB · com transcrição ✅
+- [x] `7636671` 2024-06-02 · New Data Suggest Widespread Volcanic Activity on Venus · 6 MB · com transcrição ✅
+- [x] `7629869` 2024-06-02 · Scientists: Climate Change, Growth Worsen Effects of East African Rains · 3 MB · com transcrição ✅
+- [x] `7634064` 2024-06-02 · German Scientists Seek Public’s Help to Count Insects This Summer · 3 MB · com transcrição ✅
+- [x] `7624547` 2024-06-01 · Cuban Scientist Experiments with Asian Silkworms · 4 MB · com transcrição ✅
+- [x] `7633330` 2024-05-29 · Airbus Truck Fitted with Airplane Controls to Test Self-taxiing · 7 MB · com transcrição ✅
+- [x] `7624570` 2024-05-29 · Sun’s Magnetic Field Forms Close to Surface · 3 MB · com transcrição ✅
+- [x] `7621438` 2024-05-27 · Study Explores History of Cockroaches · 3 MB · com transcrição ✅
+- [x] `7624454` 2024-05-26 · New Rocket Engine Could Cut Travel Time to Mars from Years to Months · 6 MB · com transcrição ✅
+- [x] `7616590` 2024-05-26 · How to Protect Your Car from Being Stolen · 5 MB · com transcrição ✅
+- [x] `7615312` 2024-05-25 · Study Reveals History, Travels of Baobab Tree · 4 MB · com transcrição ✅
+- [x] `7622698` 2024-05-25 · Researchers in Australia Develop a ‘Water Harvester’ · 3 MB · com transcrição ✅
+- [ ] `7621565` 2024-05-23 · Microsoft Announces New PCs with Built-in AI · tamanho no download · com transcrição
+- [ ] `7620388` 2024-05-23 · Businesses Aim to Get More Africans Using Smartphones · tamanho no download · com transcrição
+- [ ] `7622826` 2024-05-22 · Business, Political Leaders Agree to Safely Develop, Deploy AI · tamanho no download · com transcrição
+- [ ] `7622484` 2024-05-22 · When Does Air Turbulence Become Dangerous? · tamanho no download · com transcrição
+- [ ] `7620952` 2024-05-21 · Scarlett Johansson Says ChatGPT Voice ‘Similar’ to Hers · tamanho no download · com transcrição
+- [ ] `7614709` 2024-05-21 · Study: Tree Rings Show Summer of 2023 Was Very Hot · tamanho no download · com transcrição
+- [ ] `7619598` 2024-05-20 · Blue Origin Sends Oldest Person into Space · tamanho no download · com transcrição
+- [ ] `7615173` 2024-05-19 · Severe Solar Storm Hits Earth, Causing Colorful Light Shows · tamanho no download · com transcrição
+- [ ] `7615340` 2024-05-18 · Scientists in Thailand Free Endangered Sea Turtles into the Wild · tamanho no download · com transcrição
+- [ ] `7610948` 2024-05-16 · New Study Examines How Elephants Say ‘Hello’ · tamanho no download · com transcrição
+- [ ] `7611175` 2024-05-16 · AI Helps Woman Regain Voice after Brain Surgery · tamanho no download · com transcrição
+- [ ] `7609631` 2024-05-15 · Researchers: Smarter Vehicles Could Greatly Change Traffic Signals · tamanho no download · com transcrição
+- [ ] `7610641` 2024-05-14 · Two Win World Food Prize for Securing Agricultural Seeds · tamanho no download · com transcrição
+- [ ] `7605113` 2024-05-12 · NASA Details Plans for Railway System on the Moon · tamanho no download · com transcrição
+- [ ] `7604874` 2024-05-12 · US Plans to Limit American-made AI Models in China · tamanho no download · com transcrição
+- [ ] `7601837` 2024-05-11 · Scientists Claim Discovery of Sperm Whales’ Communication System · tamanho no download · com transcrição
+- [ ] `7604891` 2024-05-11 · Astronomers Find Super-hot ‘Super-Earth’ · tamanho no download · com transcrição
+- [ ] `7605052` 2024-05-10 · Extreme Weather Seems Nearly Everywhere · tamanho no download · com transcrição
+- [ ] `7604264` 2024-05-09 · Report: 2023 a Big Year for Renewable Energy · tamanho no download · com transcrição
+- [ ] `7602802` 2024-05-08 · Report: US Military Falling Behind in Sea Drone Development · tamanho no download · com transcrição
+- [ ] `7601369` 2024-05-08 · New Research Shows How Early Humans Lived Before Agriculture · tamanho no download · com transcrição
+- [ ] `7601128` 2024-05-08 · Orangutan Appears to Use Plant to Treat Wound · tamanho no download · com transcrição
+- [ ] `7601615` 2024-05-07 · Boeing Delays First Crewed Launch of Starliner Spacecraft · tamanho no download · com transcrição
+- [ ] `7595680` 2024-05-06 · Scientists Argue over Intelligence of T. Rex · tamanho no download · com transcrição
+- [ ] `7596239` 2024-05-05 · NASA Extends Laser Communication in Space to 226 Million Kilometers · tamanho no download · com transcrição
+- [ ] `7595327` 2024-05-05 · Scientists Explore How to Grow Crops on Mars · tamanho no download · com transcrição
+- [ ] `7594943` 2024-05-04 · Chilean Company Uses AI to Reproduce Turtle Soup · tamanho no download · com transcrição
+- [ ] `7595728` 2024-05-04 · Driverless Trucks Set to Hit US Highways · tamanho no download · com transcrição
+- [ ] `7592092` 2024-05-03 · China to Launch Spacecraft to Far Side of the Moon · tamanho no download · com transcrição
+- [ ] `7593709` 2024-05-01 · How TikTok’s Technology Makes the Service Popular · tamanho no download · com transcrição
+- [ ] `7586903` 2024-05-01 · New Research Learns Evolution of Flowering Plants · tamanho no download · com transcrição
+- [ ] `7588502` 2024-04-30 · Scientists Concerned about Bird Flu Among Cows · tamanho no download · com transcrição
+- [ ] `7585105` 2024-04-29 · Huge 3D Printer Aims to Cut Building Time, Labor Costs · tamanho no download · com transcrição
+- [ ] `7585439` 2024-04-28 · Why Is Methane Gas Coming Out of the Ground on Mars? · tamanho no download · com transcrição
+- [ ] `7585060` 2024-04-28 · Corals May Have Been First Glow-in-the-Dark Animals · tamanho no download · com transcrição
+- [ ] `7583320` 2024-04-24 · GPS ‘Spoofing’ in Conflict Areas Puts Other Aircraft at Risk · tamanho no download · com transcrição
+- [ ] `7576017` 2024-04-24 · Study: Climate Change Could Cost $38 Trillion by 2050 · tamanho no download · com transcrição
+- [ ] `7583314` 2024-04-24 · US to Require Sale or Ban of TikTok · tamanho no download · com transcrição
+- [ ] `7575827` 2024-04-24 · What to Do If Your Personal Data Has Been Exposed · tamanho no download · com transcrição
+- [ ] `7575803` 2024-04-22 · Report: 2023 a Big Year for Wind Energy Projects · tamanho no download · com transcrição
+- [ ] `7580260` 2024-04-22 · Climate Agencies: Europe Is Fastest-warming Land Mass · tamanho no download · com transcrição
+- [ ] `7575867` 2024-04-21 · NASA Seeks New Way to Bring Mars Rocks to Earth · tamanho no download · com transcrição
+- [ ] `7575968` 2024-04-21 · Ancient Snake Believed to Be Longer Than School Bus · tamanho no download · com transcrição
+- [ ] `7574209` 2024-04-20 · Discover Milky Way’s Second-largest Known Black Hole · tamanho no download · com transcrição
+- [ ] `7575809` 2024-04-20 · Giant Ocean Reptile Discovered by Father, Daughter · tamanho no download · com transcrição
+- [ ] `7572045` 2024-04-18 · US Company Develops Cement-making Method that Reduces Carbon · tamanho no download · com transcrição
+- [ ] `7573861` 2024-04-17 · Report: Bots Now Make Up Nearly Half of Worldwide Internet Traffic · tamanho no download · com transcrição
+- [ ] `7573766` 2024-04-17 · Researchers Study Coffee’s Beginnings · tamanho no download · com transcrição
+- [ ] `7573914` 2024-04-17 · Dinosaurs Displayed Fast Growth Rate Early · tamanho no download · com transcrição
+- [ ] `7566240` 2024-04-16 · Report: Company Plans Major Human Testing of Brain-Computer Device · tamanho no download · com transcrição
+- [ ] `7572317` 2024-04-16 · Scientists: Coral Bleaching Happens Around the World · tamanho no download · com transcrição
+- [ ] `7566994` 2024-04-14 · NASA Looks to Private Companies to Develop New Moon Vehicles · tamanho no download · com transcrição
+- [ ] `7557386` 2024-04-14 · Technology Helps Speed Up Tourist Entry into US · tamanho no download · com transcrição
+- [ ] `7563120` 2024-04-12 · Near-miss Cyberattack Worries Officials, Tech Industry · tamanho no download · com transcrição
+- [ ] `7561782` 2024-04-11 · Tech Companies Want to Build Artificial General Intelligence · tamanho no download · com transcrição
+- [ ] `7564405` 2024-04-10 · OpenAI Introduces Voice Cloning Tool, But Waits for Public Release · tamanho no download · com transcrição
+- [ ] `7555186` 2024-04-09 · Study Aims to Find Out Why Some People Are Left-handed · tamanho no download · com transcrição
+- [ ] `7562974` 2024-04-09 · EU Climate Agency: Another Record High Temperature for March · tamanho no download · com transcrição
+- [ ] `7555600` 2024-04-07 · Mars Explorer Arrives at New Area in Search for Evidence of Water, Life · tamanho no download · com transcrição
+- [ ] `7552311` 2024-04-07 · In Taiwan, Civic Group Combats False News with Patience · tamanho no download · com transcrição
+- [ ] `7555588` 2024-04-07 · NASA Wants Faster Clock for Moon · tamanho no download · com transcrição
+- [ ] `7557190` 2024-04-06 · As Climate Changes, Herders Feed Reindeer · tamanho no download · com transcrição
+- [ ] `7552383` 2024-04-04 · Deforestation, Severe Weather Worsen Disasters in Indonesia · tamanho no download · com transcrição
+- [ ] `7553988` 2024-04-03 · Google to Destroy Billions of Personal Data Files as Part of Legal Settlement · tamanho no download · com transcrição
+- [ ] `7546185` 2024-04-03 · Where Did Modern Humans Go after Africa? · tamanho no download · com transcrição
+- [ ] `7547467` 2024-04-02 · Scientists Learn More about Black Hole at Center of Our Galaxy · tamanho no download · com transcrição
+- [ ] `7541820` 2024-04-01 · Scientists Identify Building Blocks of Milky Way · tamanho no download · com transcrição
+- [ ] `7549307` 2024-04-01 · How Well Does Your Dog Understand You? · tamanho no download · com transcrição
+- [ ] `7552170` 2024-04-01 · Gmail Launched 20 Years Ago on April Fools’ Day · tamanho no download · com transcrição
+- [ ] `7547858` 2024-03-31 · NASA Seeks New Discoveries During Total Solar Eclipse · tamanho no download · com transcrição
+- [ ] `7546221` 2024-03-31 · Hyperloop Center Aims to Develop Transport Technology · tamanho no download · com transcrição
+- [ ] `7543097` 2024-03-30 · Scientists Say Bird Flu Is Hurting World’s Seal Population · tamanho no download · com transcrição
+- [ ] `7545989` 2024-03-29 · AI-operated Robots Write Letters for Humans · tamanho no download · com transcrição
+- [ ] `7537238` 2024-03-28 · Study of 'Twin' Stars Suggests Many Planets Might Be Exiles · tamanho no download · com transcrição
+- [ ] `7538604` 2024-03-28 · Study Describes More Details on Asteroid’s Crash with Spacecraft · tamanho no download · com transcrição
+- [ ] `7545764` 2024-03-27 · Florida Approves Law Banning Social Media for Children under 14 · tamanho no download · com transcrição
+- [ ] `7537253` 2024-03-27 · How to Find AI ‘Deepfake’ Images · tamanho no download · com transcrição
+- [ ] `7537429` 2024-03-25 · UN Report: Electronic Waste Is Piling up · tamanho no download · com transcrição
+- [ ] `7539157` 2024-03-25 · Creature Offers Clues on Amphibian Evolution · tamanho no download · com transcrição
+- [ ] `7537630` 2024-03-24 · NASA: Starship Test Flight Marked Progress toward Moon Landing Plans · tamanho no download · com transcrição
+- [ ] `7526249` 2024-03-24 · Study of Polyglots Shows How Brain Deals with Language · tamanho no download · com transcrição
+- [ ] `7535767` 2024-03-24 · US Quickly Adds Storage Centers for Electricity · tamanho no download · com transcrição
+- [ ] `7532567` 2024-03-23 · South Korean Scientists Develop ‘Beef Rice’ · tamanho no download · com transcrição
+- [ ] `7535794` 2024-03-22 · AI Robot Helps Find Sick Tulips in Netherlands · tamanho no download · com transcrição
+- [ ] `7535386` 2024-03-20 · US Libraries Struggle to Pay for Costly Digital Books · tamanho no download · com transcrição
+- [ ] `7532204` 2024-03-18 · Report: Thousands More Chemicals in Plastics than Estimated · tamanho no download · com transcrição
+- [ ] `7528270` 2024-03-17 · North America Prepares for 2024 Total Solar Eclipse · tamanho no download · com transcrição
+- [ ] `7528271` 2024-03-17 · Study Documents Headaches Experienced by Astronauts in Space · tamanho no download · com transcrição
+- [ ] `7528113` 2024-03-16 · AI Adding to Threat of Election Disinformation Worldwide · tamanho no download · com transcrição
+- [ ] `7527677` 2024-03-14 · What Is Pi Day? · tamanho no download · com transcrição
+- [ ] `7526509` 2024-03-14 · Europe Approves AI Law · tamanho no download · com transcrição
+- [ ] `7525767` 2024-03-13 · US Insurance Group Rates Most Driver Assistance Systems ‘Poor’ · tamanho no download · com transcrição
+- [ ] `7519309` 2024-03-13 · Stone Tools Might Be Earliest Evidence of Human Ancestors in Europe · tamanho no download · com transcrição
+- [ ] `7517254` 2024-03-12 · US Agency Warns: Mass Coral Bleaching Expected in Near Future · tamanho no download · com transcrição
+- [ ] `7516226` 2024-03-11 · Pacific’s Gray Whale Found off Atlantic Coast · tamanho no download · com transcrição
+- [ ] `7519238` 2024-03-10 · New Data Suggests Jupiter’s Moon Europa Has Less Oxygen than Expected · tamanho no download · com transcrição
+- [ ] `7515043` 2024-03-09 · Mountains of Sand: Researchers Uncover ‘Secrets’ of African Sand Dune · tamanho no download · com transcrição
+- [ ] `7518298` 2024-03-09 · Europe’s Digital Act Forces Tech Companies to Change · tamanho no download · com transcrição
+- [ ] `7517668` 2024-03-08 · Russia, China Aim to Put a Nuclear Plant on the Moon · tamanho no download · com transcrição
+- [ ] `7511350` 2024-03-06 · Virtual Fences for Cows Show Benefits · tamanho no download · com transcrição
+- [ ] `7514486` 2024-03-06 · Don’t Put Your Wet Phone in Bag of Rice · tamanho no download · com transcrição
+- [ ] `7513306` 2024-03-04 · Why Is Elon Musk Bringing Legal Action Against OpenAI? · tamanho no download · com transcrição
+- [ ] `7509401` 2024-03-03 · Study: NASA Space Strike Might Have Reshaped an Asteroid · tamanho no download · com transcrição
+- [ ] `7508597` 2024-03-02 · How Did Human Ancestors Lose Their Tails? · tamanho no download · com transcrição
+- [ ] `7508501` 2024-02-29 · In Dubai, a Race for ‘Iron Men’ Wearing Jet Suits · tamanho no download · com transcrição
+- [ ] `7506314` 2024-02-29 · Arctic Vault Gets More Seeds · tamanho no download · com transcrição
+- [ ] `7505105` 2024-02-28 · How to Use AI Tools to Improve Quality of Internet Searches · tamanho no download · com transcrição
+- [ ] `7498399` 2024-02-25 · Scientists Identify Possibly Brightest Object in the Universe · tamanho no download · com transcrição
+- [ ] `7498692` 2024-02-25 · How Do Whales 'Sing?' · tamanho no download · com transcrição
+- [ ] `7496057` 2024-02-25 · Central and Southern US Prepares for a Cicada Invasion Last Seen in 1803 · tamanho no download · com transcrição
+- [ ] `7498172` 2024-02-24 · Hot Seawater Hurts Coral Restoration Effort in Florida Keys · tamanho no download · com transcrição
+- [ ] `7500002` 2024-02-23 · Private Spacecraft Makes First US Moon Landing in More than 50 Years · tamanho no download · com transcrição
+- [ ] `7495619` 2024-02-23 · Cuban Biologists Solve Mysteries of Bird Migration · tamanho no download · com transcrição
+- [ ] `7489953` 2024-02-22 · Science Celebrating 200 Years of Dinosaur Research · tamanho no download · com transcrição
+- [ ] `7496558` 2024-02-21 · Study Finds Majority of Retired People Enjoy VR · tamanho no download · com transcrição
+- [ ] `7494955` 2024-02-21 · Musk: Neuralink Patient Able to Control Computer Mouse by Thinking · tamanho no download · com transcrição
+- [ ] `7491005` 2024-02-20 · OpenAI Announces New Video Generator · tamanho no download · com transcrição
+- [ ] `7491134` 2024-02-20 · Pregnant Stingray Offers Rare Lesson of Biology · tamanho no download · com transcrição
+- [ ] `7488805` 2024-02-19 · Study: Climate Change Diet Not Good for Polar Bears · tamanho no download · com transcrição
+- [ ] `7489063` 2024-02-19 · Groups Seek US Endangered Protection for Horseshoe Crabs · tamanho no download · com transcrição
+- [ ] `7489499` 2024-02-18 · Study: Collapse of Ocean Currents Could Cause Major Climate Problems · tamanho no download · com transcrição
+- [ ] `7489192` 2024-02-18 · Microsoft: State-supported Hackers Using Its AI Tools · tamanho no download · com transcrição
+- [ ] `7485639` 2024-02-16 · UN Says One-fifth of Migrating Animals at Risk of Extinction · tamanho no download · com transcrição
+- [ ] `7487601` 2024-02-15 · Humans Seek Connections with AI Chatbots · tamanho no download · com transcrição
+- [ ] `7489064` 2024-02-15 · Another Private US Company Aims for the Moon · tamanho no download · com transcrição
+- [ ] `7487407` 2024-02-14 · Biden Campaign Defends Decision to Put President on TikTok · tamanho no download · com transcrição
+- [ ] `7481305` 2024-02-13 · Climate Change Fueling Disappearance of Central Asia’s Aral Sea · tamanho no download · com transcrição
+- [ ] `7484026` 2024-02-13 · Scientists: Icy Moon of Saturn Likely Has an Underground Ocean · tamanho no download · com transcrição
+- [ ] `7481484` 2024-02-12 · Monarch Butterfly Population Declines in Mexico · tamanho no download · com transcrição
+- [ ] `7480106` 2024-02-11 · NASA Launches New Satellite to Study Oceans, Atmosphere · tamanho no download · com transcrição
+- [ ] `7478481` 2024-02-11 · Experts Propose a Stronger ‘Category 6’ for Hurricane · tamanho no download · com transcrição
+- [ ] `7478419` 2024-02-08 · Has Earth Warmed More Than We Thought? · tamanho no download · com transcrição
+- [ ] `7477855` 2024-02-08 · Private Missions Launch Debate over What to Permit on Moon · tamanho no download · com transcrição
+- [ ] `7472103` 2024-02-07 · Apple: Vision Pro Headset Enables ‘Spatial Computing’ · tamanho no download · com transcrição
+- [ ] `7471802` 2024-02-07 · Sea Otters Help Save California’s Wetlands · tamanho no download · com transcrição
+- [ ] `7471685` 2024-02-05 · Russian Cosmonaut Sets Record for Time in Space · tamanho no download · com transcrição
+- [ ] `7467223` 2024-02-04 · NASA's Mars Helicopter Ends Service after 'History-making' Mission · tamanho no download · com transcrição
+- [ ] `7466468` 2024-02-04 · Research Suggests Bright Lights Confuse Insects · tamanho no download · com transcrição
+- [ ] `7463877` 2024-02-04 · Part-time Detectives Find Problems in Medical, Scientific Research · tamanho no download · com transcrição
+- [ ] `7463775` 2024-02-03 · Webb Telescope Captures Images of 19 Spiral Galaxies · tamanho no download · com transcrição
+- [ ] `7464489` 2024-01-31 · Elon Musk’s Neuralink Announces First Human Implant · tamanho no download · com transcrição
+- [ ] `7458881` 2024-01-30 · Researchers Announce Successful Rhino Embryo Transfer · tamanho no download · com transcrição
+- [ ] `7461987` 2024-01-29 · Japanese Spacecraft Regains Power after Moon Landing · tamanho no download · com transcrição
+- [ ] `7458018` 2024-01-28 · New Evidence Suggests a Large Water Ice Supply near Mars’ Equator · tamanho no download · com transcrição
+- [ ] `7457482` 2024-01-28 · Apple Releases New Stolen Device Protection · tamanho no download · com transcrição
+- [ ] `7455835` 2024-01-28 · Scientists Find New Penguins Colonies in Antarctica · tamanho no download · com transcrição
+- [ ] `7451574` 2024-01-26 · Scientists Map Largest Deep-Sea Coral Reef off US Atlantic Coast · tamanho no download · com transcrição
+- [ ] `7457034` 2024-01-25 · Japan’s Moon Lander Hits Its Target · tamanho no download · com transcrição
+- [ ] `7455392` 2024-01-24 · ‘Deepfake’ of Biden’s Voice Called Early Example of US Election Disinformation · tamanho no download · com transcrição
+- [ ] `7446472` 2024-01-21 · NASA Prepares for First Flight of Its New Supersonic Jet · tamanho no download · com transcrição
+- [ ] `7437863` 2024-01-21 · Researchers Discover Lost Cities in Amazon · tamanho no download · com transcrição
+- [ ] `7437463` 2024-01-18 · Researchers Find Link to Nerve Disease in Ancient DNA · tamanho no download · com transcrição
+- [ ] `7443964` 2024-01-17 · What Are Hypersonic Weapons and Which Nations Have Them? · tamanho no download · com transcrição
+- [ ] `7433093` 2024-01-15 · British Judges Get Permission to Use AI to Help with Writing · tamanho no download · com transcrição
+- [ ] `7436149` 2024-01-15 · Study: Largest Ape Went Extinct Because of Climate Change · tamanho no download · com transcrição
+- [ ] `7436469` 2024-01-14 · NASA Delays Moon Missions Over Technical, Safety Problems · tamanho no download · com transcrição
+- [ ] `7434621` 2024-01-10 · Top Technology Products at CES 2024 · tamanho no download · com transcrição
+- [ ] `7428465` 2024-01-10 · New Computer Keyboards to have AI Key · tamanho no download · com transcrição
+- [ ] `7433177` 2024-01-09 · Climate Agency: 2023 Broke Global Heat Record · tamanho no download · com transcrição
+- [ ] `7431356` 2024-01-08 · US Company Launches First Private Mission to the Moon · tamanho no download · com transcrição
+- [ ] `7427635` 2024-01-07 · Big Space Missions Planned for 2024 · tamanho no download · com transcrição
+- [ ] `7426070` 2024-01-04 · Forest Service Moving Trees to Save Them · tamanho no download · com transcrição
+- [ ] `7425422` 2024-01-03 · Japanese Experiment Breaks Record for Internet Traffic Speed · tamanho no download · com transcrição
+- [ ] `7416016` 2024-01-01 · NASA Aims to Put Human-like Robots in Space · tamanho no download · com transcrição
+- [ ] `7414703` 2023-12-31 · 2023 Was Another Big Year for Space Missions · tamanho no download · com transcrição
+- [ ] `7416414` 2023-12-30 · Arizona Company Works to Recycle Old Solar Panels · tamanho no download · com transcrição
+- [ ] `7413588` 2023-12-28 · The Year in Social Media · tamanho no download · com transcrição
+- [ ] `7413386` 2023-12-27 · Top Technology Stories of 2023 · tamanho no download · com transcrição
+- [ ] `7414901` 2023-12-27 · Looking at the Endangered Species Act after 50 Years · tamanho no download · com transcrição
+- [ ] `7409308` 2023-12-26 · China Proposes More Rules for Online Gaming · tamanho no download · com transcrição
+- [ ] `7407555` 2023-12-26 · California Permits Turning Wastewater to Drinking Water · tamanho no download · com transcrição
+- [ ] `7407145` 2023-12-24 · NASA Finds Material that Could Support Possible Life on Saturn’s Moon · tamanho no download · com transcrição
+- [ ] `7403954` 2023-12-20 · 2023: A Big Year for Artificial Intelligence · tamanho no download · com transcrição
+- [ ] `7405809` 2023-12-20 · Cat Steals the Show in Video Sent by Laser from Space · tamanho no download · com transcrição
+- [ ] `7398407` 2023-12-19 · Chinese Chipmaking Company Avoids US Restrictions · tamanho no download · com transcrição
+- [ ] `7399612` 2023-12-17 · Scientists Create ‘Biocomputer’ with Lab-Grown Brain Tissue · tamanho no download · com transcrição
+- [ ] `7398619` 2023-12-17 · A Short History of UN Climate Deal Promises · tamanho no download · com transcrição
+- [ ] `7393447` 2023-12-14 · Indonesian Bird Could Face New Threat from Capital City Development · tamanho no download · com transcrição
+- [ ] `7393766` 2023-12-14 · Mobile App Helps People Seeking Money from Strangers · tamanho no download · com transcrição
+- [ ] `7396589` 2023-12-13 · Jury Rules Google App Store Operates as Monopoly · tamanho no download · com transcrição
+- [ ] `7396710` 2023-12-13 · At COP28, Nations Agree to Move away from Fossil Fuels · tamanho no download · com transcrição
+- [ ] `7395268` 2023-12-12 · How Will Europe’s New Artificial Intelligence Rules Affect the World? · tamanho no download · com transcrição
+- [ ] `7393785` 2023-12-12 · Bird Flu Kills Hundreds of Seals and Sea Lions in Brazil · tamanho no download · com transcrição
+- [ ] `7387216` 2023-12-10 · Scientists Discover Six Planet System Orbiting in ‘Perfect Harmony’ · tamanho no download · com transcrição
+- [ ] `7389722` 2023-12-10 · Researchers Make Surprising Discovery about Ancient Mosquitoes · tamanho no download · com transcrição
+- [ ] `7388799` 2023-12-08 · India Works to Build World’s Largest Renewable Energy Project · tamanho no download · com transcrição
+- [ ] `7387212` 2023-12-07 · Technology Industry Divided over How to Govern AI Development · tamanho no download · com transcrição
+- [ ] `7383818` 2023-12-06 · System Tested in US Can Charge Electric Vehicles as they Drive · tamanho no download · com transcrição
+- [ ] `7386814` 2023-12-06 · Scientists: 2023 Would Be Warmest Year on Record · tamanho no download · com transcrição
+- [ ] `7366234` 2023-12-05 · Growing Plants to Save Australia's Koalas · tamanho no download · com transcrição
+- [ ] `7380629` 2023-12-04 · Extreme Sleep Behavior of Antarctic Penguins · tamanho no download · com transcrição
+- [ ] `7379281` 2023-12-03 · NASA Continues Mars Helicopter Experiments, Tests New Design on Earth · tamanho no download · com transcrição
+- [ ] `7379252` 2023-12-03 · Company Works with Google to Provide Energy from the Earth’s Heat · tamanho no download · com transcrição
+- [ ] `7374013` 2023-11-29 · Google to Start Removing ‘Inactive’ User Accounts · tamanho no download · com transcrição
+- [ ] `7368795` 2023-11-29 · No Easy Solution for Carbon Capture · tamanho no download · com transcrição
+- [ ] `7365842` 2023-11-28 · Reports Say World is ‘Off Track’ in Fighting Climate Change · tamanho no download · com transcrição
+- [ ] `7366203` 2023-11-26 · NASA Laser Communication Test Gets Data from 16 Million Kilometers Away · tamanho no download · com transcrição
+- [ ] `7364589` 2023-11-23 · These Coral Reefs Are Doing Well in Gulf of Mexico · tamanho no download · com transcrição
+- [ ] `7362904` 2023-11-23 · Automakers Seek to Produce EV Vehicles with Fewer Rare Earths · tamanho no download · com transcrição
+- [ ] `7348962` 2023-11-22 · Indian Cloud-seeding Project Aims to Produce Rain to Clear Pollution · tamanho no download · com transcrição
+- [ ] `7356507` 2023-11-22 · US Aims to Increase Battery Production · tamanho no download · com transcrição
+- [ ] `7362971` 2023-11-20 · Top Leadership Changes at ChatGPT Maker OpenAI · tamanho no download · com transcrição
+- [ ] `7358138` 2023-11-19 · Study: AI Robot Finds Way to Produce Oxygen from Water on Mars · tamanho no download · com transcrição
+- [ ] `7353436` 2023-11-19 · Scientists Turn Moon-like Soil Fertile for Agriculture · tamanho no download · com transcrição
+- [ ] `7358263` 2023-11-19 · Recent Study Gives New Information about Mysterious Planet · tamanho no download · com transcrição
+- [ ] `7356057` 2023-11-15 · How Social Media Influences News Coverage · tamanho no download · com transcrição
+- [ ] `7346893` 2023-11-14 · Cheetahs Change Hunting Activity During Hot Weather · tamanho no download · com transcrição
+- [ ] `7353329` 2023-11-13 · Man Receives World’s First Eye Transplant · tamanho no download · com transcrição
+- [ ] `7347238` 2023-11-12 · New Space Telescope Aims to Show 'Dark Universe' · tamanho no download · com transcrição
+- [ ] `7339263` 2023-11-12 · Scientists: Evidence of Crash with Another Planet under Earth's Surface · tamanho no download · com transcrição
+- [ ] `7346760` 2023-11-12 · Investigation Finds AI Tool Does Not Improve Adoptions · tamanho no download · com transcrição
+- [ ] `7348375` 2023-11-09 · Industrial Robot Crushes Worker in South Korea · tamanho no download · com transcrição
+- [ ] `7345766` 2023-11-08 · NASA: Scientists Discover Oldest Black Hole Yet · tamanho no download · com transcrição
+- [ ] `7343869` 2023-11-08 · Do We Need Human-like Robots? · tamanho no download · com transcrição
+- [ ] `7346961` 2023-11-08 · 2023 Likely to Be Warmest Year in Recorded History · tamanho no download · com transcrição
+- [ ] `7338844` 2023-11-06 · In North America, Birds Will No Longer Be Named after People · tamanho no download · com transcrição
+- [ ] `7329622` 2023-11-05 · Antarctica Was Once Home to Rivers, Forests · tamanho no download · com transcrição
+- [ ] `7338713` 2023-11-05 · Europeans Can Pay for Ad-free Social Media · tamanho no download · com transcrição
+- [ ] `7337607` 2023-11-02 · Environmental Group Says Few Companies Meet Water Use Targets · tamanho no download · com transcrição
+- [ ] `7323104` 2023-11-01 · Report: Electrical Grid Problems Risk World Climate Goals · tamanho no download · com transcrição
+- [ ] `7332773` 2023-10-31 · German Companies Turn to Robots to Fill Jobs for Retiring Workers · tamanho no download · com transcrição
+- [ ] `7333444` 2023-10-30 · Biden Signs Order Requiring Artificial Intelligence Safeguards · tamanho no download · com transcrição
+- [ ] `7328807` 2023-10-29 · Study Suggests New Cause for Strongest ‘Marsquake’ Ever · tamanho no download · com transcrição
+- [ ] `7326175` 2023-10-29 · Dry Weather Uncovers Stone Designs under Amazon River · tamanho no download · com transcrição
+- [ ] `7328759` 2023-10-28 · Study: Moon Is 40 Million Years Older than First Believed · tamanho no download · com transcrição
+- [ ] `7322854` 2023-10-27 · Right Whale Number Decrease Slowing, But Threats Remain · tamanho no download · com transcrição
+- [ ] `7328287` 2023-10-26 · China Sends Its Youngest-ever Crew, Enters New Space Race · tamanho no download · com transcrição
+- [ ] `7322964` 2023-10-26 · Researchers Detect Ancient Energetic Burst · tamanho no download · com transcrição
+- [ ] `7326178` 2023-10-25 · AI Tool Aims to Predict Virus Variants before they Appear · tamanho no download · com transcrição
+- [ ] `7324808` 2023-10-25 · Study: Part of Antarctica to Experience ‘Unavoidable’ Melt · tamanho no download · com transcrição
+- [ ] `7322496` 2023-10-24 · Publishers Worry Over Google’s New AI Search Tool · tamanho no download · com transcrição
+- [ ] `7315724` 2023-10-23 · Scientists Propose ‘Law of Nature’ Expanding on Evolution · tamanho no download · com transcrição
+- [ ] `7318435` 2023-10-22 · Researchers Build First Tool to Discover Supernovas · tamanho no download · com transcrição
+- [ ] `7314436` 2023-10-22 · Tiny Antarctic Ocean Animal Raises Big Questions · tamanho no download · com transcrição
+- [ ] `7318290` 2023-10-20 · Australians Claim to Create Most Complete Map of Universe’s History · tamanho no download · com transcrição
+- [ ] `7316459` 2023-10-19 · Scientists Try Listening to Learn about Wildlife · tamanho no download · com transcrição
+- [ ] `7314815` 2023-10-19 · Water Levels Low in North Brazil, Near Amazon River · tamanho no download · com transcrição
+- [ ] `7316294` 2023-10-18 · How Google's Antitrust Trial Could Change the Internet Search Market · tamanho no download · com transcrição
+- [ ] `7314694` 2023-10-18 · Scientists: Chemical Used in Air Coolers Needs Replacing · tamanho no download · com transcrição
+- [ ] `7314362` 2023-10-17 · Study: Climate, Land Use Changes Sharply Reduce Pollinating Insects · tamanho no download · com transcrição
+- [ ] `7307818` 2023-10-16 · Groups Demand Urgent Rules to Protect Whales from Ships · tamanho no download · com transcrição
+- [ ] `7308553` 2023-10-15 · Google Says AI-powered System Is Improving City Traffic Flows · tamanho no download · com transcrição
+- [ ] `7307028` 2023-10-15 · App Shows How Ancient Greek Buildings Looked Thousand Years Ago · tamanho no download · com transcrição
+- [ ] `7298087` 2023-10-11 · Experiment Shows Gravity Affects Antimatter and Matter the Same Way · tamanho no download · com transcrição
+- [ ] `7304606` 2023-10-11 · Study: Footprints in New Mexico May Be Oldest Sign of Humans · tamanho no download · com transcrição
+- [ ] `7296934` 2023-10-09 · Scientists Study Long-lasting Ancient Structures · tamanho no download · com transcrição
+- [ ] `7298628` 2023-10-08 · NASA to Launch Spacecraft to Observe Metal-rich Asteroid · tamanho no download · com transcrição
+- [ ] `7298407` 2023-10-08 · China Aims to Grow Influence in Space with ‘Tiangong’ Station · tamanho no download · com transcrição
+- [ ] `7289277` 2023-10-05 · Report: Online ‘Digital Divide’ Leaves Girls Behind · tamanho no download · com transcrição
+- [ ] `7296498` 2023-10-04 · Study Finds AI Tools Help but also Hurt Worker Performance · tamanho no download · com transcrição
+- [ ] `7289217` 2023-10-01 · NASA to Use Special Spacecraft to Deorbit Space Station · tamanho no download · com transcrição
+- [ ] `7287292` 2023-10-01 · Research Shows Genetic Influence of Neanderthals, Denisovans · tamanho no download · com transcrição
+- [ ] `7283470` 2023-09-28 · Scientists Recover Genetic RNA from Extinct Tasmanian Tiger · tamanho no download · com transcrição
+- [ ] `7282996` 2023-09-28 · Indoor Food Growing Operations Face Uncertain Future · tamanho no download · com transcrição
+- [ ] `7287266` 2023-09-27 · ChatGPT Expands with Voice and Image Abilities · tamanho no download · com transcrição
+- [ ] `7277909` 2023-09-27 · Study: Warming Temperatures Threaten Ocean’s Biggest Fish · tamanho no download · com transcrição
+- [ ] `7284561` 2023-09-26 · Winter Sea Ice in Antarctica Reaches Record Low · tamanho no download · com transcrição
+- [ ] `7279905` 2023-09-26 · Simple Logs May Be Oldest Human-built Wood Structure · tamanho no download · com transcrição
+- [ ] `7283121` 2023-09-25 · NASA’s First Asteroid Samples Arrive on Earth · tamanho no download · com transcrição
+- [ ] `7280115` 2023-09-25 · What to Know about October's Solar Eclipse · tamanho no download · com transcrição
+- [ ] `7278803` 2023-09-24 · Study: Drug Could Block Bone Loss in Astronauts in Space · tamanho no download · com transcrição
+- [ ] `7275308` 2023-09-24 · Australia Puts Water Quality Sensors in Great Barrier Reef · tamanho no download · com transcrição
+- [ ] `7276694` 2023-09-22 · Flying Taxis to be Made in Ohio, Home of Wright Brothers · tamanho no download · com transcrição
+- [ ] `7278156` 2023-09-21 · Saudi Arabia Aims to Meet Water Needs with Solar Power · tamanho no download · com transcrição
+- [ ] `7276373` 2023-09-20 · Google Links Bard AI Tool to Its Other Products · tamanho no download · com transcrição
+- [ ] `7274708` 2023-09-20 · Study: Earth Outside ‘Safe Operating Space for Humanity’ · tamanho no download · com transcrição
+- [ ] `7255547` 2023-09-18 · In Costa Rica, Natural Farms Provide Refuge for Birds · tamanho no download · com transcrição
+- [ ] `7268878` 2023-09-17 · NASA: Oxygen-producing Device on Mars Performed Above Expectations · tamanho no download · com transcrição
+- [ ] `7266482` 2023-09-17 · Letting Mosquitoes Bite You for Science · tamanho no download · com transcrição
+- [ ] `7268193` 2023-09-17 · Rights Groups: Mining in the Democratic Republic of the Congo Threatens Human Rights · tamanho no download · com transcrição
+- [ ] `7258759` 2023-09-14 · Is Green Hydrogen a Truly Clean Burning Fuel? · tamanho no download · com transcrição
+- [ ] `7268540` 2023-09-14 · France Bans iPhone 12 Over Radiation, Belgium Considering Move · tamanho no download · com transcrição
+- [ ] `7265493` 2023-09-13 · AI Development Requires Large Amounts of Water · tamanho no download · com transcrição
+- [ ] `7263244` 2023-09-13 · App Identifies Birds by Sound · tamanho no download · com transcrição
+- [ ] `7265268` 2023-09-12 · Google's Search Engine at Center of Antitrust Trial · tamanho no download · com transcrição
+- [ ] `7263773` 2023-09-12 · Unusual Bird-like Dinosaur Discovered in China · tamanho no download · com transcrição
+- [ ] `7259385` 2023-09-10 · What Is the Goal of Japan’s New Moon Mission? · tamanho no download · com transcrição
+- [ ] `7258473` 2023-09-09 · Newly Discovered Comet Won't Return for 400 Years · tamanho no download · com transcrição
+- [ ] `7258528` 2023-09-08 · Are Biofuels a Clean Source of Energy? · tamanho no download · com transcrição
+- [ ] `7256576` 2023-09-06 · Chinese Companies Launch Government-approved Chatbots · tamanho no download · com transcrição
+- [ ] `7256888` 2023-09-06 · UN: This Summer Has Been the Hottest on Record · tamanho no download · com transcrição
+- [ ] `7253853` 2023-09-05 · Artists Fight Back Against AI Using Their Work · tamanho no download · com transcrição
+- [ ] `7248943` 2023-09-04 · Scientists: Maine’s Puffin Bird Population Is Recovering · tamanho no download · com transcrição
+- [ ] `7250151` 2023-09-03 · Super, Blue and Blood: A Guide to Different Full Moons · tamanho no download · com transcrição
+- [ ] `7246263` 2023-08-31 · Climate Activists Campaign against Rich Lifestyles · tamanho no download · com transcrição
+- [ ] `7246109` 2023-08-31 · Study: Don’t Ask Voice Assistants for Lifesaving Measure · tamanho no download · com transcrição
+- [ ] `7247566` 2023-08-30 · Google Launches Watermark Tool to Identify AI-created Images · tamanho no download · com transcrição
+- [ ] `7238550` 2023-08-30 · Climate Change Has Sweden Growing its Wine Industry · tamanho no download · com transcrição
+- [ ] `7246078` 2023-08-29 · Air Pollution Now Considered Major Risk to Life Expectancy in South Asia · tamanho no download · com transcrição
+- [ ] `7241551` 2023-08-29 · Study: Lack of Ice Threatens Young Penguins · tamanho no download · com transcrição
+- [ ] `7241088` 2023-08-28 · Scientists Surprised to Find Large Octopus Community · tamanho no download · com transcrição
+- [ ] `7239439` 2023-08-28 · Japanese Company Develops Digital ‘Clones’ of Individuals · tamanho no download · com transcrição
+- [ ] `7240173` 2023-08-27 · Study: Neptune’s Disappearing Clouds Linked to Solar Cycle · tamanho no download · com transcrição
+- [ ] `7229749` 2023-08-23 · Media Companies Seek New Rules to Protect Content from AI Training · tamanho no download · com transcrição
+- [ ] `7238173` 2023-08-23 · India Successfully Lands Spacecraft on Moon · tamanho no download · com transcrição
+- [ ] `7229320` 2023-08-23 · Researchers Learn More about Famous Mummy's Ancestry · tamanho no download · com transcrição
+- [ ] `7233968` 2023-08-21 · India Prepares Moon Landing after Failed Russian Attempt · tamanho no download · com transcrição
+- [ ] `7229813` 2023-08-20 · Study: Ancient Mars May Have Had Wet and Dry Periods · tamanho no download · com transcrição
+- [ ] `7227395` 2023-08-17 · Why Are Major Powers Interested in the Moon? · tamanho no download · com transcrição
+- [ ] `7227507` 2023-08-16 · Young Chinese Turn to Online Streaming to Earn Money · tamanho no download · com transcrição
+- [ ] `7224771` 2023-08-16 · Early Humans in Europe Likely Wiped Out by Cold Weather · tamanho no download · com transcrição
+- [ ] `7224896` 2023-08-16 · Researchers Map the Deep Ocean Off Alaska’s Coast · tamanho no download · com transcrição
+- [ ] `7224177` 2023-08-14 · Worldcoin Draws Attention Due to Privacy Concerns · tamanho no download · com transcrição
+- [ ] `7214767` 2023-08-13 · Ancient Whale May Be Heaviest Animal Ever Found · tamanho no download · com transcrição
+- [ ] `7221399` 2023-08-13 · Scientists Work to Save Florida Reefs · tamanho no download · com transcrição
+- [ ] `7218533` 2023-08-13 · Sea Reptile Fossils Suggest It Was a Filter-feeder · tamanho no download · com transcrição
+- [ ] `7218306` 2023-08-12 · Sea Ice in Antarctica Falls to Record Lows · tamanho no download · com transcrição
+- [ ] `7216763` 2023-08-10 · Economists Wonder If Few or Many Will Benefit from AI · tamanho no download · com transcrição
+- [ ] `7216652` 2023-08-09 · Game Maker Bans Use of AI in Artwork Design · tamanho no download · com transcrição
+- [ ] `7214811` 2023-08-07 · New Data Shows Ocean Waves Getting Bigger and Stronger · tamanho no download · com transcrição
+- [ ] `7211430` 2023-08-06 · AI System Finds First Possibly Dangerous Asteroid · tamanho no download · com transcrição
+- [ ] `7210649` 2023-08-06 · Japanese Railway Tests a System to Help Visitors · tamanho no download · com transcrição
+- [ ] `7205685` 2023-08-05 · New Rules Aim to Protect Valuable Horseshoe Crabs · tamanho no download · com transcrição
+- [ ] `7207236` 2023-08-03 · Experts Worry About News Stories Written with Artificial Intelligence · tamanho no download · com transcrição
+- [ ] `7204973` 2023-08-03 · Study: Heat Spreading Ocean Currents Could Collapse by Midcentury · tamanho no download · com transcrição
+- [ ] `7208524` 2023-08-02 · Can AI Chatbots Learn to Be More Truthful? · tamanho no download · com transcrição
+- [ ] `7194381` 2023-08-02 · Researchers Believe Chinese Fossil Shows Mammal Attacking Dinosaur · tamanho no download · com transcrição
+- [ ] `7205004` 2023-08-01 · Chipmakers Celebrate End of Chip Surplus · tamanho no download · com transcrição
+- [ ] `7201159` 2023-07-30 · GPS Data Could Predict Earthquakes Hours Ahead · tamanho no download · com transcrição
+- [ ] `7200781` 2023-07-29 · NASA Offers Satellite Technology to Help Fight Amazon Deforestation · tamanho no download · com transcrição
+- [ ] `7201050` 2023-07-28 · Japan Places Export Ban on Some Computer Chips · tamanho no download · com transcrição
+- [ ] `7188990` 2023-07-27 · AI Method Creates Six Language Versions of K-Pop Song · tamanho no download · com transcrição
+- [ ] `7198889` 2023-07-26 · News Organizations Team Up with AI Companies · tamanho no download · com transcrição
+- [ ] `7194172` 2023-07-24 · Twitter Introduces New ‘X’ Logo to Replace Blue Bird · tamanho no download · com transcrição
+- [ ] `7190460` 2023-07-23 · NASA’s James Webb Celebrates One Year of Science Discoveries · tamanho no download · com transcrição
+- [ ] `7186263` 2023-07-19 · US Announces Program to Identify Safe Smart Devices · tamanho no download · com transcrição
+- [ ] `7179780` 2023-07-17 · Brazilian Cave Objects Suggest Earlier Arrival of Humans in Americas · tamanho no download · com transcrição
+- [ ] `7179981` 2023-07-16 · NASA Rover Finds New Evidence of Organic Matter on Mars · tamanho no download · com transcrição
+- [ ] `7179285` 2023-07-16 · Webb Telescope Observes Most Distant Black Hole · tamanho no download · com transcrição
+- [ ] `7178009` 2023-07-15 · Anthropocene: New Human Epoch · tamanho no download · com transcrição
+- [ ] `7181118` 2023-07-14 · India Launches Lander, Rover to the Moon · tamanho no download · com transcrição
+- [ ] `7177747` 2023-07-12 · Group Aims to Save ‘Critically Endangered’ Video Games · tamanho no download · com transcrição
+- [ ] `7175046` 2023-07-12 · New Handbook Highlights Ways to Develop Tech Ethically · tamanho no download · com transcrição
+- [ ] `7169978` 2023-07-10 · Scientists Find Time Was Slower in Quasars of Early Universe · tamanho no download · com transcrição
+- [ ] `7171599` 2023-07-10 · Heat, Wildfire, Storms Are Signs of Climate Troubles · tamanho no download · com transcrição
+- [ ] `7165167` 2023-07-09 · Spanish Researchers Aim to 'Trick Nature' with Manufactured Uterus · tamanho no download · com transcrição
+- [ ] `7169873` 2023-07-06 · Meta Launches Threads to Compete with Twitter · tamanho no download · com transcrição
+- [ ] `7168407` 2023-07-05 · Twitter Puts Daily Limits on Number of Tweets Users Can Read · tamanho no download · com transcrição
+- [ ] `7162278` 2023-07-05 · A New Way to Look at the Milky Way · tamanho no download · com transcrição
+- [ ] `7162159` 2023-07-04 · Researchers: Generative AI Might Make It Easier to Target Reporters · tamanho no download · com transcrição
+- [ ] `7160741` 2023-07-03 · How Stars Die: Scientists Report on New Observations · tamanho no download · com transcrição
+- [ ] `7158876` 2023-07-02 · US Space Agency Aims to Develop Moon Resources · tamanho no download · com transcrição
+- [ ] `7155422` 2023-07-01 · Study: Dolphin Mothers Use Baby Talk to Call Young · tamanho no download · com transcrição
+- [ ] `7155334` 2023-06-29 · Japanese Researchers Develop Wearable Robot Arms · tamanho no download · com transcrição
+- [ ] `7154810` 2023-06-28 · Companies Seek to Profit from Old EV Batteries · tamanho no download · com transcrição
+- [ ] `7158107` 2023-06-28 · Study: Deforestation Increased in 2022 Despite Promised Reduction · tamanho no download · com transcrição
+- [ ] `7153167` 2023-06-27 · Paris Prepares to Launch Flying Taxis during 2024 Olympics · tamanho no download · com transcrição
+- [ ] `7155131` 2023-06-27 · US Approves Chicken Meat Grown in a Laboratory · tamanho no download · com transcrição
+- [ ] `7148712` 2023-06-25 · Europe Prepares to Launch Spacecraft to Observe 'Dark Side’ of Universe · tamanho no download · com transcrição
+- [ ] `7145238` 2023-06-25 · Scientists Change Fruit Fly Genes to Help Farmers · tamanho no download · com transcrição
+- [ ] `7147198` 2023-06-25 · Mexico Discovers Another Ancient Mayan City · tamanho no download · com transcrição
+- [ ] `7128886` 2023-06-22 · Study Finds Air Quality Devices Collect DNA from Environment · tamanho no download · com transcrição
+- [ ] `7145031` 2023-06-21 · US Newspaper Company Starts Using AI for Publishing · tamanho no download · com transcrição
+- [ ] `7144057` 2023-06-21 · Security Company Says Chinese-linked Spy Attacks Hit Hundreds of Users · tamanho no download · com transcrição
+- [ ] `7133404` 2023-06-20 · Study: Longer Space Flights Affect Areas in Brain · tamanho no download · com transcrição
+- [ ] `7139286` 2023-06-19 · All Elements for Life Found on Saturn's Icy Moon Enceladus · tamanho no download · com transcrição
+- [ ] `7139317` 2023-06-18 · NASA Spacecraft Studying Sun Discovers New Details about Solar Wind · tamanho no download · com transcrição
+- [ ] `7133427` 2023-06-18 · Big American Carmakers to Use Tesla’s Electrical Connectors · tamanho no download · com transcrição
+- [ ] `7137354` 2023-06-18 · Why Peanuts ‘Dance’ When Dropped in Beer · tamanho no download · com transcrição
+- [ ] `7138848` 2023-06-17 · Microsoft Reports Progress with Project to Fight Online Misinformation · tamanho no download · com transcrição
+- [ ] `7138629` 2023-06-17 · Could Solid-State Batteries Improve EVs? · tamanho no download · com transcrição
+- [ ] `7137463` 2023-06-16 · Why Are Thousands of Subreddits Going Dark? · tamanho no download · com transcrição
+- [ ] `7137111` 2023-06-14 · US Judge Temporarily Blocks Microsoft’s Purchase of Activision · tamanho no download · com transcrição
+- [ ] `7129090` 2023-06-11 · Astronomers Observe Most Distant Organic Molecules in Universe · tamanho no download · com transcrição
+- [ ] `7123434` 2023-06-10 · Experts: El Niño Event Could Dry Asia, Increase Rain in US · tamanho no download · com transcrição
+- [ ] `7126900` 2023-06-07 · AI Tools Block Online Abuse Directed at Soccer Stars · tamanho no download · com transcrição
+- [ ] `7119351` 2023-06-04 · Study: One-third of Milky Way Planets May Hold Conditions to Support Life · tamanho no download · com transcrição
+- [ ] `7118862` 2023-06-04 · Former Italian Mining Area Hopes to Be a Theoretical Science Center · tamanho no download · com transcrição
+- [ ] `7117607` 2023-06-03 · US Approves Testing of Neuralink Brain Implant in Humans · tamanho no download · com transcrição
+- [ ] `7120281` 2023-06-03 · What Are AI Chips? · tamanho no download · com transcrição
+- [ ] `7115220` 2023-06-03 · Scientists Identify Polar Cyclone on Uranus · tamanho no download · com transcrição
+- [ ] `7117023` 2023-06-02 · NASA Supports New Methods to Grow Food in Space · tamanho no download · com transcrição
+- [ ] `7115610` 2023-05-31 · China Plans to Land Astronauts on Moon by 2030 · tamanho no download · com transcrição
+- [ ] `7106104` 2023-05-29 · Scientists: South African Fossils Tell of the Struggle to Survive · tamanho no download · com transcrição
+- [ ] `7104405` 2023-05-28 · Study: About Half of World’s Lakes Are Shrinking · tamanho no download · com transcrição
+- [ ] `7107715` 2023-05-28 · Scientists: Red Sea Corals Threatened by Mass Sea Urchin Die-off · tamanho no download · com transcrição
+- [ ] `7106864` 2023-05-25 · UN: Extreme Weather to Blame for 2 Million Deaths in Last 50 Years · tamanho no download · com transcrição
+- [ ] `7104301` 2023-05-25 · Modern Genome Data Suggests How Homo Sapiens Developed in Africa · tamanho no download · com transcrição
+- [ ] `7088665` 2023-05-24 · Computer Hackers to Test Limits of AI Tools at Las Vegas Meeting · tamanho no download · com transcrição
+- [ ] `7097286` 2023-05-24 · Tall Buildings in New York Using Carbon Capture Technology · tamanho no download · com transcrição
+- [ ] `7104056` 2023-05-22 · European Union Fines Meta $1.3 Billion over Privacy Rules · tamanho no download · com transcrição
+- [ ] `7104171` 2023-05-22 · First Saudi Woman among Visitors to the International Space Station · tamanho no download · com transcrição
+- [ ] `7099496` 2023-05-21 · NASA Tests Snake-Like Robot to Search for Life in the Solar System · tamanho no download · com transcrição
+- [ ] `7099018` 2023-05-20 · Study Finds YouTube’s System Sends Gun Videos to 9-year-olds · tamanho no download · com transcrição
+- [ ] `7093836` 2023-05-18 · US EPA Proposes First New Limits on Carbon from Power Centers · tamanho no download · com transcrição
+- [ ] `7097302` 2023-05-17 · AI Tools Present New Risks in 2024 US Election · tamanho no download · com transcrição
+- [ ] `7097761` 2023-05-17 · UN Agency: Dangerous Temperature Increase ‘More Likely Than Not’ · tamanho no download · com transcrição
+- [ ] `7094349` 2023-05-17 · Bolivia Hopes to Popularize Electric Cars and Lithium · tamanho no download · com transcrição
+- [ ] `7084236` 2023-05-14 · Scientists Observe Dying Star Swallowing Planet for the First Time · tamanho no download · com transcrição
+- [ ] `7087141` 2023-05-14 · Floating Solar Panels Becoming Popular · tamanho no download · com transcrição
+- [ ] `7089130` 2023-05-14 · Children and Social Media: Some Advice for Concerned Parents · tamanho no download · com transcrição
+- [ ] `7081076` 2023-05-14 · Researchers Identify Owner of Ancient Siberian Jewelry · tamanho no download · com transcrição
+- [ ] `7089129` 2023-05-13 · Scientists Vaccinating Koalas against Deadly Disease · tamanho no download · com transcrição
+- [ ] `7087197` 2023-05-12 · Scientists Release New Information about Area near Fomalhaut Star · tamanho no download · com transcrição
+- [ ] `7088504` 2023-05-12 · Tesla Breaks Ground on Lithium Processing Center in Texas · tamanho no download · com transcrição
+- [ ] `7080315` 2023-05-11 · Google's Passkeys to Replace Passwords · tamanho no download · com transcrição
+- [ ] `7085317` 2023-05-10 · US Congress Looks at Ways to Regulate Technology Companies · tamanho no download · com transcrição
+- [ ] `7085959` 2023-05-10 · US Agency Plans Deeper Study of Sea Turtles, Dredging Threat · tamanho no download · com transcrição
+- [ ] `7077134` 2023-05-09 · Israeli Company Creates 3D-Printed Fish · tamanho no download · com transcrição
+- [ ] `7079261` 2023-05-07 · Chinese Explorer Finds Signs of Recent Water on Mars · tamanho no download · com transcrição
+- [ ] `7077302` 2023-05-07 · American Company Wants to Produce More Clean Hydrogen · tamanho no download · com transcrição
+- [ ] `7064373` 2023-05-06 · Soccer Playing Robot Set to Compete in ‘Robo Cup’ · tamanho no download · com transcrição
+- [ ] `7073891` 2023-05-05 · Sled Dog Hero Balto: A Good Dog with Great Genes · tamanho no download · com transcrição
+- [ ] `7075805` 2023-05-04 · Zoonomia Project Explains Connection between Humans, Mammals · tamanho no download · com transcrição
+- [ ] `7077123` 2023-05-04 · New Image Shows Violent Events Near a Supermassive Black Hole · tamanho no download · com transcrição
+- [ ] `7077187` 2023-05-03 · ‘Godfather of AI’ Quits Google, Warns of Serious Technology Dangers · tamanho no download · com transcrição
+- [ ] `7074203` 2023-05-02 · Experiment Puts AI Voices and Music on Radio in Switzerland · tamanho no download · com transcrição
+- [ ] `7067281` 2023-05-01 · Researchers Develop Method to Remove Carbon from Ocean · tamanho no download · com transcrição
+- [ ] `7069480` 2023-04-30 · SpaceX’s Test of Huge Rocket Causes Major Damage to Launch Structure · tamanho no download · com transcrição
+- [ ] `7061196` 2023-04-30 · What Is ‘Direct Air Capture’, Can It Help Fight Climate Change? · tamanho no download · com transcrição
+- [ ] `7065611` 2023-04-29 · Study: Elephant Seals Sleep Only Two Hours a Day · tamanho no download · com transcrição
+- [ ] `7067312` 2023-04-26 · Scientists Develop Mobile Printing Device for COVID-19 Vaccine · tamanho no download · com transcrição
+- [ ] `7067305` 2023-04-26 · Japanese Space Company Says Moon Lander Likely Crashed · tamanho no download · com transcrição
+- [ ] `7060405` 2023-04-25 · Researchers: Two Separate Systems Control Human Movements · tamanho no download · com transcrição
+- [ ] `7056086` 2023-04-24 · Companies Use AI Chips to Run Quantum-based Programs · tamanho no download · com transcrição
+- [ ] `7059673` 2023-04-23 · NASA Shows Mars Habitat where Four People Will Live for One Year · tamanho no download · com transcrição
+- [ ] `7051029` 2023-04-23 · Researchers Study with the Aid of Dead Birds · tamanho no download · com transcrição
+- [ ] `7059634` 2023-04-21 · Scientists Learn What Killed Caribbean Sea Urchins · tamanho no download · com transcrição
+- [ ] `7059141` 2023-04-20 · Huge SpaceX Rocket Launches in Test Flight, then Explodes Minutes Later · tamanho no download · com transcrição
+- [ ] `7059081` 2023-04-20 · Greenland, Antarctic Ice Melting Faster than 30 Years Ago · tamanho no download · com transcrição
+- [ ] `7057130` 2023-04-19 · Data Leak Shows National Security Risks of Online Gaming Groups · tamanho no download · com transcrição
+- [ ] `7055866` 2023-04-18 · Musk Tells of Plans to Create an Alternative to ChatGPT · tamanho no download · com transcrição
+- [ ] `7053740` 2023-04-17 · Scientists Release Improved Version of First Black Hole Image · tamanho no download · com transcrição
+- [ ] `7050389` 2023-04-16 · Study: Humans Need to Create Earth-like Conditions to Survive in Space · tamanho no download · com transcrição
+- [ ] `7044432` 2023-04-16 · Study Explains How Life Survived the 'Snowball Earth' Period · tamanho no download · com transcrição
+- [ ] `7049384` 2023-04-14 · US, China Study Possible Rules for Artificial Intelligence · tamanho no download · com transcrição
+- [ ] `7045494` 2023-04-13 · How Long Will Conch Fishing Last in the Bahamas? · tamanho no download · com transcrição
+- [ ] `7047538` 2023-04-12 · Report: Chinese Companies Plan Undersea Internet Link to Compete with US Project · tamanho no download · com transcrição
+- [ ] `7041295` 2023-04-12 · US Weather Agency Says Rise in Methane Gas ‘Alarming’ · tamanho no download · com transcrição
+- [ ] `7040276` 2023-04-09 · NASA Announces Moon Mission Astronauts · tamanho no download · com transcrição
+- [ ] `7025347` 2023-04-09 · Study: Empathy May Have Ancient Roots · tamanho no download · com transcrição
+- [ ] `7039773` 2023-04-08 · Why Does US Lead the World in Weather Disasters? · tamanho no download · com transcrição
+- [ ] `7037481` 2023-04-06 · Hello AInstein! Cyprus Classrooms Create Robot with ChatGPT · tamanho no download · com transcrição
+- [ ] `7037642` 2023-04-05 · Cellphone Celebrates 50 Years in Existence · tamanho no download · com transcrição
+- [ ] `7031112` 2023-04-04 · Might Not Want to Kiss One, But Scientists Say T. Rex Dinosaur Had Lips · tamanho no download · com transcrição
+- [ ] `7026934` 2023-04-03 · Study: Warming Atmosphere Might Cause More Intense US Storms · tamanho no download · com transcrição
+- [ ] `7029456` 2023-04-02 · NASA’s Water-observing Satellite Sends First Images back to Earth · tamanho no download · com transcrição
+- [ ] `7020602` 2023-04-02 · Waste Pickers Help Fight Climate Change · tamanho no download · com transcrição
+- [ ] `7026023` 2023-04-01 · Study: No Atmosphere Found on Nearby Earth-sized World · tamanho no download · com transcrição
+- [ ] `7024267` 2023-04-01 · Estimate Shows India Could Quit Coal for $900 Billion · tamanho no download · com transcrição
+- [ ] `7027317` 2023-03-31 · Australian Company Uses Extinct Mammoth for Lab-grown Meat · tamanho no download · com transcrição
+- [ ] `7028777` 2023-03-30 · Musk, Experts Urge AI Pause, Citing ‘Risks to Society’ · tamanho no download · com transcrição
+- [ ] `7027539` 2023-03-29 · Social Media Influencers Consider Future after Possible US TikTok Ban · tamanho no download · com transcrição
+- [ ] `7025621` 2023-03-29 · China Research Mission Finds New Source of Water on Moon · tamanho no download · com transcrição
+- [ ] `7020428` 2023-03-28 · Scientists Explain Unusual Motion of Comet from Another Solar System · tamanho no download · com transcrição
+- [ ] `7018836` 2023-03-26 · New Evidence Suggests Venus Is Volcanically Active · tamanho no download · com transcrição
+- [ ] `7010510` 2023-03-26 · Oldest Remains of Large Sea Reptile Found on Norwegian Island · tamanho no download · com transcrição
+- [ ] `7016838` 2023-03-24 · Scientists Find Elements of Life on an Asteroid · tamanho no download · com transcrição
+- [ ] `7018439` 2023-03-23 · 3D-printed Rocket Fails Minutes after Florida Launch · tamanho no download · com transcrição
+- [ ] `7016689` 2023-03-22 · New Adobe AI Tools Permit Users to Use Text to Create and Edit Photos · tamanho no download · com transcrição
+- [ ] `7015252` 2023-03-22 · Microsoft’s Copilot to Compete with Google in Business Software · tamanho no download · com transcrição
+- [ ] `7013227` 2023-03-21 · For First Time, Scientists Create Mice with Cells from Two Males · tamanho no download · com transcrição
+- [ ] `7013281` 2023-03-20 · Climate Report Warns World Is Close to Last Chance · tamanho no download · com transcrição
+- [ ] `7009797` 2023-03-19 · Scientists Aim to Land New Telescope on Far Side of the Moon · tamanho no download · com transcrição
+- [ ] `7004348` 2023-03-19 · Unique Island Animals at Greater Risk of Extinction · tamanho no download · com transcrição
+- [ ] `7007075` 2023-03-18 · Material from Coconuts Helps Protect Coastal Areas · tamanho no download · com transcrição
+- [ ] `7006859` 2023-03-15 · Google Adds New AI Tools for Developers, Businesses · tamanho no download · com transcrição
+- [ ] `7006562` 2023-03-15 · Scientists Discover How a Kind of Fish Makes Colorful Light Appear · tamanho no download · com transcrição
+- [ ] `7002470` 2023-03-15 · Governments, Businesses Take Interest in Space Junk · tamanho no download · com transcrição
+- [ ] `6998854` 2023-03-14 · Japanese Company Turns Unused Rice into Plastic Products · tamanho no download · com transcrição
+- [ ] `6998173` 2023-03-12 · New Studies Show NASA’s Asteroid Crash Test Was Highly Successful · tamanho no download · com transcrição
+- [ ] `6996084` 2023-03-12 · Can the Survivor Dogs of Chernobyl Teach Humans New Tricks? · tamanho no download · com transcrição
+- [ ] `6996044` 2023-03-09 · Businesses Use AI Tools Despite Risks · tamanho no download · com transcrição
+- [ ] `6982986` 2023-03-08 · Bone Study Suggests Dinosaur Size not Linked to Growth Rate · tamanho no download · com transcrição
+- [ ] `6987227` 2023-03-05 · European Space Agency Calls for Giving Moon its Own Time Zone · tamanho no download · com transcrição
+- [ ] `6985651` 2023-03-05 · Virgin Galactic to Renew Spaceplane Flights · tamanho no download · com transcrição
+- [ ] `6985468` 2023-03-01 · As Governments Move to Ban TikTok, New Child Safety Tools Launched · tamanho no download · com transcrição
+- [ ] `6982866` 2023-02-28 · US Orders Agencies to Remove TikTok from all Government Devices · tamanho no download · com transcrição
+- [ ] `6982787` 2023-02-28 · Inventor of First Mobile Phone Looks back, Thinks about Future · tamanho no download · com transcrição
+- [ ] `6977680` 2023-02-27 · US Agency: AI-created Images Cannot Receive Copyright Protection · tamanho no download · com transcrição
+- [ ] `6976918` 2023-02-26 · Study: Better Instruments Needed to Discover Life on Mars · tamanho no download · com transcrição
+- [ ] `6977338` 2023-02-26 · Scientists Study Brown Bear Frozen for 3,500 Years · tamanho no download · com transcrição
+- [ ] `6975955` 2023-02-25 · Webb Telescope Discovers Huge Galaxies Dating Back 600 Million Years · tamanho no download · com transcrição
+- [ ] `6973065` 2023-02-24 · Study: Humpback Whale Singing Linked to Loneliness · tamanho no download · com transcrição
+- [ ] `6972987` 2023-02-23 · Scientists Learn about Sea Star Die-off · tamanho no download · com transcrição
+- [ ] `6974492` 2023-02-22 · Microsoft’s AI Search Tech Produces Hostile, Insulting Results · tamanho no download · com transcrição
+- [ ] `6967791` 2023-02-22 · Space Scientists Face Big Job Explaining Extreme Star Explosion · tamanho no download · com transcrição
+- [ ] `6972756` 2023-02-21 · Section 230: Rule that Shapes the Internet · tamanho no download · com transcrição
+- [ ] `6967422` 2023-02-20 · Study: Warm Water Is Melting Weak Spots in Huge Antarctica Glacier · tamanho no download · com transcrição
+- [ ] `6966439` 2023-02-19 · NASA Telescope Discovers New Details about Huge Galaxy Group · tamanho no download · com transcrição
+- [ ] `6964292` 2023-02-19 · Are Very Small Nuclear Reactors the Future of Electricity Production? · tamanho no download · com transcrição
+- [ ] `6966352` 2023-02-17 · The Great Backyard Bird Count Makes Everyone a Scientist · tamanho no download · com transcrição
+- [ ] `6962434` 2023-02-16 · Stone Age Tool Discovery Raises Questions about Who Used them · tamanho no download · com transcrição
+- [ ] `6964532` 2023-02-15 · Are Balloons Effective Tools for Spying? · tamanho no download · com transcrição
+- [ ] `6964400` 2023-02-15 · UN Chief: Rising Seas a ‘Death Sentence’ for Some Nations · tamanho no download · com transcrição
+- [ ] `6957266` 2023-02-15 · Space Scientists Find Surprises Around Quaoar · tamanho no download · com transcrição
+- [ ] `6955794` 2023-02-14 · Former Sea Turtle Poachers are now Protectors · tamanho no download · com transcrição
+- [ ] `6956298` 2023-02-12 · Scientists Discover 12 New Moons Orbiting Jupiter · tamanho no download · com transcrição
+- [ ] `6940469` 2023-02-12 · Study Says World Has Enough Rare Earth Metals for Green Energy · tamanho no download · com transcrição
+- [ ] `6952551` 2023-02-12 · Group Says Many US Plants, Animals at Risk · tamanho no download · com transcrição
+- [ ] `6950528` 2023-02-12 · Brazilian Scientists Work to Vaccinate Endangered Monkeys · tamanho no download · com transcrição
+- [ ] `6952487` 2023-02-11 · Britain Moves Closer to Launching Official Digital Currency · tamanho no download · com transcrição
+- [ ] `6955854` 2023-02-11 · Ancient Culture in Turkey Might Have Been Brought Down by Dry Weather · tamanho no download · com transcrição
+- [ ] `6941853` 2023-02-10 · Mexico Museum Aims to Help Save Endangered Axolotl Salamander · tamanho no download · com transcrição
+- [ ] `6952223` 2023-02-09 · Researchers Testing Air-cleaning Technology, Carbon Storage · tamanho no download · com transcrição
+- [ ] `6954007` 2023-02-08 · Bard, ChatGPT Set Up Google, Microsoft Battle · tamanho no download · com transcrição
+- [ ] `6945467` 2023-02-07 · Researchers Develop Better Idea of How Egyptians Made Mummies · tamanho no download · com transcrição
+- [ ] `6946538` 2023-02-05 · Recent Asteroid Flyby Suggests ‘Blind Spot’ in Planetary Defense · tamanho no download · com transcrição
+- [ ] `6945278` 2023-02-05 · American Company Aims to Bring Back the Dodo Bird · tamanho no download · com transcrição
+- [ ] `6945062` 2023-02-04 · Italian Ship Makes Farthest Southern Journey · tamanho no download · com transcrição
+- [ ] `6943936` 2023-02-04 · Humans, Dolphins Working Together to Fish · tamanho no download · com transcrição
+- [ ] `6943741` 2023-02-01 · Google AI Tool Creates Music from Written Descriptions · tamanho no download · com transcrição
+- [ ] `6940193` 2023-01-31 · Green Comet to Pass Earth for First Time in 50,000 Years · tamanho no download · com transcrição
+- [ ] `6940153` 2023-01-30 · Emirates Completes Test Flight with Environment Friendlier Fuel · tamanho no download · com transcrição
+- [ ] `6935677` 2023-01-29 · NASA to Work with Military Agency on Nuclear Rocket Test Flight · tamanho no download · com transcrição
+- [ ] `6931741` 2023-01-29 · New York City Uses Technology to Identify Noisy Cars · tamanho no download · com transcrição
+- [ ] `6930040` 2023-01-28 · Study: Light Pollution Continues to Dim Stars · tamanho no download · com transcrição
+- [ ] `6933541` 2023-01-26 · Study: Earth’s Inner Core May Be Changing Speed · tamanho no download · com transcrição
+- [ ] `6930273` 2023-01-26 · New Study Finds Genes Linked to Whales’ Huge Size · tamanho no download · com transcrição
+- [ ] `6933850` 2023-01-25 · Microsoft Expands Partnership with OpenAI, Invests Billions More · tamanho no download · com transcrição
+- [ ] `6932102` 2023-01-25 · Sports Shoes Help Sustainable Rubber in Brazil · tamanho no download · com transcrição
+- [ ] `6927617` 2023-01-24 · New Ice Core Analysis Shows Sharp Increase in Greenland Warming · tamanho no download · com transcrição
+- [ ] `6923539` 2023-01-23 · Scientists Find Dinosaur Fossils in Patagonia · tamanho no download · com transcrição
+- [ ] `6927344` 2023-01-23 · Artists Worry over AI-created Artworks · tamanho no download · com transcrição
+- [ ] `6925887` 2023-01-22 · Climate Concerns Push Scientists to Move Species to New Areas · tamanho no download · com transcrição
+- [ ] `6926691` 2023-01-22 · Researchers Discover World's Oldest Runestone · tamanho no download · com transcrição
+- [ ] `6925670` 2023-01-22 · 2022 Was One of Warmest on Record · tamanho no download · com transcrição
+- [ ] `6922552` 2023-01-20 · Scientists Use Laser to Redirect Lightning Strikes · tamanho no download · com transcrição
+- [ ] `6917857` 2023-01-18 · 3D Printer Builds Large Home in Texas · tamanho no download · com transcrição
+- [ ] `6914476` 2023-01-18 · Researchers Find Reason for Roman Concrete’s Strength · tamanho no download · com transcrição
+- [ ] `6917670` 2023-01-17 · Study: Exxon Scientists Predicted Global Warming since 1970s · tamanho no download · com transcrição
+- [ ] `6915867` 2023-01-16 · Study: Lizard Changed Genetically to Survive in the City · tamanho no download · com transcrição
+- [ ] `6916060` 2023-01-15 · NASA’s Webb Telescope Confirms First Exoplanet · tamanho no download · com transcrição
+- [ ] `6911208` 2023-01-14 · Study: Nearly 70 percent of Glaciers Could Melt Away by 2100 · tamanho no download · com transcrição
+- [ ] `6914244` 2023-01-11 · WhatsApp Adds Proxy Support to Keep Users Online During Internet Blocks · tamanho no download · com transcrição
+- [ ] `6913872` 2023-01-11 · Reports: Chinese Supplier to Apple, Samsung Plans Big Investment in Vietnam · tamanho no download · com transcrição
+- [ ] `6912611` 2023-01-10 · UN: Earth’s Ozone Layer Is Slowly Healing · tamanho no download · com transcrição
+- [ ] `6906232` 2023-01-08 · Space Missions to Watch in 2023 · tamanho no download · com transcrição
+- [ ] `6907198` 2023-01-07 · Sony to Produce Electric Car with Honda · tamanho no download · com transcrição
+- [ ] `6902644` 2023-01-06 · Canadian Polar Bear Population Drops Sharply · tamanho no download · com transcrição
+- [ ] `6904406` 2023-01-04 · Top Technology Products at CES 2023 · tamanho no download · com transcrição
+- [ ] `6889264` 2023-01-02 · Frog Can Control Its Blood Flow to ‘Disappear’ · tamanho no download · com transcrição
+- [ ] `6896282` 2023-01-02 · Scientists Seek to Make Pig Livers to Function in Humans · tamanho no download · com transcrição
+- [ ] `6893799` 2023-01-01 · Looking Back at Big NASA Missions in 2022 · tamanho no download · com transcrição
+- [ ] `6887620` 2023-01-01 · Hybrid Wheat May Lead to More Food without GMO Fears · tamanho no download · com transcrição
+- [ ] `6887669` 2022-12-29 · 2022: A Year for Clean Energy · tamanho no download · com transcrição
+- [ ] `6893653` 2022-12-28 · 5 Interesting AI Tools Announced in 2022 · tamanho no download · com transcrição
+- [ ] `6887773` 2022-12-25 · Mars Rover Begins Dropping Rock Samples for Future Return to Earth · tamanho no download · com transcrição
+- [ ] `6887550` 2022-12-25 · Scientists Freeze Great Barrier Reef Coral · tamanho no download · com transcrição
+- [ ] `6886057` 2022-12-24 · Nevada Fossil Site Could Be Ancient Reptile Birthing Area · tamanho no download · com transcrição
+- [ ] `6884578` 2022-12-22 · Indian City Expands Facial Recognition Technology to Fight Crime · tamanho no download · com transcrição
+- [ ] `6886154` 2022-12-21 · Fortnite Game Maker to Pay $520 Million for Privacy and Payment Abuses · tamanho no download · com transcrição
+- [ ] `6883033` 2022-12-19 · Elon Musk May Stop Running Twitter · tamanho no download · com transcrição
+- [ ] `6882892` 2022-12-19 · Historic Agreement Reached at UN Environment Meeting · tamanho no download · com transcrição
+- [ ] `6878405` 2022-12-18 · Study: Tonga Volcano Blasted Particles and Water High into Atmosphere · tamanho no download · com transcrição
+- [ ] `6872672` 2022-12-17 · Companies Develop Technologies to Deal with Food Waste · tamanho no download · com transcrição
+- [ ] `6877953` 2022-12-16 · NASA to Study Water around the World from Space · tamanho no download · com transcrição
+- [ ] `6872658` 2022-12-16 · Kenya Drought Kills Hundreds of Wild Animals · tamanho no download · com transcrição
+- [ ] `6874905` 2022-12-15 · Companies Develop Robots to Make Clothes · tamanho no download · com transcrição
+- [ ] `6874966` 2022-12-13 · US Scientists Announce Major Advance in Fusion Development · tamanho no download · com transcrição
+- [ ] `6866446` 2022-12-12 · What Is Rewilding? · tamanho no download · com transcrição
+- [ ] `6868275` 2022-12-11 · NASA Pleased with Orion Test Flight as Spacecraft Heads Back to Earth · tamanho no download · com transcrição
+- [ ] `6864956` 2022-12-11 · Small Nevada Toad Listed as Endangered Due to Power Project · tamanho no download · com transcrição
+- [ ] `6863049` 2022-12-11 · Goose-necked Dinosaur Was Built Like a Diving Bird · tamanho no download · com transcrição
+- [ ] `6868149` 2022-12-10 · Scientists Study Oldest-known DNA · tamanho no download · com transcrição
+- [ ] `6863392` 2022-12-08 · Scientists: Ancient Creature Grew Quicker Than Expected · tamanho no download · com transcrição
+- [ ] `6866614` 2022-12-07 · San Francisco Pulls Back Decision to Permit Armed Police Robots · tamanho no download · com transcrição
+- [ ] `6856665` 2022-12-07 · Millions of Birds Could Bring Visitors to Eastern Mexico · tamanho no download · com transcrição
+- [ ] `6853057` 2022-12-04 · Scientists Use Facial Recognition to Study Seals · tamanho no download · com transcrição
+- [ ] `6858635` 2022-12-04 · Scientists Use Quantum Computer for Teleportation Experiment · tamanho no download · com transcrição
+- [ ] `6858178` 2022-12-03 · Amazon Deforestation Rate Slows Somewhat Last Year · tamanho no download · com transcrição
+- [ ] `6856634` 2022-11-30 · Twitter Ends Enforcement of Policy on COVID Misinformation · tamanho no download · com transcrição
+- [ ] `6847490` 2022-11-27 · Scientists Approve Terms for Largest, Smallest Measurements · tamanho no download · com transcrição
+- [ ] `6847489` 2022-11-27 · Study Finds Earliest Evidence of Cooking · tamanho no download · com transcrição
+- [ ] `6843859` 2022-11-24 · With Twitter in Disorder, How to Protect Your Account · tamanho no download · com transcrição
+- [ ] `6843901` 2022-11-24 · Scientists Discover Ancient Turtle as Big as a Car · tamanho no download · com transcrição
+- [ ] `6843889` 2022-11-22 · Webb Space Telescope Finds Candidate for ‘Most Distant’ Galaxy · tamanho no download · com transcrição
+- [ ] `6843827` 2022-11-21 · What Did UN Climate Negotiators Agree to in Egypt? · tamanho no download · com transcrição
+- [ ] `6839222` 2022-11-20 · In-Depth: What Is NASA’s Newly Launched Moon Mission? · tamanho no download · com transcrição
+- [ ] `6837651` 2022-11-20 · Firms Race to Develop Less Costly Batteries for Electric Vehicles · tamanho no download · com transcrição
+- [ ] `6837254` 2022-11-20 · Chinese Planner Supports 'Sponge Cities' · tamanho no download · com transcrição
+- [ ] `6833883` 2022-11-17 · Kenya Herders Look for Water Underground · tamanho no download · com transcrição
+- [ ] `6835559` 2022-11-17 · New Zealand Looks to Reduce Gas Emission from Farm Animals · tamanho no download · com transcrição
+- [ ] `6836920` 2022-11-16 · Study: Vehicle Warning and Braking Systems Cut Crashes by 50 percent · tamanho no download · com transcrição
+- [ ] `6837487` 2022-11-16 · NASA Launches New Artemis Rocket to the Moon · tamanho no download · com transcrição
+- [ ] `6828745` 2022-11-14 · Scientists in Israel Make Gene Bank for Wild Crops · tamanho no download · com transcrição
+- [ ] `6828632` 2022-11-13 · Scientists Discover Closest Black Hole to Earth · tamanho no download · com transcrição
+- [ ] `6824337` 2022-11-13 · Scientists in Spain Look to Old Vines to Save Wine Business · tamanho no download · com transcrição
+- [ ] `6824318` 2022-11-12 · Controlled Fishing in Amazon Area Helps Save Huge Endangered Fish · tamanho no download · com transcrição
+- [ ] `6827405` 2022-11-12 · Researchers Might Have Found Oldest Alphabetic Sentence in Israel · tamanho no download · com transcrição
+- [ ] `6827472` 2022-11-11 · Climate Change Threatens Protected Spanish Wetlands · tamanho no download · com transcrição
+- [ ] `6828839` 2022-11-10 · Bangladesh Opening Coal Power Plant Near Mangrove Forest · tamanho no download · com transcrição
+- [ ] `6819939` 2022-11-10 · Search for Minerals Increases Interest in Deep-Sea Mining · tamanho no download · com transcrição
+- [ ] `6827249` 2022-11-09 · Users Concerned about Twitter Seek Alternative Services · tamanho no download · com transcrição
+- [ ] `6827256` 2022-11-09 · Facebook Parent Company Meta Cuts 11,000 Jobs · tamanho no download · com transcrição
+- [ ] `6824238` 2022-11-08 · Russia, China Block Plans for Antarctic Ocean Protections · tamanho no download · com transcrição
+- [ ] `6818883` 2022-11-06 · New Evidence for Large Ancient Ocean on Mars · tamanho no download · com transcrição
+- [ ] `6818366` 2022-11-06 · A New Environmental Machine Is Cleaning Up a Panama River · tamanho no download · com transcrição
+- [ ] `6818392` 2022-11-05 · Study: Blue Whales Swallow 10 Million Microplastic Pieces a Day · tamanho no download · com transcrição
+- [ ] `6820728` 2022-11-04 · Twitter Begins Widespread Layoffs under Musk · tamanho no download · com transcrição
+- [ ] `6813253` 2022-11-04 · Officials Hope New Technologies Will Reduce Warming Gasses · tamanho no download · com transcrição
+- [ ] `6815541` 2022-11-03 · Scientists Release Image of Gas Cloud from Star’s Explosion · tamanho no download · com transcrição
+- [ ] `6817131` 2022-11-02 · Elon Musk Proposes Paid Twitter Verification Model · tamanho no download · com transcrição
+- [ ] `6810002` 2022-11-01 · NASA Spacecraft Record New and Larger Meteor Strikes on Mars · tamanho no download · com transcrição
+- [ ] `6808379` 2022-10-30 · Scientists Report Discovery of Part of World’s Oldest Known Star Map · tamanho no download · com transcrição
+- [ ] `6807811` 2022-10-29 · US Says Climate Change Is Threatening Emperor Penguins · tamanho no download · com transcrição
+- [ ] `6808280` 2022-10-29 · Water Retention Technology Improves Crop Growth in Africa · tamanho no download · com transcrição
+- [ ] `6809696` 2022-10-28 · Musk Takes over Twitter, What's Next? · tamanho no download · com transcrição
+- [ ] `6806821` 2022-10-27 · NASA Instrument Detecting Large Methane Emissions from Space · tamanho no download · com transcrição
+- [ ] `6806486` 2022-10-26 · Meta Demonstrates AI-Powered Speech-to-Speech Translation System · tamanho no download · com transcrição
+- [ ] `6805097` 2022-10-26 · Colorado Could Become First US State to Reuse Water · tamanho no download · com transcrição
+- [ ] `6800167` 2022-10-25 · Floppy Disks Get Second Life at Recycling Service · tamanho no download · com transcrição
+- [ ] `6799674` 2022-10-23 · After Summer Trip, NASA Explorer Arrives at Mineral-rich Area of Mars · tamanho no download · com transcrição
+- [ ] `6795060` 2022-10-23 · Scientists Getting More Precise Details on Climate Change · tamanho no download · com transcrição
+- [ ] `6798355` 2022-10-23 · Study: Medieval Plague May Have Shaped Human Immunity · tamanho no download · com transcrição
+- [ ] `6796351` 2022-10-22 · Floating Device Deployed off Chile to Protect Whales from Ships · tamanho no download · com transcrição
+- [ ] `6798439` 2022-10-22 · Study: Neanderthals Formed Small, Close Communities · tamanho no download · com transcrição
+- [ ] `6793046` 2022-10-20 · Experts: Human Involvement Can Help Prevent AI Mistakes · tamanho no download · com transcrição
+- [ ] `6796551` 2022-10-19 · Study: Russia Leads Worldwide Drop in Internet Freedom · tamanho no download · com transcrição
+- [ ] `6793901` 2022-10-19 · Astronomers Studying Effects of Brightest Light Burst Ever Seen · tamanho no download · com transcrição
+- [ ] `6790002` 2022-10-19 · Study: Animal Numbers Have Decreased by 69 Percent since 1970 · tamanho no download · com transcrição
+- [ ] `6793626` 2022-10-18 · Solar-powered US Town Suffers Little Damage from Hurricane Ian · tamanho no download · com transcrição
+- [ ] `6790062` 2022-10-17 · Ozone Hole Reaches Largest Size Since 2015, But Shrinking Continues · tamanho no download · com transcrição
+- [ ] `6788469` 2022-10-16 · Scientists Use Model to Predict Conditions for Life on Ancient Mars · tamanho no download · com transcrição
+- [ ] `6789830` 2022-10-16 · To Study Disease, Scientists Put Human Brain Cells into Rats · tamanho no download · com transcrição
+- [ ] `6789001` 2022-10-16 · Study: Many Drivers Treat Driving Assist Tools as Fully Self-Driving · tamanho no download · com transcrição
+- [ ] `6785426` 2022-10-15 · Scientists Find Two ‘Wild’ Stars in Extremely Fast Orbit · tamanho no download · com transcrição
+- [ ] `6788471` 2022-10-13 · Meta Introduces New Virtual Reality Headset · tamanho no download · com transcrição
+- [ ] `6786858` 2022-10-12 · NASA Says Asteroid’s Path Successfully Changed in Recent Test · tamanho no download · com transcrição
+- [ ] `6779792` 2022-10-10 · Elon Musk Suggests Plan to Create an ‘Everything App’ · tamanho no download · com transcrição
+- [ ] `6780174` 2022-10-09 · US Company Tests System to ‘Spin Launch’ Satellites to Space · tamanho no download · com transcrição
+- [ ] `6759336` 2022-10-09 · Argentina Looks to Cross Wheat with Gene from Sunflowers · tamanho no download · com transcrição
+- [ ] `6779292` 2022-10-08 · Plastic-eating Enzyme from Worm May Help Ease Pollution · tamanho no download · com transcrição
+- [ ] `6775823` 2022-10-07 · Robots Are Making French Fries Faster · tamanho no download · com transcrição
+- [ ] `6777222` 2022-10-05 · Governments Propose Measures to Protect Citizens from Harmful AI · tamanho no download · com transcrição
+- [ ] `6777021` 2022-10-05 · American, Danish Chemists Win Nobel Prize for Work Leading to New Medicines · tamanho no download · com transcrição
+- [ ] `6775650` 2022-10-04 · Scientists Win Nobel in Physics for Work on Quantum Science · tamanho no download · com transcrição
+- [ ] `6773991` 2022-10-03 · Swedish Scientist Wins Nobel Prize in Medicine for Research on Early Humans · tamanho no download · com transcrição
+- [ ] `6750640` 2022-10-02 · US, China Compete in Space · tamanho no download · com transcrição
+- [ ] `6760414` 2022-10-02 · Japanese Researchers Create Remote Control for Cockroaches · tamanho no download · com transcrição
+- [ ] `6768772` 2022-10-01 · Drought Is Killing Kenya's Endangered Wildlife · tamanho no download · com transcrição
+- [ ] `6770424` 2022-09-30 · Study Finds Climate Change Added More Rain to Hurricane Ian · tamanho no download · com transcrição
+- [ ] `6767309` 2022-09-28 · Technology System Aims to Protect Whales from Ships · tamanho no download · com transcrição
+- [ ] `6767266` 2022-09-28 · Meta Says It Disabled Russian, Chinese Propaganda Operations · tamanho no download · com transcrição
+- [ ] `6758836` 2022-09-27 · Kenya Using Mobile App to Help Track Animals · tamanho no download · com transcrição
+- [ ] `6764246` 2022-09-26 · NASA Spacecraft Crashes into Asteroid to Test Earth Defense · tamanho no download · com transcrição
+- [ ] `6759075` 2022-09-25 · NASA Spacecraft Records Sounds of Space Rocks Hitting Mars · tamanho no download · com transcrição
+- [ ] `6757023` 2022-09-25 · Elon Musk’s Humanoid Robot Faces Concerns from Experts · tamanho no download · com transcrição
+- [ ] `6760222` 2022-09-25 · Scientists Estimate the Ant Population on Earth · tamanho no download · com transcrição
+- [ ] `6753523` 2022-09-24 · New Online Guide Shows Incredible Bird Migrations · tamanho no download · com transcrição
+- [ ] `6757143` 2022-09-21 · Elon Musk Seeks to Bring Starlink Internet Service to Iran · tamanho no download · com transcrição
+- [ ] `6749359` 2022-09-19 · Protection Sought for Snail Near Nevada Lithium Mine · tamanho no download · com transcrição
+- [ ] `6749300` 2022-09-18 · NASA Makes Final Preparations to Crash Spacecraft into Asteroid · tamanho no download · com transcrição
+- [ ] `6747417` 2022-09-14 · Artificial Intelligence Tool Aims to Identify, Predict Smells · tamanho no download · com transcrição
+- [ ] `6722616` 2022-09-14 · Researchers Study Sea Creature that Could Live Forever · tamanho no download · com transcrição
+- [ ] `6737970` 2022-09-13 · Earliest Medical Operation Might Have Been 31,000 Years Ago · tamanho no download · com transcrição
+- [ ] `6737211` 2022-09-11 · After 45 Years, Voyager Spacecraft Still Exploring · tamanho no download · com transcrição
+- [ ] `6728606` 2022-09-10 · German Farmer Grows Fruit under Solar Power Equipment · tamanho no download · com transcrição
+- [ ] `6738368` 2022-09-10 · Apple Keeps Prices Flat in New iPhone, Apple Watch Release · tamanho no download · com transcrição
+- [ ] `6735010` 2022-09-07 · Report: Banned US Computer Chips in High Demand in China · tamanho no download · com transcrição
+- [ ] `6720975` 2022-09-05 · California to End New Sales of Gasoline Vehicles by 2035 · tamanho no download · com transcrição
+- [ ] `6727347` 2022-09-04 · NASA Finds Evidence of Carbon Dioxide in Exoplanet Atmosphere · tamanho no download · com transcrição
+- [ ] `6721215` 2022-09-03 · Little Sea Creature Could Play Big Part in Saving Coastal Land · tamanho no download · com transcrição
+- [ ] `6717824` 2022-09-02 · Study: Fossil Bones Add to Evidence about Earliest Ancestor · tamanho no download · com transcrição
+- [ ] `6724282` 2022-08-31 · Report: Facebook, Twitter Took Down Pro-US Influence Campaign · tamanho no download · com transcrição
+- [ ] `6724041` 2022-08-31 · Study: Greenland’s Melting Ice Will Raise Sea Levels 27 Centimeters · tamanho no download · com transcrição
+- [ ] `6721299` 2022-08-29 · Engine Problem Delays NASA Moon Rocket Launch · tamanho no download · com transcrição
+- [ ] `6716959` 2022-08-28 · Scientists Say Second Killer Asteroid May Have Struck Earth · tamanho no download · com transcrição
+- [ ] `6709192` 2022-08-26 · The Bagmati: Nepal’s Holiest, and Dirtiest, River · tamanho no download · com transcrição
+- [ ] `6711611` 2022-08-25 · Scientists Warn of High Temperatures in the Mediterranean Sea · tamanho no download · com transcrição
+- [ ] `6714811` 2022-08-24 · AI Method Developed to Identify Parkinson’s Disease · tamanho no download · com transcrição
+- [ ] `6711369` 2022-08-24 · Jordan River Water Levels Continue to Decrease · tamanho no download · com transcrição
+- [ ] `6711726` 2022-08-23 · Low Water Levels Uncover Many Hidden Objects · tamanho no download · com transcrição
+- [ ] `6707240` 2022-08-21 · NASA Prepares for New Moon Rocket Launch · tamanho no download · com transcrição
+- [ ] `6706915` 2022-08-21 · Officials Weigh Value of Saving Eagles and Wind Energy · tamanho no download · com transcrição
+- [ ] `6708316` 2022-08-21 · Scientists Model an Ancient Shark Able to Eat Whales in a Few Bites · tamanho no download · com transcrição
+- [ ] `6706429` 2022-08-20 · Endangered South African Penguins Driven Away by Shipping Noise · tamanho no download · com transcrição
+- [ ] `6704245` 2022-08-19 · Robotic Hand Can Be Updated to Meet User’s Needs · tamanho no download · com transcrição
+- [ ] `6705347` 2022-08-18 · Scientists: US Climate Law Likely to Reduce Warming · tamanho no download · com transcrição
+- [ ] `6705538` 2022-08-17 · Study: Half of Teens Say they Use Internet Nearly all the Time · tamanho no download · com transcrição
+- [ ] `6704180` 2022-08-17 · US States Will Get Less Water in Dry Weather · tamanho no download · com transcrição
+- [ ] `6703699` 2022-08-16 · African Wildlife Parks Face Climate, Infrastructure Threats · tamanho no download · com transcrição
+- [ ] `6698580` 2022-08-14 · Study: Evolutionary Changes in Voice Box May Have Led to Human Speech · tamanho no download · com transcrição
+- [ ] `6697742` 2022-08-14 · Satellites Show Landfills Releasing Large Amount of Methane · tamanho no download · com transcrição
+- [ ] `6699121` 2022-08-13 · Researchers: World’s Largest Ice Sheet Risks Melting · tamanho no download · com transcrição
+- [ ] `6696392` 2022-08-10 · Internet Users Question Colorful ‘Telescope’ Image · tamanho no download · com transcrição
+- [ ] `6682600` 2022-08-10 · Recovery of Different Kinds of At-risk Animals Can Raise Conflicts · tamanho no download · com transcrição
+- [ ] `6693193` 2022-08-09 · Record Amount of Algae Threatens Economy, Wildlife on Caribbean Coasts · tamanho no download · com transcrição
+- [ ] `6693067` 2022-08-08 · Study: World’s Wildlife More at Risk Than Realized · tamanho no download · com transcrição
+- [ ] `6687405` 2022-08-07 · Scientists Find Evidence of Oldest Dark Matter in Universe · tamanho no download · com transcrição
+- [ ] `6688396` 2022-08-07 · More Female Sea Turtles a Result of Florida’s Hot Summers · tamanho no download · com transcrição
+- [ ] `6683228` 2022-08-06 · ‘Black Widow’ Is Heaviest-known Neutron Star · tamanho no download · com transcrição
+- [ ] `6688231` 2022-08-05 · Saving Small Fish as Big US River Dries Up · tamanho no download · com transcrição
+- [ ] `6681943` 2022-08-04 · NASA to Launch Two More Helicopters to Mars · tamanho no download · com transcrição
+- [ ] `6685539` 2022-08-03 · VR Technology Helps Doctors Successfully Separate Joined Twins · tamanho no download · com transcrição
+- [ ] `6669990` 2022-07-31 · Scientists Study Inner Ear to Determine Beginnings of Mammals · tamanho no download · com transcrição
+- [ ] `6676308` 2022-07-30 · T. rex Debate: One or Three? · tamanho no download · com transcrição
+- [ ] `6676964` 2022-07-28 · Scientists Work to Help Brown Pelicans on Shrinking Islands · tamanho no download · com transcrição
+- [ ] `6674725` 2022-07-27 · Chinese Astronauts Set Up New Laboratory on Space Station · tamanho no download · com transcrição
+- [ ] `6668760` 2022-07-24 · Scientists Discover New, Unusual Radio Signal from Faraway Galaxy · tamanho no download · com transcrição
+- [ ] `6669959` 2022-07-24 · Monarch Butterflies on New Endangered List · tamanho no download · com transcrição
+- [ ] `6666967` 2022-07-24 · Scientists: Hungry Polar Bears Eating Food Waste to Survive · tamanho no download · com transcrição
+- [ ] `6666685` 2022-07-23 · New Research Adds to the Story of Penguins · tamanho no download · com transcrição
+- [ ] `6668262` 2022-07-23 · Researchers Say Chinese-made GPS Device Presents Cyberattack Risks · tamanho no download · com transcrição
+- [ ] `6665311` 2022-07-21 · Scientists Discover Unusual Black Hole · tamanho no download · com transcrição
+- [ ] `6666605` 2022-07-20 · Experts Call for More Openness in AI Development · tamanho no download · com transcrição
+- [ ] `6664851` 2022-07-19 · Scientists Send Stem Cells into Space in NASA-supported Experiment · tamanho no download · com transcrição
+- [ ] `6659787` 2022-07-18 · Elon Musk’s Twitter Deal Likely to Be Decided in Court · tamanho no download · com transcrição
+- [ ] `6659357` 2022-07-17 · Japanese Researchers Plan to Recreate Earth’s Gravity on Moon · tamanho no download · com transcrição
+- [ ] `6658942` 2022-07-17 · Is the Ivory-Billed Woodpecker Extinct or Just Hiding? · tamanho no download · com transcrição
+- [ ] `6656102` 2022-07-16 · Scientists Develop Robotic Fish to ‘Eat’ Microplastics · tamanho no download · com transcrição
+- [ ] `6653673` 2022-07-14 · Scientists Search for Dark Matter in an Old US Gold Mine · tamanho no download · com transcrição
+- [ ] `6657136` 2022-07-13 · NASA Releases Webb Space Telescope’s First Images · tamanho no download · com transcrição
+- [ ] `6645940` 2022-07-11 · New Study Shows Bone Loss in Space Can Be Permanent · tamanho no download · com transcrição
+- [ ] `6650671` 2022-07-10 · Researchers Develop Sailplane Designed to Fly above Mars · tamanho no download · com transcrição
+- [ ] `6646409` 2022-07-09 · Rising Temperatures Reawaken Alpine Glaciers · tamanho no download · com transcrição
+- [ ] `6648874` 2022-07-07 · Scientists Discover 3 New Subatomic Particles · tamanho no download · com transcrição
+- [ ] `6647692` 2022-07-06 · As iPhone Turns 15, Smartphones Continue to Hurt Camera Sales · tamanho no download · com transcrição
+- [ ] `6637035` 2022-07-04 · Captioning Tool Expansion Helps People with Hearing Loss · tamanho no download · com transcrição
+- [ ] `6640346` 2022-07-04 · Early Version of Giant Panda’s ‘False Thumb’ Found in China · tamanho no download · com transcrição
+- [ ] `6641310` 2022-07-03 · New Artificial Photosynthesis Process Can Grow Plants in the Dark · tamanho no download · com transcrição
+- [ ] `6639935` 2022-07-02 · Astronomers Identify ‘White Dwarf’ Star that Survived Massive Explosion · tamanho no download · com transcrição
+- [ ] `6638330` 2022-06-29 · Technology-related Privacy Concerns Surround US Abortion Ruling · tamanho no download · com transcrição
+- [ ] `6638202` 2022-06-29 · Chinese Spacecraft Takes Images of Mars · tamanho no download · com transcrição
+- [ ] `6636802` 2022-06-28 · NASA Launches Satellite to Test New Orbit Around Moon · tamanho no download · com transcrição
+- [ ] `6636815` 2022-06-28 · Kenya’s Efforts to Protect Its Coral · tamanho no download · com transcrição
+- [ ] `6631819` 2022-06-27 · Researchers Discover World’s Largest Bacterium · tamanho no download · com transcrição
+- [ ] `6630713` 2022-06-26 · 5 Planets Align in the Sky in Rare Formation · tamanho no download · com transcrição
+- [ ] `6627159` 2022-06-26 · Scientists Study an Organism That Turns Snow Red · tamanho no download · com transcrição
+- [ ] `6628562` 2022-06-22 · US Agency Raises Questions about Cryptocurrency’s Decentralized System · tamanho no download · com transcrição
+- [ ] `6626973` 2022-06-22 · West Africa’s First Underwater Museum Brings Attention to Environment · tamanho no download · com transcrição
+- [ ] `6621893` 2022-06-20 · Polar Bears in Greenland Might Have Found Place to Survive · tamanho no download · com transcrição
+- [ ] `6615378` 2022-06-19 · Scientists Consider Cause of Fast Radio Bursts in Space · tamanho no download · com transcrição
+- [ ] `6620516` 2022-06-19 · Scientists Study Tarantula Nebula to Learn about Star Formation · tamanho no download · com transcrição
+- [ ] `6617304` 2022-06-18 · European Space Agency Releases Data on 2 Billion Stars · tamanho no download · com transcrição
+- [ ] `6619129` 2022-06-16 · Tech Company Launches High Altitude Airship Over New Mexico · tamanho no download · com transcrição
+- [ ] `6618077` 2022-06-15 · Uber Technology Helps UN Deliver Food Aid in Ukraine · tamanho no download · com transcrição
+- [ ] `6618819` 2022-06-15 · Microsoft: Internet Explorer No Longer Supported · tamanho no download · com transcrição
+- [ ] `6616027` 2022-06-14 · Children Release Orphaned Turtles into the Wild · tamanho no download · com transcrição
+- [ ] `6615471` 2022-06-13 · Scientists Might Have Found Europe’s Biggest Meat-eating Dinosaur · tamanho no download · com transcrição
+- [ ] `6615553` 2022-06-13 · Environmental Groups Aims to Clean up Guatemalan River · tamanho no download · com transcrição
+- [ ] `6608824` 2022-06-12 · Two Self-Sailing Ships Cross World Oceans for First Time · tamanho no download · com transcrição
+- [ ] `6605320` 2022-06-12 · Scientists: Ancient Giraffe Family Developed Long Neck for Fighting · tamanho no download · com transcrição
+- [ ] `6606679` 2022-06-09 · Scientists Listen to Coral to Learn About Its Health · tamanho no download · com transcrição
+- [ ] `6602458` 2022-06-08 · Bird Sellers Help Rare Bird Return to the Wild · tamanho no download · com transcrição
+- [ ] `6600999` 2022-06-05 · Scientists Use Technology Tool to Discover New Asteroids · tamanho no download · com transcrição
+- [ ] `6600354` 2022-06-05 · What Is the World’s Largest Plant? · tamanho no download · com transcrição
+- [ ] `6600320` 2022-06-05 · Study: Ancient Sharks Might Have Competed Against Each Other · tamanho no download · com transcrição
+- [ ] `6600962` 2022-06-04 · Japan’s New Edible Cement · tamanho no download · com transcrição
+- [ ] `6592835` 2022-06-02 · Small Chinese EV Makers Gain on Big Carmakers · tamanho no download · com transcrição
+- [ ] `6599052` 2022-06-01 · Report: Online Education Services Gathered, Shared Data on Children · tamanho no download · com transcrição
+- [ ] `6585715` 2022-05-30 · Study Shows Chimps Share Complex Communication System · tamanho no download · com transcrição
+- [ ] `6591253` 2022-05-30 · Underwater Drone Measures Ocean Carbon Levels · tamanho no download · com transcrição
+- [ ] `6591024` 2022-05-29 · Scientists Discover Compound in Corals Shown to Fight Cancer · tamanho no download · com transcrição
+- [ ] `6590490` 2022-05-28 · Facebook to Provide More Details about Political Advertising · tamanho no download · com transcrição
+- [ ] `6585381` 2022-05-26 · German Farmer Sues Volkswagen over Effects of Climate Change · tamanho no download · com transcrição
+- [ ] `6588892` 2022-05-25 · Free Google AI Tool Aims to Improve Job Interview Skills · tamanho no download · com transcrição
+- [ ] `6587268` 2022-05-24 · Lack of Security, Support Delay Africa’s Green Wall · tamanho no download · com transcrição
+- [ ] `6581303` 2022-05-22 · Scientists Create New Method for Changing the Genes of Cockroaches · tamanho no download · com transcrição
+- [ ] `6580852` 2022-05-21 · Study: Worldwide Pollution Kills 9 Million People a Year · tamanho no download · com transcrição
+- [ ] `6579132` 2022-05-18 · Top US Defense Officials Testify about Unexplained Flying Objects · tamanho no download · com transcrição
+- [ ] `6570403` 2022-05-16 · Scientists Grow Plants in Dirt from Moon · tamanho no download · com transcrição
+- [ ] `6569215` 2022-05-15 · NASA Releases New Black Hole ‘Sounds’ · tamanho no download · com transcrição
+- [ ] `6569006` 2022-05-15 · Google Says New Eyeglasses Can Translate Languages in Real Time · tamanho no download · com transcrição
+- [ ] `6567485` 2022-05-14 · Scientists Report New Coral Bleaching Event on Great Barrier Reef · tamanho no download · com transcrição
+- [ ] `6568715` 2022-05-12 · Scientists Release Picture of Milky Way Black Hole · tamanho no download · com transcrição
+- [ ] `6565671` 2022-05-11 · How Technology Is Changing Investigative Reporting · tamanho no download · com transcrição
+- [ ] `6558362` 2022-05-08 · NASA Develops ‘Lunar Backpack’ to Support Future Moon Exploration · tamanho no download · com transcrição
+- [ ] `6543920` 2022-05-06 · Hydrogen-powered Passenger Boat to Launch in San Francisco · tamanho no download · com transcrição
+- [ ] `6553809` 2022-05-05 · Study: Climate Change Likely to Increase Virus Spread in Animals · tamanho no download · com transcrição
+- [ ] `6555066` 2022-05-04 · New Google Policy Can Keep Personal Details Out of Online Searches · tamanho no download · com transcrição
+- [ ] `6549402` 2022-05-04 · Important Chemicals for Life May Have Arrived from Space · tamanho no download · com transcrição
+- [ ] `6555545` 2022-05-03 · Helicopter Catches Rocket Falling from Space · tamanho no download · com transcrição
+- [ ] `6551139` 2022-05-03 · Fossils of Huge Sea Animals Found High in the Swiss Alps · tamanho no download · com transcrição
+- [ ] `6549469` 2022-05-01 · Scientists Record Largest ‘Marsquakes’ on the Red Planet · tamanho no download · com transcrição
+- [ ] `6547696` 2022-05-01 · Major Japanese Railway Now Powered Only by Renewable Energy · tamanho no download · com transcrição
+- [ ] `6549480` 2022-05-01 · UN Says More Severe Disasters to Come · tamanho no download · com transcrição
+- [ ] `6549029` 2022-04-30 · Restoration Projects in Jordan Offer Hope for Saving Damaged Land · tamanho no download · com transcrição
+- [ ] `6544119` 2022-04-28 · After Wildfires, Burned Trees Could Hurt Water Supplies · tamanho no download · com transcrição
+- [ ] `6547565` 2022-04-27 · Twitter Accepts Elon Musk’s $44 Billion Offer, What Comes Next? · tamanho no download · com transcrição
+- [ ] `6545812` 2022-04-27 · Scientists Raise Florida Corals Threatened by Disease · tamanho no download · com transcrição
+- [ ] `6539618` 2022-04-27 · Pumped Storage: The World’s Largest Battery? · tamanho no download · com transcrição
+- [ ] `6546267` 2022-04-26 · First Private Astronaut Crew Returns to Earth from Space Station · tamanho no download · com transcrição
+- [ ] `6540734` 2022-04-25 · Scientists Discover a New Kind of Star Explosion · tamanho no download · com transcrição
+- [ ] `6539581` 2022-04-24 · NASA Doctor ‘Holoported’ to Space in Technology Experiment · tamanho no download · com transcrição
+- [ ] `6539687` 2022-04-24 · On Jupiter’s Moon Europa, Earth-like Landforms Suggest Conditions for Life · tamanho no download · com transcrição
+- [ ] `6537303` 2022-04-24 · Electric Vehicle Sales Increase Even with High Battery Prices · tamanho no download · com transcrição
+- [ ] `6538179` 2022-04-24 · California Permitting Its Rivers More Space to Flow · tamanho no download · com transcrição
+- [ ] `6537757` 2022-04-20 · How Recycling Can Help the Growing Electric Vehicle Market · tamanho no download · com transcrição
+- [ ] `6529981` 2022-04-17 · NASA Looks to Build Huge Telescopes with Fluid Materials · tamanho no download · com transcrição
+- [ ] `6529229` 2022-04-17 · Scientists Observing Neptune Say the Planet Is Getting Colder · tamanho no download · com transcrição
+- [ ] `6526662` 2022-04-13 · Demand for Electric Car Batteries Drives Nations to Seek Own Materials · tamanho no download · com transcrição
+- [ ] `6526265` 2022-04-13 · US Researchers: Methane Levels Increase at Record Speed · tamanho no download · com transcrição
+- [ ] `6521341` 2022-04-12 · Dolphins’ Social Habits Spread Virus · tamanho no download · com transcrição
+- [ ] `6519018` 2022-04-11 · Little Progress in Effort to Save Vaquita · tamanho no download · com transcrição
+- [ ] `6519429` 2022-04-11 · Twitter to Begin Testing Editing Tool for Tweets · tamanho no download · com transcrição
+- [ ] `6519788` 2022-04-10 · Robotic Boat to Help Measure Sea Effects of Tonga Volcano · tamanho no download · com transcrição
+- [ ] `6517856` 2022-04-10 · Japanese Researchers Develop Robot that Can Peel Bananas · tamanho no download · com transcrição
+- [ ] `6514417` 2022-04-09 · Scientists Complete Map of Full Human Genome — Really · tamanho no download · com transcrição
+- [ ] `6517877` 2022-04-08 · Does Software that Explains Itself Really Help? · tamanho no download · com transcrição
+- [ ] `6518223` 2022-04-08 · First Private Astronaut Crew Launches to Space Station · tamanho no download · com transcrição
+- [ ] `6517776` 2022-04-07 · Climate Scientists: There Is Hope · tamanho no download · com transcrição
+- [ ] `6517718` 2022-04-06 · Exploring the Technology Behind Electric Vehicle Batteries · tamanho no download · com transcrição
+- [ ] `6517876` 2022-04-06 · Astronomers Observe Huge Planet Being Formed · tamanho no download · com transcrição
+- [ ] `6514393` 2022-04-05 · Climate Refugees Find Hope in Bangladesh Town · tamanho no download · com transcrição
+- [ ] `6509979` 2022-04-03 · NASA’s Most Powerful Rocket in Final Testing Before Launch · tamanho no download · com transcrição
+- [ ] `6510165` 2022-04-03 · Astronomers Discover Most Distant Star on Record · tamanho no download · com transcrição
+- [ ] `6509512` 2022-04-02 · Scientists Find New Evidence of Ice Volcanoes on Pluto · tamanho no download · com transcrição
+- [ ] `6508318` 2022-04-02 · Methane May be Key in Search for Alien Life · tamanho no download · com transcrição
+- [ ] `6506285` 2022-03-30 · Israeli Company to Measure Brain Activity on Space Mission to ISS · tamanho no download · com transcrição
+- [ ] `6508068` 2022-03-30 · US Astronaut Returns to Earth on Russian Spacecraft · tamanho no download · com transcrição
+- [ ] `6497929` 2022-03-27 · Hydropower Industry Sees Room for Growth in US · tamanho no download · com transcrição
+- [ ] `6494884` 2022-03-24 · Scientists in Peru Discover a Huge Whale Ancestor · tamanho no download · com transcrição
+- [ ] `6494907` 2022-03-23 · Popular Newport Coastal Path’s Future Unclear from Coastal Erosion · tamanho no download · com transcrição
+- [ ] `6489866` 2022-03-20 · NASA Extends Ingenuity Helicopter Mission on Mars · tamanho no download · com transcrição
+- [ ] `6489843` 2022-03-20 · Climate Change Produces More Pollen, Longer Allergy Season · tamanho no download · com transcrição
+- [ ] `6489314` 2022-03-19 · Ancient Burial Discovered Under Paris Cathedral · tamanho no download · com transcrição
+- [ ] `6489654` 2022-03-19 · US Astronaut to Ride Russian Spacecraft Back to Earth · tamanho no download · com transcrição
+- [ ] `6486497` 2022-03-18 · App Helps People Collect Animals Killed on Roads · tamanho no download · com transcrição
+- [ ] `6487952` 2022-03-17 · Internet Services Weigh the Value of Continued Ties With Russia · tamanho no download · com transcrição
+- [ ] `6486528` 2022-03-17 · Scientists Report New Tortoise Species on Galapagos Islands · tamanho no download · com transcrição
+- [ ] `6488034` 2022-03-16 · AI Used to Fill in Missing Words in Ancient Writings · tamanho no download · com transcrição
+- [ ] `6484951` 2022-03-16 · New Space Vehicle Built to Explore the Moon · tamanho no download · com transcrição
+- [ ] `6481184` 2022-03-15 · Study: Huge Meteorite Crater in Greenland Much Older than Suspected · tamanho no download · com transcrição
+- [ ] `6479562` 2022-03-13 · Scientists Create Tool to Interpret Pig Emotions · tamanho no download · com transcrição
+- [ ] `6479189` 2022-03-12 · Study: Octopus Ancestors Lived Before Dinosaurs · tamanho no download · com transcrição
+- [ ] `6477220` 2022-03-09 · Apple Launches New Low-Cost, 5G iPhone · tamanho no download · com transcrição
+- [ ] `6473757` 2022-03-08 · UN Climate Report Presents Concerns About Gulf of Mexico · tamanho no download · com transcrição
+- [ ] `6468640` 2022-03-07 · Droughts, Less Water in Southern Europe · tamanho no download · com transcrição
+- [ ] `6468473` 2022-03-06 · Seals Help Researchers Study Antarctic Waters · tamanho no download · com transcrição
+- [ ] `6467164` 2022-03-06 · UN: Climate Change to Uproot Millions in Asia · tamanho no download · com transcrição
+- [ ] `6468933` 2022-03-05 · Scientists Concerned about Ukraine War’s Effects on Chernobyl · tamanho no download · com transcrição
+- [ ] `6468999` 2022-03-05 · UN Report Says Great Barrier Reef Is in Crisis · tamanho no download · com transcrição
+- [ ] `6467364` 2022-03-04 · Climate Change Has Already Affected South America · tamanho no download · com transcrição
+- [ ] `6468557` 2022-03-03 · UN Countries Agree ‘to End Plastic Pollution’ · tamanho no download · com transcrição
+- [ ] `6464935` 2022-03-03 · Officials Say Climate Change Is Starving Alaska’s Salmon · tamanho no download · com transcrição
+- [ ] `6466944` 2022-03-02 · How Is Technology Affecting the War in Ukraine? · tamanho no download · com transcrição
+- [ ] `6465030` 2022-03-02 · Previously Unknown Dinosaur Discovered in Argentina · tamanho no download · com transcrição
+- [ ] `6463437` 2022-02-28 · UN Climate Report Urges Immediate Action to Protect Humanity, Planet · tamanho no download · com transcrição
+- [ ] `6457874` 2022-02-27 · NASA Launches Instrument that Could Predict Volcanic Eruptions · tamanho no download · com transcrição
+- [ ] `6454416` 2022-02-27 · Nearly Half of US Bald Eagles Suffer Lead Poisoning · tamanho no download · com transcrição
+- [ ] `6459027` 2022-02-26 · Asteroid That Killed off Dinosaurs Likely Hit in Spring · tamanho no download · com transcrição
+- [ ] `6457685` 2022-02-25 · Does Krill Fishing Threaten Wildlife in Antarctica? · tamanho no download · com transcrição
+- [ ] `6455887` 2022-02-23 · US Copyright Agency Rejects Registration for AI Created Image · tamanho no download · com transcrição
+- [ ] `6447883` 2022-02-23 · Florida Manatees Eat Up Tons of Donated Lettuce · tamanho no download · com transcrição
+- [ ] `6446297` 2022-02-21 · Space Experts: Rocket on Path to Hit Moon Misidentified · tamanho no download · com transcrição
+- [ ] `6445852` 2022-02-20 · Texas Sues Meta over Facebook Facial Recognition Data · tamanho no download · com transcrição
+- [ ] `6446257` 2022-02-20 · Report Predicts Rise in US Sea Levels Within 30 Years · tamanho no download · com transcrição
+- [ ] `6443232` 2022-02-19 · Study: Drought in US West Is Worst in 1,200 Years · tamanho no download · com transcrição
+- [ ] `6441562` 2022-02-17 · Scientists Find First Evidence of Respiratory Sickness in Dinosaur · tamanho no download · com transcrição
+- [ ] `6441625` 2022-02-16 · Threat of Solar Storms Seen with Recent Satellite Loss · tamanho no download · com transcrição
+- [ ] `6437269` 2022-02-16 · Scientists Get Creative to Continue Work during Pandemic · tamanho no download · com transcrição
+- [ ] `6436195` 2022-02-13 · NASA Details Plans to Retire ISS, Use Private Stations · tamanho no download · com transcrição
+- [ ] `6436108` 2022-02-13 · Plastic Pollution at Sea Reaches Worrying Level · tamanho no download · com transcrição
+- [ ] `6425563` 2022-02-12 · Tech Companies Develop New Technologies for Crops · tamanho no download · com transcrição
+- [ ] `6427167` 2022-02-10 · Utah Lawmakers Consider Measures to Save Great Salt Lake · tamanho no download · com transcrição
+- [ ] `6434373` 2022-02-09 · Technologies Used at the Beijing Olympics · tamanho no download · com transcrição
+- [ ] `6431099` 2022-02-09 · Argentinean Scientists Investigate Pollution-Eating Organisms · tamanho no download · com transcrição
+- [ ] `6417024` 2022-02-02 · US Researchers Report Successful Fusion Reaction · tamanho no download · com transcrição
+- [ ] `6422138` 2022-02-01 · World’s Longest Lightning Bolt Struck 3 US States at Once · tamanho no download · com transcrição
+- [ ] `6419933` 2022-01-31 · Toyota to Help Develop Vehicle to Explore Moon · tamanho no download · com transcrição
+- [ ] `6414147` 2022-01-30 · Facebook’s Meta Says New Supercomputer Will Be World’s Fastest · tamanho no download · com transcrição
+- [ ] `6415499` 2022-01-29 · Genetic Testing May Help Save Endangered Whales · tamanho no download · com transcrição
+- [ ] `6415259` 2022-01-29 · Scientists Discover 224 New Species in Mekong Area · tamanho no download · com transcrição
+- [ ] `6412171` 2022-01-26 · NASA’s Powerful New Telescope Arrives at Orbiting Position · tamanho no download · com transcrição
+- [ ] `6405728` 2022-01-23 · Study: Mars Rock Contains Carbon ‘Signals’ Possibly Linked to Life · tamanho no download · com transcrição
+- [ ] `6405702` 2022-01-23 · Scientists Study Unusual Coral Reef · tamanho no download · com transcrição
+- [ ] `6404987` 2022-01-22 · Rain, Snow Support Healthier Salmon in California · tamanho no download · com transcrição
+- [ ] `6403698` 2022-01-19 · Microsoft Aims to Buy Gaming Company Activision for $69 Billion · tamanho no download · com transcrição
+- [ ] `6400004` 2022-01-19 · Researchers Find Moon in Another Solar System · tamanho no download · com transcrição
+- [ ] `6396954` 2022-01-17 · US Agencies: 2021 Was World’s 6th Warmest Year on Record · tamanho no download · com transcrição
+- [ ] `6395501` 2022-01-16 · Israeli Researchers Teach Goldfish to Drive Robotic Car · tamanho no download · com transcrição
+- [ ] `6395920` 2022-01-15 · Group Urges YouTube to Fight Misinformation · tamanho no download · com transcrição
+- [ ] `6393907` 2022-01-12 · Top Technology Products from CES 2022 · tamanho no download · com transcrição
+- [ ] `6387641` 2022-01-11 · BMW Presents Car that Can Digitally Change Colors · tamanho no download · com transcrição
+- [ ] `6385723` 2022-01-09 · Study: Severe Storms Likely to Hit Wider Areas, Cities · tamanho no download · com transcrição
+- [ ] `6385544` 2022-01-09 · Scientists Study World's Widest Glacier · tamanho no download · com transcrição
+- [ ] `6385382` 2022-01-08 · Sony Explores Electric Car Business, Presents New Vehicle Model · tamanho no download · com transcrição
+- [ ] `6383985` 2022-01-05 · Once-popular BlackBerry Ends Most Phone Service · tamanho no download · com transcrição
+- [ ] `6374618` 2022-01-04 · Researchers: Coastal Marine Life Found Living on Ocean Waste · tamanho no download · com transcrição
+- [ ] `6375740` 2022-01-02 · Major Space Missions Planned in 2022 · tamanho no download · com transcrição
+- [ ] `6371860` 2022-01-02 · Explainer: Comparing Two Space Telescopes · tamanho no download · com transcrição
+- [ ] `6373307` 2021-12-29 · Technology 2021: ‘Facebook Papers,’ New Robots and Rise of NFTs · tamanho no download · com transcrição
+- [ ] `6352252` 2021-12-27 · Scientists Create Corals in Lab to Better Resist Climate Change · tamanho no download · com transcrição
+- [ ] `6360329` 2021-12-26 · 2021 Saw Progress on Mars, Rise in Space Tourists · tamanho no download · com transcrição
+- [ ] `6359520` 2021-12-26 · Scientists Find First ‘True Millipede’ in Australia · tamanho no download · com transcrição
+- [ ] `6362264` 2021-12-22 · A Guide to 2021’s Top Tech Terms · tamanho no download · com transcrição
+- [ ] `6357896` 2021-12-19 · NASA to Launch Telescope to Explore Parts of Space Never Observed Before · tamanho no download · com transcrição
+- [ ] `6357992` 2021-12-19 · Volunteers Raise Oysters to Restore Reefs · tamanho no download · com transcrição
+- [ ] `6356357` 2021-12-18 · NASA: Spacecraft ‘Touches’ Sun · tamanho no download · com transcrição
+- [ ] `6356289` 2021-12-18 · Researchers Find Large Amounts of Dinosaur Tracks in Poland · tamanho no download · com transcrição
+- [ ] `6356230` 2021-12-16 · Tech Companies Racing to Fix At-Risk Internet Software · tamanho no download · com transcrição
+- [ ] `6355828` 2021-12-15 · US University Launches First Full Class in Virtual Reality · tamanho no download · com transcrição
+- [ ] `6352415` 2021-12-13 · Are Deadly Winter Tornadoes a Result of Climate Change? · tamanho no download · com transcrição
+- [ ] `6349598` 2021-12-13 · Footprints Show Some Two-Legged Dinosaurs Were Agile · tamanho no download · com transcrição
+- [ ] `6341210` 2021-12-12 · Researchers: Progress Made in Creating Pre-embryo Models · tamanho no download · com transcrição
+- [ ] `6349041` 2021-12-12 · Vaccine Makers Race to Make Changes to COVID-19 Shots · tamanho no download · com transcrição
+- [ ] `6344411` 2021-12-08 · Instagram Answers Criticism with Tools Aimed at Protecting Young Users · tamanho no download · com transcrição
+- [ ] `6344538` 2021-12-08 · Japanese Billionaire Becomes Latest Space Tourist to ISS · tamanho no download · com transcrição
+- [ ] `6343060` 2021-12-07 · Rohingya Refugees Sue Facebook over Myanmar Violence · tamanho no download · com transcrição
+- [ ] `6338346` 2021-12-07 · Scientists Discover New Dinosaur with Dangerous Tail · tamanho no download · com transcrição
+- [ ] `6337115` 2021-12-05 · NASA Looks to Solar to Power New Generation of Spacecraft · tamanho no download · com transcrição
+- [ ] `6337267` 2021-12-05 · New Evidence Found of Early Human Ancestors Walking Upright · tamanho no download · com transcrição
+- [ ] `6337171` 2021-12-05 · Island Turns into Open-Air Lab for Volcanologists · tamanho no download · com transcrição
+- [ ] `6335420` 2021-12-01 · Several Carmakers Push Plans to Offer Hydrogen-powered Vehicles · tamanho no download · com transcrição
+- [ ] `6332166` 2021-11-29 · Researchers Find 800-year-old Mummy in Peru · tamanho no download · com transcrição
+- [ ] `6326342` 2021-11-28 · Machine Learning Helps NASA Confirm 301 New Exoplanets · tamanho no download · com transcrição
+- [ ] `6324840` 2021-11-26 · Messaging Service Promises to Make Data Privacy Rules Clearer · tamanho no download · com transcrição
+- [ ] `6319494` 2021-11-25 · Ireland Looks to Seaweed to Reduce Methane from Cows · tamanho no download · com transcrição
+- [ ] `6324479` 2021-11-24 · El Salvador Aims to Build World’s First ‘Bitcoin City’ · tamanho no download · com transcrição
+- [ ] `6318699` 2021-11-21 · NASA Prepares to Launch Asteroid Defense Test Mission · tamanho no download · com transcrição
+- [ ] `6319849` 2021-11-21 · Scientists Do Rare Study on Early Human Development · tamanho no download · com transcrição
+- [ ] `6318245` 2021-11-20 · What Is Space Junk and How Dangerous Is it? · tamanho no download · com transcrição
+- [ ] `6310903` 2021-11-19 · South Korea Demonstrates Air Taxi Service · tamanho no download · com transcrição
+- [ ] `6314082` 2021-11-18 · IBM Says New Quantum Processor Could Make Faster Computers · tamanho no download · com transcrição
+- [ ] `6316957` 2021-11-17 · Near Total Lunar Eclipse to Happen on Friday · tamanho no download · com transcrição
+- [ ] `6315673` 2021-11-16 · Russia Rejects US Criticism of Missile Test that Destroyed Satellite · tamanho no download · com transcrição
+- [ ] `6307544` 2021-11-15 · Companies Expand Plans for Removing Carbon Dioxide From Air · tamanho no download · com transcrição
+- [ ] `6308277` 2021-11-14 · Do Electric Cars Help the Environment? · tamanho no download · com transcrição
+- [ ] `6309267` 2021-11-14 · Digital Project Brings Olympics Birthplace to Life · tamanho no download · com transcrição
+- [ ] `6308276` 2021-11-12 · Losing Glaciers Will Hurt Tourism and Power Supplies · tamanho no download · com transcrição
+- [ ] `6301357` 2021-11-11 · Father and Son Aim to Stop Ice Melt in One of Earth’s Coldest Places · tamanho no download · com transcrição
+- [ ] `6307692` 2021-11-10 · NASA Seeks Public’s Help to Train AI for Mars Rovers · tamanho no download · com transcrição
+- [ ] `6304781` 2021-11-10 · Scientists Find Whales Eat … A Lot! · tamanho no download · com transcrição
+- [ ] `6298682` 2021-11-08 · Robot Food Delivery Is Here and Growing · tamanho no download · com transcrição
+- [ ] `6300439` 2021-11-07 · Which Technologies Could Help the World Reach its Climate Goals? · tamanho no download · com transcrição
+- [ ] `6299877` 2021-11-06 · In Chile, Searching for Alien Life in the Sky · tamanho no download · com transcrição
+- [ ] `6296892` 2021-11-06 · Researchers Study Ancient Kingdoms in Saudi Arabia · tamanho no download · com transcrição
+- [ ] `6299758` 2021-11-06 · North Korea Demonstrates Education Robots in the Classroom · tamanho no download · com transcrição
+- [ ] `6298424` 2021-11-03 · Facebook Shuts Down Facial Recognition System · tamanho no download · com transcrição
+- [ ] `6295887` 2021-11-03 · Early Users of Metaverse React to Facebook’s New Name · tamanho no download · com transcrição
+- [ ] `6291229` 2021-11-02 · NASA’s Juno Spacecraft Finds Out More about Jupiter’s Great Red Spot · tamanho no download · com transcrição
+- [ ] `6296996` 2021-11-02 · Yahoo Stops Operating in China · tamanho no download · com transcrição
+- [ ] `6291070` 2021-11-01 · Study Finds Female California Condors Can Reproduce without a Male · tamanho no download · com transcrição
+- [ ] `6290411` 2021-10-31 · NASA Shares First Evidence of Planet Outside Our Galaxy · tamanho no download · com transcrição
+- [ ] `6291103` 2021-10-30 · High Tech Sensing Device Finds Ancient Structures in Mexico · tamanho no download · com transcrição
+- [ ] `6291082` 2021-10-29 · World Leaders Gather for Climate Talks with ‘Everything at Stake’ · tamanho no download · com transcrição
+- [ ] `6287618` 2021-10-27 · US Companies Seek to Develop Private Space Stations · tamanho no download · com transcrição
+- [ ] `6285088` 2021-10-26 · Facebook Papers Show Conflict Between People and Profit · tamanho no download · com transcrição
+- [ ] `6281317` 2021-10-24 · New Evidence Suggests Humans Used Tobacco 12,000 Years Ago · tamanho no download · com transcrição
+- [ ] `6280172` 2021-10-21 · South Korea Launches First Homegrown Space Rocket · tamanho no download · com transcrição
+- [ ] `6278480` 2021-10-20 · Study: AI Predicts Immediate Rainfall Better than Existing Systems · tamanho no download · com transcrição
+- [ ] `6277243` 2021-10-19 · UN Report: Africa’s Glaciers to Disappear in Next 20 Years · tamanho no download · com transcrição
+- [ ] `6275468` 2021-10-18 · Facebook to Hire 10,000 in EU to Help Build the ‘Metaverse’ · tamanho no download · com transcrição
+- [ ] `6270940` 2021-10-17 · NASA’s Latest Mission to Explore Asteroids Near Jupiter’s Orbit · tamanho no download · com transcrição
+- [ ] `6271165` 2021-10-17 · Finnish Researchers Grow Coffee in a Lab · tamanho no download · com transcrição
+- [ ] `6269467` 2021-10-16 · Scientists Say Soil-Like Material Can Be Used to Produce Batteries · tamanho no download · com transcrição
+- [ ] `6268909` 2021-10-13 · New Map of the Universe Lets Users ‘Travel Through Space and Time’ · tamanho no download · com transcrição
+- [ ] `6269273` 2021-10-13 · Star Trek’s William Shatner Becomes Oldest Man to Fly in Space · tamanho no download · com transcrição
+- [ ] `6263330` 2021-10-12 · Japanese Scientists Create Lab-grown Wagyu Beef · tamanho no download · com transcrição
+- [ ] `6248838` 2021-10-11 · ‘Supercars’ Try to Make Electric Transition · tamanho no download · com transcrição
+- [ ] `6261750` 2021-10-11 · Indonesia Races to Protect Endangered Gibbons in Java · tamanho no download · com transcrição
+- [ ] `6261585` 2021-10-10 · First Details about First Moon Rocks Brought to Earth Since 1970s · tamanho no download · com transcrição
+- [ ] `6251790` 2021-10-09 · Scientists Work to Solve Caribbean Seaweed Mystery · tamanho no download · com transcrição
+- [ ] `6247436` 2021-10-08 · Good Friends, Fresh Blood: The Social Life of a Vampire Bat · tamanho no download · com transcrição
+- [ ] `6258264` 2021-10-06 · Millions of Africa’s Internet Addresses Stolen · tamanho no download · com transcrição
+- [ ] `6258376` 2021-10-05 · Facebook Hit with Major Outage, Accusations from Former Employee · tamanho no download · com transcrição
+- [ ] `6243142` 2021-10-03 · California Startup Uses Robots in Greenhouses to Grow Crops · tamanho no download · com transcrição
+- [ ] `6242919` 2021-10-03 · Lack of Rain Puts Pressure on States that Depend on the Colorado River · tamanho no download · com transcrição

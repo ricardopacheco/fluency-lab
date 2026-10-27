@@ -1,0 +1,728 @@
+{
+ "note": "Itens escritos pelo Claude (ai_generated) para a lição 1 (semana 1 na linha do tempo). Ficam em rascunho até a verificação. Temas: routine_home, work_interview, people_family, food_weather_leisure. Moldes: (a|b) alternativas, [x] opcional, {SLOT} lacuna.",
+ "frames": [
+  {
+   "rule_ids": [
+    "R-ART-JOB"
+   ],
+   "cefr": "A1",
+   "question": "What do you do?",
+   "frames": [
+    "I'm (a|an) {JOB}.",
+    "I work as (a|an) {JOB}."
+   ],
+   "model_answer": "I'm a backend developer.",
+   "theme": "work_interview"
+  },
+  {
+   "rule_ids": [
+    "R-PREP-PLACE"
+   ],
+   "cefr": "A1",
+   "question": "Where do you work?",
+   "frames": [
+    "I work (at|for) {ORG}.",
+    "I work from home.",
+    "I work (at|in) (a|an|the) {PLACE}."
+   ],
+   "model_answer": "I work at a software company.",
+   "theme": "work_interview"
+  },
+  {
+   "rule_ids": [
+    "R-PS-Q",
+    "R-PS-NEG"
+   ],
+   "cefr": "A1",
+   "question": "Do you work from home?",
+   "frames": [
+    "(Yes, I do|No, I don't).",
+    "(Yes, I work|No, I don't work) from home[ on {DAY}].",
+    "I work from home {NUMBER} days a week."
+   ],
+   "model_answer": "Yes, I do.",
+   "theme": "work_interview"
+  },
+  {
+   "rule_ids": [
+    "R-WO-FREQ-ADV"
+   ],
+   "cefr": "A1",
+   "question": "What time do you usually wake up?",
+   "frames": [
+    "I [usually] (wake|get) up at {TIME}[ on weekdays]."
+   ],
+   "model_answer": "I usually wake up at seven.",
+   "theme": "routine_home"
+  },
+  {
+   "rule_ids": [
+    "R-BE-AGE"
+   ],
+   "cefr": "A1",
+   "question": "How old are you?",
+   "frames": [
+    "I'm {NUMBER}[ years old]."
+   ],
+   "model_answer": "I'm 38.",
+   "theme": "people_family"
+  },
+  {
+   "rule_ids": [
+    "R-PRON-OBJECT"
+   ],
+   "cefr": "A1",
+   "question": "Do you like coffee?",
+   "frames": [
+    "Yes, I (do|like it|love it).",
+    "No, I don't[ like it]."
+   ],
+   "model_answer": "Yes, I love it.",
+   "theme": "food_weather_leisure"
+  },
+  {
+   "rule_ids": [
+    "R-PS-3S",
+    "R-ART-JOB"
+   ],
+   "cefr": "A1",
+   "question": "What does your best friend do?",
+   "frames": [
+    "(He's|She's) (a|an) {JOB}.",
+    "(He|She) works as (a|an) {JOB}.",
+    "(He|She) works (at|for) {ORG}."
+   ],
+   "model_answer": "She's a teacher.",
+   "theme": "people_family"
+  },
+  {
+   "rule_ids": [
+    "R-PS-3S"
+   ],
+   "cefr": "A1",
+   "question": "Where does your best friend live?",
+   "frames": [
+    "(He|She) lives in {PLACE}."
+   ],
+   "model_answer": "He lives in Campinas.",
+   "theme": "people_family"
+  },
+  {
+   "rule_ids": [
+    "R-SUBJ-IT"
+   ],
+   "cefr": "A1",
+   "question": "Is it cold today?",
+   "frames": [
+    "(Yes, it is|No, it isn't|No, it's not).",
+    "[(Yes|No), ]it's [(very|really|a bit|quite) ]{ADJ}[ today]."
+   ],
+   "model_answer": "No, it's really hot today.",
+   "theme": "food_weather_leisure"
+  },
+  {
+   "rule_ids": [
+    "R-THERE-BE"
+   ],
+   "cefr": "A1",
+   "question": "Are there many people on your team?",
+   "frames": [
+    "(Yes, there are|No, there aren't).",
+    "There are [(about|around) ]{NUMBER} people[ on my team]."
+   ],
+   "model_answer": "There are about eight people on my team.",
+   "theme": "work_interview"
+  },
+  {
+   "rule_ids": [
+    "R-PC-NOW"
+   ],
+   "cefr": "A2",
+   "question": "What are you working on this week?",
+   "frames": [
+    "I'm working on {THING}[ this week]."
+   ],
+   "model_answer": "I'm working on a new payment feature this week.",
+   "theme": "work_interview"
+  },
+  {
+   "rule_ids": [
+    "R-WO-FREQ-ADV"
+   ],
+   "cefr": "A2",
+   "question": "How often do you go to the gym?",
+   "frames": [
+    "I (always|usually|often|sometimes|never) go to the gym.",
+    "I go to the gym (every day|once a week|twice a week|{NUMBER} times a week)."
+   ],
+   "model_answer": "I go to the gym three times a week.",
+   "theme": "routine_home"
+  },
+  {
+   "rule_ids": [
+    "R-WO-FREQ-ADV"
+   ],
+   "cefr": "A1",
+   "question": "What do you usually have for breakfast?",
+   "frames": [
+    "I [usually] have {THING} for breakfast."
+   ],
+   "model_answer": "I usually have coffee and bread for breakfast.",
+   "theme": "food_weather_leisure"
+  },
+  {
+   "rule_ids": [
+    "R-BE-HAVE-FEEL"
+   ],
+   "cefr": "A1",
+   "question": "Are you hungry?",
+   "frames": [
+    "(Yes, I am|No, I'm not).",
+    "(Yes|No), I'm [(a bit|very|really|not) ]hungry."
+   ],
+   "model_answer": "Yes, I'm really hungry.",
+   "theme": "people_family"
+  },
+  {
+   "rule_ids": [
+    "R-WO-FREQ-ADV"
+   ],
+   "cefr": "A2",
+   "question": "What do you do on weekends?",
+   "frames": [
+    "I [(usually|often|sometimes) ](play|watch|visit|read|cook|stay|walk|meet|see|go) [{THING} ]on (weekends|the weekend)."
+   ],
+   "model_answer": "I usually play soccer on weekends.",
+   "theme": "routine_home"
+  },
+  {
+   "rule_ids": [
+    "R-PS-Q",
+    "R-PRON-GROUP"
+   ],
+   "cefr": "A2",
+   "question": "Does your company have an office in São Paulo?",
+   "frames": [
+    "(Yes, it does|No, it doesn't).",
+    "(Yes, we do|No, we don't|Yes, they do|No, they don't)."
+   ],
+   "model_answer": "Yes, it does.",
+   "theme": "work_interview"
+  },
+  {
+   "rule_ids": [
+    "R-PS-3S"
+   ],
+   "cefr": "A1",
+   "question": "What languages do you speak?",
+   "frames": [
+    "I speak {THING}.",
+    "I speak {THING} and {THING}."
+   ],
+   "model_answer": "I speak Portuguese and English.",
+   "theme": "people_family"
+  },
+  {
+   "rule_ids": [
+    "R-Q-PREP-END"
+   ],
+   "cefr": "A1",
+   "question": "Who do you live with?",
+   "frames": [
+    "I live with {THING}.",
+    "I live (alone|on my own)."
+   ],
+   "model_answer": "I live with my wife.",
+   "theme": "routine_home"
+  },
+  {
+   "theme": "work_interview",
+   "rule_ids": [
+    "R-PP-SINCE-FOR",
+    "R-BE-AGE"
+   ],
+   "cefr": "A2",
+   "question": "How many years of experience do you have?",
+   "frames": [
+    "I have {NUMBER} years of experience[ (with|in) {THING}].",
+    "I've been working (as (a|an) {JOB}|with {THING}|in {THING}) for {NUMBER} years."
+   ],
+   "model_answer": "I have eight years of experience with backend development."
+  },
+  {
+   "theme": "work_interview",
+   "rule_ids": [
+    "R-ART-JOB"
+   ],
+   "cefr": "A2",
+   "question": "What's your current role?",
+   "frames": [
+    "I'm (a|an) {JOB}[ (at|on) {ORG}].",
+    "I work as (a|an) {JOB}[ (at|for) {ORG}]."
+   ],
+   "model_answer": "I'm a senior backend developer at a fintech."
+  },
+  {
+   "theme": "work_interview",
+   "rule_ids": [
+    "R-WO-FREQ-ADV",
+    "R-Q-PREP-END"
+   ],
+   "cefr": "A2",
+   "question": "What technologies do you work with?",
+   "frames": [
+    "I [(mostly|mainly|usually) ]work with {THING}."
+   ],
+   "model_answer": "I mostly work with Elixir and PostgreSQL."
+  },
+  {
+   "theme": "work_interview",
+   "rule_ids": [],
+   "cefr": "B1",
+   "question": "Do you prefer working remotely or in the office?",
+   "frames": [
+    "I prefer (working|to work) (remotely|from home|in the office)[ because {THING}].",
+    "I prefer (remote work|the office)[ because {THING}]."
+   ],
+   "model_answer": "I prefer working remotely because I can focus better."
+  },
+  {
+   "theme": "work_interview",
+   "rule_ids": [
+    "R-THERE-BE"
+   ],
+   "cefr": "A2",
+   "question": "How big is your team?",
+   "frames": [
+    "There are {NUMBER} people (on|in) (my|our) team.",
+    "(My|Our) team has {NUMBER} people.",
+    "We're a team of {NUMBER}[ people]."
+   ],
+   "model_answer": "There are six people on my team."
+  },
+  {
+   "theme": "work_interview",
+   "rule_ids": [
+    "R-MODAL-BASE"
+   ],
+   "cefr": "A2",
+   "question": "When can you start?",
+   "frames": [
+    "I can start (right away|immediately|next {DAY}|next (week|month)|in {NUMBER} (weeks|days|months))."
+   ],
+   "model_answer": "I can start in two weeks."
+  },
+  {
+   "theme": "work_interview",
+   "rule_ids": [
+    "R-PREP-TIME"
+   ],
+   "cefr": "A2",
+   "question": "Are you available for a call tomorrow?",
+   "frames": [
+    "(Yes, I am|No, I'm not)[, sorry].",
+    "Sure, what time works for you?",
+    "Yes, I'm available (in the morning|in the afternoon|after {TIME}|at {TIME})."
+   ],
+   "model_answer": "Sure, what time works for you?"
+  }
+ ],
+ "chunks": [
+  {
+   "cefr": "A2",
+   "situation_pt": "Você precisa de alguns segundos para pensar na resposta.",
+   "accepted": [
+    "Let me think about that for a second.",
+    "Let me think for a second.",
+    "Give me a second to think.",
+    "Let me think about that."
+   ],
+   "theme": "work_interview"
+  },
+  {
+   "cefr": "A2",
+   "situation_pt": "Você não entendeu a pergunta e quer que repitam.",
+   "accepted": [
+    "Sorry, could you repeat the question?",
+    "Could you repeat the question, please?",
+    "Sorry, could you say that again?",
+    "Sorry, I didn't catch that."
+   ],
+   "theme": "work_interview"
+  },
+  {
+   "cefr": "B1",
+   "situation_pt": "Você quer confirmar que entendeu a pergunta antes de responder.",
+   "accepted": [
+    "Just to make sure I understand, ...",
+    "Just to make sure I understood, ...",
+    "So you're asking ..., right?"
+   ],
+   "theme": "work_interview"
+  },
+  {
+   "cefr": "A2",
+   "situation_pt": "A pergunta é boa e você quer ganhar tempo.",
+   "accepted": [
+    "That's a good question.",
+    "That's a great question.",
+    "Good question."
+   ],
+   "theme": "work_interview"
+  },
+  {
+   "cefr": "A2",
+   "situation_pt": "Você quer dar um exemplo.",
+   "accepted": [
+    "Let me give you an example.",
+    "For example, ...",
+    "For instance, ..."
+   ],
+   "theme": "work_interview"
+  },
+  {
+   "cefr": "B1",
+   "situation_pt": "Você quer explicar de outro jeito o que acabou de dizer.",
+   "accepted": [
+    "In other words, ...",
+    "What I mean is, ...",
+    "Let me put it another way."
+   ],
+   "theme": "work_interview"
+  },
+  {
+   "cefr": "B1",
+   "situation_pt": "Você quer dar sua opinião com cuidado.",
+   "accepted": [
+    "The way I see it, ...",
+    "In my opinion, ...",
+    "From my point of view, ..."
+   ],
+   "theme": "work_interview"
+  },
+  {
+   "cefr": "B1",
+   "situation_pt": "Você não tem certeza da resposta.",
+   "accepted": [
+    "I'm not sure, but I think ...",
+    "I'm not one hundred percent sure, but ...",
+    "If I'm not mistaken, ..."
+   ],
+   "theme": "work_interview"
+  },
+  {
+   "cefr": "A2",
+   "situation_pt": "Você quer ser honesto sobre um ponto fraco.",
+   "accepted": [
+    "To be honest, ...",
+    "Honestly, ..."
+   ],
+   "theme": "work_interview"
+  },
+  {
+   "cefr": "B1",
+   "situation_pt": "Você se desviou e quer voltar à pergunta.",
+   "accepted": [
+    "Going back to your question, ...",
+    "To get back to your question, ..."
+   ],
+   "theme": "work_interview"
+  },
+  {
+   "theme": "work_interview",
+   "cefr": "A2",
+   "situation_pt": "Na reunião online, você quer saber se estão te ouvindo.",
+   "accepted": [
+    "Can you hear me?",
+    "Can everyone hear me?",
+    "Can you hear me okay?"
+   ]
+  },
+  {
+   "theme": "work_interview",
+   "cefr": "A2",
+   "situation_pt": "Alguém está falando com o microfone desligado.",
+   "accepted": [
+    "Sorry, you're on mute.",
+    "I think you're on mute.",
+    "You're on mute."
+   ]
+  },
+  {
+   "theme": "work_interview",
+   "cefr": "A2",
+   "situation_pt": "Você vai mostrar a sua tela.",
+   "accepted": [
+    "Let me share my screen.",
+    "I'll share my screen."
+   ]
+  },
+  {
+   "theme": "work_interview",
+   "cefr": "A2",
+   "situation_pt": "Você quer confirmar se todos estão vendo a sua tela.",
+   "accepted": [
+    "Can everyone see my screen?",
+    "Can you see my screen?"
+   ]
+  },
+  {
+   "theme": "work_interview",
+   "cefr": "B1",
+   "situation_pt": "A conexão da outra pessoa falhou por um instante.",
+   "accepted": [
+    "Sorry, you cut out for a second.",
+    "Sorry, you broke up for a second.",
+    "Sorry, I lost you for a second."
+   ]
+  },
+  {
+   "theme": "work_interview",
+   "cefr": "B1",
+   "situation_pt": "Você quer que a pessoa explique melhor o que disse.",
+   "accepted": [
+    "Could you elaborate on that?",
+    "Could you say more about that?",
+    "Could you go into more detail?"
+   ]
+  },
+  {
+   "theme": "work_interview",
+   "cefr": "B1",
+   "situation_pt": "A outra pessoa tem um bom argumento.",
+   "accepted": [
+    "That's a fair point.",
+    "That's a good point.",
+    "Fair point."
+   ]
+  },
+  {
+   "theme": "work_interview",
+   "cefr": "A2",
+   "situation_pt": "Você quer acrescentar algo à discussão.",
+   "accepted": [
+    "I'd like to add something.",
+    "Can I add something?"
+   ]
+  },
+  {
+   "theme": "work_interview",
+   "cefr": "B1",
+   "situation_pt": "Você precisa interromper com educação.",
+   "accepted": [
+    "Sorry to interrupt, but ...",
+    "Sorry, can I jump in here?"
+   ]
+  },
+  {
+   "theme": "work_interview",
+   "cefr": "B1",
+   "situation_pt": "O assunto é longo e vocês vão conversar depois, fora da reunião.",
+   "accepted": [
+    "Let's take this offline.",
+    "Let's talk about this after the meeting."
+   ]
+  },
+  {
+   "theme": "work_interview",
+   "cefr": "B1",
+   "situation_pt": "Você não sabe a resposta agora e vai responder depois.",
+   "accepted": [
+    "I'll get back to you on that.",
+    "Let me get back to you on that.",
+    "Let me check and get back to you."
+   ]
+  },
+  {
+   "theme": "work_interview",
+   "cefr": "A2",
+   "situation_pt": "No começo da entrevista, você agradece o convite.",
+   "accepted": [
+    "Thanks for having me.",
+    "Thank you for having me.",
+    "Thanks for the opportunity."
+   ]
+  },
+  {
+   "theme": "work_interview",
+   "cefr": "A2",
+   "situation_pt": "No fim da entrevista, você não tem perguntas no momento.",
+   "accepted": [
+    "I don't have any questions right now, thank you.",
+    "No questions for now, thank you."
+   ]
+  },
+  {
+   "theme": "work_interview",
+   "cefr": "A2",
+   "situation_pt": "No fim da conversa, você diz que foi bom conversar.",
+   "accepted": [
+    "It was great talking to you.",
+    "It was nice talking to you.",
+    "It was a pleasure talking to you."
+   ]
+  },
+  {
+   "theme": "work_interview",
+   "cefr": "A2",
+   "situation_pt": "Você quer um exemplo para entender melhor.",
+   "accepted": [
+    "Could you give me an example?",
+    "Do you have an example?"
+   ]
+  }
+ ],
+ "transform": {
+  "ing": {
+   "work": "working",
+   "live": "living",
+   "like": "liking",
+   "love": "loving",
+   "drink": "drinking",
+   "read": "reading",
+   "play": "playing",
+   "study": "studying",
+   "speak": "speaking",
+   "cook": "cooking",
+   "watch": "watching",
+   "write": "writing",
+   "eat": "eating",
+   "walk": "walking",
+   "listen": "listening",
+   "use": "using",
+   "teach": "teaching",
+   "take": "taking",
+   "go": "going",
+   "drive": "driving",
+   "clean": "cleaning",
+   "wear": "wearing",
+   "learn": "learning",
+   "visit": "visiting",
+   "get": "getting",
+   "wake": "waking"
+  },
+  "subjects": [
+   {
+    "cue": "(she)",
+    "subject": "She",
+    "third": true,
+    "poss": "her",
+    "obj": "her",
+    "refl": "herself"
+   },
+   {
+    "cue": "(my brother)",
+    "subject": "My brother",
+    "third": true,
+    "poss": "his",
+    "obj": "him",
+    "refl": "himself"
+   },
+   {
+    "cue": "(they)",
+    "subject": "They",
+    "third": false,
+    "poss": "their",
+    "obj": "them",
+    "refl": "themselves"
+   }
+  ],
+  "bases": [
+   {
+    "en_id": 2549653,
+    "en": "I work at home.",
+    "continuous": true,
+    "steps": [
+     "she",
+     "neg",
+     "q",
+     "bro",
+     "now"
+    ],
+    "theme": "work_interview"
+   },
+   {
+    "en_id": 259499,
+    "en": "I wake up early.",
+    "continuous": false,
+    "steps": [
+     "she",
+     "neg",
+     "q",
+     "bro",
+     "they"
+    ],
+    "theme": "routine_home"
+   },
+   {
+    "en_id": 2007,
+    "en": "I like my job very much.",
+    "continuous": false,
+    "steps": [
+     "she",
+     "neg",
+     "q",
+     "bro",
+     "they"
+    ],
+    "theme": "work_interview"
+   },
+   {
+    "en_id": 1000136,
+    "en": "I drink coffee.",
+    "continuous": true,
+    "steps": [
+     "she",
+     "neg",
+     "q",
+     "they",
+     "now"
+    ],
+    "theme": "food_weather_leisure"
+   },
+   {
+    "en_id": 252968,
+    "en": "I live in an apartment.",
+    "continuous": false,
+    "steps": [
+     "she",
+     "neg",
+     "q",
+     "bro",
+     "they"
+    ],
+    "theme": "routine_home"
+   }
+  ]
+ },
+ "cue_pt_exclude": [
+  {
+   "pt": "Você costuma ir em casa?",
+   "reason": "pareamento errado no Tatoeba: 'walk home' não traduz 'ir'; 'ir em casa' é estranho no PT-BR (verification-1, W01-006)"
+  },
+  {
+   "pt": "Que hora você se levanta?",
+   "reason": "PT pouco natural: o normal é 'Que horas' / 'A que horas' (verification-1, W01-005)"
+  },
+  {
+   "pt": "Ele sempre insiste em fazer tudo do jeito dele.",
+   "reason": "gabarito incompleto: falta 'He always insists on doing everything his (own) way.'"
+  },
+  {
+   "pt": "Ela está tentando balanciar o trabalho e a vida doméstica dela.",
+   "reason": "PT com erro de ortografia (balanciar → balancear)"
+  },
+  {
+   "pt": "Você o acha parecido com o pai?",
+   "reason": "gabarito incompleto: falta 'Do you think he looks like his father?'"
+  },
+  {
+   "pt": "Vou raramente ao cinema.",
+   "reason": "ordem pouco natural no PT-BR; gabarito sem 'cinema'"
+  },
+  {
+   "pt": "Estou querendo ir para a reunião.",
+   "reason": "tradução errada ('willing' = disposto) e regra errada (willing é adjetivo, não present continuous)"
+  }
+ ]
+}

@@ -5,7 +5,8 @@
 O erro pode surgir em três pontos:
 
 1. **No ouvido.** A transcrição ouve errado ou "corrige" você sem avisar.
-   - Num estudo de 2024, o Whisper manteve só ~67% dos erros de quem estava aprendendo, contra ~83% de um modelo CTC.
+   - Num estudo de 2024 ([ACL, fala de crianças aprendendo inglês](https://arxiv.org/html/2406.03235)), o Whisper-Large manteve 67% dos erros mais frequentes. Um modelo CTC comum manteve 72%, e um CTC **treinado com fala de aprendizes** manteve 83%. Por outra métrica do mesmo estudo, o CTC comum e o Whisper-Large-v3 praticamente empatam.
+   - Conclusão: a vantagem do CTC é uma **hipótese a testar com a sua voz** (roteiro de gravação do conjunto de referência), não um fato.
    - Nenhuma IA de texto conserta isso, porque nenhuma delas ouve o áudio.
 2. **No julgamento.** Um LLM pequeno corrige demais ou inventa regras.
 3. **No conteúdo.** Frases geradas que soam pouco naturais. É o pior caso para quem quer aprender certo de primeira.
@@ -20,6 +21,8 @@ Por isso a confiança vem do desenho e da medição, não de acreditar em uma IA
 ## As 4 camadas
 
 ### 1. Tirar a IA do caminho sempre que possível
+
+Inclui as **regras fixas, sem IA**, que pegam erros clássicos antes do LLM, e a **biblioteca de regras revisada**. As explicações nunca são geradas ao vivo. Detalhes em [03](03-requisitos-do-app.md#regras-biblioteca-revisada-e-regras-fixas).
 
 Nos drills, as respostas aceitas são preparadas e validadas **antes**. A correção na hora vira uma comparação entre o que você disse e a lista de respostas aceitas, sem nenhuma IA julgando naquele momento.
 
@@ -81,7 +84,22 @@ As duas não se sobrepõem:
 
 Se você pular a revisão diária, nada quebra. Os itens esperam na fila e a auditoria cobre.
 
-Comandos a criar no Claude Code: `/revisao-diaria` e `/auditoria-semanal`.
+**Preferência do usuário: revisão diária**, para aprender rápido. Comandos a criar no Claude Code: `/revisao-diaria` e `/auditoria-semanal`.
+
+### Pacote econômico
+
+A revisão roda por conversa no Claude Code, coberta pela assinatura (plano 5x). Créditos de API ficam como alternativa, não como padrão, por privacidade e por consumo. Como o app é para uso exaustivo, o pacote diário leva **só o que precisa de revisão**:
+
+| Entra no pacote | Não entra |
+|---|---|
+| Correções provisórias da conversa livre | Drills com gabarito: já são determinísticos |
+| Divergências entre as regras fixas, o LLM e as duas transcrições | Tentativas repetidas iguais: viram uma entrada só |
+| Itens que você contestou | Áudio, nunca |
+| Conteúdo novo gerado por IA | |
+| Uma amostra pequena (~5%) das correções "confiantes", para medir a IA local | |
+
+- **Erros repetidos são agrupados.** O mesmo padrão vira uma entrada com contagem e até 3 exemplos.
+- **O tamanho do pacote tem um teto diário configurável.** Se passar do teto, o resto vai para a auditoria semanal.
 
 ## O que sai da rede
 
@@ -101,10 +119,10 @@ Comandos a criar no Claude Code: `/revisao-diaria` e `/auditoria-semanal`.
 ## Conjunto de referência (golden set)
 
 - De 100 a 200 frases: erros típicos de brasileiro misturados com frases corretas e as variações aceitas de cada uma.
-- Cada resposta é conferida em dicionários (Cambridge, Merriam-Webster) e em exemplos de uso real (YouGlish, corpus).
+- Rótulos que dependem de uso ou de variedade são conferidos em dicionários e guias de uso, com as fontes registradas item a item em `sources`. Os demais seguem a gramática padrão e passaram por auditoria de outro modelo.
 - **Para que serve:**
   - Medir a IA local. A precisão diz quantas correções dela estavam certas, e a cobertura diz quantos erros ela pegou.
   - Escolher o modelo local.
-  - Medir o Claude também.
+  - Medir o Claude também, com uma ressalva: o gabarito foi escrito pelo próprio Claude, então concordar com ele prova consistência, não verdade.
 - **Para testar a transcrição:** você grava as frases com os erros de propósito, e vemos qual modelo mantém o erro na transcrição.
-- **Status:** proposto como primeira entrega, ainda sem confirmação ([07](07-pontos-em-aberto.md)).
+- **Status:** a v0.2 está pronta em [`golden-set/`](../golden-set/README.md), com 313 frases (143 com erro e 170 corretas). Ela foi auditada e checada contra fontes ([adjudicação](../golden-set/results/ADJUDICATION-v0.2.md)).

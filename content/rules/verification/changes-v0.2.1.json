@@ -1,0 +1,22 @@
+{
+  "note": "Segunda verificação (Fable 5.1, esforço máximo, 2026-10-25): 5 correções, aprovadas pelo usuário uma a uma. Depois delas, as 134 regras passam a 'reviewed'.",
+  "changes": {
+    "R-PS-3S": {"set": {
+      "rule_pt": "No present simple, o verbo ganha -s ou -es quando o sujeito é he, she, it ou uma só pessoa ou coisa (my sister, the server): he works, she watches, it goes. Consoante + y vira -ies (study → studies), e have vira has."}},
+    "R-SUBJ-IT": {"set": {
+      "rule_en": "English sentences need a subject. For weather, time and temperature, use it: It's raining. It's very hot. It's three o'clock. (Casual openings like Sounds good or Makes sense are fine in speech.)",
+      "rule_pt": "Frases em inglês precisam de sujeito. Para clima, hora e temperatura, use it: It's raining. It's very hot. It's three o'clock. (Aberturas informais como Sounds good ou Makes sense estão certas na fala.)"}},
+    "R-ART-COMPANY": {"set": {
+      "rule_en": "Most company names take no article, including initials: at Google, for Nubank, at IBM, on AWS. Names built on common nouns take the: the World Bank, the BBC (British Broadcasting Corporation), the UN. Before another noun, use the: the Google office.",
+      "rule_pt": "A maioria dos nomes de empresa não leva artigo, inclusive siglas: at Google, for Nubank, at IBM, on AWS. Nomes formados por substantivos comuns levam the: the World Bank, the BBC (British Broadcasting Corporation), the UN. Antes de outro substantivo, use the: the Google office."}},
+    "L-MEET-KNOW": {"set": {
+      "rule_en": "'Conhecer' someone for the first time is meet: I met my wife at a party. Know means you are already familiar with someone. Conhecer a place (= have been there) is I've been to Paris or I visited Paris; I know Paris well means you are familiar with it. Conhecer alguém melhor is get to know.",
+      "rule_pt": "'Conhecer' alguém pela primeira vez é meet: I met my wife at a party. Know significa que você já conhece a pessoa. Conhecer um lugar (= já ter estado lá) é I've been to Paris ou I visited Paris; I know Paris well quer dizer que você conhece bem a cidade. Conhecer alguém melhor é get to know."}},
+    "P-FINAL-L-TI": {"set": {
+      "rule_en": "Final l is not a 'u' sound: raise the back of your tongue and touch the tip of your tongue to the ridge behind your upper teeth, with relaxed lips (feel, people, Brazil), so goal doesn't sound like go. And t or d before an i sound don't become 'tch' or 'dj': team, not 'tchim'; did, not 'djid'.",
+      "rule_pt": "O l final não é som de 'u': levante a parte de trás da língua e encoste a ponta da língua atrás dos dentes de cima, sem arredondar os lábios (feel, people, Brazil), para goal não soar como go. E t ou d antes de som de i não viram 'tch' ou 'dj': team, e não 'tchim'; did, e não 'djid'.",
+      "examples": ["feel / goal (not 'fiu' / 'gou')", "team / did"]}}
+  },
+  "set_all": {"status": "reviewed"},
+  "new": []
+}

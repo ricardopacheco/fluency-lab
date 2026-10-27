@@ -33,6 +33,94 @@ Web app na rede local, aberta pelo navegador (PC, Poco e iPad), para prática ex
 
 Mesmo quando você acerta, o app mostra as outras respostas aceitas.
 
+### Autocorreção e lembretes breves
+
+- **Autocorreção no meio da frase** (*"She work… she works"*): o app mostra um **lembrete breve** do tropeço e **pede para repetir** a frase inteira, sem tropeço. A tentativa com autocorreção vale **50**; a repetição seguinte conta normalmente.
+- **Lembretes breves** são uma forma de feedback em todo o app: mostram só o contraste, sem a explicação completa. Exemplos: *work → works*, *in Monday → on Monday*.
+- Hesitações (*uh*, *um*) são ignoradas antes de comparar com o gabarito.
+
+### Regras: biblioteca revisada e regras fixas
+
+- **Biblioteca de regras revisada.** Cada ponto de gramática tem uma regra curta, escrita e revisada uma vez, em inglês e em português. O botão PT mostra a tradução revisada. O LLM local só traduz o que muda (falas da conversa), e essa tradução aparece marcada como provisória.
+- **Regras fixas, sem IA.** Erros clássicos são pegos por regras programadas, com precisão quase total e na hora, antes do LLM:
+  - pergunta sem auxiliar (*Where you work?*);
+  - *since/for* + presente simples;
+  - *have* + idade;
+  - *he/she/it* + verbo sem -s.
+
+  Elas também são testadas com o conjunto de referência.
+
+### Frases-ponte (chunks)
+
+Um banco de frases para começar a falar e ganhar tempo, especialmente em entrevista: *Let me think about that for a second*, *That's a good question*, *What I mean is…*, *The way I see it…*. É praticado como drill, até a frase sair automática.
+
+### Comparação das respostas
+
+- Antes de comparar, o app normaliza a resposta: minúsculas, sem pontuação, contrações sem ambiguidade expandidas (*I'm* → *I am*).
+- **Formas que viram a mesma coisa:** *OK* = *okay*; *%* = *percent*.
+- **Contrações ambíguas** ficam como estão e cada item lista as duas formas: *'s* (is, has ou posse) e *'d* (would ou had).
+- A transcrição pode escrever números como palavra ou como dígito (*one hundred* ou *100*). Os itens listam as duas formas até a saída real da transcrição local ser medida.
+
+### Contrações: como soam
+
+Contrações são gramática e também pronúncia. Cada contração tem uma ficha didática para quem não é nativo:
+- **Forma cheia:** todas as possíveis, quando há ambiguidade (*I'd* = *I would* ou *I had*; *she's* = *she is* ou *she has*).
+- **Som:** IPA (americano e britânico), áudio de modelo e uma aproximação escrita para quem fala português. Exemplos do usuário:
+  - *I'd* soa como "Aid";
+  - *You'd* soa como "Iúd";
+  - *She'd* soa como "Chíd";
+  - *He'd* soa como "Ríd", com o R do inglês, como o *h* de *home*;
+  - *They'd* soa como "Dêid".
+- **Avisos onde a aproximação engana:**
+  - O *th* de *they'd* não é "d": é o som do *th* (/ð/), que entra no treino de pronúncia no fim da ordem por inteligibilidade.
+  - Antes de consoante, o *d* final quase some (*I'd like*), mas não pode faltar de todo, porque é ele que marca o *would*.
+- **Exemplos** em frases do dia a dia e o erro típico (*I like* no lugar de *I'd like*).
+
+A tabela de contrações, as aproximações e a chave de leitura das aproximações são escritas pelo Claude, conferidas em dicionários (Cambridge, Oxford) e passam pelas etapas de qualidade antes de entrar no app.
+
+## Repetição espaçada guiada pela pontuação
+
+**Decidido (modelo do usuário):**
+- Todo item (padrão, frase, lição) começa do zero.
+- A **pontuação do dia** é a **média** de todas as tentativas daquele dia, arredondada para baixo. Repetir várias vezes no mesmo dia não infla a nota: a primeira tentativa errada também entra na média.
+- Quanto menor a pontuação, mais cedo o item volta. Não precisa ser diário.
+- Ao chegar a 100%, o espaçamento aumenta. Se a pontuação cair, o item volta a aparecer com mais frequência.
+- Os itens vencidos vêm de vários temas, então a sessão já sai intercalada.
+- Cada tema tem muitas lições, com muitas formas de dizer a mesma coisa. Assim sobram dados sobre os mesmos tópicos.
+- A fila é sempre calculada pelo app, localmente. A revisão do Claude só acrescenta itens vindos da conversa livre.
+
+**Pontuação de cada tentativa e intervalos (decidido; todos os valores são configuráveis):**
+
+| Tentativa | Pontos |
+|---|---|
+| Acertou de primeira | 100 |
+| Acertou depois da dica | 50 |
+| Acertou com autocorreção no meio da frase | 50 |
+| Errou de novo | 0 |
+| Repetição obrigatória depois de ver a resposta | Não conta (é treino) |
+
+| Média do dia (arredondada para baixo) | O item volta em |
+|---|---|
+| < 50% | 1 dia |
+| 50–79% | 2 dias |
+| 80–94% | 4 dias |
+| 95–99% | 7 dias |
+| 100% | O dobro do último intervalo: 7 → 14 → 30 → 60 dias |
+
+Se a pontuação cair de faixa, o item volta a usar o intervalo da nova faixa. Os números ficam numa configuração, não no código, para serem ajustados depois.
+
+## Domínio em estágios
+
+| Estágio | Critério para avançar | O que é medido |
+|---|---|---|
+| 1. Acertar | ≥95% de acerto | A velocidade é registrada, mas ainda não é cobrada |
+| 2. Velocidade | Ficar dentro de um tempo-alvo sem cair abaixo de 95% e sem ser menos entendido | Tempo até começar a falar, palavras por minuto |
+| 3. Pronúncia | Nota de pronúncia (vogais, *th*, entoação) sem perder acerto nem velocidade | Nota por som e prosódia |
+
+**Pronúncia:**
+- **Terminações com função gramatical (-s, -ed, contrações como *I've*) contam desde o estágio 1.** Na fala, elas são a própria gramática.
+- **O resto da pronúncia** é treinado em paralelo, no módulo de pronúncia, desde o primeiro dia. Só vira critério no estágio 3.
+
 ## Ouvinte exigente
 
 Os serviços online que você testou "entendiam" mesmo quando você falava errado. Aqui vale o contrário:
@@ -46,6 +134,23 @@ Os serviços online que você testou "entendiam" mesmo quando você falava errad
 
 - A IA só interrompe como uma pessoa real faria: para pedir que você repita ou para esclarecer algo.
 - No fim, um relatório. Você decide se repete ou segue para a próxima.
+- O espaço da conversa na rotina cresce à medida que os padrões básicos atingem domínio.
+- **Dicas de ouro (ideia do usuário):** durante a conversa, o LLM local pode acrescentar uma dica curta sobre a fala do dia a dia. Quando e qual dica mostrar fica a critério do LLM, sem regra fixa. Os exemplos sempre vêm com áudio de falante nativo para ouvir. Exemplo do usuário:
+
+  > **Dica de Ouro para Conversação**
+  > No inglês falado no dia a dia, quando a palavra seguinte começa com uma consoante, o som do 'd quase desaparece, virando apenas uma mini pausa na fala.
+  > - Em "I'd go", você quase não ouve o "d", soa quase como um "Ai-go" bem rápido.
+  > - Em "I'd eaten", como a próxima palavra começa com vogal, o "d" se junta a ela: "Ai-díten".
+
+  Notas do Claude sobre o exemplo:
+  - A explicação está correta: antes de consoante, o *d* não "explode"; a língua encosta e segura por um instante, e é essa mini pausa que separa *I'd go* de *I go*.
+  - O exemplo mostra os dois sentidos de *'d*: *would* em *I'd go* e *had* em *I'd eaten*.
+  - No inglês americano, o *t* de *eaten* costuma virar uma parada na garganta ("Ai-dí'n"). "Ai-díten" funciona como aproximação.
+
+  **Salvaguardas propostas pelo Claude (a decidir):**
+  - A dica aparece num cartão ao lado da conversa, sem interromper; a conversa só para para pedir repetição.
+  - Dica escrita pelo LLM local aparece marcada como provisória e entra na revisão diária do Claude. As dicas aprovadas formam uma biblioteca revisada, que o LLM passa a usar no lugar de escrever de novo: o LLM escolhe quando e qual, e o texto já está revisado. Se uma dica estava errada, o app avisa e mostra a correção.
+  - Áudio de nativo: primeiro um trecho real do material local, um "YouGlish local". O TED já traz o tempo de cada fala; nas outras fontes, os tempos saem da transcrição local. Se não houver trecho, usa a voz do Kokoro, marcada como voz sintética.
 - **Modos:**
   - **Entrevista:** triagem com recrutador, perguntas comportamentais (STAR) e técnicas.
   - **Roleplay:** restaurante, médico, aeroporto, reunião, daily, small talk.
@@ -63,10 +168,51 @@ A velocidade é ajustável: 0,8× ou 1,0×.
 
 ## Monólogo 4/3/2 (módulo próprio)
 
+- 1 min de planejamento antes da primeira rodada.
 - O mesmo tema três vezes, com 4, 3 e 2 minutos.
 - Comparação entre as três versões: velocidade, pausas e erros.
 - Também processa as gravações do Poco e do gravador digital que chegam pela pasta de entrada.
-- Lembrete do monólogo do dia no celular.
+- Lembrete do monólogo (ver [Lembretes](#lembretes)).
+
+## Lembretes
+
+**Tipos** (dias, horários e intervalos configuráveis):
+- **Medição mensal:** os 3 monólogos fixos e mais 1 tema novo ([02](02-plano-de-estudos.md#medição)).
+- **EF SET:** quando completar 90 dias do último resultado registrado. O app guarda o histórico dos resultados e mostra lado a lado o nível de leitura e escuta (EF SET) e o de fala (app), sem tirar média entre eles.
+- **Prática do dia:** quantos itens da repetição espaçada vencem hoje.
+- **Gravador:** copiar as gravações e carregar a bateria.
+
+**Entrega:**
+- Dentro do app. Um agendador no servidor confere os lembretes e manda por WebSocket (LiveView/PubSub) para as abas abertas: aviso na tela e um painel com os pendentes.
+- Não é app mobile: sem push notification, certificados ou serviços externos. Se nenhuma aba estiver aberta, o lembrete espera no painel.
+- Lembretes, histórico e adiamentos ficam no SQLite, para sobreviver a reinícios. ETS só como cache, se precisar.
+- Ações: feito, adiar, pular.
+
+**Até o app existir:** o arquivo `reminders/fluency-lab.ics`, gerado por `reminders/make_ics.py`, importado no calendário do celular.
+
+## Perguntas em inglês *(ideia do usuário, prioridade alta, fase a definir)*
+
+**Por que importa:**
+- Em português, uma pergunta muitas vezes é só entonação: "Você trabalha aqui?".
+- Em inglês ela exige:
+  - inversão e do/does/did: *Do you work here?*;
+  - a ordem certa da palavra interrogativa;
+  - ordem de afirmação nas perguntas indiretas: *Do you know where the room is?*;
+  - distinguir pergunta sobre o sujeito de pergunta sobre o objeto: *Who called you?* vs *Who did you call?*;
+  - preposição no fim: *Who did you talk to?*.
+- Em entrevista, você também precisa **fazer** perguntas: *Do you have any questions for us?*
+
+**Formatos propostos (a analisar):**
+
+| Formato | Como funciona |
+|---|---|
+| Pergunta reversa | O app dá a resposta e você cria a pergunta: *"I've lived here since 2015."* → *How long have you lived here?* |
+| Pergunta por pista | O app indica o que perguntar: *(duração, trabalho atual)* → *How long have you been working there?* |
+| Transformação | Uma afirmação vira pergunta de sim/não, pergunta com *wh-*, pergunta indireta e *tag question* |
+| Inversão de papéis | Na conversa, você entrevista a IA, incluindo a parte das perguntas para a empresa no fim da entrevista |
+| Esclarecimento | *Could you repeat that? What do you mean by…? Sorry, did you say X or Y?* |
+
+O conjunto de referência v0.2 deve ganhar itens só de perguntas.
 
 ## Idioma e sotaque
 
@@ -96,6 +242,14 @@ Visões:
 ## Conteúdo
 
 - Fontes reais primeiro. Uma frase gerada por IA leva a marca `ai_generated` e só é usada quando não houver frase real.
+- **Todo item tem um nível CEFR** (A1–C2), definido pelo vocabulário e pela estrutura gramatical. O app escolhe o conteúdo pelo nível atual (80%) e pelo seguinte (20%). O nível atual é o nível de fala medido pelo app e começa em A1–A2 ([07](07-pontos-em-aberto.md), item 38).
+- **O material é organizado por situações e temas do dia a dia**, não por ponto de gramática. Cada item é marcado, por baixo, com as regras que exercita (`rule_ids`). Essa marcação serve para o diagnóstico ("muitos erros de conjugação") e para escolher o reforço: mais material do dia a dia que exercita o ponto fraco.
+- **O volume cresce pela necessidade.**
+  1. Começa com uma amostra pequena, para validar o formato.
+  2. Depois cresce em amplitude (novas situações) e em profundidade onde o feedback mostra fraqueza.
+  3. O mínimo por tema, antes de entrar no treino, vamos definir juntos.
+- **Padrão de qualidade:** o material escrito ou selecionado pelo Claude precisa estar 100% correto ([CLAUDE.md](../CLAUDE.md)).
+- **Formatura:** quando a conversa com a IA atingir o nível excelente (meta C1–C2), o app sugere passar a conversar com nativos, fora do projeto.
 - Nada entra nos drills sem o status "revisado".
 - Importar novos dados precisa ser fácil. O formato está em [07](07-pontos-em-aberto.md).
 - Cada item guarda sua fonte e sua licença.
