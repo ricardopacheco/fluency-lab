@@ -314,6 +314,20 @@ A velocidade é ajustável: 0,8× ou 1,0×.
 
 O conjunto de referência v0.2 já mede o corretor em perguntas: 27 itens no tema `questions` e 60 com a etiqueta `question`.
 
+## Dicionário *(ideia do usuário, Fase 2)*
+
+Decidido pelo usuário em 2026-10-27 ([07](07-pontos-em-aberto.md), item 55).
+
+- **Palavras, *phrasal verbs* e expressões juntos:** uma busca só e um formato de verbete, que mostra o tipo. O Wiktionary já traz os *phrasal verbs* como verbetes próprios (*give up*, *look forward to*).
+- **Cada verbete tem:** os sentidos (em inglês), o IPA americano e o britânico, o áudio e os exemplos.
+- **Áudio:** primeiro o real, gravado por pessoas, do Wiktionary, com o sotaque marcado (EUA, Reino Unido e outros, quando houver). Na falta dele, o Kokoro em US e UK, marcado como voz sintética.
+- **IPA dos *phrasal verbs*:** o Wiktionary quase nunca traz. O app mostra o IPA de cada palavra (CMUdict, ipa-dict, Britfone) e avisa que a tonicidade da expressão (*give UP*) não aparece; ela não é inventada.
+- **Exemplos:** os curtos do Wiktionary e frases do Tatoeba que contêm a palavra ou a expressão. As do Tatoeba já trazem tradução humana para o português e, às vezes, áudio nativo; os outros exemplos têm áudio do Kokoro. As citações antigas e literárias ficam de fora (inglês moderno). A tradução aparece pelo botão PT.
+- **Quando não acha:** botões que abrem a busca no navegador, no Google, no Cambridge, no Wiktionary e no YouGlish. O app não chama o Google por API. Só a palavra digitada sai, nunca a voz (regra 1). Com o "YouGlish local", o app também busca a expressão nos podcasts baixados.
+- **É consulta, não material de drill:** o verbete mostra a fonte de cada parte (Wiktionary, Tatoeba, Kokoro) e não passa pelas etapas de qualidade item a item, o que seria inviável num dicionário inteiro. Um exemplo que entrar num drill passa pela revisão normal.
+- **Ponto de entrada:** tocar numa palavra do feedback ou dos bons exemplos abre o verbete, como o link da contração; também há uma tela de busca.
+- **Fontes já baixadas:** o kaikki (extração do Wiktionary, CC BY-SA; o áudio tem licença por arquivo), o CMUdict, o ipa-dict, o Britfone e o Tatoeba ([06](06-fontes-de-conteudo.md)).
+
 ## Idioma e sotaque
 
 - Interface só em inglês. Cada mensagem e cada explicação tem um botão **"PT"**, e o uso desse botão vira métrica.

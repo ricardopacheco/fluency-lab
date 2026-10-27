@@ -98,7 +98,7 @@ Todos os comandos rodam da raiz do repositório.
 |---|---|
 | 0 | Plano de estudos rodando sem o app. Dell preparado (driver, Docker, HTTPS local). Conjunto de referência. Benchmark de transcrição com gravações suas. Cópia local do VOA Learning English. |
 | 1 (MVP) | Drills dos 4 tipos (PT → EN, transformação, pergunta pessoal e frase-ponte), com respostas pré-validadas, correção na hora, estatísticas por tentativa e ciclo de revisão diária (pacote da revisão e retorno aplicado), backup e restauração. Sem LLM, que entra com a conversa. O escopo está em [07](docs/07-pontos-em-aberto.md), item 49. |
-| 2 | Shadowing com nota por som e áudio real nos drills, onde houver. |
+| 2 | Shadowing com nota por som, áudio real nos drills, onde houver, e o dicionário de palavras e *phrasal verbs*. |
 | 3 | Monólogo 4/3/2, pasta de entrada (Syncthing) e lembretes no app (WebSocket). |
 | 4 | Conversa (entrevista, roleplay, livre) com IA local e relatório no fim. |
 | 5 | Ditado, HVPT e playlists sem as mãos. |

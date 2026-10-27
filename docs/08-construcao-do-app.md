@@ -59,10 +59,11 @@ Levantada pelo Claude a partir das decisões de 2026-10-27; a sessão de design 
 | Backup e restauração | Gerar o backup na hora, ver o último automático e restaurar |
 | Material | Carregar o pacote de conteúdo e ver a versão em uso |
 | Configurações | Os valores do `Settings`, com o histórico |
+| Dicionário (Fase 2) | Busca de palavras, *phrasal verbs* e expressões, e o verbete: sentidos, IPA americano e britânico, áudio com o sotaque marcado, exemplos com o botão PT e os botões de busca externa ([03](03-requisitos-do-app.md#dicionário-ideia-do-usuário-fase-2)). Desenhado já, para a navegação ter lugar para ele. |
 
 ### Componentes do design system (lista de partida)
 
-Botão de gravar (parado, gravando, enviar ou descartar); cartão da pista por tipo; player de áudio com o selo de voz sintética e a troca entre US e UK; cartão do resultado (certo, errado, não reconhecido, pedido de repetição, não entendido); cartão da dica com o botão PT; resposta destacada e lista de bons exemplos; link discreto da contração; ficha de contração; marcação de flag; indicadores do dia (tempo e meta, média, vencidos); gráfico da curva por item e gráficos da semana.
+Botão de gravar (parado, gravando, enviar ou descartar); cartão da pista por tipo; player de áudio com o selo de voz sintética e a troca entre US e UK; cartão do resultado (certo, errado, não reconhecido, pedido de repetição, não entendido); cartão da dica com o botão PT; resposta destacada e lista de bons exemplos; link discreto da contração; ficha de contração; marcação de flag; indicadores do dia (tempo e meta, média, vencidos); gráfico da curva por item e gráficos da semana; verbete do dicionário e palavra tocável no texto (Fase 2).
 
 ## Backend
 

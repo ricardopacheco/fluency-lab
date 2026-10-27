@@ -56,12 +56,7 @@ Ao retomar, comece por aqui. Ao encerrar uma sessão, atualize este arquivo. Aqu
    - distribuir as até 3h diárias entre os blocos do doc 02, com os dados de uso (item 3);
    - na implementação: a forma exata de medir o tempo praticado por atividade (item 3);
    - mínimo de material por tema (item 30);
-   - nível CEFR nos itens do conjunto de referência (item 25);
-   - dicionário híbrido.
-
-## Perguntas em aberto para o usuário
-
-- O que era o "dicionário híbrido"? Ele está em "Depois", sem definição em nenhum doc nem no histórico do git (entrou em 2026-10-25 como "pendente antigo"). Duas leituras, deduzidas do contexto pelo Claude: (a) o dicionário pessoal da pseudonimização, com cadastro manual e detecção automática, que perdeu o sentido com o item 50; (b) um dicionário de palavras no app (significado, IPA americano e britânico, áudio) montado com as fontes livres já baixadas (CMUdict, ipa-dict, Britfone, kaikki/Wiktionary).
+   - nível CEFR nos itens do conjunto de referência (item 25).
 
 ## Comandos úteis
 
