@@ -11,6 +11,13 @@ Instruções para o Claude neste projeto. A fonte da verdade das decisões é `d
 - Escolher, gerar ou mudar conteúdo de aprendizado, critérios, volumes ou organização: sempre consultar antes.
 - Ao propor números (quantidades, limites, porcentagens), dizer de onde vêm: pedido do usuário, pesquisa ou estimativa própria.
 - Sugerir nome de branch e mensagens de commit. Commits só neste repositório.
+- **Branches e versões:** a `main` é a principal e conta como "em produção". O trabalho é sempre numa branch, que só entra na `main` depois de aprovada, por `merge --no-ff` e com uma tag anotada.
+  - As tags seguem `vX.Y.Z`: `0.x` enquanto não houver app em uso; cada branch que entra sobe o Y; uma correção sobe o Z; a `1.0.0` sai quando o MVP estiver em uso.
+  - A branch já incorporada é apagada (`git branch -d`).
+  - As versões do conteúdo (conjunto de referência, regras) são outras e seguem separadas.
+- **A cada decisão confirmada, atualizar a documentação:** registrar a decisão, procurar inconsistências e duplicidades em todos os docs, no README e neste arquivo, e remover o que ficou desnecessário.
+  - Duplicidade e texto desatualizado saem direto, listados no resumo. Tirar uma decisão, uma justificativa ou uma referência pede consulta.
+  - Os registros históricos não são editados: o doc 09, os `verification-*.md`, os `ADJUDICATION-*.md` e os `changes-*.json`.
 
 ## Acesso e memória
 

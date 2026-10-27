@@ -19,7 +19,7 @@
      "caveat": "Muito jargão de finanças e OCaml."},
     {"id": "short_wave", "name": "Short Wave (NPR)", "rss": "https://feeds.npr.org/510351/podcast.xml",
      "transcript": "npr_transcript", "license": "NPR: For Personal Use Only", "audio_host": "npr.simplecastaudio.com",
-     "caveat": "O robots.txt da NPR bloqueia algumas transcrições; elas ficam como \"sem transcrição\". O áudio vem direto de npr.simplecastaudio.com (decisão do usuário): o link do feed passa por redirecionamentos que inserem uns 2,4 min de propaganda fora da transcrição."},
+     "caveat": "O robots.txt da NPR bloqueia algumas transcrições; elas ficam como \"sem transcrição\". O áudio vem direto de npr.simplecastaudio.com (decisão do usuário): o link do feed passa por redirecionamentos que inserem uns 2,4 min de propaganda fora da transcrição. 6 episódios de 2023 estão em outro servidor e ficam no endereço de rastreio, que pode inserir propaganda."},
     {"id": "elixir_wizards", "name": "Elixir Wizards (SmartLogic)", "rss": "https://feeds.fireside.fm/smartlogic/rss",
      "transcript": "podcast_tag", "license": "© SmartLogic: uso pessoal",
      "caveat": "Transcrição em texto puro, com formato que muda entre temporadas: 'Justus Eapen: ...' (2019, sem timestamps), '[00:00:07] SUNDIM: ...' (2022) e 'Charles (00:32)' com a fala na linha seguinte (2026)."},

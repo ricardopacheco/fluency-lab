@@ -2,7 +2,7 @@
 
 Plano de estudos e web app local para praticar **fala em inglês** à exaustão, com correção na hora e métricas de evolução de todas as tentativas.
 
-> **Status:** Fase 0. A entrevista inicial foi concluída em 2026-10-24 e o [conjunto de referência v0.2](golden-set/README.md) está pronto. O app ainda não tem código. O nome do projeto é provisório.
+> **Status:** Fase 0. O [conjunto de referência v0.2](golden-set/README.md), a lição 1 e as fichas de contrações estão prontos e revisados. O app ainda não tem código. O nome do projeto é provisório. O estado em detalhe fica em [10](docs/10-andamento.md).
 
 ## Regras absolutas
 
@@ -22,6 +22,7 @@ Plano de estudos e web app local para praticar **fala em inglês** à exaustão,
 | [06 – Fontes de conteúdo](docs/06-fontes-de-conteudo.md) | Listas, frases, áudios, licenças |
 | [07 – Pontos em aberto](docs/07-pontos-em-aberto.md) | O que ainda falta decidir |
 | [08 – Construção do app](docs/08-construcao-do-app.md) | Phoenix + daisyUI, SQLite, testes, organização do backend |
+| [09 – Revisão crítica](docs/09-revisao-critica-2026-10-24.md) | Revisão independente das premissas (2026-10-24), guardada na íntegra |
 | [10 – Andamento](docs/10-andamento.md) | Onde paramos e o próximo passo (comece por aqui ao retomar) |
 | [Conjunto de referência](golden-set/README.md) | 313 frases com gabarito para medir corretor e transcrição |
 | [CLAUDE.md](CLAUDE.md) | Acordo de trabalho em par, regras absolutas e memória do projeto |
@@ -30,9 +31,11 @@ Plano de estudos e web app local para praticar **fala em inglês** à exaustão,
 
 | Pasta | Conteúdo |
 |---|---|
-| `content/rules/` | Biblioteca de regras (134, revisadas, com fontes) e as verificações |
-| `content/linters/` | Regras fixas, sem IA (87), e a avaliação delas |
-| `content/packs/` | Pacotes de material de prática, ainda em rascunho |
+| `content/rules/` | Biblioteca de regras, revisadas e com fontes, e as verificações |
+| `content/linters/` | Regras fixas, sem IA, e a avaliação delas |
+| `content/frames/` | Listas fechadas dos moldes das perguntas pessoais |
+| `content/contractions/` | Fichas de contrações e as verificações |
+| `content/packs/` | Pacotes de material de prática (lições), com as verificações e as baterias de respostas |
 | `content/scripts/` | Validação, regras fixas, moldes de resposta e montagem dos pacotes |
 | `pipeline/` | Fontes de dados, download e manifesto com checksums; `catalog/` tem as listas marcáveis dos podcasts, baixados em partes |
 | `reminders/` | Lembretes provisórios (`.ics`) até o app existir |
