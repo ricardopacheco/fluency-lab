@@ -313,11 +313,15 @@ Cada tentativa registra, desde o primeiro dia (decisão do usuário, 2026-10-27)
 - **Pronúncia:** nota por som, na Fase 2, com o serviço de fonemas.
 - **Áudio enviado:** fica guardado só no servidor local.
 
-Visões:
+Visões (decisão do usuário, 2026-10-27):
 
-- **Por item:** a mesma conversa feita 20 vezes vira uma curva de evolução, com os pontos que não melhoram em destaque.
-- **Por semana:** erros recorrentes, tipos de erro e progresso nos alvos da semana.
-- **Prioridades:** o que mais se repete e o que estagnou.
+| Visão | O que mostra | Quando |
+|---|---|---|
+| Hoje | Itens que vencem e já feitos, a média do dia, o que volta amanhã e as flags a revisar. É a tela de entrada do estudo. | MVP |
+| Por item | A mesma conversa feita 20 vezes vira uma curva de evolução: a pontuação do dia ao longo das datas, o intervalo atual e os indícios (tempo até a primeira palavra, pausas, descartes), com os pontos que não melhoram em destaque | MVP |
+| Semana | A régua de evolução: média da semana, itens praticados, regras que mais dispararam (os tipos de erro), itens que mais voltaram (o difícil) e itens que se afastaram rápido (o aprendido rápido) | MVP |
+| Alvos da semana | O progresso nos alvos escolhidos na auditoria semanal | Quando a auditoria semanal entrar |
+| Prioridades | O que mais se repete e o que estagnou | Quando houver semanas de dados |
 
 ## Conteúdo
 
