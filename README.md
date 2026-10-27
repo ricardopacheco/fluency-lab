@@ -46,7 +46,7 @@ Plano de estudos e web app local para praticar **fala em inglês** à exaustão,
 | Fase | Entrega |
 |---|---|
 | 0 | Plano de estudos rodando sem o app. Dell preparado (driver, Docker, HTTPS local). Conjunto de referência. Benchmark de transcrição com gravações suas. Cópia local do VOA Learning English. |
-| 1 (MVP) | Drills com respostas pré-validadas, correção na hora, estatísticas por tentativa e ciclo de revisão diária (exportar e importar). |
+| 1 (MVP) | Drills dos 4 tipos (PT → EN, transformação, pergunta pessoal e frase-ponte), com respostas pré-validadas, correção na hora, estatísticas por tentativa e ciclo de revisão diária (exportar e importar). O escopo está sendo decidido em [07](docs/07-pontos-em-aberto.md), item 49. |
 | 2 | Shadowing com nota por som e importador de conteúdo. |
 | 3 | Monólogo 4/3/2, pasta de entrada (Syncthing) e lembretes no app (WebSocket). |
 | 4 | Conversa (entrevista, roleplay, livre) com IA local e relatório no fim. |

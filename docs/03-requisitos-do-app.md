@@ -8,7 +8,7 @@ Web app na rede local, aberta pelo navegador (PC, Poco e iPad), para prática ex
 
 | Módulo | O que faz | Correção |
 |---|---|---|
-| Drills | Transformação de frase, pergunta pessoal e pista PT → EN | Na hora, com respostas aceitas pré-validadas |
+| Drills | Pista PT → EN, transformação de frase, pergunta pessoal e frase-ponte | Na hora, com respostas aceitas e moldes pré-validados |
 | Shadowing | Protocolo de 5 passos com áudio nativo | Nota por som (o texto é conhecido) |
 | Monólogo 4/3/2 | O mesmo tema em 4, 3 e 2 min; também gravações importadas | Relatório no fim |
 | Conversa | Simulação de entrevista, roleplay e conversa livre | Relatório no fim, provisório até a revisão |
