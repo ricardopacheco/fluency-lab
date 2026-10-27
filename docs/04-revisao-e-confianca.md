@@ -97,7 +97,7 @@ A revisão roda por conversa no Claude Code, coberta pela assinatura (plano 5x).
 | Entra no pacote | Não entra |
 |---|---|
 | Correções provisórias da conversa livre | Os demais drills: o resultado já é determinístico |
-| Drills: respostas não reconhecidas, respostas certas só por lacuna aberta e conflitos entre regra fixa e molde ([03](03-requisitos-do-app.md#comparação-das-respostas)) | |
+| Drills: respostas não reconhecidas, respostas certas só por lacuna aberta, conflitos entre regra fixa e molde ([03](03-requisitos-do-app.md#comparação-das-respostas)) e itens não entendidos depois dos pedidos de repetição, com as transcrições ([03](03-requisitos-do-app.md#ouvinte-exigente)) | |
 | Divergências entre as regras fixas, o LLM e as duas transcrições | Tentativas repetidas iguais: viram uma entrada só |
 | Itens que você contestou | Áudio, nunca |
 | Conteúdo novo gerado por IA | |
@@ -108,7 +108,8 @@ A revisão roda por conversa no Claude Code, coberta pela assinatura (plano 5x).
 
 ## O que sai da rede
 
-- Só texto, e só quando você roda o comando.
+- Do que é seu, só sai texto (as transcrições), e só quando você roda o comando.
+- Os seus áudios nunca saem: nenhuma IA externa os ouve, nem o Claude nem os agentes dele. O áudio gerado pela IA local e o áudio do conteúdo podem ser ouvidos por uma IA externa.
 - Antes de sair, uma tela de prévia mostra exatamente o que vai.
 
 ## Pseudonimização (dados pessoais trocados por falsos)

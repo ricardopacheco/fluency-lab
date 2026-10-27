@@ -22,7 +22,7 @@ Web app na rede local, aberta pelo navegador (PC, Poco e iPad), para prática ex
 - **Só fala** (decisão do usuário, 2026-10-27): falar treina falar ([02](02-plano-de-estudos.md#princípios)). Digitar existe só na transcrição falsa, para os testes e para o ambiente de desenvolvimento, e não grava estatística de estudo.
 - **Áudio modelo** (decisão do usuário, 2026-10-27): voz sintética do Kokoro, gerada na importação do conteúdo, com a voz americana por padrão e a britânica como opção. O app marca sempre que é voz sintética.
   - **Onde toca:** na pista da transformação e na pergunta pessoal; na resposta destacada do passo 3 e na repetição em voz alta; nos bons exemplos, depois do acerto. As pistas em português (PT → EN e frase-ponte) não têm áudio.
-  - **Checagem:** cada áudio gerado é transcrito e comparado com o texto, e o que não bate não entra. Isso pega palavra trocada ou omitida, não tonicidade nem vogal errada, porque o Claude não ouve áudio. A conferência dos sons pelo dicionário de pronúncia vem com o serviço de fonemas, na Fase 2.
+  - **Checagem:** cada áudio gerado é transcrito e comparado com o texto, e o que não bate não entra. Isso pega palavra trocada ou omitida, não tonicidade nem vogal errada. A regra 1 permitiria uma IA externa ouvir esse áudio, porque é gerado pela IA local, mas as ferramentas do Claude neste projeto não leem áudio. A conferência dos sons pelo dicionário de pronúncia vem com o serviço de fonemas, na Fase 2.
   - **Áudio real** entra na Fase 2: o Tatoeba tem gravação com licença liberada (CC BY-NC-ND 3.0) e texto idêntico para 71 dos 446 textos da lição 1, mas sem o sotaque informado. Outras fontes de áudio real prontas ainda serão pesquisadas.
 - As frases variam por tempo verbal, pessoa, polaridade e preposição, e se ligam por conectores.
 - Proporção 80/20: 8 frases do dia a dia para 2 avançadas, com o nível dado pela lista CEFR-J.
@@ -206,6 +206,7 @@ Os serviços online que você testou "entendiam" mesmo quando você falava errad
   - Assim, só se pede repetição quando a divergência muda o resultado, sem marcar um trecho-alvo em cada item.
   - **Limite:** se os dois modelos "corrigirem" o seu erro do mesmo jeito, ninguém percebe. Por isso o par de modelos sai do benchmark com as suas gravações, que mede o erro mantido por modelo ([07](07-pontos-em-aberto.md), item 8), e você pode contestar ([04](04-revisao-e-confianca.md#4-você-decide-no-final)).
   - A confiança do modelo (transcrição "incerta") fica fora do MVP; volta se o benchmark mostrar que ajuda.
+  - **Se a repetição também divergir** (decisão do usuário, 2026-10-27): o app pede de novo, até 3 vezes (configurável). Se ainda divergir, a tentativa não conta, como na segunda tentativa não reconhecida: o app mostra os bons exemplos com áudio e pede uma repetição em voz alta, que é treino. O item volta no dia seguinte, fica registrado como "não entendido" e vai para a revisão diária do Claude, só com as transcrições, nunca com o áudio.
 - Cada pedido de repetição vira métrica: a **porcentagem de frases entendidas de primeira** mede o quanto você é inteligível.
 - Pausas, hesitações e recomeços são dados de fluência, não sujeira a descartar.
 - **Gravação** (decisão do usuário, 2026-10-27): o app não corta você numa pausa e nunca detecta sozinho o fim da fala.

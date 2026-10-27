@@ -29,7 +29,7 @@ Ao retomar, comece por aqui. Ao encerrar uma sessão, atualize este arquivo. Aqu
 ## Próximos passos, em ordem
 
 1. **Decisões antes de construir o app**, uma por vez, com a documentação atualizada a cada uma:
-   1. escopo do MVP (item 49): os tipos de drill, o fluxo de correção, as perguntas em inglês, "só fala", o começo e fim da gravação, o áudio modelo, as fichas de contrações, as estatísticas e o mecanismo do ouvinte exigente estão decididos; o próximo ponto é a repetição que também diverge;
+   1. escopo do MVP (item 49): os tipos de drill, o fluxo de correção, as perguntas em inglês, "só fala", o começo e fim da gravação, o áudio modelo, as fichas de contrações, as estatísticas e o ouvinte exigente (menos a métrica "entendidas de primeira") estão decididos; o próximo ponto é essa métrica;
    2. onde roda a correção sem IA (normalizador, regras fixas e moldes, hoje em Python): serviço Python ou porte para Elixir;
    3. contextos do backend e *behaviours* + Mox (item 14 e [08](08-construcao-do-app.md#para-alinhar-com-você));
    4. como o app carrega o conteúdo (item 2);

@@ -26,7 +26,7 @@ Instruções para o Claude neste projeto. A fonte da verdade das decisões é `d
 
 ## Regras absolutas
 
-1. **Voz só local, por privacidade total.** Nenhum app, IA ou teste deste projeto processa a voz fora da rede de casa.
+1. **Voz só local, por privacidade total.** Nenhum app, IA ou teste deste projeto processa a voz do usuário fora da rede de casa. Nenhuma IA externa (o Claude, os agentes dele ou qualquer outro serviço) ouve os áudios do usuário, sob hipótese nenhuma. Uma IA externa pode ler as transcrições e ouvir o áudio gerado pela IA local e o áudio do conteúdo (2026-10-27).
 2. **Nada pago.**
 3. **Conteúdo 100% correto.** O que o Claude escreve ou seleciona não pode ter erro. Só a IA local, na conversa, pode errar; para isso existem a revisão diária e a auditoria semanal.
 

@@ -6,7 +6,7 @@ Plano de estudos e web app local para praticar **fala em inglês** à exaustão,
 
 ## Regras absolutas
 
-1. **Voz só local, por privacidade total.** Nenhum app, IA ou teste deste projeto processa a sua voz fora da rede de casa. Conversar ao vivo com pessoas fica fora do escopo (você pratica isso por outros meios); o foco aqui é o treino exaustivo com IA.
+1. **Voz só local, por privacidade total.** Nenhum app, IA ou teste deste projeto processa a sua voz fora da rede de casa. Nenhuma IA externa (o Claude, os agentes dele ou qualquer outro serviço) ouve os seus áudios, sob hipótese nenhuma; ela pode ler as suas transcrições e ouvir o áudio gerado pela IA local e o do conteúdo. Conversar ao vivo com pessoas fica fora do escopo (você pratica isso por outros meios); o foco aqui é o treino exaustivo com IA.
 2. **Nada pago.** Só software livre ou gratuito e conteúdo grátis.
 3. **Aprender certo de primeira.** Nenhum conteúdo entra nos drills sem estar revisado.
 
