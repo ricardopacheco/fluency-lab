@@ -32,7 +32,7 @@ A GPU de 4 GB fica só para o LLM. Transcrição, voz, pronúncia e julgamento r
 |---|---|---|---|
 | Interface e lógica | Phoenix LiveView, com Phoenix Channels para o áudio | — | Dell |
 | Banco | SQLite via `ecto_sqlite3` | — | Dell, em `storage/` |
-| Julgamento das respostas | Serviço Python com o mesmo código do pipeline de conteúdo: normalizador (`gs_common.py`), regras fixas (`lint.py`) e moldes (`frames.py`). Uma implementação só, e as medições feitas continuam valendo. Precisa do CMUdict no container, para a regra do *a/an*. | — | Dell (CPU) |
+| Julgamento das respostas | Serviço Python com o mesmo código do pipeline de conteúdo: normalizador (`gs_common.py`), regras fixas (`lint.py`) e moldes (`frames.py`). Uma implementação só, e as medições feitas continuam valendo. A regra do *a/an* depende do CMUdict, que fica commitado em `data/` (licença BSD; 2026-10-27). | — | Dell (CPU) |
 | Transcrição para exibir | Parakeet TDT 0.6B v2 (int8) | faster-whisper small.en (int8) | CPU |
 | Transcrição como prova | Parakeet CTC ou wav2vec2 CTC | — | CPU |
 | Pronúncia | `facebook/wav2vec2-lv-60-espeak-cv-ft` + espeak-ng. Avaliar o OpenPronounce (MIT) como ponto de partida. | Montreal Forced Aligner | CPU |
@@ -84,7 +84,7 @@ Nos drills não há LLM no caminho. A comparação com as respostas aceitas sai 
 
 - **Os dados privados ficam em `storage/`**, na raiz do projeto e fora do git (decisão do usuário, 2026-10-27): o banco SQLite com o histórico, as gravações do usuário, o áudio gerado, os pacotes da revisão e os arquivos do backup. Não confundir com `data/`, que é o material commitado ([08](08-construcao-do-app.md#estrutura-do-repositório)).
 - **Os arquivos** (áudio, pacotes da revisão, backups) ficam num serviço compatível com S3, usado pelo Elixir e pelo Python. Ele roda no Dell, na rede de casa, por causa das regras 1 e 2; a ferramenta será decidida depois.
-- Backup automático, só com o que é nosso: a rotina gera os arquivos da restauração, e você os guarda num dispositivo local. Nada vai para a nuvem ([07](07-pontos-em-aberto.md), item 37). A restauração é testada.
+- Backup automático e sob demanda (decisão do usuário, 2026-10-27): uma rotina agendada no próprio app Elixir (cron) gera o backup todo dia, e um botão gera na hora. Só com o que é nosso; você guarda os arquivos num dispositivo local. Nada vai para a nuvem ([07](07-pontos-em-aberto.md), item 37). A restauração é testada.
 - Mudar de máquina ou voltar de uma formatação: o setup do README e a restauração a partir do backup ([07](07-pontos-em-aberto.md), item 2).
 - O backup usa formatos abertos (os dados em JSON ou CSV, as gravações como arquivos de áudio), e a restauração lê esses mesmos formatos.
 

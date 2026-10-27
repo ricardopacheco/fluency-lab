@@ -29,7 +29,7 @@ fluency-lab/
 ├── .claude/agents/  agentes especializados do projeto: Elixir/Erlang, Python e banco de dados
 ├── docs/            documentação do projeto (decisões e andamento)
 ├── data/            arquivos de dados, todos commitados: o material, o conjunto de referência,
-│                    os catálogos e o manifesto dos downloads; o data/README.md documenta os formatos
+│                    os catálogos e o manifesto dos downloads, e o CMUdict; o data/README.md documenta os formatos
 ├── python/          todo o código Python: scripts de conteúdo, conjunto de referência,
 │                    pipeline de downloads, lembretes e, depois, os serviços
 ├── elixir/          o app Phoenix; a documentação gerada pelo Elixir fica na raiz dele
@@ -68,7 +68,7 @@ Decididos pelo usuário em 2026-10-27 ([07](07-pontos-em-aberto.md), item 14).
 | `Scheduling` | Repetição espaçada: o que volta e quando |
 | `Stats` | Montar as visões (hoje, por item, semana). Só lê. |
 | `Review` | Gerar o pacote da revisão (só texto), mostrar a prévia e aplicar o retorno |
-| `Backup` | Gerar o backup dos dados privados de `storage/` e fazer a restauração ([07](07-pontos-em-aberto.md), item 2) |
+| `Backup` | Gerar o backup dos dados privados de `storage/` (todo dia, por uma rotina agendada, e sob demanda) e fazer a restauração ([07](07-pontos-em-aberto.md), item 2) |
 | `Settings` | Os valores configuráveis, com histórico de versões. Cada tentativa aponta a versão que valia. |
 | `Judge` | Falar com o serviço Python de julgamento (item 51) |
 | `Speech` | Falar com os serviços de transcrição e de voz; a pronúncia entra na Fase 2 |

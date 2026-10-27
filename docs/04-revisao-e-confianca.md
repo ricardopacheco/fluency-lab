@@ -60,7 +60,7 @@ O LLM conversa naturalmente, como uma pessoa, e é calibrado aos poucos ([03](03
 
 - Cada correção tem dois botões:
   - **"Ouvir minha gravação":** o áudio é local, e só você consegue conferir de ouvido.
-  - **"Contestar":** o item vai com prioridade para a próxima auditoria.
+  - **"Contestar":** o item vai com prioridade para a próxima revisão diária; só passa para a auditoria semanal se estourar o teto do pacote (decisão do usuário, 2026-10-27).
 - Correções contestadas não entram nas métricas até serem resolvidas.
 
 ## Revisão diária e auditoria semanal
