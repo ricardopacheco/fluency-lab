@@ -29,20 +29,27 @@
   - botão grande de gravar, como nos áudios do Instagram: um toque começa, outro termina, e depois você envia ou descarta. O app não detecta sozinho o fim da fala;
   - link discreto da contração para a ficha, porque quase toda resposta tem uma ([03](03-requisitos-do-app.md#contrações-como-soam)).
 
-## Backend *(proposta)*
+## Backend
 
 ### Contextos com responsabilidade única
 
+Decididos pelo usuário em 2026-10-27 ([07](07-pontos-em-aberto.md), item 14).
+
 | Contexto | Única responsabilidade |
 |---|---|
-| `Content` | Importar e versionar conteúdo: frases, respostas aceitas, fontes e licenças |
-| `Drills` | Conduzir um drill: pista → resposta → dica → nova tentativa → resposta certa |
-| `Attempts` | Registrar cada tentativa com as suas métricas brutas |
-| `Stats` | Calcular evolução e prioridades a partir das tentativas |
+| `Content` | Carregar e versionar o conteúdo: itens, regras, fichas de contrações e listas, com fonte e licença. Na importação, pede o áudio modelo e guarda o resultado da checagem e a aprovação do usuário no áudio das fichas. |
+| `Drills` | Conduzir o drill: pista → gravação → julgamento → dica → nova tentativa → bons exemplos, incluindo os pedidos de repetição do ouvinte exigente |
+| `Attempts` | Registrar cada tentativa com tudo o que ela grava ([03](03-requisitos-do-app.md#estatísticas-sempre-gravadas)). Calcula pausas e flags a partir dos tempos por palavra que o Python devolve, com os limites em vigor, e guarda a revisão das flags. |
 | `Scheduling` | Repetição espaçada: o que volta e quando |
+| `Stats` | Montar as visões (hoje, por item, semana). Só lê. |
 | `Review` | Exportar o pacote de revisão (só texto), mostrar a prévia e importar o retorno |
-| `Speech` | Conversar com os serviços de transcrição, voz e pronúncia |
-| `Tutor` | Conversar com o LLM local (Ollama) |
+| `Settings` | Os valores configuráveis, com histórico de versões. Cada tentativa aponta a versão que valia. |
+| `Judge` | Falar com o serviço Python de julgamento (item 51) |
+| `Speech` | Falar com os serviços de transcrição e de voz; a pronúncia entra na Fase 2 |
+| `Tutor` | Falar com o LLM local (Ollama). Não existe no MVP; nasce na Fase 4. |
+
+- **Tempos brutos:** o Python devolve o início e o fim de cada palavra, e o Elixir aplica os limites. Se um limite mudar, as medidas são recalculadas a partir dos tempos guardados, sem rodar os modelos de novo.
+- **Mensagens fixas em inglês e português** (o botão PT): no Gettext do Phoenix, sem contexto próprio.
 
 ### IA atrás de interfaces (behaviours)
 
@@ -71,6 +78,5 @@ ETS só para consultas quentes que forem medidas. Exemplos: as respostas aceitas
 
 ## Para alinhar com você
 
-1. Os nomes e as fronteiras dos contextos acima.
-2. *Behaviours* + Mox, ou outra abordagem para isolar a IA.
-3. Uma sessão dedicada ao design system e aos protótipos.
+1. *Behaviours* + Mox, ou outra abordagem para isolar os serviços externos.
+2. Uma sessão dedicada ao design system e aos protótipos.
