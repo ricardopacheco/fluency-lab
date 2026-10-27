@@ -11,12 +11,35 @@
 | Banco | SQLite (`ecto_sqlite3`) |
 | Cache local | ETS, só quando houver necessidade |
 | Testes | Automatizados. Os que dependem de IA ficam marcados e não rodam nesta máquina (sem IA); rodam no Dell, que já está pronto para IA e pode entrar no desenvolvimento (usuário, 2026-10-27). |
-| Organização do backend | Módulos com responsabilidade única. Os demais padrões de projeto ainda vamos discutir. |
+| Organização do backend | Módulos com responsabilidade única, em 10 contextos ([Backend](#backend)) |
 | Infra | Docker (padrão do seu perfil) |
 | Login | Nenhum: o app só roda na rede de casa |
 | Navegador | Google Chrome atual, no PC e no celular (2026-10-27) |
 | Elixir e Python | O Elixir é o app: banco, tempo real e interface. O Python cuida da IA e do julgamento das respostas, em serviços HTTP; o julgamento usa o mesmo código do pipeline de conteúdo (2026-10-27, [05](05-arquitetura.md#visão-geral)) |
 | Versões | As mais recentes das ferramentas (2026-10-27), menos onde a GPU Pascal do Dell limita: driver 580, CUDA 12 e PyTorch 2.14 ([05](05-arquitetura.md#riscos)) |
+
+## Estrutura do repositório
+
+Decidida pelo usuário em 2026-10-27, para ser aplicada numa branch própria (`chore/estrutura-de-pastas`) depois das decisões antes do app. Até lá, o repositório continua com as pastas de hoje.
+
+```
+fluency-lab/
+├── README.md        objetivo do projeto, organização e setup (do clone até rodar, com as dependências)
+├── CLAUDE.md
+├── .claude/agents/  agentes especializados do projeto: Elixir/Erlang, Python e banco de dados
+├── docs/            documentação do projeto (decisões e andamento)
+├── data/            arquivos de dados, todos commitados: o material, o conjunto de referência,
+│                    os catálogos e o manifesto dos downloads; o data/README.md documenta os formatos
+├── python/          todo o código Python: scripts de conteúdo, conjunto de referência,
+│                    pipeline de downloads, lembretes e, depois, os serviços
+├── elixir/          o app Phoenix; a documentação gerada pelo Elixir fica na raiz dele
+├── devops/          scripts de setup, se forem precisos
+├── storage/         dados privados, fora do git (só o .keep): banco, gravações, áudio gerado, backup
+└── tmp/             descartável, fora do git (só o .keep): downloads (baixados de novo pelo manifesto) e logs
+```
+
+- A organização interna de `python/` e de `elixir/` será decidida passo a passo, com os agentes especializados.
+- Os arquivos de `storage/` ficam num serviço compatível com S3, local, usado pelo Elixir e pelo Python; a ferramenta será decidida depois ([05](05-arquitetura.md#dados-e-backup)).
 
 ## Frontend
 

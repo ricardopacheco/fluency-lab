@@ -32,12 +32,14 @@ Ao retomar, comece por aqui. Ao encerrar uma sessão, atualize este arquivo. Aqu
    1. ~~escopo do MVP~~: **decidido** em 2026-10-27, ponto por ponto (item 49). O MVP não usa LLM;
    2. ~~onde roda a correção sem IA~~: **decidido**, num serviço Python, com o mesmo código do pipeline de conteúdo (item 51);
    3. ~~organização do backend~~: **decidido**, 10 contextos, *behaviours* com Mox e contratos em JSON (item 14);
-   4. como o app carrega o conteúdo (item 2): a fonte da verdade, o fluxo e as regras da importação estão decididos; faltam a documentação dos formatos e o importador fácil;
+   4. como o app carrega o conteúdo (item 2): a fonte da verdade, o fluxo, as regras da importação e o lugar da documentação dos formatos (`data/README.md`) estão decididos; falta o importador fácil;
    5. sessão de design system e protótipos (item 13).
 
    Saíram da lista: a pseudonimização, porque as transcrições saem sem troca de dados (item 50), e a compatibilidade do Tailwind v4 com navegadores antigos, porque o navegador é o Chrome atual (2026-10-27).
-2. **Pré-requisito para estudar com o MVP**, que é só fala (Fase 0 do [README](../README.md#roadmap)): o Dell já está pronto para IA e pode entrar no desenvolvimento (usuário, 2026-10-27). Falta escolher e configurar o modelo de transcrição, pelo benchmark com as gravações do usuário (`golden-set/RECORDING.md`, item 8). A confirmar: HTTPS local e a CA no PC e no Poco, sem os quais o Chrome não libera o microfone. Quando o áudio das fichas for gerado, o usuário ouve os 210 da voz americana antes de eles entrarem.
-3. **Depois:**
+2. **Reorganizar o repositório** (item 52), numa branch própria (`chore/estrutura-de-pastas`), depois de fechar as decisões e a `v0.4.0`: criar os agentes especializados em `.claude/agents/`, mover o código para `python/`, o material para `data/` (com o `data/README.md` dos formatos), os downloads para `tmp/downloads/`, e reescrever o README com objetivo, organização e setup.
+
+3. **Pré-requisito para estudar com o MVP**, que é só fala (Fase 0 do [README](../README.md#roadmap)): o Dell já está pronto para IA e pode entrar no desenvolvimento (usuário, 2026-10-27). Falta escolher e configurar o modelo de transcrição, pelo benchmark com as gravações do usuário (`golden-set/RECORDING.md`, item 8). A confirmar: HTTPS local e a CA no PC e no Poco, sem os quais o Chrome não libera o microfone. Quando o áudio das fichas for gerado, o usuário ouve os 210 da voz americana antes de eles entrarem.
+4. **Depois:**
    - lembretes extras e repositório remoto, adiados pelo usuário em 2026-10-27;
    - ao integrar o LLM (Fase 4): uma tarefa para os ajustes e a calibração (prompt, configuração, personas, nível) e para decidir se entram ferramentas (item 12);
    - dicas de ouro na conversa (item 48, Fase 4);
