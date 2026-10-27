@@ -75,6 +75,7 @@ O que o Claude faz na **revisão diária**:
 - Confirma ou rejeita as correções provisórias.
 - Valida as frases novas do dia.
 - Gera os "erros de ontem" para a repetição espaçada.
+- Nos itens não entendidos depois dos pedidos de repetição, tenta achar onde foi o problema pelas transcrições e sugere soluções: ajustar ou melhorar o item, ou trocá-lo por outro semelhante. A decisão é em par.
 
 O que o Claude faz na **auditoria semanal**:
 - Aponta tendências e erros recorrentes.

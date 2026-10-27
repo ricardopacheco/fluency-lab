@@ -39,7 +39,7 @@ Plano de estudos e web app local para praticar **fala em inglês** à exaustão,
 | `content/scripts/` | Validação, regras fixas, moldes de resposta e montagem dos pacotes |
 | `pipeline/` | Fontes de dados, download e manifesto com checksums; `catalog/` tem as listas marcáveis dos podcasts, baixados em partes |
 | `reminders/` | Lembretes provisórios (`.ics`) até o app existir |
-| `data/` | Dados baixados. Fica fora do git; o backup vai para o Google Drive. |
+| `data/` | Dados baixados e, depois, as suas gravações (`data/recordings/`). Fica fora do git. O backup leva só o que é seu, para um dispositivo local ([07](docs/07-pontos-em-aberto.md), item 37). |
 
 ## Roadmap
 

@@ -77,7 +77,7 @@ Nos drills não há LLM no caminho. A comparação com as respostas aceitas sai 
 ## Dados e backup
 
 - Tudo fica em `/data`: SQLite, áudio, importações e exportações.
-- Backup automático para o Google Drive, só com o que é nosso ([07](07-pontos-em-aberto.md), item 37), e restauração testada.
+- Backup automático, só com o que é nosso: a rotina gera os arquivos para reimportar, e você os guarda num dispositivo local. Nada vai para a nuvem ([07](07-pontos-em-aberto.md), item 37). A restauração é testada.
 - Mudar de máquina é copiar `/data` e rodar `docker compose up`.
 - Exportação e importação em formato aberto (JSON ou CSV).
 

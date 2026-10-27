@@ -206,7 +206,7 @@ Os serviços online que você testou "entendiam" mesmo quando você falava errad
   - Assim, só se pede repetição quando a divergência muda o resultado, sem marcar um trecho-alvo em cada item.
   - **Limite:** se os dois modelos "corrigirem" o seu erro do mesmo jeito, ninguém percebe. Por isso o par de modelos sai do benchmark com as suas gravações, que mede o erro mantido por modelo ([07](07-pontos-em-aberto.md), item 8), e você pode contestar ([04](04-revisao-e-confianca.md#4-você-decide-no-final)).
   - A confiança do modelo (transcrição "incerta") fica fora do MVP; volta se o benchmark mostrar que ajuda.
-  - **Se a repetição também divergir** (decisão do usuário, 2026-10-27): o app pede de novo, até 3 vezes (configurável). Se ainda divergir, a tentativa não conta, como na segunda tentativa não reconhecida: o app mostra os bons exemplos com áudio e pede uma repetição em voz alta, que é treino. O item volta no dia seguinte, fica registrado como "não entendido" e vai para a revisão diária do Claude, só com as transcrições, nunca com o áudio.
+  - **Se a repetição também divergir** (decisão do usuário, 2026-10-27): o app pede de novo, até 3 vezes (configurável). Se ainda divergir, a tentativa não conta, como na segunda tentativa não reconhecida: o app mostra os bons exemplos com áudio e pede uma repetição em voz alta, que é treino. O item volta no dia seguinte, fica registrado como "não entendido" e vai para a revisão diária do Claude, só com as transcrições das até 4 gravações, nunca com o áudio. O Claude tenta entender onde foi o problema e sugere soluções, inclusive ajustar ou melhorar o item, ou trocá-lo por outro semelhante; a decisão é em par.
 - Cada pedido de repetição vira métrica: a **porcentagem de frases entendidas de primeira** mede o quanto você é inteligível.
 - Pausas, hesitações e recomeços são dados de fluência, não sujeira a descartar.
 - **Gravação** (decisão do usuário, 2026-10-27): o app não corta você numa pausa e nunca detecta sozinho o fim da fala.
@@ -353,7 +353,7 @@ Visões (decisão do usuário, 2026-10-27):
 
 ## Dados
 
-- Backup automático, tudo numa pasta só, fácil de levar para outra máquina e com exportação em formato aberto.
+- Backup automático, tudo numa pasta só, fácil de levar para outra máquina e com exportação em formato aberto. Os arquivos gerados servem para reimportar e ficam num dispositivo local, nunca na nuvem.
 - O áudio fica só no servidor local, com retenção configurável. O padrão é guardar tudo, menos a gravação descartada antes do envio, que é apagada na hora.
 
 ## Dispositivos
