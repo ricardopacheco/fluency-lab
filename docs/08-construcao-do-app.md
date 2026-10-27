@@ -51,22 +51,30 @@ Decididos pelo usuário em 2026-10-27 ([07](07-pontos-em-aberto.md), item 14).
 - **Tempos brutos:** o Python devolve o início e o fim de cada palavra, e o Elixir aplica os limites. Se um limite mudar, as medidas são recalculadas a partir dos tempos guardados, sem rodar os modelos de novo.
 - **Mensagens fixas em inglês e português** (o botão PT): no Gettext do Phoenix, sem contexto próprio.
 
-### IA atrás de interfaces (behaviours)
+### Serviços externos atrás de interfaces (behaviours)
 
-- Cada serviço de IA (`Speech`, `Tutor`) é um *behaviour* com duas implementações:
-  - a **real**, via HTTP para os serviços Python e o Ollama;
-  - uma **falsa**, determinística, para testes.
-- A configuração de cada ambiente escolhe a implementação.
-- Resultado: toda a regra de negócio é testável aqui, sem IA.
+Decidido pelo usuário em 2026-10-27 ([07](07-pontos-em-aberto.md), item 14).
+
+- Cada serviço externo é um *behaviour*: `Judge` e `Speech` no MVP, e o `Tutor` na Fase 4.
+- **Implementação real:** HTTP para o serviço Python (ou o Ollama, no `Tutor`).
+- **Nos testes de unidade:** Mox. Cada teste diz o que o serviço devolve e confere a chamada; as expectativas ficam isoladas por processo, então os testes rodam em paralelo.
+- **No desenvolvimento:** o `Speech` falso transforma o texto digitado nas duas transcrições, e duas versões separadas por `|` simulam a divergência do ouvinte exigente. O `Judge` é o real, porque roda nesta máquina, no Docker.
+- **Contratos:** exemplos de chamada e resposta em JSON, guardados no repositório e usados pelos testes dos dois lados (Mox no Elixir e testes do serviço Python), para o falso não se afastar do real.
+- A configuração de cada ambiente escolhe a implementação. Assim, toda a regra de negócio é testável aqui, sem IA.
 
 ### Testes
 
-- **Ferramenta:** ExUnit. Para simular os *behaviours*, proposta de usar Mox.
-- **Testes que precisam de IA real:** recebem `@moduletag :requires_ai`.
-  - Nesta máquina ficam excluídos por padrão, em `test_helper.exs`: `ExUnit.configure(exclude: [:requires_ai])`.
-  - Na máquina com IA, rodam com `mix test --include requires_ai`.
-  - Assim nada fica esquecido como `:skip`: o teste existe e roda no lugar certo.
-- **O conjunto de referência vira o teste de regressão do `Tutor`** (também com a tag `:requires_ai`). Toda troca de modelo ou de prompt no Ollama roda o conjunto e compara as métricas com a última versão aprovada.
+- **Ferramenta:** ExUnit, com Mox.
+- **Tags:**
+
+  | Tag | Precisa de | Onde roda |
+  |---|---|---|
+  | (nenhuma) | Nada externo | Aqui e no Dell (`mix test`) |
+  | `:integration` | O `Judge` real, no Docker | Aqui |
+  | `:requires_ai` | O `Speech` real e, na Fase 4, o `Tutor` | No Dell, com `mix test --include requires_ai` |
+
+  Nesta máquina, `:requires_ai` fica excluída por padrão em `test_helper.exs`. Assim nada fica esquecido como `:skip`: o teste existe e roda no lugar certo.
+- **Regressão dos modelos** (`:requires_ai`, no Dell): o benchmark de transcrição com as gravações do usuário (`score_stt.py`) roda de novo a cada troca de modelo de transcrição, e o conjunto de referência a cada troca de modelo ou de prompt do LLM. Os dois comparam as métricas com a última versão aprovada.
 
 ### Configuração de regras de negócio
 
@@ -78,5 +86,4 @@ ETS só para consultas quentes que forem medidas. Exemplos: as respostas aceitas
 
 ## Para alinhar com você
 
-1. *Behaviours* + Mox, ou outra abordagem para isolar os serviços externos.
-2. Uma sessão dedicada ao design system e aos protótipos.
+1. Uma sessão dedicada ao design system e aos protótipos.
