@@ -27,7 +27,7 @@
 ## Filosofia de prática
 
 - Repetir à exaustão frases simples, variando tempo verbal, pessoa, polaridade (afirmativa, negativa, pergunta) e preposições, e conectando as frases entre si.
-- **Proporção 80/20:** de cada 10 frases, 8 do dia a dia e 2 mais avançadas.
+- **Proporção 80/20:** 80% do material no seu nível atual e 20% no seguinte ([07](07-pontos-em-aberto.md), item 38).
 - Base: as palavras e os verbos mais frequentes.
 - Correção na hora. Corrigir depois é mais difícil do que aprender certo de primeira.
 - **Muitas "aulas" sobre o mesmo tema.** Praticar à exaustão também é aprender muitas formas de dizer a mesma coisa. Exemplo: uma conversa sobre o seu dia a dia tem vários tópicos, e cada um vira várias lições.
@@ -36,8 +36,7 @@
 
 ## Restrições
 
-- Até **3h por dia**, todos os dias, inclusive fins de semana, em blocos fragmentados de 15 a 30 min.
-- **Praticar o máximo possível, de forma intensa.** Como o dia a dia nem sempre deixa, a meta é de até 3h por dia. O tempo praticado no dia é uma métrica fundamental: se você entrar várias vezes no dia, os tempos se somam (decisão do usuário, 2026-10-27; [07](07-pontos-em-aberto.md), item 3).
+- **Praticar o máximo possível, de forma intensa,** todos os dias, inclusive fins de semana, em sessões de 15 a 30 min. Como o dia a dia nem sempre deixa, a meta é de até **3h por dia**. O tempo praticado no dia é uma métrica fundamental: se você entrar várias vezes no dia, os tempos se somam (decisão do usuário, 2026-10-27; [07](07-pontos-em-aberto.md), item 3).
 - O tempo de desenvolvimento do app **não conta** nas 3h.
 - Sotaque-alvo **americano**, com o britânico também quando houver.
 - **Escopo:** treino exaustivo com IA local. Conversas ao vivo com pessoas acontecem fora do projeto, por outros apps gratuitos.

@@ -75,8 +75,8 @@ O LLM conversa naturalmente, como uma pessoa, e é calibrado aos poucos ([03](03
 
 O que o Claude faz na **revisão diária**:
 - Confirma ou rejeita as correções provisórias.
-- Valida as frases novas do dia.
-- Gera os "erros de ontem" para a repetição espaçada.
+- Confirma os erros que só a revisão vê (respostas não reconhecidas ou certas só por lacuna aberta que estavam erradas e, na Fase 4, os erros da conversa). Eles entram nos "erros de ontem", que o app calcula.
+- Na conversa (Fase 4): valida as frases e as dicas novas que a IA local escreveu.
 - Nos itens não entendidos depois dos pedidos de repetição, tenta achar onde foi o problema pelas transcrições e sugere soluções: ajustar ou melhorar o item, ou trocá-lo por outro semelhante. A decisão é em par.
 
 O que o Claude faz na **auditoria semanal**:
@@ -103,7 +103,7 @@ A revisão roda por conversa no Claude Code, coberta pela assinatura (plano 5x).
 | Drills: respostas não reconhecidas, respostas certas só por lacuna aberta, conflitos entre regra fixa e molde ([03](03-requisitos-do-app.md#comparação-das-respostas)) e itens não entendidos depois dos pedidos de repetição, com as transcrições ([03](03-requisitos-do-app.md#ouvinte-exigente)) | |
 | Divergências entre as regras fixas, o LLM e as duas transcrições | Tentativas repetidas iguais: viram uma entrada só |
 | Itens que você contestou | Áudio, nunca |
-| Conteúdo novo gerado por IA | |
+| Na conversa (Fase 4): frases e dicas novas escritas pela IA local | |
 | Uma amostra pequena (~5%) das correções "confiantes", para medir a IA local | |
 
 - **Erros repetidos são agrupados.** O mesmo padrão vira uma entrada com contagem e até 3 exemplos.
@@ -113,15 +113,12 @@ A revisão roda por conversa no Claude Code, coberta pela assinatura (plano 5x).
 
 - Do que é seu, só sai texto (as transcrições), e só quando você roda o comando.
 - Os seus áudios nunca saem: nenhuma IA externa os ouve, nem o Claude nem os agentes dele. O áudio gerado pela IA local e o áudio do conteúdo podem ser ouvidos por uma IA externa.
+- **Sem pseudonimização** (decisão do usuário, 2026-10-27): as transcrições saem como você falou, sem troca de dados pessoais por falsos.
 - Antes de sair, uma tela de prévia mostra exatamente o que vai.
-
-## Sem pseudonimização
-
-**Decidido pelo usuário (2026-10-27):** as transcrições saem como você falou, sem troca de dados pessoais por falsos. A regra 1 protege a voz, e o texto pode ser lido por uma IA externa. Continua valendo que só sai quando você roda o comando, e que a tela de prévia mostra antes exatamente o que vai.
 
 ## Conjunto de referência (golden set)
 
-- De 100 a 200 frases: erros típicos de brasileiro misturados com frases corretas e as variações aceitas de cada uma.
+- Erros típicos de brasileiro misturados com frases corretas e as variações aceitas de cada uma (a contagem está no status, abaixo).
 - Rótulos que dependem de uso ou de variedade são conferidos em dicionários e guias de uso, com as fontes registradas item a item em `sources`. Os demais seguem a gramática padrão e passaram por auditoria de outro modelo.
 - **Para que serve:**
   - Medir a IA local. A precisão diz quantas correções dela estavam certas, e a cobertura diz quantos erros ela pegou.

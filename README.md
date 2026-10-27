@@ -8,7 +8,7 @@ Plano de estudos e web app local para praticar **fala em inglês** à exaustão,
 
 1. **Voz só local, por privacidade total.** Nenhum app, IA ou teste deste projeto processa a sua voz fora da rede de casa. Nenhuma IA externa (o Claude, os agentes dele ou qualquer outro serviço) ouve os seus áudios, sob hipótese nenhuma; ela pode ler as suas transcrições e ouvir o áudio gerado pela IA local e o do conteúdo. Conversar ao vivo com pessoas fica fora do escopo (você pratica isso por outros meios); o foco aqui é o treino exaustivo com IA.
 2. **Nada pago.** Só software livre ou gratuito e conteúdo grátis.
-3. **Aprender certo de primeira.** Nenhum conteúdo entra nos drills sem estar revisado.
+3. **Conteúdo 100% correto.** O material escrito ou selecionado pelo Claude não pode ter erro, e nada entra nos drills sem estar revisado. Só a IA local, na conversa, pode errar; para isso existem a revisão diária e a auditoria semanal.
 
 ## Documentos
 
@@ -20,7 +20,7 @@ Plano de estudos e web app local para praticar **fala em inglês** à exaustão,
 | [04 – Revisão e confiança](docs/04-revisao-e-confianca.md) | Modelo em 4 camadas, revisão diária, auditoria semanal, o que sai da rede |
 | [05 – Arquitetura](docs/05-arquitetura.md) | Hardware, stack, latência, dados, riscos |
 | [06 – Fontes de conteúdo](docs/06-fontes-de-conteudo.md) | Listas, frases, áudios, licenças |
-| [07 – Pontos em aberto](docs/07-pontos-em-aberto.md) | O que ainda falta decidir |
+| [07 – Pontos em aberto](docs/07-pontos-em-aberto.md) | Decisões e o que ainda falta decidir |
 | [08 – Construção do app](docs/08-construcao-do-app.md) | Phoenix + daisyUI, SQLite, testes, organização do backend |
 | [09 – Revisão crítica](docs/09-revisao-critica-2026-10-24.md) | Revisão independente das premissas (2026-10-24), guardada na íntegra |
 | [10 – Andamento](docs/10-andamento.md) | Onde paramos e o próximo passo (comece por aqui ao retomar) |

@@ -54,4 +54,4 @@ O conjunto de referência (`golden-set/`) mede os corretores.
 
 ## Stack (quando construir o app)
 
-Phoenix LiveView com daisyUI, SQLite, ETS só se precisar, testes com a tag `:requires_ai`, Docker e sem login. Ver `docs/08`.
+Phoenix LiveView com daisyUI, SQLite, ETS só se precisar, serviços Python para a IA e o julgamento, testes com as tags `:integration` e `:requires_ai`, Docker e sem login. Ver `docs/08`.

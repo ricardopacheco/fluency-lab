@@ -22,7 +22,7 @@ A coluna **Nota** vai de 1 a 5 e indica o quanto a fonte é útil para o app.
 2. **CEFR-J 1.6 e NGSL / NGSL-Spoken / BSL:** dão o nível de cada palavra e são a base do 80/20.
 3. **SUBTLEX-US:** frequência medida em legendas, próxima da fala real.
 4. **OpenSubtitles en–pt_BR (OPUS)**, filtrado para 4 a 12 palavras de vocabulário frequente (CUE, PQ). É ruidoso e precisa de revisão.
-5. **VOA Learning English com ctc-forced-aligner:** shadowing em domínio público. ⚠️ **Baixar já**, porque o site publica só de vez em quando desde os cortes de 2025.
+5. **VOA Learning English com ctc-forced-aligner:** shadowing em domínio público. Já baixado (248 episódios). O site publica só de vez em quando desde os cortes de 2025.
 6. **Transcrições do Changelog com os MP3:** conversas entre desenvolvedores, com marcação de tempo (CC BY-SA 4.0).
 7. **CMUdict e kaikki.org:** pares mínimos, sílaba tônica e áudio US/UK.
 8. **Common Voice EN (US e England):** a mesma frase em muitas vozes, ideal para HVPT. É CC0, mas exige conta.

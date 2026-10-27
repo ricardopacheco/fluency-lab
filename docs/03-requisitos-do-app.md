@@ -25,7 +25,7 @@ Web app na rede local, aberta no Google Chrome (PC e Poco), para prática exaust
   - **Checagem:** cada áudio gerado é transcrito pelos dois modelos do [ouvinte exigente](#ouvinte-exigente) e comparado com o texto, e o que não bate não entra. Isso pega palavra trocada ou omitida, não tonicidade nem vogal errada. A regra 1 permitiria uma IA externa ouvir esse áudio, porque é gerado pela IA local, mas as ferramentas do Claude neste projeto não leem áudio. A conferência dos sons pelo dicionário de pronúncia vem com o serviço de fonemas, na Fase 2.
   - **Áudio real** entra na Fase 2: o Tatoeba tem gravação com licença liberada (CC BY-NC-ND 3.0) e texto idêntico para 71 dos 446 textos da lição 1, mas sem o sotaque informado. Outras fontes de áudio real prontas ainda serão pesquisadas.
 - As frases variam por tempo verbal, pessoa, polaridade e preposição, e se ligam por conectores.
-- Proporção 80/20: 8 frases do dia a dia para 2 avançadas, com o nível dado pela lista CEFR-J.
+- Proporção 80/20: 80% no nível atual e 20% no seguinte (ver [Conteúdo](#conteúdo)).
 - O drill de pista PT → EN é a única exceção à regra de usar só inglês.
 
 ### Fluxo de correção
@@ -60,8 +60,8 @@ Quando você acerta, o app mostra os outros bons exemplos, porque aprender muita
 
 ### Regras: biblioteca revisada e regras fixas
 
-- **Biblioteca de regras revisada.** Cada ponto de gramática tem uma regra curta, escrita e revisada uma vez, em inglês e em português. O botão PT mostra a tradução revisada. O LLM local só traduz o que muda (falas da conversa), e essa tradução aparece marcada como provisória.
-- **Regras fixas, sem IA.** Erros clássicos são pegos por regras programadas, com precisão quase total e na hora, antes do LLM:
+- **Biblioteca de regras revisada.** Cada ponto de gramática tem uma regra curta, escrita e revisada uma vez, em inglês e em português. O botão PT mostra a tradução revisada (ver [Idioma e sotaque](#idioma-e-sotaque)).
+- **Regras fixas, sem IA.** Erros clássicos são pegos por regras programadas, com precisão quase total e na hora, antes da lista, dos moldes e, na conversa, do LLM:
   - pergunta sem auxiliar (*Where you work?*);
   - *since/for* + presente simples;
   - *have* + idade;
@@ -144,7 +144,7 @@ A tabela está em `content/contractions/contractions.json`, e a revisão legíve
 - **Aproximação:** pela pronúncia americana. Uma forma britânica aparece só quando muda muito: *can't* "Ként" / "Kánt", o *r* final, o *t* que não vira "r".
 - **Chave de leitura:** o acento marca a sílaba forte, como no português; "â" é o /ʌ/ forte, sem nasal (*doesn't* = "Dâzant"); o "é" também representa o /æ/; o "a" sem acento é a vogal fraca; o "r" entre vogais é o "r" de "caro" (*it'll* = "Íral"); o "g" é sempre o de "gato".
 - **Leitura pelas regras do português:** a 2ª verificação mostrou que o brasileiro lê certas letras pelo português ("s" entre vogais = z, "di" = "dji", "m" final nasal). Onde isso engana, a aproximação muda (*mustn't* = "Mâssant") ou a ficha avisa (*didn't*, *I'm*, *gimme*).
-- **Áudio:** cada ficha guarda o lugar do áudio, que entra no app (voz local e trechos reais do material).
+- **Áudio:** cada ficha guarda o lugar do áudio (ver "No app", abaixo). Trechos reais do material entram na Fase 2.
 - **Validação:** `content/scripts/validate_contractions.py`.
 
 **No app** (decisão do usuário, 2026-10-27):
@@ -162,7 +162,7 @@ A tabela está em `content/contractions/contractions.json`, e a revisão legíve
 - Ao chegar a 100%, o espaçamento aumenta. Se a pontuação cair, o item volta a aparecer com mais frequência.
 - Os itens vencidos vêm de vários temas, então a sessão já sai intercalada.
 - Cada tema tem muitas lições, com muitas formas de dizer a mesma coisa. Assim sobram dados sobre os mesmos tópicos.
-- A fila é sempre calculada pelo app, localmente. A revisão do Claude só acrescenta itens vindos da conversa livre.
+- A fila é sempre calculada pelo app, localmente. A revisão do Claude acrescenta os erros que só ela confirma: respostas não reconhecidas ou certas só por lacuna aberta que estavam erradas e, na Fase 4, os erros da conversa.
 
 **Pontuação de cada tentativa e intervalos (decidido; todos os valores são configuráveis):**
 
@@ -194,7 +194,7 @@ Se a pontuação cair de faixa, o item volta a usar o intervalo da nova faixa. O
 
 **Pronúncia:**
 - **Terminações com função gramatical (-s, -ed, contrações como *I've*) contam desde o estágio 1.** Na fala, elas são a própria gramática.
-- **O resto da pronúncia** é treinado em paralelo, no módulo de pronúncia, desde o primeiro dia. Só vira critério no estágio 3.
+- **O resto da pronúncia** é treinado em paralelo desde o primeiro dia: antes do app, com o YouGlish e o Rachel's English ([02](02-plano-de-estudos.md#antes-do-app-existir-fase-0-já-dá-para-começar)); no app, com o shadowing (Fase 2) e o HVPT (Fase 5). Só vira critério no estágio 3.
 
 ## Ouvinte exigente
 
@@ -265,7 +265,7 @@ A velocidade é ajustável: 0,8× ou 1,0×.
 - O mesmo tema três vezes, com 4, 3 e 2 minutos.
 - Comparação entre as três versões: velocidade, pausas e erros.
 - Também processa as gravações do Poco e do gravador digital que chegam pela pasta de entrada.
-- Lembrete do monólogo (ver [Lembretes](#lembretes)).
+- O lembrete do monólogo é o da medição mensal (ver [Lembretes](#lembretes)).
 
 ## Lembretes
 
@@ -277,7 +277,7 @@ A velocidade é ajustável: 0,8× ou 1,0×.
 
 **Entrega:**
 - Dentro do app. Um agendador no servidor confere os lembretes e manda por WebSocket (LiveView/PubSub) para as abas abertas: aviso na tela e um painel com os pendentes.
-- Não é app mobile: sem push notification, certificados ou serviços externos. Se nenhuma aba estiver aberta, o lembrete espera no painel.
+- Não é app mobile: sem push notification, certificados de push ou serviços externos. Se nenhuma aba estiver aberta, o lembrete espera no painel.
 - Lembretes, histórico e adiamentos ficam no SQLite, para sobreviver a reinícios. ETS só como cache, se precisar.
 - Ações: feito, adiar, pular.
 
@@ -355,7 +355,7 @@ Visões (decisão do usuário, 2026-10-27):
 ## Conteúdo
 
 - Fontes reais primeiro. Uma frase gerada por IA leva a marca `ai_generated` e só é usada quando não houver frase real.
-- **Todo item tem um nível CEFR** (A1–C2), definido pelo vocabulário e pela estrutura gramatical. O app escolhe o conteúdo pelo nível atual (80%) e pelo seguinte (20%). O nível atual é o nível de fala medido pelo app e começa em A1–A2 ([07](07-pontos-em-aberto.md), item 38).
+- **Todo item tem um nível CEFR** (A1–C2). Hoje ele é estimado pela palavra mais difícil, pelas listas por nível; a gramática ainda não entra na conta. O app escolhe o conteúdo pelo nível atual (80%) e pelo seguinte (20%). O nível atual é o nível de fala medido pelo app e começa em A1–A2 ([07](07-pontos-em-aberto.md), item 38).
 - **O material é organizado por situações e temas do dia a dia**, não por ponto de gramática. Cada item é marcado, por baixo, com as regras que exercita (`rule_ids`). Essa marcação serve para o diagnóstico ("muitos erros de conjugação") e para escolher o reforço: mais material do dia a dia que exercita o ponto fraco.
 - **O volume cresce pela necessidade.**
   1. Começa com uma amostra pequena, para validar o formato.
@@ -365,7 +365,7 @@ Visões (decisão do usuário, 2026-10-27):
 - **Formatura:** quando a conversa com a IA atingir o nível excelente (meta C1–C2), o app sugere passar a conversar com nativos, fora do projeto.
 - Nada entra nos drills sem o status "revisado".
 - **O repositório é a fonte da verdade do material** (decisão do usuário, 2026-10-27): itens, regras, fichas de contrações e listas. Eles são criados e alterados no repositório, em par, com as etapas de qualidade e um commit. Um comando gera o **pacote de conteúdo** (os arquivos que o app e o `Judge` usam, com um manifesto de versão e checksums); o app o carrega no SQLite, e o `Judge` lê o mesmo pacote. O app não edita material.
-- **O histórico de aprendizagem fica no banco do app:** tentativas, pontos, repetição espaçada, flags, estatísticas e descartes. É ele que o backup guarda ([07](07-pontos-em-aberto.md), item 37).
+- **O histórico de aprendizagem fica no banco do app:** tentativas, pontos, repetição espaçada, flags, estatísticas e descartes. O backup guarda o banco, as gravações e os dados processados ([07](07-pontos-em-aberto.md), item 37).
 
 **Regras da carga do pacote** (decisão do usuário, 2026-10-27):
 
@@ -385,7 +385,7 @@ Visões (decisão do usuário, 2026-10-27):
 
 ## Dados
 
-- Backup automático, tudo numa pasta só, fácil de levar para outra máquina, em formato aberto. O backup e a restauração precisam ser fáceis e entram no MVP ([07](07-pontos-em-aberto.md), item 2). Os arquivos gerados servem para a restauração e ficam num dispositivo local, nunca na nuvem.
+- Backup e restauração: fáceis, já no MVP, num dispositivo local e nunca na nuvem ([05](05-arquitetura.md#dados-e-backup); [07](07-pontos-em-aberto.md), itens 2 e 37).
 - O áudio fica só no servidor local, com retenção configurável. O padrão é guardar tudo, menos a gravação descartada antes do envio, que é apagada na hora.
 
 ## Dispositivos

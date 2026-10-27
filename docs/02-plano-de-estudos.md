@@ -37,7 +37,7 @@ O que a pesquisa sustenta:
 
 ## Orçamento diário (até 3h)
 
-A ideia é praticar o máximo possível; como o dia a dia nem sempre deixa, a meta é de até 3h por dia, e o tempo praticado no dia é uma métrica fundamental ([01](01-perfil-e-objetivos.md#restrições)).
+A meta e a regra do tempo diário estão no [01](01-perfil-e-objetivos.md#restrições).
 
 | Bloco | Tempo | O quê |
 |---|---|---|
@@ -50,7 +50,7 @@ Os blocos somam uns 90 min e servem de referência. A distribuição das até 3h
 
 | Prioridade | Bloco | Min | Detalhe |
 |---|---|---|---|
-| 1 | Erros de ontem | 10 | Saem da revisão diária. Você diz a frase a partir da pista **antes** de ouvir o modelo. |
+| 1 | Erros de ontem | 10 | Saem da fila do app, com os erros confirmados na revisão diária. Você diz a frase a partir da pista **antes** de ouvir o modelo. |
 | 1 | Drills de fala | 30 | Transformação, pergunta pessoal, pista PT → EN e frases-ponte. Itens vencidos na repetição espaçada mais o alvo novo da semana. |
 | 2 | Pronúncia | 20 | 10 min de HVPT ou pares mínimos do som da semana, mais 10 min de shadowing |
 | 2 | Fluência | 20 | Monólogo 4/3/2 (com 1 min de planejamento) ou conversa, roleplay ou entrevista. **O tempo de conversa cresce à medida que os padrões básicos atingem domínio.** |
@@ -105,7 +105,7 @@ Tudo isso é gravado e ouvido no próprio celular. Nada sai da rede.
 **A cada tentativa (automático):** as métricas descritas em [03](03-requisitos-do-app.md#estatísticas-sempre-gravadas).
 
 **Mês 0 (linha de base, antes do app):** a primeira rodada da medição mensal, mais o EF SET. Serve só de referência para a régua de evolução; o ponto de partida da fala continua A1–A2.
-- Gravar os 3 temas fixos (abaixo) no Poco ou no gravador. O áudio fica em casa; depois vai para `data/recordings/`, que entra no backup.
+- Gravar os 3 temas fixos (abaixo) no Poco ou no gravador. O áudio fica em casa; depois vai para `storage/`, que entra no backup ([05](05-arquitetura.md#dados-e-backup)).
 - Quando a transcrição local estiver pronta, transcrever no Dell e medir velocidade e pausas localmente. O Claude avalia só o texto (as transcrições, nunca o áudio) pelos descritores de fala do *CEFR Companion Volume* (repertório, correção, coerência). A pronúncia fica com o wav2vec2 local.
 
 **Temas fixos dos monólogos** (os mesmos todo mês, para comparar):

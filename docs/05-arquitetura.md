@@ -1,4 +1,4 @@
-# 05 — Arquitetura (proposta inicial)
+# 05 — Arquitetura
 
 ## Visão geral
 
@@ -19,6 +19,8 @@
 
  Syncthing (pasta de entrada) · lembretes no próprio app (WebSocket) · backup
 ```
+
+Os modelos do diagrama são candidatos; a escolha sai dos testes ([07](07-pontos-em-aberto.md), itens 8 e 20).
 
 **Divisão de responsabilidades** (decisão do usuário, 2026-10-27): o Elixir é o app, com o banco, o tempo real e a interface. O Python cuida da IA e do julgamento das respostas, em serviços chamados por HTTP. Numa rede local de 1 Gb, com um usuário só, a comunicação entre eles não deve pesar.
 
@@ -73,7 +75,7 @@ Nos drills não há LLM no caminho. A comparação com as respostas aceitas sai 
 
 ## Captura de áudio
 
-- O áudio é capturado com AudioWorklet, que lê a taxa de amostragem real do aparelho. Depois é convertido para 16 kHz mono Int16 e enviado por WebSocket seguro.
+- O áudio é capturado com AudioWorklet, que lê a taxa de amostragem real do aparelho. Depois é convertido para 16 kHz mono Int16 e enviado por WebSocket seguro. Só vira resposta quando você envia; a gravação descartada é apagada na hora ([07](07-pontos-em-aberto.md), item 5).
 - O AudioContext é criado ou retomado num toque na tela, como o Chrome exige para tocar áudio.
 - O alvo é o Google Chrome atual, no PC e no Android.
 - Para o app não ouvir a própria voz: headset, ou gravar só depois que o áudio do app terminou.
@@ -83,8 +85,8 @@ Nos drills não há LLM no caminho. A comparação com as respostas aceitas sai 
 - **Os dados privados ficam em `storage/`**, na raiz do projeto e fora do git (decisão do usuário, 2026-10-27): o banco SQLite com o histórico, as gravações do usuário, o áudio gerado, os pacotes da revisão e os arquivos do backup. Não confundir com `data/`, que é o material commitado ([08](08-construcao-do-app.md#estrutura-do-repositório)).
 - **Os arquivos** (áudio, pacotes da revisão, backups) ficam num serviço compatível com S3, usado pelo Elixir e pelo Python. Ele roda no Dell, na rede de casa, por causa das regras 1 e 2; a ferramenta será decidida depois.
 - Backup automático, só com o que é nosso: a rotina gera os arquivos da restauração, e você os guarda num dispositivo local. Nada vai para a nuvem ([07](07-pontos-em-aberto.md), item 37). A restauração é testada.
-- Mudar de máquina é copiar `storage/` e rodar `docker compose up`.
-- O backup é em formato aberto (JSON ou CSV), e a restauração lê esse mesmo formato.
+- Mudar de máquina ou voltar de uma formatação: o setup do README e a restauração a partir do backup ([07](07-pontos-em-aberto.md), item 2).
+- O backup usa formatos abertos (os dados em JSON ou CSV, as gravações como arquivos de áudio), e a restauração lê esses mesmos formatos.
 
 ## Riscos
 
@@ -94,7 +96,7 @@ Nos drills não há LLM no caminho. A comparação com as respostas aceitas sai 
 | A transcrição "corrige" seus erros | Modelo CTC como prova, comparação de duas transcrições, ouvinte exigente e validação com gravações suas antes |
 | A IA local corrige demais | Drills com respostas pré-validadas, correções provisórias e auditoria |
 | Disputa pelos 4 núcleos do processador | Fila de tarefas; pronúncia e análises pesadas fora do caminho da resposta |
-| Instalar certificados nos celulares | A CA do Caddy é instalada uma vez, com passo a passo documentado |
+| Instalar a CA no PC e no Poco | A CA do Caddy é instalada uma vez, com passo a passo documentado |
 | Precisão da GPU | Usar int8 ou fp32. Na Pascal, fp16 é muito lento ou vira fp32 sem avisar. |
 
 ## Padrões aplicados (do seu perfil)

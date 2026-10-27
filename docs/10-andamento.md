@@ -31,7 +31,7 @@ Ao retomar, comece por aqui. Ao encerrar uma sessão, atualize este arquivo. Aqu
 1. **Decisões antes de construir o app**, uma por vez, com a documentação atualizada a cada uma:
    1. ~~escopo do MVP~~: **decidido** em 2026-10-27, ponto por ponto (item 49). O MVP não usa LLM;
    2. ~~onde roda a correção sem IA~~: **decidido**, num serviço Python, com o mesmo código do pipeline de conteúdo (item 51);
-   3. ~~organização do backend~~: **decidido**, 10 contextos, *behaviours* com Mox e contratos em JSON (item 14);
+   3. ~~organização do backend~~: **decidido**, 10 contextos no MVP (e o `Tutor` na Fase 4), *behaviours* com Mox e contratos em JSON (item 14);
    4. ~~como o app carrega o material~~: **decidido**, o repositório é a fonte do material, o app carrega o pacote de conteúdo, e o `data/README.md` documenta os formatos (item 53). Backup e restauração, fáceis, entram no MVP (item 2);
    5. ~~sessão de design~~: **decidido** como fazer: Artifacts do Claude (Design System e Design), com as versões aprovadas em `prototyping/` (item 13). A sessão em si vem depois da reorganização das pastas.
 

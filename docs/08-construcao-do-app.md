@@ -1,6 +1,6 @@
 # 08 — Diretrizes para construir o app
 
-> Anotado em 2026-10-24, antes do código. O que está marcado como *(proposta)* ainda precisa ser alinhado com você.
+> Anotado em 2026-10-24 e atualizado com as decisões de 2026-10-27, antes do código.
 
 ## Decidido
 
@@ -11,7 +11,7 @@
 | Banco | SQLite (`ecto_sqlite3`) |
 | Cache local | ETS, só quando houver necessidade |
 | Testes | Automatizados. Os que dependem de IA ficam marcados e não rodam nesta máquina (sem IA); rodam no Dell, que já está pronto para IA e pode entrar no desenvolvimento (usuário, 2026-10-27). |
-| Organização do backend | Módulos com responsabilidade única, em 10 contextos ([Backend](#backend)) |
+| Organização do backend | Módulos com responsabilidade única, em 10 contextos no MVP e o `Tutor` na Fase 4 ([Backend](#backend)) |
 | Infra | Docker (padrão do seu perfil) |
 | Login | Nenhum: o app só roda na rede de casa |
 | Navegador | Google Chrome atual, no PC e no celular (2026-10-27) |
