@@ -38,7 +38,7 @@ A GPU de 4 GB fica só para o LLM. Transcrição, voz, pronúncia e julgamento r
 | Pronúncia | `facebook/wav2vec2-lv-60-espeak-cv-ft` + espeak-ng. Avaliar o OpenPronounce (MIT) como ponto de partida. | Montreal Forced Aligner | CPU |
 | Voz (TTS) | Kokoro-82M via Kokoro-FastAPI, velocidade 0,8 ou 1,0, vozes US e UK | Piper | CPU |
 | LLM (Ollama) | Candidatos, decididos pelo conjunto de referência: `qwen3:4b-instruct-2507` q4_K_M (~2,5 GB, só texto) e `qwen3.5:4b` com `think: false` (~3,3 GB; inclui encoder de visão e pode transbordar para a CPU — conferir em `ollama ps`) | `gemma3:4b`; `qwen3.5:2b` como opção rápida | GPU |
-| HTTPS na rede local | Caddy `tls internal` ou mkcert, com a CA instalada no PC e no Poco. Sem HTTPS, o navegador não libera o microfone. | Let's Encrypt via DNS-01 | Dell |
+| HTTPS na rede local | Certificado próprio (autoassinado), criado quando o app for testado de fato nos aparelhos e instalado no PC e no Poco (decisão do usuário, 2026-10-27). Sem HTTPS, o navegador não libera o microfone. | Let's Encrypt via DNS-01 | Dell |
 | Começo e fim da fala | Um toque começa a gravação e outro termina; depois, você envia ou descarta. O app nunca detecta sozinho o fim da fala ([07](07-pontos-em-aberto.md), item 5). Só o áudio enviado é analisado, e as pausas dentro dele são medidas como fluência. | — | Navegador |
 | Ingestão de gravações | Syncthing → pasta de entrada | USB | Dell |
 | Lembretes | Agendador no app, SQLite e entrega por WebSocket (LiveView/PubSub) para as abas abertas, sem push ([03](03-requisitos-do-app.md#lembretes)) | `.ics` no calendário do celular (Fase 0) | Dell |

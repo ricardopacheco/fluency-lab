@@ -46,7 +46,7 @@ Ao retomar, comece por aqui. Ao encerrar uma sessão, atualize este arquivo. Aqu
    - a regra fixa LN-SHORT-ANS-CONTRACTION usa o tipo `contraction`, que não existe na taxonomia do conjunto de referência, e nenhum script confere isso;
    - os itens escritos pelo Claude (`frame` e `chunk`) não têm `source.license`, mas o doc 03 diz que cada item guarda a fonte e a licença;
    - no manifesto, a transcrição do episódio não tem checksum, e a entrada do episódio não tem `fetched_at`.
-4. **Pré-requisito para estudar com o MVP**, que é só fala (Fase 0 do [README](../README.md#roadmap)): o Dell já está pronto para IA e pode entrar no desenvolvimento (usuário, 2026-10-27). Falta escolher e configurar o modelo de transcrição, pelo benchmark com as gravações do usuário (`data/golden-set/RECORDING.md`, item 8). A confirmar: HTTPS local e a CA no PC e no Poco, sem os quais o Chrome não libera o microfone. Quando o áudio das fichas for gerado, o usuário ouve os 210 da voz americana antes de eles entrarem.
+4. **Pré-requisito para estudar com o MVP**, que é só fala (Fase 0 do [README](../README.md#roadmap)): o Dell já está pronto para IA e pode entrar no desenvolvimento (usuário, 2026-10-27). Falta escolher e configurar o modelo de transcrição, pelo benchmark com as gravações do usuário (`data/golden-set/RECORDING.md`, item 8). O HTTPS local, com certificado próprio, é feito quando o app for testado de fato nos aparelhos (usuário, 2026-10-27); sem ele, o Chrome não libera o microfone. Quando o áudio das fichas for gerado, o usuário ouve os 210 da voz americana antes de eles entrarem.
 5. **Depois:**
    - lembretes extras e repositório remoto, adiados pelo usuário em 2026-10-27;
    - ao integrar o LLM (Fase 4): uma tarefa para os ajustes e a calibração (prompt, configuração, personas, nível) e para decidir se entram ferramentas (item 12);
@@ -61,9 +61,7 @@ Ao retomar, comece por aqui. Ao encerrar uma sessão, atualize este arquivo. Aqu
 
 ## Perguntas em aberto para o usuário
 
-- O que era o "dicionário híbrido"? Ele está em "Depois", sem definição em nenhum doc.
-- Registrar no `CLAUDE.md` a regra de marcar o que é decisão registrada (com o lugar), dedução do Claude ou proposta do Claude?
-- O HTTPS local e a CA já estão no PC e no Poco? Sem isso, o Chrome não libera o microfone (passo 4).
+- O que era o "dicionário híbrido"? Ele está em "Depois", sem definição em nenhum doc nem no histórico do git (entrou em 2026-10-25 como "pendente antigo"). Duas leituras, deduzidas do contexto pelo Claude: (a) o dicionário pessoal da pseudonimização, com cadastro manual e detecção automática, que perdeu o sentido com o item 50; (b) um dicionário de palavras no app (significado, IPA americano e britânico, áudio) montado com as fontes livres já baixadas (CMUdict, ipa-dict, Britfone, kaikki/Wiktionary).
 
 ## Comandos úteis
 
