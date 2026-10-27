@@ -196,6 +196,7 @@ Os serviços online que você testou "entendiam" mesmo quando você falava errad
 - **Gravação** (decisão do usuário, 2026-10-27): o app não corta você numa pausa e nunca detecta sozinho o fim da fala.
   - Um toque no botão começa a gravação, e outro toque no mesmo botão termina, como nos áudios do Instagram.
   - Depois de terminar, você escolhe enviar ou descartar e gravar de novo (por ruído ou uma interrupção, por exemplo). Só o áudio enviado é a resposta: só ele é analisado e conta.
+  - O áudio descartado é apagado na hora, sem análise. Fica só a contagem de descartes por item, como mais um indício.
   - Pausas e silêncios são vistos na análise do áudio enviado, para medir a fluência (ver [Estatísticas](#estatísticas-sempre-gravadas)).
 
 ## Conversa
@@ -328,7 +329,7 @@ Visões:
 ## Dados
 
 - Backup automático, tudo numa pasta só, fácil de levar para outra máquina e com exportação em formato aberto.
-- O áudio fica só no servidor local, com retenção configurável. O padrão é guardar tudo.
+- O áudio fica só no servidor local, com retenção configurável. O padrão é guardar tudo, menos a gravação descartada antes do envio, que é apagada na hora.
 
 ## Dispositivos
 
