@@ -35,7 +35,7 @@ Ao retomar, comece por aqui. Ao encerrar uma sessão, atualize este arquivo. Aqu
    4. como o app carrega o conteúdo (item 2);
    5. sessão de design system e protótipos (item 13).
 
-   Saíram da lista: a pseudonimização, porque as transcrições saem sem troca de dados (item 50), e o iPad com o Tailwind v4, porque o iPad saiu do plano e o navegador é o Chrome atual (2026-10-27).
+   Saíram da lista: a pseudonimização, porque as transcrições saem sem troca de dados (item 50), e a compatibilidade do Tailwind v4 com navegadores antigos, porque o navegador é o Chrome atual (2026-10-27).
 2. **Pré-requisito para estudar com o MVP**, que é só fala (Fase 0 do [README](../README.md#roadmap)): o Dell já está pronto para IA e pode entrar no desenvolvimento (usuário, 2026-10-27). Falta escolher e configurar o modelo de transcrição, pelo benchmark com as gravações do usuário (`golden-set/RECORDING.md`, item 8). A confirmar: HTTPS local e a CA no PC e no Poco, sem os quais o Chrome não libera o microfone. Quando o áudio das fichas for gerado, o usuário ouve os 210 da voz americana antes de eles entrarem.
 3. **Depois:**
    - lembretes extras e repositório remoto, adiados pelo usuário em 2026-10-27;

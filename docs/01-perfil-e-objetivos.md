@@ -50,6 +50,4 @@
 | Dell 7567 (Arch/Omarchy, 32 GB, GTX 1050 Ti 4 GB) | Servidor de IA do app |
 | Morefine S500+ com headset | Prática principal, no Google Chrome |
 | Poco X7 Pro | Prática fragmentada, no Google Chrome, e gravador do dia a dia |
-| iPad mini 4 (iOS 15.8) | Fora do plano (2026-10-27) |
 | Gravador digital | Monólogos offline, importados depois |
-| iPhone 12 | Fora do plano (só testes de apps) |

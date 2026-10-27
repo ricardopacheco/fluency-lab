@@ -360,7 +360,7 @@ Visões (decisão do usuário, 2026-10-27):
 
 ## Dispositivos
 
-O navegador é o Google Chrome atual, no PC e no celular (decisão do usuário, 2026-10-27). O MVP roda no PC e no Poco; o iPad mini 4 e o iPhone 12 ficam fora do plano ([01](01-perfil-e-objetivos.md#dispositivos)).
+O navegador é o Google Chrome atual, no PC e no celular (decisão do usuário, 2026-10-27). O MVP roda no PC e no Poco ([01](01-perfil-e-objetivos.md#dispositivos)).
 
 | Dispositivo | Papel | Quando |
 |---|---|---|
