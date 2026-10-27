@@ -193,7 +193,10 @@ Os serviços online que você testou "entendiam" mesmo quando você falava errad
 - Se a transcrição está incerta ou as duas transcrições discordam, o app pede *"Sorry, could you say that again?"* em vez de adivinhar.
 - Cada pedido de repetição vira métrica: a **porcentagem de frases entendidas de primeira** mede o quanto você é inteligível.
 - Pausas, hesitações e recomeços são dados de fluência, não sujeira a descartar.
-- O app não corta você numa pausa. No início será push-to-talk. Detectar o fim da fala sozinho só com tolerância maior para pausas.
+- **Gravação** (decisão do usuário, 2026-10-27): o app não corta você numa pausa e nunca detecta sozinho o fim da fala.
+  - Um toque no botão começa a gravação, e outro toque no mesmo botão termina, como nos áudios do Instagram.
+  - Depois de terminar, você escolhe enviar ou descartar e gravar de novo (por ruído ou uma interrupção, por exemplo). Só o áudio enviado é a resposta: só ele é analisado e conta.
+  - Pausas e silêncios são vistos na análise do áudio enviado, para medir a fluência (ver [Estatísticas](#estatísticas-sempre-gravadas)).
 
 ## Conversa
 
@@ -293,7 +296,10 @@ Cada tentativa registra:
 - **Resultado:**
   - acerto ou erro, por tipo;
   - quantas tentativas até acertar;
-  - **tempo até começar a falar**, que mede a automatização: quanto menos você traduz de cabeça, menor ele fica.
+  - **tempo até começar a falar e pausas**, como indícios e não como verdade (decisão do usuário, 2026-10-27):
+    - são medidos na análise do áudio enviado, nunca pelo toque no botão;
+    - o tempo antes de começar a gravar não é medido, porque pensar antes de responder é natural;
+    - dentro da resposta também se pode pensar um pouco. Uma pausa que pode ser falta de habilidade no inglês, ou só você pensando com calma, vira uma flag para você revisar. Os limites e a revisão das flags ficam para o escopo do MVP ([07](07-pontos-em-aberto.md), item 49).
 - **Fluência e pronúncia:** palavras por minuto, pausas e nota de pronúncia por som.
 - **Apoio usado:** pedidos de repetição e uso da tradução.
 - **Áudio:** fica guardado só no servidor local.

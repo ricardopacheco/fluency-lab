@@ -33,7 +33,7 @@ A GPU de 4 GB fica só para o LLM. Transcrição, voz e pronúncia rodam no proc
 | Voz (TTS) | Kokoro-82M via Kokoro-FastAPI, velocidade 0,8 ou 1,0, vozes US e UK | Piper | CPU |
 | LLM (Ollama) | Candidatos, decididos pelo conjunto de referência: `qwen3:4b-instruct-2507` q4_K_M (~2,5 GB, só texto) e `qwen3.5:4b` com `think: false` (~3,3 GB; inclui encoder de visão e pode transbordar para a CPU — conferir em `ollama ps`) | `gemma3:4b`; `qwen3.5:2b` como opção rápida | GPU |
 | HTTPS na rede local | Caddy `tls internal` ou mkcert, com a CA instalada no Poco e no iPad | Let's Encrypt via DNS-01 | Dell |
-| Fim da fala | Push-to-talk no início; depois Silero VAD com tolerância maior a pausas | — | — |
+| Começo e fim da fala | Um toque começa a gravação e outro termina; depois, você envia ou descarta. O app nunca detecta sozinho o fim da fala ([07](07-pontos-em-aberto.md), item 5). Só o áudio enviado é analisado, e as pausas dentro dele são medidas como fluência. | — | Navegador |
 | Ingestão de gravações | Syncthing → pasta de entrada | USB | Dell |
 | Lembretes | Agendador no app, SQLite e entrega por WebSocket (LiveView/PubSub) para as abas abertas, sem push ([03](03-requisitos-do-app.md#lembretes)) | `.ics` no calendário do celular (Fase 0) | Dell |
 
@@ -57,11 +57,10 @@ Vieram da [revisão crítica](09-revisao-critica-2026-10-24.md). Cada uma só é
 
 ## Latência estimada
 
-Do fim da sua fala até o primeiro áudio da resposta, **~2 a 3,5 s**. É uma estimativa: não há benchmark publicado para a 1050 Ti.
+Do momento em que você termina a gravação até o primeiro áudio da resposta, **~1,5 a 3 s**. É uma estimativa: não há benchmark publicado para a 1050 Ti. Não há espera para confirmar o fim da fala, porque é você quem termina a gravação.
 
 | Etapa | Tempo |
 |---|---|
-| Espera para confirmar o fim da fala | 0,5–0,7 s |
 | Transcrição | 0,4–1 s |
 | LLM até a primeira frase | 0,8–1,5 s |
 | Primeira frase falada (Kokoro no processador) | 0,5–1,5 s |
@@ -73,7 +72,7 @@ Nos drills não há LLM no caminho. A comparação com as respostas aceitas sai 
 - O áudio é capturado com AudioWorklet, que lê a taxa de amostragem real do aparelho. Depois é convertido para 16 kHz mono Int16 e enviado por WebSocket seguro.
 - O AudioContext é criado ou retomado num toque na tela, como o iOS exige.
 - O JavaScript é compilado para rodar no Safari 15.
-- Para o app não ouvir a própria voz: headset ou push-to-talk.
+- Para o app não ouvir a própria voz: headset, ou gravar só depois que o áudio do app terminou.
 
 ## Dados e backup
 
