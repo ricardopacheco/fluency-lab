@@ -189,7 +189,7 @@ Se a pontuação cair de faixa, o item volta a usar o intervalo da nova faixa. O
 | Estágio | Critério para avançar | O que é medido |
 |---|---|---|
 | 1. Acertar | ≥95% de acerto | A velocidade é registrada, mas ainda não é cobrada |
-| 2. Velocidade | Ficar dentro de um tempo-alvo sem cair abaixo de 95% e sem ser menos entendido | Tempo até começar a falar, palavras por minuto |
+| 2. Velocidade | Ganhar velocidade sem cair abaixo de 95% e sem ser menos entendido. O critério será definido com semanas de dados reais e flags revisadas, porque tempo e pausas são indícios (decisão do usuário, 2026-10-27); até lá, só o estágio 1 é critério. | Tempo até a primeira palavra, palavras por minuto e pausas |
 | 3. Pronúncia | Nota de pronúncia (vogais, *th*, entoação) sem perder acerto nem velocidade | Nota por som e prosódia |
 
 **Pronúncia:**

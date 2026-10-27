@@ -29,7 +29,7 @@ Ao retomar, comece por aqui. Ao encerrar uma sessão, atualize este arquivo. Aqu
 ## Próximos passos, em ordem
 
 1. **Decisões antes de construir o app**, uma por vez, com a documentação atualizada a cada uma:
-   1. escopo do MVP (item 49): os tipos de drill, o fluxo de correção, as perguntas em inglês, "só fala", o começo e fim da gravação, o áudio modelo, as fichas de contrações, os dados por tentativa, as visões e as pausas com flags estão decididos; o próximo ponto é o estágio 2 do domínio;
+   1. escopo do MVP (item 49): os tipos de drill, o fluxo de correção, as perguntas em inglês, "só fala", o começo e fim da gravação, o áudio modelo, as fichas de contrações, as estatísticas estão decididas; o próximo ponto é o ouvinte exigente;
    2. onde roda a correção sem IA (normalizador, regras fixas e moldes, hoje em Python): serviço Python ou porte para Elixir;
    3. contextos do backend e *behaviours* + Mox (item 14 e [08](08-construcao-do-app.md#para-alinhar-com-você));
    4. como o app carrega o conteúdo (item 2);
@@ -41,6 +41,7 @@ Ao retomar, comece por aqui. Ao encerrar uma sessão, atualize este arquivo. Aqu
    - lembretes extras e repositório remoto, adiados pelo usuário em 2026-10-27;
    - dicas de ouro na conversa (item 48, Fase 4);
    - pesquisar mais áudio real pronto, para os drills da Fase 2 (usuário, 2026-10-27);
+   - definir o critério do estágio 2 do domínio, com semanas de dados reais e flags revisadas;
    - mínimo de material por tema (item 30);
    - nível CEFR nos itens do conjunto de referência (item 25);
    - dicionário híbrido.
