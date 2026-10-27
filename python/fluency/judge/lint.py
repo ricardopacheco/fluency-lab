@@ -9,11 +9,10 @@ Os dados ficam em content/linters/; o serviço de julgamento do app usa este mes
 import json
 import re
 import sys
-from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent.parent
-LINTERS_DIR = ROOT / "content" / "linters"
-CMUDICT = ROOT / "data" / "tier1" / "cmudict" / "cmudict.dict"
+from fluency.paths import CMUDICT, CONTENT
+
+LINTERS_DIR = CONTENT / "linters"
 VOWELS = {"AA", "AE", "AH", "AO", "AW", "AY", "EH", "ER", "EY", "IH", "IY", "OW", "OY", "UH", "UW"}
 BEFORE_WINDOW = 40
 NOT_AFTER_ARTICLE = {"is", "are", "was", "were", "and", "or", "of", "to", "in", "on", "at", "if", "as", "isn't", "wasn't"}

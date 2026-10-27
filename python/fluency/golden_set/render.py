@@ -15,7 +15,7 @@ Uso: python3 scripts/render.py
 import json
 import random
 
-from gs_common import ROOT, load_items, load_taxonomy
+from fluency.golden_set.common import ROOT, load_items, load_taxonomy
 
 GENERATED = "Gerado por `scripts/render.py`. Não edite à mão."
 INPUT_FIELDS = ("id", "text", "context", "intended_pt")

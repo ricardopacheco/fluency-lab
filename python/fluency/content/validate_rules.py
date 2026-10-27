@@ -6,9 +6,10 @@ Uso: python3 content/scripts/validate_rules.py
 import json
 import sys
 from collections import Counter
-from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
+from fluency.paths import CONTENT
+
+ROOT = CONTENT
 RULES_PATH = ROOT / "rules" / "rules.jsonl"
 REVIEW_PATH = ROOT / "rules" / "REVIEW.md"
 
@@ -91,7 +92,7 @@ def main():
     if problems:
         sys.exit(1)
     REVIEW_PATH.write_text(render(rules), encoding="utf-8")
-    print(f"OK. Revisão gerada em {REVIEW_PATH.relative_to(ROOT.parent)}")
+    print(f"OK. Revisão gerada em {REVIEW_PATH.relative_to(ROOT.parent.parent)}")
 
 
 if __name__ == "__main__":

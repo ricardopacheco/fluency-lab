@@ -17,14 +17,12 @@ rodam antes dos moldes.
 
 import json
 import re
-import sys
 from functools import lru_cache
-from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent.parent / "golden-set" / "scripts"))
-from gs_common import normalize  # noqa: E402
+from fluency.judge.normalize import normalize
+from fluency.paths import CONTENT
 
-SLOTS_FILE = Path(__file__).resolve().parent.parent / "frames" / "slots.json"
+SLOTS_FILE = CONTENT / "frames" / "slots.json"
 NUMBER_WORDS = ("one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen "
                 "seventeen eighteen nineteen twenty thirty forty fifty sixty seventy eighty ninety hundred").split()
 DAYS = "monday tuesday wednesday thursday friday saturday sunday".split()

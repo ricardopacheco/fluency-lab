@@ -12,15 +12,14 @@ Uso: python3 content/scripts/validate_contractions.py
 
 import json
 import re
-from pathlib import Path
 
-from lint import Linter
+from fluency.judge.lint import Linter
+from fluency.paths import CONTENT, DOWNLOADS, ROOT
 
-ROOT = Path(__file__).resolve().parent.parent.parent
-FILE = ROOT / "content" / "contractions" / "contractions.json"
-REVIEW = ROOT / "content" / "contractions" / "REVIEW.md"
-IPA_US = ROOT / "data" / "tier1" / "ipa_dict" / "en_US.txt"
-RULES = ROOT / "content" / "rules" / "rules.jsonl"
+FILE = CONTENT / "contractions" / "contractions.json"
+REVIEW = CONTENT / "contractions" / "REVIEW.md"
+IPA_US = DOWNLOADS / "tier1" / "ipa_dict" / "en_US.txt"
+RULES = CONTENT / "rules" / "rules.jsonl"
 GROUPS = {"be": "be", "have": "have", "will": "will", "would_had": "would / had", "negative": "Negativas",
           "modal_have": "Modal + have", "let": "let's", "reduction": "Reduções informais"}
 REGISTERS = {"standard": "", "informal": " *(informal)*", "nonstandard": " *(fora do padrão)*"}

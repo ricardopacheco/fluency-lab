@@ -11,10 +11,11 @@ import sys
 from collections import Counter
 from pathlib import Path
 
-from frames import judge, via_open_slot
-from lint import Linter
+from fluency.judge.frames import judge, via_open_slot
+from fluency.judge.lint import Linter
+from fluency.paths import CONTENT
 
-PACK = Path(__file__).resolve().parent.parent / "packs" / "week-01"
+PACK = CONTENT / "packs" / "week-01"
 
 
 def load_jsonl(path):

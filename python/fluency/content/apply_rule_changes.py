@@ -16,7 +16,9 @@ import re
 import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
+from fluency.paths import CONTENT
+
+ROOT = CONTENT
 RULES_PATH = ROOT / "rules" / "rules.jsonl"
 KEY_ORDER = ["id", "category", "title", "cefr", "week", "rule_en", "rule_pt", "reminder", "examples", "wrong",
              "status", "notes", "sources"]

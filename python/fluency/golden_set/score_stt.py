@@ -13,7 +13,7 @@ diferentes ("2020" / "twenty twenty") ainda inflam o WER.
 import argparse
 from collections import defaultdict
 
-from gs_common import edit_distance, load_items, load_jsonl, normalize, token_range, tokens
+from fluency.golden_set.common import edit_distance, load_items, load_jsonl, normalize, token_range, tokens
 
 
 def classify_error_region(item, transcript):

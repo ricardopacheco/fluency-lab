@@ -16,10 +16,11 @@ import sys
 from collections import Counter, defaultdict
 from pathlib import Path
 
-from lint import ROOT, Linter
+from fluency.judge.lint import Linter
+from fluency.paths import DOWNLOADS, GOLDEN_SET, ROOT
 
-GOLDEN = ROOT / "golden-set" / "items.jsonl"
-TATOEBA = ROOT / "data" / "tier1" / "tatoeba" / "eng_sentences.tsv.bz2"
+GOLDEN = GOLDEN_SET / "items.jsonl"
+TATOEBA = DOWNLOADS / "tier1" / "tatoeba" / "eng_sentences.tsv.bz2"
 
 
 def self_tests(linter):

@@ -7,9 +7,9 @@ e rode de novo, ou ajuste direto no calendário.
 
 import hashlib
 from datetime import datetime, timezone
-from pathlib import Path
+from fluency.paths import REMINDERS
 
-OUT = Path(__file__).resolve().parent / "fluency-lab.ics"
+OUT = REMINDERS / "fluency-lab.ics"
 TZID = "America/Sao_Paulo"  # UTC-3, sem horário de verão desde 2019
 
 THEMES = ("1) Tell me about yourself and your work. "

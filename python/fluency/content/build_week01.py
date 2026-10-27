@@ -16,16 +16,15 @@ import random
 import re
 import zipfile
 from collections import Counter, defaultdict
-from pathlib import Path
 
-from frames import compile_frame, matches, normalize
-from lint import Linter
+from fluency.judge.frames import compile_frame, matches, normalize
+from fluency.judge.lint import Linter
+from fluency.paths import CONTENT, DOWNLOADS, ROOT
 
-ROOT = Path(__file__).resolve().parent.parent.parent
-DATA = ROOT / "data" / "tier1"
-PACK = ROOT / "content" / "packs" / "week-01"
-RULES = ROOT / "content" / "rules" / "rules.jsonl"
-LEXICON = ROOT / "content" / "linters" / "lexicon.json"
+DATA = DOWNLOADS / "tier1"
+PACK = CONTENT / "packs" / "week-01"
+RULES = CONTENT / "rules" / "rules.jsonl"
+LEXICON = CONTENT / "linters" / "lexicon.json"
 SEED = 20261025
 LEVELS = ["A1", "A2", "B1", "B2", "C1", "C2"]
 CUE_QUOTA = {"routine_home": 7, "work_interview": 6, "people_family": 6, "food_weather_leisure": 6}

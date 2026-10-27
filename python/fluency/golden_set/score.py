@@ -9,7 +9,7 @@ Cada linha do arquivo de respostas:
 import argparse
 from collections import Counter, defaultdict
 
-from gs_common import load_items, load_jsonl, normalize, token_range
+from fluency.golden_set.common import load_items, load_jsonl, normalize, token_range
 
 
 def ratio(part, total):

@@ -7,7 +7,7 @@ import re
 import sys
 from collections import Counter
 
-from gs_common import apply_correction, find_span, load_items, load_taxonomy, normalize
+from fluency.golden_set.common import apply_correction, find_span, load_items, load_taxonomy, normalize
 
 REQUIRED = {"id", "text", "theme", "accepted"}
 OPTIONAL = {"context", "intended_pt", "level", "tags", "errors", "pair", "stt_risk", "variety", "notes", "disputed", "sources"}
