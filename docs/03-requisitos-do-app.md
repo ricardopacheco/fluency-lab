@@ -300,20 +300,18 @@ O conjunto de referência v0.2 já mede o corretor em perguntas: 27 itens no tem
 
 ## Estatísticas (sempre gravadas)
 
-Cada tentativa registra:
+Cada tentativa registra, desde o primeiro dia (decisão do usuário, 2026-10-27). O áudio enviado fica guardado, então tudo o que sai dele pode ser recalculado depois; o que acontece na tela não volta, e por isso é gravado desde o início.
 
-- **Contexto:** data, módulo e item.
+- **Contexto:** data, tipo de drill e item, e as versões do conteúdo e do modelo de transcrição. As listas crescem com as respostas aprovadas, e a versão diz com qual delas a tentativa foi julgada.
+- **Resultado:** certo, errado ou não reconhecido; a regra fixa que disparou, que dá o tipo de erro; os pontos; quantas tentativas até acertar; a autocorreção.
+- **Apoio usado:** dica mostrada, bons exemplos vistos, ficha aberta, botão PT e pedidos de repetição. Por item, a contagem de descartes.
 - **Transcrições:** a de exibição e a de "prova".
-- **Resultado:**
-  - acerto ou erro, por tipo;
-  - quantas tentativas até acertar;
-  - **tempo até começar a falar e pausas**, como indícios e não como verdade (decisão do usuário, 2026-10-27):
-    - são medidos na análise do áudio enviado, nunca pelo toque no botão;
-    - o tempo antes de começar a gravar não é medido, porque pensar antes de responder é natural;
-    - dentro da resposta também se pode pensar um pouco. Uma pausa que pode ser falta de habilidade no inglês, ou só você pensando com calma, vira uma flag para você revisar. Os limites e a revisão das flags ficam para o escopo do MVP ([07](07-pontos-em-aberto.md), item 49).
-- **Fluência e pronúncia:** palavras por minuto, pausas e nota de pronúncia por som.
-- **Apoio usado:** pedidos de repetição e uso da tradução.
-- **Áudio:** fica guardado só no servidor local.
+- **Fluência:** tempo até a primeira palavra, pausas, palavras por minuto e trechos sem pausa, como indícios e não como verdade (decisão do usuário, 2026-10-27):
+  - são medidos na análise do áudio enviado, nunca pelo toque no botão;
+  - o tempo antes de começar a gravar não é medido, porque pensar antes de responder é natural;
+  - dentro da resposta também se pode pensar um pouco. Uma pausa que pode ser falta de habilidade no inglês, ou só você pensando com calma, vira uma flag para você revisar. Os limites e a revisão das flags ficam para o escopo do MVP ([07](07-pontos-em-aberto.md), item 49).
+- **Pronúncia:** nota por som, na Fase 2, com o serviço de fonemas.
+- **Áudio enviado:** fica guardado só no servidor local.
 
 Visões:
 
