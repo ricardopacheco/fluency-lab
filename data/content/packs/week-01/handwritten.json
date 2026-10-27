@@ -1,5 +1,5 @@
 {
- "note": "Itens escritos pelo Claude (ai_generated) para a lição 1 (semana 1 na linha do tempo). Ficam em rascunho até a verificação. Temas: routine_home, work_interview, people_family, food_weather_leisure. Moldes: (a|b) alternativas, [x] opcional, {SLOT} lacuna.",
+ "note": "Itens escritos pelo Claude (ai_generated) para a lição 1 (semana 1 na linha do tempo). Lição `reviewed` desde 2026-10-25, depois de três verificações. Temas: routine_home, work_interview, people_family, food_weather_leisure. Moldes: (a|b) alternativas, [x] opcional, {SLOT} lacuna.",
  "status": "reviewed",
  "status_note": "Decisão do usuário em 2026-10-25, depois de três verificações (verification-1 a 3) e da bateria cega nova: a lição passa a reviewed. As lacunas abertas dos moldes ficam (decisão do usuário) e deixam passar 5,5% das respostas erradas da bateria cega nova; por isso toda resposta aceita por uma lacuna aberta também vai para a revisão diária (docs/03, respostas pessoais).",
  "frames": [
