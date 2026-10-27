@@ -147,6 +147,11 @@ A tabela está em `content/contractions/contractions.json`, e a revisão legíve
 - **Áudio:** cada ficha guarda o lugar do áudio, que entra no app (voz local e trechos reais do material).
 - **Validação:** `content/scripts/validate_contractions.py`.
 
+**No app** (decisão do usuário, 2026-10-27):
+- **Pelo feedback:** a contração vira um link para a ficha quando aparece na resposta destacada, num bom exemplo ou na sua resposta. A ficha também abre quando dispara uma regra fixa ligada à P-CONTRACTIONS (*Yes, I'm.*). Como quase toda resposta tem uma contração, o link precisa ser discreto ([08](08-construcao-do-app.md#frontend)).
+- **Numa tela de consulta** com as 70 fichas, separadas entre contrações gramaticais e reduções informais.
+- **Sem drill próprio:** quando for preciso treinar contrações, elas entram como conteúdo nos 4 tipos de drill, por exemplo uma transformação *I am tired.* + (contraction) → *I'm tired.*
+
 ## Repetição espaçada guiada pela pontuação
 
 **Decidido (modelo do usuário):**

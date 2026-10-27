@@ -23,7 +23,8 @@
   - Safari 15 no iPad;
   - tela de celular e uso com uma mão, por causa da prática fragmentada;
   - modo escuro;
-  - botão grande de gravar, como nos áudios do Instagram: um toque começa, outro termina, e depois você envia ou descarta. O app não detecta sozinho o fim da fala.
+  - botão grande de gravar, como nos áudios do Instagram: um toque começa, outro termina, e depois você envia ou descarta. O app não detecta sozinho o fim da fala;
+  - link discreto da contração para a ficha, porque quase toda resposta tem uma ([03](03-requisitos-do-app.md#contrações-como-soam)).
 
 ## Backend *(proposta)*
 
