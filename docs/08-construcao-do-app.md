@@ -44,7 +44,8 @@ fluency-lab/
 
 ## Frontend
 
-- **Design system, telas e navegação:** definidos **junto com você**, com protótipos antes de codar as telas.
+- **Design system, telas e navegação:** definidos **junto com você**, com protótipos antes de codar as telas, depois da reorganização das pastas.
+- **Protótipos** (decisão do usuário, 2026-10-27): em Artifacts do Claude, onde o Claude Design vive agora. Um **Design System** (tokens nos temas claro e escuro, tipografia, espaçamento, componentes com prévia), a partir dos temas do daisyUI, e um **Design** com as telas do MVP, no celular (Poco) e no computador (PC). Você comenta na página, e o comentário enviado ao Claude chega à sessão aberta; as versões aprovadas ficam em `prototyping/`. Os Artifacts saem de casa, mas levam só layout e texto da lição, nunca a sua voz.
 - **daisyUI e Tailwind:** nas versões mais recentes, conferidas quando o projeto for criado. Até onde sei, o gerador do Phoenix 1.8 já cria projetos com Tailwind v4 e daisyUI.
 - **Restrições que o design precisa atender:**
   - Google Chrome atual, no PC e no Android;

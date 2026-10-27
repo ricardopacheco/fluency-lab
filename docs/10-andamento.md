@@ -33,7 +33,9 @@ Ao retomar, comece por aqui. Ao encerrar uma sessão, atualize este arquivo. Aqu
    2. ~~onde roda a correção sem IA~~: **decidido**, num serviço Python, com o mesmo código do pipeline de conteúdo (item 51);
    3. ~~organização do backend~~: **decidido**, 10 contextos, *behaviours* com Mox e contratos em JSON (item 14);
    4. ~~como o app carrega o material~~: **decidido**, o repositório é a fonte do material, o app carrega o pacote de conteúdo, e o `data/README.md` documenta os formatos (item 53). Backup e restauração, fáceis, entram no MVP (item 2);
-   5. sessão de design system e protótipos (item 13): falta decidir onde fazer os protótipos; a sessão em si vem depois da reorganização das pastas, e o material dela fica em `prototyping/`.
+   5. ~~sessão de design~~: **decidido** como fazer: Artifacts do Claude (Design System e Design), com as versões aprovadas em `prototyping/` (item 13). A sessão em si vem depois da reorganização das pastas.
+
+   **As decisões antes de construir o app estão fechadas (2026-10-27).**
 
    Saíram da lista: a pseudonimização, porque as transcrições saem sem troca de dados (item 50), e a compatibilidade do Tailwind v4 com navegadores antigos, porque o navegador é o Chrome atual (2026-10-27).
 2. **Reorganizar o repositório** (item 52), numa branch própria (`chore/estrutura-de-pastas`), depois de fechar as decisões e a `v0.4.0`: criar os agentes especializados em `.claude/agents/`, mover o código para `python/`, o material para `data/` (com o `data/README.md` dos formatos), os downloads para `tmp/downloads/`, e reescrever o README com objetivo, organização e setup.
