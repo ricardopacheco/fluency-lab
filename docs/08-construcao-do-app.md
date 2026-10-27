@@ -34,6 +34,7 @@ fluency-lab/
 │                    pipeline de downloads, lembretes e, depois, os serviços
 ├── elixir/          o app Phoenix; a documentação gerada pelo Elixir fica na raiz dele
 ├── devops/          scripts de setup, se forem precisos
+├── prototyping/     protótipos e design system: cópias dos Artifacts aprovados e o que mantém a ligação com o Claude Design
 ├── storage/         dados privados, fora do git (só o .keep): banco, gravações, áudio gerado, backup
 └── tmp/             descartável, fora do git (só o .keep): downloads (baixados de novo pelo manifesto) e logs
 ```
