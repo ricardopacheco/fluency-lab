@@ -90,7 +90,6 @@ Se o dia apertar, faça só a prioridade 1 (40 min). Pular um dia não quebra na
 
 | Bloco | Como fazer sem o app |
 |---|---|
-| Drills | Pegar 10 frases do dia no Mairo e variar em voz alta: pessoa, tempo verbal, negativa e pergunta. Gravar no Poco. |
 | Pronúncia | YouGlish (a mesma palavra em dezenas de vozes) e Rachel's English para o som da semana |
 | Shadowing | VOA Learning English ou 6 Minute English, com a transcrição |
 | Fluência | 4/3/2 com o timer do celular, gravando. Depois ouvir as três versões. |
