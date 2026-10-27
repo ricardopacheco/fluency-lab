@@ -41,7 +41,9 @@ As explicações de regra são escritas uma vez para cada ponto de gramática e 
 
 Contra o erro no ouvido, dois modelos transcrevem o mesmo áudio e as duas transcrições são julgadas. Se os resultados divergem, o app pede para repetir em vez de adivinhar ([03](03-requisitos-do-app.md#ouvinte-exigente)).
 
-### 2. IA local só onde não tem jeito (conversa livre)
+### 2. IA local na conversa: salvaguardas nas correções
+
+O LLM conversa naturalmente, como uma pessoa, e é calibrado aos poucos ([03](03-requisitos-do-app.md#conversa)). As salvaguardas valem para quando ele corrige você:
 
 - Cada correção é marcada como **provisória**.
 - A correção precisa citar as palavras exatas que você disse, e o app confere se elas estão mesmo na transcrição.

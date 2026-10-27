@@ -219,6 +219,12 @@ Os serviços online que você testou "entendiam" mesmo quando você falava errad
 
 ## Conversa
 
+- **O LLM como pessoa** (direção do usuário, 2026-10-27): o propósito do app é praticar a conversa, então o LLM conversa naturalmente e simula uma pessoa. Confiamos nele e o calibramos aos poucos, por prompt, configuração e ferramentas; as revisões e as regras servem para evitar ou reduzir os erros.
+  - **Dois papéis:** como interlocutor, fala com você como uma pessoa falaria; como corretor, aponta os seus erros no relatório do fim. Só o papel de corretor tem as salvaguardas da [camada 2](04-revisao-e-confianca.md#2-ia-local-na-conversa-salvaguardas-nas-correções): correção provisória, regras fixas antes e revisão depois.
+  - **Regras no prompt:** o LLM recebe as regras que importam naquela conversa (as do tema, os seus erros mais frequentes e as que dispararam), e não a biblioteca inteira, porque o contexto do modelo de 4B é curto ([05](05-arquitetura.md#ia-local-com-ollama-diretrizes-a-validar)). Uma ferramenta para consultar uma regra é a outra opção, a medir.
+  - **Personas:** combinam papel (os modos abaixo), nível CEFR e sotaque (vozes US e UK). O nível segue a regra 80/20: o seu nível atual, com um pouco do próximo ([02](02-plano-de-estudos.md#a-escala-cefr-como-base)).
+  - **Calibração medida:** em cada fala do LLM, o app calcula quantas palavras estão acima do nível pedido, pelas listas CEFR-J e Octanove; o papel de corretor é medido pelo conjunto de referência ([07](07-pontos-em-aberto.md), item 20).
+  - Quando o LLM for integrado, os ajustes, a calibração e a decisão sobre ferramentas viram uma tarefa própria ([10](10-andamento.md)).
 - A IA só interrompe como uma pessoa real faria: para pedir que você repita ou para esclarecer algo.
 - No fim, um relatório. Você decide se repete ou segue para a próxima.
 - O espaço da conversa na rotina cresce à medida que os padrões básicos atingem domínio.
@@ -303,7 +309,13 @@ O conjunto de referência v0.2 já mede o corretor em perguntas: 27 itens no tem
 
 ## Idioma e sotaque
 
-- Interface só em inglês. Cada mensagem e cada explicação tem um botão **"PT"**, com tradução feita pelo LLM local. O uso desse botão vira métrica.
+- Interface só em inglês. Cada mensagem e cada explicação tem um botão **"PT"**, e o uso desse botão vira métrica.
+- **De onde vem o português** (decisão do usuário, 2026-10-27):
+  - mensagens fixas da tela: traduzidas uma vez pelo Claude, com as etapas de qualidade;
+  - regras e avisos das fichas de contrações: a tradução revisada que já existe (`rule_pt`, `warnings_pt`); na dica, que só existe em inglês, o botão mostra a regra completa em português;
+  - falas da conversa (Fase 4): o LLM local traduz, marcado como provisório.
+  - As frases de estudo (pistas em inglês, respostas, bons exemplos) ficam só em inglês. Se fizer falta, a tradução de uma delas entra depois como conteúdo revisado.
+  - Assim, o MVP não usa LLM; ele entra com a conversa.
 - Sotaque americano por padrão e britânico como opção: vozes Kokoro US/UK (ver [áudio modelo](#drills)), com a pronúncia comparada ao padrão americano ou britânico.
 
 ## Estatísticas (sempre gravadas)
