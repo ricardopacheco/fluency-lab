@@ -20,6 +20,10 @@ Web app na rede local, aberta pelo navegador (PC, Poco e iPad), para prática ex
 
 - Pista visual ou sonora → você fala → o app compara com as respostas aceitas.
 - **Só fala** (decisão do usuário, 2026-10-27): falar treina falar ([02](02-plano-de-estudos.md#princípios)). Digitar existe só na transcrição falsa, para os testes e para o ambiente de desenvolvimento, e não grava estatística de estudo.
+- **Áudio modelo** (decisão do usuário, 2026-10-27): voz sintética do Kokoro, gerada na importação do conteúdo, com a voz americana por padrão e a britânica como opção. O app marca sempre que é voz sintética.
+  - **Onde toca:** na pista da transformação e na pergunta pessoal; na resposta destacada do passo 3 e na repetição em voz alta; nos bons exemplos, depois do acerto. As pistas em português (PT → EN e frase-ponte) não têm áudio.
+  - **Checagem:** cada áudio gerado é transcrito e comparado com o texto, e o que não bate não entra. Isso pega palavra trocada ou omitida, não tonicidade nem vogal errada, porque o Claude não ouve áudio. A conferência dos sons pelo dicionário de pronúncia vem com o serviço de fonemas, na Fase 2.
+  - **Áudio real** entra na Fase 2: o Tatoeba tem gravação com licença liberada (CC BY-NC-ND 3.0) e texto idêntico para 71 dos 446 textos da lição 1, mas sem o sotaque informado. Outras fontes de áudio real prontas ainda serão pesquisadas.
 - As frases variam por tempo verbal, pessoa, polaridade e preposição, e se ligam por conectores.
 - Proporção 80/20: 8 frases do dia a dia para 2 avançadas, com o nível dado pela lista CEFR-J.
 - O drill de pista PT → EN é a única exceção à regra de usar só inglês.
@@ -286,7 +290,7 @@ O conjunto de referência v0.2 já mede o corretor em perguntas: 27 itens no tem
 ## Idioma e sotaque
 
 - Interface só em inglês. Cada mensagem e cada explicação tem um botão **"PT"**, com tradução feita pelo LLM local. O uso desse botão vira métrica.
-- Sotaque americano por padrão e britânico quando houver: vozes Kokoro US/UK, com a pronúncia comparada ao padrão americano ou britânico.
+- Sotaque americano por padrão e britânico como opção: vozes Kokoro US/UK (ver [áudio modelo](#drills)), com a pronúncia comparada ao padrão americano ou britânico.
 
 ## Estatísticas (sempre gravadas)
 
