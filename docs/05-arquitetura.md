@@ -3,7 +3,7 @@
 ## Visão geral
 
 ```
- Navegador (PC / Poco / iPad)
+ Google Chrome (PC / Poco)
    │  HTTPS + WebSocket (áudio PCM 16 kHz mono)
    ▼
  Caddy (TLS interno) ─── Dell 7567 · Arch/Omarchy · Docker ───────────────
@@ -32,7 +32,7 @@ A GPU de 4 GB fica só para o LLM. Transcrição, voz e pronúncia rodam no proc
 | Pronúncia | `facebook/wav2vec2-lv-60-espeak-cv-ft` + espeak-ng. Avaliar o OpenPronounce (MIT) como ponto de partida. | Montreal Forced Aligner | CPU |
 | Voz (TTS) | Kokoro-82M via Kokoro-FastAPI, velocidade 0,8 ou 1,0, vozes US e UK | Piper | CPU |
 | LLM (Ollama) | Candidatos, decididos pelo conjunto de referência: `qwen3:4b-instruct-2507` q4_K_M (~2,5 GB, só texto) e `qwen3.5:4b` com `think: false` (~3,3 GB; inclui encoder de visão e pode transbordar para a CPU — conferir em `ollama ps`) | `gemma3:4b`; `qwen3.5:2b` como opção rápida | GPU |
-| HTTPS na rede local | Caddy `tls internal` ou mkcert, com a CA instalada no Poco e no iPad | Let's Encrypt via DNS-01 | Dell |
+| HTTPS na rede local | Caddy `tls internal` ou mkcert, com a CA instalada no PC e no Poco. Sem HTTPS, o navegador não libera o microfone. | Let's Encrypt via DNS-01 | Dell |
 | Começo e fim da fala | Um toque começa a gravação e outro termina; depois, você envia ou descarta. O app nunca detecta sozinho o fim da fala ([07](07-pontos-em-aberto.md), item 5). Só o áudio enviado é analisado, e as pausas dentro dele são medidas como fluência. | — | Navegador |
 | Ingestão de gravações | Syncthing → pasta de entrada | USB | Dell |
 | Lembretes | Agendador no app, SQLite e entrega por WebSocket (LiveView/PubSub) para as abas abertas, sem push ([03](03-requisitos-do-app.md#lembretes)) | `.ics` no calendário do celular (Fase 0) | Dell |
@@ -70,8 +70,8 @@ Nos drills não há LLM no caminho. A comparação com as respostas aceitas sai 
 ## Captura de áudio
 
 - O áudio é capturado com AudioWorklet, que lê a taxa de amostragem real do aparelho. Depois é convertido para 16 kHz mono Int16 e enviado por WebSocket seguro.
-- O AudioContext é criado ou retomado num toque na tela, como o iOS exige.
-- O JavaScript é compilado para rodar no Safari 15.
+- O AudioContext é criado ou retomado num toque na tela, como o Chrome exige para tocar áudio.
+- O alvo é o Google Chrome atual, no PC e no Android.
 - Para o app não ouvir a própria voz: headset, ou gravar só depois que o áudio do app terminou.
 
 ## Dados e backup
@@ -88,7 +88,6 @@ Nos drills não há LLM no caminho. A comparação com as respostas aceitas sai 
 | Fim de suporte da Pascal: driver 580, CUDA 12 (o CUDA 13 abandonou a placa), PyTorch 2.14 como última versão compatível | Kernel `linux-lts` no Dell, CUDA 12 dentro dos containers, versões fixadas e Vulkan como saída. No Arch: `nvidia-580xx-dkms`, do AUR. |
 | A transcrição "corrige" seus erros | Modelo CTC como prova, comparação de duas transcrições, ouvinte exigente e validação com gravações suas antes |
 | A IA local corrige demais | Drills com respostas pré-validadas, correções provisórias e auditoria |
-| Bugs de gravação no Safari 15 (iPad) | AudioWorklet em vez de MediaRecorder; o iPad fica focado em escuta |
 | Disputa pelos 4 núcleos do processador | Fila de tarefas; pronúncia e análises pesadas fora do caminho da resposta |
 | Instalar certificados nos celulares | A CA do Caddy é instalada uma vez, com passo a passo documentado |
 | Precisão da GPU | Usar int8 ou fp32. Na Pascal, fp16 é muito lento ou vira fp32 sem avisar. |

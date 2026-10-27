@@ -41,7 +41,7 @@ O que a pesquisa sustenta:
 |---|---|---|
 | Mairo Vergara | ~1h30 | Aula, Anki e playlist, como hoje |
 | Plano novo | ~1h30 | Os blocos de 15 min abaixo, em ordem de prioridade |
-| Bônus (fora das 3h) | livre | iPad durante as tarefas de casa |
+| Bônus (fora das 3h) | livre | Escuta durante as tarefas de casa |
 
 ### Blocos do plano novo (~90 min, podem ser fragmentados)
 
@@ -55,9 +55,9 @@ O que a pesquisa sustenta:
 
 Se o dia apertar, faça só a prioridade 1 (40 min). Pular um dia não quebra nada.
 
-### Bônus no iPad (fora das 3h)
+### Bônus (fora das 3h)
 
-- **Escuta solta:** os podcasts listados em [06](06-fontes-de-conteudo.md#escuta-no-ipad-bônus).
+- **Escuta solta**, durante as tarefas de casa: os podcasts listados em [06](06-fontes-de-conteudo.md#escuta-solta-bônus).
 - **Playlist de drill sem as mãos**, quando o app existir: pista → pausa → resposta modelo, com os alvos da semana e vozes US e UK. Você responde em voz alta enquanto faz outra coisa.
 
 ## Ciclo semanal

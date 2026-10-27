@@ -29,15 +29,14 @@ Ao retomar, comece por aqui. Ao encerrar uma sessão, atualize este arquivo. Aqu
 ## Próximos passos, em ordem
 
 1. **Decisões antes de construir o app**, uma por vez, com a documentação atualizada a cada uma:
-   1. escopo do MVP (item 49): os tipos de drill, o fluxo de correção, as perguntas em inglês, "só fala", o começo e fim da gravação, o áudio modelo, as fichas de contrações, as estatísticas e o ouvinte exigente estão decididos; o próximo ponto são os aparelhos;
+   1. escopo do MVP (item 49): os tipos de drill, o fluxo de correção, as perguntas em inglês, "só fala", o começo e fim da gravação, o áudio modelo, as fichas de contrações, as estatísticas, o ouvinte exigente e os aparelhos estão decididos; o próximo ponto é o botão PT nas mensagens da interface;
    2. onde roda a correção sem IA (normalizador, regras fixas e moldes, hoje em Python): serviço Python ou porte para Elixir;
    3. contextos do backend e *behaviours* + Mox (item 14 e [08](08-construcao-do-app.md#para-alinhar-com-você));
    4. como o app carrega o conteúdo (item 2);
-   5. sessão de design system e protótipos (item 13);
-   6. iPad mini 4 (Safari 15.8, sem atualização) e Tailwind v4, que exige Safari 16.4 ou mais novo.
+   5. sessão de design system e protótipos (item 13).
 
-   A pseudonimização saiu da lista: as transcrições saem sem troca de dados (item 50).
-2. **Pré-requisito para estudar com o MVP**, que é só fala (Fase 0 do [README](../README.md#roadmap)): o Dell já está pronto para IA e pode entrar no desenvolvimento (usuário, 2026-10-27). Falta escolher e configurar o modelo de transcrição, pelo benchmark com as gravações do usuário (`golden-set/RECORDING.md`, item 8). A confirmar: HTTPS local e a CA no Poco. Quando o áudio das fichas for gerado, o usuário ouve os 210 da voz americana antes de eles entrarem.
+   Saíram da lista: a pseudonimização, porque as transcrições saem sem troca de dados (item 50), e o iPad com o Tailwind v4, porque o iPad saiu do plano e o navegador é o Chrome atual (2026-10-27).
+2. **Pré-requisito para estudar com o MVP**, que é só fala (Fase 0 do [README](../README.md#roadmap)): o Dell já está pronto para IA e pode entrar no desenvolvimento (usuário, 2026-10-27). Falta escolher e configurar o modelo de transcrição, pelo benchmark com as gravações do usuário (`golden-set/RECORDING.md`, item 8). A confirmar: HTTPS local e a CA no PC e no Poco, sem os quais o Chrome não libera o microfone. Quando o áudio das fichas for gerado, o usuário ouve os 210 da voz americana antes de eles entrarem.
 3. **Depois:**
    - lembretes extras e repositório remoto, adiados pelo usuário em 2026-10-27;
    - dicas de ouro na conversa (item 48, Fase 4);

@@ -2,7 +2,7 @@
 
 ## Visão
 
-Web app na rede local, aberta pelo navegador (PC, Poco e iPad), para prática exaustiva de fala com correção na hora e estatísticas de todas as tentativas.
+Web app na rede local, aberta no Google Chrome (PC e Poco), para prática exaustiva de fala com correção na hora e estatísticas de todas as tentativas.
 
 ## Módulos
 
@@ -360,9 +360,12 @@ Visões (decisão do usuário, 2026-10-27):
 
 ## Dispositivos
 
-| Dispositivo | Papel |
-|---|---|
-| PC | Principal |
-| Poco | Prática fragmentada e gravador |
-| iPad | Escuta. A gravação no Safari 15 é limitada. |
-| Gravador digital | Gravações importadas depois |
+O navegador é o Google Chrome atual, no PC e no celular (decisão do usuário, 2026-10-27). O MVP roda no PC e no Poco; o iPad mini 4 e o iPhone 12 ficam fora do plano ([01](01-perfil-e-objetivos.md#dispositivos)).
+
+| Dispositivo | Papel | Quando |
+|---|---|---|
+| PC (Morefine S500+, com headset) | Prática principal | MVP |
+| Poco X7 Pro | Prática fragmentada e gravador | MVP |
+| Gravador digital | Gravações importadas depois, pela pasta de entrada | Fase 3 |
+
+O microfone só funciona em página com HTTPS, então o PC e o Poco precisam da CA do HTTPS local instalada ([05](05-arquitetura.md#componentes)).

@@ -14,13 +14,15 @@
 | Organização do backend | Módulos com responsabilidade única. Os demais padrões de projeto ainda vamos discutir. |
 | Infra | Docker (padrão do seu perfil) |
 | Login | Nenhum: o app só roda na rede de casa |
+| Navegador | Google Chrome atual, no PC e no celular (2026-10-27) |
+| Versões | As mais recentes das ferramentas (2026-10-27), menos onde a GPU Pascal do Dell limita: driver 580, CUDA 12 e PyTorch 2.14 ([05](05-arquitetura.md#riscos)) |
 
 ## Frontend
 
 - **Design system, telas e navegação:** definidos **junto com você**, com protótipos antes de codar as telas.
-- **daisyUI:** confirmar a versão quando o projeto for criado. Até onde sei, o gerador do Phoenix 1.8 já cria projetos com Tailwind v4 e daisyUI, mas é preciso conferir na versão escolhida.
+- **daisyUI e Tailwind:** nas versões mais recentes, conferidas quando o projeto for criado. Até onde sei, o gerador do Phoenix 1.8 já cria projetos com Tailwind v4 e daisyUI.
 - **Restrições que o design precisa atender:**
-  - Safari 15 no iPad;
+  - Google Chrome atual, no PC e no Android;
   - tela de celular e uso com uma mão, por causa da prática fragmentada;
   - modo escuro;
   - botão grande de gravar, como nos áudios do Instagram: um toque começa, outro termina, e depois você envia ou descarta. O app não detecta sozinho o fim da fala;

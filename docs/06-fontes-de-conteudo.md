@@ -104,7 +104,7 @@ A coluna **Nota** vai de 1 a 5 e indica o quanto a fonte é útil para o app.
 2. Filtrar pela frequência no SUBTLEX-US.
 3. Juntar o áudio do kaikki ou do Common Voice.
 
-## Escuta no iPad (bônus)
+## Escuta solta (bônus)
 
 | Podcast | Sotaque | Por quê |
 |---|---|---|
