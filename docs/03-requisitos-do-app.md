@@ -25,11 +25,13 @@ Web app na rede local, aberta pelo navegador (PC, Poco e iPad), para prática ex
 
 ### Fluxo de correção
 
-1. Se você erra, o app dá uma dica curta (ver abaixo) e mostra outras formas de dizer a mesma coisa.
+1. Se você erra, o app dá uma dica curta (ver abaixo), e só a dica.
 2. Você tenta de novo.
-3. Se errar outra vez, o app mostra a resposta certa destacada e uma regra curta.
+3. Se errar outra vez, o app mostra a resposta certa destacada, os outros bons exemplos e uma regra curta. A destacada é a primeira forma aceita; na pergunta pessoal, a resposta modelo do item.
 4. Você repete a resposta certa em voz alta, e o app pode pedir mais repetições.
 5. O erro entra na repetição espaçada.
+
+Os bons exemplos não aparecem no passo 1, para que a nova tentativa seja de lembrar, e não de ler (decisão do usuário, 2026-10-27). Você os vê depois de acertar, no passo 3 e depois de uma segunda tentativa não reconhecida.
 
 **A dica** (decisão do usuário, 2026-10-27) sai da biblioteca de regras, sem texto novo. Cada regra tem um resumo curto (`reminder`), e cada regra fixa aponta para uma regra.
 
@@ -43,7 +45,7 @@ Web app na rede local, aberta pelo navegador (PC, Poco e iPad), para prática ex
 
 O resumo é uma pista para você se corrigir, não a resposta, o que funciona melhor do que só mostrar a forma certa (Lyster & Saito 2010, em [02](02-plano-de-estudos.md#referências-principais)). Uma dica escrita por item (*since 2020… which tense?*) pode entrar depois, como campo opcional que substitui o resumo onde ele não bastar; cada uma passaria pelas etapas de qualidade.
 
-Mesmo quando você acerta, o app mostra outras boas formas de dizer a mesma coisa.
+Quando você acerta, o app mostra os outros bons exemplos, porque aprender muitas formas de dizer a mesma coisa faz parte da prática ([01](01-perfil-e-objetivos.md#filosofia-de-prática)).
 
 ### Autocorreção e lembretes breves
 
