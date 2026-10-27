@@ -10,7 +10,7 @@
 | Componentes de interface | daisyUI (sobre Tailwind) |
 | Banco | SQLite (`ecto_sqlite3`) |
 | Cache local | ETS, só quando houver necessidade |
-| Testes | Automatizados. Os que dependem de IA ficam marcados e não rodam nesta máquina (sem IA); rodam depois na máquina com IA. |
+| Testes | Automatizados. Os que dependem de IA ficam marcados e não rodam nesta máquina (sem IA); rodam no Dell, que já está pronto para IA e pode entrar no desenvolvimento (usuário, 2026-10-27). |
 | Organização do backend | Módulos com responsabilidade única. Os demais padrões de projeto ainda vamos discutir. |
 | Infra | Docker (padrão do seu perfil) |
 | Login | Nenhum: o app só roda na rede de casa |

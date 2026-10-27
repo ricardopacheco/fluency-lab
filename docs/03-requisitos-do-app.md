@@ -19,6 +19,7 @@ Web app na rede local, aberta pelo navegador (PC, Poco e iPad), para prática ex
 ## Drills
 
 - Pista visual ou sonora → você fala → o app compara com as respostas aceitas.
+- **Só fala** (decisão do usuário, 2026-10-27): falar treina falar ([02](02-plano-de-estudos.md#princípios)). Digitar existe só na transcrição falsa, para os testes e para o ambiente de desenvolvimento, e não grava estatística de estudo.
 - As frases variam por tempo verbal, pessoa, polaridade e preposição, e se ligam por conectores.
 - Proporção 80/20: 8 frases do dia a dia para 2 avançadas, com o nível dado pela lista CEFR-J.
 - O drill de pista PT → EN é a única exceção à regra de usar só inglês.
