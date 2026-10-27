@@ -117,7 +117,7 @@ A pergunta aparece sozinha, e a primeira resposta é livre. A estrutura do item 
 - **Certo por lacuna aberta também vai para a revisão** (decisão do usuário, 2026-10-25).
   - **Lacunas abertas:** profissão, tarefa, empresa e lugar aceitam texto livre, e é por elas que passam as respostas erradas: na bateria cega nova, 11 de 200 (*He's a lawyer very good*, *the datas*).
   - **O que acontece:** quando só uma delas faz a resposta casar, o app diz "certo" e a tentativa também vai para a revisão diária. Se estiver errada, vira reforço no dia seguinte.
-  - **Custo:** na bateria cega nova, isso pega as 11 erradas e manda junto 54 das 202 certas reconhecidas (`via_open_slot()` em `content/scripts/frames.py`).
+  - **Custo:** na bateria cega nova, isso pega as 11 erradas e manda junto 54 das 202 certas reconhecidas (`via_open_slot()` em `python/fluency/judge/frames.py`).
 - **Regra fixa desligada no item:** quando uma regra fixa não vale no contexto da pergunta, o item a desliga. No W01-069 (*How many years of experience do you have?*), *I have 8 years* não é erro de idade: a resposta cai em não reconhecido e o app mostra a estrutura.
 - **Na revisão diária:** se a resposta estava certa, a forma entra na lista, depois das etapas de qualidade.
 - **As listas são dados vivos:** crescem com as respostas reais. A fala livre e variada é treinada na conversa com a IA local.
@@ -139,13 +139,13 @@ Contrações são gramática e também pronúncia. Cada contração tem uma fich
 
 A tabela de contrações, as aproximações e a chave de leitura das aproximações são escritas pelo Claude, conferidas em dicionários (Cambridge, Oxford) e passam pelas etapas de qualidade antes de entrar no app.
 
-A tabela está em `content/contractions/contractions.json`, e a revisão legível fica em `content/contractions/REVIEW.md`. Ela foi escrita em 2026-10-25 e está `reviewed` desde o mesmo dia, depois de duas verificações (`content/contractions/verification-1.md` e `verification-2.md`).
+A tabela está em `data/content/contractions/contractions.json`, e a revisão legível fica em `data/content/contractions/REVIEW.md`. Ela foi escrita em 2026-10-25 e está `reviewed` desde o mesmo dia, depois de duas verificações (`data/content/contractions/verification-1.md` e `verification-2.md`).
 - **Escopo:** 70 fichas: 58 contrações gramaticais (be, have, will, would/had, negativas, modal + have, *let's*) e 12 reduções informais (*gonna*, *wanna*, *gotta*, *hafta*, *kinda*, *sorta*, *dunno*, *lemme*, *gimme*, *gotcha*, *outta*, *'cause*), com aviso de registro.
 - **Aproximação:** pela pronúncia americana. Uma forma britânica aparece só quando muda muito: *can't* "Ként" / "Kánt", o *r* final, o *t* que não vira "r".
 - **Chave de leitura:** o acento marca a sílaba forte, como no português; "â" é o /ʌ/ forte, sem nasal (*doesn't* = "Dâzant"); o "é" também representa o /æ/; o "a" sem acento é a vogal fraca; o "r" entre vogais é o "r" de "caro" (*it'll* = "Íral"); o "g" é sempre o de "gato".
 - **Leitura pelas regras do português:** a 2ª verificação mostrou que o brasileiro lê certas letras pelo português ("s" entre vogais = z, "di" = "dji", "m" final nasal). Onde isso engana, a aproximação muda (*mustn't* = "Mâssant") ou a ficha avisa (*didn't*, *I'm*, *gimme*).
 - **Áudio:** cada ficha guarda o lugar do áudio (ver "No app", abaixo). Trechos reais do material entram na Fase 2.
-- **Validação:** `content/scripts/validate_contractions.py`.
+- **Validação:** `python/fluency/content/validate_contractions.py`.
 
 **No app** (decisão do usuário, 2026-10-27):
 - **Pelo feedback:** a contração vira um link para a ficha quando aparece na resposta destacada, num bom exemplo ou na sua resposta. A ficha também abre quando dispara uma regra fixa ligada à P-CONTRACTIONS (*Yes, I'm.*). Como quase toda resposta tem uma contração, o link precisa ser discreto ([08](08-construcao-do-app.md#frontend)).
@@ -288,7 +288,7 @@ A velocidade é ajustável: 0,8× ou 1,0×.
 - Lembretes, histórico e adiamentos ficam no SQLite, para sobreviver a reinícios. ETS só como cache, se precisar.
 - Ações: feito, adiar, pular.
 
-**Até o app existir:** o arquivo `reminders/fluency-lab.ics`, gerado por `reminders/make_ics.py`, adicionado ao calendário do celular.
+**Até o app existir:** o arquivo `data/reminders/fluency-lab.ics`, gerado por `python/fluency/reminders/make_ics.py`, adicionado ao calendário do celular.
 
 ## Perguntas em inglês *(ideia do usuário, prioridade alta)*
 

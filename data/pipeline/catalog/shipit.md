@@ -1,0 +1,142 @@
+# Ship It (Changelog)
+
+Licença: CC BY-SA 4.0. Marque `[x]` no que quer baixar e rode `PYTHONPATH=python python3 -m fluency.pipeline.catalog fetch`.
+
+Total: 136 · marcados: 10 (0.7 GB) · já baixados: 10
+
+- [x] `135` 2024-12-20 · Shipped It! · 53 MB · com transcrição ✅
+- [x] `134` 2024-12-14 · AI IRL at Honeycomb · 63 MB · com transcrição ✅
+- [x] `133` 2024-12-06 · CI/CDagger · 80 MB · com transcrição ✅
+- [x] `132` 2024-11-29 · Public safety Kubernetes · 65 MB · com transcrição ✅
+- [x] `131` 2024-11-22 · Abstractions and implementations · 51 MB · com transcrição ✅
+- [x] `130` 2024-11-15 · Hosting Hachyderm · 68 MB · com transcrição ✅
+- [x] `129` 2024-11-08 · News & whitepapers · 74 MB · com transcrição ✅
+- [x] `128` 2024-11-01 · Infosec & OpenTelemetry · 66 MB · com transcrição ✅
+- [x] `127` 2024-10-25 · Your customer is Amazon.com · 73 MB · com transcrição ✅
+- [x] `126` 2024-10-18 · Kubernetes is an anti-platform · 92 MB · com transcrição ✅
+- [ ] `125` 2024-10-11 · TIME to get SERIESous about databases · 52 MB · com transcrição
+- [ ] `124` 2024-10-04 · You suck at programming · 61 MB · com transcrição
+- [ ] `123` 2024-09-27 · A learning mindset, starting with COBOL · 74 MB · com transcrição
+- [ ] `122` 2024-09-20 · Linux distros · 70 MB · com transcrição
+- [ ] `121` 2024-09-13 · Building Rawkode Academy · 68 MB · com transcrição
+- [ ] `120` 2024-09-06 · Learning & teaching networking & AI · 77 MB · com transcrição
+- [ ] `119` 2024-08-30 · The diagram IS the code · 79 MB · com transcrição
+- [ ] `118` 2024-08-23 · MySQL performance · 67 MB · com transcrição
+- [ ] `117` 2024-08-16 · Cloud-centric security logging · 62 MB · com transcrição
+- [ ] `116` 2024-08-09 · The Zookeeper of jujutsu · 64 MB · com transcrição
+- [ ] `115` 2024-08-02 · 5000 Walmart stores in 2 months · 73 MB · com transcrição
+- [ ] `114` 2024-07-27 · Deploying on a Friday · 63 MB · com transcrição
+- [ ] `113` 2024-07-19 · GitLab's infrastructure · 58 MB · com transcrição
+- [ ] `112` 2024-07-12 · Spilling the git tea · 70 MB · com transcrição
+- [ ] `111` 2024-07-06 · What happened to open source · 69 MB · com transcrição
+- [ ] `110` 2024-06-29 · The Kubernetes of Lambda · 74 MB · com transcrição
+- [ ] `109` 2024-06-21 · How to build a Nushell · 70 MB · com transcrição
+- [ ] `108` 2024-06-14 · The infrastructure behind a PaaS · 76 MB · com transcrição
+- [ ] `107` 2024-06-07 · 3D printed infrastructure · 60 MB · com transcrição
+- [ ] `106` 2024-05-31 · Is Wasm the new Java? · 63 MB · com transcrição
+- [ ] `105` 2024-05-24 · Tars all the way down · 81 MB · com transcrição
+- [ ] `104` 2024-05-18 · FROM guests SELECT Andrew · 62 MB · com transcrição
+- [ ] `103` 2024-05-10 · How WebMD ran in the year 2000 · 83 MB · com transcrição
+- [ ] `102` 2024-05-04 · Managing Meta's millions of machines · 61 MB · com transcrição
+- [ ] `101` 2024-04-27 · Let's go back to AOL chat rooms · 70 MB · com transcrição
+- [ ] `100` 2024-04-19 · Bluesky apps · 68 MB · com transcrição
+- [ ] `99` 2024-04-13 · From Kubernetes to Nix · 72 MB · com transcrição
+- [ ] `98` 2024-04-07 · Deploying projects vs products · 71 MB · com transcrição
+- [ ] `97` 2024-03-29 · SoCal Linux Expo · 32 MB · com transcrição
+- [ ] `96` 2024-03-23 · Productivity engineering at Netflix · 88 MB · com transcrição
+- [ ] `95` 2024-03-16 · Containers on a diet · 74 MB · com transcrição
+- [ ] `94` 2024-03-09 · Scoring your project’s security · 81 MB · com transcrição
+- [ ] `93` 2024-03-01 · Hybrid infrastructure load balancing · 64 MB · com transcrição
+- [ ] `92` 2024-02-23 · Shipping in SPAAAACCEEE · 66 MB · com transcrição
+- [ ] `91` 2024-02-16 · Building containers without Docker · 55 MB · com transcrição
+- [ ] `90` 2023-03-02 · Kaizen! Embracing change 🌟 · 74 MB · com transcrição
+- [ ] `89` 2023-02-16 · Rust efficiencies at AWS scale · 61 MB · com transcrição
+- [ ] `88` 2023-02-02 · Treat ideas like cattle, not pets · 67 MB · com transcrição
+- [ ] `87` 2023-01-26 · Why we switched to serverless containers · 66 MB · com transcrição
+- [ ] `86` 2023-01-20 · Human scale deployments · 52 MB · com transcrição
+- [ ] `85` 2023-01-11 · The hard parts of platform engineering · 74 MB · com transcrição
+- [ ] `84` 2023-01-05 · Bare metal meets Talos Linux (the K8s OS) · 62 MB · com transcrição
+- [ ] `83` 2022-12-15 · 🎄 Planning for failure to ship faster 🎁 · 63 MB · com transcrição
+- [ ] `82` 2022-12-08 · Red Hat's approach to SRE · 65 MB · com transcrição
+- [ ] `81` 2022-12-01 · Let's deploy straight to production! · 65 MB · com transcrição
+- [ ] `80` 2022-11-23 · Kaizen! 24 improvements & a lot more · 66 MB · com transcrição
+- [ ] `79` 2022-11-18 · Developer Experience Infrastructure (DXI) · 63 MB · com transcrição
+- [ ] `78` 2022-11-09 · The system that runs Norway's welfare payments 🇳🇴 · 60 MB · com transcrição
+- [ ] `77` 2022-11-03 · Seven shipping principles · 57 MB · com transcrição
+- [ ] `76` 2022-10-27 · Container base images with glibc & musl · 61 MB · com transcrição
+- [ ] `75` 2022-10-19 · How vex.dev runs on AWS, Fly.io & GCP · 69 MB · com transcrição
+- [ ] `74` 2022-10-12 · Vorsprung durch Technik · 70 MB · com transcrição
+- [ ] `73` 2022-10-06 · A modern bank infrastructure · 77 MB · com transcrição
+- [ ] `72` 2022-09-29 · Klustered & Rawkode Academy · 65 MB · com transcrição
+- [ ] `71` 2022-09-21 · Modern Software Engineering · 79 MB · com transcrição
+- [ ] `70` 2022-09-14 · Kaizen! Four PRs, one big feature · 65 MB · com transcrição
+- [ ] `69` 2022-09-08 · The cloud native ecosystem · 73 MB · com transcrição
+- [ ] `68` 2022-08-31 · Behind the scenes at Microsoft Azure · 70 MB · com transcrição
+- [ ] `67` 2022-08-25 · All your network are belong to eBPF · 72 MB · com transcrição
+- [ ] `66` 2022-08-18 · Do the right thing. Do what works. Be kind. · 66 MB · com transcrição
+- [ ] `65` 2022-08-10 · Two thumbs up for the Cool Wall · 78 MB · com transcrição
+- [ ] `64` 2022-08-04 · Bass: the beat drop after Concourse · 88 MB · com transcrição
+- [ ] `63` 2022-07-27 · KubeVelo 2022 · 72 MB · com transcrição
+- [ ] `62` 2022-07-20 · Operational simplicity is a gift to you · 56 MB · com transcrição
+- [ ] `61` 2022-07-13 · The ops & infra behind Transistor.fm · 67 MB · com transcrição
+- [ ] `60` 2022-07-08 · Kaizen! Post-migration cleanup · 65 MB · com transcrição
+- [ ] `59` 2022-06-29 · Postgres vs SQLite with Litestream · 71 MB · com transcrição
+- [ ] `58` 2022-06-22 · How to keep a secret · 71 MB · com transcrição
+- [ ] `57` 2022-06-17 · What do oranges & flame graphs have in common? · 63 MB · com transcrição
+- [ ] `56` 2022-06-08 · DevOps teams with shared responsibilities · 57 MB · com transcrição
+- [ ] `55` 2022-06-02 · Optimising sociotechnical systems · 100 MB · com transcrição
+- [ ] `54` 2022-05-25 · Knative, Sigstore & swag (KubeCon EU 2022) · 47 MB · com transcrição
+- [ ] `53` 2022-05-20 · Securing K8s releases (KubeCon EU 2022) · 65 MB · com transcrição
+- [ ] `52` 2022-05-11 · Priyanka's Happy Hour (KubeCon EU 2022) · 39 MB · com transcrição
+- [ ] `51` 2022-05-04 · From Kubernetes to PaaS - now what? · 57 MB · com transcrição
+- [ ] `50` 2022-04-27 · Kaizen! We are flying ✈️ · 66 MB · com transcrição
+- [ ] `49` 2022-04-20 · Improving an eCommerce fulfilment platform · 60 MB · com transcrição
+- [ ] `48` 2022-04-13 · Launching Dagger · 65 MB · com transcrição
+- [ ] `47` 2022-04-08 · The Docker Swarm story · 44 MB · com transcrição
+- [ ] `46` 2022-03-31 · A simpler alternative to cert-manager · 49 MB · com transcrição
+- [ ] `45` 2022-03-23 · Swiss Quality Assurance · 59 MB · com transcrição
+- [ ] `44` 2022-03-16 · Fundamentals · 65 MB · com transcrição
+- [ ] `43` 2022-03-09 · Rails Active Deployment · 64 MB · com transcrição
+- [ ] `42` 2022-03-05 · Kubernetes in Kubernetes · 61 MB · com transcrição
+- [ ] `41` 2022-02-23 · Continuous Delivery for Kubernetes · 64 MB · com transcrição
+- [ ] `40` 2022-02-16 · Kaizen! New beginnings · 74 MB · com transcrição
+- [ ] `39` 2022-02-11 · Haunted codebases & complex ops · 62 MB · com transcrição
+- [ ] `38` 2022-02-04 · Go for the bananas · 67 MB · com transcrição
+- [ ] `37` 2022-01-27 · Building fully declarative systems with Nix · 63 MB · com transcrição
+- [ ] `36` 2022-01-20 · Keep on-call simple · 56 MB · com transcrição
+- [ ] `35` 2022-01-14 · How I found my lost network packets · 58 MB · com transcrição
+- [ ] `34` 2022-01-05 · Where is the cloud native App Store? · 45 MB · com transcrição
+- [ ] `33` 2021-12-24 · 🎄 Merry Shipmas 🎁 · 86 MB · com transcrição
+- [ ] `32` 2021-12-17 · Crossing the platform gap · 69 MB · com transcrição
+- [ ] `31` 2021-12-08 · Is Kubernetes a platform? · 59 MB · com transcrição
+- [ ] `30` 2021-12-01 · Kaizen! Are we holding it wrong? · 78 MB · com transcrição
+- [ ] `29` 2021-11-24 · Find the infrastructure advantage · 64 MB · com transcrição
+- [ ] `28` 2021-11-17 · What does good DevOps look like? · 54 MB · com transcrição
+- [ ] `27` 2021-11-11 · OpenTelemetry in your CI/CD · 59 MB · com transcrição
+- [ ] `26` 2021-11-03 · Gerhard at KubeCon NA 2021: Part 2 · 84 MB · com transcrição
+- [ ] `25` 2021-10-27 · Gerhard at KubeCon NA 2021: Part 1 · 92 MB · com transcrição
+- [ ] `24` 2021-10-20 · Connecting your daily work to intent & vision · 59 MB · com transcrição
+- [ ] `23` 2021-10-13 · A universal deployment engine · 58 MB · com transcrição
+- [ ] `22` 2021-10-05 · It's crazy and impossible · 57 MB · com transcrição
+- [ ] `21` 2021-09-30 · Learning from incidents · 54 MB · com transcrição
+- [ ] `20` 2021-09-24 · Kaizen! Five incidents later · 58 MB · com transcrição
+- [ ] `19` 2021-09-17 · Real-world implications of shipping many times a day · 54 MB · com transcrição
+- [ ] `18` 2021-09-09 · Bare metal meets Kubernetes · 65 MB · com transcrição
+- [ ] `20210903-b5f2e5db` 2021-09-03 · Let's Ship It! · 2 MB · sem transcrição
+- [ ] `17` 2021-09-01 · Docs are not optional · 57 MB · com transcrição
+- [ ] `16` 2021-08-25 · Optimize for smoothness not speed · 57 MB · com transcrição
+- [ ] `15` 2021-08-18 · Assemble all your infrastructure · 59 MB · com transcrição
+- [ ] `14` 2021-08-12 · Cloud-native chaos engineering · 58 MB · com transcrição
+- [ ] `13` 2021-08-04 · A monorepo of serverless microservices · 58 MB · com transcrição
+- [ ] `12` 2021-07-30 · Grafana’s "Big Tent" idea · 62 MB · com transcrição
+- [ ] `11` 2021-07-22 · Honeycomb's secret to high-performing teams · 50 MB · com transcrição
+- [ ] `10` 2021-07-15 · Kaizen! The day half the internet went down · 66 MB · com transcrição
+- [ ] `9` 2021-07-10 · What is good release engineering? · 56 MB · com transcrição
+- [ ] `8` 2021-07-01 · Cloud Native fundamentals · 59 MB · com transcrição
+- [ ] `7` 2021-06-23 · Why Kubernetes? · 61 MB · com transcrição
+- [ ] `6` 2021-06-17 · Money flows rule everything · 70 MB · com transcrição
+- [ ] `5` 2021-06-09 · The foundations of Continuous Delivery · 71 MB · com transcrição
+- [ ] `4` 2021-06-02 · OODA for operational excellence · 54 MB · com transcrição
+- [ ] `3` 2021-05-28 · Elixir observability using PromEx · 47 MB · com transcrição
+- [ ] `2` 2021-05-28 · Shipping KubeCon EU 2021 · 59 MB · com transcrição
+- [ ] `1` 2021-05-28 · Introducing Ship It! · 39 MB · com transcrição

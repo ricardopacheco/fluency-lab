@@ -1,3 +1,12 @@
 __pycache__/
 *.pyc
-data/
+
+# descartável: downloads (baixados de novo pelo manifesto), logs e verificações
+tmp/*
+!tmp/.keep
+
+# dados privados: banco, gravações, áudio gerado e backups
+storage/*
+!storage/.keep
+
+.claude/settings.local.json

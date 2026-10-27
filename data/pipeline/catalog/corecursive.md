@@ -1,0 +1,123 @@
+# CoRecursive
+
+Licença: Todos os direitos reservados: uso pessoal. Marque `[x]` no que quer baixar e rode `PYTHONPATH=python python3 -m fluency.pipeline.catalog fetch`.
+
+Total: 117 · marcados: 10 (0.5 GB) · já baixados: 10
+
+- [x] `20260804-ad206815` 2026-08-04 · The Hutter Prize: Compression, prediction, and the limits of intelligence · 52 MB · com transcrição ✅
+- [x] `20260613-4d2cdb2a` 2026-06-13 · The Bitter Lesson: The history of reinforcement learning · 59 MB · com transcrição ✅
+- [x] `20260509-97d336c9` 2026-05-09 · The Pre-Training Wall and the Treadmill After It · 55 MB · com transcrição ✅
+- [x] `20260402-578d5cfc` 2026-04-02 · Story: The Aging Programmer · 61 MB · com transcrição ✅
+- [x] `20260302-cee23f5d` 2026-03-02 · From Hacker News to TikTok - How Algorithms Learned to Hook Us · 41 MB · com transcrição ✅
+- [x] `20260204-7f42e63d` 2026-02-04 · Notes: The Universal Paperclip Clicker · 17 MB · com transcrição ✅
+- [x] `20260102-db9e1927` 2026-01-02 · Story: Inside Early Google - Race Conditions, Java Pain, and the Birth of AdWords · 37 MB · com transcrição ✅
+- [x] `20251202-41db5766` 2025-12-02 · Story: The Bug He Couldn't Name - A 15-Year Fight Inside One Developer's Mind · 65 MB · com transcrição ✅
+- [x] `20251104-347ce50f` 2025-11-04 · Story: Godbolt's Rule - When Abstractions Fail · 65 MB · com transcrição ✅
+- [x] `20251002-1317e2f4` 2025-10-02 · Story: Risk Rolls Downhill - The Software Bug That Sent People to Prison · 79 MB · com transcrição ✅
+- [ ] `20250902-ac952d3e` 2025-09-02 · Quick Update · 10 MB · com transcrição
+- [ ] `20250806-1728bebb` 2025-08-06 · Coding in the Red-Queen Era · 62 MB · com transcrição
+- [ ] `20250702-beeaf8a5` 2025-07-02 · When AI Codes, What's Left for me? · 59 MB · com transcrição
+- [ ] `20250603-815b1d91` 2025-06-03 · Story: Coding Through Chaos : Addiction, Recovery and Acceptance · 70 MB · com transcrição
+- [ ] `20250502-4d18cd76` 2025-05-02 · Story: The Power of Context: Reimagining Learning · 66 MB · com transcrição
+- [ ] `20250402-4fd4e04a` 2025-04-02 · Story: briffa_sep98_e.pro - The File That Sparked a Storm · 84 MB · com transcrição
+- [ ] `20250303-5ff54284` 2025-03-03 · Story: Hatetris - Obsession, Friendship, and World Records · 71 MB · com transcrição
+- [ ] `20250203-ef37a0af` 2025-02-03 · Story: One Million Checkboxes - The Viral Game That Defied Convention · 76 MB · com transcrição
+- [ ] `20250102-d97d9f03` 2025-01-02 · Story: Leaving Stripe · 51 MB · com transcrição
+- [ ] `20241202-07ef3a5f` 2024-12-02 · Story: Inside Shopify's Layoffs · 43 MB · com transcrição
+- [ ] `20241104-abea423b` 2024-11-04 · Story: ReiserFS · 77 MB · com transcrição
+- [ ] `20241002-6993c958` 2024-10-02 · Story: From Everest to Startups: Yoshio's Journey of Resilience and Coding · 74 MB · com transcrição
+- [ ] `20240902-11098914` 2024-09-02 · Story: From Code to Capital - Tim Chen's Journey from Engineer to VC · 69 MB · com transcrição
+- [ ] `20240806-e27e3ba4` 2024-08-06 · Behind the Mic: Adam Gordon Bell on Communication with Software Misadventures Podcast · 62 MB · com transcrição
+- [ ] `20240704-4befb550` 2024-07-04 · Story: Jeffrey Snover and the Making of PowerShell · 72 MB · com transcrição
+- [ ] `20240604-b84212b5` 2024-06-04 · Story: From Burnout to Breakthrough · 77 MB · com transcrição
+- [ ] `20240503-bea7f5db` 2024-05-03 · Story: Coding Machines · 71 MB · com transcrição
+- [ ] `20240402-b70e4411` 2024-04-02 · Story: Code, Kickflips and Crunch Time - Mick West's Neversoft Journey · 83 MB · com transcrição
+- [ ] `20240304-79e3a889` 2024-03-04 · Story: Leaving LinkedIn - Choosing Engineering Excellence Over Expediency · 70 MB · com transcrição
+- [ ] `20240202-fbeccb24` 2024-02-02 · Story: Beautiful Code - Inside Greg Wilson's Vision for Software Design · 84 MB · com transcrição
+- [ ] `20240102-728c168a` 2024-01-02 · Story: Code as a Lifeline: Brain Injury Sparks Python Mastery · 65 MB · com transcrição
+- [ ] `20231204-228dc3a8` 2023-12-04 · Story: From 486 to Vue.js: Evan You's Full-Time Gamble on Open Source · 68 MB · com transcrição
+- [ ] `20231102-eda7d76d` 2023-11-02 · Story: Platform Takes The Pain · 71 MB · com transcrição
+- [ ] `20231002-75149bd7` 2023-10-02 · Story: Sloot Digital Coding System · 76 MB · com transcrição
+- [ ] `20230901-24a1d539` 2023-09-01 · Story: Configuring Identity: Adam Jacob and the Search for Self in Software · 63 MB · com transcrição
+- [ ] `20230802-fb61c9ec` 2023-08-02 · The Science of Learning to Code · 74 MB · com transcrição
+- [ ] `20230703-dac8964e` 2023-07-03 · Story: A Dark Room · 60 MB · com transcrição
+- [ ] `20230602-05f15b2c` 2023-06-02 · Story: Quitting (And Then Rejoining) Stack Overflow · 52 MB · com transcrição
+- [ ] `20230502-00d75462` 2023-05-02 · Story: From Project Management to Data Compression Innovator · 86 MB · com transcrição
+- [ ] `20230403-a35699f4` 2023-04-03 · Story: JSON vs XML · 73 MB · com transcrição
+- [ ] `20230302-c3413aa2` 2023-03-02 · Story: Sun's Mobile Blunders · 76 MB · com transcrição
+- [ ] `20230202-d3e6f63a` 2023-02-02 · Story: Shipping Graphing Calculator · 69 MB · com transcrição
+- [ ] `20230102-c2c24704` 2023-01-02 · Story: The Unfulfilled Engineer · 62 MB · com transcrição
+- [ ] `20221202-c275866c` 2022-12-02 · Story: DOOMed to Fail · 65 MB · com transcrição
+- [ ] `20221102-1dda1804` 2022-11-02 · Story: Software World Tour · 72 MB · com transcrição
+- [ ] `20221003-601ba614` 2022-10-03 · Story: Android's Unlikely Success · 88 MB · com transcrição
+- [ ] `20220902-69bc32c1` 2022-09-02 · Story: From Prison To Programming · 68 MB · com transcrição
+- [ ] `20220801-66e6ef28` 2022-08-01 · CPAN - This Day In History · 54 MB · com transcrição
+- [ ] `20220705-349a8762` 2022-07-05 · Story: The History and Mystery Of Eliza · 65 MB · com transcrição
+- [ ] `20220601-28102e91` 2022-06-01 · Chat: Why still 80 columns? · 57 MB · com transcrição
+- [ ] `20220502-3ce52e2a` 2022-05-02 · Story: LISP in Space · 56 MB · com transcrição
+- [ ] `20220401-cc233220` 2022-04-01 · Chat: April Fools' Is Cancelled · 57 MB · com transcrição
+- [ ] `20220302-b9f0271b` 2022-03-02 · Story: The Story Graph with Nadia Odunayo · 69 MB · com transcrição
+- [ ] `20220201-1ecf07b8` 2022-02-01 · Story: Serenity OS · 40 MB · com transcrição
+- [ ] `20220102-fb7a86b9` 2022-01-02 · Chat: The Internet Is Made of Duct Tape · 42 MB · com transcrição
+- [ ] `20211202-fbfb1bae` 2021-12-02 · Story: Cocoa Culture · 44 MB · com transcrição
+- [ ] `20211102-6895e00b` 2021-11-02 · Story: Leaving Debian · 40 MB · com transcrição
+- [ ] `20211004-23891369` 2021-10-04 · Story: The Original Remote Developer · 41 MB · com transcrição
+- [ ] `20210902-9122aff8` 2021-09-02 · Chat: Quines, Polygot Code, and Other Fun Computations · 60 MB · com transcrição
+- [ ] `20210802-bf073f3c` 2021-08-02 · Story: Full-Time Open Source · 44 MB · com transcrição
+- [ ] `20210702-77e28ce1` 2021-07-02 · Story: The Untold Story of SQLite · 38 MB · com transcrição
+- [ ] `20210602-1a0a7b13` 2021-06-02 · Story: From Competitive Programming to APL · 52 MB · com transcrição
+- [ ] `20210502-7674fac3` 2021-05-02 · Story: Ethereum Rescue · 35 MB · com transcrição
+- [ ] `20210403-84c1ed71` 2021-04-03 · Story: Apple 2001 · 47 MB · com transcrição
+- [ ] `20210301-7becc0b6` 2021-03-01 · Story: Video Game Programming From Scratch · 41 MB · com transcrição
+- [ ] `20210201-d60fe574` 2021-02-01 · Story: Reinforcement Learning At Facebook with Jason Gauci · 38 MB · com transcrição
+- [ ] `20210101-2ec62350` 2021-01-01 · Chat: 2020 Year End · 34 MB · com transcrição
+- [ ] `20201201-a5a480bc` 2020-12-01 · Story: Frontiers of Performance with Daniel Lemire · 46 MB · com transcrição
+- [ ] `20201101-10ad9f23` 2020-11-01 · Story: The Birth of Unix with Brian Kernighan · 51 MB · com transcrição
+- [ ] `20201001-19a649ba` 2020-10-01 · Story: To The Assembly · 41 MB · com transcrição
+- [ ] `20200901-1d2e9ab1` 2020-09-01 · Story: Memento Mori · 40 MB · com transcrição
+- [ ] `20200803-8139baeb` 2020-08-03 · Story: We are teaching Functional Programming Wrong · 46 MB · com transcrição
+- [ ] `20200701-3dc90244` 2020-07-01 · Story: Software That Doesn't Suck With Jim Blandy · 37 MB · com transcrição
+- [ ] `20200610-e3244a2f` 2020-06-10 · Story: Unproven Tech Case Study with Sean Allen · 39 MB · com transcrição
+- [ ] `20200518-550a3326` 2020-05-18 · Story: Krystal's Story · 40 MB · com transcrição
+- [ ] `20200506-913e044c` 2020-05-06 · Story: Learning a new language with Bruce Tate · 36 MB · com transcrição
+- [ ] `20200417-e5080c21` 2020-04-17 · Story: Portal Abstractions with Sam Ritchie · 35 MB · com transcrição
+- [ ] `20200403-1ca4c8aa` 2020-04-03 · Chat: Loving Legacy Code with Jonathan Boccara · 25 MB · com transcrição
+- [ ] `20200316-c3027580` 2020-03-16 · Tech Talk: The Reason For Types with Jared Forsyth on ReasonML and Javascript · 37 MB · com transcrição
+- [ ] `20200302-27590247` 2020-03-02 · Tech Talk: Karl L Hughes on Speaking and Conference Talks · 48 MB · com transcrição
+- [ ] `20200215-d804f101` 2020-02-15 · Chat: Don and Adam discuss folds · 36 MB · com transcrição
+- [ ] `20200201-481548f0` 2020-02-01 · Story: David Heinemeier Hansson, Software Contrarian · 61 MB · com transcrição
+- [ ] `20191218-8484e1b1` 2019-12-18 · Tech Talk: The Business Of Developer Tools With Lee Edwards · 33 MB · com transcrição
+- [ ] `20191202-b1427c33` 2019-12-02 · Tech Talk: Software in Context with Zach Tellman · 53 MB · com transcrição
+- [ ] `20191116-20fa563d` 2019-11-16 · Tech Talk: Beautiful and Useless Coding with Allison Parrish · 52 MB · com transcrição
+- [ ] `20191101-491e95c5` 2019-11-01 · Tech Talk: Tech Evangelism and Open source With Gabriel Gonzalez · 66 MB · com transcrição
+- [ ] `20191001-9f30882d` 2019-10-01 · Tech Talk: Structure and Interpretation of Computer Programs with Hal Abelson · 55 MB · com transcrição
+- [ ] `20190915-4349570c` 2019-09-15 · Tech Talk: Open Source Health and Diversity with Heather C Miller · 41 MB · com transcrição
+- [ ] `20190901-2dc3db32` 2019-09-01 · Tech Talk: Compiling to Bytecode with Thorsten Ball · 58 MB · com transcrição
+- [ ] `20190815-29bf6eda` 2019-08-15 · Tech Talk: Bartosz Milewski on Category Theory · 53 MB · com transcrição
+- [ ] `20190801-ea01dff3` 2019-08-01 · Tech Talk: Jimmy Koppel on Advanced Software Design · 52 MB · com transcrição
+- [ ] `20190715-cf1bd878` 2019-07-15 · Tech Talk: Typescript with Chris Krycho · 61 MB · com transcrição
+- [ ] `20190615-36bc656b` 2019-06-15 · Tech Talk: Rethinking Technological Positivism with Cory Doctorow · 60 MB · com transcrição
+- [ ] `20190531-8043421d` 2019-05-31 · Tech Talk: Crafting Interpreters With Bob Nystrom · 55 MB · com transcrição
+- [ ] `20190430-b3f428e7` 2019-04-30 · Tech Talk: Rethinking databases and Noria with Jon Gjengset · 58 MB · com transcrição
+- [ ] `20190415-29755138` 2019-04-15 · Tech Talk: Learning to Think with Andy Hunt - Pragmatic Programmers guide to being productive · 54 MB · com transcrição
+- [ ] `20190331-a5fd1bdd` 2019-03-31 · Tech Talk: Data and Scale with Pat Helland - The long view on distributed databases · 55 MB · com transcrição
+- [ ] `20190315-c88f2142` 2019-03-15 · Abstraction and Learning with Runar Bjarnason · 49 MB · com transcrição
+- [ ] `20190222-09ee5c85` 2019-02-22 · Tech Talk: Modern Systems Programming And Scala Native With Richard Whaling · 53 MB · com transcrição
+- [ ] `20190125-76175002` 2019-01-25 · Burn out and recreational coding with Jamis Buck · 50 MB · com transcrição
+- [ ] `20181218-dbe6ea12` 2018-12-18 · Tech Talk: Software as a Reflection of Values With Bryan Cantrill · 67 MB · com transcrição
+- [ ] `20181201-3ef60076` 2018-12-01 · Tech Talk: The Little Typer With Daniel Friedman and David Thrane Christiansen · 57 MB · com transcrição
+- [ ] `20181114-46d8079f` 2018-11-14 · Tech Talk: Big Ball Of Mud · 51 MB · com transcrição
+- [ ] `20181022-208f4038` 2018-10-22 · Tech Talk: God's Programming Language - Philip Wadler on Haskell · 51 MB · com transcrição
+- [ ] `20180831-6ba3bc12` 2018-08-31 · Tech Talk: Test in Production and being On-Call with Charity Majors · 40 MB · com transcrição
+- [ ] `20180817-75cd9e6c` 2018-08-17 · Tech Talk: Domain Driven Design And Microservices · 41 MB · com transcrição
+- [ ] `20180727-64656b5b` 2018-07-27 · Tech Talk: Http4s and Functional Web Development With Ross Baker · 43 MB · com transcrição
+- [ ] `20180703-608bd2a0` 2018-07-03 · Tech Talk: Moves and Borrowing In Rust With Jim Blandy · 56 MB · com transcrição
+- [ ] `20180613-747f1a77` 2018-06-13 · Tech Talk: Dependent Types in Haskell with Stephanie Weirich · 62 MB · com transcrição
+- [ ] `20180606-bc45dc66` 2018-06-06 · Tech Talk: Micro Services vs Monoliths With Jan Machacek · 56 MB · com transcrição
+- [ ] `20180516-95381c39` 2018-05-16 · Tech Talk: Rust And Bitter C++ Developers With Jim Blandy · 53 MB · com transcrição
+- [ ] `20180502-88d4d8bb` 2018-05-02 · Tech Talk: Erlang And Distributed Systems with Steven Proctor · 52 MB · com transcrição
+- [ ] `20180404-8c9ad616` 2018-04-04 · Tech Talk: Purescript And Avocados with Justin Woo · 43 MB · com transcrição
+- [ ] `20180321-8515a690` 2018-03-21 · Tech Talk: Throw Away the Irrelevant with John A De Goes · 65 MB · com transcrição
+- [ ] `20180212-4022af87` 2018-02-12 · Tech Talk: Total Swift Programming · 53 MB · com transcrição
+- [ ] `20180129-4a904f0d` 2018-01-29 · Tech Talk: Idris, Proofs and Haskell with Edwin Brady · 58 MB · com transcrição
+- [ ] `20180122-67515ca0` 2018-01-22 · Tech Talk: Domain Driven Design meets Functional Programming · 54 MB · com transcrição

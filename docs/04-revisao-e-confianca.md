@@ -125,4 +125,4 @@ A revisão roda por conversa no Claude Code, coberta pela assinatura (plano 5x).
   - Escolher o modelo local.
   - Medir o Claude também, com uma ressalva: o gabarito foi escrito pelo próprio Claude, então concordar com ele prova consistência, não verdade.
 - **Para testar a transcrição:** você grava as frases com os erros de propósito, e vemos qual modelo mantém o erro na transcrição.
-- **Status:** a v0.2 está pronta em [`golden-set/`](../golden-set/README.md), com 313 frases (143 com erro e 170 corretas). Ela foi auditada e checada contra fontes ([adjudicação](../golden-set/results/ADJUDICATION-v0.2.md)).
+- **Status:** a v0.2 está pronta em [`data/golden-set/`](../data/golden-set/README.md), com 313 frases (143 com erro e 170 corretas). Ela foi auditada e checada contra fontes ([adjudicação](../data/golden-set/results/ADJUDICATION-v0.2.md)).

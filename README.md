@@ -2,7 +2,9 @@
 
 Plano de estudos e web app local para praticar **fala em inglês** à exaustão, com correção na hora e métricas de evolução de todas as tentativas.
 
-> **Status:** Fase 0. O [conjunto de referência v0.2](golden-set/README.md), a lição 1 e as fichas de contrações estão prontos e revisados. O app ainda não tem código. O nome do projeto é provisório. O estado em detalhe fica em [10](docs/10-andamento.md).
+**Objetivo:** chegar a uma fala entre C1 e C2 na CEFR, com foco em entrevistas e conversas. O app roda na rede de casa, sem login e sem nada pago, e a voz nunca sai de lá ([01](docs/01-perfil-e-objetivos.md)).
+
+> **Status:** Fase 0. As decisões antes de construir o app estão fechadas (`v0.4.0`). O [conjunto de referência v0.2](data/golden-set/README.md), a lição 1 e as fichas de contrações estão prontos e revisados. O app ainda não tem código. O nome do projeto é provisório. O estado em detalhe fica em [10](docs/10-andamento.md).
 
 ## Regras absolutas
 
@@ -10,36 +12,85 @@ Plano de estudos e web app local para praticar **fala em inglês** à exaustão,
 2. **Nada pago.** Só software livre ou gratuito e conteúdo grátis.
 3. **Conteúdo 100% correto.** O material escrito ou selecionado pelo Claude não pode ter erro, e nada entra nos drills sem estar revisado. Só a IA local, na conversa, pode errar; para isso existem a revisão diária e a auditoria semanal.
 
+## Como o projeto está organizado
+
+```
+fluency-lab/
+├── README.md        este arquivo
+├── CLAUDE.md        acordo de trabalho com o Claude, regras e memória do projeto
+├── .claude/agents/  agentes especializados: Elixir/Erlang, Python e banco de dados
+├── docs/            documentação do projeto: decisões, requisitos, arquitetura e andamento
+├── data/            arquivos de dados, todos commitados: o material, o conjunto de referência,
+│                    os catálogos e o manifesto dos downloads, e o CMUdict
+├── python/          todo o código Python, no pacote fluency (julgamento, conteúdo,
+│                    conjunto de referência, pipeline de downloads e lembretes)
+├── storage/         dados privados, fora do git: banco, gravações, áudio gerado e backups
+└── tmp/             descartável, fora do git: downloads (baixados de novo pelo manifesto) e logs
+```
+
+- **Ainda vão nascer:** `elixir/` (o app Phoenix), `devops/` (scripts de setup, se forem precisos) e `prototyping/` (protótipos e design system, na sessão de design).
+- **Formatos dos dados:** [`data/README.md`](data/README.md). **Organização interna de `python/`:** [`python/fluency/paths.py`](python/fluency/paths.py) reúne todos os caminhos.
+- A decisão sobre a estrutura está em [08](docs/08-construcao-do-app.md#estrutura-do-repositório).
+
+## Setup: do clone até rodar
+
+### Dependências
+
+| Ferramenta | Versão | Para quê |
+|---|---|---|
+| git | recente | Clonar e versionar |
+| Python | 3.10 ou mais novo | Os scripts de dados, conteúdo e conjunto de referência. Só a biblioteca padrão: não há nada para instalar. |
+| Espaço em disco | 1,5 GB para os downloads básicos (tier 1); uns 30 GB com tudo | Os downloads, em `tmp/downloads/` |
+| Docker, Elixir e Erlang | as versões mais recentes, conferidas na criação do app | O app e os serviços, quando existirem |
+
+### Passo a passo
+
+Todos os comandos rodam da raiz do repositório.
+
+1. **Clonar** (o repositório remoto ainda não existe):
+   ```bash
+   git clone <endereço do repositório> fluency-lab
+   cd fluency-lab
+   export PYTHONPATH=python
+   ```
+2. **Conferir os dados commitados** (não precisa de download):
+   ```bash
+   python3 -B -m fluency.golden_set.validate   # conjunto de referência
+   python3 -B -m fluency.judge.frames          # testes internos dos moldes
+   python3 -B -m fluency.content.eval_frames --battery data/content/packs/week-01/frame-battery-blind-2.jsonl
+   ```
+3. **Baixar os dados básicos** (tier 1, 1,5 GB). São necessários para montar a lição e validar as fichas:
+   ```bash
+   python3 -m fluency.pipeline.fetch --tier 1
+   ```
+   Opcional: as outras tiers (`--tier 2 3 4`) e os podcasts marcados nas listas de `data/pipeline/catalog/` (`python3 -m fluency.pipeline.catalog fetch`). O detalhe está em [06](docs/06-fontes-de-conteudo.md) e no [`data/README.md`](data/README.md).
+4. **Montar e validar o material:**
+   ```bash
+   python3 -B -m fluency.content.build_week01            # monta a lição 1
+   python3 -B -m fluency.content.validate_rules          # biblioteca de regras
+   python3 -B -m fluency.content.validate_contractions   # fichas de contrações
+   python3 -B -m fluency.content.eval_linters            # regras fixas (com --scan 3000000, uns 4 min)
+   ```
+   Os arquivos gerados (`items.jsonl` e os `REVIEW.md`) devem sair idênticos aos commitados: `git status` limpo.
+5. **O app:** ainda não existe. Quando existir, este passo vai trazer o Docker, os serviços Python, o HTTPS local e a restauração do backup ([07](docs/07-pontos-em-aberto.md), item 2).
+
 ## Documentos
 
 | Doc | Conteúdo |
 |---|---|
 | [01 – Perfil e objetivos](docs/01-perfil-e-objetivos.md) | Quem, para quê, onde trava, restrições, dispositivos |
 | [02 – Plano de estudos](docs/02-plano-de-estudos.md) | Rotina diária e semanal, alvos, o que fazer antes do app, medição |
-| [03 – Requisitos do app](docs/03-requisitos-do-app.md) | Módulos, correção, ouvinte exigente, estatísticas |
+| [03 – Requisitos do app](docs/03-requisitos-do-app.md) | Módulos, correção, ouvinte exigente, estatísticas, conteúdo |
 | [04 – Revisão e confiança](docs/04-revisao-e-confianca.md) | Modelo em 4 camadas, revisão diária, auditoria semanal, o que sai da rede |
-| [05 – Arquitetura](docs/05-arquitetura.md) | Hardware, stack, latência, dados, riscos |
+| [05 – Arquitetura](docs/05-arquitetura.md) | Hardware, serviços, latência, dados e backup, riscos |
 | [06 – Fontes de conteúdo](docs/06-fontes-de-conteudo.md) | Listas, frases, áudios, licenças |
 | [07 – Pontos em aberto](docs/07-pontos-em-aberto.md) | Decisões e o que ainda falta decidir |
-| [08 – Construção do app](docs/08-construcao-do-app.md) | Phoenix + daisyUI, SQLite, testes, organização do backend |
+| [08 – Construção do app](docs/08-construcao-do-app.md) | Stack, estrutura do repositório, frontend, backend e testes |
 | [09 – Revisão crítica](docs/09-revisao-critica-2026-10-24.md) | Revisão independente das premissas (2026-10-24), guardada na íntegra |
 | [10 – Andamento](docs/10-andamento.md) | Onde paramos e o próximo passo (comece por aqui ao retomar) |
-| [Conjunto de referência](golden-set/README.md) | 313 frases com gabarito para medir corretor e transcrição |
+| [Formatos dos dados](data/README.md) | Cada arquivo de `data/`, campo por campo |
+| [Conjunto de referência](data/golden-set/README.md) | 313 frases com gabarito para medir corretor e transcrição |
 | [CLAUDE.md](CLAUDE.md) | Acordo de trabalho em par, regras absolutas e memória do projeto |
-
-## Pastas
-
-| Pasta | Conteúdo |
-|---|---|
-| `content/rules/` | Biblioteca de regras, revisadas e com fontes, e as verificações |
-| `content/linters/` | Regras fixas, sem IA, e a avaliação delas |
-| `content/frames/` | Listas fechadas dos moldes das perguntas pessoais |
-| `content/contractions/` | Fichas de contrações e as verificações |
-| `content/packs/` | Pacotes de material de prática (lições), com as verificações e as baterias de respostas |
-| `content/scripts/` | Validação, regras fixas, moldes de resposta e montagem dos pacotes |
-| `pipeline/` | Fontes de dados, download e manifesto com checksums; `catalog/` tem as listas marcáveis dos podcasts, baixados em partes |
-| `reminders/` | Lembretes provisórios (`.ics`) até o app existir |
-| `data/` | Dados baixados e, depois, as suas gravações (`data/recordings/`). Fica fora do git. O backup leva só o que é seu, para um dispositivo local ([07](docs/07-pontos-em-aberto.md), item 37). |
 
 ## Roadmap
 
