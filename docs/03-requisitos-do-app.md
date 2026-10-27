@@ -2,15 +2,15 @@
 
 ## Visão
 
-Web app na rede local, aberta pelo navegador (PC, Poco e iPad), para prática exaustiva de fala com correção na hora e estatísticas de todas as tentativas.
+Web app na rede local, aberta no Google Chrome (PC e Poco), para prática exaustiva de fala com correção na hora e estatísticas de todas as tentativas.
 
 ## Módulos
 
 | Módulo | O que faz | Correção |
 |---|---|---|
-| Drills | Transformação de frase, pergunta pessoal e pista PT → EN | Na hora, com respostas aceitas pré-validadas |
+| Drills | Pista PT → EN, transformação de frase, pergunta pessoal e frase-ponte | Na hora, com respostas aceitas e moldes pré-validados |
 | Shadowing | Protocolo de 5 passos com áudio nativo | Nota por som (o texto é conhecido) |
-| Monólogo 4/3/2 | O mesmo tema em 4, 3 e 2 min; também gravações importadas | Relatório no fim |
+| Monólogo 4/3/2 | O mesmo tema em 4, 3 e 2 min; também gravações recebidas pela pasta de entrada | Relatório no fim |
 | Conversa | Simulação de entrevista, roleplay e conversa livre | Relatório no fim, provisório até a revisão |
 | Ditado *(proposto)* | Ouvir um áudio novo e escrever | Comparação com a transcrição |
 | HVPT *(proposto)* | Identificar os sons-alvo em muitas vozes | Na hora (a resposta é conhecida) |
@@ -19,19 +19,38 @@ Web app na rede local, aberta pelo navegador (PC, Poco e iPad), para prática ex
 ## Drills
 
 - Pista visual ou sonora → você fala → o app compara com as respostas aceitas.
+- **Só fala** (decisão do usuário, 2026-10-27): falar treina falar ([02](02-plano-de-estudos.md#princípios)). Digitar existe só na transcrição falsa, para os testes e para o ambiente de desenvolvimento, e não grava estatística de estudo.
+- **Áudio modelo** (decisão do usuário, 2026-10-27): voz sintética do Kokoro, gerada na carga do pacote de conteúdo, com a voz americana por padrão e a britânica como opção. O app marca sempre que é voz sintética.
+  - **Onde toca:** na pista da transformação e na pergunta pessoal; na resposta destacada do passo 3 e na repetição em voz alta; nos bons exemplos, depois do acerto. As pistas em português (PT → EN e frase-ponte) não têm áudio.
+  - **Checagem:** cada áudio gerado é transcrito pelos dois modelos do [ouvinte exigente](#ouvinte-exigente) e comparado com o texto, e o que não bate não entra. Isso pega palavra trocada ou omitida, não tonicidade nem vogal errada. A regra 1 permitiria uma IA externa ouvir esse áudio, porque é gerado pela IA local, mas as ferramentas do Claude neste projeto não leem áudio. A conferência dos sons pelo dicionário de pronúncia vem com o serviço de fonemas, na Fase 2.
+  - **Áudio real** entra na Fase 2: o Tatoeba tem gravação com licença liberada (CC BY-NC-ND 3.0) e texto idêntico para 71 dos 446 textos da lição 1, mas sem o sotaque informado. Outras fontes de áudio real prontas ainda serão pesquisadas.
 - As frases variam por tempo verbal, pessoa, polaridade e preposição, e se ligam por conectores.
-- Proporção 80/20: 8 frases do dia a dia para 2 avançadas, com o nível dado pela lista CEFR-J.
+- Proporção 80/20: 80% no nível atual e 20% no seguinte (ver [Conteúdo](#conteúdo)).
 - O drill de pista PT → EN é a única exceção à regra de usar só inglês.
 
 ### Fluxo de correção
 
-1. Se você erra, o app dá uma dica curta (*"since 2020… which tense?"*) e mostra outras formas de dizer a mesma coisa.
+1. Se você erra, o app dá uma dica curta (ver abaixo), e só a dica.
 2. Você tenta de novo.
-3. Se errar outra vez, o app mostra a resposta certa destacada e uma regra curta.
+3. Se errar outra vez, o app mostra a resposta certa destacada, os outros bons exemplos e uma regra curta. A destacada é a primeira forma aceita; na pergunta pessoal, a resposta modelo do item.
 4. Você repete a resposta certa em voz alta, e o app pode pedir mais repetições.
 5. O erro entra na repetição espaçada.
 
-Mesmo quando você acerta, o app mostra outras boas formas de dizer a mesma coisa.
+Os bons exemplos não aparecem no passo 1, para que a nova tentativa seja de lembrar, e não de ler (decisão do usuário, 2026-10-27). Você os vê depois de acertar, no passo 3 e depois de uma segunda tentativa não reconhecida.
+
+**A dica** (decisão do usuário, 2026-10-27) sai da biblioteca de regras, sem texto novo. Cada regra tem um resumo curto (`reminder`), e cada regra fixa aponta para uma regra.
+
+| Situação | Dica |
+|---|---|
+| Errado porque uma regra fixa disparou (todos os tipos) | O resumo da regra que disparou, porque fala do erro cometido: *She work at home* → *he/she/it → verb + s* |
+| Errado sem regra fixa (só transformação) | O resumo das regras do item |
+| Não reconhecido em PT → EN | "Não reconheci essa forma" e o resumo da regra do item |
+| Não reconhecido em frase-ponte, que não tem regra | "Não reconheci essa forma" e as primeiras palavras da primeira forma aceita (*Let me…*). O número de palavras fica na configuração; o padrão é 2, por estimativa do Claude. |
+| Não reconhecido em pergunta pessoal | A estrutura do item (ver [moldes](#respostas-pessoais-moldes)) |
+
+O resumo é uma pista para você se corrigir, não a resposta, o que funciona melhor do que só mostrar a forma certa (Lyster & Saito 2010, em [02](02-plano-de-estudos.md#referências-principais)). Uma dica escrita por item (*since 2020… which tense?*) pode entrar depois, como campo opcional que substitui o resumo onde ele não bastar; cada uma passaria pelas etapas de qualidade.
+
+Quando você acerta, o app mostra os outros bons exemplos, porque aprender muitas formas de dizer a mesma coisa faz parte da prática ([01](01-perfil-e-objetivos.md#filosofia-de-prática)).
 
 ### Autocorreção e lembretes breves
 
@@ -41,8 +60,8 @@ Mesmo quando você acerta, o app mostra outras boas formas de dizer a mesma cois
 
 ### Regras: biblioteca revisada e regras fixas
 
-- **Biblioteca de regras revisada.** Cada ponto de gramática tem uma regra curta, escrita e revisada uma vez, em inglês e em português. O botão PT mostra a tradução revisada. O LLM local só traduz o que muda (falas da conversa), e essa tradução aparece marcada como provisória.
-- **Regras fixas, sem IA.** Erros clássicos são pegos por regras programadas, com precisão quase total e na hora, antes do LLM:
+- **Biblioteca de regras revisada.** Cada ponto de gramática tem uma regra curta, escrita e revisada uma vez, em inglês e em português. O botão PT mostra a tradução revisada (ver [Idioma e sotaque](#idioma-e-sotaque)).
+- **Regras fixas, sem IA.** Erros clássicos são pegos por regras programadas, com precisão quase total e na hora, antes da lista, dos moldes e, na conversa, do LLM:
   - pergunta sem auxiliar (*Where you work?*);
   - *since/for* + presente simples;
   - *have* + idade;
@@ -60,6 +79,16 @@ Um banco de frases para começar a falar e ganhar tempo, especialmente em entrev
 - **Formas que viram a mesma coisa:** *OK* = *okay*; *%* = *percent*.
 - **Contrações ambíguas** ficam como estão e cada item lista as duas formas: *'s* (is, has ou posse) e *'d* (would ou had).
 - A transcrição pode escrever números como palavra ou como dígito (*one hundred* ou *100*). Os itens listam as duas formas até a saída real da transcrição local ser medida.
+- **As regras fixas rodam antes da lista**, em todos os tipos. Se uma disparar, a resposta está errada e o feedback cita a regra.
+
+**Resposta fora da lista e sem regra fixa** (decisão do usuário, 2026-10-27):
+
+| Tipo | Resultado | Por quê |
+|---|---|---|
+| Transformação | Errado, com o fluxo de correção | A pista pede uma forma específica (22 dos 25 itens da lição 1 aceitam uma só); sair dela é errar a tarefa. |
+| PT → EN e frase-ponte | Não reconhecido, como na pergunta pessoal (ver [moldes](#respostas-pessoais-moldes)) | Os dois tipos são abertos: uma frase em português admite várias traduções certas, e uma situação, várias frases-ponte. Marcar errado ensinaria que uma forma certa é errada. |
+
+No não reconhecido vale o mesmo da pergunta pessoal: a tentativa não conta, a seguinte conta normalmente, e a não reconhecida vai para a revisão diária, onde uma forma certa entra na lista e uma errada vira reforço no dia seguinte. Só muda o que aparece entre as tentativas: na pergunta pessoal é a estrutura do item; aqui, a dica (ver [Fluxo de correção](#fluxo-de-correção)). O custo: um erro que as regras fixas não pegam (*I need sleeping*) ganha uma tentativa que não conta.
 
 ### Respostas pessoais (moldes)
 
@@ -115,8 +144,14 @@ A tabela está em `content/contractions/contractions.json`, e a revisão legíve
 - **Aproximação:** pela pronúncia americana. Uma forma britânica aparece só quando muda muito: *can't* "Ként" / "Kánt", o *r* final, o *t* que não vira "r".
 - **Chave de leitura:** o acento marca a sílaba forte, como no português; "â" é o /ʌ/ forte, sem nasal (*doesn't* = "Dâzant"); o "é" também representa o /æ/; o "a" sem acento é a vogal fraca; o "r" entre vogais é o "r" de "caro" (*it'll* = "Íral"); o "g" é sempre o de "gato".
 - **Leitura pelas regras do português:** a 2ª verificação mostrou que o brasileiro lê certas letras pelo português ("s" entre vogais = z, "di" = "dji", "m" final nasal). Onde isso engana, a aproximação muda (*mustn't* = "Mâssant") ou a ficha avisa (*didn't*, *I'm*, *gimme*).
-- **Áudio:** cada ficha guarda o lugar do áudio, que entra no app (voz local e trechos reais do material).
+- **Áudio:** cada ficha guarda o lugar do áudio (ver "No app", abaixo). Trechos reais do material entram na Fase 2.
 - **Validação:** `content/scripts/validate_contractions.py`.
+
+**No app** (decisão do usuário, 2026-10-27):
+- **Pelo feedback:** a contração vira um link para a ficha quando aparece na resposta destacada, num bom exemplo ou na sua resposta. A ficha também abre quando dispara uma regra fixa ligada à P-CONTRACTIONS (*Yes, I'm.*). Como quase toda resposta tem uma contração, o link precisa ser discreto ([08](08-construcao-do-app.md#frontend)).
+- **Numa tela de consulta** com as 70 fichas, separadas entre contrações gramaticais e reduções informais.
+- **Sem drill próprio:** quando for preciso treinar contrações, elas entram como conteúdo nos 4 tipos de drill, por exemplo uma transformação *I am tired.* + (contraction) → *I'm tired.*
+- **Áudio da ficha:** a contração sozinha e os 2 exemplos, na voz do Kokoro. Aqui o som é o próprio conteúdo, e a checagem por transcrição não pega o erro mais provável, porque depois da normalização *I'm* e *I am* são a mesma coisa. Por isso, o áudio só entra na ficha depois que você o ouve, com o IPA ao lado, e marca "ok". O "ruim" é gerado de novo com outra voz; se continuar ruim, a ficha fica sem aquele áudio. Começa pela voz americana (210 áudios); a britânica entra quando você ouvir a dela também.
 
 ## Repetição espaçada guiada pela pontuação
 
@@ -127,7 +162,7 @@ A tabela está em `content/contractions/contractions.json`, e a revisão legíve
 - Ao chegar a 100%, o espaçamento aumenta. Se a pontuação cair, o item volta a aparecer com mais frequência.
 - Os itens vencidos vêm de vários temas, então a sessão já sai intercalada.
 - Cada tema tem muitas lições, com muitas formas de dizer a mesma coisa. Assim sobram dados sobre os mesmos tópicos.
-- A fila é sempre calculada pelo app, localmente. A revisão do Claude só acrescenta itens vindos da conversa livre.
+- A fila é sempre calculada pelo app, localmente. A revisão do Claude acrescenta os erros que só ela confirma: respostas não reconhecidas ou certas só por lacuna aberta que estavam erradas e, na Fase 4, os erros da conversa.
 
 **Pontuação de cada tentativa e intervalos (decidido; todos os valores são configuráveis):**
 
@@ -139,39 +174,64 @@ A tabela está em `content/contractions/contractions.json`, e a revisão legíve
 | Errou de novo | 0 |
 | Repetição obrigatória depois de ver a resposta | Não conta (é treino) |
 
-| Média do dia (arredondada para baixo) | O item volta em |
-|---|---|
-| < 50% | 1 dia |
-| 50–79% | 2 dias |
-| 80–94% | 4 dias |
-| 95–99% | 7 dias |
-| 100% | O dobro do último intervalo: 7 → 14 → 30 → 60 dias |
+**Intervalos pelo algoritmo SM-2** (decisão do usuário, 2026-10-27; Wozniak, [SuperMemo](https://super-memory.com/english/ol/sm2.htm)). A pontuação do dia vira a qualidade *q* do SM-2, de 0 a 5:
 
-Se a pontuação cair de faixa, o item volta a usar o intervalo da nova faixa. Os números ficam numa configuração, não no código, para serem ajustados depois.
+| Média do dia (arredondada para baixo) | *q* | Sentido no SM-2 |
+|---|---|---|
+| 100% | 5 | Resposta perfeita |
+| 95–99% | 4 | Certa, depois de hesitar |
+| 80–94% | 3 | Certa, com muita dificuldade |
+| 50–79% | 2 | Errada, mas a certa parecia fácil |
+| 1–49% | 1 | Errada, mas lembrou da certa |
+| 0% | 0 | Branco |
+
+- **Fator de facilidade (EF):** cada item tem o seu, que começa em 2,5. Depois de cada dia praticado, EF' = EF + (0,1 − (5 − *q*) × (0,08 + (5 − *q*) × 0,02)), com mínimo de 1,3.
+- **Intervalos:** 1 dia, depois 6 dias, depois o intervalo anterior × EF, arredondado para cima.
+- **Abaixo de 3:** as repetições do item recomeçam (1 dia, 6 dias…), sem mudar o EF.
+- **No fim do dia:** os itens com *q* abaixo de 4 são repetidos de novo, até chegarem a 4.
+- A tabela de conversão é proposta do Claude, a partir das descrições de *q*. Ela, o EF inicial e o mínimo ficam numa configuração, não no código, para serem ajustados depois.
 
 ## Domínio em estágios
 
 | Estágio | Critério para avançar | O que é medido |
 |---|---|---|
 | 1. Acertar | ≥95% de acerto | A velocidade é registrada, mas ainda não é cobrada |
-| 2. Velocidade | Ficar dentro de um tempo-alvo sem cair abaixo de 95% e sem ser menos entendido | Tempo até começar a falar, palavras por minuto |
+| 2. Velocidade | Ganhar velocidade sem cair abaixo de 95% e sem ser menos entendido. O critério será definido com semanas de dados reais e flags revisadas, porque tempo e pausas são indícios (decisão do usuário, 2026-10-27); até lá, só o estágio 1 é critério. | Tempo até a primeira palavra, palavras por minuto e pausas |
 | 3. Pronúncia | Nota de pronúncia (vogais, *th*, entoação) sem perder acerto nem velocidade | Nota por som e prosódia |
 
 **Pronúncia:**
 - **Terminações com função gramatical (-s, -ed, contrações como *I've*) contam desde o estágio 1.** Na fala, elas são a própria gramática.
-- **O resto da pronúncia** é treinado em paralelo, no módulo de pronúncia, desde o primeiro dia. Só vira critério no estágio 3.
+- **O resto da pronúncia** é treinado em paralelo desde o primeiro dia: antes do app, com o YouGlish e o Rachel's English ([02](02-plano-de-estudos.md#antes-do-app-existir-fase-0-já-dá-para-começar)); no app, com o shadowing (Fase 2) e o HVPT (Fase 5). Só vira critério no estágio 3.
 
 ## Ouvinte exigente
 
 Os serviços online que você testou "entendiam" mesmo quando você falava errado. Aqui vale o contrário:
 
-- Se a transcrição está incerta ou as duas transcrições discordam, o app pede *"Sorry, could you say that again?"* em vez de adivinhar.
-- Cada pedido de repetição vira métrica: a **porcentagem de frases entendidas de primeira** mede o quanto você é inteligível.
+- **Duas transcrições** (decisão do usuário, 2026-10-27): dois modelos diferentes transcrevem o mesmo áudio, e cada transcrição passa pelo mesmo julgamento (regras fixas, depois lista ou moldes).
+  - Se as duas dão o mesmo resultado, ele vale. Uma divergência que não muda o resultado (*OK* ou *okay*, um *uh* a mais) é ignorada.
+  - Se dão resultados diferentes, o app não adivinha: pede *"Sorry, could you say that again?"*. Essa tentativa não conta, e a seguinte conta normalmente.
+  - Assim, só se pede repetição quando a divergência muda o resultado, sem marcar um trecho-alvo em cada item.
+  - **Limite:** se os dois modelos "corrigirem" o seu erro do mesmo jeito, ninguém percebe. Por isso o par de modelos sai do benchmark com as suas gravações, que mede o erro mantido por modelo ([07](07-pontos-em-aberto.md), item 8), e você pode contestar ([04](04-revisao-e-confianca.md#4-você-decide-no-final)).
+  - A confiança do modelo (transcrição "incerta") fica fora do MVP; volta se o benchmark mostrar que ajuda.
+  - **Se a repetição também divergir** (decisão do usuário, 2026-10-27): o app pede de novo, até 3 vezes (configurável). Se ainda divergir, a tentativa não conta, como na segunda tentativa não reconhecida: o app mostra os bons exemplos com áudio e pede uma repetição em voz alta, que é treino. O item volta no dia seguinte, fica registrado como "não entendido" e vai para a revisão diária do Claude, só com as transcrições das até 4 gravações, nunca com o áudio. O Claude tenta entender onde foi o problema e sugere soluções, inclusive ajustar ou melhorar o item, ou trocá-lo por outro semelhante; a decisão é em par.
+- **Entendidas de primeira pelos modelos** (decisão do usuário, 2026-10-27): a porcentagem de tentativas enviadas em que, já na primeira gravação, as duas transcrições deram o mesmo resultado. É um indício, como as pausas: mede o quanto os modelos entendem você, não o quanto uma pessoa entenderia.
+  - **Comparação com a voz sintética:** o áudio modelo de cada item passa pelos mesmos dois modelos e pelo mesmo julgamento. Se até ele divergir, o item fica marcado como "difícil para os modelos" e sai da conta, porque o problema não é você.
+  - Aparece nas visões por item e por semana e, mais tarde, no critério do estágio 2 do domínio.
 - Pausas, hesitações e recomeços são dados de fluência, não sujeira a descartar.
-- O app não corta você numa pausa. No início será push-to-talk. Detectar o fim da fala sozinho só com tolerância maior para pausas.
+- **Gravação** (decisão do usuário, 2026-10-27): o app não corta você numa pausa e nunca detecta sozinho o fim da fala.
+  - Um toque no botão começa a gravação, e outro toque no mesmo botão termina, como nos áudios do Instagram.
+  - Depois de terminar, você escolhe enviar ou descartar e gravar de novo (por ruído ou uma interrupção, por exemplo). Só o áudio enviado é a resposta: só ele é analisado e conta.
+  - O áudio descartado é apagado na hora, sem análise. Fica só a contagem de descartes por item, como mais um indício.
+  - Pausas e silêncios são vistos na análise do áudio enviado, para medir a fluência (ver [Estatísticas](#estatísticas-sempre-gravadas)).
 
 ## Conversa
 
+- **O LLM como pessoa** (direção do usuário, 2026-10-27): o propósito do app é praticar a conversa, então o LLM conversa naturalmente e simula uma pessoa. Confiamos nele e o calibramos aos poucos, por prompt, configuração e ferramentas; as revisões e as regras servem para evitar ou reduzir os erros.
+  - **Dois papéis:** como interlocutor, fala com você como uma pessoa falaria; como corretor, aponta os seus erros no relatório do fim. Só o papel de corretor tem as salvaguardas da [camada 2](04-revisao-e-confianca.md#2-ia-local-na-conversa-salvaguardas-nas-correções): correção provisória, regras fixas antes e revisão depois.
+  - **Regras no prompt:** o LLM recebe as regras que importam naquela conversa (as do tema, os seus erros mais frequentes e as que dispararam), e não a biblioteca inteira, porque o contexto do modelo de 4B é curto ([05](05-arquitetura.md#ia-local-com-ollama-diretrizes-a-validar)). Uma ferramenta para consultar uma regra é a outra opção, a medir.
+  - **Personas:** combinam papel (os modos abaixo), nível CEFR e sotaque (vozes US e UK). O nível segue a regra 80/20: o seu nível atual, com um pouco do próximo ([02](02-plano-de-estudos.md#a-escala-cefr-como-base)).
+  - **Calibração medida:** em cada fala do LLM, o app calcula quantas palavras estão acima do nível pedido, pelas listas CEFR-J e Octanove; o papel de corretor é medido pelo conjunto de referência ([07](07-pontos-em-aberto.md), item 20).
+  - Quando o LLM for integrado, os ajustes, a calibração e a decisão sobre ferramentas viram uma tarefa própria ([10](10-andamento.md)).
 - A IA só interrompe como uma pessoa real faria: para pedir que você repita ou para esclarecer algo.
 - No fim, um relatório. Você decide se repete ou segue para a próxima.
 - O espaço da conversa na rotina cresce à medida que os padrões básicos atingem domínio.
@@ -212,7 +272,7 @@ A velocidade é ajustável: 0,8× ou 1,0×.
 - O mesmo tema três vezes, com 4, 3 e 2 minutos.
 - Comparação entre as três versões: velocidade, pausas e erros.
 - Também processa as gravações do Poco e do gravador digital que chegam pela pasta de entrada.
-- Lembrete do monólogo (ver [Lembretes](#lembretes)).
+- O lembrete do monólogo é o da medição mensal (ver [Lembretes](#lembretes)).
 
 ## Lembretes
 
@@ -224,13 +284,13 @@ A velocidade é ajustável: 0,8× ou 1,0×.
 
 **Entrega:**
 - Dentro do app. Um agendador no servidor confere os lembretes e manda por WebSocket (LiveView/PubSub) para as abas abertas: aviso na tela e um painel com os pendentes.
-- Não é app mobile: sem push notification, certificados ou serviços externos. Se nenhuma aba estiver aberta, o lembrete espera no painel.
+- Não é app mobile: sem push notification, certificados de push ou serviços externos. Se nenhuma aba estiver aberta, o lembrete espera no painel.
 - Lembretes, histórico e adiamentos ficam no SQLite, para sobreviver a reinícios. ETS só como cache, se precisar.
 - Ações: feito, adiar, pular.
 
-**Até o app existir:** o arquivo `reminders/fluency-lab.ics`, gerado por `reminders/make_ics.py`, importado no calendário do celular.
+**Até o app existir:** o arquivo `reminders/fluency-lab.ics`, gerado por `reminders/make_ics.py`, adicionado ao calendário do celular.
 
-## Perguntas em inglês *(ideia do usuário, prioridade alta, fase a definir)*
+## Perguntas em inglês *(ideia do usuário, prioridade alta)*
 
 **Por que importa:**
 - Em português, uma pergunta muitas vezes é só entonação: "Você trabalha aqui?".
@@ -242,47 +302,67 @@ A velocidade é ajustável: 0,8× ou 1,0×.
   - preposição no fim: *Who did you talk to?*.
 - Em entrevista, você também precisa **fazer** perguntas: *Do you have any questions for us?*
 
-**Formatos propostos (a analisar):**
+**Como entra** (decisão do usuário, 2026-10-27): como conteúdo, nos 4 tipos de drill, já no MVP, sem módulo nem tipo novo. Os itens de pergunta ficam nas lições por tema, marcados pelas regras de pergunta da biblioteca, como os 9 itens de sim/não da lição 1. Quantos itens de pergunta cada lição terá se decide com o mínimo de material por tema ([07](07-pontos-em-aberto.md), item 30).
 
-| Formato | Como funciona |
-|---|---|
-| Pergunta reversa | O app dá a resposta e você cria a pergunta: *"I've lived here since 2015."* → *How long have you lived here?* |
-| Pergunta por pista | O app indica o que perguntar: *(duração, trabalho atual)* → *How long have you been working there?* |
-| Transformação | Uma afirmação vira pergunta de sim/não, pergunta com *wh-*, pergunta indireta e *tag question* |
-| Inversão de papéis | Na conversa, você entrevista a IA, incluindo a parte das perguntas para a empresa no fim da entrevista |
-| Esclarecimento | *Could you repeat that? What do you mean by…? Sorry, did you say X or Y?* |
+| Formato | Tipo de drill | Como funciona |
+|---|---|---|
+| Transformação | Transformação | Uma afirmação vira pergunta de sim/não, pergunta com *wh-*, pergunta indireta ou *tag question* |
+| Pergunta reversa | Transformação | O app dá a resposta e a palavra interrogativa, e você cria a pergunta: *"I've lived here since 2015."* + (how long) → *How long have you lived here?* Sem a palavra na pista, várias perguntas seriam certas, e a transformação marca como errado o que está fora da lista; por isso esse caso fica de fora. |
+| Pergunta por pista | PT → EN | O app diz em português o que perguntar: "Pergunte há quanto tempo ela trabalha lá." → *How long has she been working there?* |
+| Esclarecimento | Frase-ponte | *Could you repeat that? What do you mean by…? Sorry, did you say X or Y?* |
+| Inversão de papéis | Conversa (Fase 4) | Você entrevista a IA, incluindo a parte das perguntas para a empresa no fim da entrevista. Precisa do LLM, assim como a lacuna de informação e o diagnóstico por estágio propostos no [09](09-revisao-critica-2026-10-24.md). |
 
-O conjunto de referência v0.2 deve ganhar itens só de perguntas.
+O conjunto de referência v0.2 já mede o corretor em perguntas: 27 itens no tema `questions` e 60 com a etiqueta `question`.
 
 ## Idioma e sotaque
 
-- Interface só em inglês. Cada mensagem e cada explicação tem um botão **"PT"**, com tradução feita pelo LLM local. O uso desse botão vira métrica.
-- Sotaque americano por padrão e britânico quando houver: vozes Kokoro US/UK, com a pronúncia comparada ao padrão americano ou britânico.
+- Interface só em inglês. Cada mensagem e cada explicação tem um botão **"PT"**, e o uso desse botão vira métrica.
+- **De onde vem o português** (decisão do usuário, 2026-10-27):
+  - mensagens fixas da tela: traduzidas uma vez pelo Claude, com as etapas de qualidade;
+  - regras e avisos das fichas de contrações: a tradução revisada que já existe (`rule_pt`, `warnings_pt`); na dica, que só existe em inglês, o botão mostra a regra completa em português;
+  - falas da conversa (Fase 4): o LLM local traduz, marcado como provisório.
+  - As frases de estudo (pistas em inglês, respostas, bons exemplos) ficam só em inglês. Se fizer falta, a tradução de uma delas entra depois como conteúdo revisado.
+  - Assim, o MVP não usa LLM; ele entra com a conversa.
+- Sotaque americano por padrão e britânico como opção: vozes Kokoro US/UK (ver [áudio modelo](#drills)), com a pronúncia comparada ao padrão americano ou britânico.
 
 ## Estatísticas (sempre gravadas)
 
-Cada tentativa registra:
+Cada tentativa registra, desde o primeiro dia (decisão do usuário, 2026-10-27). O áudio enviado fica guardado, então tudo o que sai dele pode ser recalculado depois; o que acontece na tela não volta, e por isso é gravado desde o início.
 
-- **Contexto:** data, módulo e item.
+- **Contexto:** data, tipo de drill e item, as versões do conteúdo e do modelo de transcrição, e os limites de medida em vigor (pausa e flag). As listas crescem com as respostas aprovadas, e os limites podem mudar; a versão e os limites dizem como a tentativa foi julgada e medida.
+- **Resultado:** certo, errado ou não reconhecido; a regra fixa que disparou, que dá o tipo de erro; os pontos; quantas tentativas até acertar; a autocorreção.
+- **Apoio usado:** dica mostrada, bons exemplos vistos, ficha aberta, botão PT e pedidos de repetição. Por item, a contagem de descartes.
 - **Transcrições:** a de exibição e a de "prova".
-- **Resultado:**
-  - acerto ou erro, por tipo;
-  - quantas tentativas até acertar;
-  - **tempo até começar a falar**, que mede a automatização: quanto menos você traduz de cabeça, menor ele fica.
-- **Fluência e pronúncia:** palavras por minuto, pausas e nota de pronúncia por som.
-- **Apoio usado:** pedidos de repetição e uso da tradução.
-- **Áudio:** fica guardado só no servidor local.
+- **Fluência:** tempo até a primeira palavra, pausas, palavras por minuto e trechos sem pausa, como indícios e não como verdade (decisão do usuário, 2026-10-27):
+  - são medidos na análise do áudio enviado, nunca pelo toque no botão;
+  - o tempo antes de começar a gravar não é medido, porque pensar antes de responder é natural;
+  - dentro da resposta também se pode pensar um pouco. Uma pausa que pode ser falta de habilidade no inglês, ou só você pensando com calma, vira uma flag para você revisar;
+  - **pausa** é um silêncio de 250 ms ou mais entre duas palavras. É o limite em que a contagem de pausas mais se relaciona com a proficiência; acima de 300 ms, a relação cai ([De Jong & Bosker 2013](https://www.mpi.nl/publications/item1900232/choosing-threshold-silent-pauses-measure-second-language-fluency), com falantes de holandês como L2). Hesitações (*uh*, *um*) são contadas à parte;
+  - **duas medidas de pausa:** pausas por minuto e duração média. No mesmo estudo, a contagem acompanha a proficiência, e a duração acompanha a fluência percebida por ouvintes;
+  - só contam as pausas entre a primeira e a última palavra, como no estudo, que usou só as pausas dentro de cada enunciado. O que mais distingue o aprendiz do nativo é parar no meio da oração, e não entre orações ([Tavakoli 2011](https://centaur.reading.ac.uk/31323)). O silêncio entre o toque e a primeira palavra é outra medida: o tempo até a primeira palavra;
+  - **flag:** uma pausa de 1 s ou mais entre a primeira e a última palavra, ou do toque até a primeira palavra. O 1 s é estimativa do Claude, a ajustar com as primeiras semanas;
+  - **revisão da flag:** opcional, na tela "Hoje". Você ouve o trecho em volta da pausa e marca "pensando com calma", "dificuldade com o inglês" ou "outro" (ruído, interrupção). A flag não revisada continua como indício;
+  - **efeito:** só indício. A flag não muda a pontuação nem a repetição espaçada, e aparece nas visões por item e por semana;
+  - **limites configuráveis:** os 250 ms e o 1 s ficam na configuração do app e podem mudar com o tempo. Cada medida guarda os limites com que foi feita, para que o histórico mostre com quais valores cada período foi medido.
+- **Pronúncia:** nota por som, na Fase 2, com o serviço de fonemas.
+- **Áudio enviado:** fica guardado só no servidor local.
 
-Visões:
+**Por dia:** o tempo praticado, somando todas as entradas no app, comparado com a meta de até 3h. É uma métrica fundamental (decisão do usuário, 2026-10-27; [07](07-pontos-em-aberto.md), item 3). O tempo conta por atividade nas telas de prática, e não pelo app aberto; a forma exata de medir na interface será discutida na implementação.
 
-- **Por item:** a mesma conversa feita 20 vezes vira uma curva de evolução, com os pontos que não melhoram em destaque.
-- **Por semana:** erros recorrentes, tipos de erro e progresso nos alvos da semana.
-- **Prioridades:** o que mais se repete e o que estagnou.
+Visões (decisão do usuário, 2026-10-27):
+
+| Visão | O que mostra | Quando |
+|---|---|---|
+| Hoje | O tempo praticado hoje e a meta, itens que vencem e já feitos, a média do dia, o que volta amanhã e as flags a revisar. É a tela de entrada do estudo. | MVP |
+| Por item | A mesma conversa feita 20 vezes vira uma curva de evolução: a pontuação do dia ao longo das datas, o intervalo atual e os indícios (tempo até a primeira palavra, pausas, descartes), com os pontos que não melhoram em destaque | MVP |
+| Semana | A régua de evolução: tempo praticado por dia, média da semana, itens praticados, regras que mais dispararam (os tipos de erro), itens que mais voltaram (o difícil) e itens que se afastaram rápido (o aprendido rápido) | MVP |
+| Alvos da semana | O progresso nos alvos escolhidos na auditoria semanal | Quando a auditoria semanal entrar |
+| Prioridades | O que mais se repete e o que estagnou | Quando houver semanas de dados |
 
 ## Conteúdo
 
 - Fontes reais primeiro. Uma frase gerada por IA leva a marca `ai_generated` e só é usada quando não houver frase real.
-- **Todo item tem um nível CEFR** (A1–C2), definido pelo vocabulário e pela estrutura gramatical. O app escolhe o conteúdo pelo nível atual (80%) e pelo seguinte (20%). O nível atual é o nível de fala medido pelo app e começa em A1–A2 ([07](07-pontos-em-aberto.md), item 38).
+- **Todo item tem um nível CEFR** (A1–C2). Hoje ele é estimado pela palavra mais difícil, pelas listas por nível; a gramática ainda não entra na conta. O app escolhe o conteúdo pelo nível atual (80%) e pelo seguinte (20%). O nível atual é o nível de fala medido pelo app e começa em A1–A2 ([07](07-pontos-em-aberto.md), item 38).
 - **O material é organizado por situações e temas do dia a dia**, não por ponto de gramática. Cada item é marcado, por baixo, com as regras que exercita (`rule_ids`). Essa marcação serve para o diagnóstico ("muitos erros de conjugação") e para escolher o reforço: mais material do dia a dia que exercita o ponto fraco.
 - **O volume cresce pela necessidade.**
   1. Começa com uma amostra pequena, para validar o formato.
@@ -291,19 +371,38 @@ Visões:
 - **Padrão de qualidade:** o material escrito ou selecionado pelo Claude precisa estar 100% correto ([CLAUDE.md](../CLAUDE.md)).
 - **Formatura:** quando a conversa com a IA atingir o nível excelente (meta C1–C2), o app sugere passar a conversar com nativos, fora do projeto.
 - Nada entra nos drills sem o status "revisado".
-- Importar novos dados precisa ser fácil. O formato está em [07](07-pontos-em-aberto.md).
+- **O repositório é a fonte da verdade do material** (decisão do usuário, 2026-10-27): itens, regras, fichas de contrações e listas. Eles são criados e alterados no repositório, em par, com as etapas de qualidade e um commit. Um comando gera o **pacote de conteúdo** (os arquivos que o app e o `Judge` usam, com um manifesto de versão e checksums); o app o carrega no SQLite, e o `Judge` lê o mesmo pacote. O app não edita material.
+- **O histórico de aprendizagem fica no banco do app:** tentativas, pontos, repetição espaçada, flags, estatísticas e descartes. O backup guarda o banco, as gravações e os dados processados ([07](07-pontos-em-aberto.md), item 37).
+
+**Regras da carga do pacote** (decisão do usuário, 2026-10-27):
+
+| # | Regra | Por quê |
+|---|---|---|
+| 1 | O pacote só leva material `reviewed`. Com qualquer item em `draft`, a carga recusa o pacote inteiro e diz qual é o item. | Falhar alto é mais seguro do que pular em silêncio |
+| 2 | Carregar o mesmo pacote duas vezes não muda nada | Dá para carregar de novo sem medo |
+| 3 | Um ID nunca é reaproveitado | O histórico de um ID sempre fala do mesmo exercício |
+| 4 | Nenhum item é apagado. O item que sai do pacote fica aposentado: some dos drills, mas as tentativas antigas continuam apontando para ele. | O histórico não perde nada |
+| 5 | Mudança de forma (formas aceitas, moldes, listas, exemplos, pontuação da pista): mesmo ID, versão nova, e o histórico e a repetição espaçada continuam. Mudança no sentido da pista ou no tipo: ID novo, e o antigo é aposentado. Quem decide se é forma ou sentido é o par, ao alterar o material. | O histórico antigo não descreve um exercício diferente |
+| 6 | O manifesto traz a versão do conteúdo, com data e sequência (`2026.10.27-1`), e o commit do git. Cada carga registra a versão. | É a versão que cada tentativa grava |
+| 7 | O app confere os checksums do manifesto antes de carregar | Pacote corrompido ou editado à mão é recusado |
+| 8 | O `Judge` informa em cada resposta a versão que carregou. Se ela for diferente da do app, o app não julga e avisa. | Nunca se julga com as listas de outra versão |
+| 9 | O áudio modelo só é gerado para texto novo ou alterado, pela combinação de texto e voz | Não refaz todo o áudio a cada carga |
+- Os formatos dos arquivos do material ficam no `data/README.md`, escrito na reorganização das pastas ([08](08-construcao-do-app.md#estrutura-do-repositório)).
 - Cada item guarda sua fonte e sua licença.
 
 ## Dados
 
-- Backup automático, tudo numa pasta só, fácil de levar para outra máquina e com exportação em formato aberto.
-- O áudio fica só no servidor local, com retenção configurável. O padrão é guardar tudo.
+- Backup e restauração: fáceis, já no MVP, num dispositivo local e nunca na nuvem ([05](05-arquitetura.md#dados-e-backup); [07](07-pontos-em-aberto.md), itens 2 e 37).
+- O áudio fica só no servidor local, com retenção configurável. O padrão é guardar tudo, menos a gravação descartada antes do envio, que é apagada na hora.
 
 ## Dispositivos
 
-| Dispositivo | Papel |
-|---|---|
-| PC | Principal |
-| Poco | Prática fragmentada e gravador |
-| iPad | Escuta. A gravação no Safari 15 é limitada. |
-| Gravador digital | Gravações importadas depois |
+O navegador é o Google Chrome atual, no PC e no celular (decisão do usuário, 2026-10-27). O MVP roda no PC e no Poco ([01](01-perfil-e-objetivos.md#dispositivos)).
+
+| Dispositivo | Papel | Quando |
+|---|---|---|
+| PC (Morefine S500+, com headset) | Prática principal | MVP |
+| Poco X7 Pro | Prática fragmentada e gravador | MVP |
+| Gravador digital | Gravações recebidas depois, pela pasta de entrada | Fase 3 |
+
+O microfone só funciona em página com HTTPS, então o PC e o Poco precisam da CA do HTTPS local instalada ([05](05-arquitetura.md#componentes)).

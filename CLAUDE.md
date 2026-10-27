@@ -11,6 +11,14 @@ Instruções para o Claude neste projeto. A fonte da verdade das decisões é `d
 - Escolher, gerar ou mudar conteúdo de aprendizado, critérios, volumes ou organização: sempre consultar antes.
 - Ao propor números (quantidades, limites, porcentagens), dizer de onde vêm: pedido do usuário, pesquisa ou estimativa própria.
 - Sugerir nome de branch e mensagens de commit. Commits só neste repositório.
+- **Branches e versões:** a `main` é a principal e conta como "em produção". O trabalho é sempre numa branch, que só entra na `main` depois de aprovada, por `merge --no-ff` e com uma tag anotada.
+  - As tags seguem `vX.Y.Z`: `0.x` enquanto não houver app em uso; cada branch que entra sobe o Y; uma correção sobe o Z; a `1.0.0` sai quando o MVP estiver em uso.
+  - A branch já incorporada é apagada (`git branch -d`).
+  - As versões do conteúdo (conjunto de referência, regras) são outras e seguem separadas.
+- **Ao codar, chamar agentes especializados** em Elixir/Erlang, Python e banco de dados, para ajudar a organizar o código e o fluxo da aplicação (pedido do usuário, 2026-10-27).
+- **A cada decisão confirmada, atualizar a documentação:** registrar a decisão, procurar inconsistências e duplicidades em todos os docs, no README e neste arquivo, e remover o que ficou desnecessário.
+  - Duplicidade e texto desatualizado saem direto, listados no resumo. Tirar uma decisão, uma justificativa ou uma referência pede consulta.
+  - Os registros históricos não são editados: o doc 09, os `verification-*.md`, os `ADJUDICATION-*.md` e os `changes-*.json`.
 
 ## Acesso e memória
 
@@ -19,7 +27,7 @@ Instruções para o Claude neste projeto. A fonte da verdade das decisões é `d
 
 ## Regras absolutas
 
-1. **Voz só local, por privacidade total.** Nenhum app, IA ou teste deste projeto processa a voz fora da rede de casa.
+1. **Voz só local, por privacidade total.** Nenhum app, IA ou teste deste projeto processa a voz do usuário fora da rede de casa. Nenhuma IA externa (o Claude, os agentes dele ou qualquer outro serviço) ouve os áudios do usuário, sob hipótese nenhuma. Uma IA externa pode ler as transcrições e ouvir o áudio gerado pela IA local e o áudio do conteúdo (2026-10-27).
 2. **Nada pago.**
 3. **Conteúdo 100% correto.** O que o Claude escreve ou seleciona não pode ter erro. Só a IA local, na conversa, pode errar; para isso existem a revisão diária e a auditoria semanal.
 
@@ -28,7 +36,7 @@ Instruções para o Claude neste projeto. A fonte da verdade das decisões é `d
 - **A essência é didática.** O app ensina e guia; as métricas só orientam o processo. No feedback, o app mostra bons exemplos de resposta, como modelo, e não "respostas aceitas".
 - **Estudo contínuo, sem prazo.** As semanas servem só como régua de evolução (o que foi aprendido rápido, o que está difícil).
 - **Material do dia a dia.** Os pontos fracos (gramática, conjugação, pronúncia, demora para responder) aparecem no feedback e viram reforço, por repetição correta e com orientação linguística e de pronúncia, como num aprendizado humano natural.
-- **Meta:** fala entre C1 e C2 na CEFR. Repetição espaçada guiada pela pontuação (ver `docs/03`).
+- **Meta:** fala entre C1 e C2 na CEFR. Repetição espaçada guiada pela pontuação, pelo algoritmo SM-2 (ver `docs/03`).
 - **Material:**
   - Inglês moderno. A qualidade para aprender vem antes do tema; material que não serve é descartado, sem forçar o tema.
   - Leitura é opcional; o foco é conversação.
@@ -46,4 +54,4 @@ O conjunto de referência (`golden-set/`) mede os corretores.
 
 ## Stack (quando construir o app)
 
-Phoenix LiveView com daisyUI, SQLite, ETS só se precisar, testes com a tag `:requires_ai`, Docker e sem login. Ver `docs/08`.
+Phoenix LiveView com daisyUI, SQLite, ETS só se precisar, serviços Python para a IA e o julgamento, testes com as tags `:integration` e `:requires_ai`, Docker e sem login. Ver `docs/08`.

@@ -4,7 +4,7 @@
 
 O que a pesquisa sustenta:
 
-- **As quatro vertentes de Paul Nation:** um curso equilibrado divide o tempo entre ouvir e ler com foco no sentido, falar e escrever com foco no sentido, estudar a língua e treinar fluência. O Mairo já cobre boa parte da entrada (input) e do estudo da língua. O plano novo foca em **produção e fluência**.
+- **As quatro vertentes de Paul Nation:** um curso equilibrado divide o tempo entre ouvir e ler com foco no sentido, falar e escrever com foco no sentido, estudar a língua e treinar fluência. O plano foca em **produção e fluência**; a entrada vem da escuta (shadowing, ditado e escuta solta).
 - **Automatização (DeKeyser):** a habilidade é específica, ou seja, falar treina falar. Os drills precisam ser falados, em tempo real, e a pista deve **obrigar a escolher a forma**: *yesterday* pede um tempo verbal, *since 2020* pede outro.
 - **Correção:** nos drills, na hora (dica → nova tentativa → resposta com regra curta → repetir). Na conversa, relatório no fim.
 - **Repetição espaçada guiada pela pontuação (modelo do usuário):**
@@ -25,7 +25,7 @@ O que a pesquisa sustenta:
 - **Conteúdo marcado por nível.** O vocabulário segue CEFR-J (A1–B2) e Octanove (C1–C2); a gramática segue o English Grammar Profile e o CEFR-J Grammar Profile ([06](06-fontes-de-conteudo.md)).
 - **80/20 por nível:** 80% do conteúdo no nível atual e 20% no nível seguinte. O nível sobe quando os padrões do nível atual atingem domínio.
   - **Nível atual** é o nível de **fala** medido pelo app; não contam testes antigos nem o vocabulário que você entende. Começa no básico: 80% A1–A2 e 20% B1.
-  - Vocabulário e escuta bons fazem o básico andar rápido: com 100% de acerto o intervalo dobra, e o que já está automático sai da frente em poucos dias.
+  - Vocabulário e escuta bons fazem o básico andar rápido: com 100% de acerto o intervalo cresce pelo fator do SM-2 (2,5 no começo), e o que já está automático sai da frente em poucos dias.
 - **Dois níveis de domínio:**
   - **Por padrão:** primeiro acertar (≥95%), depois ganhar velocidade, depois a pronúncia ([03](03-requisitos-do-app.md#domínio-em-estágios)).
   - **Por nível CEFR:** a maior parte dos padrões do nível dominada, mais a avaliação mensal compatível com os descritores do nível.
@@ -35,19 +35,22 @@ O que a pesquisa sustenta:
 
   O Claude só lê texto. Por isso a nota dele vem junto com as métricas locais de velocidade, pausas e pronúncia, nunca sozinha.
 
-## Orçamento diário (3h)
+## Orçamento diário (até 3h)
+
+A meta e a regra do tempo diário estão no [01](01-perfil-e-objetivos.md#restrições).
 
 | Bloco | Tempo | O quê |
 |---|---|---|
-| Mairo Vergara | ~1h30 | Aula, Anki e playlist, como hoje |
-| Plano novo | ~1h30 | Os blocos de 15 min abaixo, em ordem de prioridade |
-| Bônus (fora das 3h) | livre | iPad durante as tarefas de casa |
+| Prática | até 3h | Os blocos abaixo, em ordem de prioridade |
+| Bônus (fora das 3h) | livre | Escuta durante as tarefas de casa |
 
-### Blocos do plano novo (~90 min, podem ser fragmentados)
+### Blocos (~90 min, podem ser fragmentados)
+
+Os blocos somam uns 90 min e servem de referência. A distribuição das até 3h entre eles será decidida com os dados de uso (decisão do usuário, 2026-10-27).
 
 | Prioridade | Bloco | Min | Detalhe |
 |---|---|---|---|
-| 1 | Erros de ontem | 10 | Saem da revisão diária. Você diz a frase a partir da pista **antes** de ouvir o modelo. |
+| 1 | Erros de ontem | 10 | Saem da fila do app, com os erros confirmados na revisão diária. Você diz a frase a partir da pista **antes** de ouvir o modelo. |
 | 1 | Drills de fala | 30 | Transformação, pergunta pessoal, pista PT → EN e frases-ponte. Itens vencidos na repetição espaçada mais o alvo novo da semana. |
 | 2 | Pronúncia | 20 | 10 min de HVPT ou pares mínimos do som da semana, mais 10 min de shadowing |
 | 2 | Fluência | 20 | Monólogo 4/3/2 (com 1 min de planejamento) ou conversa, roleplay ou entrevista. **O tempo de conversa cresce à medida que os padrões básicos atingem domínio.** |
@@ -55,9 +58,9 @@ O que a pesquisa sustenta:
 
 Se o dia apertar, faça só a prioridade 1 (40 min). Pular um dia não quebra nada.
 
-### Bônus no iPad (fora das 3h)
+### Bônus (fora das 3h)
 
-- **Escuta solta:** os podcasts listados em [06](06-fontes-de-conteudo.md#escuta-no-ipad-bônus).
+- **Escuta solta**, durante as tarefas de casa: os podcasts listados em [06](06-fontes-de-conteudo.md#escuta-solta-bônus).
 - **Playlist de drill sem as mãos**, quando o app existir: pista → pausa → resposta modelo, com os alvos da semana e vozes US e UK. Você responde em voz alta enquanto faz outra coisa.
 
 ## Ciclo semanal
@@ -90,7 +93,6 @@ Se o dia apertar, faça só a prioridade 1 (40 min). Pular um dia não quebra na
 
 | Bloco | Como fazer sem o app |
 |---|---|
-| Drills | Pegar 10 frases do dia no Mairo e variar em voz alta: pessoa, tempo verbal, negativa e pergunta. Gravar no Poco. |
 | Pronúncia | YouGlish (a mesma palavra em dezenas de vozes) e Rachel's English para o som da semana |
 | Shadowing | VOA Learning English ou 6 Minute English, com a transcrição |
 | Fluência | 4/3/2 com o timer do celular, gravando. Depois ouvir as três versões. |
@@ -103,8 +105,8 @@ Tudo isso é gravado e ouvido no próprio celular. Nada sai da rede.
 **A cada tentativa (automático):** as métricas descritas em [03](03-requisitos-do-app.md#estatísticas-sempre-gravadas).
 
 **Mês 0 (linha de base, antes do app):** a primeira rodada da medição mensal, mais o EF SET. Serve só de referência para a régua de evolução; o ponto de partida da fala continua A1–A2.
-- Gravar os 3 temas fixos (abaixo) no Poco ou no gravador. O áudio fica em casa; depois vai para `data/recordings/`, que entra no backup.
-- Quando a transcrição local estiver pronta, transcrever no Dell e medir velocidade e pausas localmente. O Claude avalia só o texto, com os dados pessoais trocados, pelos descritores de fala do *CEFR Companion Volume* (repertório, correção, coerência). A pronúncia fica com o wav2vec2 local.
+- Gravar os 3 temas fixos (abaixo) no Poco ou no gravador. O áudio fica em casa; depois vai para `storage/`, que entra no backup ([05](05-arquitetura.md#dados-e-backup)).
+- Quando a transcrição local estiver pronta, transcrever no Dell e medir velocidade e pausas localmente. O Claude avalia só o texto (as transcrições, nunca o áudio) pelos descritores de fala do *CEFR Companion Volume* (repertório, correção, coerência). A pronúncia fica com o wav2vec2 local.
 
 **Temas fixos dos monólogos** (os mesmos todo mês, para comparar):
 1. *Tell me about yourself and your work.*

@@ -32,7 +32,7 @@ EVENTS = [
                     "Se o último teste foi em outra data, mova a série para 90 dias depois dele."},
     {"key": "pratica", "summary": "Fluency Lab: prática do dia",
      "start": "20261026T190000", "minutes": 30, "rrule": "FREQ=DAILY",
-     "description": "Fase 0 (docs/02): drills com 10 frases do Mairo, shadowing com transcrição, 4/3/2 gravando, ditado de 1 min."},
+     "description": "Fase 0 (docs/02): shadowing com transcrição, 4/3/2 gravando, ditado de 1 min."},
     {"key": "gravador", "summary": "Fluency Lab: gravador",
      "start": "20261101T200000", "minutes": 10, "rrule": "FREQ=WEEKLY;BYDAY=SU",
      "description": "Copiar as gravações da semana e carregar a bateria do gravador."},

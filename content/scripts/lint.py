@@ -3,7 +3,7 @@
 Uso como biblioteca: Linter().check("He work from home.")
 Uso na linha de comando: python3 content/scripts/lint.py "He work from home."
 
-Os dados ficam em content/linters/; o app em Elixir vai ler os mesmos arquivos.
+Os dados ficam em content/linters/; o serviço de julgamento do app usa este mesmo código.
 """
 
 import json

@@ -24,20 +24,26 @@ Por isso a confiança vem do desenho e da medição, não de acreditar em uma IA
 
 Inclui as **regras fixas, sem IA**, que pegam erros clássicos antes do LLM, e a **biblioteca de regras revisada**. As explicações nunca são geradas ao vivo. Detalhes em [03](03-requisitos-do-app.md#regras-biblioteca-revisada-e-regras-fixas).
 
-Nos drills, as respostas aceitas são preparadas e validadas **antes**. A correção na hora vira uma comparação entre o que você disse e a lista de respostas aceitas, sem nenhuma IA julgando naquele momento.
+Nos drills, as respostas aceitas são preparadas e validadas **antes**. A correção na hora vira uma comparação entre o que você disse e a lista de respostas aceitas (ou os moldes, na pergunta pessoal), sem nenhuma IA julgando naquele momento.
 
 ```
 Pista:    She / work here / since 2020
 Aceitas:  She has worked here since 2020. | She's worked here since 2020.
           She has been working here since 2020. | She's been working here since 2020.
-Erro previsto: "She works here since 2020"
-  → dica:  "since 2020… which tense?"
-  → regra: Present perfect: started in the past, still true now.
+Resposta: "She works here since 2020"
+  → regra fixa: R-PP-SINCE-FOR
+  → dica:  since/for + still true → have + past participle
+  → regra: Use the present perfect (have/has + past participle) for a situation that started
+           in the past and is still true now, often with since or for: I've worked here since 2020.
 ```
 
-As explicações de regra são escritas uma vez para cada ponto de gramática e revisadas.
+As explicações de regra são escritas uma vez para cada ponto de gramática e revisadas. A dica é o resumo da regra ([03](03-requisitos-do-app.md#fluxo-de-correção)).
 
-### 2. IA local só onde não tem jeito (conversa livre)
+Contra o erro no ouvido, dois modelos transcrevem o mesmo áudio e as duas transcrições são julgadas. Se os resultados divergem, o app pede para repetir em vez de adivinhar ([03](03-requisitos-do-app.md#ouvinte-exigente)).
+
+### 2. IA local na conversa: salvaguardas nas correções
+
+O LLM conversa naturalmente, como uma pessoa, e é calibrado aos poucos ([03](03-requisitos-do-app.md#conversa)). As salvaguardas valem para quando ele corrige você:
 
 - Cada correção é marcada como **provisória**.
 - A correção precisa citar as palavras exatas que você disse, e o app confere se elas estão mesmo na transcrição.
@@ -54,7 +60,7 @@ As explicações de regra são escritas uma vez para cada ponto de gramática e 
 
 - Cada correção tem dois botões:
   - **"Ouvir minha gravação":** o áudio é local, e só você consegue conferir de ouvido.
-  - **"Contestar":** o item vai com prioridade para a próxima auditoria.
+  - **"Contestar":** o item vai com prioridade para a próxima revisão diária; só passa para a auditoria semanal se estourar o teto do pacote (decisão do usuário, 2026-10-27).
 - Correções contestadas não entram nas métricas até serem resolvidas.
 
 ## Revisão diária e auditoria semanal
@@ -65,12 +71,13 @@ As explicações de regra são escritas uma vez para cada ponto de gramática e 
 | Seu tempo | ~5 min (um comando) | ~20 a 30 min |
 | Entrada | Sessões do dia, em texto | A semana inteira e as métricas |
 | O que o Claude faz | Ver lista abaixo | Ver lista abaixo |
-| Saída | `revisao-AAAA-MM-DD.json`, importado pelo app | Relatório da semana, alvos e conteúdo da semana |
+| Saída | `revisao-AAAA-MM-DD.json` com os resultados das tentativas, aplicado pelo app; e as mudanças de conteúdo (formas novas, ajuste ou troca de item), feitas no repositório em par, que entram no próximo pacote de conteúdo ([03](03-requisitos-do-app.md#conteúdo)) | Relatório da semana, alvos e conteúdo da semana |
 
 O que o Claude faz na **revisão diária**:
 - Confirma ou rejeita as correções provisórias.
-- Valida as frases novas do dia.
-- Gera os "erros de ontem" para a repetição espaçada.
+- Confirma os erros que só a revisão vê (respostas não reconhecidas ou certas só por lacuna aberta que estavam erradas e, na Fase 4, os erros da conversa). Eles entram nos "erros de ontem", que o app calcula.
+- Na conversa (Fase 4): valida as frases e as dicas novas que a IA local escreveu.
+- Nos itens não entendidos depois dos pedidos de repetição, tenta achar onde foi o problema pelas transcrições e sugere soluções: ajustar ou melhorar o item, ou trocá-lo por outro semelhante. A decisão é em par.
 
 O que o Claude faz na **auditoria semanal**:
 - Aponta tendências e erros recorrentes.
@@ -92,10 +99,11 @@ A revisão roda por conversa no Claude Code, coberta pela assinatura (plano 5x).
 
 | Entra no pacote | Não entra |
 |---|---|
-| Correções provisórias da conversa livre | Drills com gabarito: já são determinísticos |
+| Correções provisórias da conversa livre | Os demais drills: o resultado já é determinístico |
+| Drills: respostas não reconhecidas, respostas certas só por lacuna aberta, conflitos entre regra fixa e molde ([03](03-requisitos-do-app.md#comparação-das-respostas)) e itens não entendidos depois dos pedidos de repetição, com as transcrições ([03](03-requisitos-do-app.md#ouvinte-exigente)) | |
 | Divergências entre as regras fixas, o LLM e as duas transcrições | Tentativas repetidas iguais: viram uma entrada só |
 | Itens que você contestou | Áudio, nunca |
-| Conteúdo novo gerado por IA | |
+| Na conversa (Fase 4): frases e dicas novas escritas pela IA local | |
 | Uma amostra pequena (~5%) das correções "confiantes", para medir a IA local | |
 
 - **Erros repetidos são agrupados.** O mesmo padrão vira uma entrada com contagem e até 3 exemplos.
@@ -103,22 +111,14 @@ A revisão roda por conversa no Claude Code, coberta pela assinatura (plano 5x).
 
 ## O que sai da rede
 
-- Só texto, e só quando você roda o comando.
+- Do que é seu, só sai texto (as transcrições), e só quando você roda o comando.
+- Os seus áudios nunca saem: nenhuma IA externa os ouve, nem o Claude nem os agentes dele. O áudio gerado pela IA local e o áudio do conteúdo podem ser ouvidos por uma IA externa.
+- **Sem pseudonimização** (decisão do usuário, 2026-10-27): as transcrições saem como você falou, sem troca de dados pessoais por falsos.
 - Antes de sair, uma tela de prévia mostra exatamente o que vai.
-
-## Pseudonimização (dados pessoais trocados por falsos)
-
-- **Dicionário pessoal local.** Você cadastra o que é sensível e o substituto de cada item: nomes de pessoas, endereço, telefone, e-mail, documentos, saúde e família.
-- **Troca consistente.** O mesmo dado real vira sempre o mesmo dado falso, então o contexto continua fazendo sentido de uma sessão para outra.
-- **Mesmo gênero e mesmo tipo.** "My wife Ana" vira "my wife Laura", nunca "Lucas". Senão a revisão de he/she e his/her sai errada, e his/her é um erro típico de brasileiro.
-- **Datas e números ficam**, a menos que estejam marcados como sensíveis, porque o tempo verbal depende deles (*since 2020*). A data de nascimento é trocada por outra no mesmo formato.
-- **Rede de segurança.** Uma detecção automática local marca na prévia o que parecer dado pessoal: padrões de e-mail, telefone, CPF e CEP, mais reconhecimento de nomes.
-- **Empresas** não são trocadas, por escolha sua.
-- **A tabela real ↔ falso nunca sai** da sua máquina. Quando a revisão volta, o app desfaz a troca.
 
 ## Conjunto de referência (golden set)
 
-- De 100 a 200 frases: erros típicos de brasileiro misturados com frases corretas e as variações aceitas de cada uma.
+- Erros típicos de brasileiro misturados com frases corretas e as variações aceitas de cada uma (a contagem está no status, abaixo).
 - Rótulos que dependem de uso ou de variedade são conferidos em dicionários e guias de uso, com as fontes registradas item a item em `sources`. Os demais seguem a gramática padrão e passaram por auditoria de outro modelo.
 - **Para que serve:**
   - Medir a IA local. A precisão diz quantas correções dela estavam certas, e a cobertura diz quantos erros ela pegou.

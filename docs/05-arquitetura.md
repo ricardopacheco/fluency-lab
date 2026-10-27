@@ -1,16 +1,17 @@
-# 05 — Arquitetura (proposta inicial)
+# 05 — Arquitetura
 
 ## Visão geral
 
 ```
- Navegador (PC / Poco / iPad)
+ Google Chrome (PC / Poco)
    │  HTTPS + WebSocket (áudio PCM 16 kHz mono)
    ▼
  Caddy (TLS interno) ─── Dell 7567 · Arch/Omarchy · Docker ───────────────
    │
    ▼
- Phoenix LiveView (Elixir) ─── SQLite (Ecto) + /data (áudio, imports, exports)
+ Phoenix LiveView (Elixir) ─── SQLite (Ecto) + storage/ (S3 local: áudio, revisão, backup)
    │  HTTP interno
+   ├── judge normalizador, regras fixas e moldes (sem IA)                    [CPU]
    ├── stt   Parakeet TDT → exibição · Parakeet CTC / wav2vec2 CTC → prova   [CPU]
    ├── pron  espeak-ng + wav2vec2 de fonemas → nota por som                  [CPU]
    ├── tts   Kokoro (fallback: Piper)                                        [CPU]
@@ -19,21 +20,26 @@
  Syncthing (pasta de entrada) · lembretes no próprio app (WebSocket) · backup
 ```
 
-A GPU de 4 GB fica só para o LLM. Transcrição, voz e pronúncia rodam no processador.
+Os modelos do diagrama são candidatos; a escolha sai dos testes ([07](07-pontos-em-aberto.md), itens 8 e 20).
+
+**Divisão de responsabilidades** (decisão do usuário, 2026-10-27): o Elixir é o app, com o banco, o tempo real e a interface. O Python cuida da IA e do julgamento das respostas, em serviços chamados por HTTP. Numa rede local de 1 Gb, com um usuário só, a comunicação entre eles não deve pesar.
+
+A GPU de 4 GB fica só para o LLM. Transcrição, voz, pronúncia e julgamento rodam no processador.
 
 ## Componentes
 
 | Componente | Escolha | Fallback | Onde roda |
 |---|---|---|---|
 | Interface e lógica | Phoenix LiveView, com Phoenix Channels para o áudio | — | Dell |
-| Banco | SQLite via `ecto_sqlite3` | — | Dell, em `/data` |
+| Banco | SQLite via `ecto_sqlite3` | — | Dell, em `storage/` |
+| Julgamento das respostas | Serviço Python com o mesmo código do pipeline de conteúdo: normalizador (`gs_common.py`), regras fixas (`lint.py`) e moldes (`frames.py`). Uma implementação só, e as medições feitas continuam valendo. A regra do *a/an* depende do CMUdict, que fica commitado em `data/` (licença BSD; 2026-10-27). | — | Dell (CPU) |
 | Transcrição para exibir | Parakeet TDT 0.6B v2 (int8) | faster-whisper small.en (int8) | CPU |
 | Transcrição como prova | Parakeet CTC ou wav2vec2 CTC | — | CPU |
 | Pronúncia | `facebook/wav2vec2-lv-60-espeak-cv-ft` + espeak-ng. Avaliar o OpenPronounce (MIT) como ponto de partida. | Montreal Forced Aligner | CPU |
 | Voz (TTS) | Kokoro-82M via Kokoro-FastAPI, velocidade 0,8 ou 1,0, vozes US e UK | Piper | CPU |
 | LLM (Ollama) | Candidatos, decididos pelo conjunto de referência: `qwen3:4b-instruct-2507` q4_K_M (~2,5 GB, só texto) e `qwen3.5:4b` com `think: false` (~3,3 GB; inclui encoder de visão e pode transbordar para a CPU — conferir em `ollama ps`) | `gemma3:4b`; `qwen3.5:2b` como opção rápida | GPU |
-| HTTPS na rede local | Caddy `tls internal` ou mkcert, com a CA instalada no Poco e no iPad | Let's Encrypt via DNS-01 | Dell |
-| Fim da fala | Push-to-talk no início; depois Silero VAD com tolerância maior a pausas | — | — |
+| HTTPS na rede local | Caddy `tls internal` ou mkcert, com a CA instalada no PC e no Poco. Sem HTTPS, o navegador não libera o microfone. | Let's Encrypt via DNS-01 | Dell |
+| Começo e fim da fala | Um toque começa a gravação e outro termina; depois, você envia ou descarta. O app nunca detecta sozinho o fim da fala ([07](07-pontos-em-aberto.md), item 5). Só o áudio enviado é analisado, e as pausas dentro dele são medidas como fluência. | — | Navegador |
 | Ingestão de gravações | Syncthing → pasta de entrada | USB | Dell |
 | Lembretes | Agendador no app, SQLite e entrega por WebSocket (LiveView/PubSub) para as abas abertas, sem push ([03](03-requisitos-do-app.md#lembretes)) | `.ics` no calendário do celular (Fase 0) | Dell |
 
@@ -53,34 +59,34 @@ Vieram da [revisão crítica](09-revisao-critica-2026-10-24.md). Cada uma só é
 | Divisão da tarefa | (a) detectar + tipo; (b) corrigir, devolvendo só a frase, com trecho e tipo extraídos por alinhamento (ERRANT); (c) explicação = `rule_id` de uma biblioteca revisada, nunca gerada ao vivo |
 | Segunda opinião | Na hora, a correção só vale se dois corretores de famílias diferentes concordarem (ex.: Qwen + GECToR na CPU); senão, fica provisória. No relatório: autoconsistência com k=3. Conferir as licenças antes. |
 | Regressão | O mesmo serviço Python do app roda o conjunto. Registrar o digest do modelo, o hash do prompt e do schema, e o seed. Intervalos de confiança e teste pareado (McNemar) ao comparar versões. |
-| Fine-tuning | **Não agora.** As ferramentas principais exigem GPUs mais novas (Triton: CC 8.0+; Unsloth: 7.0+) e ainda não há dados rotulados de treino. Um serviço grátis na nuvem com texto pseudonimizado seria um terceiro novo, e isso é decisão de política sua. |
+| Fine-tuning | **Não agora.** As ferramentas principais exigem GPUs mais novas (Triton: CC 8.0+; Unsloth: 7.0+) e ainda não há dados rotulados de treino. Um serviço grátis na nuvem com as suas transcrições seria um terceiro novo, e isso é decisão de política sua. |
 
 ## Latência estimada
 
-Do fim da sua fala até o primeiro áudio da resposta, **~2 a 3,5 s**. É uma estimativa: não há benchmark publicado para a 1050 Ti.
+Do momento em que você termina a gravação até o primeiro áudio da resposta, **~1,5 a 3 s**. É uma estimativa: não há benchmark publicado para a 1050 Ti. Não há espera para confirmar o fim da fala, porque é você quem termina a gravação.
 
 | Etapa | Tempo |
 |---|---|
-| Espera para confirmar o fim da fala | 0,5–0,7 s |
 | Transcrição | 0,4–1 s |
 | LLM até a primeira frase | 0,8–1,5 s |
 | Primeira frase falada (Kokoro no processador) | 0,5–1,5 s |
 
-Nos drills não há LLM no caminho. A comparação com as respostas aceitas sai logo depois da transcrição.
+Nos drills não há LLM no caminho. A comparação com as respostas aceitas sai logo depois das duas transcrições do mesmo áudio ([03](03-requisitos-do-app.md#ouvinte-exigente)); o tempo das duas no processador ainda precisa ser medido no Dell.
 
 ## Captura de áudio
 
-- O áudio é capturado com AudioWorklet, que lê a taxa de amostragem real do aparelho. Depois é convertido para 16 kHz mono Int16 e enviado por WebSocket seguro.
-- O AudioContext é criado ou retomado num toque na tela, como o iOS exige.
-- O JavaScript é compilado para rodar no Safari 15.
-- Para o app não ouvir a própria voz: headset ou push-to-talk.
+- O áudio é capturado com AudioWorklet, que lê a taxa de amostragem real do aparelho. Depois é convertido para 16 kHz mono Int16 e enviado por WebSocket seguro. Só vira resposta quando você envia; a gravação descartada é apagada na hora ([07](07-pontos-em-aberto.md), item 5).
+- O AudioContext é criado ou retomado num toque na tela, como o Chrome exige para tocar áudio.
+- O alvo é o Google Chrome atual, no PC e no Android.
+- Para o app não ouvir a própria voz: headset, ou gravar só depois que o áudio do app terminou.
 
 ## Dados e backup
 
-- Tudo fica em `/data`: SQLite, áudio, importações e exportações.
-- Backup automático (o destino está em aberto) e restauração testada.
-- Mudar de máquina é copiar `/data` e rodar `docker compose up`.
-- Exportação e importação em formato aberto (JSON ou CSV).
+- **Os dados privados ficam em `storage/`**, na raiz do projeto e fora do git (decisão do usuário, 2026-10-27): o banco SQLite com o histórico, as gravações do usuário, o áudio gerado, os pacotes da revisão e os arquivos do backup. Não confundir com `data/`, que é o material commitado ([08](08-construcao-do-app.md#estrutura-do-repositório)).
+- **Os arquivos** (áudio, pacotes da revisão, backups) ficam num serviço compatível com S3, usado pelo Elixir e pelo Python. Ele roda no Dell, na rede de casa, por causa das regras 1 e 2; a ferramenta será decidida depois.
+- Backup automático e sob demanda (decisão do usuário, 2026-10-27): uma rotina agendada no próprio app Elixir (cron) gera o backup todo dia, e um botão gera na hora. Só com o que é nosso; você guarda os arquivos num dispositivo local. Nada vai para a nuvem ([07](07-pontos-em-aberto.md), item 37). A restauração é testada.
+- Mudar de máquina ou voltar de uma formatação: o setup do README e a restauração a partir do backup ([07](07-pontos-em-aberto.md), item 2).
+- O backup usa formatos abertos (os dados em JSON ou CSV, as gravações como arquivos de áudio), e a restauração lê esses mesmos formatos.
 
 ## Riscos
 
@@ -89,9 +95,8 @@ Nos drills não há LLM no caminho. A comparação com as respostas aceitas sai 
 | Fim de suporte da Pascal: driver 580, CUDA 12 (o CUDA 13 abandonou a placa), PyTorch 2.14 como última versão compatível | Kernel `linux-lts` no Dell, CUDA 12 dentro dos containers, versões fixadas e Vulkan como saída. No Arch: `nvidia-580xx-dkms`, do AUR. |
 | A transcrição "corrige" seus erros | Modelo CTC como prova, comparação de duas transcrições, ouvinte exigente e validação com gravações suas antes |
 | A IA local corrige demais | Drills com respostas pré-validadas, correções provisórias e auditoria |
-| Bugs de gravação no Safari 15 (iPad) | AudioWorklet em vez de MediaRecorder; o iPad fica focado em escuta |
 | Disputa pelos 4 núcleos do processador | Fila de tarefas; pronúncia e análises pesadas fora do caminho da resposta |
-| Instalar certificados nos celulares | A CA do Caddy é instalada uma vez, com passo a passo documentado |
+| Instalar a CA no PC e no Poco | A CA do Caddy é instalada uma vez, com passo a passo documentado |
 | Precisão da GPU | Usar int8 ou fp32. Na Pascal, fp16 é muito lento ou vira fp32 sem avisar. |
 
 ## Padrões aplicados (do seu perfil)
