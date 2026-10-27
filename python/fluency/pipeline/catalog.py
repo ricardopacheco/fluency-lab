@@ -1,15 +1,15 @@
 """Lista de episódios por fonte, com caixas de marcar, para baixar em partes.
 
 Uso:
-  python3 pipeline/catalog.py refresh            # lê as fontes e atualiza as listas (mantém as marcações)
-  python3 pipeline/catalog.py status             # quantos marcados, tamanho, quantos já baixados
-  python3 pipeline/catalog.py select --only bbc_6min --all          # marca todos
-  python3 pipeline/catalog.py select --only gotime --latest 10      # marca os 10 mais recentes com transcrição
-  python3 pipeline/catalog.py fetch [--dry-run]  # baixa o que está marcado e ainda não foi baixado
+  PYTHONPATH=python python3 -m fluency.pipeline.catalog refresh            # lê as fontes e atualiza as listas (mantém as marcações)
+  PYTHONPATH=python python3 -m fluency.pipeline.catalog status             # quantos marcados, tamanho, quantos já baixados
+  PYTHONPATH=python python3 -m fluency.pipeline.catalog select --only bbc_6min --all          # marca todos
+  PYTHONPATH=python python3 -m fluency.pipeline.catalog select --only gotime --latest 10      # marca os 10 mais recentes com transcrição
+  PYTHONPATH=python python3 -m fluency.pipeline.catalog fetch [--dry-run]  # baixa o que está marcado e ainda não foi baixado
 
 Cada fonte tem pipeline/catalog/<id>.md: marque "- [x]" no que quer baixar.
 Os dados ficam em pipeline/catalog/<id>.jsonl; o .md é a vista editável e manda
-nas marcações. O que foi baixado vai para data/feeds/<id>/<item>/ e entra no manifesto.
+nas marcações. O que foi baixado vai para tmp/downloads/feeds/<id>/<item>/ e entra no manifesto.
 """
 
 import argparse
@@ -27,12 +27,13 @@ from datetime import datetime
 from email.utils import parsedate_to_datetime
 from functools import lru_cache
 
-from fetch import DATA, ROOT, USER_AGENT, download, load_lock, log, save_lock, sha256
+from fluency.paths import DOWNLOADS, PIPELINE
+from fluency.pipeline.fetch import USER_AGENT, download, load_lock, log, save_lock, sha256
 
-FEEDS = ROOT / "pipeline" / "feeds.json"
-CATALOG = ROOT / "pipeline" / "catalog"
-FEED_DATA = DATA / "feeds"
-CHANGELOG_REPO = DATA / "tier1" / "changelog_transcripts"
+FEEDS = PIPELINE / "feeds.json"
+CATALOG = PIPELINE / "catalog"
+FEED_DATA = DOWNLOADS / "feeds"
+CHANGELOG_REPO = DOWNLOADS / "tier1" / "changelog_transcripts"
 DELAY = 1.0  # segundos entre requisições, para não sobrecarregar os sites
 LINE = re.compile(r"^- \[( |x|X)\] `([^`]+)`")
 ITUNES_EPISODE = "{http://www.itunes.com/dtds/podcast-1.0.dtd}episode"
@@ -256,7 +257,7 @@ def rows_with_marks(feed_id):
 
 
 def downloaded_ids(feed_id, lock):
-    prefix = f"data/feeds/{feed_id}/"
+    prefix = f"feeds/{feed_id}/"
     return {key[len(prefix):].split("/")[0] for key in lock if key.startswith(prefix)}
 
 
@@ -401,7 +402,7 @@ def cmd_fetch(feeds, lock, dry_run):
             r.pop("note", None)
             audio = folder / "audio.mp3"
             r["audio_bytes"] = audio.stat().st_size
-            lock = record(str(audio.relative_to(ROOT)), {"source": feed["id"], "url": r["audio"], "license": feed["license"],
+            lock = record(str(audio.relative_to(DOWNLOADS)), {"source": feed["id"], "url": r["audio"], "license": feed["license"],
                                                          "size": r["audio_bytes"], "sha256": sha256(audio),
                                                          "transcript": transcript})
             if n % 25 == 0:

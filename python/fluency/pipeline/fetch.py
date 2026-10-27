@@ -1,13 +1,13 @@
-"""Baixa as fontes de conteúdo para data/, retomando downloads interrompidos.
+"""Baixa as fontes de conteúdo para tmp/downloads/, retomando downloads interrompidos.
 
 Uso:
-  python3 pipeline/fetch.py --tier 1 2        # blocos inteiros
-  python3 pipeline/fetch.py --only tatoeba    # uma fonte
-  python3 pipeline/fetch.py --list            # o que existe
+  PYTHONPATH=python python3 -m fluency.pipeline.fetch --tier 1 2        # blocos inteiros
+  PYTHONPATH=python python3 -m fluency.pipeline.fetch --only tatoeba    # uma fonte
+  PYTHONPATH=python python3 -m fluency.pipeline.fetch --list            # o que existe
 
-Cada arquivo baixado entra em pipeline/manifest.lock.json com tamanho, sha256
-e data. data/ fica fora do git; o manifesto fica no git para conferir uma
-restauração (ex.: cópia do Google Drive) ou para baixar tudo de novo.
+Cada arquivo baixado entra em data/pipeline/manifest.lock.json com tamanho, sha256
+e data, com o caminho relativo a tmp/downloads/. Os downloads ficam fora do git;
+o manifesto fica no git para conferir os arquivos ou para baixar tudo de novo.
 """
 
 import argparse
@@ -20,10 +20,10 @@ import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
-SOURCES_PATH = ROOT / "pipeline" / "sources.json"
-LOCK_PATH = ROOT / "pipeline" / "manifest.lock.json"
-DATA = ROOT / "data"
+from fluency.paths import DOWNLOADS, PIPELINE
+
+SOURCES_PATH = PIPELINE / "sources.json"
+LOCK_PATH = PIPELINE / "manifest.lock.json"
 USER_AGENT = "Mozilla/5.0 (X11; Linux x86_64) fluency-lab/0.1 (uso pessoal)"
 CHUNK = 1024 * 1024
 
@@ -76,8 +76,8 @@ def fetch_http(source, lock):
     for entry in source["files"]:
         path = entry["path"] if isinstance(entry, dict) else entry
         name = entry["save_as"] if isinstance(entry, dict) else Path(path).name
-        target = DATA / f"tier{source['tier']}" / source["id"] / name
-        key = str(target.relative_to(ROOT))
+        target = DOWNLOADS / f"tier{source['tier']}" / source["id"] / name
+        key = str(target.relative_to(DOWNLOADS))
         if target.exists() and lock.get(key, {}).get("size") == target.stat().st_size:
             log(f"  já existe: {key}")
             continue
@@ -98,16 +98,16 @@ def fetch_http(source, lock):
 
 
 def fetch_git(source, lock):
-    target = DATA / f"tier{source['tier']}" / source["id"]
+    target = DOWNLOADS / f"tier{source['tier']}" / source["id"]
     if (target / ".git").exists():
-        log(f"  atualizando {target.relative_to(ROOT)}")
+        log(f"  atualizando {target.relative_to(DOWNLOADS)}")
         subprocess.run(["git", "-C", str(target), "pull", "--ff-only", "--quiet"], check=True)
     else:
         log(f"  clonando {source['url']}")
         target.parent.mkdir(parents=True, exist_ok=True)
         subprocess.run(["git", "clone", "--depth", "1", "--quiet", source["url"], str(target)], check=True)
     commit = subprocess.run(["git", "-C", str(target), "rev-parse", "HEAD"], capture_output=True, text=True, check=True).stdout.strip()
-    lock[str(target.relative_to(ROOT))] = {"source": source["id"], "url": source["url"], "license": source["license"],
+    lock[str(target.relative_to(DOWNLOADS))] = {"source": source["id"], "url": source["url"], "license": source["license"],
                                            "commit": commit,
                                            "fetched_at": datetime.now(timezone.utc).isoformat(timespec="seconds")}
     save_lock(lock)
