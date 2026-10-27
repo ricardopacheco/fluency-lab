@@ -254,7 +254,7 @@ A velocidade é ajustável: 0,8× ou 1,0×.
 
 **Até o app existir:** o arquivo `reminders/fluency-lab.ics`, gerado por `reminders/make_ics.py`, importado no calendário do celular.
 
-## Perguntas em inglês *(ideia do usuário, prioridade alta, fase a definir)*
+## Perguntas em inglês *(ideia do usuário, prioridade alta)*
 
 **Por que importa:**
 - Em português, uma pergunta muitas vezes é só entonação: "Você trabalha aqui?".
@@ -266,17 +266,17 @@ A velocidade é ajustável: 0,8× ou 1,0×.
   - preposição no fim: *Who did you talk to?*.
 - Em entrevista, você também precisa **fazer** perguntas: *Do you have any questions for us?*
 
-**Formatos propostos (a analisar):**
+**Como entra** (decisão do usuário, 2026-10-27): como conteúdo, nos 4 tipos de drill, já no MVP, sem módulo nem tipo novo. Os itens de pergunta ficam nas lições por tema, marcados pelas regras de pergunta da biblioteca, como os 9 itens de sim/não da lição 1. Quantos itens de pergunta cada lição terá se decide com o mínimo de material por tema ([07](07-pontos-em-aberto.md), item 30).
 
-| Formato | Como funciona |
-|---|---|
-| Pergunta reversa | O app dá a resposta e você cria a pergunta: *"I've lived here since 2015."* → *How long have you lived here?* |
-| Pergunta por pista | O app indica o que perguntar: *(duração, trabalho atual)* → *How long have you been working there?* |
-| Transformação | Uma afirmação vira pergunta de sim/não, pergunta com *wh-*, pergunta indireta e *tag question* |
-| Inversão de papéis | Na conversa, você entrevista a IA, incluindo a parte das perguntas para a empresa no fim da entrevista |
-| Esclarecimento | *Could you repeat that? What do you mean by…? Sorry, did you say X or Y?* |
+| Formato | Tipo de drill | Como funciona |
+|---|---|---|
+| Transformação | Transformação | Uma afirmação vira pergunta de sim/não, pergunta com *wh-*, pergunta indireta ou *tag question* |
+| Pergunta reversa | Transformação | O app dá a resposta e a palavra interrogativa, e você cria a pergunta: *"I've lived here since 2015."* + (how long) → *How long have you lived here?* Sem a palavra na pista, várias perguntas seriam certas, e a transformação marca como errado o que está fora da lista; por isso esse caso fica de fora. |
+| Pergunta por pista | PT → EN | O app diz em português o que perguntar: "Pergunte há quanto tempo ela trabalha lá." → *How long has she been working there?* |
+| Esclarecimento | Frase-ponte | *Could you repeat that? What do you mean by…? Sorry, did you say X or Y?* |
+| Inversão de papéis | Conversa (Fase 4) | Você entrevista a IA, incluindo a parte das perguntas para a empresa no fim da entrevista. Precisa do LLM, assim como a lacuna de informação e o diagnóstico por estágio propostos no [09](09-revisao-critica-2026-10-24.md). |
 
-O conjunto de referência v0.2 deve ganhar itens só de perguntas.
+O conjunto de referência v0.2 já mede o corretor em perguntas: 27 itens no tema `questions` e 60 com a etiqueta `question`.
 
 ## Idioma e sotaque
 
