@@ -15,6 +15,7 @@ Instruções para o Claude neste projeto. A fonte da verdade das decisões é `d
   - As tags seguem `vX.Y.Z`: `0.x` enquanto não houver app em uso; cada branch que entra sobe o Y; uma correção sobe o Z; a `1.0.0` sai quando o MVP estiver em uso.
   - A branch já incorporada é apagada (`git branch -d`).
   - As versões do conteúdo (conjunto de referência, regras) são outras e seguem separadas.
+- **Ao codar, chamar agentes especializados** em Elixir/Erlang, Python e banco de dados, para ajudar a organizar o código e o fluxo da aplicação (pedido do usuário, 2026-10-27).
 - **A cada decisão confirmada, atualizar a documentação:** registrar a decisão, procurar inconsistências e duplicidades em todos os docs, no README e neste arquivo, e remover o que ficou desnecessário.
   - Duplicidade e texto desatualizado saem direto, listados no resumo. Tirar uma decisão, uma justificativa ou uma referência pede consulta.
   - Os registros históricos não são editados: o doc 09, os `verification-*.md`, os `ADJUDICATION-*.md` e os `changes-*.json`.
