@@ -1,6 +1,6 @@
 # Practical AI (Changelog)
 
-Licença: CC BY-SA 4.0. Marque `[x]` no que quer baixar e rode `python3 pipeline/catalog.py fetch`.
+Licença: CC BY-SA 4.0. Marque `[x]` no que quer baixar e rode `PYTHONPATH=python python3 -m fluency.pipeline.catalog fetch`.
 
 Total: 379 · marcados: 10 (0.5 GB) · já baixados: 10
 

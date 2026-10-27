@@ -38,7 +38,7 @@ São **313 frases faladas** com gabarito: **143 com erro** e **170 corretas**. S
 | `inputs.jsonl` | Entradas sem gabarito, em ordem embaralhada | Não (gerado) |
 | `inputs-batch-a.jsonl`, `inputs-batch-b.jsonl` | Entradas em dois lotes, sem os dois membros de um par no mesmo lote | Não (gerado) |
 | `prompts/correction-task.md` | Instruções da tarefa para os modelos | Não (gerado) |
-| `scripts/` | Validar, gerar e pontuar | — |
+| `python/fluency/golden_set/` (fora desta pasta) | Validar, gerar e pontuar | — |
 | `results/` | Respostas e relatórios de cada avaliação | — |
 
 ## Formato de um item
@@ -76,20 +76,19 @@ Quando falta uma palavra, o `span` é a palavra vizinha e a correção inclui a 
 
 ## Como usar
 
-Os scripts não têm dependências: basta Python 3.10 ou mais novo, só com a biblioteca padrão.
+Os scripts não têm dependências: basta Python 3.10 ou mais novo, só com a biblioteca padrão. Rode da raiz do repositório:
 
 ```bash
-cd golden-set
-python3 scripts/validate.py    # valida e mostra estatísticas
-python3 scripts/render.py      # regenera os arquivos derivados
-python3 scripts/score.py results/<respostas>.jsonl --report results/<relatorio>.md
-python3 scripts/score_stt.py results/<transcricoes>.jsonl --report results/<relatorio>.md
+PYTHONPATH=python python3 -B -m fluency.golden_set.validate    # valida e mostra estatísticas
+PYTHONPATH=python python3 -B -m fluency.golden_set.render      # regenera os arquivos derivados
+PYTHONPATH=python python3 -B -m fluency.golden_set.score data/golden-set/results/<respostas>.jsonl --report data/golden-set/results/<relatorio>.md
+PYTHONPATH=python python3 -B -m fluency.golden_set.score_stt data/golden-set/results/<transcricoes>.jsonl --report data/golden-set/results/<relatorio>.md
 ```
 
 Com Docker:
 
 ```bash
-docker run --rm -v "$PWD":/w -w /w python:3.13-slim python scripts/validate.py
+docker run --rm -v "$PWD":/w -w /w -e PYTHONPATH=python python:3.13-slim python -m fluency.golden_set.validate
 ```
 
 Todas as proporções vêm com intervalo de confiança de 95% (Wilson). Com ~140 erros, diferenças de poucos pontos entre versões costumam ser ruído.

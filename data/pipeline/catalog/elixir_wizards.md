@@ -1,6 +1,6 @@
 # Elixir Wizards (SmartLogic)
 
-Licença: © SmartLogic: uso pessoal. Marque `[x]` no que quer baixar e rode `python3 pipeline/catalog.py fetch`.
+Licença: © SmartLogic: uso pessoal. Marque `[x]` no que quer baixar e rode `PYTHONPATH=python python3 -m fluency.pipeline.catalog fetch`.
 
 Total: 209 · marcados: 60 (4.3 GB) · já baixados: 60
 

@@ -1,6 +1,6 @@
 """Mede se a transcrição mantém os erros falados ou os "corrige" sem avisar.
 
-Uso: python3 scripts/score_stt.py results/<transcricoes>.jsonl [--report results/<relatorio>.md]
+Uso, da raiz do repositório: PYTHONPATH=python python3 -m fluency.golden_set.score_stt data/golden-set/results/<transcricoes>.jsonl [--report data/golden-set/results/<relatorio>.md]
 
 Cada linha: {"id": "GS-001", "model": "parakeet-ctc", "transcript": "..."}
 O áudio é a leitura literal de cada frase (ver RECORDING.md).

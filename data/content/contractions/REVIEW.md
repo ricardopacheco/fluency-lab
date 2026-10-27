@@ -1,6 +1,6 @@
 # Contrações e reduções: revisão
 
-Gerado por `content/scripts/validate_contractions.py`. Não edite à mão.
+Gerado por `python/fluency/content/validate_contractions.py`. Não edite à mão.
 
 ## Chave de leitura das aproximações
 

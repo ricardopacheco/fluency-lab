@@ -1,9 +1,9 @@
 """Motor de referência das regras fixas (linters), sem IA.
 
 Uso como biblioteca: Linter().check("He work from home.")
-Uso na linha de comando: python3 content/scripts/lint.py "He work from home."
+Uso na linha de comando, da raiz do repositório: PYTHONPATH=python python3 -m fluency.judge.lint "He work from home."
 
-Os dados ficam em content/linters/; o serviço de julgamento do app usa este mesmo código.
+Os dados ficam em data/content/linters/; o serviço de julgamento do app usa este mesmo código.
 """
 
 import json

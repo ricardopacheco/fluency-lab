@@ -6,7 +6,7 @@
   determinística conforme o plano de passos de cada base.
 - frame e chunk: itens escritos à mão (handwritten.json), marcados ai_generated.
 
-Uso: python3 content/scripts/build_week01.py
+Uso, da raiz do repositório: PYTHONPATH=python python3 -m fluency.content.build_week01
 """
 
 import csv
@@ -373,7 +373,7 @@ def check(items, rule_ids, linter):
 
 
 def render_review(items):
-    lines = ["# Lição 1 (semana 1 na linha do tempo): revisão", "", "Gerado por `content/scripts/build_week01.py`. Não edite à mão.", ""]
+    lines = ["# Lição 1 (semana 1 na linha do tempo): revisão", "", "Gerado por `python/fluency/content/build_week01.py`. Não edite à mão.", ""]
     titles = {"cue_pt": "Pista em português → fala em inglês", "transform": "Transformações",
               "frame": "Perguntas pessoais (moldes)", "chunk": "Frases-ponte (entrevista e reunião)"}
     cell = lambda s: str(s).replace("|", "/")

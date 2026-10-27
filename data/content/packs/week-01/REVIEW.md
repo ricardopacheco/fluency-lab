@@ -1,6 +1,6 @@
 # Lição 1 (semana 1 na linha do tempo): revisão
 
-Gerado por `content/scripts/build_week01.py`. Não edite à mão.
+Gerado por `python/fluency/content/build_week01.py`. Não edite à mão.
 
 ## Pista em português → fala em inglês (25)
 

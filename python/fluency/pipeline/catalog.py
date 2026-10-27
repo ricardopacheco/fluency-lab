@@ -7,8 +7,8 @@ Uso:
   PYTHONPATH=python python3 -m fluency.pipeline.catalog select --only gotime --latest 10      # marca os 10 mais recentes com transcrição
   PYTHONPATH=python python3 -m fluency.pipeline.catalog fetch [--dry-run]  # baixa o que está marcado e ainda não foi baixado
 
-Cada fonte tem pipeline/catalog/<id>.md: marque "- [x]" no que quer baixar.
-Os dados ficam em pipeline/catalog/<id>.jsonl; o .md é a vista editável e manda
+Cada fonte tem data/pipeline/catalog/<id>.md: marque "- [x]" no que quer baixar.
+Os dados ficam em data/pipeline/catalog/<id>.jsonl; o .md é a vista editável e manda
 nas marcações. O que foi baixado vai para tmp/downloads/feeds/<id>/<item>/ e entra no manifesto.
 """
 
@@ -273,7 +273,7 @@ def save(feed, rows, lock):
     done = downloaded_ids(feed["id"], lock)
     selected = [r for r in rows if r["selected"]]
     lines = [f"# {feed['name']}", "",
-             f"Licença: {feed['license']}. Marque `[x]` no que quer baixar e rode `python3 pipeline/catalog.py fetch`.", "",
+             f"Licença: {feed['license']}. Marque `[x]` no que quer baixar e rode `PYTHONPATH=python python3 -m fluency.pipeline.catalog fetch`.", "",
              f"Total: {len(rows)} · marcados: {len(selected)} ({sum(r['audio_bytes'] for r in selected) / 1e9:.1f} GB) · já baixados: {len(done)}", ""]
     for r in rows:
         box = "x" if r["selected"] else " "

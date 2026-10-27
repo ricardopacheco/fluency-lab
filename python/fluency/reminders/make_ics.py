@@ -1,6 +1,6 @@
-"""Gera reminders/fluency-lab.ics: lembretes provisórios até o app existir (Fase 0).
+"""Gera data/reminders/fluency-lab.ics: lembretes provisórios até o app existir (Fase 0).
 
-Uso: python3 reminders/make_ics.py
+Uso, da raiz do repositório: PYTHONPATH=python python3 -m fluency.reminders.make_ics
 Depois importe o .ics no calendário do celular. Para mudar dias e horários, edite EVENTS
 e rode de novo, ou ajuste direto no calendário.
 """

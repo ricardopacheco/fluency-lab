@@ -20,26 +20,12 @@
 
 ## Estrutura do repositório
 
-Decidida pelo usuário em 2026-10-27, para ser aplicada numa branch própria (`chore/estrutura-de-pastas`) depois das decisões antes do app. Até lá, o repositório continua com as pastas de hoje.
+Decidida pelo usuário em 2026-10-27 e aplicada na branch `chore/estrutura-de-pastas`. A árvore de pastas, com o que vai em cada uma, fica no [README](../README.md#como-o-projeto-está-organizado).
 
-```
-fluency-lab/
-├── README.md        objetivo do projeto, organização e setup (do clone até rodar, com as dependências)
-├── CLAUDE.md
-├── .claude/agents/  agentes especializados do projeto: Elixir/Erlang, Python e banco de dados
-├── docs/            documentação do projeto (decisões e andamento)
-├── data/            arquivos de dados, todos commitados: o material, o conjunto de referência,
-│                    os catálogos e o manifesto dos downloads, e o CMUdict; o data/README.md documenta os formatos
-├── python/          todo o código Python: scripts de conteúdo, conjunto de referência,
-│                    pipeline de downloads, lembretes e, depois, os serviços
-├── elixir/          o app Phoenix; a documentação gerada pelo Elixir fica na raiz dele
-├── devops/          scripts de setup, se forem precisos
-├── prototyping/     protótipos e design system: cópias dos Artifacts aprovados e o que mantém a ligação com o Claude Design
-├── storage/         dados privados, fora do git (só o .keep): banco, gravações, áudio gerado, backup
-└── tmp/             descartável, fora do git (só o .keep): downloads (baixados de novo pelo manifesto) e logs
-```
-
-- A organização interna de `python/` e de `elixir/` será decidida passo a passo, com os agentes especializados.
+- **`data/`** é commitado obrigatoriamente; **`storage/`** (dados privados) e **`tmp/`** (descartável) ficam fora do git, só com o `.keep`. Os formatos dos dados ficam no [`data/README.md`](../data/README.md).
+- **`python/`** tem todo o código Python, no pacote `fluency`. O núcleo do julgamento (`fluency.judge`: normalizador, regras fixas e moldes) é o código que o serviço `Judge` vai usar (item 51); `fluency.paths` reúne os caminhos.
+- **`elixir/`** nasce com o app Phoenix; a documentação gerada pelo Elixir fica na raiz dele. **`devops/`** nasce se forem precisos scripts de setup, e **`prototyping/`** na sessão de design.
+- A organização interna de `python/` (dependências e serviços) e de `elixir/` será decidida passo a passo, com os agentes especializados.
 - Os arquivos de `storage/` ficam num serviço compatível com S3, local, usado pelo Elixir e pelo Python; a ferramenta será decidida depois ([05](05-arquitetura.md#dados-e-backup)).
 
 ## Frontend

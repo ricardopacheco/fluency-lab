@@ -1,6 +1,6 @@
 # TED Talks (áudio)
 
-Licença: CC BY-NC-ND 4.0. Marque `[x]` no que quer baixar e rode `python3 pipeline/catalog.py fetch`.
+Licença: CC BY-NC-ND 4.0. Marque `[x]` no que quer baixar e rode `PYTHONPATH=python python3 -m fluency.pipeline.catalog fetch`.
 
 Total: 2846 · marcados: 100 (1.8 GB) · já baixados: 100
 

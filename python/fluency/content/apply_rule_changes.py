@@ -1,7 +1,8 @@
 """Aplica um arquivo de adjudicação à biblioteca de regras.
 
-Uso: python3 content/scripts/apply_rule_changes.py content/rules/verification/changes-v0.2.json \
-       [--sources content/rules/verification/batch-*.md]
+Uso, da raiz do repositório:
+  PYTHONPATH=python python3 -m fluency.content.apply_rule_changes data/content/rules/verification/changes-v0.2.json \
+       [--sources data/content/rules/verification/batch-*.md]
 
 O arquivo de mudanças tem "changes" (por id: set, append_en, append_pt,
 add_wrong, add_examples, drop), "new" (regras novas) e "set_all" (campos

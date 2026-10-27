@@ -1,6 +1,6 @@
 # Short Wave (NPR)
 
-Licença: NPR: For Personal Use Only. Marque `[x]` no que quer baixar e rode `python3 pipeline/catalog.py fetch`.
+Licença: NPR: For Personal Use Only. Marque `[x]` no que quer baixar e rode `PYTHONPATH=python python3 -m fluency.pipeline.catalog fetch`.
 
 Total: 1580 · marcados: 100 (1.2 GB) · já baixados: 100
 

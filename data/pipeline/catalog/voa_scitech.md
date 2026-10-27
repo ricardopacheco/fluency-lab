@@ -1,6 +1,6 @@
 # VOA Learning English: Science & Technology
 
-Licença: Domínio público (material produzido pela VOA). Marque `[x]` no que quer baixar e rode `python3 pipeline/catalog.py fetch`.
+Licença: Domínio público (material produzido pela VOA). Marque `[x]` no que quer baixar e rode `PYTHONPATH=python python3 -m fluency.pipeline.catalog fetch`.
 
 Total: 1197 · marcados: 248 (1.3 GB) · já baixados: 248
 

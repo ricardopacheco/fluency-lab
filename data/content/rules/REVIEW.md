@@ -1,6 +1,6 @@
 # Biblioteca de regras: revisão
 
-Gerado por `content/scripts/validate_rules.py`. Não edite à mão.
+Gerado por `python/fluency/content/validate_rules.py`. Não edite à mão.
 
 ## grammar (94)
 

@@ -1,6 +1,6 @@
 # Roteiro de gravação (teste de transcrição)
 
-Gerado por `scripts/render.py`. Não edite à mão.
+Gerado por `python/fluency/golden_set/render.py`. Não edite à mão.
 
 - Leia **exatamente** o que está escrito, inclusive os erros, com a sua pronúncia normal.
 - Grave um arquivo por frase, com o ID como nome (ex.: `GS-001.wav`).

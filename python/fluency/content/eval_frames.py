@@ -1,7 +1,7 @@
 """Mede os moldes da lição 1 na bateria de respostas (frame-battery.jsonl),
 com os três resultados de frames.judge(): regras fixas antes dos moldes.
 
-Uso: python3 content/scripts/eval_frames.py [--all] [--battery caminho.jsonl]
+Uso, da raiz do repositório: PYTHONPATH=python python3 -m fluency.content.eval_frames [--all] [--battery caminho.jsonl]
   --all      lista também as erradas que caem em "não reconhecido" (vão para a revisão)
   --battery  outra bateria no mesmo formato (por exemplo, a bateria cega)
 """

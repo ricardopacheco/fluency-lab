@@ -1,6 +1,6 @@
 # Revisão do conjunto de referência
 
-Gerado por `scripts/render.py`. Não edite à mão.
+Gerado por `python/fluency/golden_set/render.py`. Não edite à mão.
 
 ## present
 

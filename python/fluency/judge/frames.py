@@ -4,7 +4,7 @@ Sintaxe:
   (a|b)    alternativas
   [x]      trecho opcional
   {SLOT}   lacuna: um padrão (TIME, DAY, NUMBER, N2, YEAR, JOB, THING, ORG_NAME,
-           PLACE_NAME) ou uma lista fechada de content/frames/slots.json
+           PLACE_NAME) ou uma lista fechada de data/content/frames/slots.json
            (CITY, FOOD, LOC, EMPLOYER, TECH_LIST...)
 
 Exemplo: "I [usually] (wake|get) up at {TIME}." casa com "I usually wake up at 7 a.m."

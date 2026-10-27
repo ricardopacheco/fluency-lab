@@ -32,7 +32,7 @@ A GPU de 4 GB fica só para o LLM. Transcrição, voz, pronúncia e julgamento r
 |---|---|---|---|
 | Interface e lógica | Phoenix LiveView, com Phoenix Channels para o áudio | — | Dell |
 | Banco | SQLite via `ecto_sqlite3` | — | Dell, em `storage/` |
-| Julgamento das respostas | Serviço Python com o mesmo código do pipeline de conteúdo: normalizador (`gs_common.py`), regras fixas (`lint.py`) e moldes (`frames.py`). Uma implementação só, e as medições feitas continuam valendo. A regra do *a/an* depende do CMUdict, que fica commitado em `data/` (licença BSD; 2026-10-27). | — | Dell (CPU) |
+| Julgamento das respostas | Serviço Python com o mesmo código do pipeline de conteúdo: o pacote `fluency.judge`, com o normalizador (`normalize.py`), as regras fixas (`lint.py`) e os moldes (`frames.py`). Uma implementação só, e as medições feitas continuam valendo. A regra do *a/an* depende do CMUdict, que fica commitado em `data/` (licença BSD; 2026-10-27). | — | Dell (CPU) |
 | Transcrição para exibir | Parakeet TDT 0.6B v2 (int8) | faster-whisper small.en (int8) | CPU |
 | Transcrição como prova | Parakeet CTC ou wav2vec2 CTC | — | CPU |
 | Pronúncia | `facebook/wav2vec2-lv-60-espeak-cv-ft` + espeak-ng. Avaliar o OpenPronounce (MIT) como ponto de partida. | Montreal Forced Aligner | CPU |
@@ -43,7 +43,7 @@ A GPU de 4 GB fica só para o LLM. Transcrição, voz, pronúncia e julgamento r
 | Ingestão de gravações | Syncthing → pasta de entrada | USB | Dell |
 | Lembretes | Agendador no app, SQLite e entrega por WebSocket (LiveView/PubSub) para as abas abertas, sem push ([03](03-requisitos-do-app.md#lembretes)) | `.ics` no calendário do celular (Fase 0) | Dell |
 
-**Modelo CTC como prova é uma hipótese.** A evidência de 2024 mostra vantagem clara só para um CTC treinado com fala de aprendizes; um CTC comum fica perto do Whisper ([04](04-revisao-e-confianca.md)). A escolha final sai do teste de transcrição do conjunto de referência, feito com as suas gravações (`golden-set/scripts/score_stt.py`).
+**Modelo CTC como prova é uma hipótese.** A evidência de 2024 mostra vantagem clara só para um CTC treinado com fala de aprendizes; um CTC comum fica perto do Whisper ([04](04-revisao-e-confianca.md)). A escolha final sai do teste de transcrição do conjunto de referência, feito com as suas gravações (`python/fluency/golden_set/score_stt.py`).
 
 ## IA local com Ollama (diretrizes a validar)
 

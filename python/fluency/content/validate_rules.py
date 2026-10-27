@@ -1,6 +1,6 @@
-"""Valida a biblioteca de regras e gera content/rules/REVIEW.md.
+"""Valida a biblioteca de regras e gera data/content/rules/REVIEW.md.
 
-Uso: python3 content/scripts/validate_rules.py
+Uso, da raiz do repositório: PYTHONPATH=python python3 -m fluency.content.validate_rules
 """
 
 import json
@@ -63,7 +63,7 @@ def cell(text):
 
 
 def render(rules):
-    lines = ["# Biblioteca de regras: revisão", "", "Gerado por `content/scripts/validate_rules.py`. Não edite à mão.", ""]
+    lines = ["# Biblioteca de regras: revisão", "", "Gerado por `python/fluency/content/validate_rules.py`. Não edite à mão.", ""]
     for category in ("grammar", "variety", "lexical", "pronunciation"):
         group = [r for r in rules if r["category"] == category]
         if not group:

@@ -1,5 +1,5 @@
 {
-  "note": "Fontes de áudio com transcrição, baixadas em partes. A lista de cada fonte fica em pipeline/catalog/<id>.md, com caixas de marcar. Uso pessoal; a licença fica registrada.",
+  "note": "Fontes de áudio com transcrição, baixadas em partes. A lista de cada fonte fica em data/pipeline/catalog/<id>.md, com caixas de marcar. Uso pessoal; a licença fica registrada.",
   "feeds": [
     {"id": "bbc_6min", "name": "BBC Learning English: 6 Minute English", "rss": "https://podcasts.files.bbci.co.uk/p02pc9tn.rss",
      "transcript": "bbc_6min_page", "license": "BBC: uso pessoal, não comercial",

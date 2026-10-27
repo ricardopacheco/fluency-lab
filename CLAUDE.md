@@ -50,7 +50,7 @@ Todo conteúdo novo passa por estas etapas antes de ficar `reviewed`:
 3. verificação independente com fontes;
 4. segunda verificação.
 
-O conjunto de referência (`golden-set/`) mede os corretores.
+O conjunto de referência (`data/golden-set/`) mede os corretores. A estrutura das pastas está em `docs/08`, e os formatos dos dados em `data/README.md`.
 
 ## Stack (quando construir o app)
 

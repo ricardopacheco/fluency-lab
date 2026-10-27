@@ -1,6 +1,6 @@
 # Signals and Threads (Jane Street)
 
-Licença: © Jane Street: uso pessoal. Marque `[x]` no que quer baixar e rode `python3 pipeline/catalog.py fetch`.
+Licença: © Jane Street: uso pessoal. Marque `[x]` no que quer baixar e rode `PYTHONPATH=python python3 -m fluency.pipeline.catalog fetch`.
 
 Total: 33 · marcados: 31 (2.1 GB) · já baixados: 31
 

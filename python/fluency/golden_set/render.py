@@ -9,7 +9,7 @@
   que leem o arquivo inteiro de uma vez (ver o par entrega a resposta).
 - prompts/correction-task.md: instruções da tarefa, com a taxonomia atual.
 
-Uso: python3 scripts/render.py
+Uso, da raiz do repositório: PYTHONPATH=python python3 -m fluency.golden_set.render
 """
 
 import json
@@ -17,7 +17,7 @@ import random
 
 from fluency.golden_set.common import ROOT, load_items, load_taxonomy
 
-GENERATED = "Gerado por `scripts/render.py`. Não edite à mão."
+GENERATED = "Gerado por `python/fluency/golden_set/render.py`. Não edite à mão."
 INPUT_FIELDS = ("id", "text", "context", "intended_pt")
 SEED = 20261024
 

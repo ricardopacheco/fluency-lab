@@ -6,7 +6,7 @@
 3. Opcional (--scan N): roda em N frases em inglês do Tatoeba, quase todas
    corretas. Cada disparo ali é um candidato a falso positivo.
 
-Uso: python3 content/scripts/eval_linters.py [--scan 200000] [--report caminho.md]
+Uso, da raiz do repositório: PYTHONPATH=python python3 -m fluency.content.eval_linters [--scan 200000] [--report caminho.md]
 """
 
 import argparse

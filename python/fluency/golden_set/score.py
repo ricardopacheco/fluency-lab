@@ -1,6 +1,6 @@
 """Pontua as respostas de um modelo (corretor) contra o gabarito.
 
-Uso: python3 scripts/score.py results/<respostas>.jsonl [--report results/<relatorio>.md]
+Uso, da raiz do repositório: PYTHONPATH=python python3 -m fluency.golden_set.score data/golden-set/results/<respostas>.jsonl [--report data/golden-set/results/<relatorio>.md]
 
 Cada linha do arquivo de respostas:
 {"id": "GS-001", "has_error": true, "corrected": "...", "errors": [{"span": "...", "type": "...", "correction": "..."}]}

@@ -1,6 +1,6 @@
 # CoRecursive
 
-Licença: Todos os direitos reservados: uso pessoal. Marque `[x]` no que quer baixar e rode `python3 pipeline/catalog.py fetch`.
+Licença: Todos os direitos reservados: uso pessoal. Marque `[x]` no que quer baixar e rode `PYTHONPATH=python python3 -m fluency.pipeline.catalog fetch`.
 
 Total: 117 · marcados: 10 (0.5 GB) · já baixados: 10
 

@@ -1,6 +1,6 @@
 """Valida items.jsonl contra a taxonomia e mostra estatísticas.
 
-Uso: python3 scripts/validate.py
+Uso, da raiz do repositório: PYTHONPATH=python python3 -m fluency.golden_set.validate
 """
 
 import re

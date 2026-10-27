@@ -1,0 +1,406 @@
+# Dados do projeto (`data/`)
+
+Tudo nesta pasta é commitado. Os downloads ficam em `tmp/downloads/` (fora do git, baixados de novo pelo manifesto), e os dados privados, em `storage/`. Os caminhos usados pelo código estão em [`python/fluency/paths.py`](../python/fluency/paths.py).
+
+## Pastas
+
+| Pasta | O que é |
+|---|---|
+| `content/` | O material de estudo: a lição 1, as regras, as regras fixas, as listas dos moldes e as fichas de contrações |
+| `golden-set/` | O conjunto de referência, que mede os corretores. Tem o [próprio README](golden-set/README.md). |
+| `pipeline/` | As fontes de download, os catálogos de episódios e o manifesto dos downloads |
+| `reminders/` | Os lembretes provisórios, em `.ics` |
+| `cmudict/` | O dicionário de pronúncia CMUdict (licença BSD), usado pela regra fixa do *a/an* |
+
+## O material
+
+- **O repositório é a fonte da verdade do material:** itens, regras, fichas e listas são criados e alterados aqui, em par, com um commit ([03](../docs/03-requisitos-do-app.md#conteúdo); [07](../docs/07-pontos-em-aberto.md), item 53).
+- **Nada entra nos drills sem o status `reviewed`.** Antes disso, todo conteúdo novo passa pelas etapas de qualidade do [CLAUDE.md](../CLAUDE.md#qualidade).
+- **O pacote de conteúdo ainda não existe.** Ele foi decidido (manifesto com versão, commit e checksums, carregado pelo app), mas o comando que o gera ainda não foi escrito. As regras da carga estão em [03, "Conteúdo"](../docs/03-requisitos-do-app.md#conteúdo).
+- **Arquivos gerados e registros:** os `REVIEW.md` e o `linters/EVAL.md` são gerados pelos scripts e não se editam à mão. Os `verification-*.md` e os `changes-*.json` são registros históricos e não se editam ([CLAUDE.md](../CLAUDE.md#acordo-de-trabalho-em-par)).
+
+## `content/packs/week-01/`: a lição 1
+
+### `items.jsonl`
+
+Os 100 itens da lição, um por linha. **É gerado por `python/fluency/content/build_week01.py` e não se edita à mão:** mude o `handwritten.json` e rode o build. O build também lê os downloads do tier 1 (frases do Tatoeba e listas por nível).
+
+Campos comuns:
+
+| Campo | Obrigatório | O que é |
+|---|---|---|
+| `id` | sim | `W01-001` a `W01-100`, numerados na ordem do build: `cue_pt` (001–025), `transform` (026–050), `frame` (051–075) e `chunk` (076–100) |
+| `type` | sim | `cue_pt` (português → inglês), `transform` (transformação), `frame` (pergunta pessoal) ou `chunk` (frase-ponte) |
+| `theme` | sim | Tema do dia a dia. Na lição 1: `routine_home`, `work_interview`, `people_family` ou `food_weather_leisure` |
+| `rule_ids` | sim | IDs de `rules.jsonl` que o item exercita. O build recusa ID inexistente. Vazio em `chunk`. |
+| `cefr` | sim | `A1` a `C2`. Em `cue_pt`, estimado pela palavra mais difícil (listas CEFR-J e Octanove) ou corrigido em `cue_pt_fix`; em `transform`, o nível da frase-base; em `frame` e `chunk`, escrito à mão |
+| `prompt` | sim | O que o app mostra. As chaves dependem do tipo (abaixo). |
+| `source` | sim | De onde o item veio. As chaves dependem do tipo (abaixo). |
+| `ai_generated` | sim | `true` quando o Claude escreveu o item (`frame` e `chunk`) |
+| `status` | sim | `draft` ou `reviewed`, igual para a lição inteira. Vem do `handwritten.json`; se o build achar qualquer problema, grava `draft`. |
+
+Campos de cada tipo:
+
+| Campo | Obrigatório | O que é |
+|---|---|---|
+| `prompt.pt` | em `cue_pt` | A frase em português |
+| `prompt.from`, `prompt.cue` | em `transform` | A frase de partida e a pista: `(she)`, `(my brother)`, `(they)`, `(negative)`, `(question)` ou `(right now)` |
+| `prompt.question` | em `frame` | A pergunta pessoal |
+| `prompt.situation_pt` | em `chunk` | A situação, em português |
+| `accepted` | em `cue_pt`, `transform` e `chunk` | As respostas aceitas, comparadas depois do normalizador (`python/fluency/judge/normalize.py`) |
+| `frames` | em `frame` | Os moldes (sintaxe [abaixo](#sintaxe-dos-moldes)) |
+| `model_answer` | em `frame` | A resposta modelo |
+| `structure` | em `frame` | 1 a 3 estruturas, mostradas depois de uma resposta não reconhecida (sintaxe [abaixo](#a-estrutura-tem-outra-sintaxe)) |
+| `examples` | em `frame` | 2 bons exemplos. Com o `model_answer`, são os 3 modelos mostrados quando a segunda tentativa também não é reconhecida. |
+| `linters_off` | não (só em `frame`) | IDs de regras fixas (`LN-…`) que não valem no item. Hoje só no W01-069. |
+| `source.kind` | sim | `tatoeba` (`cue_pt`), `derived` (`transform`) ou `authored` (`frame` e `chunk`) |
+| `source.license` | em `cue_pt` e `transform` | `CC BY 2.0 FR`, a licença do Tatoeba |
+| `source.en_ids`, `source.pt_id` | em `cue_pt` | Os IDs das frases no Tatoeba |
+| `source.fix` | não (só em `cue_pt`) | A referência da correção, quando a frase tem `cue_pt_fix` |
+| `source.base`, `source.base_en_id` | em `transform` | A frase-base e o ID dela no Tatoeba |
+| `source.by` | em `frame` e `chunk` | Quem escreveu: `claude` |
+
+### `handwritten.json`
+
+De onde o build monta a lição. Este é o arquivo que se edita, em par.
+
+| Campo | Obrigatório | O que é |
+|---|---|---|
+| `note` | não | Texto livre. O build não lê. |
+| `status` | não (sem ele, `draft`) | `draft` ou `reviewed`, para a lição inteira |
+| `status_note` | não | A justificativa do status. O build não lê. |
+| `frames` | sim | As perguntas pessoais (abaixo) |
+| `chunks` | sim | As frases-ponte (abaixo) |
+| `transform` | sim | A configuração das transformações (abaixo) |
+| `cue_pt_keep` | não | Frases em português já verificadas, que entram antes do sorteio. Assim, uma exclusão não embaralha o tema inteiro. Cada uma: `pt` e `ref` (de qual verificação veio). |
+| `cue_pt_fix` | não | Correções por frase em português (abaixo) |
+| `cue_pt_exclude` | não | Frases recusadas na revisão, que nunca entram. Cada uma: `pt` e `reason`. |
+
+Os itens `cue_pt` não estão neste arquivo: o build os sorteia no Tatoeba (ManyThings), por tema, com semente fixa. As regras do sorteio estão no início de `build_week01.py`.
+
+Cada pergunta pessoal (`frames[]`):
+
+| Campo | Obrigatório | O que é |
+|---|---|---|
+| `theme`, `rule_ids`, `cefr` | sim | Como em `items.jsonl` |
+| `question` | sim | A pergunta. Vira `prompt.question`. |
+| `frames` | sim | Os moldes |
+| `model_answer` | sim | A resposta modelo. Precisa casar com um molde. |
+| `structure` | sim | As estruturas. Preenchida, cada uma precisa casar com um molde. |
+| `examples` | sim | Os bons exemplos. Cada um precisa casar com um molde. |
+| `linters_off` | não | Regras fixas desligadas no item |
+| `ref` | não | De qual verificação veio o item. O build não lê. |
+
+Com qualquer problema, o build grava a lição como `draft` e lista o problema: regra inexistente em `rule_ids`, regra fixa disparando numa resposta aceita, num bom exemplo ou numa estrutura preenchida (menos as de `linters_off`), ou bom exemplo e estrutura que nenhum molde aceita.
+
+Cada frase-ponte (`chunks[]`): `theme`, `cefr`, `situation_pt` e `accepted`, todos obrigatórios. O build grava `rule_ids` vazio.
+
+As transformações (`transform`):
+
+| Campo | Obrigatório | O que é |
+|---|---|---|
+| `ing` | sim | Verbo → forma com -ing (`work` → `working`). Só estes verbos podem aparecer numa frase-base. |
+| `subjects` | sim | As pistas de sujeito: `cue` (`(she)`, `(my brother)`, `(they)`), `subject`, `third` (`true` quando o verbo leva -s) e as trocas de *my*, *me* e *myself* (`poss`, `obj`, `refl`) |
+| `bases` | sim | As frases-base (abaixo) |
+
+Cada frase-base (`bases[]`):
+
+| Campo | Obrigatório | O que é |
+|---|---|---|
+| `en_id` | sim | O ID da frase no Tatoeba. O build confere se o texto é o mesmo. |
+| `en` | sim | A frase, no formato *I* + verbo + resto (*I work at home.*). Verbo com passado igual à base (*read*, *put*) é recusado. |
+| `theme` | sim | O tema |
+| `steps` | sim | Os passos que viram itens, na ordem (tabela abaixo) |
+| `extra` | não | Formas aceitas a mais, revisadas a dedo, por passo: `{"they": ["They like their jobs very much."]}` |
+| `continuous` | não | Informativo; o build não lê. Nas 5 bases, `true` coincide com o passo `now`. |
+
+| Passo | Parte de | Pista | Resposta | Regras |
+|---|---|---|---|---|
+| `she` | a base | `(she)` | *She works at home.* | R-PS-3S (e R-PRON-HIS-HER quando troca *my*) |
+| `neg` | a resposta do `she` | `(negative)` | *She doesn't work at home.* | R-PS-NEG |
+| `q` | a resposta do `neg` | `(question)` | *Does she work at home?* | R-PS-Q |
+| `bro` | a base | `(my brother)` | *My brother works at home.* | R-PS-3S (e R-PRON-HIS-HER quando troca *my*) |
+| `they` | a base | `(they)` | *They work at home.* | R-PS-3S |
+| `now` | a base | `(right now)` | *I'm working at home right now.*, e também *Right now I'm working at home.* | R-PC-NOW |
+
+Cada correção (`cue_pt_fix[]`):
+
+| Campo | Obrigatório | O que é |
+|---|---|---|
+| `pt` | sim | A frase em português, igual à do Tatoeba. Precisa estar na lição; senão, o build grava `draft`. |
+| `add` | não | Respostas aceitas a mais. Uma forma que o normalizador já iguala a outra (*We're* = *We are*) não entra duas vezes. |
+| `remove` | não | Respostas do Tatoeba que saem. Se uma não existir, o build para. |
+| `cefr` | não | Nível corrigido, aplicado antes do sorteio |
+| `ref` | sim | De qual verificação veio a correção. Vira `source.fix`. |
+
+### `frame-battery*.jsonl`: as baterias de respostas
+
+Respostas escritas para medir os moldes das perguntas pessoais, uma por linha. O `fluency.content.eval_frames` as julga com o mesmo código do app e compara com o esperado.
+
+| Campo | Obrigatório | O que é |
+|---|---|---|
+| `id` | sim | O item `frame` (`W01-051` a `W01-075`) |
+| `answer` | sim | A resposta |
+| `expected` | sim | `correct` ou `wrong` |
+| `note` | sim | O motivo do erro, em inglês, com a regra (*missing article before a job noun (R-ART-JOB)*). Nas certas, em geral vazio. |
+
+| Arquivo | Respostas | Papel |
+|---|---|---|
+| `frame-battery.jsonl` | 612 (400 certas, 212 erradas) | Regressão. Foi escrita por quem conhecia os moldes. |
+| `frame-battery-blind.jsonl` | 602 (402 certas, 200 erradas) | Regressão. Foi cega, mas já orientou ajustes nos moldes. |
+| `frame-battery-blind-2.jsonl` | 600 (400 certas, 200 erradas) | A medida que vale (ver [10](../docs/10-andamento.md)) |
+
+## `content/rules/rules.jsonl`: a biblioteca de regras
+
+Uma regra por linha. O validador recusa campo desconhecido: um campo novo precisa entrar primeiro em `validate_rules.py`.
+
+| Campo | Obrigatório | O que é |
+|---|---|---|
+| `id` | sim | `R-…` (`grammar`, `variety` e parte de `lexical`), `L-…` (`lexical`) ou `P-…` (`pronunciation`). O validador confere o prefixo. |
+| `category` | sim | `grammar`, `variety`, `lexical` ou `pronunciation` |
+| `title` | sim | Título curto, em inglês |
+| `cefr` | sim | `A1` a `C2` |
+| `week` | não | Número inteiro: a semana da "ênfase sugerida na linha do tempo" ([02](../docs/02-plano-de-estudos.md#ênfase-sugerida-na-linha-do-tempo-primeiras-8-semanas)). Fica de fora quando a regra não tem semana, como as do segundo ciclo. |
+| `rule_en` | sim | A regra curta, em inglês |
+| `rule_pt` | sim | A tradução revisada, mostrada pelo botão PT |
+| `reminder` | sim | O lembrete breve: só o contraste (*he/she/it → verb + s*) |
+| `examples` | sim | Frases certas, pelo menos uma |
+| `wrong` | sim | Pares `{"wrong", "right"}` de erro típico. Pode ser uma lista vazia. |
+| `status` | sim | `draft` ou `reviewed` |
+| `sources` | sim em `reviewed` | As URLs que sustentam a regra |
+| `notes` | não | Observação |
+
+Em `rules/verification/` ficam os relatórios das verificações (`batch-*.md`, `second-pass.md`) e os arquivos de mudanças (`changes-*.json`), que o `fluency.content.apply_rule_changes` aplicou. O formato desses arquivos está no início do script.
+
+## `content/linters/`: as regras fixas
+
+### `linters.json`
+
+Tem um `note`, que explica a semântica, e a lista `linters`, com as 92 regras fixas.
+
+| Campo | Obrigatório | O que é |
+|---|---|---|
+| `id` | sim | `LN-…`. É o ID que o `linters_off` usa. |
+| `rule_id` | sim | A regra de `rules.jsonl` que o feedback cita |
+| `type` | sim | O tipo de erro, da taxonomia do conjunto de referência (`golden-set/taxonomy.json`, `error_types`). O `eval_linters` compara com o gabarito. |
+| `pattern` | sim, menos com `special` | Regex sobre a frase em minúsculas e com apóstrofos normalizados. `{NOME}` vira a lista de mesmo nome do `lexicon.json`. |
+| `unless` | não | Lista de regex. Se uma casar em qualquer ponto da frase, a regra não dispara. |
+| `unless_before` | não | Lista de regex aplicada aos 40 caracteres antes do trecho encontrado. Cada uma termina em `$`. |
+| `special` | não | Lógica no código, no lugar do `pattern`. Hoje só `a_an` (LN-A-AN), que usa o CMUdict. |
+| `tests` | não, mas todas têm | `{"hit": [...], "miss": [...]}`: frases em que a regra deve e não deve disparar. O `eval_linters` roda esses testes. |
+
+### `lexicon.json`
+
+| Campo | Obrigatório | O que é |
+|---|---|---|
+| `note` | não | Texto livre |
+| `lists` | sim | Nome em maiúsculas → lista de fragmentos de regex (`SUBJ`, `AUX`, `WH`…). No padrão, `{NOME}` vira as alternativas, das mais longas para as mais curtas. |
+| `verbs` | sim | Um verbo por entrada: `base\|3ª pessoa\|passado\|particípio` (`work\|works\|worked\|worked`). Geram as listas `VERB_BASE`, `VERB_BASE_UNAMBIG` (passado diferente da base), `VERB_3S`, `VERB_PAST`, `VERB_PP` e `VERB_PAST_ONLY`. O build da lição também usa estes verbos. |
+| `past_only_exclude` | não | Passados que ficam fora de `VERB_PAST_ONLY` (hoje *got* e *showed*) |
+
+## `content/frames/slots.json`: as listas dos moldes
+
+| Campo | Obrigatório | O que é |
+|---|---|---|
+| `note` | não | Texto livre |
+| `slots` | sim | Nome em maiúsculas → lista de fragmentos de regex, já normalizados (minúsculas, sem pontuação, contrações expandidas). Uma entrada pode usar `{NOME}` de outra lista ou de um padrão do código; uma referência circular é erro. Onde a combinação livre gera erro (*a bread*, *two friend*), a entrada guarda a frase inteira. |
+
+As listas crescem com as respostas reais, depois das etapas de qualidade ([03](../docs/03-requisitos-do-app.md#respostas-pessoais-moldes)).
+
+Algumas lacunas não estão no arquivo: são padrões em `python/fluency/judge/frames.py` (`PATTERNS`).
+
+| Lacuna | Tipo | O que aceita |
+|---|---|---|
+| `TIME`, `DAY`, `NUMBER`, `N2`, `YEAR` | fechada | Hora, dia da semana, número, número de 2 a 99 e ano de 1900 a 2099 |
+| `JOB`, `THING`, `ORG_NAME`, `PLACE_NAME` | aberta (`OPEN_PATTERNS`) | Profissão, tarefa ou coisa, nome de empresa e nome de lugar, em texto livre, com algumas recusas |
+
+Uma resposta aceita só por causa de uma lacuna aberta também vai para a revisão diária (`via_open_slot()`; [03](../docs/03-requisitos-do-app.md#respostas-pessoais-moldes)). Quatro listas também servem de recusa: `ORG_NAME` não aceita o que está em `WORKPLACE` e `INSTITUTION` (*I work at bank*), e `PLACE_NAME` não aceita o que está em `THE_PLACE` e `NO_PLACE` (*He lives in USA*).
+
+## `content/contractions/contractions.json`: as fichas de contrações
+
+No topo:
+
+| Campo | Obrigatório | O que é |
+|---|---|---|
+| `note` | não | Texto livre |
+| `key_pt` | sim | A chave de leitura das aproximações, em português. O `REVIEW.md` mostra esta. |
+| `key_en` | não | A mesma chave em inglês, com os mesmos itens. O código não lê. |
+| `items` | sim | As 70 fichas (abaixo) |
+
+Cada ficha:
+
+| Campo | Obrigatório | O que é |
+|---|---|---|
+| `contraction` | sim | A contração ou redução (*I'm*, *gonna*). Não pode repetir. |
+| `group` | sim | `be`, `have`, `will`, `would_had`, `negative`, `modal_have`, `let` ou `reduction` |
+| `register` | sim | `standard`, `informal` ou `nonstandard` |
+| `written` | não | `false` quando a forma não se escreve (hoje só *hafta*). Aí os exemplos não precisam trazer a contração. |
+| `full` | sim | As formas cheias. Todas, quando há ambiguidade (*I'd* = *I would*, *I had*). |
+| `ipa_us`, `ipa_uk` | sim | IPA no estilo dos dicionários, entre barras (`/aɪm/`). O validador compara o americano com o `ipa_dict` baixado; uma diferença vira nota, não erro. |
+| `sounds_like` | sim | A aproximação para quem fala português, pela pronúncia americana (*Áim*). Começa com maiúscula e usa só as letras da chave. |
+| `sounds_like_uk` | não | A aproximação britânica, só quando ela muda muito |
+| `warnings_en`, `warnings_pt` | sim | Os avisos onde a aproximação engana, em inglês e em português, em igual número |
+| `examples` | sim | Frases com a contração. Numa ficha `standard`, nenhuma regra fixa pode disparar. |
+| `wrong` | não | Pares `{"wrong", "right"}` de erro típico. Nenhuma regra fixa pode disparar na forma certa. |
+| `rule_ids` | não | IDs de `rules.jsonl` |
+| `audio` | não | O lugar do áudio da ficha. Hoje é `null` em todas, e o formato do valor ainda não foi definido. |
+| `status` | sim | `draft` ou `reviewed` |
+
+## Sintaxe dos moldes
+
+Definida no início de `python/fluency/judge/frames.py`:
+
+| Sintaxe | O que é |
+|---|---|
+| `(a\|b)` | Alternativas. Podem ficar uma dentro da outra. |
+| `[x]` | Trecho opcional |
+| `{SLOT}` | Lacuna: um padrão do código ou uma lista de `slots.json` |
+
+Exemplo: `I [usually] (wake|get) up at {TIME}.` aceita *I usually wake up at 7 a.m.* e *I get up at seven.*, e recusa *I wakes up at seven.*
+
+- A comparação é feita depois do normalizador, na resposta e no molde: minúsculas, sem pontuação, contrações sem ambiguidade expandidas. Por isso, *I'm* no molde aceita *I am* na resposta.
+- Os espaços em volta de `[` e `(` não mudam nada: cada palavra leva o próprio espaço. Por isso, `[s]` colado numa palavra não é um sufixo opcional (`dog[s]` aceita *dog s*); escreva `(dog|dogs)`.
+- As regras fixas rodam antes dos moldes ([03](../docs/03-requisitos-do-app.md#respostas-pessoais-moldes)).
+
+### A estrutura tem outra sintaxe
+
+No campo `structure`, o que o usuário vê é diferente:
+
+- `[job]` é uma lacuna para preencher, e não um trecho opcional;
+- `a/an` e `He's/She's` são alternativas, separadas por `/`;
+- ` / `, com espaços, separa duas estruturas inteiras (*Yes, I like it. / Yes, I love it.*).
+
+Para conferir, o build preenche cada lacuna com um valor típico (`STRUCTURE_FILL`, em `build_week01.py`). Uma lacuna nova precisa de um valor ali.
+
+## `pipeline/`: fontes, catálogos e manifesto
+
+### `sources.json`
+
+As fontes baixadas pelo `fluency.pipeline.fetch`. Tem um `note`, a lista `sources` e a lista `manual`.
+
+| Campo | Obrigatório | O que é |
+|---|---|---|
+| `id` | sim | O nome da fonte. Vira a pasta em `tmp/downloads/tier<N>/<id>/`. |
+| `tier` | sim | O bloco de download. O tier 1 tem os dados básicos, necessários para montar a lição e validar as fichas. |
+| `license` | sim | A licença, registrada mesmo para uso pessoal |
+| `method` | sim | `http` (arquivos) ou `git` (clone raso) |
+| `base`, `files` | em `http` | O endereço-base e os arquivos. Cada arquivo é um caminho ou `{"path", "save_as"}`, quando o nome salvo muda. |
+| `mirrors` | não (só em `http`) | Endereços-base alternativos, tentados em ordem |
+| `url` | em `git` | O repositório |
+| `notes` | não | Observação |
+
+Cada item de `manual` (`id`, `reason`, `url`) é uma fonte que precisa de download à mão. O `--list` mostra essas fontes.
+
+### `feeds.json`
+
+As fontes de áudio com transcrição, baixadas em partes pelo `fluency.pipeline.catalog`.
+
+| Campo | Obrigatório | O que é |
+|---|---|---|
+| `id` | sim | O nome da fonte. Dá nome ao catálogo e à pasta `tmp/downloads/feeds/<id>/`. |
+| `name` | sim | O nome legível |
+| `rss` | sim, menos em `voa_zone` | O feed |
+| `type`, `zone` | só na VOA | `voa_zone` e a seção de artigos do site, lida no lugar do feed |
+| `max_pages` | não (só em `voa_zone`) | Limite de páginas lidas da seção. Sem ele, 1000. Hoje nenhuma fonte usa. |
+| `transcript` | sim | Como achar a transcrição: `bbc_6min_page`, `ted_page`, `item_link`, `changelog_repo`, `podcast_tag`, `npr_transcript`, `site_page` ou `quanta_tag` |
+| `show_dir` | em `changelog_repo` | A pasta do programa no repositório de transcrições do Changelog (tier 1) |
+| `site` | em `site_page` | O site onde ficam as páginas dos episódios |
+| `posts_api` | em `quanta_tag` | A API de posts da Quanta |
+| `audio_host` | não | Baixa o áudio direto desse host, sem os redirecionamentos de rastreio |
+| `license` | sim | A licença |
+| `caveat` | não | Um aviso sobre a fonte |
+
+### `manifest.lock.json`
+
+O registro de tudo o que foi baixado, para conferir os arquivos ou baixar tudo de novo. É gravado pelo `fetch` e pelo `catalog fetch`. Cada chave é um caminho relativo a `tmp/downloads/`.
+
+| Entrada | Chave | Campos |
+|---|---|---|
+| Arquivo (`http`) | `tier<N>/<fonte>/<arquivo>` | `source`, `url` (o endereço usado, que pode ser um espelho), `license`, `size` (bytes), `sha256` e `fetched_at` (UTC) |
+| Repositório (`git`) | `tier<N>/<fonte>` | `source`, `url`, `license`, `commit` e `fetched_at` |
+| Episódio | `feeds/<fonte>/<item>/audio.mp3` | `source`, `url`, `license`, `size`, `sha256` e `transcript` (o endereço da transcrição usada) |
+
+Só o áudio do episódio tem checksum. A transcrição fica ao lado, em `transcript.html` (ou `transcript.txt`, quando a fonte usa `podcast_tag`); no Changelog, ela vem do repositório de transcrições.
+
+### `catalog/<id>.jsonl` e `catalog/<id>.md`
+
+A lista de episódios de cada fonte de `feeds.json`. **O `.md` é a vista editável e manda nas marcações:** marque `- [x]` no que quer baixar. Os dois arquivos são reescritos pelo `catalog refresh`, `select` e `fetch`.
+
+Cada linha do `.jsonl`:
+
+| Campo | Obrigatório | O que é |
+|---|---|---|
+| `id` | sim | O ID do episódio: o número nas fontes do Changelog (com o programa na frente quando o episódio é de outro programa do feed), o número do artigo na VOA, `ep-AAMMDD` na BBC e, nas outras fontes, `AAAAMMDD-` mais 8 caracteres de hash |
+| `date` | sim | `AAAA-MM-DD` |
+| `title` | sim | O título |
+| `page` | sim | A página do episódio, como vem no feed |
+| `audio` | sim | O endereço do áudio. Na VOA, fica `null` até o download. |
+| `audio_bytes` | sim | O tamanho informado pelo feed (0 quando não informa). É atualizado no download. |
+| `transcript` | sim | O endereço da transcrição, `repo:<caminho>` no Changelog, ou `null` quando não há. O `refresh` desmarca episódio sem transcrição. |
+| `selected` | sim | A marcação, copiada do `.md` |
+| `note` | não | O motivo de uma falha no download (`falhou: …`) |
+
+Cada linha do `.md`: ``- [x] `id` data · título · tamanho · com/sem transcrição``, com a nota quando há e ✅ quando o episódio já está no manifesto.
+
+### `candidates-2026-10-25.md`
+
+A pesquisa de podcasts candidatos, verificada em 2026-10-25, com transcrição, licença e motivo de cada escolha ou descarte. Está datada no nome.
+
+## `cmudict/`
+
+O `cmudict.dict` é o dicionário de pronúncia da Carnegie Mellon, com a licença BSD em `LICENSE`. É uma cópia do download `tmp/downloads/tier1/cmudict/` (commit `7479086` no manifesto), commitada porque a regra fixa do *a/an* (LN-A-AN) depende dele.
+
+- Cada linha tem a palavra e os fonemas: `'cause K AH0 Z`. O código usa a primeira pronúncia de cada palavra (ignora as variantes `palavra(2)`) e decide *an* quando o primeiro fonema é vogal.
+- **Sem o arquivo, a regra do *a/an* não dispara, e não há aviso** (`load_cmudict()` em `python/fluency/judge/lint.py`).
+
+## `reminders/fluency-lab.ics`
+
+Os lembretes provisórios até o app existir, para adicionar ao calendário do celular. **É gerado por `python/fluency/reminders/make_ics.py`:** para mudar dias e horários, edite `EVENTS` no script e rode de novo.
+
+## Como regenerar e validar
+
+Sempre da raiz do repositório, no formato `PYTHONPATH=python python3 -B -m fluency.<pacote>.<script>`. O `-B` evita gravar `__pycache__`. O passo a passo do setup está no [README](../README.md#passo-a-passo).
+
+| Comando | O que faz | Grava | Precisa do download |
+|---|---|---|---|
+| `fluency.content.build_week01` | Monta a lição 1 e confere os itens | `items.jsonl` e `REVIEW.md` da lição | Tier 1 (ManyThings e Octanove) |
+| `fluency.content.validate_rules` | Valida as regras | `rules/REVIEW.md`, só sem erro | Não |
+| `fluency.content.validate_contractions` | Valida as fichas | `contractions/REVIEW.md`, só sem problema | Tier 1 (`ipa_dict`) |
+| `fluency.content.eval_linters [--scan N] [--report data/content/linters/EVAL.md]` | Testes das regras fixas e conjunto de referência; com `--scan`, frases do Tatoeba | Só com `--report` | Só com `--scan` (Tatoeba) |
+| `fluency.content.eval_frames [--battery <arquivo>] [--all]` | Julga uma bateria (sem `--battery`, a `frame-battery.jsonl`) | Nada | Não |
+| `fluency.judge.frames` | Testes internos dos moldes | Nada | Não |
+| `fluency.judge.lint "<frase>"` | Mostra as regras fixas que disparam | Nada | Não |
+| `fluency.content.apply_rule_changes <changes.json> [--sources …]` | Aplica um arquivo de mudanças às regras | `rules.jsonl` | Não |
+| `fluency.golden_set.validate`, `render`, `score`, `score_stt` | O conjunto de referência ([README](golden-set/README.md)) | `render` e os `--report` | Não |
+| `fluency.pipeline.fetch --tier N` / `--only <id>` / `--list` | Baixa as fontes de `sources.json` | `tmp/downloads/` e o manifesto | — |
+| `fluency.pipeline.catalog refresh` / `status` / `select` / `fetch` | Atualiza, mostra, marca e baixa os episódios | Os catálogos; o `fetch` também `tmp/downloads/feeds/` e o manifesto | — |
+| `fluency.reminders.make_ics` | Gera os lembretes | `reminders/fluency-lab.ics` | Não |
+
+**Depois de mudar o código do julgamento** (`python/fluency/judge/`), os resultados não podem mudar sem intenção, porque o serviço do app usa o mesmo código ([07](../docs/07-pontos-em-aberto.md), item 51). Confira:
+
+1. `fluency.judge.frames` dá `OK`;
+2. `fluency.content.eval_frames` dá os mesmos números de antes nas três baterias;
+3. `fluency.content.eval_linters` passa, com 0 falso positivo no conjunto de referência;
+4. `fluency.golden_set.validate` dá 0 erros;
+5. `fluency.content.build_week01` e os validadores deixam o `git status` limpo.
+
+## Caminhos antigos → novos
+
+Os registros históricos (`verification-*.md`, `changes-*.json`, o [doc 09](../docs/09-revisao-critica-2026-10-24.md)) citam os caminhos de antes da reorganização das pastas (2026-10-27).
+
+| Antes | Agora |
+|---|---|
+| `content/scripts/<script>.py` | `python/fluency/content/<script>.py` |
+| `content/scripts/lint.py`, `content/scripts/frames.py` | `python/fluency/judge/lint.py`, `python/fluency/judge/frames.py` |
+| `golden-set/scripts/gs_common.py` | `python/fluency/golden_set/common.py`. O normalizador (`normalize`, `tokens`) foi para `python/fluency/judge/normalize.py`. |
+| `golden-set/scripts/<script>.py` | `python/fluency/golden_set/<script>.py` |
+| `pipeline/fetch.py`, `pipeline/catalog.py` | `python/fluency/pipeline/` |
+| `reminders/make_ics.py` | `python/fluency/reminders/make_ics.py` |
+| `content/<pasta>/` | `data/content/<pasta>/` |
+| `golden-set/<arquivo>` | `data/golden-set/<arquivo>` |
+| `pipeline/` (`sources.json`, `feeds.json`, `manifest.lock.json`, `catalog/`, `candidates-*.md`) | `data/pipeline/` |
+| `reminders/fluency-lab.ics` | `data/reminders/fluency-lab.ics` |
+| `data/tier<N>/…`, `data/feeds/…` (downloads) | `tmp/downloads/tier<N>/…`, `tmp/downloads/feeds/…` |
+| `data/tier1/cmudict/cmudict.dict`, usado pela regra do *a/an* | `data/cmudict/cmudict.dict` (cópia commitada) |
+| Chaves do manifesto `data/tier1/…`, `data/feeds/…` | `tier1/…`, `feeds/…`, relativas a `tmp/downloads/` |
+| `python3 content/scripts/build_week01.py`; `cd golden-set && python3 scripts/validate.py` | `PYTHONPATH=python python3 -B -m fluency.content.build_week01`; `… -m fluency.golden_set.validate`, da raiz |

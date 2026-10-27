@@ -1,5 +1,5 @@
-"""Valida as fichas de contrações (content/contractions/contractions.json) e gera
-content/contractions/REVIEW.md.
+"""Valida as fichas de contrações (data/content/contractions/contractions.json) e gera
+data/content/contractions/REVIEW.md.
 
 Confere: campos obrigatórios, grupo e registro, IPA bem formado, aproximação
 dentro da chave de leitura, exemplos com a contração e sem regra fixa
@@ -7,7 +7,7 @@ disparando, formas certas dos erros típicos sem regra fixa. O IPA americano é
 comparado com o ipa_dict local; diferença vira nota, não erro (o ipa_dict tem
 variantes e algumas formas raras).
 
-Uso: python3 content/scripts/validate_contractions.py
+Uso, da raiz do repositório: PYTHONPATH=python python3 -m fluency.content.validate_contractions
 """
 
 import json
@@ -91,7 +91,7 @@ def check(data, linter, ipa_dict, rule_ids):
 
 
 def render_review(data):
-    lines = ["# Contrações e reduções: revisão", "", "Gerado por `content/scripts/validate_contractions.py`. Não edite à mão.",
+    lines = ["# Contrações e reduções: revisão", "", "Gerado por `python/fluency/content/validate_contractions.py`. Não edite à mão.",
              "", "## Chave de leitura das aproximações", ""]
     lines += [f"- {k}" for k in data["key_pt"]]
     group = None

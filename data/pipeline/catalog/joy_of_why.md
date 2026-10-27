@@ -1,6 +1,6 @@
 # The Joy of Why (Quanta Magazine)
 
-Licença: © Quanta Magazine / Simons Foundation: uso pessoal. Marque `[x]` no que quer baixar e rode `python3 pipeline/catalog.py fetch`.
+Licença: © Quanta Magazine / Simons Foundation: uso pessoal. Marque `[x]` no que quer baixar e rode `PYTHONPATH=python python3 -m fluency.pipeline.catalog fetch`.
 
 Total: 77 · marcados: 30 (3.2 GB) · já baixados: 30
 

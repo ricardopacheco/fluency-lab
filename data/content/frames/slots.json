@@ -1,5 +1,5 @@
 {
- "note": "Listas fechadas dos moldes, lidas por content/scripts/frames.py. Cada entrada é um trecho de regex já normalizado (minúsculas, sem pontuação, contrações expandidas). {NOME} insere outra lacuna. Onde a combinação livre gera erro (a bread, two friend), a entrada guarda a frase inteira. As listas crescem com as respostas reais, depois das etapas de qualidade (docs/03).",
+ "note": "Listas fechadas dos moldes, lidas por python/fluency/judge/frames.py. Cada entrada é um trecho de regex já normalizado (minúsculas, sem pontuação, contrações expandidas). {NOME} insere outra lacuna. Onde a combinação livre gera erro (a bread, two friend), a entrada guarda a frase inteira. As listas crescem com as respostas reais, depois das etapas de qualidade (docs/03).",
  "slots": {
   "LANG": [
    "portuguese",

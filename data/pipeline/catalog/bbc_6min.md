@@ -1,6 +1,6 @@
 # BBC Learning English: 6 Minute English
 
-Licença: BBC: uso pessoal, não comercial. Marque `[x]` no que quer baixar e rode `python3 pipeline/catalog.py fetch`.
+Licença: BBC: uso pessoal, não comercial. Marque `[x]` no que quer baixar e rode `PYTHONPATH=python python3 -m fluency.pipeline.catalog fetch`.
 
 Total: 346 · marcados: 346 (1.4 GB) · já baixados: 332
 
