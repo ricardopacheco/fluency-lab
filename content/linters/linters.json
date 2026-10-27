@@ -401,6 +401,47 @@
    }
   },
   {
+   "id": "LN-EXPERIENCE-IN-JOB",
+   "rule_id": "R-EXPERIENCE-AS",
+   "type": "preposition",
+   "pattern": "\\bexperience\\s+in\\s+(?:(?:a|an|the)\\s+)?(?:\\w+\\s+){0,2}(?:{JOB_NOUN})\\b(?=\\s*[.,!?;]|\\s*$)",
+   "tests": {
+    "hit": [
+     "I have 8 years of experience in backend developer.",
+     "I have experience in software engineer."
+    ],
+    "miss": [
+     "I have 8 years of experience as a backend developer.",
+     "I have experience in backend development.",
+     "I have experience in developer tools."
+    ]
+   }
+  },
+  {
+   "id": "LN-SHORT-ANS-CONTRACTION",
+   "rule_id": "P-CONTRACTIONS",
+   "type": "contraction",
+   "pattern": "\\b(?:i'm|you're|we're|they're|he's|she's|it's|i've|you've|we've|they've|i'll|you'll|we'll|they'll|he'll|she'll|it'll|i'd|you'd|we'd|they'd|he'd|she'd)(?=\\s*(?:[!?]|\\.(?!\\s*\\.)|$))",
+   "tests": {
+    "hit": [
+     "Yes, I'm.",
+     "Yes, he's!",
+     "Yes, I've.",
+     "I don't know where she's."
+    ],
+    "miss": [
+     "Yes, I am.",
+     "I'm a developer.",
+     "I'm, like, really tired.",
+     "He's here.",
+     "No, I'm not.",
+     "Yes, it's Tom's.",
+     "I'm... going to cry now.",
+     "He's . . . he's always talking nonsense."
+    ]
+   }
+  },
+  {
    "id": "LN-HAVE-EXIST",
    "rule_id": "R-THERE-BE",
    "type": "there_be",
@@ -891,6 +932,27 @@
     "miss": [
      "I went to the store to buy milk.",
      "I'm looking for a job."
+    ]
+   }
+  },
+  {
+   "id": "LN-FOR-BASE-VERB",
+   "rule_id": "R-VP-PURPOSE",
+   "type": "verb_pattern",
+   "pattern": "\\bfor\\s+(?:{PURPOSE_VERB_ONLY})\\b(?![-'])",
+   "tests": {
+    "hit": [
+     "I'm working on a new feature for improve performance.",
+     "I went there for see my mother.",
+     "We use it for create reports."
+    ],
+    "miss": [
+     "I'm working on a new feature to improve performance.",
+     "Autumn is the best season for study.",
+     "He's gay for pay.",
+     "We're ready for take off.",
+     "I did it for seeing her.",
+     "Thanks for the know-how."
     ]
    }
   },
@@ -1463,6 +1525,62 @@
      "She's an engineer.",
      "Company A is bigger than B.",
      "A is the first letter."
+    ]
+   }
+  },
+  {
+   "id": "LN-JOB-MODIFIER-AFTER",
+   "rule_id": "R-WO-ADJ-NOUN",
+   "type": "word_order",
+   "pattern": "\\b(?:a|an|the|my|his|her|our|their|your|this|that|as|is|am|are|was|were)\\s+(?:{JOB_NOUN})\\s+(?:{JOB_CLASSIFIER})\\b(?=\\s*[.,!?;]|\\s*$|\\s+(?:at|for|in|on|with)\\b)",
+   "tests": {
+    "hit": [
+     "I'm a developer backend.",
+     "I'm a developer backend at Nubank.",
+     "She's a lawyer criminal.",
+     "He works as an engineer software.",
+     "My current role is developer backend.",
+     "I'm a developer Python.",
+     "I'm a developer Java at Nubank."
+    ],
+    "miss": [
+     "I'm a backend developer.",
+     "I'm a developer, backend and frontend.",
+     "I asked the developer software questions.",
+     "I'm a Python developer.",
+     "I asked the developer Python questions."
+    ]
+   }
+  },
+  {
+   "id": "LN-ADJ-AFTER-NOUN",
+   "rule_id": "R-WO-ADJ-NOUN",
+   "type": "word_order",
+   "pattern": "\\b(?:a|an|the|my|his|her|our|their|your|this|that)\\s+(?:{THING_NOUN})\\s+(?:(?:very|really|quite|pretty|so|extremely|super|too)\\s+)?(?:{PLAIN_ADJ})(?=\\s*[.,!?;]|\\s*$)",
+   "unless": [
+    "\\b(?:(?:re)?paint|(?:re)?paints|(?:re)?painted|(?:re)?painting|buy|buys|bought|sell|sells|sold|dye|dyes|dyed|make|makes|made|making|keep|keeps|kept|leave|leaves|left|turn|turns|turned|get|gets|got|find|finds|found|want|wants|wanted|like|likes|liked|prefer|prefers|preferred|colou?r|colou?rs|colou?red|consider|considers|considered|call|calls|called|think|thinks|thought|thinking|imagine|imagined|judge|judged|deem|deemed|declare|declared|render|renders|rendered|wipe|wiped|drive|drives|drove|driven|hit|cut)\\b"
+   ],
+   "unless_before": [
+    "\\b(?:is|are|was|were|isn't|aren't|wasn't|weren't)\\s*$"
+   ],
+   "tests": {
+    "hit": [
+     "I have a car red.",
+     "I'm working on a feature new.",
+     "I'm working on a project very important.",
+     "I have a job really boring."
+    ],
+    "miss": [
+     "I have a red car.",
+     "I painted my car black.",
+     "Is the car new?",
+     "Why is your car blue?",
+     "I think the house is big.",
+     "I wish I could buy that house cheap.",
+     "I thought the house beautiful.",
+     "Tom lives in an apartment complex.",
+     "I need a house big enough for my family.",
+     "I'm working on a project new to me."
     ]
    }
   }

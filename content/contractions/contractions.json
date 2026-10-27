@@ -1,0 +1,2296 @@
+{
+ "note": "Fichas de contrações e reduções (item 44, docs/03 'Contrações: como soam'). IPA no estilo dos dicionários (Cambridge/Longman): EUA com /oʊ/, /ɑː/, /r/; Reino Unido com /əʊ/, /ɒ/, sem r final. 'sounds_like' é a aproximação para quem fala português, pela pronúncia americana; 'sounds_like_uk' só aparece quando o britânico muda muito. O áudio entra depois, no app (campo audio). Escritas pelo Claude; reviewed em 2026-10-25, depois de duas verificações (verification-1.md e verification-2.md).",
+ "key_en": [
+  "Accent marks show the strong syllable and the vowel quality: á, é (open, as in 'pé'), ê (closed, as in 'você'), í, ó (open, as in 'pó'), ô (closed, as in 'avô'), ú, and â (as in 'câmara', but without the nasal sound), which is the strong /ʌ/ of doesn't = 'Dâzant'. é also stands for the English /æ/ of can't = 'Ként' and that's = 'Déts', a vowel more open than 'pé', almost á.",
+  "A vowel without an accent is weak. An unaccented a is the neutral vowel /ə/, like the final a of 'casa' said quickly.",
+  "R at the start: the r of 'rato' (the English h). r between vowels: the light r of 'caro' (an American t between vowels becomes this sound: it'll = 'Íral'). r at the end or before a consonant: the English r, with the tongue tip curled back, like the 'caipira' r of 'porta'.",
+  "Ch as in 'chá' (/ʃ/). Tch as in 'tchau'. i before a vowel is the English y: iú as in 'you' (you'd = 'Iúd'), British you're = 'Ió'. u before a vowel is the English w (we're = 'Uír'). G is always the g of 'gato', even before i: gimme = 'Gími', not 'Jími'.",
+  "D at the start of they're, that's, there's and the other th- forms (they've, they'll, they'd, that'll, that'd): an approximation of th (/ð/); the card warns about it. In don't, doesn't, didn't and dunno it is a real d.",
+  "A final consonant ends cleanly, with no vowel after it: 'Íts', not 'Ítis'."
+ ],
+ "key_pt": [
+  "Acento: marca a sílaba forte e o timbre da vogal: á, é (aberto, de 'pé'), ê (fechado, de 'você'), í, ó (aberto, de 'pó'), ô (fechado, de 'avô'), ú, e â (de 'câmara', mas sem o som nasal), que é o /ʌ/ forte de doesn't = 'Dâzant'. O é também representa o /æ/ do inglês de can't = 'Ként' e that's = 'Déts', uma vogal mais aberta que a de 'pé', quase á.",
+  "Vogal sem acento é fraca. O a sem acento é a vogal neutra /ə/, como o a final de 'casa' falado rápido.",
+  "R no começo: o r de 'rato' (o h do inglês). r entre vogais: o r fraco de 'caro' (o t americano entre vogais vira esse som: it'll = 'Íral'). r no fim ou antes de consoante: o r do inglês, com a ponta da língua dobrada para trás, como o r 'caipira' de 'porta'.",
+  "Ch como em 'chá' (/ʃ/). Tch como em 'tchau'. i antes de vogal é o y do inglês: iú como em 'you' (you'd = 'Iúd'), you're britânico = 'Ió'. u antes de vogal é o w do inglês (we're = 'Uír'). G é sempre o g de 'gato', mesmo antes de i: gimme = 'Gími', e não 'Jími'.",
+  "D no começo de they're, that's, there's e das outras formas com th- (they've, they'll, they'd, that'll, that'd): aproximação do th (/ð/); a ficha avisa. Em don't, doesn't, didn't e dunno é um d de verdade.",
+  "Consoante final termina seco, sem vogal depois: 'Íts', e não 'Ítis'."
+ ],
+ "items": [
+  {
+   "contraction": "I'm",
+   "group": "be",
+   "register": "standard",
+   "full": [
+    "I am"
+   ],
+   "ipa_us": [
+    "/aɪm/",
+    "/əm/"
+   ],
+   "ipa_uk": [
+    "/aɪm/"
+   ],
+   "sounds_like": "Áim",
+   "warnings_en": [
+    "In fast speech it can shrink to /əm/, but the m must still be heard: it carries the verb.",
+    "At the end of a short answer, don't contract: Yes, I am (not Yes, I'm).",
+    "Close the lips on the final m: Áim is not the nasal 'im' of 'sim'."
+   ],
+   "warnings_pt": [
+    "Na fala rápida pode encolher para /əm/, mas o m precisa aparecer: é ele que carrega o verbo.",
+    "No fim de uma resposta curta, não contraia: Yes, I am (e não Yes, I'm).",
+    "Feche os lábios no m final: Áim não é o 'im' nasal de 'sim'."
+   ],
+   "examples": [
+    "I'm a backend developer.",
+    "I'm not sure yet."
+   ],
+   "wrong": [
+    {
+     "wrong": "I tired today.",
+     "right": "I'm tired today."
+    },
+    {
+     "wrong": "Yes, I'm.",
+     "right": "Yes, I am."
+    }
+   ],
+   "rule_ids": [
+    "P-CONTRACTIONS"
+   ],
+   "audio": null,
+   "status": "reviewed"
+  },
+  {
+   "contraction": "you're",
+   "group": "be",
+   "register": "standard",
+   "full": [
+    "you are"
+   ],
+   "ipa_us": [
+    "/jʊr/",
+    "/jɚ/"
+   ],
+   "ipa_uk": [
+    "/jɔː/",
+    "/jʊə/"
+   ],
+   "sounds_like": "Iúr",
+   "sounds_like_uk": "Ió",
+   "warnings_en": [
+    "It sounds the same as your, in both American and British English: you're = you are; your = possessive (your car).",
+    "The final r is the English r, with the tongue tip curled back, never the r of 'rato'."
+   ],
+   "warnings_pt": [
+    "Soa igual a your, tanto no inglês americano quanto no britânico: you're = you are; your = possessivo (your car).",
+    "O r final é o r do inglês, com a ponta da língua dobrada para trás, nunca o r de 'rato'."
+   ],
+   "examples": [
+    "You're right.",
+    "You're welcome."
+   ],
+   "wrong": [
+    {
+     "wrong": "Your right.",
+     "right": "You're right."
+    }
+   ],
+   "audio": null,
+   "status": "reviewed"
+  },
+  {
+   "contraction": "he's",
+   "group": "be",
+   "register": "standard",
+   "full": [
+    "he is",
+    "he has"
+   ],
+   "ipa_us": [
+    "/hiːz/"
+   ],
+   "ipa_uk": [
+    "/hiːz/"
+   ],
+   "sounds_like": "Ríz",
+   "warnings_en": [
+    "The 's is a z sound: Ríz, not Rís.",
+    "'s + -ing or an adjective = is (he's working, he's tired); 's + been = has (he's been there). With other past participles it can be either: he's arrived = he has arrived, but he's married or he's called Mark = he is (adjective or passive)."
+   ],
+   "warnings_pt": [
+    "O 's tem som de z: Ríz, e não Rís.",
+    "'s + -ing ou adjetivo = is (he's working, he's tired); 's + been = has (he's been there). Com outros particípios pode ser os dois: he's arrived = he has arrived, mas he's married ou he's called Mark = he is (adjetivo ou passiva)."
+   ],
+   "examples": [
+    "He's a teacher.",
+    "He's been to Japan twice."
+   ],
+   "rule_ids": [
+    "P-H-R"
+   ],
+   "audio": null,
+   "status": "reviewed"
+  },
+  {
+   "contraction": "she's",
+   "group": "be",
+   "register": "standard",
+   "full": [
+    "she is",
+    "she has"
+   ],
+   "ipa_us": [
+    "/ʃiːz/"
+   ],
+   "ipa_uk": [
+    "/ʃiːz/"
+   ],
+   "sounds_like": "Chíz",
+   "warnings_en": [
+    "The 's is a z sound: Chíz, not Chís.",
+    "It starts with the soft ch of 'chá'; cheese starts with tch."
+   ],
+   "warnings_pt": [
+    "O 's tem som de z: Chíz, e não Chís.",
+    "Começa com o ch suave de 'chá'; cheese começa com tch."
+   ],
+   "examples": [
+    "She's my best friend.",
+    "She's already left."
+   ],
+   "audio": null,
+   "status": "reviewed"
+  },
+  {
+   "contraction": "it's",
+   "group": "be",
+   "register": "standard",
+   "full": [
+    "it is",
+    "it has"
+   ],
+   "ipa_us": [
+    "/ɪts/"
+   ],
+   "ipa_uk": [
+    "/ɪts/"
+   ],
+   "sounds_like": "Íts",
+   "warnings_en": [
+    "Short i and no vowel after ts: Íts, not Ítis.",
+    "Its (no apostrophe) is the possessive: the company and its office."
+   ],
+   "warnings_pt": [
+    "O i é curto e não há vogal depois do ts: Íts, e não Ítis.",
+    "Its (sem apóstrofo) é o possessivo: the company and its office."
+   ],
+   "examples": [
+    "It's cold today.",
+    "It's been a long day."
+   ],
+   "wrong": [
+    {
+     "wrong": "Is cold today.",
+     "right": "It's cold today."
+    }
+   ],
+   "rule_ids": [
+    "R-SUBJ-IT",
+    "P-I-IH"
+   ],
+   "audio": null,
+   "status": "reviewed"
+  },
+  {
+   "contraction": "we're",
+   "group": "be",
+   "register": "standard",
+   "full": [
+    "we are"
+   ],
+   "ipa_us": [
+    "/wɪr/"
+   ],
+   "ipa_uk": [
+    "/wɪə/"
+   ],
+   "sounds_like": "Uír",
+   "sounds_like_uk": "Uía",
+   "warnings_en": [
+    "Don't confuse it with were (past): we're = 'Uír', were = 'Uêr'."
+   ],
+   "warnings_pt": [
+    "Não confunda com were (passado): we're = 'Uír', were = 'Uêr'."
+   ],
+   "examples": [
+    "We're on the same team.",
+    "We're having lunch now."
+   ],
+   "audio": null,
+   "status": "reviewed"
+  },
+  {
+   "contraction": "they're",
+   "group": "be",
+   "register": "standard",
+   "full": [
+    "they are"
+   ],
+   "ipa_us": [
+    "/ðer/"
+   ],
+   "ipa_uk": [
+    "/ðeə/"
+   ],
+   "sounds_like": "Dér",
+   "sounds_like_uk": "Déa",
+   "warnings_en": [
+    "The th is /ð/: the tip of the tongue touches the upper teeth, with voice. It is not a d.",
+    "It sounds the same as there and their."
+   ],
+   "warnings_pt": [
+    "O th é /ð/: a ponta da língua encosta nos dentes de cima, com voz. Não é um d.",
+    "Soa igual a there e their."
+   ],
+   "examples": [
+    "They're from Brazil.",
+    "They're working from home today."
+   ],
+   "wrong": [
+    {
+     "wrong": "Their from Brazil.",
+     "right": "They're from Brazil."
+    }
+   ],
+   "rule_ids": [
+    "P-TH"
+   ],
+   "audio": null,
+   "status": "reviewed"
+  },
+  {
+   "contraction": "that's",
+   "group": "be",
+   "register": "standard",
+   "full": [
+    "that is",
+    "that has"
+   ],
+   "ipa_us": [
+    "/ðæts/"
+   ],
+   "ipa_uk": [
+    "/ðæts/"
+   ],
+   "sounds_like": "Déts",
+   "warnings_en": [
+    "The th is /ð/, not a d.",
+    "The vowel is more open than the é of 'pé', almost á."
+   ],
+   "warnings_pt": [
+    "O th é /ð/, não um d.",
+    "A vogal é mais aberta que o é de 'pé', quase á."
+   ],
+   "examples": [
+    "That's a good idea.",
+    "That's been my experience too."
+   ],
+   "rule_ids": [
+    "P-TH",
+    "P-AE-EH"
+   ],
+   "audio": null,
+   "status": "reviewed"
+  },
+  {
+   "contraction": "there's",
+   "group": "be",
+   "register": "standard",
+   "full": [
+    "there is",
+    "there has"
+   ],
+   "ipa_us": [
+    "/ðerz/"
+   ],
+   "ipa_uk": [
+    "/ðeəz/"
+   ],
+   "sounds_like": "Dérz",
+   "sounds_like_uk": "Déaz",
+   "warnings_en": [
+    "The th is /ð/, not a d.",
+    "In casual speech many people say there's with a plural (there's two problems); in careful speech, use there are."
+   ],
+   "warnings_pt": [
+    "O th é /ð/, não um d.",
+    "Na fala informal muita gente diz there's com plural (there's two problems); na fala cuidadosa, use there are."
+   ],
+   "examples": [
+    "There's a meeting at ten.",
+    "There's been a problem with the server."
+   ],
+   "wrong": [
+    {
+     "wrong": "Have a meeting at ten.",
+     "right": "There's a meeting at ten."
+    }
+   ],
+   "rule_ids": [
+    "R-THERE-BE",
+    "P-TH"
+   ],
+   "audio": null,
+   "status": "reviewed"
+  },
+  {
+   "contraction": "here's",
+   "group": "be",
+   "register": "standard",
+   "full": [
+    "here is"
+   ],
+   "ipa_us": [
+    "/hɪrz/"
+   ],
+   "ipa_uk": [
+    "/hɪəz/"
+   ],
+   "sounds_like": "Rírz",
+   "sounds_like_uk": "Ríaz",
+   "warnings_en": [
+    "The h is the r of 'rato', never silent."
+   ],
+   "warnings_pt": [
+    "O h é o r de 'rato', nunca mudo."
+   ],
+   "examples": [
+    "Here's the link.",
+    "Here's what I think."
+   ],
+   "rule_ids": [
+    "P-H-R"
+   ],
+   "audio": null,
+   "status": "reviewed"
+  },
+  {
+   "contraction": "what's",
+   "group": "be",
+   "register": "standard",
+   "full": [
+    "what is",
+    "what has"
+   ],
+   "ipa_us": [
+    "/wʌts/",
+    "/wɑːts/"
+   ],
+   "ipa_uk": [
+    "/wɒts/"
+   ],
+   "sounds_like": "Uâts",
+   "sounds_like_uk": "Uóts",
+   "warnings_en": [
+    "The wh is just a w.",
+    "In casual speech, 's can also be does: What's that mean? = What does that mean?"
+   ],
+   "warnings_pt": [
+    "O wh é só um w.",
+    "Na fala informal, o 's também pode ser does: What's that mean? = What does that mean?"
+   ],
+   "examples": [
+    "What's the plan for today?",
+    "What's happened to the server?"
+   ],
+   "audio": null,
+   "status": "reviewed"
+  },
+  {
+   "contraction": "where's",
+   "group": "be",
+   "register": "standard",
+   "full": [
+    "where is",
+    "where has"
+   ],
+   "ipa_us": [
+    "/werz/"
+   ],
+   "ipa_uk": [
+    "/weəz/"
+   ],
+   "sounds_like": "Uérz",
+   "sounds_like_uk": "Uéaz",
+   "warnings_en": [
+    "The wh is just a w."
+   ],
+   "warnings_pt": [
+    "O wh é só um w."
+   ],
+   "examples": [
+    "Where's the meeting room?",
+    "Where's my phone?"
+   ],
+   "audio": null,
+   "status": "reviewed"
+  },
+  {
+   "contraction": "who's",
+   "group": "be",
+   "register": "standard",
+   "full": [
+    "who is",
+    "who has"
+   ],
+   "ipa_us": [
+    "/huːz/"
+   ],
+   "ipa_uk": [
+    "/huːz/"
+   ],
+   "sounds_like": "Rúz",
+   "warnings_en": [
+    "It sounds exactly like whose: who's = who is or who has; whose asks about the owner (whose laptop?)."
+   ],
+   "warnings_pt": [
+    "Soa igual a whose: who's = who is ou who has; whose pergunta de quem é (whose laptop?)."
+   ],
+   "examples": [
+    "Who's on the call?",
+    "Who's seen my keys?"
+   ],
+   "wrong": [
+    {
+     "wrong": "Who's laptop is this?",
+     "right": "Whose laptop is this?"
+    }
+   ],
+   "rule_ids": [
+    "P-H-R"
+   ],
+   "audio": null,
+   "status": "reviewed"
+  },
+  {
+   "contraction": "how's",
+   "group": "be",
+   "register": "standard",
+   "full": [
+    "how is",
+    "how has"
+   ],
+   "ipa_us": [
+    "/haʊz/"
+   ],
+   "ipa_uk": [
+    "/haʊz/"
+   ],
+   "sounds_like": "Ráuz",
+   "warnings_en": [
+    "The 's is a z sound: Ráuz, not Ráus.",
+    "In casual speech, 's can also be does: How's that sound? = How does that sound?"
+   ],
+   "warnings_pt": [
+    "O 's tem som de z: Ráuz, e não Ráus.",
+    "Na fala informal, o 's também pode ser does: How's that sound? = How does that sound?"
+   ],
+   "examples": [
+    "How's it going?",
+    "How's your week been?"
+   ],
+   "rule_ids": [
+    "P-H-R"
+   ],
+   "audio": null,
+   "status": "reviewed"
+  },
+  {
+   "contraction": "I've",
+   "group": "have",
+   "register": "standard",
+   "full": [
+    "I have"
+   ],
+   "ipa_us": [
+    "/aɪv/"
+   ],
+   "ipa_uk": [
+    "/aɪv/"
+   ],
+   "sounds_like": "Áiv",
+   "warnings_en": [
+    "The v is short but must be heard: I've worked (present perfect) is not I worked (past).",
+    "At the end of a short answer, don't contract: Yes, I have (not Yes, I've)."
+   ],
+   "warnings_pt": [
+    "O v é curto, mas precisa aparecer: I've worked (present perfect) não é I worked (passado).",
+    "No fim de uma resposta curta, não contraia: Yes, I have (e não Yes, I've)."
+   ],
+   "examples": [
+    "I've worked here since 2020.",
+    "I've never been to London."
+   ],
+   "wrong": [
+    {
+     "wrong": "Yes, I've.",
+     "right": "Yes, I have."
+    }
+   ],
+   "rule_ids": [
+    "P-CONTRACTIONS"
+   ],
+   "audio": null,
+   "status": "reviewed"
+  },
+  {
+   "contraction": "you've",
+   "group": "have",
+   "register": "standard",
+   "full": [
+    "you have"
+   ],
+   "ipa_us": [
+    "/juːv/"
+   ],
+   "ipa_uk": [
+    "/juːv/"
+   ],
+   "sounds_like": "Iúv",
+   "warnings_en": [
+    "The v is short but must be heard."
+   ],
+   "warnings_pt": [
+    "O v é curto, mas precisa aparecer."
+   ],
+   "examples": [
+    "You've done a great job.",
+    "You've been really helpful."
+   ],
+   "audio": null,
+   "status": "reviewed"
+  },
+  {
+   "contraction": "we've",
+   "group": "have",
+   "register": "standard",
+   "full": [
+    "we have"
+   ],
+   "ipa_us": [
+    "/wiːv/"
+   ],
+   "ipa_uk": [
+    "/wiːv/"
+   ],
+   "sounds_like": "Uív",
+   "warnings_en": [
+    "The v is short but must be heard: we've finished is not we finished."
+   ],
+   "warnings_pt": [
+    "O v é curto, mas precisa aparecer: we've finished não é we finished."
+   ],
+   "examples": [
+    "We've finished the project.",
+    "We've got a problem."
+   ],
+   "audio": null,
+   "status": "reviewed"
+  },
+  {
+   "contraction": "they've",
+   "group": "have",
+   "register": "standard",
+   "full": [
+    "they have"
+   ],
+   "ipa_us": [
+    "/ðeɪv/"
+   ],
+   "ipa_uk": [
+    "/ðeɪv/"
+   ],
+   "sounds_like": "Dêiv",
+   "warnings_en": [
+    "The th is /ð/, not a d."
+   ],
+   "warnings_pt": [
+    "O th é /ð/, não um d."
+   ],
+   "examples": [
+    "They've just arrived.",
+    "They've moved to Lisbon."
+   ],
+   "rule_ids": [
+    "P-TH"
+   ],
+   "audio": null,
+   "status": "reviewed"
+  },
+  {
+   "contraction": "I'll",
+   "group": "will",
+   "register": "standard",
+   "full": [
+    "I will"
+   ],
+   "ipa_us": [
+    "/aɪl/"
+   ],
+   "ipa_uk": [
+    "/aɪl/"
+   ],
+   "sounds_like": "Áil",
+   "warnings_en": [
+    "The final l doesn't become a 'u' as in 'Brasil': the tip of the tongue touches the ridge behind the upper teeth.",
+    "In fast speech I'll is easy to miss, but it changes the meaning: I'll call you is a promise; I call you is a habit."
+   ],
+   "warnings_pt": [
+    "O l final não vira 'u' como em 'Brasil': a ponta da língua encosta atrás dos dentes de cima.",
+    "Na fala rápida o I'll passa fácil, mas muda o sentido: I'll call you é uma promessa; I call you é um hábito."
+   ],
+   "examples": [
+    "I'll call you later.",
+    "I'll send you the link."
+   ],
+   "wrong": [
+    {
+     "wrong": "I call you tomorrow.",
+     "right": "I'll call you tomorrow."
+    }
+   ],
+   "rule_ids": [
+    "P-FINAL-L-TI"
+   ],
+   "audio": null,
+   "status": "reviewed"
+  },
+  {
+   "contraction": "you'll",
+   "group": "will",
+   "register": "standard",
+   "full": [
+    "you will"
+   ],
+   "ipa_us": [
+    "/juːl/"
+   ],
+   "ipa_uk": [
+    "/juːl/"
+   ],
+   "sounds_like": "Iúl",
+   "warnings_en": [
+    "The final l doesn't become a 'u'."
+   ],
+   "warnings_pt": [
+    "O l final não vira 'u'."
+   ],
+   "examples": [
+    "You'll love it.",
+    "You'll need a password."
+   ],
+   "audio": null,
+   "status": "reviewed",
+   "rule_ids": [
+    "P-FINAL-L-TI"
+   ]
+  },
+  {
+   "contraction": "he'll",
+   "group": "will",
+   "register": "standard",
+   "full": [
+    "he will"
+   ],
+   "ipa_us": [
+    "/hiːl/"
+   ],
+   "ipa_uk": [
+    "/hiːl/"
+   ],
+   "sounds_like": "Ríl",
+   "warnings_en": [
+    "The final l doesn't become a 'u'."
+   ],
+   "warnings_pt": [
+    "O l final não vira 'u'."
+   ],
+   "examples": [
+    "He'll be here soon.",
+    "He'll call you back."
+   ],
+   "rule_ids": [
+    "P-H-R",
+    "P-FINAL-L-TI"
+   ],
+   "audio": null,
+   "status": "reviewed"
+  },
+  {
+   "contraction": "she'll",
+   "group": "will",
+   "register": "standard",
+   "full": [
+    "she will"
+   ],
+   "ipa_us": [
+    "/ʃiːl/"
+   ],
+   "ipa_uk": [
+    "/ʃiːl/"
+   ],
+   "sounds_like": "Chíl",
+   "warnings_en": [
+    "The final l doesn't become a 'u'."
+   ],
+   "warnings_pt": [
+    "O l final não vira 'u'."
+   ],
+   "examples": [
+    "She'll start next week.",
+    "She'll be fine."
+   ],
+   "audio": null,
+   "status": "reviewed",
+   "rule_ids": [
+    "P-FINAL-L-TI"
+   ]
+  },
+  {
+   "contraction": "it'll",
+   "group": "will",
+   "register": "standard",
+   "full": [
+    "it will"
+   ],
+   "ipa_us": [
+    "/ˈɪtəl/"
+   ],
+   "ipa_uk": [
+    "/ˈɪtəl/"
+   ],
+   "sounds_like": "Íral",
+   "sounds_like_uk": "Ítal",
+   "warnings_en": [
+    "In American English the t between vowels becomes a quick r, like the r of 'caro'.",
+    "The final l doesn't become a 'u'."
+   ],
+   "warnings_pt": [
+    "No inglês americano o t entre vogais vira um r rápido, como o r de 'caro'.",
+    "O l final não vira 'u'."
+   ],
+   "examples": [
+    "It'll be fine.",
+    "It'll take about an hour."
+   ],
+   "audio": null,
+   "status": "reviewed",
+   "rule_ids": [
+    "P-I-IH",
+    "P-FINAL-L-TI"
+   ]
+  },
+  {
+   "contraction": "we'll",
+   "group": "will",
+   "register": "standard",
+   "full": [
+    "we will"
+   ],
+   "ipa_us": [
+    "/wiːl/"
+   ],
+   "ipa_uk": [
+    "/wiːl/"
+   ],
+   "sounds_like": "Uíl",
+   "warnings_en": [
+    "Long í, as in wheel; will has a short i."
+   ],
+   "warnings_pt": [
+    "O í é longo, como em wheel; will tem i curto."
+   ],
+   "examples": [
+    "We'll see.",
+    "We'll talk about it tomorrow."
+   ],
+   "rule_ids": [
+    "P-I-IH"
+   ],
+   "audio": null,
+   "status": "reviewed"
+  },
+  {
+   "contraction": "they'll",
+   "group": "will",
+   "register": "standard",
+   "full": [
+    "they will"
+   ],
+   "ipa_us": [
+    "/ðeɪl/"
+   ],
+   "ipa_uk": [
+    "/ðeɪl/"
+   ],
+   "sounds_like": "Dêil",
+   "warnings_en": [
+    "The th is /ð/, not a d.",
+    "The final l doesn't become a 'u'."
+   ],
+   "warnings_pt": [
+    "O th é /ð/, não um d.",
+    "O l final não vira 'u'."
+   ],
+   "examples": [
+    "They'll arrive at six.",
+    "They'll let us know."
+   ],
+   "rule_ids": [
+    "P-TH",
+    "P-FINAL-L-TI"
+   ],
+   "audio": null,
+   "status": "reviewed"
+  },
+  {
+   "contraction": "that'll",
+   "group": "will",
+   "register": "standard",
+   "full": [
+    "that will"
+   ],
+   "ipa_us": [
+    "/ˈðætəl/"
+   ],
+   "ipa_uk": [
+    "/ˈðætəl/"
+   ],
+   "sounds_like": "Déral",
+   "sounds_like_uk": "Détal",
+   "warnings_en": [
+    "The th is /ð/, not a d.",
+    "In American English the t between vowels becomes a quick r, like the r of 'caro'.",
+    "Common in speech, less common in writing."
+   ],
+   "warnings_pt": [
+    "O th é /ð/, não um d.",
+    "No inglês americano o t entre vogais vira um r rápido, como o r de 'caro'.",
+    "Comum na fala, menos comum na escrita."
+   ],
+   "examples": [
+    "That'll be great.",
+    "That'll be ten dollars."
+   ],
+   "rule_ids": [
+    "P-TH",
+    "P-AE-EH"
+   ],
+   "audio": null,
+   "status": "reviewed"
+  },
+  {
+   "contraction": "I'd",
+   "group": "would_had",
+   "register": "standard",
+   "full": [
+    "I would",
+    "I had"
+   ],
+   "ipa_us": [
+    "/aɪd/"
+   ],
+   "ipa_uk": [
+    "/aɪd/"
+   ],
+   "sounds_like": "Áid",
+   "warnings_en": [
+    "Before a consonant the d almost disappears (I'd like), but it can't be missing: it marks would.",
+    "'d + base verb = would (I'd go); 'd + past participle = had (I'd gone); 'd better = had better.",
+    "'d rather = would rather: I'd rather stay home."
+   ],
+   "warnings_pt": [
+    "Antes de consoante o d quase some (I'd like), mas não pode faltar: é ele que marca o would.",
+    "'d + verbo base = would (I'd go); 'd + particípio = had (I'd gone); 'd better = had better.",
+    "'d rather = would rather: I'd rather stay home."
+   ],
+   "examples": [
+    "I'd like a coffee, please.",
+    "I'd already left when you called."
+   ],
+   "wrong": [
+    {
+     "wrong": "I like a coffee, please.",
+     "right": "I'd like a coffee, please."
+    }
+   ],
+   "audio": null,
+   "status": "reviewed"
+  },
+  {
+   "contraction": "you'd",
+   "group": "would_had",
+   "register": "standard",
+   "full": [
+    "you would",
+    "you had"
+   ],
+   "ipa_us": [
+    "/juːd/"
+   ],
+   "ipa_uk": [
+    "/juːd/"
+   ],
+   "sounds_like": "Iúd",
+   "warnings_en": [
+    "You'd better = you had better: strong advice or a warning."
+   ],
+   "warnings_pt": [
+    "You'd better = you had better: conselho forte ou aviso."
+   ],
+   "examples": [
+    "You'd love this place.",
+    "You'd better hurry."
+   ],
+   "audio": null,
+   "status": "reviewed"
+  },
+  {
+   "contraction": "he'd",
+   "group": "would_had",
+   "register": "standard",
+   "full": [
+    "he would",
+    "he had"
+   ],
+   "ipa_us": [
+    "/hiːd/"
+   ],
+   "ipa_uk": [
+    "/hiːd/"
+   ],
+   "sounds_like": "Ríd",
+   "warnings_en": [
+    "'d + base verb = would (he'd like); 'd + past participle = had (he'd seen)."
+   ],
+   "warnings_pt": [
+    "'d + verbo base = would (he'd like); 'd + particípio = had (he'd seen)."
+   ],
+   "examples": [
+    "He'd like to join us.",
+    "He'd never seen snow before."
+   ],
+   "rule_ids": [
+    "P-H-R"
+   ],
+   "audio": null,
+   "status": "reviewed"
+  },
+  {
+   "contraction": "she'd",
+   "group": "would_had",
+   "register": "standard",
+   "full": [
+    "she would",
+    "she had"
+   ],
+   "ipa_us": [
+    "/ʃiːd/"
+   ],
+   "ipa_uk": [
+    "/ʃiːd/"
+   ],
+   "sounds_like": "Chíd",
+   "warnings_en": [
+    "'d + base verb = would (she'd love); 'd + past participle = had (she'd eaten)."
+   ],
+   "warnings_pt": [
+    "'d + verbo base = would (she'd love); 'd + particípio = had (she'd eaten)."
+   ],
+   "examples": [
+    "She'd love to come.",
+    "She'd already eaten."
+   ],
+   "audio": null,
+   "status": "reviewed"
+  },
+  {
+   "contraction": "it'd",
+   "group": "would_had",
+   "register": "standard",
+   "full": [
+    "it would",
+    "it had"
+   ],
+   "ipa_us": [
+    "/ˈɪtəd/"
+   ],
+   "ipa_uk": [
+    "/ˈɪtəd/"
+   ],
+   "sounds_like": "Írad",
+   "sounds_like_uk": "Ítad",
+   "warnings_en": [
+    "Two syllables. In American English the t becomes a quick r, like the r of 'caro'.",
+    "Common in speech, rare in writing."
+   ],
+   "warnings_pt": [
+    "Duas sílabas. No inglês americano o t vira um r rápido, como o r de 'caro'.",
+    "Comum na fala, raro na escrita."
+   ],
+   "examples": [
+    "It'd be nice to see you.",
+    "It'd be easier to call."
+   ],
+   "audio": null,
+   "status": "reviewed",
+   "rule_ids": [
+    "P-I-IH"
+   ]
+  },
+  {
+   "contraction": "we'd",
+   "group": "would_had",
+   "register": "standard",
+   "full": [
+    "we would",
+    "we had"
+   ],
+   "ipa_us": [
+    "/wiːd/"
+   ],
+   "ipa_uk": [
+    "/wiːd/"
+   ],
+   "sounds_like": "Uíd",
+   "warnings_en": [
+    "We'd better = we had better."
+   ],
+   "warnings_pt": [
+    "We'd better = we had better."
+   ],
+   "examples": [
+    "We'd like to book a table.",
+    "We'd better leave now."
+   ],
+   "audio": null,
+   "status": "reviewed"
+  },
+  {
+   "contraction": "they'd",
+   "group": "would_had",
+   "register": "standard",
+   "full": [
+    "they would",
+    "they had"
+   ],
+   "ipa_us": [
+    "/ðeɪd/"
+   ],
+   "ipa_uk": [
+    "/ðeɪd/"
+   ],
+   "sounds_like": "Dêid",
+   "warnings_en": [
+    "The th is /ð/, not a d.",
+    "'d + base verb = would; 'd + past participle = had."
+   ],
+   "warnings_pt": [
+    "O th é /ð/, não um d.",
+    "'d + verbo base = would; 'd + particípio = had."
+   ],
+   "examples": [
+    "They'd like more time.",
+    "They'd already gone home."
+   ],
+   "rule_ids": [
+    "P-TH"
+   ],
+   "audio": null,
+   "status": "reviewed"
+  },
+  {
+   "contraction": "that'd",
+   "group": "would_had",
+   "register": "standard",
+   "full": [
+    "that would",
+    "that had"
+   ],
+   "ipa_us": [
+    "/ˈðætəd/"
+   ],
+   "ipa_uk": [
+    "/ˈðætəd/"
+   ],
+   "sounds_like": "Dérad",
+   "sounds_like_uk": "Détad",
+   "warnings_en": [
+    "The th is /ð/, not a d.",
+    "In American English the t becomes a quick r, like the r of 'caro'.",
+    "Common in speech, less common in writing."
+   ],
+   "warnings_pt": [
+    "O th é /ð/, não um d.",
+    "No inglês americano o t vira um r rápido, como o r de 'caro'.",
+    "Comum na fala, menos comum na escrita."
+   ],
+   "examples": [
+    "That'd be great, thanks.",
+    "That'd take too long."
+   ],
+   "rule_ids": [
+    "P-TH",
+    "P-AE-EH"
+   ],
+   "audio": null,
+   "status": "reviewed"
+  },
+  {
+   "contraction": "isn't",
+   "group": "negative",
+   "register": "standard",
+   "full": [
+    "is not"
+   ],
+   "ipa_us": [
+    "/ˈɪzənt/"
+   ],
+   "ipa_uk": [
+    "/ˈɪzənt/"
+   ],
+   "sounds_like": "Ízant",
+   "warnings_en": [
+    "The second syllable is almost just nt: Íz-nt."
+   ],
+   "warnings_pt": [
+    "A segunda sílaba é quase só nt: Íz-nt."
+   ],
+   "examples": [
+    "It isn't ready yet.",
+    "She isn't at home."
+   ],
+   "audio": null,
+   "status": "reviewed",
+   "rule_ids": [
+    "P-I-IH"
+   ]
+  },
+  {
+   "contraction": "aren't",
+   "group": "negative",
+   "register": "standard",
+   "full": [
+    "are not"
+   ],
+   "ipa_us": [
+    "/ɑːrnt/"
+   ],
+   "ipa_uk": [
+    "/ɑːnt/"
+   ],
+   "sounds_like": "Árnt",
+   "sounds_like_uk": "Ánt",
+   "warnings_en": [
+    "Aren't I? is the normal question tag after I am: I'm late, aren't I?"
+   ],
+   "warnings_pt": [
+    "Aren't I? é o tag normal depois de I am: I'm late, aren't I?"
+   ],
+   "examples": [
+    "They aren't here yet.",
+    "We aren't sure."
+   ],
+   "rule_ids": [
+    "R-Q-TAG"
+   ],
+   "audio": null,
+   "status": "reviewed"
+  },
+  {
+   "contraction": "wasn't",
+   "group": "negative",
+   "register": "standard",
+   "full": [
+    "was not"
+   ],
+   "ipa_us": [
+    "/ˈwʌzənt/",
+    "/ˈwɑːzənt/"
+   ],
+   "ipa_uk": [
+    "/ˈwɒzənt/"
+   ],
+   "sounds_like": "Uâzant",
+   "sounds_like_uk": "Uózant",
+   "warnings_en": [
+    "The second syllable is almost just nt."
+   ],
+   "warnings_pt": [
+    "A segunda sílaba é quase só nt."
+   ],
+   "examples": [
+    "It wasn't my fault.",
+    "He wasn't at the meeting."
+   ],
+   "audio": null,
+   "status": "reviewed"
+  },
+  {
+   "contraction": "weren't",
+   "group": "negative",
+   "register": "standard",
+   "full": [
+    "were not"
+   ],
+   "ipa_us": [
+    "/wɝːnt/"
+   ],
+   "ipa_uk": [
+    "/wɜːnt/"
+   ],
+   "sounds_like": "Uêrnt",
+   "sounds_like_uk": "Uênt",
+   "warnings_en": [
+    "Usually one syllable, Uêrnt; in American English a two-syllable form, with a small vowel between the r and the nt, is also heard. The vowel is the one of were, not the é of where."
+   ],
+   "warnings_pt": [
+    "Normalmente uma sílaba só, Uêrnt; no inglês americano também se ouve uma forma de duas sílabas, com uma vogal pequena entre o r e o nt. A vogal é a de were, e não o é de where."
+   ],
+   "examples": [
+    "They weren't happy.",
+    "We weren't ready."
+   ],
+   "audio": null,
+   "status": "reviewed"
+  },
+  {
+   "contraction": "don't",
+   "group": "negative",
+   "register": "standard",
+   "full": [
+    "do not"
+   ],
+   "ipa_us": [
+    "/doʊnt/"
+   ],
+   "ipa_uk": [
+    "/dəʊnt/"
+   ],
+   "sounds_like": "Dôunt",
+   "warnings_en": [
+    "Use don't with I, you, we and they; with he, she and it, use doesn't."
+   ],
+   "warnings_pt": [
+    "Use don't com I, you, we e they; com he, she e it, use doesn't."
+   ],
+   "examples": [
+    "I don't like coffee.",
+    "Don't worry."
+   ],
+   "wrong": [
+    {
+     "wrong": "She don't work here.",
+     "right": "She doesn't work here."
+    }
+   ],
+   "rule_ids": [
+    "R-PS-NEG"
+   ],
+   "audio": null,
+   "status": "reviewed"
+  },
+  {
+   "contraction": "doesn't",
+   "group": "negative",
+   "register": "standard",
+   "full": [
+    "does not"
+   ],
+   "ipa_us": [
+    "/ˈdʌzənt/"
+   ],
+   "ipa_uk": [
+    "/ˈdʌzənt/"
+   ],
+   "sounds_like": "Dâzant",
+   "warnings_en": [
+    "After doesn't, the verb has no -s: she doesn't work (not works)."
+   ],
+   "warnings_pt": [
+    "Depois de doesn't, o verbo fica sem -s: she doesn't work (e não works)."
+   ],
+   "examples": [
+    "He doesn't eat meat.",
+    "It doesn't matter."
+   ],
+   "wrong": [
+    {
+     "wrong": "He doesn't works on Fridays.",
+     "right": "He doesn't work on Fridays."
+    }
+   ],
+   "rule_ids": [
+    "R-PS-NEG"
+   ],
+   "audio": null,
+   "status": "reviewed"
+  },
+  {
+   "contraction": "didn't",
+   "group": "negative",
+   "register": "standard",
+   "full": [
+    "did not"
+   ],
+   "ipa_us": [
+    "/ˈdɪdənt/"
+   ],
+   "ipa_uk": [
+    "/ˈdɪdənt/"
+   ],
+   "sounds_like": "Dídant",
+   "warnings_en": [
+    "The second syllable is almost just nt.",
+    "After didn't, use the base verb: I didn't go (not went).",
+    "The d before i is a real d, not 'dj': Dídant, not 'Djídant'."
+   ],
+   "warnings_pt": [
+    "A segunda sílaba é quase só nt.",
+    "Depois de didn't, use o verbo base: I didn't go (e não went).",
+    "O d antes de i é um d de verdade, não 'dj': Dídant, e não 'Djídant'."
+   ],
+   "examples": [
+    "I didn't see the message.",
+    "We didn't have time."
+   ],
+   "wrong": [
+    {
+     "wrong": "I didn't went to work.",
+     "right": "I didn't go to work."
+    }
+   ],
+   "rule_ids": [
+    "R-PAST-DID-BASE",
+    "P-FINAL-L-TI",
+    "P-I-IH"
+   ],
+   "audio": null,
+   "status": "reviewed"
+  },
+  {
+   "contraction": "haven't",
+   "group": "negative",
+   "register": "standard",
+   "full": [
+    "have not"
+   ],
+   "ipa_us": [
+    "/ˈhævənt/"
+   ],
+   "ipa_uk": [
+    "/ˈhævənt/"
+   ],
+   "sounds_like": "Révant",
+   "warnings_en": [
+    "The h is the r of 'rato'; the vowel is more open than the é of 'pé'."
+   ],
+   "warnings_pt": [
+    "O h é o r de 'rato'; a vogal é mais aberta que o é de 'pé'."
+   ],
+   "examples": [
+    "I haven't finished yet.",
+    "We haven't met."
+   ],
+   "rule_ids": [
+    "P-H-R",
+    "P-AE-EH"
+   ],
+   "audio": null,
+   "status": "reviewed"
+  },
+  {
+   "contraction": "hasn't",
+   "group": "negative",
+   "register": "standard",
+   "full": [
+    "has not"
+   ],
+   "ipa_us": [
+    "/ˈhæzənt/"
+   ],
+   "ipa_uk": [
+    "/ˈhæzənt/"
+   ],
+   "sounds_like": "Rézant",
+   "warnings_en": [
+    "The s sounds like z."
+   ],
+   "warnings_pt": [
+    "O s soa como z."
+   ],
+   "examples": [
+    "She hasn't called back.",
+    "It hasn't rained this week."
+   ],
+   "rule_ids": [
+    "P-H-R",
+    "P-AE-EH"
+   ],
+   "audio": null,
+   "status": "reviewed"
+  },
+  {
+   "contraction": "hadn't",
+   "group": "negative",
+   "register": "standard",
+   "full": [
+    "had not"
+   ],
+   "ipa_us": [
+    "/ˈhædənt/"
+   ],
+   "ipa_uk": [
+    "/ˈhædənt/"
+   ],
+   "sounds_like": "Rédant",
+   "warnings_en": [
+    "The second syllable is almost just nt."
+   ],
+   "warnings_pt": [
+    "A segunda sílaba é quase só nt."
+   ],
+   "examples": [
+    "I hadn't seen that movie before.",
+    "They hadn't arrived yet."
+   ],
+   "rule_ids": [
+    "P-H-R",
+    "P-AE-EH"
+   ],
+   "audio": null,
+   "status": "reviewed"
+  },
+  {
+   "contraction": "won't",
+   "group": "negative",
+   "register": "standard",
+   "full": [
+    "will not"
+   ],
+   "ipa_us": [
+    "/woʊnt/"
+   ],
+   "ipa_uk": [
+    "/wəʊnt/"
+   ],
+   "sounds_like": "Uôunt",
+   "warnings_en": [
+    "Don't confuse it with want (/wɑːnt/, 'Uánt'): I won't go is not I want to go. The difference is the vowel."
+   ],
+   "warnings_pt": [
+    "Não confunda com want (/wɑːnt/, 'Uánt'): I won't go não é I want to go. A diferença está na vogal."
+   ],
+   "examples": [
+    "I won't be late.",
+    "It won't take long."
+   ],
+   "audio": null,
+   "status": "reviewed"
+  },
+  {
+   "contraction": "wouldn't",
+   "group": "negative",
+   "register": "standard",
+   "full": [
+    "would not"
+   ],
+   "ipa_us": [
+    "/ˈwʊdənt/"
+   ],
+   "ipa_uk": [
+    "/ˈwʊdənt/"
+   ],
+   "sounds_like": "Uúdant",
+   "warnings_en": [
+    "The l is silent."
+   ],
+   "warnings_pt": [
+    "O l é mudo."
+   ],
+   "examples": [
+    "I wouldn't do that.",
+    "She wouldn't tell me."
+   ],
+   "audio": null,
+   "status": "reviewed"
+  },
+  {
+   "contraction": "can't",
+   "group": "negative",
+   "register": "standard",
+   "full": [
+    "cannot"
+   ],
+   "ipa_us": [
+    "/kænt/"
+   ],
+   "ipa_uk": [
+    "/kɑːnt/"
+   ],
+   "sounds_like": "Ként",
+   "sounds_like_uk": "Kánt",
+   "warnings_en": [
+    "In American English the final t is barely heard. The difference from can is the vowel and the stress: I can go (/kən/, weak, 'kan') versus I can't go (/kænt/, strong)."
+   ],
+   "warnings_pt": [
+    "No inglês americano o t final mal se ouve. A diferença para can está na vogal e na força: I can go (/kən/, fraco, 'kan') × I can't go (/kænt/, forte)."
+   ],
+   "examples": [
+    "I can't hear you.",
+    "We can't start without her."
+   ],
+   "rule_ids": [
+    "P-AE-EH"
+   ],
+   "audio": null,
+   "status": "reviewed"
+  },
+  {
+   "contraction": "couldn't",
+   "group": "negative",
+   "register": "standard",
+   "full": [
+    "could not"
+   ],
+   "ipa_us": [
+    "/ˈkʊdənt/"
+   ],
+   "ipa_uk": [
+    "/ˈkʊdənt/"
+   ],
+   "sounds_like": "Kúdant",
+   "warnings_en": [
+    "The l is silent."
+   ],
+   "warnings_pt": [
+    "O l é mudo."
+   ],
+   "examples": [
+    "I couldn't sleep last night.",
+    "Sorry, I couldn't make it."
+   ],
+   "audio": null,
+   "status": "reviewed"
+  },
+  {
+   "contraction": "shouldn't",
+   "group": "negative",
+   "register": "standard",
+   "full": [
+    "should not"
+   ],
+   "ipa_us": [
+    "/ˈʃʊdənt/"
+   ],
+   "ipa_uk": [
+    "/ˈʃʊdənt/"
+   ],
+   "sounds_like": "Chúdant",
+   "warnings_en": [
+    "The l is silent."
+   ],
+   "warnings_pt": [
+    "O l é mudo."
+   ],
+   "examples": [
+    "You shouldn't work so late.",
+    "We shouldn't wait."
+   ],
+   "audio": null,
+   "status": "reviewed"
+  },
+  {
+   "contraction": "mustn't",
+   "group": "negative",
+   "register": "standard",
+   "full": [
+    "must not"
+   ],
+   "ipa_us": [
+    "/ˈmʌsənt/"
+   ],
+   "ipa_uk": [
+    "/ˈmʌsənt/"
+   ],
+   "sounds_like": "Mâssant",
+   "warnings_en": [
+    "The first t is silent: Mâssant.",
+    "Mustn't means it is not allowed; for 'it is not necessary', use don't have to. More common in British English."
+   ],
+   "warnings_pt": [
+    "O primeiro t é mudo: Mâssant.",
+    "Mustn't quer dizer que não pode; para 'não precisa', use don't have to. Mais comum no inglês britânico."
+   ],
+   "examples": [
+    "You mustn't tell anyone.",
+    "We mustn't forget the deadline."
+   ],
+   "rule_ids": [
+    "R-MUST-HAVE-TO"
+   ],
+   "audio": null,
+   "status": "reviewed"
+  },
+  {
+   "contraction": "needn't",
+   "group": "negative",
+   "register": "standard",
+   "full": [
+    "need not"
+   ],
+   "ipa_us": [
+    "/ˈniːdənt/"
+   ],
+   "ipa_uk": [
+    "/ˈniːdənt/"
+   ],
+   "sounds_like": "Nídant",
+   "warnings_en": [
+    "Mostly British and a little formal; Americans usually say don't need to."
+   ],
+   "warnings_pt": [
+    "Mais britânico e um pouco formal; os americanos costumam dizer don't need to."
+   ],
+   "examples": [
+    "You needn't worry.",
+    "You needn't come if you're busy."
+   ],
+   "audio": null,
+   "status": "reviewed"
+  },
+  {
+   "contraction": "ain't",
+   "group": "negative",
+   "register": "nonstandard",
+   "full": [
+    "am not",
+    "is not",
+    "are not",
+    "has not",
+    "have not"
+   ],
+   "ipa_us": [
+    "/eɪnt/"
+   ],
+   "ipa_uk": [
+    "/eɪnt/"
+   ],
+   "sounds_like": "Êint",
+   "warnings_en": [
+    "Very common in songs, films and casual speech, but considered incorrect in standard English. Understand it; don't use it in a meeting or an interview."
+   ],
+   "warnings_pt": [
+    "Muito comum em músicas, filmes e na fala informal, mas considerado errado no inglês padrão. Entenda; não use em reunião nem em entrevista."
+   ],
+   "examples": [
+    "It ain't over yet.",
+    "I ain't got time for this."
+   ],
+   "audio": null,
+   "status": "reviewed"
+  },
+  {
+   "contraction": "should've",
+   "group": "modal_have",
+   "register": "standard",
+   "full": [
+    "should have"
+   ],
+   "ipa_us": [
+    "/ˈʃʊdəv/"
+   ],
+   "ipa_uk": [
+    "/ˈʃʊdəv/"
+   ],
+   "sounds_like": "Chúdav",
+   "warnings_en": [
+    "Because of the sound, many people write should of, which is wrong."
+   ],
+   "warnings_pt": [
+    "Por causa do som, muita gente escreve should of, o que está errado."
+   ],
+   "examples": [
+    "I should've called you.",
+    "You should've seen it."
+   ],
+   "wrong": [
+    {
+     "wrong": "I should of called you.",
+     "right": "I should've called you."
+    }
+   ],
+   "rule_ids": [
+    "P-CONTRACTIONS"
+   ],
+   "audio": null,
+   "status": "reviewed"
+  },
+  {
+   "contraction": "would've",
+   "group": "modal_have",
+   "register": "standard",
+   "full": [
+    "would have"
+   ],
+   "ipa_us": [
+    "/ˈwʊdəv/"
+   ],
+   "ipa_uk": [
+    "/ˈwʊdəv/"
+   ],
+   "sounds_like": "Uúdav",
+   "warnings_en": [
+    "Never would of in writing.",
+    "The l is silent."
+   ],
+   "warnings_pt": [
+    "Nunca would of na escrita.",
+    "O l é mudo."
+   ],
+   "examples": [
+    "I would've helped you.",
+    "It would've been easier."
+   ],
+   "wrong": [
+    {
+     "wrong": "I would of helped you.",
+     "right": "I would've helped you."
+    }
+   ],
+   "rule_ids": [
+    "R-COND-3"
+   ],
+   "audio": null,
+   "status": "reviewed"
+  },
+  {
+   "contraction": "could've",
+   "group": "modal_have",
+   "register": "standard",
+   "full": [
+    "could have"
+   ],
+   "ipa_us": [
+    "/ˈkʊdəv/"
+   ],
+   "ipa_uk": [
+    "/ˈkʊdəv/"
+   ],
+   "sounds_like": "Kúdav",
+   "warnings_en": [
+    "Never could of in writing.",
+    "The l is silent."
+   ],
+   "warnings_pt": [
+    "Nunca could of na escrita.",
+    "O l é mudo."
+   ],
+   "examples": [
+    "We could've won.",
+    "You could've told me."
+   ],
+   "wrong": [
+    {
+     "wrong": "You could of told me.",
+     "right": "You could've told me."
+    }
+   ],
+   "audio": null,
+   "status": "reviewed"
+  },
+  {
+   "contraction": "might've",
+   "group": "modal_have",
+   "register": "standard",
+   "full": [
+    "might have"
+   ],
+   "ipa_us": [
+    "/ˈmaɪtəv/"
+   ],
+   "ipa_uk": [
+    "/ˈmaɪtəv/"
+   ],
+   "sounds_like": "Máirav",
+   "sounds_like_uk": "Máitav",
+   "warnings_en": [
+    "In American English the t becomes a quick r, like the r of 'caro'."
+   ],
+   "warnings_pt": [
+    "No inglês americano o t vira um r rápido, como o r de 'caro'."
+   ],
+   "examples": [
+    "I might've left it at home.",
+    "She might've missed the bus."
+   ],
+   "audio": null,
+   "status": "reviewed"
+  },
+  {
+   "contraction": "must've",
+   "group": "modal_have",
+   "register": "standard",
+   "full": [
+    "must have"
+   ],
+   "ipa_us": [
+    "/ˈmʌstəv/"
+   ],
+   "ipa_uk": [
+    "/ˈmʌstəv/"
+   ],
+   "sounds_like": "Mâstav",
+   "warnings_en": [
+    "Must've is for a logical conclusion about the past (you must've been tired), not for obligation."
+   ],
+   "warnings_pt": [
+    "Must've é para uma conclusão lógica sobre o passado (you must've been tired), não para obrigação."
+   ],
+   "examples": [
+    "You must've been tired.",
+    "I must've forgotten."
+   ],
+   "audio": null,
+   "status": "reviewed"
+  },
+  {
+   "contraction": "let's",
+   "group": "let",
+   "register": "standard",
+   "full": [
+    "let us"
+   ],
+   "ipa_us": [
+    "/lets/"
+   ],
+   "ipa_uk": [
+    "/lets/"
+   ],
+   "sounds_like": "Léts",
+   "warnings_en": [
+    "Let's makes a suggestion (let's go); lets, without the apostrophe, is let with he, she or it (she lets me use her car).",
+    "The full form let us sounds very formal, and let us go can also mean 'allow us to go'.",
+    "The negative is let's not: let's not argue. Let's don't is wrong."
+   ],
+   "warnings_pt": [
+    "Let's faz uma sugestão (let's go); lets, sem apóstrofo, é o verbo let com he, she ou it (she lets me use her car).",
+    "A forma cheia let us soa muito formal, e let us go também pode significar 'deixe a gente ir'.",
+    "A negativa é let's not: let's not argue. Let's don't está errado."
+   ],
+   "examples": [
+    "Let's get started.",
+    "Let's talk about it tomorrow."
+   ],
+   "wrong": [
+    {
+     "wrong": "Let's don't argue.",
+     "right": "Let's not argue."
+    }
+   ],
+   "audio": null,
+   "status": "reviewed"
+  },
+  {
+   "contraction": "gonna",
+   "group": "reduction",
+   "register": "informal",
+   "full": [
+    "going to"
+   ],
+   "ipa_us": [
+    "/ˈɡɑːnə/",
+    "/ɡənə/"
+   ],
+   "ipa_uk": [
+    "/ˈɡɒnə/",
+    "/ɡənə/"
+   ],
+   "sounds_like": "Gána",
+   "sounds_like_uk": "Góna",
+   "warnings_en": [
+    "Only for going to + verb (I'm gonna call her, I was gonna call her). Not for places: I'm going to the gym, never gonna the gym.",
+    "Informal: fine in speech; in writing, use going to."
+   ],
+   "warnings_pt": [
+    "Só para going to + verbo (I'm gonna call her, I was gonna call her). Não para lugares: I'm going to the gym, nunca gonna the gym.",
+    "Informal: tudo bem na fala; na escrita, use going to."
+   ],
+   "examples": [
+    "I'm gonna be late.",
+    "It's gonna rain."
+   ],
+   "wrong": [
+    {
+     "wrong": "I'm gonna the office.",
+     "right": "I'm going to the office."
+    },
+    {
+     "wrong": "I gonna call her.",
+     "right": "I'm gonna call her."
+    }
+   ],
+   "rule_ids": [
+    "R-FUT-GOING-TO"
+   ],
+   "audio": null,
+   "status": "reviewed"
+  },
+  {
+   "contraction": "wanna",
+   "group": "reduction",
+   "register": "informal",
+   "full": [
+    "want to",
+    "want a"
+   ],
+   "ipa_us": [
+    "/ˈwɑːnə/"
+   ],
+   "ipa_uk": [
+    "/ˈwɒnə/"
+   ],
+   "sounds_like": "Uána",
+   "sounds_like_uk": "Uóna",
+   "warnings_en": [
+    "Wanna replaces want to, never wants to: he wants to go, not he wanna go. After does or did it works with any subject: Does he wanna come?",
+    "Informal: fine in speech; in writing, use want to."
+   ],
+   "warnings_pt": [
+    "Wanna substitui want to, nunca wants to: he wants to go, e não he wanna go. Depois de does ou did serve para qualquer sujeito: Does he wanna come?",
+    "Informal: tudo bem na fala; na escrita, use want to."
+   ],
+   "examples": [
+    "Do you wanna grab lunch?",
+    "I wanna learn Spanish."
+   ],
+   "wrong": [
+    {
+     "wrong": "He wanna go home.",
+     "right": "He wants to go home."
+    }
+   ],
+   "audio": null,
+   "status": "reviewed"
+  },
+  {
+   "contraction": "gotta",
+   "group": "reduction",
+   "register": "informal",
+   "full": [
+    "(have) got to",
+    "(have) got a"
+   ],
+   "ipa_us": [
+    "/ˈɡɑːtə/"
+   ],
+   "ipa_uk": [
+    "/ˈɡɒtə/"
+   ],
+   "sounds_like": "Gára",
+   "sounds_like_uk": "Góta",
+   "warnings_en": [
+    "It means must or have to: I gotta go = I have to go.",
+    "In American English the t becomes a quick r, like the r of 'caro'."
+   ],
+   "warnings_pt": [
+    "Quer dizer must ou have to: I gotta go = I have to go.",
+    "No inglês americano o t vira um r rápido, como o r de 'caro'."
+   ],
+   "examples": [
+    "I gotta go.",
+    "You gotta see this."
+   ],
+   "audio": null,
+   "status": "reviewed"
+  },
+  {
+   "contraction": "hafta",
+   "group": "reduction",
+   "register": "informal",
+   "written": false,
+   "full": [
+    "have to"
+   ],
+   "ipa_us": [
+    "/ˈhæftə/"
+   ],
+   "ipa_uk": [
+    "/ˈhæftə/"
+   ],
+   "sounds_like": "Réfta",
+   "warnings_en": [
+    "Not a written form: it's how have to sounds, because the v becomes f before to. Has to sounds like hasta. Always write have to."
+   ],
+   "warnings_pt": [
+    "Não se escreve assim: é como have to soa, porque o v vira f antes de to. Has to soa como hasta. Escreva sempre have to."
+   ],
+   "examples": [
+    "I have to work tomorrow.",
+    "Do you have to leave now?"
+   ],
+   "rule_ids": [
+    "P-H-R",
+    "P-AE-EH"
+   ],
+   "audio": null,
+   "status": "reviewed"
+  },
+  {
+   "contraction": "kinda",
+   "group": "reduction",
+   "register": "informal",
+   "full": [
+    "kind of"
+   ],
+   "ipa_us": [
+    "/ˈkaɪndə/"
+   ],
+   "ipa_uk": [
+    "/ˈkaɪndə/"
+   ],
+   "sounds_like": "Káinda",
+   "warnings_en": [
+    "It means 'a bit' (I'm kinda tired) or 'type of'.",
+    "Informal: in writing, use kind of."
+   ],
+   "warnings_pt": [
+    "Quer dizer 'meio, um pouco' (I'm kinda tired) ou 'tipo de'.",
+    "Informal: na escrita, use kind of."
+   ],
+   "examples": [
+    "I'm kinda busy right now.",
+    "It's kinda cold today."
+   ],
+   "audio": null,
+   "status": "reviewed"
+  },
+  {
+   "contraction": "sorta",
+   "group": "reduction",
+   "register": "informal",
+   "full": [
+    "sort of"
+   ],
+   "ipa_us": [
+    "/ˈsɔːrtə/"
+   ],
+   "ipa_uk": [
+    "/ˈsɔːtə/"
+   ],
+   "sounds_like": "Sórta",
+   "sounds_like_uk": "Sóta",
+   "warnings_en": [
+    "It means 'a bit', like kinda.",
+    "Informal: in writing, use sort of."
+   ],
+   "warnings_pt": [
+    "Quer dizer 'meio, um pouco', como kinda.",
+    "Informal: na escrita, use sort of."
+   ],
+   "examples": [
+    "It's sorta complicated.",
+    "I sorta understand."
+   ],
+   "audio": null,
+   "status": "reviewed"
+  },
+  {
+   "contraction": "dunno",
+   "group": "reduction",
+   "register": "informal",
+   "full": [
+    "don't know"
+   ],
+   "ipa_us": [
+    "/dəˈnoʊ/",
+    "/ˈdʌnoʊ/"
+   ],
+   "ipa_uk": [
+    "/dəˈnəʊ/",
+    "/ˈdʌnəʊ/"
+   ],
+   "sounds_like": "Danôu",
+   "warnings_en": [
+    "The stress can fall on either syllable, da-NÔU or DÂ-nou: dictionaries list both, in American and in British English.",
+    "Informal; usually I dunno."
+   ],
+   "warnings_pt": [
+    "A sílaba forte pode ser qualquer uma das duas, da-NÔU ou DÂ-nou: os dicionários registram as duas, no inglês americano e no britânico.",
+    "Informal; quase sempre I dunno."
+   ],
+   "examples": [
+    "I dunno.",
+    "I dunno where he is."
+   ],
+   "audio": null,
+   "status": "reviewed"
+  },
+  {
+   "contraction": "lemme",
+   "group": "reduction",
+   "register": "informal",
+   "full": [
+    "let me"
+   ],
+   "ipa_us": [
+    "/ˈlemi/"
+   ],
+   "ipa_uk": [
+    "/ˈlemi/"
+   ],
+   "sounds_like": "Lémi",
+   "warnings_en": [
+    "Informal: in writing, use let me."
+   ],
+   "warnings_pt": [
+    "Informal: na escrita, use let me."
+   ],
+   "examples": [
+    "Lemme check.",
+    "Lemme think about it."
+   ],
+   "rule_ids": [
+    "R-VP-LET-MAKE"
+   ],
+   "audio": null,
+   "status": "reviewed"
+  },
+  {
+   "contraction": "gimme",
+   "group": "reduction",
+   "register": "informal",
+   "full": [
+    "give me"
+   ],
+   "ipa_us": [
+    "/ˈɡɪmi/"
+   ],
+   "ipa_uk": [
+    "/ˈɡɪmi/"
+   ],
+   "sounds_like": "Gími",
+   "warnings_en": [
+    "It can sound rude in a request; to be polite, say Could you give me...?",
+    "The g is the hard g of 'gato': Gími, not 'Jími'."
+   ],
+   "warnings_pt": [
+    "Num pedido pode soar grosseiro; para ser educado, diga Could you give me...?",
+    "O g é o g de 'gato': Gími, e não 'Jími'."
+   ],
+   "examples": [
+    "Gimme a second.",
+    "Gimme five minutes."
+   ],
+   "rule_ids": [
+    "R-POLITE-REQ",
+    "P-I-IH"
+   ],
+   "audio": null,
+   "status": "reviewed"
+  },
+  {
+   "contraction": "gotcha",
+   "group": "reduction",
+   "register": "informal",
+   "full": [
+    "got you"
+   ],
+   "ipa_us": [
+    "/ˈɡɑːtʃə/"
+   ],
+   "ipa_uk": [
+    "/ˈɡɒtʃə/"
+   ],
+   "sounds_like": "Gátcha",
+   "sounds_like_uk": "Gótcha",
+   "warnings_en": [
+    "It means 'I understand' (Gotcha, thanks) or 'I caught you'."
+   ],
+   "warnings_pt": [
+    "Quer dizer 'entendi' (Gotcha, thanks) ou 'te peguei'."
+   ],
+   "examples": [
+    "Gotcha, I'll fix it.",
+    "Gotcha! You fell for it."
+   ],
+   "audio": null,
+   "status": "reviewed"
+  },
+  {
+   "contraction": "outta",
+   "group": "reduction",
+   "register": "informal",
+   "full": [
+    "out of"
+   ],
+   "ipa_us": [
+    "/ˈaʊtə/"
+   ],
+   "ipa_uk": [
+    "/ˈaʊtə/"
+   ],
+   "sounds_like": "Áura",
+   "sounds_like_uk": "Áuta",
+   "warnings_en": [
+    "In American English the t becomes a quick r, like the r of 'caro'.",
+    "Informal: in writing, use out of."
+   ],
+   "warnings_pt": [
+    "No inglês americano o t vira um r rápido, como o r de 'caro'.",
+    "Informal: na escrita, use out of."
+   ],
+   "examples": [
+    "Get outta here!",
+    "We're outta coffee."
+   ],
+   "audio": null,
+   "status": "reviewed"
+  },
+  {
+   "contraction": "'cause",
+   "group": "reduction",
+   "register": "informal",
+   "full": [
+    "because"
+   ],
+   "ipa_us": [
+    "/kəz/",
+    "/kʌz/",
+    "/kɑːz/"
+   ],
+   "ipa_uk": [
+    "/kəz/",
+    "/kɒz/"
+   ],
+   "sounds_like": "Kâz",
+   "sounds_like_uk": "Kóz",
+   "warnings_en": [
+    "In fast speech it is usually weak, almost kz.",
+    "Informal: in writing, use because."
+   ],
+   "warnings_pt": [
+    "Na fala rápida costuma ser fraco, quase kz.",
+    "Informal: na escrita, use because."
+   ],
+   "examples": [
+    "I'm tired 'cause I worked late.",
+    "I left early 'cause I had a meeting."
+   ],
+   "audio": null,
+   "status": "reviewed"
+  }
+ ]
+}

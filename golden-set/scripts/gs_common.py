@@ -49,12 +49,14 @@ def load_taxonomy():
 
 def normalize(text):
     """Forma canônica para comparar frases faladas: ignora maiúsculas,
-    pontuação e contrações sem ambiguidade (I'm = I am)."""
-    t = text.lower().replace("’", "'").replace("‘", "'")
+    pontuação e contrações sem ambiguidade (I'm = I am). OK e okay viram
+    a mesma forma, assim como % e percent."""
+    t = text.lower().replace("’", "'").replace("‘", "'").replace("%", " percent")
     for pattern, repl in _CONTRACTIONS:
         t = re.sub(pattern, repl, t)
     t = t.replace(".", "")
     t = re.sub(r"[^\w\s']", " ", t)
+    t = re.sub(r"\bok\b", "okay", t)  # depois de tirar os pontos, para pegar também "o.k."
     return " ".join(t.split())
 
 

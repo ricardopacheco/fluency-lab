@@ -1,0 +1,600 @@
+{"id": "W01-051", "answer": "I'm a nurse.", "expected": "correct", "note": ""}
+{"id": "W01-051", "answer": "I'm a software developer.", "expected": "correct", "note": ""}
+{"id": "W01-051", "answer": "I work as a backend developer at a fintech company.", "expected": "correct", "note": ""}
+{"id": "W01-051", "answer": "I'm a teacher. I teach math at a high school.", "expected": "correct", "note": ""}
+{"id": "W01-051", "answer": "I'm retired. I used to be an engineer.", "expected": "correct", "note": ""}
+{"id": "W01-051", "answer": "I'm a student. I'm studying law.", "expected": "correct", "note": ""}
+{"id": "W01-051", "answer": "I'm a freelance graphic designer.", "expected": "correct", "note": ""}
+{"id": "W01-051", "answer": "I'm an accountant.", "expected": "correct", "note": ""}
+{"id": "W01-051", "answer": "I work in marketing.", "expected": "correct", "note": ""}
+{"id": "W01-051", "answer": "I'm a backend developer. I mostly write APIs in Elixir.", "expected": "correct", "note": ""}
+{"id": "W01-051", "answer": "I'm an English teacher in Lisbon.", "expected": "correct", "note": ""}
+{"id": "W01-051", "answer": "I work at a hospital. I'm a nurse in the ICU.", "expected": "correct", "note": ""}
+{"id": "W01-051", "answer": "I'm a project manager at a construction company.", "expected": "correct", "note": ""}
+{"id": "W01-051", "answer": "I'm a freelancer. I translate documents from Portuguese into English.", "expected": "correct", "note": ""}
+{"id": "W01-051", "answer": "I'm a data analyst.", "expected": "correct", "note": ""}
+{"id": "W01-051", "answer": "I'm an architect, and I work for a small firm.", "expected": "correct", "note": ""}
+{"id": "W01-051", "answer": "I'm nurse.", "expected": "wrong", "note": "missing article before job"}
+{"id": "W01-051", "answer": "I'm work as a developer.", "expected": "wrong", "note": "be plus base verb"}
+{"id": "W01-051", "answer": "I work like a teacher.", "expected": "wrong", "note": "like instead of as for a role"}
+{"id": "W01-051", "answer": "I'm a engineer.", "expected": "wrong", "note": "a instead of an before vowel sound"}
+{"id": "W01-051", "answer": "I'm a developer backend.", "expected": "wrong", "note": "modifier after noun"}
+{"id": "W01-051", "answer": "I work with programation.", "expected": "wrong", "note": "invented word programation for programming"}
+{"id": "W01-051", "answer": "I'm retired since 2019.", "expected": "wrong", "note": "present simple instead of present perfect with since"}
+{"id": "W01-051", "answer": "I work in an enterprise of technology.", "expected": "wrong", "note": "false friend enterprise and of-calque for tech company"}
+{"id": "W01-052", "answer": "I work at a hospital downtown.", "expected": "correct", "note": ""}
+{"id": "W01-052", "answer": "I work at Nubank.", "expected": "correct", "note": ""}
+{"id": "W01-052", "answer": "I work from home.", "expected": "correct", "note": ""}
+{"id": "W01-052", "answer": "I work for a small startup in Curitiba.", "expected": "correct", "note": ""}
+{"id": "W01-052", "answer": "I work at a public school in Recife.", "expected": "correct", "note": ""}
+{"id": "W01-052", "answer": "I work in an office near the city center.", "expected": "correct", "note": ""}
+{"id": "W01-052", "answer": "At a bank on Paulista Avenue.", "expected": "correct", "note": ""}
+{"id": "W01-052", "answer": "I don't work anymore. I'm retired.", "expected": "correct", "note": ""}
+{"id": "W01-052", "answer": "I work at a software company in Porto Alegre.", "expected": "correct", "note": ""}
+{"id": "W01-052", "answer": "I'm a freelancer, so I work from home or at a coworking space.", "expected": "correct", "note": ""}
+{"id": "W01-052", "answer": "I work at a pharmacy near my house.", "expected": "correct", "note": ""}
+{"id": "W01-052", "answer": "I work for a German company, but I'm fully remote.", "expected": "correct", "note": ""}
+{"id": "W01-052", "answer": "I work at a university in Toronto.", "expected": "correct", "note": ""}
+{"id": "W01-052", "answer": "At a restaurant in Dublin.", "expected": "correct", "note": ""}
+{"id": "W01-052", "answer": "I work in a lab at the university.", "expected": "correct", "note": ""}
+{"id": "W01-052", "answer": "I work for the city government.", "expected": "correct", "note": ""}
+{"id": "W01-052", "answer": "I work in home.", "expected": "wrong", "note": "in home calque for at home"}
+{"id": "W01-052", "answer": "I work in the Itaú.", "expected": "wrong", "note": "article before company name, in instead of at"}
+{"id": "W01-052", "answer": "I work in a hospital near of my house.", "expected": "wrong", "note": "near of"}
+{"id": "W01-052", "answer": "I work on a school downtown.", "expected": "wrong", "note": "on instead of at"}
+{"id": "W01-052", "answer": "I'm working at a bank since 2020.", "expected": "wrong", "note": "present continuous instead of present perfect continuous with since"}
+{"id": "W01-052", "answer": "I work in a company of software in Recife.", "expected": "wrong", "note": "of-calque for software company"}
+{"id": "W01-052", "answer": "In a hospital. Is near my house.", "expected": "wrong", "note": "subject drop"}
+{"id": "W01-052", "answer": "I work in the downtown.", "expected": "wrong", "note": "article and in before downtown"}
+{"id": "W01-053", "answer": "Yes, I do.", "expected": "correct", "note": ""}
+{"id": "W01-053", "answer": "No, I don't.", "expected": "correct", "note": ""}
+{"id": "W01-053", "answer": "Yes, I work from home every day.", "expected": "correct", "note": ""}
+{"id": "W01-053", "answer": "Sometimes. I work from home two days a week.", "expected": "correct", "note": ""}
+{"id": "W01-053", "answer": "No, I go to the office every day.", "expected": "correct", "note": ""}
+{"id": "W01-053", "answer": "Yes, I'm fully remote.", "expected": "correct", "note": ""}
+{"id": "W01-053", "answer": "No, I can't. I'm a nurse, so I work at the hospital.", "expected": "correct", "note": ""}
+{"id": "W01-053", "answer": "Yes, most of the time.", "expected": "correct", "note": ""}
+{"id": "W01-053", "answer": "Not anymore. I'm retired.", "expected": "correct", "note": ""}
+{"id": "W01-053", "answer": "Yes, on Mondays and Fridays.", "expected": "correct", "note": ""}
+{"id": "W01-053", "answer": "No, I work at a school.", "expected": "correct", "note": ""}
+{"id": "W01-053", "answer": "Yes, I do. My company doesn't have an office.", "expected": "correct", "note": ""}
+{"id": "W01-053", "answer": "Only on Fridays.", "expected": "correct", "note": ""}
+{"id": "W01-053", "answer": "Yes, I've worked from home since 2020.", "expected": "correct", "note": ""}
+{"id": "W01-053", "answer": "No, I don't. I prefer the office.", "expected": "correct", "note": ""}
+{"id": "W01-053", "answer": "I do, but sometimes I work at a café.", "expected": "correct", "note": ""}
+{"id": "W01-053", "answer": "Yes, I work from home, but my husband not.", "expected": "wrong", "note": "missing auxiliary doesn't in contrast"}
+{"id": "W01-053", "answer": "Yes, I make home office.", "expected": "wrong", "note": "calque of fazer home office"}
+{"id": "W01-053", "answer": "No, I don't work of home.", "expected": "wrong", "note": "of instead of from"}
+{"id": "W01-053", "answer": "No, I go to the office of Monday to Friday.", "expected": "wrong", "note": "of...to calque for from...to"}
+{"id": "W01-053", "answer": "Yes, I do it.", "expected": "wrong", "note": "object added to short answer"}
+{"id": "W01-053", "answer": "No, I not work from home.", "expected": "wrong", "note": "missing auxiliary don't"}
+{"id": "W01-053", "answer": "Yes, but my wife doesn't works from home.", "expected": "wrong", "note": "third-person -s after doesn't"}
+{"id": "W01-053", "answer": "Yes, I work from home in the Mondays.", "expected": "wrong", "note": "in the instead of on with days"}
+{"id": "W01-054", "answer": "I usually wake up at seven.", "expected": "correct", "note": ""}
+{"id": "W01-054", "answer": "At 6:30.", "expected": "correct", "note": ""}
+{"id": "W01-054", "answer": "Around six thirty.", "expected": "correct", "note": ""}
+{"id": "W01-054", "answer": "I usually wake up at 7 a.m.", "expected": "correct", "note": ""}
+{"id": "W01-054", "answer": "I wake up at six on weekdays.", "expected": "correct", "note": ""}
+{"id": "W01-054", "answer": "I usually get up around eight.", "expected": "correct", "note": ""}
+{"id": "W01-054", "answer": "Pretty early, at about 5:30.", "expected": "correct", "note": ""}
+{"id": "W01-054", "answer": "I usually wake up at seven, but on weekends I sleep until nine.", "expected": "correct", "note": ""}
+{"id": "W01-054", "answer": "I wake up at 6:45 because I start work at eight.", "expected": "correct", "note": ""}
+{"id": "W01-054", "answer": "Around two in the afternoon. I work nights at the hospital.", "expected": "correct", "note": ""}
+{"id": "W01-054", "answer": "Usually at half past six.", "expected": "correct", "note": ""}
+{"id": "W01-054", "answer": "I usually wake up before six.", "expected": "correct", "note": ""}
+{"id": "W01-054", "answer": "Between seven and seven thirty.", "expected": "correct", "note": ""}
+{"id": "W01-054", "answer": "I don't use an alarm, so I usually wake up around eight.", "expected": "correct", "note": ""}
+{"id": "W01-054", "answer": "At six o'clock, every day.", "expected": "correct", "note": ""}
+{"id": "W01-054", "answer": "I'm an early riser. I usually wake up at five.", "expected": "correct", "note": ""}
+{"id": "W01-054", "answer": "I usually wake up in 7 o'clock.", "expected": "wrong", "note": "in instead of at for clock time"}
+{"id": "W01-054", "answer": "I usually wake up at the six.", "expected": "wrong", "note": "article before clock time"}
+{"id": "W01-054", "answer": "Usually I wake me up at seven.", "expected": "wrong", "note": "reflexive calque"}
+{"id": "W01-054", "answer": "I usually wakes up at seven.", "expected": "wrong", "note": "third-person -s with I"}
+{"id": "W01-054", "answer": "I usually wake up at seven of the morning.", "expected": "wrong", "note": "of the morning calque for in the morning"}
+{"id": "W01-054", "answer": "I usually wake up at six and half.", "expected": "wrong", "note": "calque of seis e meia for six thirty"}
+{"id": "W01-054", "answer": "I use to wake up at six.", "expected": "wrong", "note": "use to for present habit"}
+{"id": "W01-054", "answer": "I usually wake up at seven hours.", "expected": "wrong", "note": "hours calque for o'clock"}
+{"id": "W01-055", "answer": "I'm 34.", "expected": "correct", "note": ""}
+{"id": "W01-055", "answer": "I'm thirty-four years old.", "expected": "correct", "note": ""}
+{"id": "W01-055", "answer": "I'm 27.", "expected": "correct", "note": ""}
+{"id": "W01-055", "answer": "I'm 41 years old.", "expected": "correct", "note": ""}
+{"id": "W01-055", "answer": "I'm 19. I'm in college.", "expected": "correct", "note": ""}
+{"id": "W01-055", "answer": "I'm 65. I just retired.", "expected": "correct", "note": ""}
+{"id": "W01-055", "answer": "I'm twenty-two.", "expected": "correct", "note": ""}
+{"id": "W01-055", "answer": "I just turned 30.", "expected": "correct", "note": ""}
+{"id": "W01-055", "answer": "I'm 52.", "expected": "correct", "note": ""}
+{"id": "W01-055", "answer": "I'll be 40 next month.", "expected": "correct", "note": ""}
+{"id": "W01-055", "answer": "I'm 38, almost 39.", "expected": "correct", "note": ""}
+{"id": "W01-055", "answer": "I'm in my thirties.", "expected": "correct", "note": ""}
+{"id": "W01-055", "answer": "I'm 23 years old.", "expected": "correct", "note": ""}
+{"id": "W01-055", "answer": "I'm 70, but I feel younger.", "expected": "correct", "note": ""}
+{"id": "W01-055", "answer": "I turned 45 last week.", "expected": "correct", "note": ""}
+{"id": "W01-055", "answer": "I'm 29.", "expected": "correct", "note": ""}
+{"id": "W01-055", "answer": "I have 34 years.", "expected": "wrong", "note": "have for age"}
+{"id": "W01-055", "answer": "I have 30 years old.", "expected": "wrong", "note": "have for age with years old"}
+{"id": "W01-055", "answer": "I'm 34 years.", "expected": "wrong", "note": "years without old"}
+{"id": "W01-055", "answer": "I am with 40 years.", "expected": "wrong", "note": "calque of estou com for age"}
+{"id": "W01-055", "answer": "I'm 25 years olds.", "expected": "wrong", "note": "old pluralized"}
+{"id": "W01-055", "answer": "I completed 30 last week.", "expected": "wrong", "note": "complete for turn (calque of completar)"}
+{"id": "W01-055", "answer": "I'm have 28.", "expected": "wrong", "note": "be and have mixed"}
+{"id": "W01-055", "answer": "I make 40 next month.", "expected": "wrong", "note": "make for turn (calque of fazer anos)"}
+{"id": "W01-056", "answer": "Yes, I do.", "expected": "correct", "note": ""}
+{"id": "W01-056", "answer": "No, I don't.", "expected": "correct", "note": ""}
+{"id": "W01-056", "answer": "Yes, I love coffee.", "expected": "correct", "note": ""}
+{"id": "W01-056", "answer": "Yes, I drink it every morning.", "expected": "correct", "note": ""}
+{"id": "W01-056", "answer": "Not really. I prefer tea.", "expected": "correct", "note": ""}
+{"id": "W01-056", "answer": "I love it. I have three cups a day.", "expected": "correct", "note": ""}
+{"id": "W01-056", "answer": "No, I don't like it at all.", "expected": "correct", "note": ""}
+{"id": "W01-056", "answer": "Yes, but only with milk.", "expected": "correct", "note": ""}
+{"id": "W01-056", "answer": "I do, but I try not to drink it after lunch.", "expected": "correct", "note": ""}
+{"id": "W01-056", "answer": "Yes, a lot.", "expected": "correct", "note": ""}
+{"id": "W01-056", "answer": "Not much. I only drink it at work.", "expected": "correct", "note": ""}
+{"id": "W01-056", "answer": "Yes, especially espresso.", "expected": "correct", "note": ""}
+{"id": "W01-056", "answer": "I used to, but now I drink decaf.", "expected": "correct", "note": ""}
+{"id": "W01-056", "answer": "Of course. I can't start the day without it.", "expected": "correct", "note": ""}
+{"id": "W01-056", "answer": "No, I don't. It keeps me awake.", "expected": "correct", "note": ""}
+{"id": "W01-056", "answer": "Yes, I really like black coffee.", "expected": "correct", "note": ""}
+{"id": "W01-056", "answer": "Yes, I like.", "expected": "wrong", "note": "missing object"}
+{"id": "W01-056", "answer": "Yes, I like very much coffee.", "expected": "wrong", "note": "adverb between verb and object"}
+{"id": "W01-056", "answer": "Yes, I like much.", "expected": "wrong", "note": "much in affirmative, missing object"}
+{"id": "W01-056", "answer": "No, I don't like of coffee.", "expected": "wrong", "note": "like of calque of gostar de"}
+{"id": "W01-056", "answer": "Yes, I drink coffee all the days.", "expected": "wrong", "note": "all the days calque for every day"}
+{"id": "W01-056", "answer": "Yes, I take a coffee every morning.", "expected": "wrong", "note": "take for have or drink (calque of tomar)"}
+{"id": "W01-056", "answer": "Yes, I am like coffee.", "expected": "wrong", "note": "be plus main verb"}
+{"id": "W01-056", "answer": "I don't like coffee. I prefer the tea.", "expected": "wrong", "note": "article before generic noun"}
+{"id": "W01-057", "answer": "She's a nurse.", "expected": "correct", "note": ""}
+{"id": "W01-057", "answer": "He's a software engineer.", "expected": "correct", "note": ""}
+{"id": "W01-057", "answer": "She teaches English at a language school.", "expected": "correct", "note": ""}
+{"id": "W01-057", "answer": "He works as a chef in a restaurant.", "expected": "correct", "note": ""}
+{"id": "W01-057", "answer": "She's a lawyer.", "expected": "correct", "note": ""}
+{"id": "W01-057", "answer": "He's a student. He's studying medicine.", "expected": "correct", "note": ""}
+{"id": "W01-057", "answer": "She's a freelance photographer.", "expected": "correct", "note": ""}
+{"id": "W01-057", "answer": "He's retired. He used to be a pilot.", "expected": "correct", "note": ""}
+{"id": "W01-057", "answer": "She works in marketing at a big company.", "expected": "correct", "note": ""}
+{"id": "W01-057", "answer": "He's an electrician.", "expected": "correct", "note": ""}
+{"id": "W01-057", "answer": "She's a doctor in Belo Horizonte.", "expected": "correct", "note": ""}
+{"id": "W01-057", "answer": "He runs a small bakery.", "expected": "correct", "note": ""}
+{"id": "W01-057", "answer": "She's a data scientist at a bank.", "expected": "correct", "note": ""}
+{"id": "W01-057", "answer": "He doesn't work right now. He's looking for a job.", "expected": "correct", "note": ""}
+{"id": "W01-057", "answer": "She's an architect.", "expected": "correct", "note": ""}
+{"id": "W01-057", "answer": "He drives a truck for a delivery company.", "expected": "correct", "note": ""}
+{"id": "W01-057", "answer": "She's teacher.", "expected": "wrong", "note": "missing article before job"}
+{"id": "W01-057", "answer": "He work in a bank.", "expected": "wrong", "note": "missing third-person -s"}
+{"id": "W01-057", "answer": "My best friend he is a doctor.", "expected": "wrong", "note": "repeated subject pronoun"}
+{"id": "W01-057", "answer": "She has a store of clothes.", "expected": "wrong", "note": "of-calque for clothing store"}
+{"id": "W01-057", "answer": "He's a lawyer very good.", "expected": "wrong", "note": "adjective after noun"}
+{"id": "W01-057", "answer": "She don't work. She's a student.", "expected": "wrong", "note": "don't instead of doesn't"}
+{"id": "W01-057", "answer": "He works in the Petrobras.", "expected": "wrong", "note": "article before company name, in instead of at"}
+{"id": "W01-057", "answer": "He works with informatic.", "expected": "wrong", "note": "invented word informatic for IT"}
+{"id": "W01-058", "answer": "She lives in Rio.", "expected": "correct", "note": ""}
+{"id": "W01-058", "answer": "He lives in London.", "expected": "correct", "note": ""}
+{"id": "W01-058", "answer": "She lives near me, in the same neighborhood.", "expected": "correct", "note": ""}
+{"id": "W01-058", "answer": "He lives in Canada now.", "expected": "correct", "note": ""}
+{"id": "W01-058", "answer": "She lives in a small town in Minas Gerais.", "expected": "correct", "note": ""}
+{"id": "W01-058", "answer": "He lives with his parents in Campinas.", "expected": "correct", "note": ""}
+{"id": "W01-058", "answer": "She lives in Lisbon. She moved there last year.", "expected": "correct", "note": ""}
+{"id": "W01-058", "answer": "He lives in the same building as me.", "expected": "correct", "note": ""}
+{"id": "W01-058", "answer": "She lives downtown.", "expected": "correct", "note": ""}
+{"id": "W01-058", "answer": "He lives in Germany, in Berlin.", "expected": "correct", "note": ""}
+{"id": "W01-058", "answer": "She lives about ten minutes from my house.", "expected": "correct", "note": ""}
+{"id": "W01-058", "answer": "He lives in the United States.", "expected": "correct", "note": ""}
+{"id": "W01-058", "answer": "She lives on the coast, in Florianópolis.", "expected": "correct", "note": ""}
+{"id": "W01-058", "answer": "He lives in an apartment near the beach.", "expected": "correct", "note": ""}
+{"id": "W01-058", "answer": "She lives abroad, in Japan.", "expected": "correct", "note": ""}
+{"id": "W01-058", "answer": "He lives in São Paulo, like me.", "expected": "correct", "note": ""}
+{"id": "W01-058", "answer": "She lives in the Canada.", "expected": "wrong", "note": "article before country"}
+{"id": "W01-058", "answer": "He live in Lisbon.", "expected": "wrong", "note": "missing third-person -s"}
+{"id": "W01-058", "answer": "She lives in home with her parents.", "expected": "wrong", "note": "in home calque for at home"}
+{"id": "W01-058", "answer": "He lives near of my house.", "expected": "wrong", "note": "near of"}
+{"id": "W01-058", "answer": "She lives in the same building that me.", "expected": "wrong", "note": "that instead of as in comparison"}
+{"id": "W01-058", "answer": "He lives in United States.", "expected": "wrong", "note": "missing article before United States"}
+{"id": "W01-058", "answer": "Lives in Recife.", "expected": "wrong", "note": "subject drop"}
+{"id": "W01-058", "answer": "He lives at Salvador.", "expected": "wrong", "note": "at instead of in with city"}
+{"id": "W01-059", "answer": "Yes, it is.", "expected": "correct", "note": ""}
+{"id": "W01-059", "answer": "No, it isn't.", "expected": "correct", "note": ""}
+{"id": "W01-059", "answer": "No, it's pretty warm today.", "expected": "correct", "note": ""}
+{"id": "W01-059", "answer": "Yes, it's really cold.", "expected": "correct", "note": ""}
+{"id": "W01-059", "answer": "A little. It's about 15 degrees.", "expected": "correct", "note": ""}
+{"id": "W01-059", "answer": "Not really. It's sunny and nice.", "expected": "correct", "note": ""}
+{"id": "W01-059", "answer": "Yes, it's freezing. It's snowing here in Toronto.", "expected": "correct", "note": ""}
+{"id": "W01-059", "answer": "No, it's hot. It's summer here.", "expected": "correct", "note": ""}
+{"id": "W01-059", "answer": "It's a bit chilly this morning.", "expected": "correct", "note": ""}
+{"id": "W01-059", "answer": "No, it's not.", "expected": "correct", "note": ""}
+{"id": "W01-059", "answer": "Yes, it's colder than yesterday.", "expected": "correct", "note": ""}
+{"id": "W01-059", "answer": "It's cool, but not cold.", "expected": "correct", "note": ""}
+{"id": "W01-059", "answer": "Yes, very. I'm wearing a jacket inside.", "expected": "correct", "note": ""}
+{"id": "W01-059", "answer": "It's cold in the morning, but it gets warm in the afternoon.", "expected": "correct", "note": ""}
+{"id": "W01-059", "answer": "Not at all. It's 30 degrees.", "expected": "correct", "note": ""}
+{"id": "W01-059", "answer": "Yes, it's around five degrees outside.", "expected": "correct", "note": ""}
+{"id": "W01-059", "answer": "Yes, is cold.", "expected": "wrong", "note": "subject drop"}
+{"id": "W01-059", "answer": "Yes, it's making cold today.", "expected": "wrong", "note": "calque of fazer frio"}
+{"id": "W01-059", "answer": "Yes, I'm with cold.", "expected": "wrong", "note": "calque of estar com frio"}
+{"id": "W01-059", "answer": "Yes, it's cold a lot.", "expected": "wrong", "note": "a lot as intensifier of adjective"}
+{"id": "W01-059", "answer": "No, it doesn't.", "expected": "wrong", "note": "wrong auxiliary in short answer"}
+{"id": "W01-059", "answer": "Yes, it's a cold.", "expected": "wrong", "note": "article before adjective"}
+{"id": "W01-059", "answer": "Yes, it's cold. I'm using a jacket.", "expected": "wrong", "note": "use instead of wear for clothes"}
+{"id": "W01-059", "answer": "Yes, it's colder that yesterday.", "expected": "wrong", "note": "that instead of than"}
+{"id": "W01-060", "answer": "Yes, there are.", "expected": "correct", "note": ""}
+{"id": "W01-060", "answer": "No, there aren't.", "expected": "correct", "note": ""}
+{"id": "W01-060", "answer": "Not many. There are five of us.", "expected": "correct", "note": ""}
+{"id": "W01-060", "answer": "Yes, there are about twenty people.", "expected": "correct", "note": ""}
+{"id": "W01-060", "answer": "No, it's a small team. Just four people.", "expected": "correct", "note": ""}
+{"id": "W01-060", "answer": "There are eight people, including me.", "expected": "correct", "note": ""}
+{"id": "W01-060", "answer": "Yes, quite a lot. Around fifteen.", "expected": "correct", "note": ""}
+{"id": "W01-060", "answer": "No, only three. We're a small startup.", "expected": "correct", "note": ""}
+{"id": "W01-060", "answer": "Yes, there are twelve nurses on my shift.", "expected": "correct", "note": ""}
+{"id": "W01-060", "answer": "I don't have a team. I work alone.", "expected": "correct", "note": ""}
+{"id": "W01-060", "answer": "There are six developers and one designer.", "expected": "correct", "note": ""}
+{"id": "W01-060", "answer": "Not really. It's just me and my manager.", "expected": "correct", "note": ""}
+{"id": "W01-060", "answer": "Yes, there are more than thirty people.", "expected": "correct", "note": ""}
+{"id": "W01-060", "answer": "There are about ten, but most of them work remotely.", "expected": "correct", "note": ""}
+{"id": "W01-060", "answer": "No, there are only a few people.", "expected": "correct", "note": ""}
+{"id": "W01-060", "answer": "I'm retired, but my old team had nine people.", "expected": "correct", "note": ""}
+{"id": "W01-060", "answer": "Yes, have many people.", "expected": "wrong", "note": "have instead of there are"}
+{"id": "W01-060", "answer": "Yes, there is ten people.", "expected": "wrong", "note": "there is with plural"}
+{"id": "W01-060", "answer": "Yes, there are many peoples.", "expected": "wrong", "note": "peoples as plural of people"}
+{"id": "W01-060", "answer": "No, there aren't much people.", "expected": "wrong", "note": "much with countable noun"}
+{"id": "W01-060", "answer": "Yes, we are twelve.", "expected": "wrong", "note": "calque of somos doze for there are twelve of us"}
+{"id": "W01-060", "answer": "Yes, exist fifteen people.", "expected": "wrong", "note": "exist instead of there are"}
+{"id": "W01-060", "answer": "No, there are only three people at my team.", "expected": "wrong", "note": "at instead of on with team"}
+{"id": "W01-060", "answer": "Yes, there are many people in the my team.", "expected": "wrong", "note": "article plus possessive"}
+{"id": "W01-061", "answer": "I'm working on a new API for payments.", "expected": "correct", "note": ""}
+{"id": "W01-061", "answer": "I'm fixing some bugs in our app.", "expected": "correct", "note": ""}
+{"id": "W01-061", "answer": "I'm preparing my lessons for next week.", "expected": "correct", "note": ""}
+{"id": "W01-061", "answer": "I'm working on a report for my manager.", "expected": "correct", "note": ""}
+{"id": "W01-061", "answer": "I'm writing tests for the login feature.", "expected": "correct", "note": ""}
+{"id": "W01-061", "answer": "Nothing special. Just the usual tasks.", "expected": "correct", "note": ""}
+{"id": "W01-061", "answer": "I'm migrating our database to PostgreSQL.", "expected": "correct", "note": ""}
+{"id": "W01-061", "answer": "I'm working on a logo for a new client.", "expected": "correct", "note": ""}
+{"id": "W01-061", "answer": "I'm studying for my final exams.", "expected": "correct", "note": ""}
+{"id": "W01-061", "answer": "I'm working on a project for a client in Germany.", "expected": "correct", "note": ""}
+{"id": "W01-061", "answer": "This week I'm training two new nurses.", "expected": "correct", "note": ""}
+{"id": "W01-061", "answer": "I'm not working this week. I'm on vacation.", "expected": "correct", "note": ""}
+{"id": "W01-061", "answer": "I'm improving the performance of our search service.", "expected": "correct", "note": ""}
+{"id": "W01-061", "answer": "I'm translating a contract from Portuguese into English.", "expected": "correct", "note": ""}
+{"id": "W01-061", "answer": "I'm working on my thesis.", "expected": "correct", "note": ""}
+{"id": "W01-061", "answer": "I'm building a dashboard for the sales team.", "expected": "correct", "note": ""}
+{"id": "W01-061", "answer": "I working on the new version of the app.", "expected": "wrong", "note": "missing auxiliary am"}
+{"id": "W01-061", "answer": "I'm making a relatory for my boss.", "expected": "wrong", "note": "invented word relatory for report, make instead of write"}
+{"id": "W01-061", "answer": "I'm working in a big project with my team.", "expected": "wrong", "note": "in instead of on with working"}
+{"id": "W01-061", "answer": "I'm developing a new funcionality.", "expected": "wrong", "note": "invented word funcionality for feature"}
+{"id": "W01-061", "answer": "I'm doing a project to a client in Germany.", "expected": "wrong", "note": "to instead of for"}
+{"id": "W01-061", "answer": "I'm working on a new API for process payments.", "expected": "wrong", "note": "for plus base verb for purpose"}
+{"id": "W01-061", "answer": "I'm working on a new feature. It's very complicate.", "expected": "wrong", "note": "complicate instead of complicated"}
+{"id": "W01-061", "answer": "I'm working on the migration of the datas.", "expected": "wrong", "note": "data pluralized as datas"}
+{"id": "W01-062", "answer": "Three times a week.", "expected": "correct", "note": ""}
+{"id": "W01-062", "answer": "I go to the gym every day.", "expected": "correct", "note": ""}
+{"id": "W01-062", "answer": "Twice a week.", "expected": "correct", "note": ""}
+{"id": "W01-062", "answer": "I go four times a week, usually in the morning.", "expected": "correct", "note": ""}
+{"id": "W01-062", "answer": "I don't go to the gym. I prefer running outside.", "expected": "correct", "note": ""}
+{"id": "W01-062", "answer": "Almost every day.", "expected": "correct", "note": ""}
+{"id": "W01-062", "answer": "Not very often. Maybe once a week.", "expected": "correct", "note": ""}
+{"id": "W01-062", "answer": "I never go to the gym.", "expected": "correct", "note": ""}
+{"id": "W01-062", "answer": "I go on Mondays, Wednesdays, and Fridays.", "expected": "correct", "note": ""}
+{"id": "W01-062", "answer": "Every weekday after work.", "expected": "correct", "note": ""}
+{"id": "W01-062", "answer": "I try to go three times a week, but it's hard.", "expected": "correct", "note": ""}
+{"id": "W01-062", "answer": "I used to go every day, but now I go twice a week.", "expected": "correct", "note": ""}
+{"id": "W01-062", "answer": "Once or twice a week.", "expected": "correct", "note": ""}
+{"id": "W01-062", "answer": "I go five days a week before work.", "expected": "correct", "note": ""}
+{"id": "W01-062", "answer": "Hardly ever. I don't have time.", "expected": "correct", "note": ""}
+{"id": "W01-062", "answer": "I go every other day.", "expected": "correct", "note": ""}
+{"id": "W01-062", "answer": "I go to the gym three times for week.", "expected": "wrong", "note": "for week calque of por semana"}
+{"id": "W01-062", "answer": "I go to the gym three times a week, but now I'm stopped.", "expected": "wrong", "note": "I'm stopped calque of estou parado"}
+{"id": "W01-062", "answer": "I go in the gym every day.", "expected": "wrong", "note": "in instead of to after go"}
+{"id": "W01-062", "answer": "I go to gym twice a week.", "expected": "wrong", "note": "missing article before gym"}
+{"id": "W01-062", "answer": "I go to the academy three times a week.", "expected": "wrong", "note": "false friend academy for gym"}
+{"id": "W01-062", "answer": "I go to the gym three times a week, in the morning early.", "expected": "wrong", "note": "word order, early in the morning"}
+{"id": "W01-062", "answer": "I go always to the gym on Mondays.", "expected": "wrong", "note": "frequency adverb after main verb"}
+{"id": "W01-062", "answer": "I don't go never to the gym.", "expected": "wrong", "note": "double negative"}
+{"id": "W01-063", "answer": "Coffee and bread with butter.", "expected": "correct", "note": ""}
+{"id": "W01-063", "answer": "I usually have eggs and toast.", "expected": "correct", "note": ""}
+{"id": "W01-063", "answer": "I usually have a cup of coffee and some fruit.", "expected": "correct", "note": ""}
+{"id": "W01-063", "answer": "Just coffee. I'm not hungry in the morning.", "expected": "correct", "note": ""}
+{"id": "W01-063", "answer": "I usually have yogurt with granola.", "expected": "correct", "note": ""}
+{"id": "W01-063", "answer": "I have cereal with milk.", "expected": "correct", "note": ""}
+{"id": "W01-063", "answer": "I usually skip breakfast.", "expected": "correct", "note": ""}
+{"id": "W01-063", "answer": "A banana and a glass of orange juice.", "expected": "correct", "note": ""}
+{"id": "W01-063", "answer": "I usually have tapioca with cheese.", "expected": "correct", "note": ""}
+{"id": "W01-063", "answer": "Oatmeal with honey and some coffee.", "expected": "correct", "note": ""}
+{"id": "W01-063", "answer": "I usually eat scrambled eggs and a piece of toast.", "expected": "correct", "note": ""}
+{"id": "W01-063", "answer": "Pão de queijo and coffee with milk.", "expected": "correct", "note": ""}
+{"id": "W01-063", "answer": "I don't usually eat breakfast. I just drink coffee.", "expected": "correct", "note": ""}
+{"id": "W01-063", "answer": "I usually have a sandwich and some juice.", "expected": "correct", "note": ""}
+{"id": "W01-063", "answer": "Toast with avocado and a cup of tea.", "expected": "correct", "note": ""}
+{"id": "W01-063", "answer": "On weekdays, just coffee. On weekends, pancakes.", "expected": "correct", "note": ""}
+{"id": "W01-063", "answer": "I usually eat fruits and bread.", "expected": "wrong", "note": "fruit pluralized as fruits"}
+{"id": "W01-063", "answer": "I usually have a bread with butter.", "expected": "wrong", "note": "a with uncountable bread"}
+{"id": "W01-063", "answer": "Usually I have for breakfast eggs and coffee.", "expected": "wrong", "note": "word order, object after prepositional phrase"}
+{"id": "W01-063", "answer": "I usually have coffee with milk on the morning.", "expected": "wrong", "note": "on instead of in with morning"}
+{"id": "W01-063", "answer": "I usually have scrambled eggs and a juice of orange.", "expected": "wrong", "note": "of-calque for orange juice"}
+{"id": "W01-063", "answer": "Normally I don't eat nothing. Only coffee.", "expected": "wrong", "note": "double negative"}
+{"id": "W01-063", "answer": "I usually has coffee and toast.", "expected": "wrong", "note": "has with I"}
+{"id": "W01-063", "answer": "I drink a glass of water for wake up, then coffee.", "expected": "wrong", "note": "for plus base verb for purpose"}
+{"id": "W01-064", "answer": "Yes, I am.", "expected": "correct", "note": ""}
+{"id": "W01-064", "answer": "No, I'm not.", "expected": "correct", "note": ""}
+{"id": "W01-064", "answer": "Yes, I'm starving.", "expected": "correct", "note": ""}
+{"id": "W01-064", "answer": "A little.", "expected": "correct", "note": ""}
+{"id": "W01-064", "answer": "No, I just had lunch.", "expected": "correct", "note": ""}
+{"id": "W01-064", "answer": "Not really. I ate an hour ago.", "expected": "correct", "note": ""}
+{"id": "W01-064", "answer": "Yes, very. I didn't have breakfast.", "expected": "correct", "note": ""}
+{"id": "W01-064", "answer": "I'm a bit hungry, yes.", "expected": "correct", "note": ""}
+{"id": "W01-064", "answer": "No, I'm full.", "expected": "correct", "note": ""}
+{"id": "W01-064", "answer": "Yes, I haven't eaten since this morning.", "expected": "correct", "note": ""}
+{"id": "W01-064", "answer": "Not yet. Maybe later.", "expected": "correct", "note": ""}
+{"id": "W01-064", "answer": "Yes, I could eat something.", "expected": "correct", "note": ""}
+{"id": "W01-064", "answer": "No, thanks. I'm fine.", "expected": "correct", "note": ""}
+{"id": "W01-064", "answer": "Yes, a little. It's almost lunchtime.", "expected": "correct", "note": ""}
+{"id": "W01-064", "answer": "Not at all. I had a big breakfast.", "expected": "correct", "note": ""}
+{"id": "W01-064", "answer": "Yes, I'm really hungry.", "expected": "correct", "note": ""}
+{"id": "W01-064", "answer": "Yes, I'm with hunger.", "expected": "wrong", "note": "calque of estar com fome"}
+{"id": "W01-064", "answer": "Yes, I have hunger.", "expected": "wrong", "note": "calque of ter fome"}
+{"id": "W01-064", "answer": "Yes, I'm hungry very much.", "expected": "wrong", "note": "very much as intensifier after adjective"}
+{"id": "W01-064", "answer": "No, I eated an hour ago.", "expected": "wrong", "note": "invented past form eated"}
+{"id": "W01-064", "answer": "Yes, I'm.", "expected": "wrong", "note": "contracted am in short answer"}
+{"id": "W01-064", "answer": "No, I don't.", "expected": "wrong", "note": "do instead of be in short answer"}
+{"id": "W01-064", "answer": "Yes, I'm hunger.", "expected": "wrong", "note": "noun hunger instead of adjective hungry"}
+{"id": "W01-064", "answer": "Yes, I didn't ate breakfast.", "expected": "wrong", "note": "past form after didn't"}
+{"id": "W01-065", "answer": "I usually relax at home.", "expected": "correct", "note": ""}
+{"id": "W01-065", "answer": "I spend time with my family.", "expected": "correct", "note": ""}
+{"id": "W01-065", "answer": "I go to the beach when it's sunny.", "expected": "correct", "note": ""}
+{"id": "W01-065", "answer": "I play soccer with my friends on Saturdays.", "expected": "correct", "note": ""}
+{"id": "W01-065", "answer": "I usually go out with friends.", "expected": "correct", "note": ""}
+{"id": "W01-065", "answer": "I sleep late and watch movies.", "expected": "correct", "note": ""}
+{"id": "W01-065", "answer": "I work on my side projects.", "expected": "correct", "note": ""}
+{"id": "W01-065", "answer": "I visit my parents on Sundays.", "expected": "correct", "note": ""}
+{"id": "W01-065", "answer": "I go hiking or cycling.", "expected": "correct", "note": ""}
+{"id": "W01-065", "answer": "Nothing special. I rest and read.", "expected": "correct", "note": ""}
+{"id": "W01-065", "answer": "I take my kids to the park.", "expected": "correct", "note": ""}
+{"id": "W01-065", "answer": "I usually work on Saturdays, and on Sundays I rest.", "expected": "correct", "note": ""}
+{"id": "W01-065", "answer": "I go to the farmers' market and cook lunch.", "expected": "correct", "note": ""}
+{"id": "W01-065", "answer": "I like to go to the movies.", "expected": "correct", "note": ""}
+{"id": "W01-065", "answer": "I study English and clean the house.", "expected": "correct", "note": ""}
+{"id": "W01-065", "answer": "I play video games and meet my friends.", "expected": "correct", "note": ""}
+{"id": "W01-065", "answer": "In the weekend I go to the beach.", "expected": "wrong", "note": "in the weekend calque"}
+{"id": "W01-065", "answer": "I usually walk of bike in the park.", "expected": "wrong", "note": "calque of andar de bicicleta"}
+{"id": "W01-065", "answer": "I make barbecue with my family.", "expected": "wrong", "note": "make barbecue calque, missing article"}
+{"id": "W01-065", "answer": "I like to rest me on weekends.", "expected": "wrong", "note": "reflexive calque"}
+{"id": "W01-065", "answer": "I visit my parents. They lives in Santos.", "expected": "wrong", "note": "third-person -s with they"}
+{"id": "W01-065", "answer": "I usually do a trip to the countryside.", "expected": "wrong", "note": "do instead of take a trip"}
+{"id": "W01-065", "answer": "I stay with my family and we assist movies.", "expected": "wrong", "note": "false friend assist for watch"}
+{"id": "W01-065", "answer": "I go to the beach in Saturday.", "expected": "wrong", "note": "in instead of on with days"}
+{"id": "W01-066", "answer": "Yes, it does.", "expected": "correct", "note": ""}
+{"id": "W01-066", "answer": "No, it doesn't.", "expected": "correct", "note": ""}
+{"id": "W01-066", "answer": "Yes, it has an office on Paulista Avenue.", "expected": "correct", "note": ""}
+{"id": "W01-066", "answer": "No, our office is in Rio.", "expected": "correct", "note": ""}
+{"id": "W01-066", "answer": "Yes, it does. It's near Faria Lima.", "expected": "correct", "note": ""}
+{"id": "W01-066", "answer": "No, we're a fully remote company.", "expected": "correct", "note": ""}
+{"id": "W01-066", "answer": "Yes, our main office is in São Paulo.", "expected": "correct", "note": ""}
+{"id": "W01-066", "answer": "I'm not sure. I don't think so.", "expected": "correct", "note": ""}
+{"id": "W01-066", "answer": "No, it only has an office in Lisbon.", "expected": "correct", "note": ""}
+{"id": "W01-066", "answer": "Yes, it has two offices there.", "expected": "correct", "note": ""}
+{"id": "W01-066", "answer": "No, but it has one in Campinas.", "expected": "correct", "note": ""}
+{"id": "W01-066", "answer": "I don't work for a company. I'm a freelancer.", "expected": "correct", "note": ""}
+{"id": "W01-066", "answer": "Yes, it does, but I work from home.", "expected": "correct", "note": ""}
+{"id": "W01-066", "answer": "No, its only office is in New York.", "expected": "correct", "note": ""}
+{"id": "W01-066", "answer": "Not yet, but it's opening one next year.", "expected": "correct", "note": ""}
+{"id": "W01-066", "answer": "Yes. The office is downtown, near a subway station.", "expected": "correct", "note": ""}
+{"id": "W01-066", "answer": "Yes, it have.", "expected": "wrong", "note": "have with third-person singular"}
+{"id": "W01-066", "answer": "No, it don't.", "expected": "wrong", "note": "don't with third-person singular"}
+{"id": "W01-066", "answer": "Yes, have an office in Pinheiros.", "expected": "wrong", "note": "subject drop"}
+{"id": "W01-066", "answer": "Yes, it has an office at the Paulista Avenue.", "expected": "wrong", "note": "at and article with street name"}
+{"id": "W01-066", "answer": "Yes, it has an office in the São Paulo.", "expected": "wrong", "note": "article before city name"}
+{"id": "W01-066", "answer": "No, my company has office only in Rio.", "expected": "wrong", "note": "missing article, position of only"}
+{"id": "W01-066", "answer": "Yes, it does. The office stays near the subway.", "expected": "wrong", "note": "stay for be located (calque of ficar)"}
+{"id": "W01-066", "answer": "Yes, it has an office in São Paulo and other in Rio.", "expected": "wrong", "note": "other instead of another"}
+{"id": "W01-067", "answer": "I speak Portuguese and English.", "expected": "correct", "note": ""}
+{"id": "W01-067", "answer": "Portuguese, English, and a little Spanish.", "expected": "correct", "note": ""}
+{"id": "W01-067", "answer": "I speak English and French.", "expected": "correct", "note": ""}
+{"id": "W01-067", "answer": "I speak Portuguese, and I'm learning English.", "expected": "correct", "note": ""}
+{"id": "W01-067", "answer": "Just English, but I'm learning German.", "expected": "correct", "note": ""}
+{"id": "W01-067", "answer": "I'm bilingual. I speak English and Spanish.", "expected": "correct", "note": ""}
+{"id": "W01-067", "answer": "Portuguese is my native language, and I also speak English.", "expected": "correct", "note": ""}
+{"id": "W01-067", "answer": "I speak three languages: Portuguese, English, and Italian.", "expected": "correct", "note": ""}
+{"id": "W01-067", "answer": "I speak English fluently and a little Japanese.", "expected": "correct", "note": ""}
+{"id": "W01-067", "answer": "I speak Portuguese and some English.", "expected": "correct", "note": ""}
+{"id": "W01-067", "answer": "Only Portuguese for now.", "expected": "correct", "note": ""}
+{"id": "W01-067", "answer": "I can speak English and understand Spanish.", "expected": "correct", "note": ""}
+{"id": "W01-067", "answer": "I speak Portuguese at home and English at work.", "expected": "correct", "note": ""}
+{"id": "W01-067", "answer": "I grew up speaking Portuguese and Italian.", "expected": "correct", "note": ""}
+{"id": "W01-067", "answer": "English, and I can get by in French.", "expected": "correct", "note": ""}
+{"id": "W01-067", "answer": "I speak Spanish and a bit of English.", "expected": "correct", "note": ""}
+{"id": "W01-067", "answer": "I speak Portuguese and a little of English.", "expected": "wrong", "note": "a little of calque"}
+{"id": "W01-067", "answer": "I speak fluently English.", "expected": "wrong", "note": "adverb between verb and object"}
+{"id": "W01-067", "answer": "I talk English and Spanish.", "expected": "wrong", "note": "talk instead of speak with languages"}
+{"id": "W01-067", "answer": "I speak Portuguese, English and the Spanish.", "expected": "wrong", "note": "article before language"}
+{"id": "W01-067", "answer": "I speak English, but I'm not fluent still.", "expected": "wrong", "note": "still instead of yet in negative"}
+{"id": "W01-067", "answer": "I am speaking Portuguese and English.", "expected": "wrong", "note": "present continuous for permanent fact"}
+{"id": "W01-067", "answer": "I speak English and Spanish, but Spanish I speak bad.", "expected": "wrong", "note": "adjective bad instead of adverb badly"}
+{"id": "W01-067", "answer": "I understand Spanish, but I don't speak.", "expected": "wrong", "note": "missing object"}
+{"id": "W01-068", "answer": "I live with my wife.", "expected": "correct", "note": ""}
+{"id": "W01-068", "answer": "I live alone.", "expected": "correct", "note": ""}
+{"id": "W01-068", "answer": "I live with my parents.", "expected": "correct", "note": ""}
+{"id": "W01-068", "answer": "With my husband and our two kids.", "expected": "correct", "note": ""}
+{"id": "W01-068", "answer": "I live with two roommates.", "expected": "correct", "note": ""}
+{"id": "W01-068", "answer": "I live with my girlfriend and our dog.", "expected": "correct", "note": ""}
+{"id": "W01-068", "answer": "I live by myself, but I have a cat.", "expected": "correct", "note": ""}
+{"id": "W01-068", "answer": "I live with my mom and my younger brother.", "expected": "correct", "note": ""}
+{"id": "W01-068", "answer": "My boyfriend and I live together.", "expected": "correct", "note": ""}
+{"id": "W01-068", "answer": "I share an apartment with a friend from college.", "expected": "correct", "note": ""}
+{"id": "W01-068", "answer": "I live with my wife and my daughter.", "expected": "correct", "note": ""}
+{"id": "W01-068", "answer": "I've lived alone since my kids moved out.", "expected": "correct", "note": ""}
+{"id": "W01-068", "answer": "I live with my grandmother.", "expected": "correct", "note": ""}
+{"id": "W01-068", "answer": "Nobody. I live alone.", "expected": "correct", "note": ""}
+{"id": "W01-068", "answer": "I live with my partner in a small apartment.", "expected": "correct", "note": ""}
+{"id": "W01-068", "answer": "I live with my sister. We share a flat in London.", "expected": "correct", "note": ""}
+{"id": "W01-068", "answer": "I live with my wife and my two childs.", "expected": "wrong", "note": "childs as plural of child"}
+{"id": "W01-068", "answer": "I live with my parents yet.", "expected": "wrong", "note": "yet instead of still"}
+{"id": "W01-068", "answer": "I live with my girlfriend. She calls Ana.", "expected": "wrong", "note": "she calls calque of se chama for her name is"}
+{"id": "W01-068", "answer": "I live with two friends of the college.", "expected": "wrong", "note": "of the college calque for from college"}
+{"id": "W01-068", "answer": "I live with my wife and my daughter of five years.", "expected": "wrong", "note": "age calque for five-year-old daughter"}
+{"id": "W01-068", "answer": "My parents. I live with they.", "expected": "wrong", "note": "subject pronoun as object"}
+{"id": "W01-068", "answer": "I live with my mother and my sister. They is very nice.", "expected": "wrong", "note": "they is"}
+{"id": "W01-068", "answer": "I live with my brother. We have much fun together.", "expected": "wrong", "note": "much in affirmative"}
+{"id": "W01-069", "answer": "I have ten years of experience.", "expected": "correct", "note": ""}
+{"id": "W01-069", "answer": "About five years.", "expected": "correct", "note": ""}
+{"id": "W01-069", "answer": "I have three years of experience as a developer.", "expected": "correct", "note": ""}
+{"id": "W01-069", "answer": "Almost fifteen years.", "expected": "correct", "note": ""}
+{"id": "W01-069", "answer": "I've been a nurse for eight years.", "expected": "correct", "note": ""}
+{"id": "W01-069", "answer": "Roughly two years.", "expected": "correct", "note": ""}
+{"id": "W01-069", "answer": "I have over twenty years of experience in teaching.", "expected": "correct", "note": ""}
+{"id": "W01-069", "answer": "I don't have much experience yet. Just one year.", "expected": "correct", "note": ""}
+{"id": "W01-069", "answer": "Six years in total, four of them in backend development.", "expected": "correct", "note": ""}
+{"id": "W01-069", "answer": "I've been working in IT for twelve years.", "expected": "correct", "note": ""}
+{"id": "W01-069", "answer": "Just a few months. I'm still a student.", "expected": "correct", "note": ""}
+{"id": "W01-069", "answer": "I worked as an accountant for thirty years before I retired.", "expected": "correct", "note": ""}
+{"id": "W01-069", "answer": "Seven years of professional experience.", "expected": "correct", "note": ""}
+{"id": "W01-069", "answer": "I have about four years of experience with Elixir.", "expected": "correct", "note": ""}
+{"id": "W01-069", "answer": "More than ten years.", "expected": "correct", "note": ""}
+{"id": "W01-069", "answer": "I've been teaching for nineteen years.", "expected": "correct", "note": ""}
+{"id": "W01-069", "answer": "I have experience of five years.", "expected": "wrong", "note": "word order calque for five years of experience"}
+{"id": "W01-069", "answer": "I work with this since ten years.", "expected": "wrong", "note": "since instead of for with a period, present simple instead of present perfect"}
+{"id": "W01-069", "answer": "Five years of experiences.", "expected": "wrong", "note": "experience pluralized"}
+{"id": "W01-069", "answer": "I'm developer for six years.", "expected": "wrong", "note": "missing article, present instead of present perfect"}
+{"id": "W01-069", "answer": "I have three years of experience, but in the total I have five.", "expected": "wrong", "note": "in the total calque for in total"}
+{"id": "W01-069", "answer": "I worked during twenty years in a hospital.", "expected": "wrong", "note": "during instead of for with duration"}
+{"id": "W01-069", "answer": "I have seven years experienced.", "expected": "wrong", "note": "participle experienced instead of noun experience"}
+{"id": "W01-069", "answer": "I have two years of experience and half.", "expected": "wrong", "note": "word order for two and a half years"}
+{"id": "W01-070", "answer": "I'm a senior backend developer.", "expected": "correct", "note": ""}
+{"id": "W01-070", "answer": "I'm a nurse in the emergency room.", "expected": "correct", "note": ""}
+{"id": "W01-070", "answer": "I'm a team lead.", "expected": "correct", "note": ""}
+{"id": "W01-070", "answer": "I'm the head of the math department.", "expected": "correct", "note": ""}
+{"id": "W01-070", "answer": "I'm currently a junior developer.", "expected": "correct", "note": ""}
+{"id": "W01-070", "answer": "I'm a product manager.", "expected": "correct", "note": ""}
+{"id": "W01-070", "answer": "I work as a customer support analyst.", "expected": "correct", "note": ""}
+{"id": "W01-070", "answer": "Right now I'm a freelance translator.", "expected": "correct", "note": ""}
+{"id": "W01-070", "answer": "I'm a tech lead on a team of six developers.", "expected": "correct", "note": ""}
+{"id": "W01-070", "answer": "I'm an intern in the finance department.", "expected": "correct", "note": ""}
+{"id": "W01-070", "answer": "I'm a staff engineer.", "expected": "correct", "note": ""}
+{"id": "W01-070", "answer": "I'm a teaching assistant at the university.", "expected": "correct", "note": ""}
+{"id": "W01-070", "answer": "I'm a QA engineer.", "expected": "correct", "note": ""}
+{"id": "W01-070", "answer": "I'm the manager of a small bookstore.", "expected": "correct", "note": ""}
+{"id": "W01-070", "answer": "I'm a full-stack developer, but I mostly work on the backend.", "expected": "correct", "note": ""}
+{"id": "W01-070", "answer": "I'm a site reliability engineer.", "expected": "correct", "note": ""}
+{"id": "W01-070", "answer": "I'm senior developer.", "expected": "wrong", "note": "missing article before job title"}
+{"id": "W01-070", "answer": "My current role is of tech lead.", "expected": "wrong", "note": "of inserted (calque of é de)"}
+{"id": "W01-070", "answer": "I'm a analyst of systems.", "expected": "wrong", "note": "a before vowel sound, of-calque for systems analyst"}
+{"id": "W01-070", "answer": "My cargo is team lead.", "expected": "wrong", "note": "false friend cargo for position"}
+{"id": "W01-070", "answer": "Actually I'm a tech lead, but in January I'll be a manager.", "expected": "wrong", "note": "actually instead of currently"}
+{"id": "W01-070", "answer": "I am the responsible for the backend team.", "expected": "wrong", "note": "the responsible calque for the person in charge"}
+{"id": "W01-070", "answer": "I work how a support analyst.", "expected": "wrong", "note": "how instead of as"}
+{"id": "W01-070", "answer": "I'm a developer pleno.", "expected": "wrong", "note": "Brazilian term pleno for mid-level, modifier after noun"}
+{"id": "W01-071", "answer": "I work with Elixir and Phoenix.", "expected": "correct", "note": ""}
+{"id": "W01-071", "answer": "Mostly Python and Django.", "expected": "correct", "note": ""}
+{"id": "W01-071", "answer": "I work with Java, Spring Boot, and PostgreSQL.", "expected": "correct", "note": ""}
+{"id": "W01-071", "answer": "I use React and TypeScript on the frontend.", "expected": "correct", "note": ""}
+{"id": "W01-071", "answer": "JavaScript, Node.js, and MongoDB.", "expected": "correct", "note": ""}
+{"id": "W01-071", "answer": "I'm a nurse, so mostly medical equipment and the hospital's software.", "expected": "correct", "note": ""}
+{"id": "W01-071", "answer": "I work with Go and Kubernetes.", "expected": "correct", "note": ""}
+{"id": "W01-071", "answer": "We use Ruby on Rails and Redis.", "expected": "correct", "note": ""}
+{"id": "W01-071", "answer": "Mostly AWS, Terraform, and Docker.", "expected": "correct", "note": ""}
+{"id": "W01-071", "answer": "I work with Excel and Power BI.", "expected": "correct", "note": ""}
+{"id": "W01-071", "answer": "I use C# and .NET at work.", "expected": "correct", "note": ""}
+{"id": "W01-071", "answer": "I don't work with technology much. I'm a teacher.", "expected": "correct", "note": ""}
+{"id": "W01-071", "answer": "I work with Kotlin for Android apps.", "expected": "correct", "note": ""}
+{"id": "W01-071", "answer": "I work with PHP and Laravel, and a bit of Vue.", "expected": "correct", "note": ""}
+{"id": "W01-071", "answer": "Mainly SQL and Python for data analysis.", "expected": "correct", "note": ""}
+{"id": "W01-071", "answer": "I work with Elixir on the backend and LiveView on the frontend.", "expected": "correct", "note": ""}
+{"id": "W01-071", "answer": "I work with the Elixir and the Phoenix.", "expected": "wrong", "note": "article before technology names"}
+{"id": "W01-071", "answer": "I work with Python, Docker and others things.", "expected": "wrong", "note": "others used as adjective"}
+{"id": "W01-071", "answer": "I work with technologies of cloud, like AWS.", "expected": "wrong", "note": "of-calque for cloud technologies"}
+{"id": "W01-071", "answer": "I work with Elixir, what is a functional language.", "expected": "wrong", "note": "what instead of which"}
+{"id": "W01-071", "answer": "I work with Go and Kubernetes. I like a lot this stack.", "expected": "wrong", "note": "a lot between verb and object"}
+{"id": "W01-071", "answer": "I work with Java and Spring. I'm a backend.", "expected": "wrong", "note": "backend as noun for backend developer"}
+{"id": "W01-071", "answer": "I work with PHP and Laravel, but I prefer Python, is more easy.", "expected": "wrong", "note": "subject drop, more easy instead of easier"}
+{"id": "W01-071", "answer": "I work with React, but I'm very interesting in Elixir.", "expected": "wrong", "note": "interesting instead of interested"}
+{"id": "W01-072", "answer": "I prefer working remotely.", "expected": "correct", "note": ""}
+{"id": "W01-072", "answer": "I prefer working in the office.", "expected": "correct", "note": ""}
+{"id": "W01-072", "answer": "Remotely, definitely. I save two hours of commuting every day.", "expected": "correct", "note": ""}
+{"id": "W01-072", "answer": "I prefer the office because I like seeing my coworkers.", "expected": "correct", "note": ""}
+{"id": "W01-072", "answer": "I like a mix of both. Two days in the office is perfect for me.", "expected": "correct", "note": ""}
+{"id": "W01-072", "answer": "I'd rather work from home. It's quieter and I can focus better.", "expected": "correct", "note": ""}
+{"id": "W01-072", "answer": "I prefer the office. At home, I get distracted easily.", "expected": "correct", "note": ""}
+{"id": "W01-072", "answer": "Remotely. I live far from the city center.", "expected": "correct", "note": ""}
+{"id": "W01-072", "answer": "I prefer working remotely, but I miss my team sometimes.", "expected": "correct", "note": ""}
+{"id": "W01-072", "answer": "As a nurse, I can't work remotely, but I'd love to try it.", "expected": "correct", "note": ""}
+{"id": "W01-072", "answer": "I prefer the office. It helps me separate work from my personal life.", "expected": "correct", "note": ""}
+{"id": "W01-072", "answer": "Working from home, because I can spend more time with my kids.", "expected": "correct", "note": ""}
+{"id": "W01-072", "answer": "I don't have a strong preference. Both have advantages.", "expected": "correct", "note": ""}
+{"id": "W01-072", "answer": "I prefer working remotely because I can travel and work at the same time.", "expected": "correct", "note": ""}
+{"id": "W01-072", "answer": "In the office, mainly because of the face-to-face meetings.", "expected": "correct", "note": ""}
+{"id": "W01-072", "answer": "I'm a freelancer, so I prefer remote work. I can choose my own schedule.", "expected": "correct", "note": ""}
+{"id": "W01-072", "answer": "I prefer work remotely.", "expected": "wrong", "note": "prefer plus base form"}
+{"id": "W01-072", "answer": "I prefer working remotely. I economize two hours of traffic.", "expected": "wrong", "note": "false friend economize for save"}
+{"id": "W01-072", "answer": "I prefer remote work than office work.", "expected": "wrong", "note": "prefer...than instead of prefer...to"}
+{"id": "W01-072", "answer": "I prefer remote, because I can to stay with my family.", "expected": "wrong", "note": "to after modal can"}
+{"id": "W01-072", "answer": "I prefer the office because I like to see my colleagues personally.", "expected": "wrong", "note": "personally instead of in person"}
+{"id": "W01-072", "answer": "Remotely, because the commute in São Paulo is very stressing.", "expected": "wrong", "note": "stressing instead of stressful"}
+{"id": "W01-072", "answer": "I prefer working remotely because I have more time for to study.", "expected": "wrong", "note": "for to plus verb for purpose"}
+{"id": "W01-072", "answer": "I prefer working remotely. In the office I stay distracted.", "expected": "wrong", "note": "stay instead of get (calque of ficar)"}
+{"id": "W01-073", "answer": "It's pretty small. There are five of us.", "expected": "correct", "note": ""}
+{"id": "W01-073", "answer": "We have eight people.", "expected": "correct", "note": ""}
+{"id": "W01-073", "answer": "About twenty people.", "expected": "correct", "note": ""}
+{"id": "W01-073", "answer": "It's a team of six developers.", "expected": "correct", "note": ""}
+{"id": "W01-073", "answer": "Small. Just me and two other designers.", "expected": "correct", "note": ""}
+{"id": "W01-073", "answer": "It's quite big. More than forty people.", "expected": "correct", "note": ""}
+{"id": "W01-073", "answer": "There are ten of us, including the manager.", "expected": "correct", "note": ""}
+{"id": "W01-073", "answer": "Four developers, a designer, and a product manager.", "expected": "correct", "note": ""}
+{"id": "W01-073", "answer": "I don't have a team. I'm a freelancer.", "expected": "correct", "note": ""}
+{"id": "W01-073", "answer": "It's medium-sized, around twelve people.", "expected": "correct", "note": ""}
+{"id": "W01-073", "answer": "We're a team of seven.", "expected": "correct", "note": ""}
+{"id": "W01-073", "answer": "Pretty big. We have about thirty nurses.", "expected": "correct", "note": ""}
+{"id": "W01-073", "answer": "It's just three people now, but we're hiring.", "expected": "correct", "note": ""}
+{"id": "W01-073", "answer": "Fifteen people, spread across three countries.", "expected": "correct", "note": ""}
+{"id": "W01-073", "answer": "It's a small team. Only four of us.", "expected": "correct", "note": ""}
+{"id": "W01-073", "answer": "My team has nine people.", "expected": "correct", "note": ""}
+{"id": "W01-073", "answer": "My team is of five people.", "expected": "wrong", "note": "is of calque of é de"}
+{"id": "W01-073", "answer": "My team has around of ten people.", "expected": "wrong", "note": "around of"}
+{"id": "W01-073", "answer": "My team is composed by seven people.", "expected": "wrong", "note": "composed by instead of composed of"}
+{"id": "W01-073", "answer": "My team has twelve people, between developers and designers.", "expected": "wrong", "note": "between calque of entre for counting members"}
+{"id": "W01-073", "answer": "It's not much big, only five people.", "expected": "wrong", "note": "much instead of very before adjective"}
+{"id": "W01-073", "answer": "My team is with eight people now.", "expected": "wrong", "note": "is with calque of está com"}
+{"id": "W01-073", "answer": "It's the bigger team of the company.", "expected": "wrong", "note": "comparative instead of superlative, of instead of in"}
+{"id": "W01-073", "answer": "Six people. Me and five developers more.", "expected": "wrong", "note": "more after noun, calque of mais cinco"}
+{"id": "W01-074", "answer": "I can start next Monday.", "expected": "correct", "note": ""}
+{"id": "W01-074", "answer": "Right away.", "expected": "correct", "note": ""}
+{"id": "W01-074", "answer": "I can start in two weeks.", "expected": "correct", "note": ""}
+{"id": "W01-074", "answer": "I can start on March 1st.", "expected": "correct", "note": ""}
+{"id": "W01-074", "answer": "Immediately. I'm available now.", "expected": "correct", "note": ""}
+{"id": "W01-074", "answer": "I need to give my current employer thirty days' notice, so in about a month.", "expected": "correct", "note": ""}
+{"id": "W01-074", "answer": "I can start tomorrow if you need me.", "expected": "correct", "note": ""}
+{"id": "W01-074", "answer": "As soon as possible.", "expected": "correct", "note": ""}
+{"id": "W01-074", "answer": "I can start at the beginning of next month.", "expected": "correct", "note": ""}
+{"id": "W01-074", "answer": "After my vacation, on the 15th.", "expected": "correct", "note": ""}
+{"id": "W01-074", "answer": "I can start whenever you want.", "expected": "correct", "note": ""}
+{"id": "W01-074", "answer": "I can start next week, on Wednesday.", "expected": "correct", "note": ""}
+{"id": "W01-074", "answer": "I'm finishing a project now, so I can start in three weeks.", "expected": "correct", "note": ""}
+{"id": "W01-074", "answer": "Anytime after June 10th.", "expected": "correct", "note": ""}
+{"id": "W01-074", "answer": "I can start on Monday, if that works for you.", "expected": "correct", "note": ""}
+{"id": "W01-074", "answer": "Probably in early January.", "expected": "correct", "note": ""}
+{"id": "W01-074", "answer": "I can start in Monday.", "expected": "wrong", "note": "in instead of on with days"}
+{"id": "W01-074", "answer": "I can starting next week.", "expected": "wrong", "note": "-ing form after modal can"}
+{"id": "W01-074", "answer": "I can start since tomorrow.", "expected": "wrong", "note": "since instead of starting or from"}
+{"id": "W01-074", "answer": "I can start at March.", "expected": "wrong", "note": "at instead of in with months"}
+{"id": "W01-074", "answer": "I need to give thirty days of pre-notice.", "expected": "wrong", "note": "invented word pre-notice for notice (calque of aviso prévio)"}
+{"id": "W01-074", "answer": "I will can start in January.", "expected": "wrong", "note": "will plus can"}
+{"id": "W01-074", "answer": "I can start on the day 10.", "expected": "wrong", "note": "calque of dia 10 for the 10th"}
+{"id": "W01-074", "answer": "I'm no working now, so I can start tomorrow.", "expected": "wrong", "note": "no instead of not"}
+{"id": "W01-075", "answer": "Yes, I am.", "expected": "correct", "note": ""}
+{"id": "W01-075", "answer": "No, I'm not. Sorry.", "expected": "correct", "note": ""}
+{"id": "W01-075", "answer": "Yes, I'm free in the morning.", "expected": "correct", "note": ""}
+{"id": "W01-075", "answer": "Sure. What time works for you?", "expected": "correct", "note": ""}
+{"id": "W01-075", "answer": "Yes, any time after 2 p.m.", "expected": "correct", "note": ""}
+{"id": "W01-075", "answer": "Tomorrow is hard for me. How about Thursday?", "expected": "correct", "note": ""}
+{"id": "W01-075", "answer": "Yes, I'm available between ten and noon.", "expected": "correct", "note": ""}
+{"id": "W01-075", "answer": "Sorry, I'm busy all day tomorrow.", "expected": "correct", "note": ""}
+{"id": "W01-075", "answer": "Yes, I can talk at three.", "expected": "correct", "note": ""}
+{"id": "W01-075", "answer": "I'm not sure yet. Can I confirm tonight?", "expected": "correct", "note": ""}
+{"id": "W01-075", "answer": "Yes, but only after lunch.", "expected": "correct", "note": ""}
+{"id": "W01-075", "answer": "Of course. Just send me an invite.", "expected": "correct", "note": ""}
+{"id": "W01-075", "answer": "I work nights, so the afternoon is better for me.", "expected": "correct", "note": ""}
+{"id": "W01-075", "answer": "Yes, I'm available until four.", "expected": "correct", "note": ""}
+{"id": "W01-075", "answer": "Unfortunately not. I'm traveling tomorrow.", "expected": "correct", "note": ""}
+{"id": "W01-075", "answer": "Yes, 9 a.m. works for me.", "expected": "correct", "note": ""}
+{"id": "W01-075", "answer": "Yes, I'm available in the afternoon of tomorrow.", "expected": "wrong", "note": "calque for tomorrow afternoon"}
+{"id": "W01-075", "answer": "Yes, I am available at morning.", "expected": "wrong", "note": "at morning instead of in the morning"}
+{"id": "W01-075", "answer": "Yes, I'm disponible tomorrow.", "expected": "wrong", "note": "invented word disponible for available"}
+{"id": "W01-075", "answer": "No, tomorrow I have a lot of meeting.", "expected": "wrong", "note": "singular noun after a lot of"}
+{"id": "W01-075", "answer": "Yes, we can talk on tomorrow.", "expected": "wrong", "note": "preposition before tomorrow"}
+{"id": "W01-075", "answer": "Yes, I'm available. I'll wait your call.", "expected": "wrong", "note": "missing for after wait"}
+{"id": "W01-075", "answer": "No, tomorrow I'm busy all the day.", "expected": "wrong", "note": "all the day calque for all day"}
+{"id": "W01-075", "answer": "Yes, of course. Which hour?", "expected": "wrong", "note": "which hour instead of what time"}

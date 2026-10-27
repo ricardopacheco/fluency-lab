@@ -13,16 +13,19 @@ nas marcações. O que foi baixado vai para data/feeds/<id>/<item>/ e entra no m
 """
 
 import argparse
+import difflib
 import hashlib
 import html
 import json
 import re
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
 from datetime import datetime
 from email.utils import parsedate_to_datetime
+from functools import lru_cache
 
 from fetch import DATA, ROOT, USER_AGENT, download, load_lock, log, save_lock, sha256
 
@@ -33,6 +36,9 @@ CHANGELOG_REPO = DATA / "tier1" / "changelog_transcripts"
 DELAY = 1.0  # segundos entre requisições, para não sobrecarregar os sites
 LINE = re.compile(r"^- \[( |x|X)\] `([^`]+)`")
 ITUNES_EPISODE = "{http://www.itunes.com/dtds/podcast-1.0.dtd}episode"
+ITUNES_TYPE = "{http://www.itunes.com/dtds/podcast-1.0.dtd}episodeType"
+CONTENT = "{http://purl.org/rss/1.0/modules/content/}encoded"
+PODCAST_TRANSCRIPT = "{https://podcastindex.org/namespace/1.0}transcript"
 VOA_ENTRY = re.compile(r'(?s)<span class="date[^"]*"\s*>([^<]+)</span>\s*<a href="(/a/[^"]+/(\d+)\.html)"\s*>\s*<h4[^>]*title="([^"]*)"')
 VOA_MP3 = re.compile(r'https://voa-audio\.voanews\.eu/[^"&\s]+?(?:_hq)?\.mp3')
 
@@ -52,6 +58,84 @@ def changelog_show(feed, item):
         return m.group(1), m.group(2)
     # O Practical AI saiu do Changelog e os links perderam o número; o feed ainda informa o episódio.
     return feed["show_dir"], (item.findtext(ITUNES_EPISODE) or "").strip()
+
+
+def url_exists(url):
+    request = urllib.request.Request(url, method="HEAD", headers={"User-Agent": USER_AGENT})
+    time.sleep(DELAY)
+    try:
+        with urllib.request.urlopen(request, timeout=60) as response:
+            return response.status == 200
+    except urllib.error.HTTPError:
+        return False
+
+
+@lru_cache(maxsize=None)
+def robots_rules(host):
+    """Os Disallow do grupo "User-agent: *" do robots.txt do site, como regex."""
+    try:
+        text, _ = fetch_text(f"https://{host}/robots.txt")
+    except Exception:
+        return []
+    rules, applies = [], False
+    for line in text.splitlines():
+        key, _, value = line.split("#")[0].partition(":")
+        key, value = key.strip().lower(), value.strip()
+        if key == "user-agent":
+            applies = value == "*"
+        elif key == "disallow" and applies and value:
+            rules.append(re.compile(re.escape(value).replace(r"\*", ".*").replace(r"\$", "$")))
+    return rules
+
+
+def robots_blocked(url):
+    parts = urllib.parse.urlsplit(url)
+    return any(rule.match(parts.path) for rule in robots_rules(parts.netloc))
+
+
+def site_page(feed, item):
+    """Página do episódio no site da fonte: o link que vem na descrição ou, sem ele, o título
+    sem "with Convidado" como slug, conferido no site (Signals and Threads)."""
+    text = (item.findtext("description") or "") + (item.findtext(CONTENT) or "")
+    m = re.search(re.escape(feed["site"]) + r"[a-z0-9-]+/?", text)
+    if m:
+        return m.group(0)
+    title = re.sub(r"\s+with\s+.*$", "", item.findtext("title") or "")
+    url = feed["site"] + re.sub(r"[^a-z0-9]+", "-", title.lower()).strip("-") + "/"
+    return url if url_exists(url) else None
+
+
+@lru_cache(maxsize=None)
+def quanta_posts(api):
+    """Posts da tag do podcast no WordPress da Quanta: título, data e endereço (com a transcrição)."""
+    posts, page = [], 1
+    while True:
+        text, _ = fetch_text(f"{api}&page={page}")
+        batch = json.loads(text)
+        posts += batch
+        if len(batch) < 100:
+            return posts
+        page += 1
+        time.sleep(DELAY)
+
+
+def quanta_page(feed, item, date):
+    """O feed só aponta para a página da Quanta nos episódios antigos; nos outros, o post da tag
+    com o mesmo título (ou quase igual, até 3 dias de distância: "Keep Our Secrets" / "Keep Secrets")."""
+    link = item.findtext("link") or ""
+    if re.match(r"https://www\.quantamagazine\.org/[a-z0-9-]+-\d{8}/$", link):
+        return link
+    norm = lambda t: re.sub(r"[^a-z0-9]+", " ", html.unescape(t).lower().replace("’", "'")).strip()
+    title = norm(item.findtext("title") or "")
+    best, score = None, 0.0
+    for post in quanta_posts(feed["posts_api"]):
+        days = abs((datetime.fromisoformat(post["date"]).date() - date.date()).days)
+        ratio = difflib.SequenceMatcher(None, title, norm(post["title"]["rendered"])).ratio()
+        if ratio == 1.0 or (days <= 3 and ratio >= 0.8 and ratio > score):
+            best, score = post["link"], ratio
+            if ratio == 1.0:
+                break
+    return best
 
 
 def item_id(feed, item, date):
@@ -82,6 +166,20 @@ def transcript_for(feed, item, date, number):
             return None
         matches = sorted((CHANGELOG_REPO / show).glob(f"*-{episode}.md"))
         return f"repo:{matches[0].relative_to(CHANGELOG_REPO)}" if len(matches) == 1 else None
+    if kind == "podcast_tag":
+        tag = item.find(PODCAST_TRANSCRIPT)
+        return tag.get("url") if tag is not None else None
+    if kind == "npr_transcript":
+        # O id é o penúltimo trecho do link: npr.org/2026/10/23/nx-s1-5985807/slug.
+        m = re.match(r"https://www\.npr\.org/(?:\d{4}/\d{2}/\d{2}/)?([a-z0-9-]+)/[^/]+/?$", item.findtext("link") or "")
+        url = f"https://www.npr.org/transcripts/{m.group(1)}" if m else None
+        return None if url is None or robots_blocked(url) else url
+    if item.findtext(ITUNES_TYPE) == "trailer":
+        return None  # trailer não tem página de transcrição
+    if kind == "site_page":
+        return site_page(feed, item)
+    if kind == "quanta_tag":
+        return quanta_page(feed, item, date)
     return None
 
 
@@ -94,8 +192,13 @@ def read_rss(feed):
             continue
         date = parsedate_to_datetime(item.findtext("pubDate"))
         iid = item_id(feed, item, date)
+        audio = enclosure.get("url")
+        if feed.get("audio_host"):
+            # Arquivo direto, sem os redirecionamentos de rastreio, que inserem propaganda fora da transcrição.
+            m = re.search(re.escape(feed["audio_host"]) + r"/[^?]+", audio)
+            audio = "https://" + m.group(0) if m else audio
         rows.append({"id": iid, "date": date.strftime("%Y-%m-%d"), "title": " ".join((item.findtext("title") or "").split()),
-                     "page": item.findtext("link"), "audio": enclosure.get("url"),
+                     "page": item.findtext("link"), "audio": audio,
                      "audio_bytes": int(enclosure.get("length") or 0),
                      "transcript": transcript_for(feed, item, date, iid), "selected": False})
     return rows
@@ -234,6 +337,11 @@ def bbc_transcript(r):
     raise RuntimeError("página da transcrição não encontrada")
 
 
+def transcript_file(feed):
+    # A tag podcast:transcript da Elixir Wizards aponta para texto puro; as outras fontes, para páginas.
+    return "transcript.txt" if feed["transcript"] == "podcast_tag" else "transcript.html"
+
+
 def fetch_one(feed, r, folder):
     """Baixa o áudio e a página da transcrição; devolve o endereço da transcrição usado."""
     kind = feed["transcript"]
@@ -254,8 +362,8 @@ def fetch_one(feed, r, folder):
         if not mp3s:
             raise RuntimeError("artigo sem áudio")
         r["audio"] = next((m for m in mp3s if m.endswith("_hq.mp3")), mp3s[0])
-    (folder / "transcript.html").parent.mkdir(parents=True, exist_ok=True)
-    (folder / "transcript.html").write_text(page, encoding="utf-8")
+    folder.mkdir(parents=True, exist_ok=True)
+    (folder / transcript_file(feed)).write_text(page, encoding="utf-8")
     download(r["audio"], folder / "audio.mp3")
     return url
 
@@ -281,7 +389,7 @@ def cmd_fetch(feeds, lock, dry_run):
                 continue
             folder = FEED_DATA / feed["id"] / r["id"]
             try:
-                if (folder / "audio.mp3").exists() and (r["transcript"].startswith("repo:") or (folder / "transcript.html").exists()):
+                if (folder / "audio.mp3").exists() and (r["transcript"].startswith("repo:") or (folder / transcript_file(feed)).exists()):
                     transcript = r["transcript"]  # já está no disco, só faltava no manifesto
                 else:
                     transcript = fetch_one(feed, r, folder)

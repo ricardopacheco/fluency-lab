@@ -21,7 +21,12 @@
     "LANG": ["english", "portuguese", "spanish", "french", "german", "italian", "chinese", "japanese"],
     "FREQ_ADV": ["always", "usually", "often", "never", "sometimes", "rarely"],
     "PURPOSE_VERB": ["buy", "pay", "find", "meet", "learn", "study", "make", "do", "take", "see", "ask", "eat"],
-    "ING_ONLY_VERB": ["enjoy", "enjoys", "enjoyed", "enjoying", "mind", "minds", "minded", "finish", "finishes", "finished", "avoid", "avoids", "avoided"]
+    "PURPOSE_VERB_ONLY": ["improve", "create", "solve", "avoid", "reduce", "develop", "implement", "understand", "know", "send", "speak", "prepare", "organize", "learn", "see", "eat", "become", "receive", "achieve", "obtain", "maintain", "analyze", "describe", "discuss", "decide", "remember", "forget", "explain", "participate", "communicate", "arrive"],
+    "ING_ONLY_VERB": ["enjoy", "enjoys", "enjoyed", "enjoying", "mind", "minds", "minded", "finish", "finishes", "finished", "avoid", "avoids", "avoided"],
+    "JOB_NOUN": ["developers?", "devs?", "engineers?", "programmers?", "analysts?", "designers?", "managers?", "architects?", "consultants?", "scientists?", "lawyers?", "attorneys?", "teachers?", "doctors?", "nurses?", "testers?", "administrators?", "specialists?", "technicians?", "interns?"],
+    "JOB_CLASSIFIER": ["back[- ]?end", "front[- ]?end", "full[- ]?stack", "software", "mobile", "web", "data", "devops", "cloud", "security", "senior", "junior", "criminal", "python", "java", "elixir", "ruby", "php", "javascript", "typescript", "react", "node", "angular", "vue", "android", "ios", "golang", "rust", "kotlin", "swift", "flutter", "sql", "qa", "ux", "ui", "ai", "machine learning", "blockchain", "embedded", "firmware", "hardware", "network", "systems", "database", "infrastructure", "platform", "game", "games", "salesforce", "sap", "wordpress", "shopify", "linux", "aws", "azure", "dot net", "c sharp", "mid level"],
+    "THING_NOUN": ["car", "cars", "house", "houses", "feature", "features", "project", "projects", "phone", "computer", "laptop", "bike", "book", "books", "dress", "shirt", "apartment", "office", "bag", "job"],
+    "PLAIN_ADJ": ["red", "blue", "green", "black", "white", "yellow", "gray", "grey", "brown", "pink", "new", "old", "big", "small", "beautiful", "expensive", "cheap", "important", "interesting", "difficult", "easy", "complicated", "simple", "urgent", "boring", "great", "nice", "cool", "huge", "modern", "tiny", "ugly"]
   },
   "verbs": [
     "work|works|worked|worked", "live|lives|lived|lived", "like|likes|liked|liked", "love|loves|loved|loved",

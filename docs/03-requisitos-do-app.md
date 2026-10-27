@@ -31,7 +31,7 @@ Web app na rede local, aberta pelo navegador (PC, Poco e iPad), para prática ex
 4. Você repete a resposta certa em voz alta, e o app pode pedir mais repetições.
 5. O erro entra na repetição espaçada.
 
-Mesmo quando você acerta, o app mostra as outras respostas aceitas.
+Mesmo quando você acerta, o app mostra outras boas formas de dizer a mesma coisa.
 
 ### Autocorreção e lembretes breves
 
@@ -61,6 +61,38 @@ Um banco de frases para começar a falar e ganhar tempo, especialmente em entrev
 - **Contrações ambíguas** ficam como estão e cada item lista as duas formas: *'s* (is, has ou posse) e *'d* (would ou had).
 - A transcrição pode escrever números como palavra ou como dígito (*one hundred* ou *100*). Os itens listam as duas formas até a saída real da transcrição local ser medida.
 
+### Respostas pessoais (moldes)
+
+Uma pergunta pessoal (*What do you do?*) não tem uma resposta só. Por isso cada item tem moldes: padrões com alternativas, trechos opcionais e listas fechadas de palavras (clima, idiomas, comidas, atividades…). Exemplo: `It's [{DEG} ]{WEATHER}.` aceita *It's pretty cold* e recusa *It's very heat*, porque *heat* não está na lista de clima.
+
+A resposta passa por duas etapas, nesta ordem:
+1. **Regras fixas.** Se uma disparar, a resposta está errada e o feedback cita a regra (*I have 38 years* → R-BE-AGE). Se um molde também aceitar a resposta, a tentativa vai para a revisão, para descobrir um falso positivo da regra.
+2. **Moldes.** Se algum aceitar a resposta, ela está certa.
+
+| Resultado | Quando | O que acontece |
+|---|---|---|
+| Certo | Um molde aceitou e nenhuma regra disparou | Conta como acerto. Se só uma lacuna aberta fez a resposta casar, a tentativa também vai para a revisão diária (ver abaixo). |
+| Errado | Uma regra fixa disparou | Fluxo de correção, com a regra |
+| Não reconhecido | Nenhum molde aceitou e nenhuma regra disparou | Não conta. O app diz "não reconheci", mostra a estrutura do item como sugestão e pede outra tentativa, que conta normalmente. A tentativa não reconhecida vai para a revisão diária. |
+
+A pergunta aparece sozinha, e a primeira resposta é livre. A estrutura do item só aparece depois de uma resposta não reconhecida:
+
+> **What do you do?**
+> Você: *I teach English at a high school.*
+> → Não reconheci. Responda com: *I'm a/an …* ou *I work as a/an …*
+> Você: *I'm an English teacher.*
+> → Certo (esta conta).
+
+- **Por que o não reconhecido não conta** (revisto em 2026-10-25): na bateria cega, escrita por um agente que não viu os moldes, 266 das 430 respostas não reconhecidas estavam certas. A resposta natural traz contexto e outras estruturas, que nenhum conjunto fechado de moldes cobre. Contar como erro puniria resposta certa. Já a nova tentativa na estrutura garante que um erro seja corrigido na hora.
+- **Se a nova tentativa também não for reconhecida:** o app mostra bons exemplos de resposta, que servem de modelo, e pede para você repetir um em voz alta. Essa repetição é treino e não conta. Um item sem nenhuma tentativa contada no dia volta no dia seguinte.
+- **Certo por lacuna aberta também vai para a revisão** (decisão do usuário, 2026-10-25).
+  - **Lacunas abertas:** profissão, tarefa, empresa e lugar aceitam texto livre, e é por elas que passam as respostas erradas: na bateria cega nova, 11 de 200 (*He's a lawyer very good*, *the datas*).
+  - **O que acontece:** quando só uma delas faz a resposta casar, o app diz "certo" e a tentativa também vai para a revisão diária. Se estiver errada, vira reforço no dia seguinte.
+  - **Custo:** na bateria cega nova, isso pega as 11 erradas e manda junto 54 das 202 certas reconhecidas (`via_open_slot()` em `content/scripts/frames.py`).
+- **Regra fixa desligada no item:** quando uma regra fixa não vale no contexto da pergunta, o item a desliga. No W01-069 (*How many years of experience do you have?*), *I have 8 years* não é erro de idade: a resposta cai em não reconhecido e o app mostra a estrutura.
+- **Na revisão diária:** se a resposta estava certa, a forma entra na lista, depois das etapas de qualidade.
+- **As listas são dados vivos:** crescem com as respostas reais. A fala livre e variada é treinada na conversa com a IA local.
+
 ### Contrações: como soam
 
 Contrações são gramática e também pronúncia. Cada contração tem uma ficha didática para quem não é nativo:
@@ -77,6 +109,14 @@ Contrações são gramática e também pronúncia. Cada contração tem uma fich
 - **Exemplos** em frases do dia a dia e o erro típico (*I like* no lugar de *I'd like*).
 
 A tabela de contrações, as aproximações e a chave de leitura das aproximações são escritas pelo Claude, conferidas em dicionários (Cambridge, Oxford) e passam pelas etapas de qualidade antes de entrar no app.
+
+A tabela está em `content/contractions/contractions.json`, e a revisão legível fica em `content/contractions/REVIEW.md`. Ela foi escrita em 2026-10-25 e está `reviewed` desde o mesmo dia, depois de duas verificações (`content/contractions/verification-1.md` e `verification-2.md`).
+- **Escopo:** 70 fichas: 58 contrações gramaticais (be, have, will, would/had, negativas, modal + have, *let's*) e 12 reduções informais (*gonna*, *wanna*, *gotta*, *hafta*, *kinda*, *sorta*, *dunno*, *lemme*, *gimme*, *gotcha*, *outta*, *'cause*), com aviso de registro.
+- **Aproximação:** pela pronúncia americana. Uma forma britânica aparece só quando muda muito: *can't* "Ként" / "Kánt", o *r* final, o *t* que não vira "r".
+- **Chave de leitura:** o acento marca a sílaba forte, como no português; "â" é o /ʌ/ forte, sem nasal (*doesn't* = "Dâzant"); o "é" também representa o /æ/; o "a" sem acento é a vogal fraca; o "r" entre vogais é o "r" de "caro" (*it'll* = "Íral"); o "g" é sempre o de "gato".
+- **Leitura pelas regras do português:** a 2ª verificação mostrou que o brasileiro lê certas letras pelo português ("s" entre vogais = z, "di" = "dji", "m" final nasal). Onde isso engana, a aproximação muda (*mustn't* = "Mâssant") ou a ficha avisa (*didn't*, *I'm*, *gimme*).
+- **Áudio:** cada ficha guarda o lugar do áudio, que entra no app (voz local e trechos reais do material).
+- **Validação:** `content/scripts/validate_contractions.py`.
 
 ## Repetição espaçada guiada pela pontuação
 

@@ -25,6 +25,7 @@ Instruções para o Claude neste projeto. A fonte da verdade das decisões é `d
 
 ## Modelo de aprendizado (direção do usuário)
 
+- **A essência é didática.** O app ensina e guia; as métricas só orientam o processo. No feedback, o app mostra bons exemplos de resposta, como modelo, e não "respostas aceitas".
 - **Estudo contínuo, sem prazo.** As semanas servem só como régua de evolução (o que foi aprendido rápido, o que está difícil).
 - **Material do dia a dia.** Os pontos fracos (gramática, conjugação, pronúncia, demora para responder) aparecem no feedback e viram reforço, por repetição correta e com orientação linguística e de pronúncia, como num aprendizado humano natural.
 - **Meta:** fala entre C1 e C2 na CEFR. Repetição espaçada guiada pela pontuação (ver `docs/03`).

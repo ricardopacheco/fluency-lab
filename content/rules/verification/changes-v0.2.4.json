@@ -1,0 +1,13 @@
+{
+ "note": "3ª verificação da lição 1 (content/packs/week-01/verification-3.md), decisões do usuário em 2026-10-25. R-WO-FREQ-ADV passa a reviewed sem mudança no texto. R-EXPERIENCE-AS passa a reviewed com a frase sobre o britânico experience of (fonte: Longman, experience), porque o projeto conta o inglês britânico padrão como certo.",
+ "changes": {
+  "R-WO-FREQ-ADV": {
+   "set": {"status": "reviewed"}
+  },
+  "R-EXPERIENCE-AS": {
+   "append_en": "British English also says experience of: experience of managing a farm.",
+   "append_pt": "O inglês britânico também diz experience of: experience of managing a farm.",
+   "set": {"status": "reviewed"}
+  }
+ }
+}
