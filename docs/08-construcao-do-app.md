@@ -38,7 +38,31 @@ Decidida pelo usuário em 2026-10-27 e aplicada na branch `chore/estrutura-de-pa
   - tela de celular e uso com uma mão, por causa da prática fragmentada;
   - modo escuro;
   - botão grande de gravar, como nos áudios do Instagram: um toque começa, outro termina, e depois você envia ou descarta. O app não detecta sozinho o fim da fala;
-  - link discreto da contração para a ficha, porque quase toda resposta tem uma ([03](03-requisitos-do-app.md#contrações-como-soam)).
+  - link discreto da contração para a ficha, porque quase toda resposta tem uma ([03](03-requisitos-do-app.md#contrações-como-soam));
+  - interface em inglês, com o botão PT nas mensagens e explicações ([03](03-requisitos-do-app.md#idioma-e-sotaque)).
+
+### Telas e estados do MVP (lista de partida para a sessão de design)
+
+Levantada pelo Claude a partir das decisões de 2026-10-27; a sessão de design confirma, junta ou separa.
+
+| Tela | O que tem |
+|---|---|
+| Hoje (entrada) | Tempo praticado no dia e a meta de até 3h, itens que vencem e já feitos, média do dia, o que volta amanhã e as flags a revisar |
+| Drill | Pista de cada tipo (texto em português; frase com a pista; pergunta com áudio; situação em português), botão de gravar, enviar ou descartar, e os estados: certo, errado com a dica, não reconhecido (dica ou estrutura), *Sorry, could you say that again?* (até 3 vezes), não entendido, passo 3 (resposta destacada e bons exemplos), repetição em voz alta |
+| Ficha de contração | Aberta pelo link discreto: IPA americano e britânico, aproximação, avisos, exemplos e áudio |
+| Consulta das fichas | As 70, separadas entre contrações gramaticais e reduções |
+| Aprovação do áudio das fichas | Ouvir com o IPA ao lado e marcar "ok" ou "ruim" |
+| Por item | A curva da pontuação do dia, o intervalo atual e os indícios (tempo até a primeira palavra, pausas, descartes) |
+| Semana | A régua de evolução: tempo por dia, média, regras que mais dispararam, o difícil e o aprendido rápido |
+| Revisão das flags | Ouvir o trecho em volta da pausa e marcar "pensando com calma", "dificuldade com o inglês" ou "outro" |
+| Revisão diária | Gerar o pacote, ver a prévia do que sai e aplicar o retorno |
+| Backup e restauração | Gerar o backup na hora, ver o último automático e restaurar |
+| Material | Carregar o pacote de conteúdo e ver a versão em uso |
+| Configurações | Os valores do `Settings`, com o histórico |
+
+### Componentes do design system (lista de partida)
+
+Botão de gravar (parado, gravando, enviar ou descartar); cartão da pista por tipo; player de áudio com o selo de voz sintética e a troca entre US e UK; cartão do resultado (certo, errado, não reconhecido, pedido de repetição, não entendido); cartão da dica com o botão PT; resposta destacada e lista de bons exemplos; link discreto da contração; ficha de contração; marcação de flag; indicadores do dia (tempo e meta, média, vencidos); gráfico da curva por item e gráficos da semana.
 
 ## Backend
 
