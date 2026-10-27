@@ -60,6 +60,16 @@ Um banco de frases para começar a falar e ganhar tempo, especialmente em entrev
 - **Formas que viram a mesma coisa:** *OK* = *okay*; *%* = *percent*.
 - **Contrações ambíguas** ficam como estão e cada item lista as duas formas: *'s* (is, has ou posse) e *'d* (would ou had).
 - A transcrição pode escrever números como palavra ou como dígito (*one hundred* ou *100*). Os itens listam as duas formas até a saída real da transcrição local ser medida.
+- **As regras fixas rodam antes da lista**, em todos os tipos. Se uma disparar, a resposta está errada e o feedback cita a regra.
+
+**Resposta fora da lista e sem regra fixa** (decisão do usuário, 2026-10-27):
+
+| Tipo | Resultado | Por quê |
+|---|---|---|
+| Transformação | Errado, com o fluxo de correção | A pista pede uma forma específica (22 dos 25 itens da lição 1 aceitam uma só); sair dela é errar a tarefa. |
+| PT → EN e frase-ponte | Não reconhecido, como na pergunta pessoal (ver [moldes](#respostas-pessoais-moldes)) | Os dois tipos são abertos: uma frase em português admite várias traduções certas, e uma situação, várias frases-ponte. Marcar errado ensinaria que uma forma certa é errada. |
+
+No não reconhecido vale o mesmo da pergunta pessoal: a tentativa não conta, a seguinte conta normalmente, e a não reconhecida vai para a revisão diária, onde uma forma certa entra na lista e uma errada vira reforço no dia seguinte. Só muda o que aparece entre as tentativas: na pergunta pessoal é a estrutura do item; aqui, está a decidir ([07](07-pontos-em-aberto.md), item 49). O custo: um erro que as regras fixas não pegam (*I need sleeping*) ganha uma tentativa que não conta.
 
 ### Respostas pessoais (moldes)
 

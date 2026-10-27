@@ -24,7 +24,7 @@ Por isso a confiança vem do desenho e da medição, não de acreditar em uma IA
 
 Inclui as **regras fixas, sem IA**, que pegam erros clássicos antes do LLM, e a **biblioteca de regras revisada**. As explicações nunca são geradas ao vivo. Detalhes em [03](03-requisitos-do-app.md#regras-biblioteca-revisada-e-regras-fixas).
 
-Nos drills, as respostas aceitas são preparadas e validadas **antes**. A correção na hora vira uma comparação entre o que você disse e a lista de respostas aceitas, sem nenhuma IA julgando naquele momento.
+Nos drills, as respostas aceitas são preparadas e validadas **antes**. A correção na hora vira uma comparação entre o que você disse e a lista de respostas aceitas (ou os moldes, na pergunta pessoal), sem nenhuma IA julgando naquele momento.
 
 ```
 Pista:    She / work here / since 2020
@@ -92,7 +92,8 @@ A revisão roda por conversa no Claude Code, coberta pela assinatura (plano 5x).
 
 | Entra no pacote | Não entra |
 |---|---|
-| Correções provisórias da conversa livre | Drills com gabarito: já são determinísticos |
+| Correções provisórias da conversa livre | Os demais drills: o resultado já é determinístico |
+| Drills: respostas não reconhecidas, respostas certas só por lacuna aberta e conflitos entre regra fixa e molde ([03](03-requisitos-do-app.md#comparação-das-respostas)) | |
 | Divergências entre as regras fixas, o LLM e as duas transcrições | Tentativas repetidas iguais: viram uma entrada só |
 | Itens que você contestou | Áudio, nunca |
 | Conteúdo novo gerado por IA | |
