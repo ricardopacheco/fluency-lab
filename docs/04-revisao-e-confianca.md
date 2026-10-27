@@ -71,7 +71,7 @@ O LLM conversa naturalmente, como uma pessoa, e é calibrado aos poucos ([03](03
 | Seu tempo | ~5 min (um comando) | ~20 a 30 min |
 | Entrada | Sessões do dia, em texto | A semana inteira e as métricas |
 | O que o Claude faz | Ver lista abaixo | Ver lista abaixo |
-| Saída | `revisao-AAAA-MM-DD.json`, importado pelo app | Relatório da semana, alvos e conteúdo da semana |
+| Saída | `revisao-AAAA-MM-DD.json` com os resultados das tentativas, importado pelo app; e as mudanças de conteúdo (formas novas, ajuste ou troca de item), feitas no repositório em par, que entram no próximo pacote de conteúdo ([03](03-requisitos-do-app.md#conteúdo)) | Relatório da semana, alvos e conteúdo da semana |
 
 O que o Claude faz na **revisão diária**:
 - Confirma ou rejeita as correções provisórias.

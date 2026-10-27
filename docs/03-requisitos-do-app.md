@@ -362,6 +362,8 @@ Visões (decisão do usuário, 2026-10-27):
 - **Padrão de qualidade:** o material escrito ou selecionado pelo Claude precisa estar 100% correto ([CLAUDE.md](../CLAUDE.md)).
 - **Formatura:** quando a conversa com a IA atingir o nível excelente (meta C1–C2), o app sugere passar a conversar com nativos, fora do projeto.
 - Nada entra nos drills sem o status "revisado".
+- **O repositório é a fonte da verdade do material** (decisão do usuário, 2026-10-27): itens, regras, fichas de contrações e listas. Eles são criados e alterados no repositório, em par, com as etapas de qualidade e um commit. Um comando gera o **pacote de conteúdo** (os arquivos que o app e o `Judge` usam, com um manifesto de versão e checksums); o app o importa para o SQLite, e o `Judge` lê o mesmo pacote. O app não edita material.
+- **O histórico de aprendizagem fica no banco do app:** tentativas, pontos, repetição espaçada, flags, estatísticas e descartes. É ele que o backup guarda ([07](07-pontos-em-aberto.md), item 37).
 - Importar novos dados precisa ser fácil. O formato está em [07](07-pontos-em-aberto.md).
 - Cada item guarda sua fonte e sua licença.
 

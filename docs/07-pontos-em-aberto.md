@@ -3,7 +3,7 @@
 | # | Ponto | Padrão ou proposta atual |
 |---|---|---|
 | 1 | O conjunto de referência é a primeira entrega? | **Decidido: sim.** A v0.1 está em [`golden-set/`](../golden-set/README.md). |
-| 2 | Importador de dados: formatos e fluxo | Você quer que seja fácil; a discutir |
+| 2 | Importador de dados: formatos e fluxo | Você quer que seja fácil. Fonte da verdade e fluxo: **decidido** (2026-10-27), o repositório é a fonte do material e o app importa um pacote de conteúdo gerado dele; o histórico de aprendizagem fica no banco do app ([03](03-requisitos-do-app.md#conteúdo)). A decidir: regras da importação, documentação dos formatos e o importador fácil. |
 | 3 | O Mairo conta dentro das 3h? | Assumido que sim (~1h30 para o plano novo) |
 | 4 | Ditado, HVPT e playlists sem as mãos entram no app? | Propostos com base na pesquisa |
 | 5 | Push-to-talk ou fim de fala automático? | **Decidido** (2026-10-27): nenhum dos dois. Como nos áudios do Instagram, um toque começa a gravação e outro termina; depois, você envia ou descarta. Só o áudio enviado é analisado. O app nunca detecta sozinho o fim da fala. As pausas e o tempo até começar a falar são indícios medidos no áudio, com flags para você revisar ([03](03-requisitos-do-app.md#ouvinte-exigente)). |

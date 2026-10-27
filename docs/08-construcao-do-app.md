@@ -37,7 +37,7 @@ Decididos pelo usuário em 2026-10-27 ([07](07-pontos-em-aberto.md), item 14).
 
 | Contexto | Única responsabilidade |
 |---|---|
-| `Content` | Carregar e versionar o conteúdo: itens, regras, fichas de contrações e listas, com fonte e licença. Na importação, pede o áudio modelo e guarda o resultado da checagem e a aprovação do usuário no áudio das fichas. |
+| `Content` | Importar e versionar o pacote de conteúdo gerado do repositório ([03](03-requisitos-do-app.md#conteúdo)): itens, regras, fichas de contrações e listas, com fonte e licença. Na importação, pede o áudio modelo e guarda o resultado da checagem e a aprovação do usuário no áudio das fichas. |
 | `Drills` | Conduzir o drill: pista → gravação → julgamento → dica → nova tentativa → bons exemplos, incluindo os pedidos de repetição do ouvinte exigente |
 | `Attempts` | Registrar cada tentativa com tudo o que ela grava ([03](03-requisitos-do-app.md#estatísticas-sempre-gravadas)). Calcula pausas e flags a partir dos tempos por palavra que o Python devolve, com os limites em vigor, e guarda a revisão das flags. |
 | `Scheduling` | Repetição espaçada: o que volta e quando |
