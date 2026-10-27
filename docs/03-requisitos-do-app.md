@@ -302,14 +302,21 @@ O conjunto de referência v0.2 já mede o corretor em perguntas: 27 itens no tem
 
 Cada tentativa registra, desde o primeiro dia (decisão do usuário, 2026-10-27). O áudio enviado fica guardado, então tudo o que sai dele pode ser recalculado depois; o que acontece na tela não volta, e por isso é gravado desde o início.
 
-- **Contexto:** data, tipo de drill e item, e as versões do conteúdo e do modelo de transcrição. As listas crescem com as respostas aprovadas, e a versão diz com qual delas a tentativa foi julgada.
+- **Contexto:** data, tipo de drill e item, as versões do conteúdo e do modelo de transcrição, e os limites de medida em vigor (pausa e flag). As listas crescem com as respostas aprovadas, e os limites podem mudar; a versão e os limites dizem como a tentativa foi julgada e medida.
 - **Resultado:** certo, errado ou não reconhecido; a regra fixa que disparou, que dá o tipo de erro; os pontos; quantas tentativas até acertar; a autocorreção.
 - **Apoio usado:** dica mostrada, bons exemplos vistos, ficha aberta, botão PT e pedidos de repetição. Por item, a contagem de descartes.
 - **Transcrições:** a de exibição e a de "prova".
 - **Fluência:** tempo até a primeira palavra, pausas, palavras por minuto e trechos sem pausa, como indícios e não como verdade (decisão do usuário, 2026-10-27):
   - são medidos na análise do áudio enviado, nunca pelo toque no botão;
   - o tempo antes de começar a gravar não é medido, porque pensar antes de responder é natural;
-  - dentro da resposta também se pode pensar um pouco. Uma pausa que pode ser falta de habilidade no inglês, ou só você pensando com calma, vira uma flag para você revisar. Os limites e a revisão das flags ficam para o escopo do MVP ([07](07-pontos-em-aberto.md), item 49).
+  - dentro da resposta também se pode pensar um pouco. Uma pausa que pode ser falta de habilidade no inglês, ou só você pensando com calma, vira uma flag para você revisar;
+  - **pausa** é um silêncio de 250 ms ou mais entre duas palavras. É o limite em que a contagem de pausas mais se relaciona com a proficiência; acima de 300 ms, a relação cai ([De Jong & Bosker 2013](https://www.mpi.nl/publications/item1900232/choosing-threshold-silent-pauses-measure-second-language-fluency), com falantes de holandês como L2). Hesitações (*uh*, *um*) são contadas à parte;
+  - **duas medidas de pausa:** pausas por minuto e duração média. No mesmo estudo, a contagem acompanha a proficiência, e a duração acompanha a fluência percebida por ouvintes;
+  - só contam as pausas entre a primeira e a última palavra, como no estudo, que usou só as pausas dentro de cada enunciado. O que mais distingue o aprendiz do nativo é parar no meio da oração, e não entre orações ([Tavakoli 2011](https://centaur.reading.ac.uk/31323)). O silêncio entre o toque e a primeira palavra é outra medida: o tempo até a primeira palavra;
+  - **flag:** uma pausa de 1 s ou mais entre a primeira e a última palavra, ou do toque até a primeira palavra. O 1 s é estimativa do Claude, a ajustar com as primeiras semanas;
+  - **revisão da flag:** opcional, na tela "Hoje". Você ouve o trecho em volta da pausa e marca "pensando com calma", "dificuldade com o inglês" ou "outro" (ruído, interrupção). A flag não revisada continua como indício;
+  - **efeito:** só indício. A flag não muda a pontuação nem a repetição espaçada, e aparece nas visões por item e por semana;
+  - **limites configuráveis:** os 250 ms e o 1 s ficam na configuração do app e podem mudar com o tempo. Cada medida guarda os limites com que foi feita, para que o histórico mostre com quais valores cada período foi medido.
 - **Pronúncia:** nota por som, na Fase 2, com o serviço de fonemas.
 - **Áudio enviado:** fica guardado só no servidor local.
 
