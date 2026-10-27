@@ -45,6 +45,8 @@ Ao retomar, comece por aqui. Ao encerrar uma sessão, atualize este arquivo. Aqu
    - dicas de ouro na conversa (item 48, Fase 4);
    - pesquisar mais áudio real pronto, para os drills da Fase 2 (usuário, 2026-10-27);
    - definir o critério do estágio 2 do domínio, com semanas de dados reais e flags revisadas;
+   - distribuir as até 3h diárias entre os blocos do doc 02, com os dados de uso (item 3);
+   - na implementação: a forma exata de medir o tempo praticado por atividade (item 3);
    - mínimo de material por tema (item 30);
    - nível CEFR nos itens do conjunto de referência (item 25);
    - dicionário híbrido.

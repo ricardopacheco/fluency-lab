@@ -340,7 +340,7 @@ Cada tentativa registra, desde o primeiro dia (decisão do usuário, 2026-10-27)
 - **Pronúncia:** nota por som, na Fase 2, com o serviço de fonemas.
 - **Áudio enviado:** fica guardado só no servidor local.
 
-**Por dia:** o tempo praticado, somando todas as entradas no app, comparado com a meta de até 3h. É uma métrica fundamental (decisão do usuário, 2026-10-27; [07](07-pontos-em-aberto.md), item 3).
+**Por dia:** o tempo praticado, somando todas as entradas no app, comparado com a meta de até 3h. É uma métrica fundamental (decisão do usuário, 2026-10-27; [07](07-pontos-em-aberto.md), item 3). O tempo conta por atividade nas telas de prática, e não pelo app aberto; a forma exata de medir na interface será discutida na implementação.
 
 Visões (decisão do usuário, 2026-10-27):
 

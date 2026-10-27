@@ -46,6 +46,8 @@ A ideia é praticar o máximo possível; como o dia a dia nem sempre deixa, a me
 
 ### Blocos (~90 min, podem ser fragmentados)
 
+Os blocos somam uns 90 min e servem de referência. A distribuição das até 3h entre eles será decidida com os dados de uso (decisão do usuário, 2026-10-27).
+
 | Prioridade | Bloco | Min | Detalhe |
 |---|---|---|---|
 | 1 | Erros de ontem | 10 | Saem da revisão diária. Você diz a frase a partir da pista **antes** de ouvir o modelo. |
