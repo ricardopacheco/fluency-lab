@@ -11,6 +11,7 @@
    ▼
  Phoenix LiveView (Elixir) ─── SQLite (Ecto) + /data (áudio, imports, exports)
    │  HTTP interno
+   ├── judge normalizador, regras fixas e moldes (sem IA)                    [CPU]
    ├── stt   Parakeet TDT → exibição · Parakeet CTC / wav2vec2 CTC → prova   [CPU]
    ├── pron  espeak-ng + wav2vec2 de fonemas → nota por som                  [CPU]
    ├── tts   Kokoro (fallback: Piper)                                        [CPU]
@@ -19,7 +20,9 @@
  Syncthing (pasta de entrada) · lembretes no próprio app (WebSocket) · backup
 ```
 
-A GPU de 4 GB fica só para o LLM. Transcrição, voz e pronúncia rodam no processador.
+**Divisão de responsabilidades** (decisão do usuário, 2026-10-27): o Elixir é o app, com o banco, o tempo real e a interface. O Python cuida da IA e do julgamento das respostas, em serviços chamados por HTTP. Numa rede local de 1 Gb, com um usuário só, a comunicação entre eles não deve pesar.
+
+A GPU de 4 GB fica só para o LLM. Transcrição, voz, pronúncia e julgamento rodam no processador.
 
 ## Componentes
 
@@ -27,6 +30,7 @@ A GPU de 4 GB fica só para o LLM. Transcrição, voz e pronúncia rodam no proc
 |---|---|---|---|
 | Interface e lógica | Phoenix LiveView, com Phoenix Channels para o áudio | — | Dell |
 | Banco | SQLite via `ecto_sqlite3` | — | Dell, em `/data` |
+| Julgamento das respostas | Serviço Python com o mesmo código do pipeline de conteúdo: normalizador (`gs_common.py`), regras fixas (`lint.py`) e moldes (`frames.py`). Uma implementação só, e as medições feitas continuam valendo. Precisa do CMUdict no container, para a regra do *a/an*. | — | Dell (CPU) |
 | Transcrição para exibir | Parakeet TDT 0.6B v2 (int8) | faster-whisper small.en (int8) | CPU |
 | Transcrição como prova | Parakeet CTC ou wav2vec2 CTC | — | CPU |
 | Pronúncia | `facebook/wav2vec2-lv-60-espeak-cv-ft` + espeak-ng. Avaliar o OpenPronounce (MIT) como ponto de partida. | Montreal Forced Aligner | CPU |

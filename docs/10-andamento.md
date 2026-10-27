@@ -30,7 +30,7 @@ Ao retomar, comece por aqui. Ao encerrar uma sessão, atualize este arquivo. Aqu
 
 1. **Decisões antes de construir o app**, uma por vez, com a documentação atualizada a cada uma:
    1. ~~escopo do MVP~~: **decidido** em 2026-10-27, ponto por ponto (item 49). O MVP não usa LLM;
-   2. onde roda a correção sem IA (normalizador, regras fixas e moldes, hoje em Python): serviço Python ou porte para Elixir;
+   2. ~~onde roda a correção sem IA~~: **decidido**, num serviço Python, com o mesmo código do pipeline de conteúdo (item 51);
    3. contextos do backend e *behaviours* + Mox (item 14 e [08](08-construcao-do-app.md#para-alinhar-com-você));
    4. como o app carrega o conteúdo (item 2);
    5. sessão de design system e protótipos (item 13).
