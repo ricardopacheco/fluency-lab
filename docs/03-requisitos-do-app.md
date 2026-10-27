@@ -25,11 +25,23 @@ Web app na rede local, aberta pelo navegador (PC, Poco e iPad), para prática ex
 
 ### Fluxo de correção
 
-1. Se você erra, o app dá uma dica curta (*"since 2020… which tense?"*) e mostra outras formas de dizer a mesma coisa.
+1. Se você erra, o app dá uma dica curta (ver abaixo) e mostra outras formas de dizer a mesma coisa.
 2. Você tenta de novo.
 3. Se errar outra vez, o app mostra a resposta certa destacada e uma regra curta.
 4. Você repete a resposta certa em voz alta, e o app pode pedir mais repetições.
 5. O erro entra na repetição espaçada.
+
+**A dica** (decisão do usuário, 2026-10-27) sai da biblioteca de regras, sem texto novo. Cada regra tem um resumo curto (`reminder`), e cada regra fixa aponta para uma regra.
+
+| Situação | Dica |
+|---|---|
+| Errado porque uma regra fixa disparou (todos os tipos) | O resumo da regra que disparou, porque fala do erro cometido: *She work at home* → *he/she/it → verb + s* |
+| Errado sem regra fixa (só transformação) | O resumo das regras do item |
+| Não reconhecido em PT → EN | "Não reconheci essa forma" e o resumo da regra do item |
+| Não reconhecido em frase-ponte, que não tem regra | "Não reconheci essa forma" e as primeiras palavras da primeira forma aceita (*Let me…*). O número de palavras fica na configuração; o padrão é 2, por estimativa do Claude. |
+| Não reconhecido em pergunta pessoal | A estrutura do item (ver [moldes](#respostas-pessoais-moldes)) |
+
+O resumo é uma pista para você se corrigir, não a resposta, o que funciona melhor do que só mostrar a forma certa (Lyster & Saito 2010, em [02](02-plano-de-estudos.md#referências-principais)). Uma dica escrita por item (*since 2020… which tense?*) pode entrar depois, como campo opcional que substitui o resumo onde ele não bastar; cada uma passaria pelas etapas de qualidade.
 
 Mesmo quando você acerta, o app mostra outras boas formas de dizer a mesma coisa.
 
@@ -69,7 +81,7 @@ Um banco de frases para começar a falar e ganhar tempo, especialmente em entrev
 | Transformação | Errado, com o fluxo de correção | A pista pede uma forma específica (22 dos 25 itens da lição 1 aceitam uma só); sair dela é errar a tarefa. |
 | PT → EN e frase-ponte | Não reconhecido, como na pergunta pessoal (ver [moldes](#respostas-pessoais-moldes)) | Os dois tipos são abertos: uma frase em português admite várias traduções certas, e uma situação, várias frases-ponte. Marcar errado ensinaria que uma forma certa é errada. |
 
-No não reconhecido vale o mesmo da pergunta pessoal: a tentativa não conta, a seguinte conta normalmente, e a não reconhecida vai para a revisão diária, onde uma forma certa entra na lista e uma errada vira reforço no dia seguinte. Só muda o que aparece entre as tentativas: na pergunta pessoal é a estrutura do item; aqui, está a decidir ([07](07-pontos-em-aberto.md), item 49). O custo: um erro que as regras fixas não pegam (*I need sleeping*) ganha uma tentativa que não conta.
+No não reconhecido vale o mesmo da pergunta pessoal: a tentativa não conta, a seguinte conta normalmente, e a não reconhecida vai para a revisão diária, onde uma forma certa entra na lista e uma errada vira reforço no dia seguinte. Só muda o que aparece entre as tentativas: na pergunta pessoal é a estrutura do item; aqui, a dica (ver [Fluxo de correção](#fluxo-de-correção)). O custo: um erro que as regras fixas não pegam (*I need sleeping*) ganha uma tentativa que não conta.
 
 ### Respostas pessoais (moldes)
 

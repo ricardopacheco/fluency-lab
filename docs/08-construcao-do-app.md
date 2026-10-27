@@ -59,7 +59,7 @@
 
 ### Configuração de regras de negócio
 
-Os parâmetros da repetição espaçada ficam numa configuração editável, nunca espalhados pelo código. Isso inclui a pontuação por tentativa, as faixas, os intervalos, o fator de dobra, os critérios de domínio e o teto do pacote de revisão. Assim, mudar a regra é editar um valor, não fazer um deploy.
+Os parâmetros da repetição espaçada ficam numa configuração editável, nunca espalhados pelo código. Isso inclui a pontuação por tentativa, as faixas, os intervalos, o fator de dobra, os critérios de domínio, o teto do pacote de revisão e o número de palavras da dica das frases-ponte. Assim, mudar a regra é editar um valor, não fazer um deploy.
 
 ### Cache
 

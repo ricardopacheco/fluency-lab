@@ -30,12 +30,14 @@ Nos drills, as respostas aceitas são preparadas e validadas **antes**. A corre�
 Pista:    She / work here / since 2020
 Aceitas:  She has worked here since 2020. | She's worked here since 2020.
           She has been working here since 2020. | She's been working here since 2020.
-Erro previsto: "She works here since 2020"
-  → dica:  "since 2020… which tense?"
-  → regra: Present perfect: started in the past, still true now.
+Resposta: "She works here since 2020"
+  → regra fixa: R-PP-SINCE-FOR
+  → dica:  since/for + still true → have + past participle
+  → regra: Use the present perfect (have/has + past participle) for a situation that started
+           in the past and is still true now, often with since or for: I've worked here since 2020.
 ```
 
-As explicações de regra são escritas uma vez para cada ponto de gramática e revisadas.
+As explicações de regra são escritas uma vez para cada ponto de gramática e revisadas. A dica é o resumo da regra ([03](03-requisitos-do-app.md#fluxo-de-correção)).
 
 ### 2. IA local só onde não tem jeito (conversa livre)
 
