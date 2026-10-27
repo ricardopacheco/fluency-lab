@@ -151,6 +151,7 @@ A tabela está em `content/contractions/contractions.json`, e a revisão legíve
 - **Pelo feedback:** a contração vira um link para a ficha quando aparece na resposta destacada, num bom exemplo ou na sua resposta. A ficha também abre quando dispara uma regra fixa ligada à P-CONTRACTIONS (*Yes, I'm.*). Como quase toda resposta tem uma contração, o link precisa ser discreto ([08](08-construcao-do-app.md#frontend)).
 - **Numa tela de consulta** com as 70 fichas, separadas entre contrações gramaticais e reduções informais.
 - **Sem drill próprio:** quando for preciso treinar contrações, elas entram como conteúdo nos 4 tipos de drill, por exemplo uma transformação *I am tired.* + (contraction) → *I'm tired.*
+- **Áudio da ficha:** a contração sozinha e os 2 exemplos, na voz do Kokoro. Aqui o som é o próprio conteúdo, e a checagem por transcrição não pega o erro mais provável, porque depois da normalização *I'm* e *I am* são a mesma coisa. Por isso, o áudio só entra na ficha depois que você o ouve, com o IPA ao lado, e marca "ok". O "ruim" é gerado de novo com outra voz; se continuar ruim, a ficha fica sem aquele áudio. Começa pela voz americana (210 áudios); a britânica entra quando você ouvir a dela também.
 
 ## Repetição espaçada guiada pela pontuação
 
