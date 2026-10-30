@@ -66,7 +66,7 @@ Levantada pelo Claude a partir das decisões de 2026-10-27; a sessão de design 
 
 ### Componentes do design system (lista de partida)
 
-Botão de gravar (parado, gravando, enviar ou descartar); cartão da pista por tipo; player de áudio com o selo de voz sintética e a troca entre US e UK; cartão do resultado (certo, errado, não reconhecido, pedido de repetição, não entendido); cartão da dica com o botão PT; resposta destacada e lista de bons exemplos; link discreto da contração; ficha de contração; marcação de flag; indicadores do dia (tempo e meta, média, vencidos); gráfico da curva por item e gráficos da semana; verbete do dicionário e palavra tocável no texto (Fase 2).
+Botão de gravar (parado, gravando, enviar ou descartar); cartão da pista por tipo; player de áudio com o selo de voz sintética e a troca entre US e UK; cartão do resultado (certo, errado, não reconhecido, pedido de repetição, não entendido); cartão da dica com o botão PT; resposta destacada e lista de bons exemplos; link discreto da contração; ficha de contração; marcação de flag; indicadores do dia (tempo e meta, média, vencidos); gráfico da curva por item e gráficos da semana; barra lateral e cartão de feedback (tablet e desktop); verbete do dicionário e palavra tocável no texto (Fase 2).
 
 ## Backend
 

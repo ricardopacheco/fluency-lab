@@ -346,7 +346,7 @@ Cada tentativa registra, desde o primeiro dia (decisão do usuário, 2026-10-27)
 
 - **Contexto:** data, tipo de drill e item, as versões do conteúdo e do modelo de transcrição, e os limites de medida em vigor (pausa e flag). As listas crescem com as respostas aprovadas, e os limites podem mudar; a versão e os limites dizem como a tentativa foi julgada e medida.
 - **Resultado:** certo, errado ou não reconhecido; a regra fixa que disparou, que dá o tipo de erro; os pontos; quantas tentativas até acertar; a autocorreção.
-- **Apoio usado:** dica mostrada, bons exemplos vistos, ficha aberta, botão PT e pedidos de repetição. Por item, a contagem de descartes.
+- **Apoio usado:** dica mostrada, bons exemplos vistos, ficha aberta, botão PT e pedidos de repetição. Por item, a contagem de descartes. O que se abre na barra lateral não conta (usuário, 2026-10-30).
 - **Transcrições:** a de exibição e a de "prova".
 - **Fluência:** tempo até a primeira palavra, pausas, palavras por minuto e trechos sem pausa, como indícios e não como verdade (decisão do usuário, 2026-10-27):
   - são medidos na análise do áudio enviado, nunca pelo toque no botão;
