@@ -28,7 +28,8 @@ fluency-lab/
 └── tmp/             descartável, fora do git: downloads (baixados de novo pelo manifesto) e logs
 ```
 
-- **Ainda vão nascer:** `elixir/` (o app Phoenix), `devops/` (scripts de setup, se forem precisos) e `prototyping/` (protótipos e design system, na sessão de design).
+- **`prototyping/`:** os esboços, os fluxos e o design system aprovados, copiados dos Artifacts.
+- **Ainda vão nascer:** `elixir/` (o app Phoenix) e `devops/` (scripts de setup, se forem precisos).
 - **Formatos dos dados:** [`data/README.md`](data/README.md). **Organização interna de `python/`:** [`python/fluency/paths.py`](python/fluency/paths.py) reúne todos os caminhos.
 - A decisão sobre a estrutura está em [08](docs/08-construcao-do-app.md#estrutura-do-repositório).
 

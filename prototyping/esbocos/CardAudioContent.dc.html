@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Card audio, content</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@400;500;600&display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 100%; color: #1F1F1F; font-family: 'Fira Sans', 'Noto Sans', system-ui, sans-serif; display: flex; flex-direction: column; gap: 16px">
+  <div style="display: flex; align-items: center; gap: 8px">
+    <div style="flex-grow: 1; height: 6px; border-radius: 3px; background: #CFCFDE"><div style="width: 6%; height: 6px; border-radius: 3px; background: #644AC9"></div></div>
+    <span style="font-size: 14px; color: #6C664B">12 / 210 · US voice</span>
+  </div>
+  <p style="margin: 0; font-size: 14px; line-height: 20px; color: #6C664B">Listen with the IPA beside it. Audio only reaches the card after you mark it OK. Bad creates it again with another voice.</p>
+  <section style="background: #F5F0DC; border-radius: 16px; padding: 16px; display: flex; flex-direction: column; gap: 4px">
+    <span style="font-size: 20px; line-height: 26px; font-weight: 600">I'm <span style="font-size: 14px; font-weight: 400; color: #6C664B">I am</span></span>
+    <span style="font-size: 18px; line-height: 26px">/aɪm/ /əm/</span>
+    <span style="font-size: 14px; line-height: 20px; color: #6C664B">Synthetic voice</span>
+  </section>
+  <sc-for list="{{rows}}" as="r" hint-placeholder-count="3">
+    <div style="border-bottom: 1px solid #CFCFDE; padding-bottom: 12px; display: flex; flex-direction: {{direction}}; align-items: {{align}}; gap: 8px">
+      <div style="display: flex; align-items: center; gap: 12px; flex-grow: 1; min-width: 0">
+        <button type="button" aria-label="Play" style="flex: none; width: 44px; height: 44px; border-radius: 50%; border: 1px solid #6C664B; background: transparent; color: #1F1F1F; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5.25 5.653c0-.856.917-1.398 1.667-.986l11.54 6.347a1.125 1.125 0 0 1 0 1.972l-11.54 6.347a1.125 1.125 0 0 1-1.667-.986V5.653Z"></path></svg></button>
+        <p style="margin: 0; font-size: 16px; line-height: 24px; flex-grow: 1">{{r.text}}</p>
+      </div>
+      <div style="display: flex; gap: 8px">
+        <button type="button" style="flex: {{buttonFlex}}; min-width: 72px; min-height: 44px; border: 1px solid #6C664B; border-radius: 8px; background: transparent; color: #1F1F1F; font: inherit; font-size: 14px; font-weight: 500">Bad</button>
+        <button type="button" style="flex: {{buttonFlex}}; min-width: 72px; min-height: 44px; border: 0; border-radius: 8px; background: #644AC9; color: #FFFBEB; font: inherit; font-size: 14px; font-weight: 600">OK</button>
+      </div>
+    </div>
+  </sc-for>
+  <span style="font-size: 12px; line-height: 16px; color: #6C664B">Progress is example data. The card is real.</span>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"wide":{"editor":"boolean","default":true},"$preview":{"width":680,"height":640}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const wide = this.props.wide ?? true;
+    return {
+      direction: wide ? 'row' : 'column',
+      align: wide ? 'center' : 'stretch',
+      buttonFlex: wide ? 'none' : '1 1 0',
+      rows: [{ text: "I'm" }, { text: "I'm a backend developer." }, { text: "I'm not sure yet." }]
+    };
+  }
+}
+</script>
+</body>
+</html>

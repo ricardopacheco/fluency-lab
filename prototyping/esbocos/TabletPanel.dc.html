@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Side panel open on a tablet</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@400;500;600&display=swap">
+<style>
+body{margin:0}
+a{color:#1F1F1F}
+</style>
+</helmet>
+<div style="width: 768px; height: 1024px; box-sizing: border-box; background: #8A8778; color: #1F1F1F; font-family: 'Fira Sans', 'Noto Sans', system-ui, sans-serif; display: flex; justify-content: flex-end">
+  <aside aria-label="More about this" style="width: 400px; box-sizing: border-box; background: #FFFBEB; padding: 24px; display: flex; flex-direction: column; gap: 16px">
+    <div style="display: flex; justify-content: space-between; align-items: center; min-height: 44px">
+      <span style="font-size: 20px; line-height: 26px; font-weight: 600">More about this</span>
+      <a href="TabletExamples.dc.html" style="display: flex; align-items: center; min-height: 44px; font-size: 14px; font-weight: 500">Close</a>
+    </div>
+    <div style="background: #F5F0DC; border-radius: 16px; padding: 16px; display: flex; flex-direction: column; gap: 8px">
+      <span style="font-size: 12px; line-height: 16px; letter-spacing: .04em; text-transform: uppercase; color: #6C664B">How it sounds</span>
+      <p style="margin: 0; font-size: 20px; line-height: 26px; font-weight: 600">lemme <span style="font-size: 14px; font-weight: 400; color: #6C664B">let me</span></p>
+      <p style="margin: 0; font-size: 18px; line-height: 26px">/ˈlemi/</p>
+      <p style="margin: 0; font-size: 14px; line-height: 20px">Informal: in writing, use let me.</p>
+      <p style="margin: 0; font-size: 14px; line-height: 20px; color: #6C664B">Lemme think about it.</p>
+    </div>
+    <div style="background: #F5F0DC; border-radius: 16px; padding: 16px; display: flex; flex-direction: column; gap: 8px">
+      <span style="font-size: 12px; line-height: 16px; letter-spacing: .04em; text-transform: uppercase; color: #6C664B">Also useful in interviews</span>
+      <p style="margin: 0; font-size: 16px; line-height: 24px">That's a good question.</p>
+      <p style="margin: 0; font-size: 16px; line-height: 24px">Let me give you an example.</p>
+      <p style="margin: 0; font-size: 16px; line-height: 24px">Sorry, could you repeat the question?</p>
+    </div>
+  </aside>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":768,"height":1024}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

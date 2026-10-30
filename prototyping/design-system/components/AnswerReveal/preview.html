@@ -1,0 +1,26 @@
+<!-- @dsCard group="Feedback" height=300 subtitle="Passo 3, com o item W01-026" -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"></head>
+<body>
+<div id="root">
+<div class="fl-card">
+  <span class="fl-kind">A good answer</span>
+  <p class="fl-answer" style="font-weight:400">She <span class="fl-strike">work</span> <span class="fl-fix">works</span> at home.</p>
+  <div class="fl-pair"><button class="fl-btn" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5.25 5.653c0-.856.917-1.398 1.667-.986l11.54 6.347a1.125 1.125 0 0 1 0 1.972l-11.54 6.347a1.125 1.125 0 0 1-1.667-.986V5.653Z"/></svg>Model</button><button class="fl-btn" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5.25 5.653c0-.856.917-1.398 1.667-.986l11.54 6.347a1.125 1.125 0 0 1 0 1.972l-11.54 6.347a1.125 1.125 0 0 1-1.667-.986V5.653Z"/></svg>You</button></div>
+  <p class="fl-muted">Third-person -s: he/she/it → verb + s <button class="fl-btn fl-btn--pt" type="button" data-pt="pt-rule" aria-expanded="false">PT</button></p>
+  <p class="fl-muted" id="pt-rule" hidden>No present simple, o verbo ganha -s ou -es quando o sujeito é he, she, it ou uma só pessoa ou coisa (my sister, the server): he works, she watches, it goes. Consoante + y vira -ies (study → studies), e have vira has.</p>
+  <button class="fl-btn fl-btn--primary" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 18.75a6 6 0 0 0 6-6v-1.5m-6 7.5a6 6 0 0 1-6-6v-1.5m6 7.5v3.75m-3.75 0h7.5M12 15.75a3 3 0 0 1-3-3V4.5a3 3 0 1 1 6 0v8.25a3 3 0 0 1-3 3Z"/></svg>Say it out loud</button>
+</div>
+</div>
+<script>
+document.querySelectorAll('[data-pt]').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var box = document.getElementById(b.dataset.pt);
+    box.hidden = !box.hidden;
+    b.setAttribute('aria-expanded', String(!box.hidden));
+  });
+});
+</script>
+</body>
+</html>

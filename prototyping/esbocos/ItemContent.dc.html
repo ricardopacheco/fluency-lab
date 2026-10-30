@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>One item, content</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@400;500;600&display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 100%; color: #1F1F1F; font-family: 'Fira Sans', 'Noto Sans', system-ui, sans-serif; display: flex; flex-direction: column; gap: 16px">
+  <div style="display: flex; flex-direction: column; gap: 2px">
+    <span style="font-size: 12px; line-height: 16px; letter-spacing: .04em; text-transform: uppercase; color: #6C664B">Personal question</span>
+    <h2 style="margin: 0; font-size: 24px; line-height: 31px; font-weight: 600">What do you do?</h2>
+  </div>
+  <section style="background: #F5F0DC; border-radius: 16px; padding: 16px; display: flex; flex-direction: column; gap: 8px">
+    <span style="font-size: 16px; line-height: 24px; font-weight: 600">Score over time</span>
+    <svg viewBox="0 0 400 180" role="img" aria-label="Score rises from 40 on day 1 to 90 on day 30" style="display: block; width: 100%; max-width: 520px">
+      <line x1="30" x2="370" y1="20" y2="20" stroke="#CFCFDE"></line>
+      <line x1="30" x2="370" y1="85" y2="85" stroke="#CFCFDE"></line>
+      <line x1="30" x2="370" y1="150" y2="150" stroke="#CFCFDE"></line>
+      <text x="24" y="24" text-anchor="end" font-size="12" fill="#6C664B">100</text>
+      <text x="24" y="89" text-anchor="end" font-size="12" fill="#6C664B">50</text>
+      <text x="24" y="154" text-anchor="end" font-size="12" fill="#6C664B">0</text>
+      <text x="30" y="172" font-size="12" fill="#6C664B">Day 1</text>
+      <text x="370" y="172" text-anchor="end" font-size="12" fill="#6C664B">Day 30</text>
+      <polyline points="30,98 41.7,78.5 65.2,85 100.3,59 159,65.5 241,39.5 370,33" fill="none" stroke="#644AC9" stroke-width="2"></polyline>
+      <circle cx="30" cy="98" r="4" fill="#644AC9"></circle>
+      <circle cx="41.7" cy="78.5" r="4" fill="#644AC9"></circle>
+      <circle cx="65.2" cy="85" r="4" fill="#644AC9"></circle>
+      <circle cx="100.3" cy="59" r="4" fill="#644AC9"></circle>
+      <circle cx="159" cy="65.5" r="4" fill="#644AC9"></circle>
+      <circle cx="241" cy="39.5" r="4" fill="#644AC9"></circle>
+      <circle cx="370" cy="33" r="4" fill="#644AC9"></circle>
+      <text x="378" y="37" font-size="12" fill="#1F1F1F">90</text>
+    </svg>
+  </section>
+  <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+    <div style="background: #F5F0DC; border-radius: 16px; padding: 12px 16px"><div style="font-size: 14px; line-height: 20px; color: #6C664B">Next review</div><div style="font-size: 20px; line-height: 26px; font-weight: 600">In 12 days</div></div>
+    <div style="background: #F5F0DC; border-radius: 16px; padding: 12px 16px"><div style="font-size: 14px; line-height: 20px; color: #6C664B">First word</div><div style="font-size: 20px; line-height: 26px; font-weight: 600">1.2 s</div></div>
+    <div style="background: #F5F0DC; border-radius: 16px; padding: 12px 16px; border: 2px solid #1F1F1F"><div style="font-size: 14px; line-height: 20px; color: #6C664B">Pauses per minute</div><div style="font-size: 20px; line-height: 26px; font-weight: 600">6</div><div style="font-size: 12px; line-height: 16px; font-weight: 600">Not improving</div></div>
+    <div style="background: #F5F0DC; border-radius: 16px; padding: 12px 16px"><div style="font-size: 14px; line-height: 20px; color: #6C664B">Discards</div><div style="font-size: 20px; line-height: 26px; font-weight: 600">1</div></div>
+    <div style="background: #F5F0DC; border-radius: 16px; padding: 12px 16px"><div style="font-size: 14px; line-height: 20px; color: #6C664B">Flags</div><div style="font-size: 20px; line-height: 26px; font-weight: 600">1</div></div>
+    <div style="background: #F5F0DC; border-radius: 16px; padding: 12px 16px"><div style="font-size: 14px; line-height: 20px; color: #6C664B">Understood first try</div><div style="font-size: 20px; line-height: 26px; font-weight: 600">86%</div></div>
+  </div>
+  <span style="font-size: 12px; line-height: 16px; color: #6C664B">Example data. These are clues, not verdicts.</span>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":680,"height":760}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

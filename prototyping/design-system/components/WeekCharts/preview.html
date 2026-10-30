@@ -1,0 +1,27 @@
+<!-- @dsCard group="Progress" height=450 subtitle="Dados de exemplo" -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"></head>
+<body>
+<div id="root">
+<div class="fl-row">
+  <div class="fl-stack">
+    <p><b>Minutes per day</b> <span class="fl-muted">Example data</span></p>
+    <p class="fl-muted" id="readout" aria-live="polite">Tap a bar. Week total: 514 min</p>
+    <div class="fl-bars"><button type="button" style="height:52%" data-tip="Mon: 62 min" aria-label="Mon: 62 minutes"></button><button type="button" style="height:38%" data-tip="Tue: 45 min" aria-label="Tue: 45 minutes"></button><button type="button" style="height:73%" data-tip="Wed: 88 min" aria-label="Wed: 88 minutes"></button><button type="button" style="height:25%" data-tip="Thu: 30 min" aria-label="Thu: 30 minutes"></button><button type="button" style="height:62%" data-tip="Fri: 74 min" aria-label="Fri: 74 minutes"></button><button type="button" style="height:100%" data-tip="Sat: 120 min" aria-label="Sat: 120 minutes"></button><button type="button" style="height:79%" data-tip="Sun: 95 min" aria-label="Sun: 95 minutes"></button></div>
+    <div class="fl-axis"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div>
+  </div>
+  <div class="fl-stack">
+    <p><b>Rules that fired most</b> <span class="fl-muted">Example data</span></p>
+    <div class="fl-hbar"><span>A/an with jobs</span><span>14</span><i style="width:100%"></i></div><div class="fl-hbar"><span>Third-person -s</span><span>9</span><i style="width:64%"></i></div><div class="fl-hbar"><span>State verbs are not usually continuous</span><span>5</span><i style="width:36%"></i></div>
+  </div>
+</div>
+</div>
+<script>
+document.querySelectorAll('.fl-bars button').forEach(function (b) {
+  var read = function () { document.getElementById('readout').textContent = b.dataset.tip; };
+  ['pointerenter', 'focus', 'click'].forEach(function (ev) { b.addEventListener(ev, read); });
+});
+</script>
+</body>
+</html>

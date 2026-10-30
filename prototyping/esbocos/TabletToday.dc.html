@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Today on a tablet</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@400;500;600&display=swap">
+<style>
+body{margin:0}
+a{color:#FFFBEB}
+</style>
+</helmet>
+<div style="width: 768px; height: 1024px; box-sizing: border-box; background: #FFFBEB; color: #1F1F1F; font-family: 'Fira Sans', 'Noto Sans', system-ui, sans-serif; display: flex; flex-direction: column">
+  <div style="flex-grow: 1; padding: 32px 24px; display: flex; justify-content: center">
+    <div style="width: 680px; display: flex; flex-direction: column; gap: 24px">
+      <div style="display: flex; align-items: center; gap: 8px; margin-left: -10px">
+        <a href="TabletDrawer.dc.html" aria-label="Open menu" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; color: #1F1F1F"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5"/></svg></a>
+        <h1 style="margin: 0; font-size: 28px; line-height: 34px; font-weight: 600">Today</h1>
+      </div>
+      <div style="background: #F5F0DC; border-radius: 16px; padding: 24px; display: flex; flex-direction: column; gap: 8px">
+        <span style="font-size: 14px; line-height: 20px; color: #6C664B">Practiced today</span>
+        <span style="font-size: 24px; line-height: 31px; font-weight: 600">1h 12m</span>
+        <div style="height: 8px; border-radius: 4px; background: #CFCFDE"><div style="width: 40%; height: 8px; border-radius: 4px; background: #644AC9"></div></div>
+        <span style="font-size: 14px; line-height: 20px; color: #6C664B">of up to 3h</span>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px">
+        <div style="background: #F5F0DC; border-radius: 16px; padding: 12px 16px"><div style="font-size: 14px; line-height: 20px; color: #6C664B">Items due</div><div style="font-size: 24px; line-height: 31px; font-weight: 600">18 / 25</div></div>
+        <div style="background: #F5F0DC; border-radius: 16px; padding: 12px 16px"><div style="font-size: 14px; line-height: 20px; color: #6C664B">Today's average</div><div style="font-size: 24px; line-height: 31px; font-weight: 600">84</div></div>
+        <div style="background: #F5F0DC; border-radius: 16px; padding: 12px 16px"><div style="font-size: 14px; line-height: 20px; color: #6C664B">Back tomorrow</div><div style="font-size: 24px; line-height: 31px; font-weight: 600">9</div></div>
+        <a href="TabletFlags.dc.html" style="background: #F5F0DC; border-radius: 16px; padding: 12px 16px; color: #1F1F1F; text-decoration: none"><div style="font-size: 14px; line-height: 20px; color: #6C664B">Flags to review</div><div style="font-size: 24px; line-height: 31px; font-weight: 600">2</div></a>
+      </div>
+      <span style="font-size: 12px; line-height: 16px; color: #6C664B">Example data</span>
+      <div style="flex-grow: 1"></div>
+      <a href="TabletDrill.dc.html" style="display: flex; align-items: center; justify-content: center; min-height: 56px; border-radius: 8px; background: #644AC9; color: #FFFBEB; font-size: 16px; font-weight: 600; text-decoration: none">Practice 7 items</a>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":768,"height":1024}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>
