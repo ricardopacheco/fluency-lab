@@ -1,6 +1,6 @@
 # 10 — Andamento (onde paramos)
 
-**Atualizado em:** 2026-10-27.
+**Atualizado em:** 2026-10-30.
 
 Ao retomar, comece por aqui. Ao encerrar uma sessão, atualize este arquivo. Aqui ficam só o estado e o próximo passo. As decisões ficam em [07](07-pontos-em-aberto.md); o histórico, nos commits e nos arquivos de verificação (`verification-*.md`).
 
@@ -29,13 +29,12 @@ Ao retomar, comece por aqui. Ao encerrar uma sessão, atualize este arquivo. Aqu
 ## Próximos passos, em ordem
 
 1. ~~**Decisões antes de construir o app**~~ e ~~**reorganização do repositório**~~: **feitas** em 2026-10-27, na `main` como `v0.4.0` e `v0.5.0`. As decisões estão no [07](07-pontos-em-aberto.md) (itens 2, 3, 5, 7, 11 a 14, 16, 17, 37, 44, 49 a 53). A reorganização foi verificada antes e depois, com resultados idênticos em tudo: build da lição, validações, as 3 baterias, o conjunto de referência, a varredura completa do Tatoeba e um retrato com hash do núcleo de julgamento.
-2. **Sessão de design** (item 13), marcada pelo usuário para 2026-10-28, na branch `design/prototipos-mvp` (já criada):
-   1. carregar as instruções dos Artifacts (`quickstart`) e criar o **Design System** a partir dos temas do daisyUI: tokens nos temas claro e escuro, tipografia, espaçamento e os componentes da [lista de partida](08-construcao-do-app.md#componentes-do-design-system-lista-de-partida);
-   2. criar o **Design** com as telas da [lista de partida](08-construcao-do-app.md#telas-e-estados-do-mvp-lista-de-partida-para-a-sessão-de-design), no celular (Poco) e no computador (PC);
-   3. desenhar os **fluxos**: a navegação entre as telas e o drill passo a passo, com todos os estados;
-   4. guardar as versões aprovadas em `prototyping/`.
-
-   Para começar, perguntar ao usuário: as telas de referência (tamanho do Poco e do monitor do PC), preferências visuais (cores, fontes, apps de que gosta) e o nome que aparece na interface (o "Fluency Lab" é provisório).
+2. **Sessão de design** (item 13), em andamento na branch `design/prototipos-mvp`:
+   1. ~~escolher a paleta e a fonte~~: **feito** em 2026-10-30 (item 13);
+   2. **Design System** a partir dos temas do daisyUI: primeira versão [publicada](https://claude.ai/artifact/Sbs1XrRtexuETMvRK9yViM) em 2026-10-30, aguardando a aprovação do usuário, com tokens nos temas claro e escuro, tipografia, espaçamento e os componentes da [lista de partida](08-construcao-do-app.md#componentes-do-design-system-lista-de-partida);
+   3. criar o **Design** com as telas da [lista de partida](08-construcao-do-app.md#telas-e-estados-do-mvp-lista-de-partida-para-a-sessão-de-design), em desktop, tablet e celular, em par e peça por peça (usuário, 2026-10-30). Em aberto: marcar o registro (formal, neutro, informal) nos bons exemplos e nas mensagens do app, e onde isso entra;
+   4. desenhar os **fluxos**: a navegação entre as telas e o drill passo a passo, com todos os estados;
+   5. guardar as versões aprovadas em `prototyping/`.
 3. **Construção do app**, com os agentes especializados. Pendências técnicas levantadas na reorganização:
    - `pyproject` e gerenciador de dependências quando nascer o primeiro serviço Python;
    - transformar o retrato do núcleo de julgamento num teste permanente, que vira o lado Python dos contratos;

@@ -4,7 +4,7 @@ Plano de estudos e web app local para praticar **fala em inglês** à exaustão,
 
 **Objetivo:** chegar a uma fala entre C1 e C2 na CEFR, com foco em entrevistas e conversas. O app roda na rede de casa, sem login e sem nada pago, e a voz nunca sai de lá ([01](docs/01-perfil-e-objetivos.md)).
 
-> **Status:** Fase 0. As decisões antes de construir o app estão fechadas (`v0.4.0`). O [conjunto de referência v0.2](data/golden-set/README.md), a lição 1 e as fichas de contrações estão prontos e revisados. O app ainda não tem código. O nome do projeto é provisório. O estado em detalhe fica em [10](docs/10-andamento.md).
+> **Status:** Fase 0. As decisões antes de construir o app estão fechadas (`v0.4.0`). O [conjunto de referência v0.2](data/golden-set/README.md), a lição 1 e as fichas de contrações estão prontos e revisados. O app ainda não tem código. O estado em detalhe fica em [10](docs/10-andamento.md).
 
 ## Regras absolutas
 

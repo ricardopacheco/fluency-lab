@@ -31,12 +31,15 @@ Decidida pelo usuário em 2026-10-27 e aplicada na branch `chore/estrutura-de-pa
 ## Frontend
 
 - **Design system, telas e navegação:** definidos **junto com você**, com protótipos antes de codar as telas, depois da reorganização das pastas.
-- **Protótipos** (decisão do usuário, 2026-10-27): em Artifacts do Claude, onde o Claude Design vive agora. Um **Design System** (tokens nos temas claro e escuro, tipografia, espaçamento, componentes com prévia), a partir dos temas do daisyUI, e um **Design** com as telas do MVP, no celular (Poco) e no computador (PC). Você comenta na página, e o comentário enviado ao Claude chega à sessão aberta; as versões aprovadas ficam em `prototyping/`. Os Artifacts saem de casa, mas levam só layout e texto da lição, nunca a sua voz.
+- **Protótipos** (decisão do usuário, 2026-10-27): em Artifacts do Claude, onde o Claude Design vive agora. Um **Design System** (tokens nos temas claro e escuro, tipografia, espaçamento, componentes com prévia), a partir dos temas do daisyUI, e um **Design** com as telas do MVP, em desktop, tablet e celular. Você comenta na página, e o comentário enviado ao Claude chega à sessão aberta; as versões aprovadas ficam em `prototyping/`. Os Artifacts saem de casa, mas levam só layout e texto da lição, nunca a sua voz.
 - **daisyUI e Tailwind:** nas versões mais recentes, conferidas quando o projeto for criado. Até onde sei, o gerador do Phoenix 1.8 já cria projetos com Tailwind v4 e daisyUI.
 - **Restrições que o design precisa atender:**
   - Google Chrome atual, no PC e no Android;
   - tela de celular e uso com uma mão, por causa da prática fragmentada;
-  - modo escuro;
+  - segue o tema do sistema, com troca entre claro e escuro (usuário, 2026-10-30);
+  - totalmente responsivo, sem adaptação a um aparelho específico: celular abaixo de 768 px, tablet de 768 a 1023 px e desktop a partir de 1024 px, o padrão do Tailwind (usuário, 2026-10-30);
+- **Paleta e fonte** (usuário, 2026-10-30): Dracula no escuro e Alucard no claro, o par oficial, com o roxo como destaque, e Fira Sans no texto e no IPA. Das 12 fontes do Google Fonts testadas contra os 36 caracteres das fichas de contração, seis têm todos: Fira Sans, Source Sans 3, Noto Sans, Charis SIL, Gentium Book Plus e Andika. A Andika ficou de fora porque, por padrão, o *a* dela tem a forma do *ɑ*.
+- **Ícones** (usuário, 2026-10-30): Heroicons, no estilo `outline`.
   - botão grande de gravar, como nos áudios do Instagram: um toque começa, outro termina, e depois você envia ou descarta. O app não detecta sozinho o fim da fala;
   - link discreto da contração para a ficha, porque quase toda resposta tem uma ([03](03-requisitos-do-app.md#contrações-como-soam));
   - interface em inglês, com o botão PT nas mensagens e explicações ([03](03-requisitos-do-app.md#idioma-e-sotaque)).
