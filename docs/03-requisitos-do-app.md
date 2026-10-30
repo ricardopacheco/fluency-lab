@@ -37,6 +37,8 @@ Web app na rede local, aberta no Google Chrome (PC e Poco), para prática exaust
 4. Você repete a resposta certa em voz alta, e o app pode pedir mais repetições.
 5. O erro entra na repetição espaçada.
 
+**Nova tentativa que não dá para julgar** (decisão do usuário, 2026-10-30): se a tentativa depois do erro não for reconhecida ou as duas transcrições divergirem, o backend grava uma marca interna para a revisão do Claude, que você não vê, e o app mostra só um aviso breve (toast). Na revisão, o Claude vê essas marcas e a solução é decidida em par. A tentativa não conta, e o drill segue para o próximo item (dedução do Claude, a confirmar).
+
 Os bons exemplos não aparecem no passo 1, para que a nova tentativa seja de lembrar, e não de ler (decisão do usuário, 2026-10-27). Você os vê depois de acertar, no passo 3 e depois de uma segunda tentativa não reconhecida.
 
 **A dica** (decisão do usuário, 2026-10-27) sai da biblioteca de regras, sem texto novo. Cada regra tem um resumo curto (`reminder`), e cada regra fixa aponta para uma regra.
@@ -174,6 +176,8 @@ A tabela está em `data/content/contractions/contractions.json`, e a revisão le
 | Acertou com autocorreção no meio da frase | 50 |
 | Errou de novo | 0 |
 | Repetição obrigatória depois de ver a resposta | Não conta (é treino) |
+
+O usuário pediu, em 2026-10-30, um cálculo proporcional às tentativas. A forma exata está a confirmar ([07](07-pontos-em-aberto.md), item 59).
 
 **Intervalos pelo algoritmo SM-2** (decisão do usuário, 2026-10-27; Wozniak, [SuperMemo](https://super-memory.com/english/ol/sm2.htm)). A pontuação do dia vira a qualidade *q* do SM-2, de 0 a 5:
 

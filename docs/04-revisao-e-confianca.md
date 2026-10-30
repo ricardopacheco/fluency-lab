@@ -77,6 +77,7 @@ O que o Claude faz na **revisão diária**:
 - Confirma ou rejeita as correções provisórias.
 - Confirma os erros que só a revisão vê (respostas não reconhecidas ou certas só por lacuna aberta que estavam erradas e, na Fase 4, os erros da conversa). Eles entram nos "erros de ontem", que o app calcula.
 - Na conversa (Fase 4): valida as frases e as dicas novas que a IA local escreveu.
+- Vê as marcas internas das novas tentativas que não deram para julgar ([03](03-requisitos-do-app.md#fluxo-de-correção)) e propõe a solução, decidida em par.
 - Nos itens não entendidos depois dos pedidos de repetição, tenta achar onde foi o problema pelas transcrições e sugere soluções: ajustar ou melhorar o item, ou trocá-lo por outro semelhante. A decisão é em par.
 
 O que o Claude faz na **auditoria semanal**:
