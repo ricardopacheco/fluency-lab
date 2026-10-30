@@ -1,7 +1,7 @@
 {
- "note": "Itens escritos pelo Claude (ai_generated) para a lição 1 (semana 1 na linha do tempo). Lição `reviewed` desde 2026-10-25, depois de três verificações. Temas: routine_home, work_interview, people_family, food_weather_leisure. Moldes: (a|b) alternativas, [x] opcional, {SLOT} lacuna.",
+ "note": "Itens escritos pelo Claude (ai_generated) para a lição 1 (semana 1 na linha do tempo). Lição `reviewed` desde 2026-10-25, depois de três verificações, e de novo em 2026-10-30, depois da verification-4. Temas: routine_home, work_interview, people_family, food_weather_leisure. Moldes: (a|b) alternativas, [x] opcional, {SLOT} lacuna.",
  "status": "reviewed",
- "status_note": "Decisão do usuário em 2026-10-25, depois de três verificações (verification-1 a 3) e da bateria cega nova: a lição passa a reviewed. As lacunas abertas dos moldes ficam (decisão do usuário) e deixam passar 5,5% das respostas erradas da bateria cega nova; por isso toda resposta aceita por uma lacuna aberta também vai para a revisão diária (docs/03, respostas pessoais).",
+ "status_note": "Decisão do usuário em 2026-10-30: a lição volta a reviewed depois das frases novas, do registro e das notas nos bons exemplos (verification-4, item 56). As lacunas abertas dos moldes continuam mandando para a revisão diária.",
  "frames": [
   {
    "rule_ids": [
@@ -26,7 +26,8 @@
    ],
    "examples": [
     "I work as a software engineer.",
-    "I'm an English teacher."
+    "I'm an English teacher.",
+    "I work in software development."
    ],
    "theme": "work_interview",
    "ref": "verification-2 apêndice A"
@@ -52,7 +53,8 @@
    ],
    "examples": [
     "I work at Nubank, in São Paulo.",
-    "I work from home for a startup."
+    "I work from home for a startup.",
+    "I work for a small tech company."
    ],
    "theme": "work_interview",
    "ref": "verification-2 apêndice A"
@@ -86,7 +88,8 @@
    ],
    "examples": [
     "No, I don't. I work in the office.",
-    "Yes, I work from home two days a week."
+    "Yes, I work from home two days a week.",
+    "Yes, most of the time."
    ],
    "theme": "work_interview",
    "ref": "verification-3 apêndice A"
@@ -109,7 +112,8 @@
    ],
    "examples": [
     "I usually get up at six thirty.",
-    "I usually wake up at six on weekdays."
+    "I usually wake up at six on weekdays.",
+    "I usually wake up around seven."
    ],
    "theme": "routine_home",
    "ref": "verification-2 apêndice A"
@@ -133,7 +137,8 @@
    ],
    "examples": [
     "I'm 25 years old.",
-    "I'm in my early thirties."
+    "I'm in my early thirties.",
+    "I'm almost 40."
    ],
    "theme": "people_family",
    "ref": "verification-2 apêndice A"
@@ -168,7 +173,8 @@
    ],
    "examples": [
     "Yes, I like it a lot.",
-    "No, I don't like it."
+    "No, I don't like it.",
+    "Yeah, I love it."
    ],
    "theme": "food_weather_leisure",
    "ref": "verification-2 apêndice A"
@@ -199,7 +205,8 @@
    ],
    "examples": [
     "He works as a nurse at a hospital.",
-    "She's an accountant."
+    "She's an accountant.",
+    "She's a doctor."
    ],
    "theme": "people_family",
    "ref": "verification-3 apêndice A"
@@ -225,7 +232,8 @@
    ],
    "examples": [
     "She lives in the United States.",
-    "She lives near me."
+    "She lives near me.",
+    "He lives in Recife."
    ],
    "theme": "people_family",
    "ref": "verification-2 apêndice A"
@@ -259,7 +267,8 @@
    ],
    "examples": [
     "Yes, it's very cold today.",
-    "Yes, it's freezing."
+    "Yes, it's freezing.",
+    "No, it's warm today."
    ],
    "theme": "food_weather_leisure",
    "ref": "verification-2 apêndice A"
@@ -287,7 +296,8 @@
    ],
    "examples": [
     "No, there are only four people on my team.",
-    "Yes, there are more than twenty people on my team."
+    "Yes, there are more than twenty people on my team.",
+    "Yes, there are a lot of people on my team."
    ],
    "theme": "work_interview",
    "ref": "verification-2 apêndice A"
@@ -314,7 +324,8 @@
    ],
    "examples": [
     "I'm fixing some bugs this week.",
-    "This week I'm writing tests for the API."
+    "This week I'm writing tests for the API.",
+    "I'm working on the login page this week."
    ],
    "theme": "work_interview",
    "ref": "verification-3 apêndice A"
@@ -340,7 +351,8 @@
    ],
    "examples": [
     "I usually go to the gym on weekdays.",
-    "I never go to the gym."
+    "I never go to the gym.",
+    "I go to the gym every day."
    ],
    "theme": "routine_home",
    "ref": "verification-3 apêndice A"
@@ -366,7 +378,8 @@
    ],
    "examples": [
     "I usually have fruit and yogurt.",
-    "I usually just have a coffee."
+    "I usually just have a coffee.",
+    "I usually have eggs for breakfast."
    ],
    "theme": "food_weather_leisure",
    "ref": "verification-2 apêndice A"
@@ -393,7 +406,8 @@
    ],
    "examples": [
     "No, I'm not hungry, thanks.",
-    "Yes, I'm starving."
+    "Yes, I'm starving.",
+    "Yes, I'm very hungry."
    ],
    "theme": "people_family",
    "ref": "verification-2 apêndice A"
@@ -417,7 +431,8 @@
    ],
    "examples": [
     "I usually stay at home and watch movies.",
-    "On weekends, I usually visit my parents."
+    "On weekends, I usually visit my parents.",
+    "I usually hang out with my friends on weekends."
    ],
    "theme": "routine_home",
    "ref": "verification-3 apêndice A"
@@ -449,7 +464,8 @@
    ],
    "examples": [
     "No, it doesn't. It's in Rio.",
-    "Yes, it does, but I work from home."
+    "Yes, it does, but I work from home.",
+    "No, it doesn't."
    ],
    "theme": "work_interview",
    "ref": "verification-2 apêndice A"
@@ -481,7 +497,8 @@
    ],
    "examples": [
     "I speak Portuguese, English and a little Spanish.",
-    "I speak English very well."
+    "I speak English very well.",
+    "I speak Portuguese and a little English."
    ],
    "theme": "people_family",
    "ref": "verification-3 apêndice A"
@@ -508,7 +525,8 @@
    ],
    "examples": [
     "I live with my wife and two children.",
-    "I live alone."
+    "I live alone.",
+    "I live with my parents."
    ],
    "theme": "routine_home",
    "ref": "verification-2 apêndice A"
@@ -543,7 +561,8 @@
    ],
    "examples": [
     "I've been working as a developer for five years.",
-    "I have about ten years of experience."
+    "I have about ten years of experience.",
+    "I've been working as a backend developer for eight years."
    ],
    "ref": "verification-3 apêndice A"
   },
@@ -573,7 +592,8 @@
    ],
    "examples": [
     "I'm a tech lead at a startup.",
-    "I'm the CTO at a small startup."
+    "I'm the CTO at a small startup.",
+    "I'm a software engineer at a bank."
    ],
    "ref": "verification-3 apêndice A"
   },
@@ -602,7 +622,8 @@
    ],
    "examples": [
     "I mainly use TypeScript and React.",
-    "Mostly Java, and a bit of Kotlin."
+    "Mostly Java, and a bit of Kotlin.",
+    "I mostly work with Python and Django."
    ],
    "ref": "verification-2 apêndice A"
   },
@@ -630,7 +651,8 @@
    ],
    "examples": [
     "I prefer working remotely because it's quieter at home.",
-    "I prefer working in the office because I like seeing my colleagues."
+    "I prefer working in the office because I like seeing my colleagues.",
+    "I prefer working in the office because it's easier to talk to people."
    ],
    "ref": "verification-2 apêndice A"
   },
@@ -659,7 +681,8 @@
    ],
    "examples": [
     "It's a small team, about five people.",
-    "There are twelve of us."
+    "There are twelve of us.",
+    "It's a big team, about thirty people."
    ],
    "ref": "verification-3 apêndice A"
   },
@@ -686,7 +709,8 @@
    ],
    "examples": [
     "I can start next Monday.",
-    "I can start right away."
+    "I can start right away.",
+    "I can start on Monday."
    ],
    "ref": "verification-2 apêndice A"
   },
@@ -710,15 +734,16 @@
     "[(No|Sorry), ]tomorrow (doesn't work|isn't good|is not good|isn't great|is not great|is a bit difficult|is difficult)[ for me][, (how about {DAY}|could we do {DAY}|but {DAY} does|but {DAY} works)].",
     "(Yes|Sure), (any time|anytime) (is fine|works|is good)[ for me]."
    ],
-   "model_answer": "Sure, what time works for you?",
+   "model_answer": "Yes, I'm free tomorrow afternoon.",
    "structure": [
     "Sure, what time works for you?",
     "Yes, I'm free tomorrow [morning/afternoon].",
     "Sorry, I'm busy tomorrow, but I'm free on [day]."
    ],
    "examples": [
-    "Yes, I'm free tomorrow afternoon.",
-    "Sorry, I'm busy tomorrow, but I'm free on Thursday."
+    "Sure, what time works for you?",
+    "Sorry, I'm busy tomorrow, but I'm free on Thursday.",
+    "Yes, I'm available tomorrow afternoon."
    ],
    "ref": "verification-3 apêndice A"
   }
@@ -736,7 +761,9 @@
     "Hmm, let me think.",
     "Let me think about it.",
     "Give me a moment.",
-    "Let me think about that for a moment."
+    "Let me think about that for a moment.",
+    "Lemme think about it.",
+    "Lemme think."
    ],
    "theme": "work_interview"
   },
@@ -768,7 +795,8 @@
     "If I understand the question correctly, ...",
     "Let me make sure I understand the question.",
     "So you're asking whether ...",
-    "Just to confirm, you're asking ..."
+    "Just to confirm, you're asking ...",
+    "Lemme make sure I understand the question."
    ],
    "theme": "work_interview"
   },
@@ -792,7 +820,8 @@
     "To give you an example, ...",
     "Here's an example.",
     "A good example is ...",
-    "Let me give you a concrete example."
+    "Let me give you a concrete example.",
+    "Lemme give you an example."
    ],
    "theme": "work_interview"
   },
@@ -806,7 +835,8 @@
     "Let me rephrase that.",
     "Let me put it differently.",
     "To put it another way, ...",
-    "What I'm trying to say is, ..."
+    "What I'm trying to say is, ...",
+    "Lemme put it another way."
    ],
    "theme": "work_interview"
   },
@@ -823,7 +853,8 @@
     "I might be wrong, but I think ...",
     "In my experience, ...",
     "I think ...",
-    "In my view, ..."
+    "In my view, ...",
+    "I kinda think ..."
    ],
    "theme": "work_interview"
   },
@@ -840,7 +871,8 @@
     "I'm not totally sure, but ...",
     "I'd have to check, but I think ...",
     "I would have to check, but I think ...",
-    "To be honest, I'm not sure."
+    "To be honest, I'm not sure.",
+    "I dunno, but I think ..."
    ],
    "theme": "work_interview"
   },
@@ -853,7 +885,8 @@
     "I'll be honest, ...",
     "To be honest with you, ...",
     "I have to admit, ...",
-    "Frankly, ..."
+    "Frankly, ...",
+    "I gotta admit, ..."
    ],
    "theme": "work_interview"
   },
@@ -957,7 +990,8 @@
     "Can you elaborate on that?",
     "What do you mean by that?",
     "Could you explain that a bit more?",
-    "Can you give me more details?"
+    "Can you give me more details?",
+    "Can you gimme more details?"
    ]
   },
   {
@@ -989,7 +1023,8 @@
     "Just to add to that, ...",
     "If I may add something, ...",
     "Can I add to that?",
-    "One more thing: ..."
+    "One more thing: ...",
+    "Lemme add something."
    ]
   },
   {
@@ -1020,7 +1055,8 @@
     "Let's take this offline and keep moving.",
     "Let's discuss this after the meeting.",
     "Let's talk about this later.",
-    "Let's take this one offline."
+    "Let's take this one offline.",
+    "We gotta take this offline."
    ]
   },
   {
@@ -1037,7 +1073,8 @@
     "I'll have to check and get back to you.",
     "I'll find out and get back to you.",
     "Let me look into it and get back to you.",
-    "I don't have that information right now, but I'll get back to you."
+    "I don't have that information right now, but I'll get back to you.",
+    "Lemme check and get back to you."
    ]
   },
   {
@@ -1102,7 +1139,8 @@
     "Could you give me a concrete example?",
     "Would you mind giving me an example?",
     "Can you think of an example?",
-    "For example?"
+    "For example?",
+    "Can you gimme an example?"
    ]
   }
  ],
@@ -1381,7 +1419,9 @@
   {
    "pt": "Eu gosto de enfeitar meu quarto com flores.",
    "add": [
-    "I like decorating my room with flowers."
+    "I like decorating my room with flowers.",
+    "I enjoy decorating my room with flowers.",
+    "I like decorating my bedroom with flowers."
    ],
    "cefr": "B1",
    "ref": "verification-1 W01-007"
@@ -1403,10 +1443,12 @@
   },
   {
    "pt": "Eu preciso de um emprego.",
-   "remove": [
-    "I need to find a job."
-   ],
-   "ref": "verification-1 W01-012"
+   "ref": "verification-1 W01-012",
+   "add": [
+    "I need to find a job.",
+    "I need to get a job.",
+    "I gotta get a job."
+   ]
   },
   {
    "pt": "A minha mãe se dá bem com a minha tia.",
@@ -1421,7 +1463,8 @@
   {
    "pt": "Ele conhece muita gente.",
    "add": [
-    "He knows lots of people."
+    "He knows lots of people.",
+    "He knows tons of people."
    ],
    "ref": "verification-1 W01-018"
   },
@@ -1430,12 +1473,16 @@
    "remove": [
     "I love to travel."
    ],
-   "ref": "verification-1 W01-021"
+   "ref": "verification-1 W01-021",
+   "add": [
+    "I'm into traveling."
+   ]
   },
   {
    "pt": "Ele gosta de jogar futebol.",
    "add": [
-    "He likes to play football."
+    "He likes to play football.",
+    "He's into playing soccer."
    ],
    "ref": "verification-1 W01-022"
   },
@@ -1472,6 +1519,105 @@
     "I translate song lyrics for my wife sometimes."
    ],
    "ref": "Claude, aprovado pelo usuário em 2026-10-25; verification-2 W01-019"
+  },
+  {
+   "pt": "Eu preciso dormir.",
+   "add": [
+    "I gotta get some sleep."
+   ],
+   "ref": "registro nos bons exemplos, 2026-10-30"
+  },
+  {
+   "pt": "Elas estão construindo uma casa.",
+   "add": [
+    "They're building a home.",
+    "They're putting up a house."
+   ],
+   "ref": "registro nos bons exemplos, 2026-10-30"
+  },
+  {
+   "pt": "Eu sempre faço isso.",
+   "add": [
+    "I do that all the time.",
+    "I do this all the time."
+   ],
+   "ref": "registro nos bons exemplos, 2026-10-30"
+  },
+  {
+   "pt": "Ele sempre canta no chuveiro.",
+   "add": [
+    "He sings in the shower all the time.",
+    "He's always singing in the shower."
+   ],
+   "ref": "registro nos bons exemplos, 2026-10-30"
+  },
+  {
+   "pt": "Ele trabalha num banco.",
+   "add": [
+    "He has a job at a bank."
+   ],
+   "ref": "registro nos bons exemplos, 2026-10-30"
+  },
+  {
+   "pt": "Tom ainda trabalha aqui?",
+   "add": [
+    "Is Tom still employed here?",
+    "Does Tom still have a job here?"
+   ],
+   "ref": "registro nos bons exemplos, 2026-10-30"
+  },
+  {
+   "pt": "O Tom tem muitos amigos?",
+   "add": [
+    "Has Tom got many friends?",
+    "Has Tom got a lot of friends?"
+   ],
+   "ref": "registro nos bons exemplos, 2026-10-30"
+  },
+  {
+   "pt": "Estou procurando meus amigos.",
+   "add": [
+    "I'm trying to find my friends.",
+    "I'm searching for my friends."
+   ],
+   "ref": "registro nos bons exemplos, 2026-10-30"
+  },
+  {
+   "pt": "Eu amo a minha mãe.",
+   "add": [
+    "I love my mum."
+   ],
+   "ref": "registro nos bons exemplos, 2026-10-30"
+  },
+  {
+   "pt": "Estou com muita fome.",
+   "add": [
+    "I'm starving."
+   ],
+   "ref": "registro nos bons exemplos, 2026-10-30"
+  },
+  {
+   "pt": "Eu gosto de ler livros.",
+   "add": [
+    "I'm into reading."
+   ],
+   "ref": "registro nos bons exemplos, 2026-10-30"
+  },
+  {
+   "pt": "Sou cozinheiro.",
+   "add": [
+    "I work as a cook.",
+    "I cook for a living."
+   ],
+   "ref": "registro nos bons exemplos, 2026-10-30"
+  },
+  {
+   "pt": "Eu raramente como carne.",
+   "add": [
+    "I hardly ever eat meat.",
+    "I almost never eat meat."
+   ],
+   "ref": "registro nos bons exemplos, 2026-10-30"
   }
  ]
 }

@@ -16,6 +16,7 @@
 | Login | Nenhum: o app só roda na rede de casa |
 | Navegador | Google Chrome atual, no PC e no celular (2026-10-27) |
 | Elixir e Python | O Elixir é o app: banco, tempo real e interface. O Python cuida da IA e do julgamento das respostas, em serviços HTTP; o julgamento usa o mesmo código do pipeline de conteúdo (2026-10-27, [05](05-arquitetura.md#visão-geral)) |
+| Ferramentas locais | Ferramentas de áudio do Linux, como o ffmpeg, e modelos que rodem em CPU podem ser usados para analisar melhor o conteúdo e a fala, sempre na rede de casa (usuário, 2026-10-30) |
 | Versões | As mais recentes das ferramentas (2026-10-27), menos onde a GPU Pascal do Dell limita: driver 580, CUDA 12 e PyTorch 2.14 ([05](05-arquitetura.md#riscos)) |
 
 ## Estrutura do repositório

@@ -23,7 +23,7 @@ Tudo nesta pasta é commitado. Os downloads ficam em `tmp/downloads/` (fora do g
 
 ### `items.jsonl`
 
-Os 100 itens da lição, um por linha. **É gerado por `python/fluency/content/build_week01.py` e não se edita à mão:** mude o `handwritten.json` e rode o build. O build também lê os downloads do tier 1 (frases do Tatoeba e listas por nível).
+Os 100 itens da lição, um por linha. **É gerado por `python/fluency/content/build_week01.py` e não se edita à mão:** mude o `handwritten.json` ou o `registers.json` e rode o build. O build também lê os downloads do tier 1 (frases do Tatoeba e listas por nível).
 
 Campos comuns:
 
@@ -37,6 +37,8 @@ Campos comuns:
 | `prompt` | sim | O que o app mostra. As chaves dependem do tipo (abaixo). |
 | `source` | sim | De onde o item veio. As chaves dependem do tipo (abaixo). |
 | `ai_generated` | sim | `true` quando o Claude escreveu o item (`frame` e `chunk`) |
+| `registers` | sim | Frase → `formal`, `informal` ou `neutral`, para cada frase de `accepted`, `model_answer` e `examples`. Vem do `registers.json`. |
+| `notes` | sim | Frase → `en` e `pt`, a nuance das frases que precisam disso. Pode estar vazio. Vem do `registers.json`. |
 | `status` | sim | `draft` ou `reviewed`, igual para a lição inteira. Vem do `handwritten.json`; se o build achar qualquer problema, grava `draft`. |
 
 Campos de cada tipo:
@@ -51,7 +53,7 @@ Campos de cada tipo:
 | `frames` | em `frame` | Os moldes (sintaxe [abaixo](#sintaxe-dos-moldes)) |
 | `model_answer` | em `frame` | A resposta modelo |
 | `structure` | em `frame` | 1 a 3 estruturas, mostradas depois de uma resposta não reconhecida (sintaxe [abaixo](#a-estrutura-tem-outra-sintaxe)) |
-| `examples` | em `frame` | 2 bons exemplos. Com o `model_answer`, são os 3 modelos mostrados quando a segunda tentativa também não é reconhecida. |
+| `examples` | em `frame` | Os bons exemplos. Com o `model_answer`, são os modelos mostrados quando a segunda tentativa também não é reconhecida. |
 | `linters_off` | não (só em `frame`) | IDs de regras fixas (`LN-…`) que não valem no item. Hoje só no W01-069. |
 | `source.kind` | sim | `tatoeba` (`cue_pt`), `derived` (`transform`) ou `authored` (`frame` e `chunk`) |
 | `source.license` | em `cue_pt` e `transform` | `CC BY 2.0 FR`, a licença do Tatoeba |
@@ -59,6 +61,10 @@ Campos de cada tipo:
 | `source.fix` | não (só em `cue_pt`) | A referência da correção, quando a frase tem `cue_pt_fix` |
 | `source.base`, `source.base_en_id` | em `transform` | A frase-base e o ID dela no Tatoeba |
 | `source.by` | em `frame` e `chunk` | Quem escreveu: `claude` |
+
+### `registers.json`
+
+O registro dos bons exemplos ([07](../docs/07-pontos-em-aberto.md), item 56). Tem `note`, `formal`, `informal` e `notes`. `formal` e `informal` ligam a frase, pelo texto exato, à fonte do rótulo; o que não está neles é `neutral`. `notes` liga a frase à nuance, em `en` e `pt`. Ao mudar uma frase no `handwritten.json`, mude também aqui. O build põe a primeira forma neutra no começo de `accepted`, porque a resposta destacada é sempre `neutral`.
 
 ### `handwritten.json`
 
@@ -91,7 +97,7 @@ Cada pergunta pessoal (`frames[]`):
 | `linters_off` | não | Regras fixas desligadas no item |
 | `ref` | não | De qual verificação veio o item. O build não lê. |
 
-Com qualquer problema, o build grava a lição como `draft` e lista o problema: regra inexistente em `rule_ids`, regra fixa disparando numa resposta aceita, num bom exemplo ou numa estrutura preenchida (menos as de `linters_off`), ou bom exemplo e estrutura que nenhum molde aceita.
+Com qualquer problema, o build grava a lição como `draft` e lista o problema: regra inexistente em `rule_ids`, regra fixa disparando numa resposta aceita, num bom exemplo ou numa estrutura preenchida (menos as de `linters_off`), bom exemplo e estrutura que nenhum molde aceita, ou, no `registers.json`, frase fora da lição, frase nos dois registros, rótulo sem fonte, nota sem `en` ou `pt`, seção desconhecida, resposta modelo que não é `neutral` e item sem forma aceita `neutral`.
 
 Cada frase-ponte (`chunks[]`): `theme`, `cefr`, `situation_pt` e `accepted`, todos obrigatórios. O build grava `rule_ids` vazio.
 

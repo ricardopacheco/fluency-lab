@@ -7,7 +7,7 @@ Ao retomar, comece por aqui. Ao encerrar uma sessão, atualize este arquivo. Aqu
 ## Estado
 
 **Conteúdo `reviewed`:**
-- **Lição 1** (`data/content/packs/week-01/`): 100 itens, 25 de cada tipo, depois de três verificações. O status vem do campo `status` de `handwritten.json`, e o build volta a lição para `draft` se encontrar qualquer problema.
+- **Lição 1** (`data/content/packs/week-01/`): 100 itens, 25 de cada tipo, depois de quatro verificações, com registro (37 informais e 4 formais) e 35 notas. O status vem do campo `status` de `handwritten.json`, e o build volta a lição para `draft` se encontrar qualquer problema.
 - **Contrações** (`data/content/contractions/`): 70 fichas, depois de duas verificações.
 - **Regras** (`data/content/rules/`): todas as 135.
 - **Regras fixas** (`data/content/linters/`): 92, com 0 falso positivo no conjunto de referência e 0 disparo indevido no Tatoeba (`EVAL.md`).
@@ -35,7 +35,7 @@ Ao retomar, comece por aqui. Ao encerrar uma sessão, atualize este arquivo. Aqu
    3. criar o **Design** com as telas da [lista de partida](08-construcao-do-app.md#telas-e-estados-do-mvp-lista-de-partida-para-a-sessão-de-design), em desktop, tablet e celular, em par e peça por peça, começando por [esboços](https://claude.ai/artifact/FgxuLBo1kpWkBbz7P2DS5Y) de baixa fidelidade, antes de escrever o resto. A ordem do roadmap fica como está, e a tela de Conversa não entra agora (usuário, 2026-10-30). Já esboçados: o drill com todos os estados no celular, o drill em tablet e desktop com a barra lateral (item 58) e, nas três larguras, a tela Today, o menu lateral, Contractions, This week, By item, Flags e Daily review, além de Card audio e das telas de System, no celular e no desktop. Os esboços foram aprovados pelo usuário em 2026-10-30;
    4. **fluxos**: a navegação entre as telas e o drill passo a passo, [no canvas dos esboços](https://claude.ai/artifact/FgxuLBo1kpWkBbz7P2DS5Y), aprovados pelo usuário em 2026-10-30;
    5. ~~guardar as versões aprovadas em `prototyping/`~~: **feito** em 2026-10-30.
-3. **Registro nos bons exemplos** (item 56), em andamento na branch `content/registro-bons-exemplos`. A lição volta para `draft`, passa de novo pelas etapas de qualidade, e os moldes e as regras fixas são medidos de novo.
+3. ~~**Registro nos bons exemplos**~~ (item 56): **feito** em 2026-10-30, na `main` como `v0.7.0`, com a `verification-4`.
 4. **Construção do app**, com os agentes especializados. Pendências técnicas levantadas na reorganização:
    - `pyproject` e gerenciador de dependências quando nascer o primeiro serviço Python;
    - transformar o retrato do núcleo de julgamento num teste permanente, que vira o lado Python dos contratos;
@@ -49,6 +49,8 @@ Ao retomar, comece por aqui. Ao encerrar uma sessão, atualize este arquivo. Aqu
    - a revisão diária fica, por enquanto, como no doc 04: um comando rodado à mão. Rever o melhor caminho ao implementar (usuário, 2026-10-30).
 5. **Pré-requisito para estudar com o MVP**, que é só fala (Fase 0 do [README](../README.md#roadmap)): o Dell já está pronto para IA e pode entrar no desenvolvimento (usuário, 2026-10-27). Falta escolher e configurar o modelo de transcrição, pelo benchmark com as gravações do usuário (`data/golden-set/RECORDING.md`, item 8). O HTTPS local, com certificado próprio, é feito quando o app for testado de fato nos aparelhos (usuário, 2026-10-27); sem ele, o Chrome não libera o microfone. Quando o áudio das fichas for gerado, o usuário ouve os 210 da voz americana antes de eles entrarem.
 6. **Depois:**
+   - fala conectada (item 60), conteúdo avançado, na branch `content/fala-conectada`, depois do início da construção do app;
+   - no dicionário: expressões comuns e *phrasal verbs*, com texto, áudio e exemplos, e uma forma de trazer conteúdo de redes sociais, com cuidado com a licença e a qualidade, porque ele não vem revisado (item 55);
    - lembretes extras e repositório remoto, adiados pelo usuário em 2026-10-27;
    - ao integrar o LLM (Fase 4): uma tarefa para os ajustes e a calibração (prompt, configuração, personas, nível) e para decidir se entram ferramentas (item 12);
    - dicas de ouro na conversa (item 48, Fase 4);

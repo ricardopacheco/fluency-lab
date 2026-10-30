@@ -341,6 +341,35 @@ def structure_variants(structure):
     return variants
 
 
+def add_registers(items):
+    """Grava em cada item o registro dos bons exemplos. O que não está em registers.json é neutral."""
+    labels = json.loads((PACK / "registers.json").read_text(encoding="utf-8"))
+    problems = [f"registers.json: seção desconhecida {k!r}" for k in labels if k not in ("note", "formal", "informal", "notes")]
+    problems += [f"registers.json: {s!r} em formal e informal" for s in sorted(labels["formal"].keys() & labels["informal"].keys())]
+    problems += [f"registers.json: {s!r} sem fonte" for r in ("formal", "informal") for s, src in labels[r].items() if not src.strip()]
+    by_sentence = {s: register for register in ("formal", "informal") for s in labels[register]}
+    notes = labels.get("notes", {})
+    problems += [f"registers.json: nota de {s!r} sem en ou pt" for s, n in notes.items() if not (n.get("en") and n.get("pt"))]
+    used = set()
+    for item in items:
+        forms = item.get("accepted", []) + ([item["model_answer"]] if "model_answer" in item else []) + item.get("examples", [])
+        item["registers"] = {s: by_sentence.get(s, "neutral") for s in forms}
+        item["notes"] = {s: notes[s] for s in forms if s in notes}
+        used.update(forms)
+        # A resposta destacada é sempre neutral: a primeira forma neutra aceita ou a resposta modelo.
+        if "model_answer" in item and item["registers"][item["model_answer"]] != "neutral":
+            problems.append(f"{item['id']}: a resposta modelo {item['model_answer']!r} não é neutral")
+        accepted = item.get("accepted", [])
+        first_neutral = next((s for s in accepted if item["registers"][s] == "neutral"), None)
+        if first_neutral is None and accepted:
+            problems.append(f"{item['id']}: nenhuma forma aceita é neutral")
+        elif accepted:
+            accepted.remove(first_neutral)
+            accepted.insert(0, first_neutral)
+    problems += [f"registers.json: {s!r} não está na lição" for s in by_sentence if s not in used]
+    return problems + [f"registers.json: nota de {s!r}, que não está na lição" for s in notes if s not in used]
+
+
 def check(items, rule_ids, linter):
     problems = []
     for item in items:
@@ -377,23 +406,27 @@ def render_review(items):
     titles = {"cue_pt": "Pista em português → fala em inglês", "transform": "Transformações",
               "frame": "Perguntas pessoais (moldes)", "chunk": "Frases-ponte (entrevista e reunião)"}
     cell = lambda s: str(s).replace("|", "/")
+    def forms(item, sentences):
+        label = lambda s: "" if item["registers"][s] == "neutral" else f" *({item['registers'][s]})*"
+        note = lambda s: f" [{item['notes'][s]['en']}]" if s in item["notes"] else ""
+        return [f"{s}{label(s)}{note(s)}" for s in sentences]
     for kind, title in titles.items():
         group = [i for i in items if i["type"] == kind]
         lines += [f"## {title} ({len(group)})", ""]
         if kind == "cue_pt":
             lines += ["| ID | Tema | PT | Aceitas | Regra | CEFR |", "|---|---|---|---|---|---|"]
-            lines += [f"| {i['id']} | {i['theme']} | {i['prompt']['pt']} | {' / '.join(i['accepted'])} | {', '.join(i['rule_ids'])} | {i['cefr']} |" for i in group]
+            lines += [f"| {i['id']} | {i['theme']} | {i['prompt']['pt']} | {' / '.join(forms(i, i['accepted']))} | {', '.join(i['rule_ids'])} | {i['cefr']} |" for i in group]
         elif kind == "transform":
             lines += ["| ID | De | Pista | Aceitas | Regra |", "|---|---|---|---|---|"]
-            lines += [f"| {i['id']} | {i['prompt']['from']} | {i['prompt']['cue']} | {' / '.join(i['accepted'])} | {', '.join(i['rule_ids'])} |" for i in group]
+            lines += [f"| {i['id']} | {i['prompt']['from']} | {i['prompt']['cue']} | {' / '.join(forms(i, i['accepted']))} | {', '.join(i['rule_ids'])} |" for i in group]
         elif kind == "frame":
             lines += ["| ID | Tema | Pergunta | Moldes | Estrutura | Bons exemplos | Regra |", "|---|---|---|---|---|---|---|"]
             lines += [f"| {i['id']} | {i['theme']} | {i['prompt']['question']} | {'<br>'.join(cell(f) for f in i['frames'])} | "
-                      f"{'<br>'.join(cell(s) for s in i['structure'])} | {'<br>'.join([i['model_answer']] + i['examples'])} | "
+                      f"{'<br>'.join(cell(s) for s in i['structure'])} | {'<br>'.join(forms(i, [i['model_answer']] + i['examples']))} | "
                       f"{', '.join(i['rule_ids'])} |" for i in group]
         else:
             lines += ["| ID | Situação | Aceitas |", "|---|---|---|"]
-            lines += [f"| {i['id']} | {i['prompt']['situation_pt']} | {' / '.join(i['accepted'])} |" for i in group]
+            lines += [f"| {i['id']} | {i['prompt']['situation_pt']} | {' / '.join(forms(i, i['accepted']))} |" for i in group]
         lines.append("")
     return "\n".join(lines)
 
@@ -420,6 +453,7 @@ def main():
     items = [{k: i[k] for k in order if k in i} for i in items]
 
     problems = check(items, load_rules(), linter)
+    problems += add_registers(items)
     in_lesson = {i["prompt"]["pt"] for i in items if i["type"] == "cue_pt"}
     problems += [f"cue_pt_fix de uma frase fora da lição: {pt!r}" for pt in fixes if pt not in in_lesson]
     # O status vem de handwritten.json (decisão do usuário); com qualquer problema, a lição volta a draft.

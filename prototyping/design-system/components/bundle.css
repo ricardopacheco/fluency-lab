@@ -75,6 +75,7 @@ details summary{cursor:pointer;font-size:14px;color:var(--color-base-muted)}
 .fl-play{grid-row:span 2;width:var(--size-touch);height:var(--size-touch);border-radius:50%;border:var(--border) solid var(--color-base-muted);background:transparent;display:grid;place-items:center;cursor:pointer}
 .fl-reg{position:relative;justify-self:start;padding:0;border:0;background:none;font-size:12px;line-height:16px;color:var(--color-base-muted);text-decoration:underline dotted;text-underline-offset:2px;cursor:help}
 .fl-reg::after{content:"";position:absolute;inset:-14px -8px}
+.fl-note{grid-column:2;margin-top:var(--space-1);font-size:13px;line-height:18px;color:var(--color-base-muted)}
 .fl-reg__pop{display:none;position:absolute;left:0;bottom:calc(100% + 6px);z-index:2;width:240px;max-width:70vw;padding:var(--space-2) var(--space-3);border-radius:var(--radius-field);background:var(--color-base-300);color:var(--color-base-content);font-size:13px;line-height:18px;text-align:left}
 .fl-reg:hover .fl-reg__pop,.fl-reg:focus .fl-reg__pop{display:block}
 .fl-more{min-height:var(--size-touch);width:100%;padding:0;border:0;background:transparent;display:flex;align-items:center;justify-content:space-between;font-size:14px;font-weight:500;cursor:pointer}
