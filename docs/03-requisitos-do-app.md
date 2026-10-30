@@ -37,7 +37,7 @@ Web app na rede local, aberta no Google Chrome (PC e Poco), para prática exaust
 4. Você repete a resposta certa em voz alta, e o app pode pedir mais repetições.
 5. O erro entra na repetição espaçada.
 
-**Nova tentativa que não dá para julgar** (decisão do usuário, 2026-10-30): se a tentativa depois do erro não for reconhecida ou as duas transcrições divergirem, o backend grava uma marca interna para a revisão do Claude, que você não vê, e o app mostra só um aviso breve (toast). Na revisão, o Claude vê essas marcas e a solução é decidida em par. A tentativa não conta, e o drill segue para o próximo item (dedução do Claude, a confirmar).
+**Nova tentativa que não dá para julgar** (decisão do usuário, 2026-10-30): se a tentativa depois do erro não for reconhecida ou as duas transcrições divergirem, o backend grava uma marca interna para a revisão do Claude, que você não vê, e o app mostra só um aviso breve (toast). Na revisão, o Claude vê essas marcas e a solução é decidida em par. A tentativa não conta, o drill segue para o próximo item, e o item volta no dia seguinte. As marcas têm contadores no backend, para a revisão medir essas falhas.
 
 Os bons exemplos não aparecem no passo 1, para que a nova tentativa seja de lembrar, e não de ler (decisão do usuário, 2026-10-27). Você os vê depois de acertar, no passo 3 e depois de uma segunda tentativa não reconhecida.
 
@@ -171,13 +171,12 @@ A tabela está em `data/content/contractions/contractions.json`, e a revisão le
 
 | Tentativa | Pontos |
 |---|---|
-| Acertou de primeira | 100 |
-| Acertou depois da dica | 50 |
-| Acertou com autocorreção no meio da frase | 50 |
-| Errou de novo | 0 |
+| Certa | 100 |
+| Certa com autocorreção no meio da frase | 50 |
+| Errada | 0 |
 | Repetição obrigatória depois de ver a resposta | Não conta (é treino) |
 
-O usuário pediu, em 2026-10-30, um cálculo proporcional às tentativas. A forma exata está a confirmar ([07](07-pontos-em-aberto.md), item 59).
+O cálculo é proporcional às tentativas (decisão do usuário, 2026-10-30; [07](07-pontos-em-aberto.md), item 59): errar e depois acertar dá 50 na média do dia.
 
 **Intervalos pelo algoritmo SM-2** (decisão do usuário, 2026-10-27; Wozniak, [SuperMemo](https://super-memory.com/english/ol/sm2.htm)). A pontuação do dia vira a qualidade *q* do SM-2, de 0 a 5:
 
