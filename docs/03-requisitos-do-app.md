@@ -22,6 +22,7 @@ Web app na rede local, aberta no Google Chrome (PC e Poco), para prática exaust
 - **Só fala** (decisão do usuário, 2026-10-27): falar treina falar ([02](02-plano-de-estudos.md#princípios)). Digitar existe só na transcrição falsa, para os testes e para o ambiente de desenvolvimento, e não grava estatística de estudo.
 - **Áudio modelo** (decisão do usuário, 2026-10-27): voz sintética do Kokoro, gerada na carga do pacote de conteúdo, com a voz americana por padrão e a britânica como opção. O app marca sempre que é voz sintética.
   - **Onde toca:** na pista da transformação e na pergunta pessoal; na resposta destacada do passo 3 e na repetição em voz alta; nos bons exemplos, depois do acerto. As pistas em português (PT → EN e frase-ponte) não têm áudio.
+  - **A sua gravação** (decisão do usuário, 2026-10-30): depois do acerto, você pode ouvir a própria fala e comparar com os bons exemplos. Ela toca só na rede de casa.
   - **Checagem:** cada áudio gerado é transcrito pelos dois modelos do [ouvinte exigente](#ouvinte-exigente) e comparado com o texto, e o que não bate não entra. Isso pega palavra trocada ou omitida, não tonicidade nem vogal errada. A regra 1 permitiria uma IA externa ouvir esse áudio, porque é gerado pela IA local, mas as ferramentas do Claude neste projeto não leem áudio. A conferência dos sons pelo dicionário de pronúncia vem com o serviço de fonemas, na Fase 2.
   - **Áudio real** entra na Fase 2: o Tatoeba tem gravação com licença liberada (CC BY-NC-ND 3.0) e texto idêntico para 71 dos 446 textos da lição 1, mas sem o sotaque informado. Outras fontes de áudio real prontas ainda serão pesquisadas.
 - As frases variam por tempo verbal, pessoa, polaridade e preposição, e se ligam por conectores.
@@ -220,7 +221,7 @@ Os serviços online que você testou "entendiam" mesmo quando você falava errad
 - Pausas, hesitações e recomeços são dados de fluência, não sujeira a descartar.
 - **Gravação** (decisão do usuário, 2026-10-27): o app não corta você numa pausa e nunca detecta sozinho o fim da fala.
   - Um toque no botão começa a gravação, e outro toque no mesmo botão termina, como nos áudios do Instagram.
-  - Depois de terminar, você escolhe enviar ou descartar e gravar de novo (por ruído ou uma interrupção, por exemplo). Só o áudio enviado é a resposta: só ele é analisado e conta.
+  - Depois de terminar, você pode ouvir a gravação (usuário, 2026-10-30) e escolhe enviar ou descartar e gravar de novo (por ruído ou uma interrupção, por exemplo). Só o áudio enviado é a resposta: só ele é analisado e conta.
   - O áudio descartado é apagado na hora, sem análise. Fica só a contagem de descartes por item, como mais um indício.
   - Pausas e silêncios são vistos na análise do áudio enviado, para medir a fluência (ver [Estatísticas](#estatísticas-sempre-gravadas)).
 

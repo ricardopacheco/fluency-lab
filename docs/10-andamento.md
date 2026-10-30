@@ -32,7 +32,7 @@ Ao retomar, comece por aqui. Ao encerrar uma sessão, atualize este arquivo. Aqu
 2. **Sessão de design** (item 13), em andamento na branch `design/prototipos-mvp`:
    1. ~~escolher a paleta e a fonte~~: **feito** em 2026-10-30 (item 13);
    2. **Design System** a partir dos temas do daisyUI: primeira versão [publicada](https://claude.ai/artifact/Sbs1XrRtexuETMvRK9yViM) em 2026-10-30, aguardando a aprovação do usuário, com tokens nos temas claro e escuro, tipografia, espaçamento e os componentes da [lista de partida](08-construcao-do-app.md#componentes-do-design-system-lista-de-partida);
-   3. criar o **Design** com as telas da [lista de partida](08-construcao-do-app.md#telas-e-estados-do-mvp-lista-de-partida-para-a-sessão-de-design), em desktop, tablet e celular, em par e peça por peça (usuário, 2026-10-30). Em aberto: marcar o registro (formal, neutro, informal) nos bons exemplos e nas mensagens do app, e onde isso entra;
+   3. criar o **Design** com as telas da [lista de partida](08-construcao-do-app.md#telas-e-estados-do-mvp-lista-de-partida-para-a-sessão-de-design), em desktop, tablet e celular, em par e peça por peça, começando por [esboços](https://claude.ai/artifact/FgxuLBo1kpWkBbz7P2DS5Y) de baixa fidelidade, antes de escrever o resto. A ordem do roadmap fica como está, e a tela de Conversa não entra agora (usuário, 2026-10-30);
    4. desenhar os **fluxos**: a navegação entre as telas e o drill passo a passo, com todos os estados;
    5. guardar as versões aprovadas em `prototyping/`.
 3. **Construção do app**, com os agentes especializados. Pendências técnicas levantadas na reorganização:
@@ -47,6 +47,7 @@ Ao retomar, comece por aqui. Ao encerrar uma sessão, atualize este arquivo. Aqu
    - no manifesto, a transcrição do episódio não tem checksum, e a entrada do episódio não tem `fetched_at`.
 4. **Pré-requisito para estudar com o MVP**, que é só fala (Fase 0 do [README](../README.md#roadmap)): o Dell já está pronto para IA e pode entrar no desenvolvimento (usuário, 2026-10-27). Falta escolher e configurar o modelo de transcrição, pelo benchmark com as gravações do usuário (`data/golden-set/RECORDING.md`, item 8). O HTTPS local, com certificado próprio, é feito quando o app for testado de fato nos aparelhos (usuário, 2026-10-27); sem ele, o Chrome não libera o microfone. Quando o áudio das fichas for gerado, o usuário ouve os 210 da voz americana antes de eles entrarem.
 5. **Depois:**
+   - depois dos esboços, os bons exemplos com registro (item 56), na branch `content/registro-bons-exemplos`. A lição volta para `draft`, passa de novo pelas etapas de qualidade, e os moldes e as regras fixas são medidos de novo;
    - lembretes extras e repositório remoto, adiados pelo usuário em 2026-10-27;
    - ao integrar o LLM (Fase 4): uma tarefa para os ajustes e a calibração (prompt, configuração, personas, nível) e para decidir se entram ferramentas (item 12);
    - dicas de ouro na conversa (item 48, Fase 4);

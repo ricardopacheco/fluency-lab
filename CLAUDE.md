@@ -12,6 +12,7 @@ Instruções para o Claude neste projeto. A fonte da verdade das decisões é `d
 - Ao propor números (quantidades, limites, porcentagens), dizer de onde vêm: pedido do usuário, pesquisa ou estimativa própria.
 - Ao afirmar algo sobre o projeto, dizer se é decisão registrada (com o lugar), dedução do Claude ou proposta do Claude (pedido do usuário, 2026-10-27).
 - Sugerir nome de branch e mensagens de commit. Commits só neste repositório.
+- **Mensagens de commit:** concisas, o mais curtas possível e sem número de itens (usuário, 2026-10-30).
 - **Branches e versões:** a `main` é a principal e conta como "em produção". O trabalho é sempre numa branch, que só entra na `main` depois de aprovada, por `merge --no-ff` e com uma tag anotada.
   - As tags seguem `vX.Y.Z`: `0.x` enquanto não houver app em uso; cada branch que entra sobe o Y; uma correção sobe o Z; a `1.0.0` sai quando o MVP estiver em uso.
   - A branch já incorporada é apagada (`git branch -d`).
