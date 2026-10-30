@@ -1,0 +1,23 @@
+<!-- @dsCard group="Feedback" height=170 subtitle="Toque em PT" -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"></head>
+<body>
+<div id="root">
+<div class="fl-card">
+  <span class="fl-chip fl-chip--wrong"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12"/></svg>Not quite</span>
+  <p>I&#x27;m a developer <button class="fl-btn fl-btn--pt" type="button" data-pt="pt-hint" aria-expanded="false">PT</button></p>
+  <p class="fl-muted" id="pt-hint" hidden>Use a ou an para dizer qual é a profissão de alguém: I&#x27;m a developer, she&#x27;s an engineer. Para um cargo que só uma pessoa ocupa, use the: She&#x27;s the CTO.</p>
+</div>
+</div>
+<script>
+document.querySelectorAll('[data-pt]').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var box = document.getElementById(b.dataset.pt);
+    box.hidden = !box.hidden;
+    b.setAttribute('aria-expanded', String(!box.hidden));
+  });
+});
+</script>
+</body>
+</html>

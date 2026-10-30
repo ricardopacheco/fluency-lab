@@ -22,6 +22,7 @@ Web app na rede local, aberta no Google Chrome (PC e Poco), para prática exaust
 - **Só fala** (decisão do usuário, 2026-10-27): falar treina falar ([02](02-plano-de-estudos.md#princípios)). Digitar existe só na transcrição falsa, para os testes e para o ambiente de desenvolvimento, e não grava estatística de estudo.
 - **Áudio modelo** (decisão do usuário, 2026-10-27): voz sintética do Kokoro, gerada na carga do pacote de conteúdo, com a voz americana por padrão e a britânica como opção. O app marca sempre que é voz sintética.
   - **Onde toca:** na pista da transformação e na pergunta pessoal; na resposta destacada do passo 3 e na repetição em voz alta; nos bons exemplos, depois do acerto. As pistas em português (PT → EN e frase-ponte) não têm áudio.
+  - **A sua gravação** (decisão do usuário, 2026-10-30): depois do acerto, você pode ouvir a própria fala e comparar com os bons exemplos. Ela toca só na rede de casa.
   - **Checagem:** cada áudio gerado é transcrito pelos dois modelos do [ouvinte exigente](#ouvinte-exigente) e comparado com o texto, e o que não bate não entra. Isso pega palavra trocada ou omitida, não tonicidade nem vogal errada. A regra 1 permitiria uma IA externa ouvir esse áudio, porque é gerado pela IA local, mas as ferramentas do Claude neste projeto não leem áudio. A conferência dos sons pelo dicionário de pronúncia vem com o serviço de fonemas, na Fase 2.
   - **Áudio real** entra na Fase 2: o Tatoeba tem gravação com licença liberada (CC BY-NC-ND 3.0) e texto idêntico para 71 dos 446 textos da lição 1, mas sem o sotaque informado. Outras fontes de áudio real prontas ainda serão pesquisadas.
 - As frases variam por tempo verbal, pessoa, polaridade e preposição, e se ligam por conectores.
@@ -35,6 +36,8 @@ Web app na rede local, aberta no Google Chrome (PC e Poco), para prática exaust
 3. Se errar outra vez, o app mostra a resposta certa destacada, os outros bons exemplos e uma regra curta. A destacada é a primeira forma aceita; na pergunta pessoal, a resposta modelo do item.
 4. Você repete a resposta certa em voz alta, e o app pode pedir mais repetições.
 5. O erro entra na repetição espaçada.
+
+**Nova tentativa que não dá para julgar** (decisão do usuário, 2026-10-30): se a tentativa depois do erro não for reconhecida ou as duas transcrições divergirem, o backend grava uma marca interna para a revisão do Claude, que você não vê, e o app mostra só um aviso breve (toast). Na revisão, o Claude vê essas marcas e a solução é decidida em par. A tentativa não conta, o drill segue para o próximo item, e o item volta no dia seguinte. As marcas têm contadores no backend, para a revisão medir essas falhas.
 
 Os bons exemplos não aparecem no passo 1, para que a nova tentativa seja de lembrar, e não de ler (decisão do usuário, 2026-10-27). Você os vê depois de acertar, no passo 3 e depois de uma segunda tentativa não reconhecida.
 
@@ -168,11 +171,12 @@ A tabela está em `data/content/contractions/contractions.json`, e a revisão le
 
 | Tentativa | Pontos |
 |---|---|
-| Acertou de primeira | 100 |
-| Acertou depois da dica | 50 |
-| Acertou com autocorreção no meio da frase | 50 |
-| Errou de novo | 0 |
+| Certa | 100 |
+| Certa com autocorreção no meio da frase | 50 |
+| Errada | 0 |
 | Repetição obrigatória depois de ver a resposta | Não conta (é treino) |
+
+O cálculo é proporcional às tentativas (decisão do usuário, 2026-10-30; [07](07-pontos-em-aberto.md), item 59): errar e depois acertar dá 50 na média do dia.
 
 **Intervalos pelo algoritmo SM-2** (decisão do usuário, 2026-10-27; Wozniak, [SuperMemo](https://super-memory.com/english/ol/sm2.htm)). A pontuação do dia vira a qualidade *q* do SM-2, de 0 a 5:
 
@@ -220,7 +224,7 @@ Os serviços online que você testou "entendiam" mesmo quando você falava errad
 - Pausas, hesitações e recomeços são dados de fluência, não sujeira a descartar.
 - **Gravação** (decisão do usuário, 2026-10-27): o app não corta você numa pausa e nunca detecta sozinho o fim da fala.
   - Um toque no botão começa a gravação, e outro toque no mesmo botão termina, como nos áudios do Instagram.
-  - Depois de terminar, você escolhe enviar ou descartar e gravar de novo (por ruído ou uma interrupção, por exemplo). Só o áudio enviado é a resposta: só ele é analisado e conta.
+  - Depois de terminar, você pode ouvir a gravação (usuário, 2026-10-30) e escolhe enviar ou descartar e gravar de novo (por ruído ou uma interrupção, por exemplo). Só o áudio enviado é a resposta: só ele é analisado e conta.
   - O áudio descartado é apagado na hora, sem análise. Fica só a contagem de descartes por item, como mais um indício.
   - Pausas e silêncios são vistos na análise do áudio enviado, para medir a fluência (ver [Estatísticas](#estatísticas-sempre-gravadas)).
 
@@ -314,6 +318,20 @@ A velocidade é ajustável: 0,8× ou 1,0×.
 
 O conjunto de referência v0.2 já mede o corretor em perguntas: 27 itens no tema `questions` e 60 com a etiqueta `question`.
 
+## Dicionário *(ideia do usuário, Fase 2)*
+
+Decidido pelo usuário em 2026-10-27 ([07](07-pontos-em-aberto.md), item 55).
+
+- **Palavras, *phrasal verbs* e expressões juntos:** uma busca só e um formato de verbete, que mostra o tipo. O Wiktionary já traz os *phrasal verbs* como verbetes próprios (*give up*, *look forward to*).
+- **Cada verbete tem:** os sentidos (em inglês), o IPA americano e o britânico, o áudio e os exemplos.
+- **Áudio:** primeiro o real, gravado por pessoas, do Wiktionary, com o sotaque marcado (EUA, Reino Unido e outros, quando houver). Na falta dele, o Kokoro em US e UK, marcado como voz sintética.
+- **IPA dos *phrasal verbs*:** o Wiktionary quase nunca traz. O app mostra o IPA de cada palavra (CMUdict, ipa-dict, Britfone) e avisa que a tonicidade da expressão (*give UP*) não aparece; ela não é inventada.
+- **Exemplos:** os curtos do Wiktionary e frases do Tatoeba que contêm a palavra ou a expressão. As do Tatoeba já trazem tradução humana para o português e, às vezes, áudio nativo; os outros exemplos têm áudio do Kokoro. As citações antigas e literárias ficam de fora (inglês moderno). A tradução aparece pelo botão PT.
+- **Quando não acha:** botões que abrem a busca no navegador, no Google, no Cambridge, no Wiktionary e no YouGlish. O app não chama o Google por API. Só a palavra digitada sai, nunca a voz (regra 1). Com o "YouGlish local", o app também busca a expressão nos podcasts baixados.
+- **É consulta, não material de drill:** o verbete mostra a fonte de cada parte (Wiktionary, Tatoeba, Kokoro) e não passa pelas etapas de qualidade item a item, o que seria inviável num dicionário inteiro. Um exemplo que entrar num drill passa pela revisão normal.
+- **Ponto de entrada:** tocar numa palavra do feedback ou dos bons exemplos abre o verbete, como o link da contração; também há uma tela de busca.
+- **Fontes já baixadas:** o kaikki (extração do Wiktionary, CC BY-SA; o áudio tem licença por arquivo), o CMUdict, o ipa-dict, o Britfone e o Tatoeba ([06](06-fontes-de-conteudo.md)).
+
 ## Idioma e sotaque
 
 - Interface só em inglês. Cada mensagem e cada explicação tem um botão **"PT"**, e o uso desse botão vira métrica.
@@ -331,7 +349,7 @@ Cada tentativa registra, desde o primeiro dia (decisão do usuário, 2026-10-27)
 
 - **Contexto:** data, tipo de drill e item, as versões do conteúdo e do modelo de transcrição, e os limites de medida em vigor (pausa e flag). As listas crescem com as respostas aprovadas, e os limites podem mudar; a versão e os limites dizem como a tentativa foi julgada e medida.
 - **Resultado:** certo, errado ou não reconhecido; a regra fixa que disparou, que dá o tipo de erro; os pontos; quantas tentativas até acertar; a autocorreção.
-- **Apoio usado:** dica mostrada, bons exemplos vistos, ficha aberta, botão PT e pedidos de repetição. Por item, a contagem de descartes.
+- **Apoio usado:** dica mostrada, bons exemplos vistos, ficha aberta, botão PT e pedidos de repetição. Por item, a contagem de descartes. O que se abre na barra lateral não conta (usuário, 2026-10-30).
 - **Transcrições:** a de exibição e a de "prova".
 - **Fluência:** tempo até a primeira palavra, pausas, palavras por minuto e trechos sem pausa, como indícios e não como verdade (decisão do usuário, 2026-10-27):
   - são medidos na análise do áudio enviado, nunca pelo toque no botão;

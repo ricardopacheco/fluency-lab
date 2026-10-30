@@ -1,0 +1,26 @@
+<!-- @dsCard group="App" height=90 subtitle="Troca o tema desta prévia" -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"></head>
+<body>
+<div id="root">
+<div class="fl-seg" role="group" aria-label="Theme">
+  <button type="button" data-t="system" aria-pressed="true">System</button>
+  <button type="button" data-t="light" aria-pressed="false">Light</button>
+  <button type="button" data-t="dark" aria-pressed="false">Dark</button>
+</div>
+</div>
+<script>
+var all = document.querySelectorAll('[data-t]');
+all.forEach(function (b) {
+  b.addEventListener('click', function () {
+    all.forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+    var t = b.dataset.t === 'system'
+      ? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+      : b.dataset.t;
+    document.documentElement.setAttribute('data-theme', t);
+  });
+});
+</script>
+</body>
+</html>

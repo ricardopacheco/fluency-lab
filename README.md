@@ -4,7 +4,7 @@ Plano de estudos e web app local para praticar **fala em inglês** à exaustão,
 
 **Objetivo:** chegar a uma fala entre C1 e C2 na CEFR, com foco em entrevistas e conversas. O app roda na rede de casa, sem login e sem nada pago, e a voz nunca sai de lá ([01](docs/01-perfil-e-objetivos.md)).
 
-> **Status:** Fase 0. As decisões antes de construir o app estão fechadas (`v0.4.0`). O [conjunto de referência v0.2](data/golden-set/README.md), a lição 1 e as fichas de contrações estão prontos e revisados. O app ainda não tem código. O nome do projeto é provisório. O estado em detalhe fica em [10](docs/10-andamento.md).
+> **Status:** Fase 0. As decisões antes de construir o app estão fechadas (`v0.4.0`). O [conjunto de referência v0.2](data/golden-set/README.md), a lição 1 e as fichas de contrações estão prontos e revisados. O app ainda não tem código. O estado em detalhe fica em [10](docs/10-andamento.md).
 
 ## Regras absolutas
 
@@ -28,7 +28,8 @@ fluency-lab/
 └── tmp/             descartável, fora do git: downloads (baixados de novo pelo manifesto) e logs
 ```
 
-- **Ainda vão nascer:** `elixir/` (o app Phoenix), `devops/` (scripts de setup, se forem precisos) e `prototyping/` (protótipos e design system, na sessão de design).
+- **`prototyping/`:** os esboços, os fluxos e o design system aprovados, copiados dos Artifacts.
+- **Ainda vão nascer:** `elixir/` (o app Phoenix) e `devops/` (scripts de setup, se forem precisos).
 - **Formatos dos dados:** [`data/README.md`](data/README.md). **Organização interna de `python/`:** [`python/fluency/paths.py`](python/fluency/paths.py) reúne todos os caminhos.
 - A decisão sobre a estrutura está em [08](docs/08-construcao-do-app.md#estrutura-do-repositório).
 
@@ -98,7 +99,7 @@ Todos os comandos rodam da raiz do repositório.
 |---|---|
 | 0 | Plano de estudos rodando sem o app. Dell preparado (driver, Docker, HTTPS local). Conjunto de referência. Benchmark de transcrição com gravações suas. Cópia local do VOA Learning English. |
 | 1 (MVP) | Drills dos 4 tipos (PT → EN, transformação, pergunta pessoal e frase-ponte), com respostas pré-validadas, correção na hora, estatísticas por tentativa e ciclo de revisão diária (pacote da revisão e retorno aplicado), backup e restauração. Sem LLM, que entra com a conversa. O escopo está em [07](docs/07-pontos-em-aberto.md), item 49. |
-| 2 | Shadowing com nota por som e áudio real nos drills, onde houver. |
+| 2 | Shadowing com nota por som, áudio real nos drills, onde houver, e o dicionário de palavras e *phrasal verbs*. |
 | 3 | Monólogo 4/3/2, pasta de entrada (Syncthing) e lembretes no app (WebSocket). |
 | 4 | Conversa (entrevista, roleplay, livre) com IA local e relatório no fim. |
 | 5 | Ditado, HVPT e playlists sem as mãos. |

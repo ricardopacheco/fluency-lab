@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>This week, content</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@400;500;600&display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 100%; color: #1F1F1F; font-family: 'Fira Sans', 'Noto Sans', system-ui, sans-serif; display: flex; flex-direction: column; gap: 16px">
+  <div style="display: grid; grid-template-columns: repeat({{statCols}}, minmax(0, 1fr)); gap: 12px">
+    <div style="background: #F5F0DC; border-radius: 16px; padding: 12px 16px"><div style="font-size: 14px; line-height: 20px; color: #6C664B">Practiced</div><div style="font-size: 24px; line-height: 31px; font-weight: 600">8h 34m</div></div>
+    <div style="background: #F5F0DC; border-radius: 16px; padding: 12px 16px"><div style="font-size: 14px; line-height: 20px; color: #6C664B">Week's average</div><div style="font-size: 24px; line-height: 31px; font-weight: 600">81</div></div>
+    <div style="background: #F5F0DC; border-radius: 16px; padding: 12px 16px"><div style="font-size: 14px; line-height: 20px; color: #6C664B">Items practiced</div><div style="font-size: 24px; line-height: 31px; font-weight: 600">64</div></div>
+    <div style="background: #F5F0DC; border-radius: 16px; padding: 12px 16px"><div style="font-size: 14px; line-height: 20px; color: #6C664B">Understood first try</div><div style="font-size: 24px; line-height: 31px; font-weight: 600">86%</div></div>
+  </div>
+  <div style="display: grid; grid-template-columns: repeat({{cols}}, minmax(0, 1fr)); gap: 16px">
+    <section style="background: #F5F0DC; border-radius: 16px; padding: 16px; display: flex; flex-direction: column; gap: 8px">
+      <span style="font-size: 16px; line-height: 24px; font-weight: 600">Minutes per day</span>
+      <div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; height: 150px; align-items: end; border-bottom: 1px solid #CFCFDE">
+        <div style="height: 78px; background: #644AC9; border-radius: 4px 4px 0 0"></div>
+        <div style="height: 56px; background: #644AC9; border-radius: 4px 4px 0 0"></div>
+        <div style="height: 110px; background: #644AC9; border-radius: 4px 4px 0 0"></div>
+        <div style="height: 38px; background: #644AC9; border-radius: 4px 4px 0 0"></div>
+        <div style="height: 93px; background: #644AC9; border-radius: 4px 4px 0 0"></div>
+        <div style="height: 150px; background: #644AC9; border-radius: 4px 4px 0 0"></div>
+        <div style="height: 119px; background: #644AC9; border-radius: 4px 4px 0 0"></div>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; font-size: 12px; line-height: 16px; color: #6C664B; text-align: center">
+        <span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span>
+      </div>
+    </section>
+    <section style="background: #F5F0DC; border-radius: 16px; padding: 16px; display: flex; flex-direction: column; gap: 12px">
+      <span style="font-size: 16px; line-height: 24px; font-weight: 600">Rules that fired most</span>
+      <div><div style="display: flex; justify-content: space-between; font-size: 14px; line-height: 20px"><span>A/an with jobs</span><span>14</span></div><div style="height: 6px; width: 100%; background: #644AC9; border-radius: 0 4px 4px 0"></div></div>
+      <div><div style="display: flex; justify-content: space-between; font-size: 14px; line-height: 20px"><span>Third-person -s</span><span>9</span></div><div style="height: 6px; width: 64%; background: #644AC9; border-radius: 0 4px 4px 0"></div></div>
+      <div><div style="display: flex; justify-content: space-between; font-size: 14px; line-height: 20px; gap: 8px"><span>State verbs are not usually continuous</span><span>5</span></div><div style="height: 6px; width: 36%; background: #644AC9; border-radius: 0 4px 4px 0"></div></div>
+    </section>
+    <section style="background: #F5F0DC; border-radius: 16px; padding: 16px; display: flex; flex-direction: column; gap: 8px">
+      <span style="font-size: 16px; line-height: 24px; font-weight: 600">Came back most</span>
+      <p style="margin: 0; font-size: 14px; line-height: 20px">What do you do?</p>
+      <p style="margin: 0; font-size: 14px; line-height: 20px">I work at home. (she)</p>
+      <p style="margin: 0; font-size: 14px; line-height: 20px">Você não entendeu a pergunta e quer que repitam.</p>
+    </section>
+    <section style="background: #F5F0DC; border-radius: 16px; padding: 16px; display: flex; flex-direction: column; gap: 8px">
+      <span style="font-size: 16px; line-height: 24px; font-weight: 600">Learned fast</span>
+      <p style="margin: 0; font-size: 14px; line-height: 20px">Eu preciso dormir.</p>
+      <p style="margin: 0; font-size: 14px; line-height: 20px">Você quer dar um exemplo.</p>
+    </section>
+  </div>
+  <span style="font-size: 12px; line-height: 16px; color: #6C664B">Example data</span>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"cols":{"editor":null,"default":2},"statCols":{"editor":null,"default":4},"$preview":{"width":680,"height":700}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { cols: this.props.cols ?? 2, statCols: this.props.statCols ?? 4 };
+  }
+}
+</script>
+</body>
+</html>

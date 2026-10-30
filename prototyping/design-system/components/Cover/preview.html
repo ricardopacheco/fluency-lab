@@ -1,0 +1,33 @@
+<!-- @dsCard height=288 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><style>
+body{margin:0;padding:0;background:var(--color-base-100);overflow:hidden}
+.stage{position:relative;width:960px;height:288px}
+.name{position:absolute;left:32px;bottom:24px;width:440px;color:var(--color-base-content);font-family:var(--font-sans)}
+.name h1{margin:0;font-size:100px;line-height:.95;font-weight:600}
+.name p{margin:12px 0 0;font-size:14px;line-height:20px;color:var(--color-base-muted)}
+svg{position:absolute;inset:0}
+.b{rx:var(--radius-box)}
+.primary{fill:var(--color-primary)}.secondary{fill:var(--color-secondary)}.accent{fill:var(--color-accent)}.neutral{fill:var(--color-neutral)}
+.wave{fill:var(--color-base-100);rx:4px}
+</style></head>
+<body>
+<div class="stage">
+<svg width="960" height="288" viewBox="0 0 960 288" aria-hidden="true">
+<!--
+blocks: color-primary 272x240 (identidade), color-secondary 152x112, color-accent 72x112, color-neutral 64x112
+arrangement: uma placa alta com satélites à direita, de x=496 a x=936
+pattern: pílulas de altura variada recortadas no fundo, um traçado de fala; a fala é o assunto do app
+scales: passo de 16px (2 x space-2), largura 8px (space-2), cantos radius-box
+-->
+<rect class="b primary" x="496" y="24" width="272" height="240"/>
+<rect class="b secondary" x="784" y="24" width="152" height="112"/>
+<rect class="b accent" x="784" y="152" width="72" height="112"/>
+<rect class="b neutral" x="872" y="152" width="64" height="112"/>
+<rect class="wave" x="524" y="136" width="8" height="16"/><rect class="wave" x="540" y="128" width="8" height="32"/><rect class="wave" x="556" y="116" width="8" height="56"/><rect class="wave" x="572" y="96" width="8" height="96"/><rect class="wave" x="588" y="76" width="8" height="136"/><rect class="wave" x="604" y="100" width="8" height="88"/><rect class="wave" x="620" y="120" width="8" height="48"/><rect class="wave" x="636" y="84" width="8" height="120"/><rect class="wave" x="652" y="60" width="8" height="168"/><rect class="wave" x="668" y="92" width="8" height="104"/><rect class="wave" x="684" y="112" width="8" height="64"/><rect class="wave" x="700" y="80" width="8" height="128"/><rect class="wave" x="716" y="108" width="8" height="72"/><rect class="wave" x="732" y="128" width="8" height="32"/>
+</svg>
+<div class="name"><h1>Fluency<br>Lab</h1><p>English speaking practice on your home network.</p></div>
+</div>
+</body>
+</html>

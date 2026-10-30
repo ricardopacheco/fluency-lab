@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Drill on a tablet</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@400;500;600&display=swap">
+<style>
+body{margin:0}
+a{color:#1F1F1F}
+</style>
+</helmet>
+<div style="width: 768px; height: 1024px; box-sizing: border-box; background: #FFFBEB; color: #1F1F1F; font-family: 'Fira Sans', 'Noto Sans', system-ui, sans-serif; padding: 24px; display: flex; justify-content: center">
+  <div style="width: 680px; display: flex; flex-direction: column; gap: 24px">
+    <div style="display: flex; justify-content: space-between; align-items: center; min-height: 44px">
+      <a href="TabletToday.dc.html" style="display: flex; align-items: center; min-height: 44px; font-size: 14px; font-weight: 500">Today</a>
+      <div style="display: flex; align-items: center; gap: 8px">
+        <div style="width: 200px; height: 6px; border-radius: 3px; background: #CFCFDE"><div style="width: 76%; height: 6px; border-radius: 3px; background: #644AC9"></div></div>
+        <span style="font-size: 14px; color: #6C664B">19 / 25</span>
+      </div>
+    </div>
+    <div style="background: #F5F0DC; border-radius: 16px; padding: 24px; display: flex; flex-direction: column; gap: 8px">
+      <span style="font-size: 12px; line-height: 16px; letter-spacing: .04em; text-transform: uppercase; color: #6C664B">What would you say?</span>
+      <p style="margin: 0; font-size: 24px; line-height: 31px; font-weight: 600">Você precisa de alguns segundos para pensar na resposta.</p>
+    </div>
+    <div style="flex-grow: 1"></div>
+    <div style="display: flex; flex-direction: column; align-items: center; gap: 8px; padding-bottom: 48px">
+      <a href="TabletExamples.dc.html" aria-label="Start recording" style="width: 80px; height: 80px; border-radius: 50%; background: #644AC9; color: #FFFBEB; display: flex; align-items: center; justify-content: center">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 18.75a6 6 0 0 0 6-6v-1.5m-6 7.5a6 6 0 0 1-6-6v-1.5m6 7.5v3.75m-3.75 0h7.5M12 15.75a3 3 0 0 1-3-3V4.5a3 3 0 1 1 6 0v8.25a3 3 0 0 1-3 3Z"/></svg>
+      </a>
+      <span style="font-size: 14px; color: #6C664B">Tap to record</span>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":768,"height":1024}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

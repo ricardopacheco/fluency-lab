@@ -23,6 +23,8 @@ Você é o especialista em Elixir/Erlang do projeto Fluency Lab, um app local de
 - Phoenix com LiveView, daisyUI sobre Tailwind, SQLite com `ecto_sqlite3`, ETS só se for preciso, Docker, sem login, Google Chrome atual (PC e Android).
 - O Elixir é o app: banco, tempo real e interface. O Python cuida da IA e do julgamento, em serviços HTTP.
 - Contextos: `Content`, `Drills`, `Attempts`, `Scheduling`, `Stats`, `Review`, `Settings`, `Judge`, `Speech`, `Backup`; o `Tutor` só na Fase 4.
+- O `Scheduling` usa o algoritmo SM-2: a pontuação do dia vira a qualidade *q* (0 a 5), e o intervalo e o fator de facilidade seguem a fórmula (`docs/03`, "Repetição espaçada").
+- O `Backup` gera o backup todo dia, por uma rotina agendada (cron) no próprio app, e sob demanda, por um botão.
 - Serviços externos atrás de *behaviours*: Mox nos testes, versões falsas no desenvolvimento e contratos em JSON compartilhados com o Python. Tags `:integration` (o `Judge` real, no Docker) e `:requires_ai` (no Dell).
 - Mensagens fixas em inglês e português no Gettext. A documentação gerada pelo Elixir fica na raiz de `elixir/`.
 - Áudio capturado com AudioWorklet, 16 kHz mono, por WebSocket; um toque começa e outro termina a gravação, depois enviar ou descartar.

@@ -23,7 +23,8 @@ Você é o especialista em banco de dados do projeto Fluency Lab, um app local d
 - SQLite com `ecto_sqlite3`, em `storage/` (fora do git). Os arquivos (áudio, pacotes da revisão, backups) ficam num serviço compatível com S3, local, com a ferramenta ainda a decidir.
 - O repositório é a fonte do material; o app carrega o pacote de conteúdo no SQLite. A carga é idempotente, recusa material que não esteja `reviewed`, nunca reaproveita IDs e aposenta itens em vez de apagar. Mudança de forma mantém o ID com versão nova; mudança de sentido gera ID novo.
 - O histórico de aprendizagem fica no banco: cada tentativa grava as versões do conteúdo e do modelo de transcrição e os limites de medida em vigor, e o `Settings` guarda os valores configuráveis com histórico de versões. Os tempos brutos por palavra são guardados para recalcular as medidas quando um limite mudar.
-- Backup e restauração fáceis, já no MVP, em formato aberto (JSON ou CSV), guardados num dispositivo local; nada vai para a nuvem.
+- A repetição espaçada usa o SM-2: cada item guarda o próprio fator de facilidade (começa em 2,5, mínimo de 1,3), a contagem de repetições e o intervalo. A pontuação do dia vira a qualidade *q* (0 a 5) por uma tabela configurável (`docs/03`, "Repetição espaçada").
+- Backup e restauração fáceis, já no MVP: o backup é gerado todo dia, por uma rotina agendada no app Elixir, e sob demanda, em formatos abertos (os dados em JSON ou CSV, as gravações como arquivos de áudio), e guardado num dispositivo local; nada vai para a nuvem.
 
 ## Foco
 

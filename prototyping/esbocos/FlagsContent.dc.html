@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Flags, content</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@400;500;600&display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 100%; color: #1F1F1F; font-family: 'Fira Sans', 'Noto Sans', system-ui, sans-serif; display: flex; flex-direction: column; gap: 16px">
+  <p style="margin: 0; font-size: 16px; line-height: 24px">Listen to the part around each pause and say what it was. This is optional, and it doesn't change your score.</p>
+  <div style="display: grid; grid-template-columns: repeat({{cols}}, minmax(0, 1fr)); gap: 16px">
+    <sc-for list="{{flags}}" as="f" hint-placeholder-count="2">
+      <section style="background: #F5F0DC; border-radius: 16px; padding: 16px; display: flex; flex-direction: column; gap: 12px">
+        <div>
+          <p style="margin: 0; font-size: 16px; line-height: 24px; font-weight: 600">{{f.prompt}}</p>
+          <span style="font-size: 14px; line-height: 20px; color: #6C664B">{{f.pause}}</span>
+        </div>
+        <div style="display: flex; align-items: center; gap: 12px">
+          <button type="button" aria-label="Play this part" style="flex: none; width: 44px; height: 44px; border-radius: 50%; border: 0; background: #644AC9; color: #FFFBEB; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5.25 5.653c0-.856.917-1.398 1.667-.986l11.54 6.347a1.125 1.125 0 0 1 0 1.972l-11.54 6.347a1.125 1.125 0 0 1-1.667-.986V5.653Z"></path></svg></button>
+          <div style="flex-grow: 1; height: 6px; border-radius: 3px; background: #CFCFDE"><div style="width: 30%; height: 6px; border-radius: 3px; background: #644AC9"></div></div>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: 8px">
+          <button type="button" style="min-height: 44px; padding: 0 12px; border: 1px solid #6C664B; border-radius: 8px; background: transparent; color: #1F1F1F; font: inherit; font-size: 14px; font-weight: 500">Thinking it over</button>
+          <button type="button" style="min-height: 44px; padding: 0 12px; border: 1px solid #6C664B; border-radius: 8px; background: transparent; color: #1F1F1F; font: inherit; font-size: 14px; font-weight: 500">Struggling with the English</button>
+          <button type="button" style="min-height: 44px; padding: 0 12px; border: 1px solid #6C664B; border-radius: 8px; background: transparent; color: #1F1F1F; font: inherit; font-size: 14px; font-weight: 500">Other</button>
+        </div>
+      </section>
+    </sc-for>
+  </div>
+  <span style="font-size: 12px; line-height: 16px; color: #6C664B">Example data</span>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"cols":{"editor":null,"default":1},"$preview":{"width":680,"height":600}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      cols: this.props.cols ?? 1,
+      flags: [
+        { prompt: 'What do you do?', pause: 'Pause of 1.4 s, inside the answer' },
+        { prompt: 'I work at home. (she)', pause: '1.1 s until the first word' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

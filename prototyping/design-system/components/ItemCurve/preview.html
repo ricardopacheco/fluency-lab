@@ -1,0 +1,66 @@
+<!-- @dsCard group="Progress" height=380 subtitle="Dados de exemplo" -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"></head>
+<body>
+<div id="root">
+<div class="fl-stack">
+  <p><b>Score over time</b> <span class="fl-muted">Example data</span></p>
+  <div class="fl-chart" id="curve" role="img" aria-label="Score rises from 40 on day 1 to 90 on day 30"></div>
+  <p class="fl-muted">Next review in 12 days · First word 1.2 s · 2 pauses · 1 discard</p>
+  <details><summary>Data table</summary><table class="fl-table"><tr><th>Day</th><th>Score</th></tr><tr><td>Day 1</td><td>40</td></tr><tr><td>Day 2</td><td>55</td></tr><tr><td>Day 4</td><td>50</td></tr><tr><td>Day 7</td><td>70</td></tr><tr><td>Day 12</td><td>65</td></tr><tr><td>Day 19</td><td>85</td></tr><tr><td>Day 30</td><td>90</td></tr></table></details>
+</div>
+</div>
+<script>
+var DAYS = [1, 2, 4, 7, 12, 19, 30], SCORES = [40, 55, 50, 70, 65, 85, 90], NS = 'http://www.w3.org/2000/svg';
+var box = document.getElementById('curve');
+function el(name, attrs, parent) {
+  var n = document.createElementNS(NS, name);
+  Object.keys(attrs).forEach(function (k) { n.setAttribute(k, attrs[k]); });
+  parent.appendChild(n);
+  return n;
+}
+function draw() {
+  box.textContent = '';
+  var W = Math.max(box.clientWidth, 240), H = 200, L = 30, R = 28, T = 12, B = 24;
+  var x = function (d) { return L + (d - 1) / 29 * (W - L - R); };
+  var y = function (s) { return T + (100 - s) / 100 * (H - T - B); };
+  var svg = el('svg', { viewBox: '0 0 ' + W + ' ' + H, height: H }, box);
+  [0, 50, 100].forEach(function (s) {
+    el('line', { x1: L, x2: W - R, y1: y(s), y2: y(s), stroke: 'var(--color-base-300)', 'stroke-width': 1 }, svg);
+    el('text', { x: L - 6, y: y(s) + 4, 'text-anchor': 'end' }, svg).textContent = s;
+  });
+  [1, 30].forEach(function (d) {
+    el('text', { x: x(d), y: H - 6, 'text-anchor': d === 1 ? 'start' : 'end' }, svg).textContent = 'Day ' + d;
+  });
+  var path = DAYS.map(function (d, i) { return (i ? 'L' : 'M') + x(d) + ' ' + y(SCORES[i]); }).join(' ');
+  el('path', { d: path, fill: 'none', stroke: 'var(--color-primary)', 'stroke-width': 2, 'stroke-linejoin': 'round' }, svg);
+  var hair = el('line', { y1: T, y2: H - B, stroke: 'var(--color-base-muted)', 'stroke-width': 1, visibility: 'hidden' }, svg);
+  DAYS.forEach(function (d, i) {
+    el('circle', { cx: x(d), cy: y(SCORES[i]), r: 4, fill: 'var(--color-primary)', stroke: 'var(--color-base-100)', 'stroke-width': 2 }, svg);
+  });
+  var last = DAYS.length - 1;
+  el('text', { x: x(DAYS[last]) + 8, y: y(SCORES[last]) + 4 }, svg).textContent = SCORES[last];
+  var tip = document.createElement('div');
+  tip.className = 'fl-tip';
+  tip.hidden = true;
+  box.appendChild(tip);
+  function show(px) {
+    var best = 0;
+    DAYS.forEach(function (d, i) { if (Math.abs(x(d) - px) < Math.abs(x(DAYS[best]) - px)) best = i; });
+    var cx = x(DAYS[best]);
+    hair.setAttribute('x1', cx);
+    hair.setAttribute('x2', cx);
+    hair.setAttribute('visibility', 'visible');
+    tip.textContent = 'Day ' + DAYS[best] + ': ' + SCORES[best];
+    tip.hidden = false;
+    tip.style.left = Math.min(Math.max(cx - tip.offsetWidth / 2, 0), W - tip.offsetWidth) + 'px';
+  }
+  svg.addEventListener('pointermove', function (e) { show(e.clientX - svg.getBoundingClientRect().left); });
+  svg.addEventListener('pointerleave', function () { hair.setAttribute('visibility', 'hidden'); tip.hidden = true; });
+}
+draw();
+new ResizeObserver(function () { if (box.clientWidth) draw(); }).observe(document.body);
+</script>
+</body>
+</html>

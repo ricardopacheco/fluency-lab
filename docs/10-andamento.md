@@ -1,6 +1,6 @@
 # 10 — Andamento (onde paramos)
 
-**Atualizado em:** 2026-10-27.
+**Atualizado em:** 2026-10-30.
 
 Ao retomar, comece por aqui. Ao encerrar uma sessão, atualize este arquivo. Aqui ficam só o estado e o próximo passo. As decisões ficam em [07](07-pontos-em-aberto.md); o histórico, nos commits e nos arquivos de verificação (`verification-*.md`).
 
@@ -28,18 +28,14 @@ Ao retomar, comece por aqui. Ao encerrar uma sessão, atualize este arquivo. Aqu
 
 ## Próximos passos, em ordem
 
-1. **Decisões antes de construir o app**, uma por vez, com a documentação atualizada a cada uma:
-   1. ~~escopo do MVP~~: **decidido** em 2026-10-27, ponto por ponto (item 49). O MVP não usa LLM;
-   2. ~~onde roda a correção sem IA~~: **decidido**, num serviço Python, com o mesmo código do pipeline de conteúdo (item 51);
-   3. ~~organização do backend~~: **decidido**, 10 contextos no MVP (e o `Tutor` na Fase 4), *behaviours* com Mox e contratos em JSON (item 14);
-   4. ~~como o app carrega o material~~: **decidido**, o repositório é a fonte do material, o app carrega o pacote de conteúdo, e o `data/README.md` documenta os formatos (item 53). Backup e restauração, fáceis, entram no MVP (item 2);
-   5. ~~sessão de design~~: **decidido** como fazer: Artifacts do Claude (Design System e Design), com as versões aprovadas em `prototyping/` (item 13). A sessão em si vem depois da reorganização das pastas.
-
-   **As decisões antes de construir o app estão fechadas (2026-10-27).**
-
-   Saíram da lista: a pseudonimização, porque as transcrições saem sem troca de dados (item 50), e a compatibilidade do Tailwind v4 com navegadores antigos, porque o navegador é o Chrome atual (2026-10-27).
-2. ~~**Reorganizar o repositório**~~ (item 52): **feito** na branch `chore/estrutura-de-pastas`. Os dados estão em `data/`, o código no pacote `python/fluency/`, os downloads em `tmp/downloads/`, e o CMUdict foi commitado. A verificação antes e depois deu resultados idênticos em tudo: build da lição, validações, as 3 baterias, o conjunto de referência, a varredura completa do Tatoeba e um retrato com hash do núcleo de julgamento.
-3. **Sessão de design** (item 13): Design System e Design em Artifacts do Claude, com as versões aprovadas em `prototyping/`.
+1. ~~**Decisões antes de construir o app**~~ e ~~**reorganização do repositório**~~: **feitas** em 2026-10-27, na `main` como `v0.4.0` e `v0.5.0`. As decisões estão no [07](07-pontos-em-aberto.md) (itens 2, 3, 5, 7, 11 a 14, 16, 17, 37, 44, 49 a 53). A reorganização foi verificada antes e depois, com resultados idênticos em tudo: build da lição, validações, as 3 baterias, o conjunto de referência, a varredura completa do Tatoeba e um retrato com hash do núcleo de julgamento.
+2. ~~**Sessão de design**~~ (item 13): **feita** em 2026-10-30, na `main` como `v0.6.0`:
+   1. ~~escolher a paleta e a fonte~~: **feito** em 2026-10-30 (item 13);
+   2. **Design System** a partir dos temas do daisyUI: [publicado](https://claude.ai/artifact/Sbs1XrRtexuETMvRK9yViM) em 2026-10-30 e atualizado com o que surgiu nos esboços, aprovado pelo usuário em 2026-10-30, com tokens nos temas claro e escuro, tipografia, espaçamento e os componentes da [lista de partida](08-construcao-do-app.md#componentes-do-design-system-lista-de-partida);
+   3. criar o **Design** com as telas da [lista de partida](08-construcao-do-app.md#telas-e-estados-do-mvp-lista-de-partida-para-a-sessão-de-design), em desktop, tablet e celular, em par e peça por peça, começando por [esboços](https://claude.ai/artifact/FgxuLBo1kpWkBbz7P2DS5Y) de baixa fidelidade, antes de escrever o resto. A ordem do roadmap fica como está, e a tela de Conversa não entra agora (usuário, 2026-10-30). Já esboçados: o drill com todos os estados no celular, o drill em tablet e desktop com a barra lateral (item 58) e, nas três larguras, a tela Today, o menu lateral, Contractions, This week, By item, Flags e Daily review, além de Card audio e das telas de System, no celular e no desktop. Os esboços foram aprovados pelo usuário em 2026-10-30;
+   4. **fluxos**: a navegação entre as telas e o drill passo a passo, [no canvas dos esboços](https://claude.ai/artifact/FgxuLBo1kpWkBbz7P2DS5Y), aprovados pelo usuário em 2026-10-30;
+   5. ~~guardar as versões aprovadas em `prototyping/`~~: **feito** em 2026-10-30.
+3. **Registro nos bons exemplos** (item 56), em andamento na branch `content/registro-bons-exemplos`. A lição volta para `draft`, passa de novo pelas etapas de qualidade, e os moldes e as regras fixas são medidos de novo.
 4. **Construção do app**, com os agentes especializados. Pendências técnicas levantadas na reorganização:
    - `pyproject` e gerenciador de dependências quando nascer o primeiro serviço Python;
    - transformar o retrato do núcleo de julgamento num teste permanente, que vira o lado Python dos contratos;
@@ -49,8 +45,9 @@ Ao retomar, comece por aqui. Ao encerrar uma sessão, atualize este arquivo. Aqu
    - sem o CMUdict, a regra do *a/an* se desliga sem aviso; o código deveria parar com erro;
    - a regra fixa LN-SHORT-ANS-CONTRACTION usa o tipo `contraction`, que não existe na taxonomia do conjunto de referência, e nenhum script confere isso;
    - os itens escritos pelo Claude (`frame` e `chunk`) não têm `source.license`, mas o doc 03 diz que cada item guarda a fonte e a licença;
-   - no manifesto, a transcrição do episódio não tem checksum, e a entrada do episódio não tem `fetched_at`.
-5. **Pré-requisito para estudar com o MVP**, que é só fala (Fase 0 do [README](../README.md#roadmap)): o Dell já está pronto para IA e pode entrar no desenvolvimento (usuário, 2026-10-27). Falta escolher e configurar o modelo de transcrição, pelo benchmark com as gravações do usuário (`data/golden-set/RECORDING.md`, item 8). A confirmar: HTTPS local e a CA no PC e no Poco, sem os quais o Chrome não libera o microfone. Quando o áudio das fichas for gerado, o usuário ouve os 210 da voz americana antes de eles entrarem.
+   - no manifesto, a transcrição do episódio não tem checksum, e a entrada do episódio não tem `fetched_at`;
+   - a revisão diária fica, por enquanto, como no doc 04: um comando rodado à mão. Rever o melhor caminho ao implementar (usuário, 2026-10-30).
+5. **Pré-requisito para estudar com o MVP**, que é só fala (Fase 0 do [README](../README.md#roadmap)): o Dell já está pronto para IA e pode entrar no desenvolvimento (usuário, 2026-10-27). Falta escolher e configurar o modelo de transcrição, pelo benchmark com as gravações do usuário (`data/golden-set/RECORDING.md`, item 8). O HTTPS local, com certificado próprio, é feito quando o app for testado de fato nos aparelhos (usuário, 2026-10-27); sem ele, o Chrome não libera o microfone. Quando o áudio das fichas for gerado, o usuário ouve os 210 da voz americana antes de eles entrarem.
 6. **Depois:**
    - lembretes extras e repositório remoto, adiados pelo usuário em 2026-10-27;
    - ao integrar o LLM (Fase 4): uma tarefa para os ajustes e a calibração (prompt, configuração, personas, nível) e para decidir se entram ferramentas (item 12);
@@ -60,8 +57,7 @@ Ao retomar, comece por aqui. Ao encerrar uma sessão, atualize este arquivo. Aqu
    - distribuir as até 3h diárias entre os blocos do doc 02, com os dados de uso (item 3);
    - na implementação: a forma exata de medir o tempo praticado por atividade (item 3);
    - mínimo de material por tema (item 30);
-   - nível CEFR nos itens do conjunto de referência (item 25);
-   - dicionário híbrido.
+   - nível CEFR nos itens do conjunto de referência (item 25).
 
 ## Comandos úteis
 

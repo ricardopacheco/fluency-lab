@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Backup, content</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@400;500;600&display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 100%; color: #1F1F1F; font-family: 'Fira Sans', 'Noto Sans', system-ui, sans-serif; display: flex; flex-direction: column; gap: 16px">
+  <section style="background: #F5F0DC; border-radius: 16px; padding: 16px; display: flex; flex-direction: column; gap: 4px">
+    <span style="font-size: 14px; line-height: 20px; color: #6C664B">Last automatic backup</span>
+    <span style="font-size: 24px; line-height: 31px; font-weight: 600">Today at 03:00</span>
+    <span style="font-size: 14px; line-height: 20px; color: #6C664B">Runs every day. Nothing goes to the cloud.</span>
+  </section>
+  <button type="button" style="min-height: 56px; border: 0; border-radius: 8px; background: #644AC9; color: #FFFBEB; font: inherit; font-size: 16px; font-weight: 600">Back up now</button>
+  <p style="margin: 0; font-size: 14px; line-height: 20px; color: #6C664B">Keep a copy of the files on a local device.</p>
+  <section style="display: flex; flex-direction: column; gap: 8px">
+    <span style="font-size: 16px; line-height: 24px; font-weight: 600">Restore</span>
+    <div style="min-height: 56px; display: flex; align-items: center; justify-content: space-between; gap: 12px; border-bottom: 1px solid #CFCFDE"><span style="font-size: 14px; line-height: 20px">Today at 03:00</span><button type="button" style="min-height: 44px; padding: 0 12px; border: 1px solid #6C664B; border-radius: 8px; background: transparent; color: #1F1F1F; font: inherit; font-size: 14px; font-weight: 500">Restore</button></div>
+    <div style="min-height: 56px; display: flex; align-items: center; justify-content: space-between; gap: 12px; border-bottom: 1px solid #CFCFDE"><span style="font-size: 14px; line-height: 20px">Yesterday at 03:00</span><button type="button" style="min-height: 44px; padding: 0 12px; border: 1px solid #6C664B; border-radius: 8px; background: transparent; color: #1F1F1F; font: inherit; font-size: 14px; font-weight: 500">Restore</button></div>
+    <p style="margin: 0; font-size: 14px; line-height: 20px; color: #6C664B">Restoring replaces your current data, so the app asks you to confirm first.</p>
+  </section>
+  <span style="font-size: 12px; line-height: 16px; color: #6C664B">Example data</span>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":680,"height":520}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

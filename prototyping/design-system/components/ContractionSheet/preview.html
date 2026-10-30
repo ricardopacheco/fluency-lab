@@ -1,0 +1,31 @@
+<!-- @dsCard group="Contractions" height=470 subtitle="Ficha revisada de I'm" -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"></head>
+<body>
+<div id="root">
+<article class="fl-card">
+  <h2 class="fl-title" style="margin:0">I&#x27;m <span class="fl-muted">I am</span></h2>
+  <div class="fl-ipas">
+    <span class="fl-kind">US</span><span class="fl-ipa">/aɪm/ /əm/</span>
+    <span class="fl-kind">UK</span><span class="fl-ipa">/aɪm/</span>
+    <span class="fl-kind">Like</span><span>Áim</span>
+  </div>
+  <button class="fl-btn fl-btn--pt" type="button" data-pt="pt-card" aria-expanded="false">PT</button>
+  <ul class="fl-ul"><li>In fast speech it can shrink to /əm/, but the m must still be heard: it carries the verb.</li><li>At the end of a short answer, don&#x27;t contract: Yes, I am (not Yes, I&#x27;m).</li><li>Close the lips on the final m: Áim is not the nasal &#x27;im&#x27; of &#x27;sim&#x27;.</li></ul>
+  <ul class="fl-ul fl-muted" id="pt-card" hidden><li>Na fala rápida pode encolher para /əm/, mas o m precisa aparecer: é ele que carrega o verbo.</li><li>No fim de uma resposta curta, não contraia: Yes, I am (e não Yes, I&#x27;m).</li><li>Feche os lábios no m final: Áim não é o &#x27;im&#x27; nasal de &#x27;sim&#x27;.</li></ul>
+  <span class="fl-kind">Examples</span>
+  <ul class="fl-ul"><li>I&#x27;m a backend developer.</li><li>I&#x27;m not sure yet.</li></ul>
+</article>
+</div>
+<script>
+document.querySelectorAll('[data-pt]').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var box = document.getElementById(b.dataset.pt);
+    box.hidden = !box.hidden;
+    b.setAttribute('aria-expanded', String(!box.hidden));
+  });
+});
+</script>
+</body>
+</html>
