@@ -54,6 +54,8 @@ Fluency Lab é um app de prática de fala em inglês, na rede de casa, para uma 
 ## Registro
 
 - Marque cada bom exemplo como `Formal`, `Neutral` ou `Informal`, em texto, sem cor. O registro vem da lista revisada, nunca da IA local.
+- Mostre o rótulo também em `Neutral`. Ao passar o mouse ou tocar, um popover explica o critério.
+- A resposta destacada é sempre `Neutral`. Frases com nuance trazem uma nota curta, da lista revisada.
 
 ## Forma e profundidade
 

@@ -33,7 +33,7 @@ Web app na rede local, aberta no Google Chrome (PC e Poco), para prática exaust
 
 1. Se você erra, o app dá uma dica curta (ver abaixo), e só a dica.
 2. Você tenta de novo.
-3. Se errar outra vez, o app mostra a resposta certa destacada, os outros bons exemplos e uma regra curta. A destacada é a primeira forma aceita; na pergunta pessoal, a resposta modelo do item.
+3. Se errar outra vez, o app mostra a resposta certa destacada, os outros bons exemplos e uma regra curta. A destacada é sempre `neutral` (decisão do usuário, 2026-10-30): a primeira forma aceita neutra; na pergunta pessoal, a resposta modelo do item.
 4. Você repete a resposta certa em voz alta, e o app pode pedir mais repetições.
 5. O erro entra na repetição espaçada.
 
@@ -192,7 +192,7 @@ O cálculo é proporcional às tentativas (decisão do usuário, 2026-10-30; [07
 - **Fator de facilidade (EF):** cada item tem o seu, que começa em 2,5. Depois de cada dia praticado, EF' = EF + (0,1 − (5 − *q*) × (0,08 + (5 − *q*) × 0,02)), com mínimo de 1,3.
 - **Intervalos:** 1 dia, depois 6 dias, depois o intervalo anterior × EF, arredondado para cima.
 - **Abaixo de 3:** as repetições do item recomeçam (1 dia, 6 dias…), sem mudar o EF.
-- **No fim do dia:** os itens com *q* abaixo de 4 são repetidos de novo, até chegarem a 4.
+- **No fim do dia:** os itens com *q* abaixo de 4 são repetidos até um acerto. Essa repetição é julgada à parte, como no SM-2 original, e não muda a média do dia nem o intervalo (decisão do usuário, 2026-10-30).
 - A tabela de conversão é proposta do Claude, a partir das descrições de *q*. Ela, o EF inicial e o mínimo ficam numa configuração, não no código, para serem ajustados depois.
 
 ## Domínio em estágios
@@ -318,9 +318,19 @@ A velocidade é ajustável: 0,8× ou 1,0×.
 
 O conjunto de referência v0.2 já mede o corretor em perguntas: 27 itens no tema `questions` e 60 com a etiqueta `question`.
 
+## Fala conectada *(ideia do usuário, avançado)*
+
+Decidido pelo usuário em 2026-10-30 ([07](07-pontos-em-aberto.md), item 60).
+
+- **O que é:** as formas em que nativos comprimem ou juntam palavras. Para eles é natural; para quem aprende, é difícil de reconhecer no começo, mesmo conhecendo cada palavra escrita.
+- **Objetivo:** compreender primeiro. Usar na própria fala é opcional.
+- **Lugar no estudo:** é conteúdo avançado. O foco inicial é falar o básico rapidamente e sem tradução mental.
+- **Forma:** conteúdo específico, que pode ter seção própria no app, com texto, áudio e exemplos. As 12 fichas de reduções são o ponto de partida.
+- **Proposta do Claude, a detalhar:** novas fichas, áudio real onde houver e um exercício de ouvir a forma comprimida e dizer o que foi dito.
+
 ## Dicionário *(ideia do usuário, Fase 2)*
 
-Decidido pelo usuário em 2026-10-27 ([07](07-pontos-em-aberto.md), item 55).
+Decidido pelo usuário em 2026-10-27 ([07](07-pontos-em-aberto.md), item 55). Expressões comuns e *phrasal verbs* vêm sempre com texto, áudio e exemplos (usuário, 2026-10-30).
 
 - **Palavras, *phrasal verbs* e expressões juntos:** uma busca só e um formato de verbete, que mostra o tipo. O Wiktionary já traz os *phrasal verbs* como verbetes próprios (*give up*, *look forward to*).
 - **Cada verbete tem:** os sentidos (em inglês), o IPA americano e o britânico, o áudio e os exemplos.

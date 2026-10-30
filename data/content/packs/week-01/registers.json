@@ -1,0 +1,190 @@
+{
+ "note": "Registro dos bons exemplos. O que não está aqui é neutral. Formal e informal pedem fonte (docs/07, item 56). Notes explica a nuance das frases que precisam disso.",
+ "formal": {
+  "May I interrupt for a second?": "Oxford Learner's: may, formal",
+  "If I may add something, ...": "Longman: may, formal",
+  "I seldom eat meat.": "Longman, em rarely: seldom is more formal than rarely",
+  "He knows many people.": "Longman: many, formal in positive statements"
+ },
+ "informal": {
+  "I gotta get some sleep.": "ficha revisada de gotta (data/content/contractions)",
+  "I gotta get a job.": "ficha revisada de gotta (data/content/contractions)",
+  "I gotta admit, ...": "ficha revisada de gotta (data/content/contractions)",
+  "We gotta take this offline.": "ficha revisada de gotta (data/content/contractions)",
+  "Lemme think about it.": "ficha revisada de lemme (data/content/contractions)",
+  "Lemme make sure I understand the question.": "ficha revisada de lemme (data/content/contractions)",
+  "Lemme give you an example.": "ficha revisada de lemme (data/content/contractions)",
+  "Lemme put it another way.": "ficha revisada de lemme (data/content/contractions)",
+  "Lemme add something.": "ficha revisada de lemme (data/content/contractions)",
+  "Lemme check and get back to you.": "ficha revisada de lemme (data/content/contractions)",
+  "I kinda think ...": "ficha revisada de kinda (data/content/contractions)",
+  "I dunno, but I think ...": "ficha revisada de dunno (data/content/contractions)",
+  "Can you gimme more details?": "ficha revisada de gimme (data/content/contractions)",
+  "Can you gimme an example?": "ficha revisada de gimme (data/content/contractions)",
+  "I'm starving.": "Oxford Learner's: starve, informal",
+  "Yes, I'm starving.": "Oxford Learner's: starve, informal",
+  "Sure, what time works for you?": "Oxford Learner's: sure, informal",
+  "My dad works at a factory.": "Oxford Learner's: dad, informal",
+  "My dad works in a factory.": "Oxford Learner's: dad, informal",
+  "My mom gets along with my aunt.": "Oxford Learner's: mom, informal",
+  "I love my mom.": "Oxford Learner's: mom, informal",
+  "I love my mum.": "Oxford Learner's: mum, informal",
+  "Does Tom have lots of friends?": "Oxford Learner's: lots of, informal",
+  "He knows lots of people.": "Oxford Learner's: lots of, informal",
+  "He knows tons of people.": "Oxford Learner's: tons, informal",
+  "I'm into traveling.": "Oxford Learner's: be into, informal",
+  "He's into playing soccer.": "Oxford Learner's: be into, informal",
+  "I'm into reading.": "Oxford Learner's: be into, informal",
+  "Yeah, I love it.": "Oxford Learner's: yeah, informal",
+  "I usually hang out with my friends on weekends.": "Oxford Learner's: hang out, informal",
+  "Can you guys hear me?": "Oxford Learner's: guys, informal",
+  "Can you guys see my screen?": "Oxford Learner's: guys, informal",
+  "I'll share my screen real quick.": "Oxford Learner's: real, informal",
+  "Has Tom got many friends?": "Cambridge Grammar: have got, more informal",
+  "Has Tom got a lot of friends?": "Cambridge Grammar: have got, more informal",
+  "Mostly Java, and a bit of Kotlin.": "Longman: a bit, informal",
+  "Lemme think.": "ficha revisada de lemme (data/content/contractions)"
+ },
+ "notes": {
+  "I need to find a job.": {
+   "en": "Compared with I need a job, adds the idea of looking for one.",
+   "pt": "Em relação a I need a job, acrescenta a ideia de procurar um emprego."
+  },
+  "I need to get a job.": {
+   "en": "Usual when someone has no job and needs to start working.",
+   "pt": "Comum quando a pessoa está sem emprego e precisa começar a trabalhar."
+  },
+  "I gotta get a job.": {
+   "en": "Same idea as I need to get a job, in casual speech.",
+   "pt": "A mesma ideia de I need to get a job, na fala informal."
+  },
+  "He's always singing in the shower.": {
+   "en": "Always with -ing often shows that a habit annoys or amuses the speaker.",
+   "pt": "Always com -ing costuma mostrar que o hábito irrita um pouco ou diverte quem fala."
+  },
+  "He sings in the shower all the time.": {
+   "en": "Here, all the time means very often, not literally always.",
+   "pt": "Aqui, all the time quer dizer com muita frequência, e não literalmente sempre."
+  },
+  "I do that all the time.": {
+   "en": "Here, all the time means very often, not literally always.",
+   "pt": "Aqui, all the time quer dizer com muita frequência, e não literalmente sempre."
+  },
+  "I do this all the time.": {
+   "en": "Here, all the time means very often, not literally always.",
+   "pt": "Aqui, all the time quer dizer com muita frequência, e não literalmente sempre."
+  },
+  "Is Tom still employed here?": {
+   "en": "Sounds formal, like a question from HR.",
+   "pt": "Soa formal, como uma pergunta do RH."
+  },
+  "Does Tom still have a job here?": {
+   "en": "The everyday way to ask whether Tom still works here. Still hints that you think he may have left.",
+   "pt": "O jeito do dia a dia de perguntar se o Tom ainda trabalha aqui. O still sugere que você acha que ele pode ter saído."
+  },
+  "I'm searching for my friends.": {
+   "en": "Search for suggests looking very carefully, so it can sound too serious when talking about friends.",
+   "pt": "Search for sugere procurar com muito cuidado, então pode soar sério demais ao falar de amigos."
+  },
+  "I'm trying to find my friends.": {
+   "en": "Trying to says you haven't found them yet and are making an attempt.",
+   "pt": "Trying to diz que você ainda não os encontrou e está tentando."
+  },
+  "He has a job at a bank.": {
+   "en": "Focuses on having a job. He works at a bank is the more direct way to say where someone works.",
+   "pt": "Destaca o fato de ter um emprego. He works at a bank é o jeito mais direto de dizer onde alguém trabalha."
+  },
+  "He's into playing soccer.": {
+   "en": "Be into means to really like something.",
+   "pt": "Be into quer dizer gostar muito de algo."
+  },
+  "Lemme make sure I understand the question.": {
+   "en": "Lemme is how Let me sounds in fast, casual speech. In an interview, the full Let me is safer.",
+   "pt": "Lemme é como Let me soa na fala rápida e informal. Numa entrevista, o Let me completo é mais seguro."
+  },
+  "Lemme give you an example.": {
+   "en": "Lemme is how Let me sounds in fast, casual speech. In an interview, the full Let me is safer.",
+   "pt": "Lemme é como Let me soa na fala rápida e informal. Numa entrevista, o Let me completo é mais seguro."
+  },
+  "Lemme put it another way.": {
+   "en": "Lemme is how Let me sounds in fast, casual speech. In an interview, the full Let me is safer.",
+   "pt": "Lemme é como Let me soa na fala rápida e informal. Numa entrevista, o Let me completo é mais seguro."
+  },
+  "Lemme add something.": {
+   "en": "Lemme is how Let me sounds in fast, casual speech. In an interview, the full Let me is safer.",
+   "pt": "Lemme é como Let me soa na fala rápida e informal. Numa entrevista, o Let me completo é mais seguro."
+  },
+  "Lemme check and get back to you.": {
+   "en": "Lemme is how Let me sounds in fast, casual speech. In an interview, the full Let me is safer.",
+   "pt": "Lemme é como Let me soa na fala rápida e informal. Numa entrevista, o Let me completo é mais seguro."
+  },
+  "Lemme think.": {
+   "en": "Lemme is how Let me sounds in fast, casual speech. In an interview, the full Let me is safer.",
+   "pt": "Lemme é como Let me soa na fala rápida e informal. Numa entrevista, o Let me completo é mais seguro."
+  },
+  "Lemme think about it.": {
+   "en": "Think about it can suggest you will answer later, not in a few seconds.",
+   "pt": "Think about it pode sugerir que você vai responder mais tarde, e não em alguns segundos."
+  },
+  "Let me think about it.": {
+   "en": "Think about it can suggest you will answer later, not in a few seconds.",
+   "pt": "Think about it pode sugerir que você vai responder mais tarde, e não em alguns segundos."
+  },
+  "Can you gimme more details?": {
+   "en": "Gimme is how give me sounds in fast, casual speech. It can sound too casual or abrupt, so with a client or in an interview, say Could you give me...?",
+   "pt": "Gimme é como give me soa na fala rápida e informal. Pode soar informal demais ou brusco, então, com um cliente ou numa entrevista, diga Could you give me...?"
+  },
+  "Can you gimme an example?": {
+   "en": "Gimme is how give me sounds in fast, casual speech. It can sound too casual or abrupt, so with a client or in an interview, say Could you give me...?",
+   "pt": "Gimme é como give me soa na fala rápida e informal. Pode soar informal demais ou brusco, então, com um cliente ou numa entrevista, diga Could you give me...?"
+  },
+  "We gotta take this offline.": {
+   "en": "We gotta is a casual we have to, a bit more direct than Let's take this offline. Take it offline means to talk about it later, outside this meeting.",
+   "pt": "We gotta é um we have to informal, um pouco mais direto que Let's take this offline. Take it offline é tratar do assunto depois, fora desta reunião."
+  },
+  "Has Tom got many friends?": {
+   "en": "Has Tom got...? is the British way to ask. Americans usually say Does Tom have...?",
+   "pt": "Has Tom got...? é o jeito britânico de perguntar. Os americanos costumam dizer Does Tom have...?"
+  },
+  "Has Tom got a lot of friends?": {
+   "en": "Has Tom got...? is the British way to ask. Americans usually say Does Tom have...?",
+   "pt": "Has Tom got...? é o jeito britânico de perguntar. Os americanos costumam dizer Does Tom have...?"
+  },
+  "He knows many people.": {
+   "en": "Many in a positive statement sounds a little formal. A lot of is more common.",
+   "pt": "Many numa frase afirmativa soa um pouco formal. A lot of é mais comum."
+  },
+  "I'm starving.": {
+   "en": "A casual way to say very hungry.",
+   "pt": "Um jeito informal de dizer very hungry."
+  },
+  "Yes, I'm starving.": {
+   "en": "A casual way to say very hungry.",
+   "pt": "Um jeito informal de dizer very hungry."
+  },
+  "I love my mum.": {
+   "en": "Mum is used in British English, and also in Australia and New Zealand. Mom is American and Canadian.",
+   "pt": "Mum é usado no inglês britânico e também na Austrália e na Nova Zelândia. Mom é americano e canadense."
+  },
+  "I kinda think ...": {
+   "en": "Kinda (kind of) softens your opinion in casual speech. In an interview, I think or I'd say sounds more professional.",
+   "pt": "Kinda (kind of) suaviza a opinião na fala informal. Numa entrevista, I think ou I'd say soa mais profissional."
+  },
+  "I gotta admit, ...": {
+   "en": "Common in casual speech. In a formal setting, I have to admit or I must admit sounds more careful.",
+   "pt": "Comum na fala informal. Num ambiente formal, I have to admit ou I must admit soa mais cuidadoso."
+  },
+  "I dunno, but I think ...": {
+   "en": "Dunno is I don't know, said fast and casually. In an interview, I'm not sure, but I think... sounds more careful.",
+   "pt": "Dunno é I don't know dito rápido e de modo informal. Numa entrevista, I'm not sure, but I think... soa mais cuidadoso."
+  },
+  "Let me think about that.": {
+   "en": "Think about it can suggest you will answer later, not in a few seconds.",
+   "pt": "Think about it pode sugerir que você vai responder mais tarde, e não em alguns segundos."
+  },
+  "I seldom eat meat.": {
+   "en": "Seldom is more formal than rarely and more common in writing.",
+   "pt": "Seldom é mais formal que rarely e mais comum na escrita."
+  }
+ }
+}
