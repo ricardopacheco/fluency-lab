@@ -192,7 +192,7 @@ O cálculo é proporcional às tentativas (decisão do usuário, 2026-10-30; [07
 - **Fator de facilidade (EF):** cada item tem o seu, que começa em 2,5. Depois de cada dia praticado, EF' = EF + (0,1 − (5 − *q*) × (0,08 + (5 − *q*) × 0,02)), com mínimo de 1,3.
 - **Intervalos:** 1 dia, depois 6 dias, depois o intervalo anterior × EF, arredondado para cima.
 - **Abaixo de 3:** as repetições do item recomeçam (1 dia, 6 dias…), sem mudar o EF.
-- **No fim do dia:** os itens com *q* abaixo de 4 são repetidos de novo, até chegarem a 4.
+- **No fim do dia:** os itens com *q* abaixo de 4 são repetidos até um acerto. Essa repetição é julgada à parte, como no SM-2 original, e não muda a média do dia nem o intervalo (decisão do usuário, 2026-10-30).
 - A tabela de conversão é proposta do Claude, a partir das descrições de *q*. Ela, o EF inicial e o mínimo ficam numa configuração, não no código, para serem ajustados depois.
 
 ## Domínio em estágios
