@@ -6,6 +6,9 @@
   determinística conforme o plano de passos de cada base.
 - frame e chunk: itens escritos à mão (handwritten.json), marcados ai_generated.
 
+Os IDs não saem da ordem do build: cada item tem o seu em handwritten.json (cue_pt_keep,
+transform.bases[].steps, frames e chunks), e check_ids() guarda as regras 3 e 4 da carga (docs/03).
+
 Uso, da raiz do repositório: PYTHONPATH=python python3 -m fluency.content.build_week01
 """
 
@@ -26,6 +29,7 @@ PACK = CONTENT / "packs" / "week-01"
 RULES = CONTENT / "rules" / "rules.jsonl"
 LEXICON = CONTENT / "linters" / "lexicon.json"
 SEED = 20261025
+ID_FORMAT = re.compile(r"W01-\d{3}")
 LEVELS = ["A1", "A2", "B1", "B2", "C1", "C2"]
 CUE_QUOTA = {"routine_home": 7, "work_interview": 6, "people_family": 6, "food_weather_leisure": 6}
 STRETCH_SHARE = 0.2   # regra 80/20 do usuário
@@ -169,9 +173,10 @@ def read_pairs():
 
 
 def build_cue_pt(pairs, levels, to_base, linter, rules_by_regex, other_tense, rng, exclude, keep, fixes):
-    """keep: frases já verificadas, que entram antes do sorteio (assim uma exclusão
-    não embaralha o tema inteiro). fixes: correções da verificação por frase em
-    português (cefr antes do sorteio; add/remove depois)."""
+    """keep: frase já verificada → ID; entra antes do sorteio (assim uma exclusão
+    não embaralha o tema inteiro). Uma frase sorteada ainda não tem ID, e check_ids()
+    para o build. fixes: correções da verificação por frase em português (cefr antes
+    do sorteio; add/remove depois)."""
     def eligible(en):
         if not 3 <= len(en.split()) <= 10 or other_tense.search(en) or linter.check(en):
             return None
@@ -253,7 +258,7 @@ def build_cue_pt(pairs, levels, to_base, linter, rules_by_regex, other_tense, rn
                         accepted.append(a)
                         seen.add(normalize(a))
                 source["fix"] = fix["ref"]
-            items.append({"type": "cue_pt", "theme": theme, "rule_ids": [g["rule"]], "cefr": g["level"],
+            items.append({"id": keep.get(g["pt"]), "type": "cue_pt", "theme": theme, "rule_ids": [g["rule"]], "cefr": g["level"],
                           "prompt": {"pt": g["pt"]}, "accepted": accepted, "source": source,
                           "ai_generated": False})
     return items
@@ -300,7 +305,7 @@ def build_transforms(pairs, levels, to_base, linter, third, config):
             accepted = [target] + entry.get("extra", {}).get(key, [])  # extra: formas revisadas a dedo, por passo
             if key == "now":  # a pista (right now) também se cumpre com o advérbio na frente
                 accepted.append(f"Right now I'm {config['ing'][verb]} {rest}.")
-            items.append({"type": "transform", "theme": entry["theme"], "rule_ids": rules, "cefr": level,
+            items.append({"id": entry["steps"][key], "type": "transform", "theme": entry["theme"], "rule_ids": rules, "cefr": level,
                           "prompt": {"from": source_sentence, "cue": cue}, "accepted": accepted,
                           "source": {"kind": "derived", "license": "CC BY 2.0 FR", "base": base, "base_en_id": p["en_id"]},
                           "ai_generated": False})
@@ -310,7 +315,7 @@ def build_transforms(pairs, levels, to_base, linter, third, config):
 def build_handwritten(config):
     items = []
     for f in config["frames"]:
-        item = {"type": "frame", "theme": f["theme"], "rule_ids": f["rule_ids"], "cefr": f["cefr"],
+        item = {"id": f.get("id"), "type": "frame", "theme": f["theme"], "rule_ids": f["rule_ids"], "cefr": f["cefr"],
                 "prompt": {"question": f["question"]}, "frames": f["frames"], "model_answer": f["model_answer"],
                 "structure": f["structure"], "examples": f["examples"],
                 "source": {"kind": "authored", "by": "claude"}, "ai_generated": True}
@@ -318,10 +323,23 @@ def build_handwritten(config):
             item["linters_off"] = f["linters_off"]
         items.append(item)
     for c in config["chunks"]:
-        items.append({"type": "chunk", "theme": c["theme"], "rule_ids": [], "cefr": c["cefr"],
+        items.append({"id": c.get("id"), "type": "chunk", "theme": c["theme"], "rule_ids": [], "cefr": c["cefr"],
                       "prompt": {"situation_pt": c["situation_pt"]}, "accepted": c["accepted"],
                       "source": {"kind": "authored", "by": "claude"}, "ai_generated": True})
     return items
+
+
+def check_ids(items, retired, previous):
+    """Para o build se os IDs ferem as regras 3 e 4 da carga (docs/03). retired: IDs de retired_ids.
+    previous: IDs do items.jsonl ainda em disco. É ele que acusa um item removido sem registro."""
+    errors = [f"sem ID ou com ID fora do formato: {i['id']!r}, {i['prompt']}" for i in items if not ID_FORMAT.fullmatch(i["id"] or "")]
+    used = Counter(i["id"] for i in items)
+    errors += [f"ID repetido: {k}" for k, n in used.items() if k and n > 1]
+    errors += [f"ID aposentado de volta na lição: {k}" for k in sorted(used.keys() & retired)]
+    errors += [f"{k} saiu da lição sem entrar em retired_ids" for k in sorted(previous - used.keys() - retired)]
+    if errors:
+        known = [int(k[-3:]) for k in (used.keys() | retired | previous) - {None} if ID_FORMAT.fullmatch(k)]
+        raise SystemExit("IDs da lição (data/README.md):\n  " + "\n  ".join(errors) + f"\nPróximo ID livre: W01-{max(known, default=0) + 1:03d}")
 
 
 def structure_variants(structure):
@@ -440,14 +458,16 @@ def main():
     pairs = read_pairs()
 
     exclude = {e["pt"] for e in config.get("cue_pt_exclude", [])}
-    keep = [e["pt"] for e in config.get("cue_pt_keep", [])]
+    keep = {e["pt"]: e["id"] for e in config.get("cue_pt_keep", [])}
     fixes = {e["pt"]: e for e in config.get("cue_pt_fix", [])}
     items = (build_cue_pt(pairs, levels, to_base, linter, classifiers(third_forms), other_tense_regex(past_forms), rng,
                           exclude, keep, fixes)
              + build_transforms(pairs, levels, to_base, linter, third, config["transform"])
              + build_handwritten(config))
-    for n, item in enumerate(items, 1):
-        item["id"] = f"W01-{n:03d}"
+    previous = PACK / "items.jsonl"
+    previous_ids = {json.loads(l)["id"] for l in previous.read_text(encoding="utf-8").splitlines() if l.strip()} if previous.exists() else set()
+    check_ids(items, {e["id"] for e in config.get("retired_ids", [])}, previous_ids)
+    items.sort(key=lambda i: i["id"])
     order = ["id", "type", "theme", "rule_ids", "cefr", "prompt", "accepted", "frames", "linters_off", "model_answer",
              "structure", "examples", "source", "ai_generated", "status"]
     items = [{k: i[k] for k in order if k in i} for i in items]

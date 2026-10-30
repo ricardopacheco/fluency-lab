@@ -2,8 +2,10 @@
  "note": "Itens escritos pelo Claude (ai_generated) para a lição 1 (semana 1 na linha do tempo). Lição `reviewed` desde 2026-10-25, depois de três verificações, e de novo em 2026-10-30, depois da verification-4. Temas: routine_home, work_interview, people_family, food_weather_leisure. Moldes: (a|b) alternativas, [x] opcional, {SLOT} lacuna.",
  "status": "reviewed",
  "status_note": "Decisão do usuário em 2026-10-30: a lição volta a reviewed depois das frases novas, do registro e das notas nos bons exemplos (verification-4, item 56). As lacunas abertas dos moldes continuam mandando para a revisão diária.",
+ "retired_ids": [],
  "frames": [
   {
+   "id": "W01-051",
    "rule_ids": [
     "R-ART-JOB"
    ],
@@ -33,6 +35,7 @@
    "ref": "verification-2 apêndice A"
   },
   {
+   "id": "W01-052",
    "rule_ids": [
     "R-PREP-PLACE"
    ],
@@ -60,6 +63,7 @@
    "ref": "verification-2 apêndice A"
   },
   {
+   "id": "W01-053",
    "rule_ids": [
     "R-PS-Q",
     "R-PS-NEG"
@@ -95,6 +99,7 @@
    "ref": "verification-3 apêndice A"
   },
   {
+   "id": "W01-054",
    "rule_ids": [
     "R-WO-FREQ-ADV",
     "R-PREP-TIME"
@@ -119,6 +124,7 @@
    "ref": "verification-2 apêndice A"
   },
   {
+   "id": "W01-055",
    "rule_ids": [
     "R-BE-AGE"
    ],
@@ -144,6 +150,7 @@
    "ref": "verification-2 apêndice A"
   },
   {
+   "id": "W01-056",
    "rule_ids": [
     "R-PRON-OBJECT"
    ],
@@ -180,6 +187,7 @@
    "ref": "verification-2 apêndice A"
   },
   {
+   "id": "W01-057",
    "rule_ids": [
     "R-PS-3S",
     "R-ART-JOB",
@@ -212,6 +220,7 @@
    "ref": "verification-3 apêndice A"
   },
   {
+   "id": "W01-058",
    "rule_ids": [
     "R-PS-3S",
     "R-PREP-PLACE"
@@ -239,6 +248,7 @@
    "ref": "verification-2 apêndice A"
   },
   {
+   "id": "W01-059",
    "rule_ids": [
     "R-SUBJ-IT"
    ],
@@ -274,6 +284,7 @@
    "ref": "verification-2 apêndice A"
   },
   {
+   "id": "W01-060",
    "rule_ids": [
     "R-THERE-BE"
    ],
@@ -303,6 +314,7 @@
    "ref": "verification-2 apêndice A"
   },
   {
+   "id": "W01-061",
    "rule_ids": [
     "R-PC-NOW"
    ],
@@ -331,6 +343,7 @@
    "ref": "verification-3 apêndice A"
   },
   {
+   "id": "W01-062",
    "rule_ids": [
     "R-WO-FREQ-ADV"
    ],
@@ -358,6 +371,7 @@
    "ref": "verification-3 apêndice A"
   },
   {
+   "id": "W01-063",
    "rule_ids": [
     "R-WO-FREQ-ADV"
    ],
@@ -385,6 +399,7 @@
    "ref": "verification-2 apêndice A"
   },
   {
+   "id": "W01-064",
    "rule_ids": [
     "R-BE-HAVE-FEEL"
    ],
@@ -413,6 +428,7 @@
    "ref": "verification-2 apêndice A"
   },
   {
+   "id": "W01-065",
    "rule_ids": [
     "R-WO-FREQ-ADV",
     "R-PREP-TIME",
@@ -438,6 +454,7 @@
    "ref": "verification-3 apêndice A"
   },
   {
+   "id": "W01-066",
    "rule_ids": [
     "R-PS-Q",
     "R-PRON-GROUP"
@@ -471,6 +488,7 @@
    "ref": "verification-2 apêndice A"
   },
   {
+   "id": "W01-067",
    "rule_ids": [
     "R-WO-VERB-OBJECT"
    ],
@@ -504,6 +522,7 @@
    "ref": "verification-3 apêndice A"
   },
   {
+   "id": "W01-068",
    "rule_ids": [
     "R-Q-PREP-END",
     "R-NOUN-IRREG-PLURAL"
@@ -532,6 +551,7 @@
    "ref": "verification-2 apêndice A"
   },
   {
+   "id": "W01-069",
    "theme": "work_interview",
    "rule_ids": [
     "R-PP-SINCE-FOR",
@@ -567,6 +587,7 @@
    "ref": "verification-3 apêndice A"
   },
   {
+   "id": "W01-070",
    "theme": "work_interview",
    "rule_ids": [
     "R-ART-JOB",
@@ -598,6 +619,7 @@
    "ref": "verification-3 apêndice A"
   },
   {
+   "id": "W01-071",
    "theme": "work_interview",
    "rule_ids": [
     "R-WO-FREQ-ADV",
@@ -628,6 +650,7 @@
    "ref": "verification-2 apêndice A"
   },
   {
+   "id": "W01-072",
    "theme": "work_interview",
    "rule_ids": [
     "R-SUBJ-IT"
@@ -657,6 +680,7 @@
    "ref": "verification-2 apêndice A"
   },
   {
+   "id": "W01-073",
    "theme": "work_interview",
    "rule_ids": [
     "R-THERE-BE"
@@ -687,6 +711,7 @@
    "ref": "verification-3 apêndice A"
   },
   {
+   "id": "W01-074",
    "theme": "work_interview",
    "rule_ids": [
     "R-MODAL-BASE",
@@ -715,6 +740,7 @@
    "ref": "verification-2 apêndice A"
   },
   {
+   "id": "W01-075",
    "theme": "work_interview",
    "rule_ids": [
     "R-PREP-TIME"
@@ -750,6 +776,7 @@
  ],
  "chunks": [
   {
+   "id": "W01-076",
    "cefr": "A2",
    "situation_pt": "Você precisa de alguns segundos para pensar na resposta.",
    "accepted": [
@@ -768,6 +795,7 @@
    "theme": "work_interview"
   },
   {
+   "id": "W01-077",
    "cefr": "A2",
    "situation_pt": "Você não entendeu a pergunta e quer que repitam.",
    "accepted": [
@@ -784,6 +812,7 @@
    "theme": "work_interview"
   },
   {
+   "id": "W01-078",
    "cefr": "B1",
    "situation_pt": "Você quer confirmar que entendeu a pergunta antes de responder.",
    "accepted": [
@@ -801,6 +830,7 @@
    "theme": "work_interview"
   },
   {
+   "id": "W01-079",
    "cefr": "A2",
    "situation_pt": "A pergunta é boa e você quer ganhar tempo.",
    "accepted": [
@@ -811,6 +841,7 @@
    "theme": "work_interview"
   },
   {
+   "id": "W01-080",
    "cefr": "A2",
    "situation_pt": "Você quer dar um exemplo.",
    "accepted": [
@@ -826,6 +857,7 @@
    "theme": "work_interview"
   },
   {
+   "id": "W01-081",
    "cefr": "B1",
    "situation_pt": "Você quer explicar de outro jeito o que acabou de dizer.",
    "accepted": [
@@ -841,6 +873,7 @@
    "theme": "work_interview"
   },
   {
+   "id": "W01-082",
    "cefr": "B1",
    "situation_pt": "Você quer dar sua opinião com cuidado.",
    "accepted": [
@@ -859,6 +892,7 @@
    "theme": "work_interview"
   },
   {
+   "id": "W01-083",
    "cefr": "B1",
    "situation_pt": "Você não tem certeza da resposta.",
    "accepted": [
@@ -877,6 +911,7 @@
    "theme": "work_interview"
   },
   {
+   "id": "W01-084",
    "cefr": "A2",
    "situation_pt": "Você quer ser honesto sobre um ponto fraco.",
    "accepted": [
@@ -891,6 +926,7 @@
    "theme": "work_interview"
   },
   {
+   "id": "W01-085",
    "cefr": "B1",
    "situation_pt": "Você se desviou e quer voltar à pergunta.",
    "accepted": [
@@ -905,6 +941,7 @@
    "theme": "work_interview"
   },
   {
+   "id": "W01-086",
    "theme": "work_interview",
    "cefr": "A2",
    "situation_pt": "Na reunião online, você quer saber se estão te ouvindo.",
@@ -919,6 +956,7 @@
    ]
   },
   {
+   "id": "W01-087",
    "theme": "work_interview",
    "cefr": "A2",
    "situation_pt": "Alguém está falando com o microfone desligado.",
@@ -933,6 +971,7 @@
    ]
   },
   {
+   "id": "W01-088",
    "theme": "work_interview",
    "cefr": "A2",
    "situation_pt": "Você vai mostrar a sua tela.",
@@ -947,6 +986,7 @@
    ]
   },
   {
+   "id": "W01-089",
    "theme": "work_interview",
    "cefr": "A2",
    "situation_pt": "Você quer confirmar se todos estão vendo a sua tela.",
@@ -962,6 +1002,7 @@
    ]
   },
   {
+   "id": "W01-090",
    "theme": "work_interview",
    "cefr": "B1",
    "situation_pt": "A conexão da outra pessoa falhou por um instante.",
@@ -978,6 +1019,7 @@
    ]
   },
   {
+   "id": "W01-091",
    "theme": "work_interview",
    "cefr": "B1",
    "situation_pt": "Você quer que a pessoa explique melhor o que disse.",
@@ -995,6 +1037,7 @@
    ]
   },
   {
+   "id": "W01-092",
    "theme": "work_interview",
    "cefr": "B1",
    "situation_pt": "A outra pessoa tem um bom argumento.",
@@ -1010,6 +1053,7 @@
    ]
   },
   {
+   "id": "W01-093",
    "theme": "work_interview",
    "cefr": "A2",
    "situation_pt": "Você quer acrescentar algo à discussão.",
@@ -1028,6 +1072,7 @@
    ]
   },
   {
+   "id": "W01-094",
    "theme": "work_interview",
    "cefr": "B1",
    "situation_pt": "Você precisa interromper com educação.",
@@ -1044,6 +1089,7 @@
    ]
   },
   {
+   "id": "W01-095",
    "theme": "work_interview",
    "cefr": "B1",
    "situation_pt": "O assunto é longo e vocês vão conversar depois, fora da reunião.",
@@ -1060,6 +1106,7 @@
    ]
   },
   {
+   "id": "W01-096",
    "theme": "work_interview",
    "cefr": "B1",
    "situation_pt": "Você não sabe a resposta agora e vai responder depois.",
@@ -1078,6 +1125,7 @@
    ]
   },
   {
+   "id": "W01-097",
    "theme": "work_interview",
    "cefr": "A2",
    "situation_pt": "No começo da entrevista, você agradece o convite.",
@@ -1095,6 +1143,7 @@
    ]
   },
   {
+   "id": "W01-098",
    "theme": "work_interview",
    "cefr": "A2",
    "situation_pt": "No fim da entrevista, você não tem perguntas no momento.",
@@ -1109,6 +1158,7 @@
    ]
   },
   {
+   "id": "W01-099",
    "theme": "work_interview",
    "cefr": "A2",
    "situation_pt": "No fim da conversa, você diz que foi bom conversar.",
@@ -1127,6 +1177,7 @@
    ]
   },
   {
+   "id": "W01-100",
    "theme": "work_interview",
    "cefr": "A2",
    "situation_pt": "Você quer um exemplo para entender melhor.",
@@ -1204,39 +1255,39 @@
     "en_id": 2549653,
     "en": "I work at home.",
     "continuous": true,
-    "steps": [
-     "she",
-     "neg",
-     "q",
-     "bro",
-     "now"
-    ],
+    "steps": {
+     "she": "W01-026",
+     "neg": "W01-027",
+     "q": "W01-028",
+     "bro": "W01-029",
+     "now": "W01-030"
+    },
     "theme": "work_interview"
    },
    {
     "en_id": 259499,
     "en": "I wake up early.",
     "continuous": false,
-    "steps": [
-     "she",
-     "neg",
-     "q",
-     "bro",
-     "they"
-    ],
+    "steps": {
+     "she": "W01-031",
+     "neg": "W01-032",
+     "q": "W01-033",
+     "bro": "W01-034",
+     "they": "W01-035"
+    },
     "theme": "routine_home"
    },
    {
     "en_id": 2007,
     "en": "I like my job very much.",
     "continuous": false,
-    "steps": [
-     "she",
-     "neg",
-     "q",
-     "bro",
-     "they"
-    ],
+    "steps": {
+     "she": "W01-036",
+     "neg": "W01-037",
+     "q": "W01-038",
+     "bro": "W01-039",
+     "they": "W01-040"
+    },
     "theme": "work_interview",
     "extra": {
      "they": [
@@ -1248,26 +1299,26 @@
     "en_id": 1000136,
     "en": "I drink coffee.",
     "continuous": true,
-    "steps": [
-     "she",
-     "neg",
-     "q",
-     "they",
-     "now"
-    ],
+    "steps": {
+     "she": "W01-041",
+     "neg": "W01-042",
+     "q": "W01-043",
+     "they": "W01-044",
+     "now": "W01-045"
+    },
     "theme": "food_weather_leisure"
    },
    {
     "en_id": 252968,
     "en": "I live in an apartment.",
     "continuous": false,
-    "steps": [
-     "she",
-     "neg",
-     "q",
-     "bro",
-     "they"
-    ],
+    "steps": {
+     "she": "W01-046",
+     "neg": "W01-047",
+     "q": "W01-048",
+     "bro": "W01-049",
+     "they": "W01-050"
+    },
     "theme": "routine_home"
    }
   ]
@@ -1304,102 +1355,127 @@
  ],
  "cue_pt_keep": [
   {
+   "id": "W01-001",
    "pt": "Eu preciso dormir.",
    "ref": "verification-1 W01-001"
   },
   {
+   "id": "W01-002",
    "pt": "Nós estamos tomando café da manhã dentro de casa.",
    "ref": "verification-1 W01-002"
   },
   {
+   "id": "W01-003",
    "pt": "Elas estão construindo uma casa.",
    "ref": "verification-1 W01-003"
   },
   {
+   "id": "W01-004",
    "pt": "Eu sempre faço isso.",
    "ref": "verification-1 W01-004"
   },
   {
+   "id": "W01-007",
    "pt": "Eu gosto de enfeitar meu quarto com flores.",
    "ref": "verification-1 W01-007"
   },
   {
+   "id": "W01-008",
    "pt": "Ele trabalha num banco.",
    "ref": "verification-1 W01-008"
   },
   {
+   "id": "W01-009",
    "pt": "Você gosta do seu trabalho?",
    "ref": "verification-1 W01-009"
   },
   {
+   "id": "W01-010",
    "pt": "Meu pai trabalha numa fábrica.",
    "ref": "verification-1 W01-010"
   },
   {
+   "id": "W01-011",
    "pt": "Tom ainda trabalha aqui?",
    "ref": "verification-1 W01-011"
   },
   {
+   "id": "W01-012",
    "pt": "Eu preciso de um emprego.",
    "ref": "verification-1 W01-012"
   },
   {
+   "id": "W01-014",
    "pt": "O Tom tem muitos amigos?",
    "ref": "verification-1 W01-014"
   },
   {
+   "id": "W01-015",
    "pt": "A minha mãe se dá bem com a minha tia.",
    "ref": "verification-1 W01-015"
   },
   {
+   "id": "W01-016",
    "pt": "Estou procurando meus amigos.",
    "ref": "verification-1 W01-016"
   },
   {
+   "id": "W01-017",
    "pt": "Eu amo a minha mãe.",
    "ref": "verification-1 W01-017"
   },
   {
+   "id": "W01-018",
    "pt": "Ele conhece muita gente.",
    "ref": "verification-1 W01-018"
   },
   {
+   "id": "W01-020",
    "pt": "Estou com muita fome.",
    "ref": "verification-1 W01-020"
   },
   {
+   "id": "W01-021",
    "pt": "Eu gosto de viajar.",
    "ref": "verification-1 W01-021"
   },
   {
+   "id": "W01-022",
    "pt": "Ele gosta de jogar futebol.",
    "ref": "verification-1 W01-022"
   },
   {
+   "id": "W01-023",
    "pt": "Eu gosto de ler livros.",
    "ref": "verification-1 W01-023"
   },
   {
+   "id": "W01-024",
    "pt": "Sou cozinheiro.",
    "ref": "verification-1 W01-024"
   },
   {
+   "id": "W01-005",
    "pt": "Acha mesmo que Tom está em casa?",
    "ref": "nova, aprovada pelo usuário em 2026-10-25; falta a 2ª verificação"
   },
   {
+   "id": "W01-006",
    "pt": "Ele sempre canta no chuveiro.",
    "ref": "nova, aprovada pelo usuário em 2026-10-25; falta a 2ª verificação"
   },
   {
+   "id": "W01-013",
    "pt": "Preciso de sua autorização antes de sair do trabalho cedo.",
    "ref": "nova, aprovada pelo usuário em 2026-10-25; falta a 2ª verificação"
   },
   {
+   "id": "W01-019",
    "pt": "Às vezes traduzo letras de música para minha esposa.",
    "ref": "nova, aprovada pelo usuário em 2026-10-25; falta a 2ª verificação"
   },
   {
+   "id": "W01-025",
    "pt": "Eu raramente como carne.",
    "ref": "nova, aprovada pelo usuário em 2026-10-25; falta a 2ª verificação"
   }

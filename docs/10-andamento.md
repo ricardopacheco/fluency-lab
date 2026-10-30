@@ -41,14 +41,13 @@ Ao retomar, comece por aqui. Ao encerrar uma sessão, atualize este arquivo. Aqu
    - transformar o retrato do núcleo de julgamento num teste permanente, que vira o lado Python dos contratos;
    - conferir o sha256 ao baixar de novo (hoje o pipeline grava o novo sem comparar);
    - alinhar a versão do Python (o README diz 3.10+, a máquina usa 3.14 e o exemplo de Docker usa 3.13);
-   - os IDs da lição saem da ordem do build (`build_week01.py`). Antes do pacote de conteúdo, guardar o ID no `handwritten.json`, para respeitar as regras 3 a 5 da carga (proposta do agente de Python);
-   - sem o CMUdict, a regra do *a/an* se desliga sem aviso; o código deveria parar com erro;
    - a regra fixa LN-SHORT-ANS-CONTRACTION usa o tipo `contraction`, que não existe na taxonomia do conjunto de referência, e nenhum script confere isso;
    - os itens escritos pelo Claude (`frame` e `chunk`) não têm `source.license`, mas o doc 03 diz que cada item guarda a fonte e a licença;
    - no manifesto, a transcrição do episódio não tem checksum, e a entrada do episódio não tem `fetched_at`;
    - a revisão diária fica, por enquanto, como no doc 04: um comando rodado à mão. Rever o melhor caminho ao implementar (usuário, 2026-10-30).
 5. **Pré-requisito para estudar com o MVP**, que é só fala (Fase 0 do [README](../README.md#roadmap)): o Dell já está pronto para IA e pode entrar no desenvolvimento (usuário, 2026-10-27). Falta escolher e configurar o modelo de transcrição, pelo benchmark com as gravações do usuário (`data/golden-set/RECORDING.md`, item 8). O HTTPS local, com certificado próprio, é feito quando o app for testado de fato nos aparelhos (usuário, 2026-10-27); sem ele, o Chrome não libera o microfone. Quando o áudio das fichas for gerado, o usuário ouve os 210 da voz americana antes de eles entrarem.
 6. **Depois:**
+   - avaliar skills do Claude Code para Elixir e Python, no momento certo. Nenhuma das encontradas é oficial; ler o conteúdo antes de adotar, evitar *hooks* de terceiros e preferir uma skill nossa em `.claude/skills/` (usuário, 2026-10-30);
    - fala conectada (item 60), conteúdo avançado, na branch `content/fala-conectada`, depois do início da construção do app;
    - no dicionário: expressões comuns e *phrasal verbs*, com texto, áudio e exemplos, e uma forma de trazer conteúdo de redes sociais, com cuidado com a licença e a qualidade, porque ele não vem revisado (item 55);
    - lembretes extras e repositório remoto, adiados pelo usuário em 2026-10-27;

@@ -29,7 +29,7 @@ Campos comuns:
 
 | Campo | Obrigatório | O que é |
 |---|---|---|
-| `id` | sim | `W01-001` a `W01-100`, numerados na ordem do build: `cue_pt` (001–025), `transform` (026–050), `frame` (051–075) e `chunk` (076–100) |
+| `id` | sim | `W01-001` a `W01-100`, guardado no `handwritten.json` ([abaixo](#os-ids-dos-itens)). Hoje: `cue_pt` (001–025), `transform` (026–050), `frame` (051–075) e `chunk` (076–100). O arquivo sai em ordem de ID. |
 | `type` | sim | `cue_pt` (português → inglês), `transform` (transformação), `frame` (pergunta pessoal) ou `chunk` (frase-ponte) |
 | `theme` | sim | Tema do dia a dia. Na lição 1: `routine_home`, `work_interview`, `people_family` ou `food_weather_leisure` |
 | `rule_ids` | sim | IDs de `rules.jsonl` que o item exercita. O build recusa ID inexistente. Vazio em `chunk`. |
@@ -75,19 +75,42 @@ De onde o build monta a lição. Este é o arquivo que se edita, em par.
 | `note` | não | Texto livre. O build não lê. |
 | `status` | não (sem ele, `draft`) | `draft` ou `reviewed`, para a lição inteira |
 | `status_note` | não | A justificativa do status. O build não lê. |
+| `retired_ids` | não | Os IDs aposentados, que nunca voltam ([abaixo](#os-ids-dos-itens)). Cada um: `id` e `reason`. |
 | `frames` | sim | As perguntas pessoais (abaixo) |
 | `chunks` | sim | As frases-ponte (abaixo) |
 | `transform` | sim | A configuração das transformações (abaixo) |
-| `cue_pt_keep` | não | Frases em português já verificadas, que entram antes do sorteio. Assim, uma exclusão não embaralha o tema inteiro. Cada uma: `pt` e `ref` (de qual verificação veio). |
+| `cue_pt_keep` | sim | Frases em português já verificadas, que entram antes do sorteio. Assim, uma exclusão não embaralha o tema inteiro. Cada uma: `id`, `pt` e `ref` (de qual verificação veio). |
 | `cue_pt_fix` | não | Correções por frase em português (abaixo) |
 | `cue_pt_exclude` | não | Frases recusadas na revisão, que nunca entram. Cada uma: `pt` e `reason`. |
 
-Os itens `cue_pt` não estão neste arquivo: o build os sorteia no Tatoeba (ManyThings), por tema, com semente fixa. As regras do sorteio estão no início de `build_week01.py`.
+Os itens `cue_pt` não estão neste arquivo: o build os monta a partir do Tatoeba (ManyThings), por tema, com as frases de `cue_pt_keep`. Hoje as 25 estão lá. O sorteio, com semente fixa, só preenche um lugar vago, e as regras dele estão no início de `build_week01.py`.
+
+#### Os IDs dos itens
+
+Cada item tem o ID guardado neste arquivo, e não na ordem do build, para respeitar as regras 3 a 5 da carga ([03](../docs/03-requisitos-do-app.md#conteúdo)):
+
+| Tipo | Onde fica o ID |
+|---|---|
+| `cue_pt` | `cue_pt_keep[].id` |
+| `transform` | `transform.bases[].steps`, passo → ID |
+| `frame` | `frames[].id` |
+| `chunk` | `chunks[].id` |
+
+- **Item novo:** leva o próximo ID livre, nunca um que já existiu.
+- **Mudança de forma** (formas aceitas, moldes, listas, exemplos): mesmo ID.
+- **Mudança no sentido da pista ou no tipo:** ID novo, e o antigo vai para `retired_ids`. Quem decide se é forma ou sentido é o par, ao alterar o material.
+- **Item que sai da lição:** o ID vai para `retired_ids`.
+- **Frase sorteada:** ainda não tem ID. Depois de verificada, entra em `cue_pt_keep`, com um.
+
+O build para, sem gravar nada, e diz qual é o próximo ID livre quando há item sem ID, ID fora do formato, ID repetido, ID de `retired_ids` de volta na lição ou um ID do `items.jsonl` em disco que sumiu sem entrar em `retired_ids`.
+
+#### Campos de cada parte
 
 Cada pergunta pessoal (`frames[]`):
 
 | Campo | Obrigatório | O que é |
 |---|---|---|
+| `id` | sim | O ID do item |
 | `theme`, `rule_ids`, `cefr` | sim | Como em `items.jsonl` |
 | `question` | sim | A pergunta. Vira `prompt.question`. |
 | `frames` | sim | Os moldes |
@@ -99,7 +122,7 @@ Cada pergunta pessoal (`frames[]`):
 
 Com qualquer problema, o build grava a lição como `draft` e lista o problema: regra inexistente em `rule_ids`, regra fixa disparando numa resposta aceita, num bom exemplo ou numa estrutura preenchida (menos as de `linters_off`), bom exemplo e estrutura que nenhum molde aceita, ou, no `registers.json`, frase fora da lição, frase nos dois registros, rótulo sem fonte, nota sem `en` ou `pt`, seção desconhecida, resposta modelo que não é `neutral` e item sem forma aceita `neutral`.
 
-Cada frase-ponte (`chunks[]`): `theme`, `cefr`, `situation_pt` e `accepted`, todos obrigatórios. O build grava `rule_ids` vazio.
+Cada frase-ponte (`chunks[]`): `id`, `theme`, `cefr`, `situation_pt` e `accepted`, todos obrigatórios. O build grava `rule_ids` vazio.
 
 As transformações (`transform`):
 
@@ -116,7 +139,7 @@ Cada frase-base (`bases[]`):
 | `en_id` | sim | O ID da frase no Tatoeba. O build confere se o texto é o mesmo. |
 | `en` | sim | A frase, no formato *I* + verbo + resto (*I work at home.*). Verbo com passado igual à base (*read*, *put*) é recusado. |
 | `theme` | sim | O tema |
-| `steps` | sim | Os passos que viram itens, na ordem (tabela abaixo) |
+| `steps` | sim | Passo → ID do item: os passos que viram itens, na ordem (tabela abaixo). `{"she": "W01-026", "neg": "W01-027"}` |
 | `extra` | não | Formas aceitas a mais, revisadas a dedo, por passo: `{"they": ["They like their jobs very much."]}` |
 | `continuous` | não | Informativo; o build não lê. Nas 5 bases, `true` coincide com o passo `now`. |
 
@@ -357,7 +380,7 @@ A pesquisa de podcasts candidatos, verificada em 2026-10-25, com transcrição, 
 O `cmudict.dict` é o dicionário de pronúncia da Carnegie Mellon, com a licença BSD em `LICENSE`. É uma cópia do download `tmp/downloads/tier1/cmudict/` (commit `7479086` no manifesto), commitada porque a regra fixa do *a/an* (LN-A-AN) depende dele.
 
 - Cada linha tem a palavra e os fonemas: `'cause K AH0 Z`. O código usa a primeira pronúncia de cada palavra (ignora as variantes `palavra(2)`) e decide *an* quando o primeiro fonema é vogal.
-- **Sem o arquivo, a regra do *a/an* não dispara, e não há aviso** (`load_cmudict()` em `python/fluency/judge/lint.py`).
+- **Sem o arquivo, ou com ele vazio, o código para com erro** ao criar o `Linter` (`load_cmudict()` em `python/fluency/judge/lint.py`), para a regra do *a/an* nunca se desligar sem aviso.
 
 ## `reminders/fluency-lab.ics`
 
