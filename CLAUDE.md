@@ -24,7 +24,9 @@ Instruções para o Claude neste projeto. A fonte da verdade das decisões é `d
 
 ## Acesso e memória
 
-- Trabalhar **só dentro desta pasta**. Não ler nem gravar fora dela.
+- Trabalhar **só dentro desta pasta**. Fora dela, nenhuma leitura e nenhuma escrita. A regra é inviolável e vale para o Claude, os agentes e as ferramentas que eles rodam (usuário, 2026-10-31).
+  - Se uma tarefa precisar sair da pasta, parar e avisar o usuário, sem procurar outro caminho.
+  - O mise roda por `bin/mise-local`, com tudo em `tmp/mise`.
 - **Toda memória do projeto fica aqui:** neste arquivo e em `docs/`. O projeto vai rodar em outra máquina.
 
 ## Regras absolutas

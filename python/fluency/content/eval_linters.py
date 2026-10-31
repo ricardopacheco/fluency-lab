@@ -1,6 +1,7 @@
 """Avalia as regras fixas:
 
-1. Testes próprios de cada regra (tests.hit / tests.miss).
+1. Testes próprios de cada regra (tests.hit / tests.miss) e tipo de erro dentro da
+   taxonomia do conjunto de referência.
 2. Conjunto de referência: nenhuma regra pode disparar em frase correta
    (nem nas variantes de "accepted"); mede quantos erros cada regra pega.
 3. Opcional (--scan N): roda em N frases em inglês do Tatoeba, quase todas
@@ -16,6 +17,7 @@ import sys
 from collections import Counter, defaultdict
 from pathlib import Path
 
+from fluency.golden_set.common import load_taxonomy
 from fluency.judge.lint import Linter
 from fluency.paths import DOWNLOADS, GOLDEN_SET, ROOT
 
@@ -33,6 +35,11 @@ def self_tests(linter):
             if any(h["linter"] == rule["id"] for h in linter.check(sentence)):
                 failures.append(f"{rule['id']}: não deveria disparar em {sentence!r}")
     return failures
+
+
+def type_failures(linter, error_types):
+    return [f"{rule['id']}: tipo {rule['type']!r} fora da taxonomia do conjunto de referência"
+            for rule in linter.rules if rule["type"] not in error_types]
 
 
 def golden(linter):
@@ -90,7 +97,7 @@ def main():
     linter = Linter()
     lines = [f"# Avaliação das regras fixas ({len(linter.rules)} regras)", ""]
 
-    failures = self_tests(linter)
+    failures = self_tests(linter) + type_failures(linter, load_taxonomy()["error_types"])
     lines += [f"## Testes próprios: {'OK' if not failures else f'{len(failures)} falha(s)'}", ""]
     lines += [f"- {f}" for f in failures]
 

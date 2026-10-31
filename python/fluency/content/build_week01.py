@@ -30,6 +30,7 @@ RULES = CONTENT / "rules" / "rules.jsonl"
 LEXICON = CONTENT / "linters" / "lexicon.json"
 SEED = 20261025
 ID_FORMAT = re.compile(r"W01-\d{3}")
+PROJECT_LICENSE = "project-authored"   # texto próprio do projeto, sem licença de terceiros (data/README.md)
 LEVELS = ["A1", "A2", "B1", "B2", "C1", "C2"]
 CUE_QUOTA = {"routine_home": 7, "work_interview": 6, "people_family": 6, "food_weather_leisure": 6}
 STRETCH_SHARE = 0.2   # regra 80/20 do usuário
@@ -318,14 +319,14 @@ def build_handwritten(config):
         item = {"id": f.get("id"), "type": "frame", "theme": f["theme"], "rule_ids": f["rule_ids"], "cefr": f["cefr"],
                 "prompt": {"question": f["question"]}, "frames": f["frames"], "model_answer": f["model_answer"],
                 "structure": f["structure"], "examples": f["examples"],
-                "source": {"kind": "authored", "by": "claude"}, "ai_generated": True}
+                "source": {"kind": "authored", "license": PROJECT_LICENSE, "by": "claude"}, "ai_generated": True}
         if f.get("linters_off"):
             item["linters_off"] = f["linters_off"]
         items.append(item)
     for c in config["chunks"]:
         items.append({"id": c.get("id"), "type": "chunk", "theme": c["theme"], "rule_ids": [], "cefr": c["cefr"],
                       "prompt": {"situation_pt": c["situation_pt"]}, "accepted": c["accepted"],
-                      "source": {"kind": "authored", "by": "claude"}, "ai_generated": True})
+                      "source": {"kind": "authored", "license": PROJECT_LICENSE, "by": "claude"}, "ai_generated": True})
     return items
 
 
@@ -391,6 +392,8 @@ def add_registers(items):
 def check(items, rule_ids, linter):
     problems = []
     for item in items:
+        if not item["source"].get("license"):
+            problems.append(f"{item['id']}: sem source.license")
         for rid in item["rule_ids"]:
             if rid not in rule_ids:
                 problems.append(f"{item['id']}: regra inexistente {rid}")

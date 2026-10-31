@@ -1,6 +1,6 @@
 # Dados do projeto (`data/`)
 
-Tudo nesta pasta é commitado. Os downloads ficam em `tmp/downloads/` (fora do git, baixados de novo pelo manifesto), e os dados privados, em `storage/`. Os caminhos usados pelo código estão em [`python/fluency/paths.py`](../python/fluency/paths.py).
+Tudo nesta pasta é commitado. Os downloads ficam em `tmp/downloads/` (fora do git, baixados de novo pelo manifesto), e os dados privados, em `storage/`. Os caminhos usados pelo código estão em [`python/fluency/paths.py`](../python/fluency/paths.py). A variável `FLUENCY_DATA` troca esta pasta por um [pacote de conteúdo](#tmppacks-o-pacote-de-conteúdo), com a mesma estrutura.
 
 ## Pastas
 
@@ -8,6 +8,7 @@ Tudo nesta pasta é commitado. Os downloads ficam em `tmp/downloads/` (fora do g
 |---|---|
 | `content/` | O material de estudo: a lição 1, as regras, as regras fixas, as listas dos moldes e as fichas de contrações |
 | `golden-set/` | O conjunto de referência, que mede os corretores. Tem o [próprio README](golden-set/README.md). |
+| `contracts/` | Os contratos em JSON compartilhados com o Elixir. Hoje, o [retrato do julgamento](#contractsjudgesnapshotjsonl-o-retrato-do-julgamento). |
 | `pipeline/` | As fontes de download, os catálogos de episódios e o manifesto dos downloads |
 | `reminders/` | Os lembretes provisórios, em `.ics` |
 | `cmudict/` | O dicionário de pronúncia CMUdict (licença BSD), usado pela regra fixa do *a/an* |
@@ -16,7 +17,7 @@ Tudo nesta pasta é commitado. Os downloads ficam em `tmp/downloads/` (fora do g
 
 - **O repositório é a fonte da verdade do material:** itens, regras, fichas e listas são criados e alterados aqui, em par, com um commit ([03](../docs/03-requisitos-do-app.md#conteúdo); [07](../docs/07-pontos-em-aberto.md), item 53).
 - **Nada entra nos drills sem o status `reviewed`.** Antes disso, todo conteúdo novo passa pelas etapas de qualidade do [CLAUDE.md](../CLAUDE.md#qualidade).
-- **O pacote de conteúdo ainda não existe.** Ele foi decidido (manifesto com versão, commit e checksums, carregado pelo app), mas o comando que o gera ainda não foi escrito. As regras da carga estão em [03, "Conteúdo"](../docs/03-requisitos-do-app.md#conteúdo).
+- **O app e o `Judge` leem o [pacote de conteúdo](#tmppacks-o-pacote-de-conteúdo)**, gerado daqui. As regras da carga estão em [03, "Conteúdo"](../docs/03-requisitos-do-app.md#conteúdo).
 - **Arquivos gerados e registros:** os `REVIEW.md` e o `linters/EVAL.md` são gerados pelos scripts e não se editam à mão. Os `verification-*.md` e os `changes-*.json` são registros históricos e não se editam ([CLAUDE.md](../CLAUDE.md#acordo-de-trabalho-em-par)).
 
 ## `content/packs/week-01/`: a lição 1
@@ -56,7 +57,7 @@ Campos de cada tipo:
 | `examples` | em `frame` | Os bons exemplos. Com o `model_answer`, são os modelos mostrados quando a segunda tentativa também não é reconhecida. |
 | `linters_off` | não (só em `frame`) | IDs de regras fixas (`LN-…`) que não valem no item. Hoje só no W01-069. |
 | `source.kind` | sim | `tatoeba` (`cue_pt`), `derived` (`transform`) ou `authored` (`frame` e `chunk`) |
-| `source.license` | em `cue_pt` e `transform` | `CC BY 2.0 FR`, a licença do Tatoeba |
+| `source.license` | sim | `CC BY 2.0 FR`, a licença do Tatoeba, em `cue_pt` e `transform`; `project-authored`, texto próprio do projeto, sem licença de terceiros, em `frame` e `chunk`. Sem ele, o build grava `draft`. |
 | `source.en_ids`, `source.pt_id` | em `cue_pt` | Os IDs das frases no Tatoeba |
 | `source.fix` | não (só em `cue_pt`) | A referência da correção, quando a frase tem `cue_pt_fix` |
 | `source.base`, `source.base_en_id` | em `transform` | A frase-base e o ID dela no Tatoeba |
@@ -120,7 +121,7 @@ Cada pergunta pessoal (`frames[]`):
 | `linters_off` | não | Regras fixas desligadas no item |
 | `ref` | não | De qual verificação veio o item. O build não lê. |
 
-Com qualquer problema, o build grava a lição como `draft` e lista o problema: regra inexistente em `rule_ids`, regra fixa disparando numa resposta aceita, num bom exemplo ou numa estrutura preenchida (menos as de `linters_off`), bom exemplo e estrutura que nenhum molde aceita, ou, no `registers.json`, frase fora da lição, frase nos dois registros, rótulo sem fonte, nota sem `en` ou `pt`, seção desconhecida, resposta modelo que não é `neutral` e item sem forma aceita `neutral`.
+Com qualquer problema, o build grava a lição como `draft` e lista o problema: item sem `source.license`, regra inexistente em `rule_ids`, regra fixa disparando numa resposta aceita, num bom exemplo ou numa estrutura preenchida (menos as de `linters_off`), bom exemplo e estrutura que nenhum molde aceita, ou, no `registers.json`, frase fora da lição, frase nos dois registros, rótulo sem fonte, nota sem `en` ou `pt`, seção desconhecida, resposta modelo que não é `neutral` e item sem forma aceita `neutral`.
 
 Cada frase-ponte (`chunks[]`): `id`, `theme`, `cefr`, `situation_pt` e `accepted`, todos obrigatórios. O build grava `rule_ids` vazio.
 
@@ -211,7 +212,7 @@ Tem um `note`, que explica a semântica, e a lista `linters`, com as 92 regras f
 |---|---|---|
 | `id` | sim | `LN-…`. É o ID que o `linters_off` usa. |
 | `rule_id` | sim | A regra de `rules.jsonl` que o feedback cita |
-| `type` | sim | O tipo de erro, da taxonomia do conjunto de referência (`golden-set/taxonomy.json`, `error_types`). O `eval_linters` compara com o gabarito. |
+| `type` | sim | O tipo de erro, da taxonomia do conjunto de referência (`golden-set/taxonomy.json`, `error_types`). O `eval_linters` recusa tipo fora dela e compara com o gabarito. A `LN-SHORT-ANS-CONTRACTION` (*Yes, I'm.*) usa `auxiliary`, o mais próximo da taxonomia, embora a descrição dele fale de auxiliar faltando ou errado (usuário, 2026-10-31). |
 | `pattern` | sim, menos com `special` | Regex sobre a frase em minúsculas e com apóstrofos normalizados. `{NOME}` vira a lista de mesmo nome do `lexicon.json`. |
 | `unless` | não | Lista de regex. Se uma casar em qualquer ponto da frase, a regra não dispara. |
 | `unless_before` | não | Lista de regex aplicada aos 40 caracteres antes do trecho encontrado. Cada uma termina em `$`. |
@@ -382,13 +383,63 @@ O `cmudict.dict` é o dicionário de pronúncia da Carnegie Mellon, com a licen�
 - Cada linha tem a palavra e os fonemas: `'cause K AH0 Z`. O código usa a primeira pronúncia de cada palavra (ignora as variantes `palavra(2)`) e decide *an* quando o primeiro fonema é vogal.
 - **Sem o arquivo, ou com ele vazio, o código para com erro** ao criar o `Linter` (`load_cmudict()` em `python/fluency/judge/lint.py`), para a regra do *a/an* nunca se desligar sem aviso.
 
+## `contracts/judge/snapshot.jsonl`: o retrato do julgamento
+
+O que o normalizador, as regras fixas e os moldes respondem hoje, um caso por linha, para nenhum resultado mudar sem que se perceba. **É gerado pelo `fluency.judge.snapshot` e não se edita à mão:** o `--check` compara, e o `--write` grava de novo depois de uma mudança intencional, que aparece no diff. Só tem texto de `data/`, nunca áudio nem nada de `storage/`, e não entra no pacote.
+
+| `kind` | Um caso para | Campos, além de `text` e `hits` |
+|---|---|---|
+| `battery` | Cada resposta das baterias | `source`, `id`, `expected`, `normalized`, `result`, `conflict`, `open_slot` |
+| `form` | Cada frase de `accepted`, `model_answer` e `examples` | `source`, `id`, `field`, `normalized`; nos itens `frame`, também `result`, `conflict`, `open_slot` |
+| `linter_test` | Cada frase de `tests` de `linters.json` | `id`, `expect` (`hit` ou `miss`) |
+| `golden` | Cada frase do conjunto de referência (`text` e `accepted`) | `id`, `field`, `normalized` |
+
+`hits` é a lista de achados de `Linter.check()`: `linter`, `rule_id`, `type`, `span`, `start` e `end`. `result` é `certo`, `errado` ou `nao_reconhecido`, de `frames.judge()`, e `open_slot` diz se a resposta só foi aceita por uma lacuna aberta.
+
+## `tmp/packs/`: o pacote de conteúdo
+
+Os arquivos que o app e o `Judge` usam ([03](../docs/03-requisitos-do-app.md#conteúdo); [07](../docs/07-pontos-em-aberto.md), item 53). **É gerado pelo `fluency.content.make_pack` e não se edita à mão.** Fica fora do git: sai de novo de qualquer commit.
+
+```
+tmp/packs/
+├── current -> 2026.10.30-1     link trocado de uma vez, depois que a versão nova está pronta
+└── 2026.10.30-1/
+    ├── manifest.json
+    ├── cmudict/                cmudict.dict e LICENSE
+    └── content/
+        ├── packs/week-01/items.jsonl
+        ├── rules/rules.jsonl
+        ├── linters/            linters.json e lexicon.json
+        ├── frames/slots.json
+        └── contractions/contractions.json
+```
+
+- **A mesma estrutura de `data/`:** com `FLUENCY_DATA=tmp/packs/current`, o mesmo código lê o pacote. O caminho é resolvido na importação, então quem já abriu fica na versão que abriu.
+- **Ficam de fora:** o que serve só para montar ou medir: `handwritten.json`, `registers.json`, baterias, verificações, os `REVIEW.md` e `EVAL.md`, o conjunto de referência e o retrato.
+- **Recusas:** árvore do git suja, qualquer item, regra ou ficha que não esteja em `reviewed`, dizendo qual, e julgamento diferente do retrato (`fluency.judge.snapshot`).
+- **Sem mudança, sem versão nova:** com o conteúdo e o código do julgamento iguais aos do `current`, o comando só avisa. Um commit só de documentação não gera versão. O código do julgamento é `python/fluency/judge/*.py`, menos o `snapshot.py`.
+- **Versão:** data local e sequência do dia (`2026.10.30-1`, regra 6 da carga).
+
+`manifest.json`:
+
+| Campo | O que é |
+|---|---|
+| `version` | A versão, igual ao nome da pasta |
+| `commit` | O commit do git de onde o pacote saiu |
+| `created_at` | Quando foi gerado, em UTC |
+| `content_sha256` | Hash dos pares caminho e `sha256` de `files`, em ordem de caminho. Não depende do commit nem da data. |
+| `judge_code_sha256` | Hash do código do julgamento |
+| `files` | Caminho → `sha256` e `bytes` |
+
+O `make_pack --verify [pasta]` confere um pacote e recusa arquivo alterado, a mais ou a menos, link simbólico, manifesto adulterado e pacote gerado com outro código do julgamento.
+
 ## `reminders/fluency-lab.ics`
 
 Os lembretes provisórios até o app existir, para adicionar ao calendário do celular. **É gerado por `python/fluency/reminders/make_ics.py`:** para mudar dias e horários, edite `EVENTS` no script e rode de novo.
 
 ## Como regenerar e validar
 
-Sempre da raiz do repositório, no formato `PYTHONPATH=python python3 -B -m fluency.<pacote>.<script>`. O `-B` evita gravar `__pycache__`. O passo a passo do setup está no [README](../README.md#passo-a-passo).
+Sempre da raiz do repositório, no formato `PYTHONPATH=python python3 -B -m fluency.<pacote>.<script>`. O `-B` evita gravar `__pycache__`. O passo a passo do setup está no [README](../README.md#passo-a-passo). Os testes rodam com `bin/mise-local exec -- sh -c 'cd python && uv run pytest'`.
 
 | Comando | O que faz | Grava | Precisa do download |
 |---|---|---|---|
@@ -397,6 +448,8 @@ Sempre da raiz do repositório, no formato `PYTHONPATH=python python3 -B -m flue
 | `fluency.content.validate_contractions` | Valida as fichas | `contractions/REVIEW.md`, só sem problema | Tier 1 (`ipa_dict`) |
 | `fluency.content.eval_linters [--scan N] [--report data/content/linters/EVAL.md]` | Testes das regras fixas e conjunto de referência; com `--scan`, frases do Tatoeba | Só com `--report` | Só com `--scan` (Tatoeba) |
 | `fluency.content.eval_frames [--battery <arquivo>] [--all]` | Julga uma bateria (sem `--battery`, a `frame-battery.jsonl`) | Nada | Não |
+| `fluency.content.make_pack [--verify [pasta]]` | Gera o pacote de conteúdo; com `--verify`, confere um pacote | `tmp/packs/` | Não |
+| `fluency.judge.snapshot --write` / `--check` | Grava ou compara o retrato do julgamento | `contracts/judge/snapshot.jsonl`, só com `--write` | Não |
 | `fluency.judge.frames` | Testes internos dos moldes | Nada | Não |
 | `fluency.judge.lint "<frase>"` | Mostra as regras fixas que disparam | Nada | Não |
 | `fluency.content.apply_rule_changes <changes.json> [--sources …]` | Aplica um arquivo de mudanças às regras | `rules.jsonl` | Não |
@@ -407,11 +460,11 @@ Sempre da raiz do repositório, no formato `PYTHONPATH=python python3 -B -m flue
 
 **Depois de mudar o código do julgamento** (`python/fluency/judge/`), os resultados não podem mudar sem intenção, porque o serviço do app usa o mesmo código ([07](../docs/07-pontos-em-aberto.md), item 51). Confira:
 
-1. `fluency.judge.frames` dá `OK`;
-2. `fluency.content.eval_frames` dá os mesmos números de antes nas três baterias;
-3. `fluency.content.eval_linters` passa, com 0 falso positivo no conjunto de referência;
-4. `fluency.golden_set.validate` dá 0 erros;
-5. `fluency.content.build_week01` e os validadores deixam o `git status` limpo.
+1. Os testes do Python passam. Eles rodam `fluency.judge.snapshot --check`, os testes internos dos moldes, o `eval_linters` e as baterias sobre um pacote gerado;
+2. `fluency.golden_set.validate` dá 0 erros;
+3. `fluency.content.build_week01` e os validadores deixam o `git status` limpo.
+
+Se a mudança no resultado for intencional, grave o retrato com `--write` e confira o diff antes do commit.
 
 ## Caminhos antigos → novos
 

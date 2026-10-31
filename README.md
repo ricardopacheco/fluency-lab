@@ -21,11 +21,14 @@ fluency-lab/
 ├── .claude/agents/  agentes especializados: Elixir/Erlang, Python e banco de dados
 ├── docs/            documentação do projeto: decisões, requisitos, arquitetura e andamento
 ├── data/            arquivos de dados, todos commitados: o material, o conjunto de referência,
-│                    os catálogos e o manifesto dos downloads, e o CMUdict
+│                    os catálogos e o manifesto dos downloads, o CMUdict e os contratos
 ├── python/          todo o código Python, no pacote fluency (julgamento, conteúdo,
 │                    conjunto de referência, pipeline de downloads e lembretes)
 ├── storage/         dados privados, fora do git: banco, gravações, áudio gerado e backups
-└── tmp/             descartável, fora do git: downloads (baixados de novo pelo manifesto) e logs
+├── tmp/             descartável, fora do git: downloads (baixados de novo pelo manifesto), logs
+│                    e pacotes de conteúdo
+├── bin/mise-local   roda o mise com tudo dentro de tmp/mise, sem tocar na pasta do usuário
+└── mise.toml        fixa a versão do uv e guarda o cache dele em tmp/
 ```
 
 - **`prototyping/`:** os esboços, os fluxos e o design system aprovados, copiados dos Artifacts.
@@ -40,7 +43,8 @@ fluency-lab/
 | Ferramenta | Versão | Para quê |
 |---|---|---|
 | git | recente | Clonar e versionar |
-| Python | 3.10 ou mais novo | Os scripts de dados, conteúdo e conjunto de referência. Só a biblioteca padrão: não há nada para instalar. |
+| Python | 3.14 | Os scripts de dados, conteúdo e conjunto de referência. Só a biblioteca padrão: não há nada para instalar. |
+| uv | 0.13.6, fixa no `mise.toml` | Os testes e, quando existirem, os serviços. O núcleo não tem dependências; os serviços declaram as suas em extras de `python/pyproject.toml`, e as versões ficam em `python/uv.lock`. |
 | Espaço em disco | 1,5 GB para os downloads básicos (tier 1); uns 30 GB com tudo | Os downloads, em `tmp/downloads/` |
 | Docker, Elixir e Erlang | as versões mais recentes, conferidas na criação do app | O app e os serviços, quando existirem |
 
@@ -52,6 +56,7 @@ Todos os comandos rodam da raiz do repositório.
    ```bash
    git clone <endereço do repositório> fluency-lab
    cd fluency-lab
+   bin/mise-local install   # instala o uv em tmp/mise
    export PYTHONPATH=python
    ```
 2. **Conferir os dados commitados** (não precisa de download):
@@ -73,7 +78,15 @@ Todos os comandos rodam da raiz do repositório.
    python3 -B -m fluency.content.eval_linters            # regras fixas (com --scan 3000000, uns 4 min)
    ```
    Os arquivos gerados (`items.jsonl` e os `REVIEW.md`) devem sair idênticos aos commitados: `git status` limpo.
-5. **O app:** ainda não existe. Quando existir, este passo vai trazer o Docker, os serviços Python, o HTTPS local e a restauração do backup ([07](docs/07-pontos-em-aberto.md), item 2).
+5. **Rodar os testes** (não precisa de download):
+   ```bash
+   bin/mise-local exec -- sh -c 'cd python && uv run pytest'
+   ```
+6. **Gerar o pacote de conteúdo**, a partir de uma árvore limpa, com tudo em `reviewed`:
+   ```bash
+   python3 -B -m fluency.content.make_pack   # grava em tmp/packs/; o formato está em data/README.md
+   ```
+7. **O app:** ainda não existe. Quando existir, este passo vai trazer o Docker, os serviços Python, o HTTPS local e a restauração do backup ([07](docs/07-pontos-em-aberto.md), item 2).
 
 ## Documentos
 

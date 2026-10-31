@@ -26,7 +26,8 @@ Decidida pelo usuário em 2026-10-27 e aplicada na branch `chore/estrutura-de-pa
 - **`data/`** é commitado obrigatoriamente; **`storage/`** (dados privados) e **`tmp/`** (descartável) ficam fora do git, só com o `.keep`. Os formatos dos dados ficam no [`data/README.md`](../data/README.md).
 - **`python/`** tem todo o código Python, no pacote `fluency`. O núcleo do julgamento (`fluency.judge`: normalizador, regras fixas e moldes) é o código que o serviço `Judge` vai usar (item 51); `fluency.paths` reúne os caminhos.
 - **`elixir/`** nasce com o app Phoenix; a documentação gerada pelo Elixir fica na raiz dele. **`devops/`** nasce se forem precisos scripts de setup, e **`prototyping/`** na sessão de design.
-- A organização interna de `python/` (dependências e serviços) e de `elixir/` será decidida passo a passo, com os agentes especializados.
+- **Dependências do Python:** `python/pyproject.toml`, com as versões em `python/uv.lock`. O núcleo só usa a biblioteca padrão, e cada serviço declara as suas num extra.
+- A organização interna dos serviços em `python/` e de `elixir/` será decidida passo a passo, com os agentes especializados.
 - Os arquivos de `storage/` ficam num serviço compatível com S3, local, usado pelo Elixir e pelo Python; a ferramenta será decidida depois ([05](05-arquitetura.md#dados-e-backup)).
 
 ## Frontend
@@ -105,7 +106,8 @@ Decidido pelo usuário em 2026-10-27 ([07](07-pontos-em-aberto.md), item 14).
 
 ### Testes
 
-- **Ferramenta:** ExUnit, com Mox.
+- **Python:** pytest, em `python/tests/`, rodando em cópias do repositório dentro de `tmp/pytest`.
+- **Elixir:** ExUnit, com Mox.
 - **Tags:**
 
   | Tag | Precisa de | Onde roda |

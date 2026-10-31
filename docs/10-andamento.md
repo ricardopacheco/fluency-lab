@@ -1,6 +1,6 @@
 # 10 — Andamento (onde paramos)
 
-**Atualizado em:** 2026-10-30.
+**Atualizado em:** 2026-10-31.
 
 Ao retomar, comece por aqui. Ao encerrar uma sessão, atualize este arquivo. Aqui ficam só o estado e o próximo passo. As decisões ficam em [07](07-pontos-em-aberto.md); o histórico, nos commits e nos arquivos de verificação (`verification-*.md`).
 
@@ -36,13 +36,8 @@ Ao retomar, comece por aqui. Ao encerrar uma sessão, atualize este arquivo. Aqu
    4. **fluxos**: a navegação entre as telas e o drill passo a passo, [no canvas dos esboços](https://claude.ai/artifact/FgxuLBo1kpWkBbz7P2DS5Y), aprovados pelo usuário em 2026-10-30;
    5. ~~guardar as versões aprovadas em `prototyping/`~~: **feito** em 2026-10-30.
 3. ~~**Registro nos bons exemplos**~~ (item 56): **feito** em 2026-10-30, na `main` como `v0.7.0`, com a `verification-4`.
-4. **Construção do app**, com os agentes especializados. Pendências técnicas levantadas na reorganização:
-   - `pyproject` e gerenciador de dependências quando nascer o primeiro serviço Python;
-   - transformar o retrato do núcleo de julgamento num teste permanente, que vira o lado Python dos contratos;
+4. **Construção do app**, com os agentes especializados, na branch `feat/esqueleto-do-drill`. A primeira entrega é o drill de ponta a ponta, sem voz, em 9 fatias (item 61): pacote de conteúdo, app e Docker, tema, `Judge`, carga no banco, tentativas e nota do dia, lógica do drill, tela e integração. Merge previsto como `v0.8.0`. A fatia 1 (pacote de conteúdo) está pronta. Pendências técnicas levantadas na reorganização:
    - conferir o sha256 ao baixar de novo (hoje o pipeline grava o novo sem comparar);
-   - alinhar a versão do Python (o README diz 3.10+, a máquina usa 3.14 e o exemplo de Docker usa 3.13);
-   - a regra fixa LN-SHORT-ANS-CONTRACTION usa o tipo `contraction`, que não existe na taxonomia do conjunto de referência, e nenhum script confere isso;
-   - os itens escritos pelo Claude (`frame` e `chunk`) não têm `source.license`, mas o doc 03 diz que cada item guarda a fonte e a licença;
    - no manifesto, a transcrição do episódio não tem checksum, e a entrada do episódio não tem `fetched_at`;
    - a revisão diária fica, por enquanto, como no doc 04: um comando rodado à mão. Rever o melhor caminho ao implementar (usuário, 2026-10-30).
 5. **Pré-requisito para estudar com o MVP**, que é só fala (Fase 0 do [README](../README.md#roadmap)): o Dell já está pronto para IA e pode entrar no desenvolvimento (usuário, 2026-10-27). Falta escolher e configurar o modelo de transcrição, pelo benchmark com as gravações do usuário (`data/golden-set/RECORDING.md`, item 8). O HTTPS local, com certificado próprio, é feito quando o app for testado de fato nos aparelhos (usuário, 2026-10-27); sem ele, o Chrome não libera o microfone. Quando o áudio das fichas for gerado, o usuário ouve os 210 da voz americana antes de eles entrarem.
@@ -74,4 +69,7 @@ python3 -B -m fluency.content.eval_frames --battery data/content/packs/week-01/f
 python3 -B -m fluency.content.validate_contractions # valida as fichas de contrações e gera o REVIEW.md
 python3 -B -m fluency.content.eval_linters --scan 3000000 --report data/content/linters/EVAL.md   # regras fixas (uns 4 min)
 python3 -m fluency.reminders.make_ics               # gera o .ics dos lembretes
+python3 -B -m fluency.judge.snapshot --check        # compara o julgamento com o retrato (--write grava de novo)
+python3 -B -m fluency.content.make_pack             # gera o pacote de conteúdo em tmp/packs/; pede árvore limpa
+bin/mise-local exec -- sh -c 'cd python && uv run pytest'   # testes do Python
 ```

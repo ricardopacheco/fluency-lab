@@ -19,7 +19,7 @@ Web app na rede local, aberta no Google Chrome (PC e Poco), para prática exaust
 ## Drills
 
 - Pista visual ou sonora → você fala → o app compara com as respostas aceitas.
-- **Só fala** (decisão do usuário, 2026-10-27): falar treina falar ([02](02-plano-de-estudos.md#princípios)). Digitar existe só na transcrição falsa, para os testes e para o ambiente de desenvolvimento, e não grava estatística de estudo.
+- **Só fala** (decisão do usuário, 2026-10-27): falar treina falar ([02](02-plano-de-estudos.md#princípios)). Digitar existe só na transcrição falsa, para os testes e para o ambiente de desenvolvimento, e não grava estatística de estudo: as tentativas digitadas ficam só num banco de desenvolvimento, com o motor marcado como falso, e o banco real nasce vazio, com a voz (decisão do usuário, 2026-10-30).
 - **Áudio modelo** (decisão do usuário, 2026-10-27): voz sintética do Kokoro, gerada na carga do pacote de conteúdo, com a voz americana por padrão e a britânica como opção. O app marca sempre que é voz sintética.
   - **Onde toca:** na pista da transformação e na pergunta pessoal; na resposta destacada do passo 3 e na repetição em voz alta; nos bons exemplos, depois do acerto. As pistas em português (PT → EN e frase-ponte) não têm áudio.
   - **A sua gravação** (decisão do usuário, 2026-10-30): depois do acerto, você pode ouvir a própria fala e comparar com os bons exemplos. Ela toca só na rede de casa.
@@ -80,6 +80,8 @@ Um banco de frases para começar a falar e ganhar tempo, especialmente em entrev
 
 - Antes de comparar, o app normaliza a resposta: minúsculas, sem pontuação, contrações sem ambiguidade expandidas (*I'm* → *I am*).
 - **Formas que viram a mesma coisa:** *OK* = *okay*; *%* = *percent*.
+- **Reticências nas frases-ponte** (decisão do usuário, 2026-10-30): `...` aceita continuação livre, inclusive vazia, e a tentativa também vai para a revisão diária, como numa lacuna aberta.
+- **Transcrição vazia** (decisão do usuário, 2026-10-30): não reconhecido em todos os tipos, porque silêncio ou falha do microfone não é erro de inglês.
 - **Contrações ambíguas** ficam como estão e cada item lista as duas formas: *'s* (is, has ou posse) e *'d* (would ou had).
 - A transcrição pode escrever números como palavra ou como dígito (*one hundred* ou *100*). Os itens listam as duas formas até a saída real da transcrição local ser medida.
 - **As regras fixas rodam antes da lista**, em todos os tipos. Se uma disparar, a resposta está errada e o feedback cita a regra.
@@ -217,6 +219,7 @@ Os serviços online que você testou "entendiam" mesmo quando você falava errad
   - Assim, só se pede repetição quando a divergência muda o resultado, sem marcar um trecho-alvo em cada item.
   - **Limite:** se os dois modelos "corrigirem" o seu erro do mesmo jeito, ninguém percebe. Por isso o par de modelos sai do benchmark com as suas gravações, que mede o erro mantido por modelo ([07](07-pontos-em-aberto.md), item 8), e você pode contestar ([04](04-revisao-e-confianca.md#4-você-decide-no-final)).
   - A confiança do modelo (transcrição "incerta") fica fora do MVP; volta se o benchmark mostrar que ajuda.
+  - **Depois de um erro** (decisão do usuário, 2026-10-30): se a nova tentativa divergir, vale a marca interna do [fluxo de correção](#fluxo-de-correção), sem pedidos de repetição.
   - **Se a repetição também divergir** (decisão do usuário, 2026-10-27): o app pede de novo, até 3 vezes (configurável). Se ainda divergir, a tentativa não conta, como na segunda tentativa não reconhecida: o app mostra os bons exemplos com áudio e pede uma repetição em voz alta, que é treino. O item volta no dia seguinte, fica registrado como "não entendido" e vai para a revisão diária do Claude, só com as transcrições das até 4 gravações, nunca com o áudio. O Claude tenta entender onde foi o problema e sugere soluções, inclusive ajustar ou melhorar o item, ou trocá-lo por outro semelhante; a decisão é em par.
 - **Entendidas de primeira pelos modelos** (decisão do usuário, 2026-10-27): a porcentagem de tentativas enviadas em que, já na primeira gravação, as duas transcrições deram o mesmo resultado. É um indício, como as pausas: mede o quanto os modelos entendem você, não o quanto uma pessoa entenderia.
   - **Comparação com a voz sintética:** o áudio modelo de cada item passa pelos mesmos dois modelos e pelo mesmo julgamento. Se até ele divergir, o item fica marcado como "difícil para os modelos" e sai da conta, porque o problema não é você.

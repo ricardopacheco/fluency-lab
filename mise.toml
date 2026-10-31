@@ -1,0 +1,7 @@
+[tools]
+uv = "0.13.6"
+
+[env]
+# O uv guarda o cache dentro do projeto e usa o Python 3.14 da máquina, sem baixar outro.
+UV_CACHE_DIR = "{{config_root}}/tmp/uv-cache"
+UV_PYTHON_DOWNLOADS = "never"

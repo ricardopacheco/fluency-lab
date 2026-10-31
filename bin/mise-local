@@ -1,0 +1,14 @@
+#!/bin/sh
+# Roda o mise com tudo dentro do projeto, em tmp/mise, sem tocar na pasta do usuário (CLAUDE.md, "Acesso e memória").
+root=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
+base="$root/tmp/mise"
+mkdir -p "$base/home" "$base/config"
+
+export HOME="$base/home"
+export XDG_CONFIG_HOME="$base/config" XDG_CACHE_HOME="$base/cache" XDG_DATA_HOME="$base/data" XDG_STATE_HOME="$base/state"
+export MISE_DATA_DIR="$base/data" MISE_CACHE_DIR="$base/cache" MISE_STATE_DIR="$base/state" MISE_CONFIG_DIR="$base/config"
+export MISE_GLOBAL_CONFIG_FILE="$base/config/config.toml" MISE_SYSTEM_CONFIG_FILE="$base/config/system.toml"
+export MISE_TRUSTED_CONFIG_PATHS="$root" MISE_CEILING_PATHS="$(dirname -- "$root")"
+export PATH="$MISE_DATA_DIR/shims:/usr/bin:/bin"
+
+exec /usr/bin/mise "$@"
