@@ -12,3 +12,6 @@ storage/*
 !storage/.keep
 
 .claude/settings.local.json
+
+# segredos do Docker; o modelo é o .env.example
+.env

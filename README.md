@@ -4,7 +4,7 @@ Plano de estudos e web app local para praticar **fala em inglês** à exaustão,
 
 **Objetivo:** chegar a uma fala entre C1 e C2 na CEFR, com foco em entrevistas e conversas. O app roda na rede de casa, sem login e sem nada pago, e a voz nunca sai de lá ([01](docs/01-perfil-e-objetivos.md)).
 
-> **Status:** Fase 0. As decisões antes de construir o app estão fechadas (`v0.4.0`). O [conjunto de referência v0.2](data/golden-set/README.md), a lição 1 e as fichas de contrações estão prontos e revisados. O app ainda não tem código. O estado em detalhe fica em [10](docs/10-andamento.md).
+> **Status:** Fase 0. As decisões antes de construir o app estão fechadas (`v0.4.0`). O [conjunto de referência v0.2](data/golden-set/README.md), a lição 1 e as fichas de contrações estão prontos e revisados. O app está em construção: por enquanto, só o esqueleto. O estado em detalhe fica em [10](docs/10-andamento.md).
 
 ## Regras absolutas
 
@@ -24,15 +24,19 @@ fluency-lab/
 │                    os catálogos e o manifesto dos downloads, o CMUdict e os contratos
 ├── python/          todo o código Python, no pacote fluency (julgamento, conteúdo,
 │                    conjunto de referência, pipeline de downloads e lembretes)
+├── elixir/          o app Phoenix
 ├── storage/         dados privados, fora do git: banco, gravações, áudio gerado e backups
-├── tmp/             descartável, fora do git: downloads (baixados de novo pelo manifesto), logs
-│                    e pacotes de conteúdo
+├── tmp/             descartável, fora do git: downloads (baixados de novo pelo manifesto), logs,
+│                    pacotes de conteúdo e o banco de teste
+├── Dockerfile       as imagens dos serviços, cada um num alvo
+├── docker-compose.yml  sobe os serviços, com a porta só em 127.0.0.1
+├── .env.example     modelo do .env, que guarda os segredos fora do git
 ├── bin/mise-local   roda o mise com tudo dentro de tmp/mise, sem tocar na pasta do usuário
-└── mise.toml        fixa a versão do uv e guarda o cache dele em tmp/
+└── mise.toml        fixa as versões do uv, do Erlang e do Elixir e guarda o cache do uv em tmp/
 ```
 
 - **`prototyping/`:** os esboços, os fluxos e o design system aprovados, copiados dos Artifacts.
-- **Ainda vão nascer:** `elixir/` (o app Phoenix) e `devops/` (scripts de setup, se forem precisos).
+- **Ainda vai nascer:** `devops/` (scripts de setup, se forem precisos).
 - **Formatos dos dados:** [`data/README.md`](data/README.md). **Organização interna de `python/`:** [`python/fluency/paths.py`](python/fluency/paths.py) reúne todos os caminhos.
 - A decisão sobre a estrutura está em [08](docs/08-construcao-do-app.md#estrutura-do-repositório).
 
@@ -46,7 +50,8 @@ fluency-lab/
 | Python | 3.14 | Os scripts de dados, conteúdo e conjunto de referência. Só a biblioteca padrão: não há nada para instalar. |
 | uv | 0.13.6, fixa no `mise.toml` | Os testes e, quando existirem, os serviços. O núcleo não tem dependências; os serviços declaram as suas em extras de `python/pyproject.toml`, e as versões ficam em `python/uv.lock`. |
 | Espaço em disco | 1,5 GB para os downloads básicos (tier 1); uns 30 GB com tudo | Os downloads, em `tmp/downloads/` |
-| Docker, Elixir e Erlang | as versões mais recentes, conferidas na criação do app | O app e os serviços, quando existirem |
+| Erlang e Elixir | 29.1.2 e 1.20.5-otp-29, fixas no `mise.toml` | O app, na máquina |
+| Docker | recente | O app e os serviços em contêiner |
 
 ### Passo a passo
 
@@ -56,7 +61,7 @@ Todos os comandos rodam da raiz do repositório.
    ```bash
    git clone <endereço do repositório> fluency-lab
    cd fluency-lab
-   bin/mise-local install   # instala o uv em tmp/mise
+   bin/mise-local install   # instala o uv, o Erlang e o Elixir em tmp/mise
    export PYTHONPATH=python
    ```
 2. **Conferir os dados commitados** (não precisa de download):
@@ -86,7 +91,17 @@ Todos os comandos rodam da raiz do repositório.
    ```bash
    python3 -B -m fluency.content.make_pack   # grava em tmp/packs/; o formato está em data/README.md
    ```
-7. **O app:** ainda não existe. Quando existir, este passo vai trazer o Docker, os serviços Python, o HTTPS local e a restauração do backup ([07](docs/07-pontos-em-aberto.md), item 2).
+7. **Rodar o app na máquina:** o banco fica em `storage/fluency_lab_dev.db`, ou onde `DATABASE_PATH` mandar.
+   ```bash
+   bin/mise-local exec -- sh -c 'cd elixir && mix setup && mix phx.server'   # http://127.0.0.1:4000
+   bin/mise-local exec -- sh -c 'cd elixir && mix test'
+   ```
+8. **Rodar o app no Docker:** a porta fica só em `127.0.0.1:4000`, e o único volume é `./storage`.
+   ```bash
+   cp .env.example .env   # e preencha o SECRET_KEY_BASE, como o arquivo explica
+   docker compose up --build
+   ```
+   Este passo ainda vai trazer os serviços Python, o HTTPS local e a restauração do backup ([07](docs/07-pontos-em-aberto.md), item 2).
 
 ## Documentos
 

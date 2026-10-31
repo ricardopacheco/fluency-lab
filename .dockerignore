@@ -1,0 +1,17 @@
+# Lista de permissão: ignora tudo e libera só o que o build usa. Assim, nenhum áudio
+# ou dado privado de storage/ entra numa imagem (Regra 1 do CLAUDE.md).
+*
+!elixir/
+
+# O que é gerado em elixir/ fica de fora; o build gera de novo.
+elixir/_build/
+elixir/deps/
+elixir/cover/
+elixir/doc/
+elixir/tmp/
+elixir/.elixir_ls/
+elixir/priv/static/assets/
+elixir/priv/static/cache_manifest.json
+elixir/**/*.db
+elixir/**/*.db-*
+elixir/**/.env*

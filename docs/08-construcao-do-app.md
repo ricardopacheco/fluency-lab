@@ -25,7 +25,9 @@ Decidida pelo usuário em 2026-10-27 e aplicada na branch `chore/estrutura-de-pa
 
 - **`data/`** é commitado obrigatoriamente; **`storage/`** (dados privados) e **`tmp/`** (descartável) ficam fora do git, só com o `.keep`. Os formatos dos dados ficam no [`data/README.md`](../data/README.md).
 - **`python/`** tem todo o código Python, no pacote `fluency`. O núcleo do julgamento (`fluency.judge`: normalizador, regras fixas e moldes) é o código que o serviço `Judge` vai usar (item 51); `fluency.paths` reúne os caminhos.
-- **`elixir/`** nasce com o app Phoenix; a documentação gerada pelo Elixir fica na raiz dele. **`devops/`** nasce se forem precisos scripts de setup, e **`prototyping/`** na sessão de design.
+- **`elixir/`** tem o app Phoenix; a documentação gerada pelo Elixir fica na raiz dele. **`devops/`** nasce se forem precisos scripts de setup, e **`prototyping/`** na sessão de design.
+- **Docker:** `Dockerfile` e `docker-compose.yml` ficam na raiz (usuário, 2026-10-31). Cada serviço é um alvo do mesmo `Dockerfile`, e o `.dockerignore` é uma lista de permissão, para nada de `storage/` entrar numa imagem.
+- **Elixir e Erlang na máquina:** as versões ficam no `mise.toml` e casam com a imagem do Docker. Os comandos rodam por `bin/mise-local`, com tudo em `tmp/mise`.
 - **Dependências do Python:** `python/pyproject.toml`, com as versões em `python/uv.lock`. O núcleo só usa a biblioteca padrão, e cada serviço declara as suas num extra.
 - A organização interna dos serviços em `python/` e de `elixir/` será decidida passo a passo, com os agentes especializados.
 - Os arquivos de `storage/` ficam num serviço compatível com S3, local, usado pelo Elixir e pelo Python; a ferramenta será decidida depois ([05](05-arquitetura.md#dados-e-backup)).
@@ -34,7 +36,7 @@ Decidida pelo usuário em 2026-10-27 e aplicada na branch `chore/estrutura-de-pa
 
 - **Design system, telas e navegação:** definidos **junto com você**, com protótipos antes de codar as telas, depois da reorganização das pastas.
 - **Protótipos** (decisão do usuário, 2026-10-27): em Artifacts do Claude, onde o Claude Design vive agora. Um **Design System** (tokens nos temas claro e escuro, tipografia, espaçamento, componentes com prévia), a partir dos temas do daisyUI, e um **Design** com as telas do MVP, em desktop, tablet e celular. Você comenta na página, e o comentário enviado ao Claude chega à sessão aberta; as versões aprovadas ficam em `prototyping/`. Os Artifacts saem de casa, mas levam só layout e texto da lição, nunca a sua voz.
-- **daisyUI e Tailwind:** nas versões mais recentes, conferidas quando o projeto for criado. Até onde sei, o gerador do Phoenix 1.8 já cria projetos com Tailwind v4 e daisyUI.
+- **daisyUI e Tailwind:** nas versões que o gerador do Phoenix 1.8.16 trouxe na criação do projeto: Tailwind 4.3.3 e daisyUI 5.5.20, sem Node.
 - **Restrições que o design precisa atender:**
   - Google Chrome atual, no PC e no Android;
   - tela de celular e uso com uma mão, por causa da prática fragmentada;
@@ -113,10 +115,10 @@ Decidido pelo usuário em 2026-10-27 ([07](07-pontos-em-aberto.md), item 14).
   | Tag | Precisa de | Onde roda |
   |---|---|---|
   | (nenhuma) | Nada externo | Aqui e no Dell (`mix test`) |
-  | `:integration` | O `Judge` real, no Docker | Aqui |
+  | `:integration` | O `Judge` real, no Docker | Aqui, com `mix test --include integration` |
   | `:requires_ai` | O `Speech` real e, na Fase 4, o `Tutor` | No Dell, com `mix test --include requires_ai` |
 
-  Nesta máquina, `:requires_ai` fica excluída por padrão em `test_helper.exs`. Assim nada fica esquecido como `:skip`: o teste existe e roda no lugar certo.
+  As duas tags ficam excluídas por padrão em `test_helper.exs`. Assim nada fica esquecido como `:skip`: o teste existe e roda no lugar certo.
 - **Regressão dos modelos** (`:requires_ai`, no Dell): o benchmark de transcrição com as gravações do usuário (`score_stt.py`) roda de novo a cada troca de modelo de transcrição, e o conjunto de referência a cada troca de modelo ou de prompt do LLM. Os dois comparam as métricas com a última versão aprovada.
 
 ### Configuração de regras de negócio

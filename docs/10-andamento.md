@@ -36,10 +36,11 @@ Ao retomar, comece por aqui. Ao encerrar uma sessão, atualize este arquivo. Aqu
    4. **fluxos**: a navegação entre as telas e o drill passo a passo, [no canvas dos esboços](https://claude.ai/artifact/FgxuLBo1kpWkBbz7P2DS5Y), aprovados pelo usuário em 2026-10-30;
    5. ~~guardar as versões aprovadas em `prototyping/`~~: **feito** em 2026-10-30.
 3. ~~**Registro nos bons exemplos**~~ (item 56): **feito** em 2026-10-30, na `main` como `v0.7.0`, com a `verification-4`.
-4. **Construção do app**, com os agentes especializados, na branch `feat/esqueleto-do-drill`. A primeira entrega é o drill de ponta a ponta, sem voz, em 9 fatias (item 61): pacote de conteúdo, app e Docker, tema, `Judge`, carga no banco, tentativas e nota do dia, lógica do drill, tela e integração. Merge previsto como `v0.8.0`. A fatia 1 (pacote de conteúdo) está pronta. Pendências técnicas levantadas na reorganização:
+4. **Construção do app**, com os agentes especializados, na branch `feat/esqueleto-do-drill`. A primeira entrega é o drill de ponta a ponta, sem voz, em 9 fatias (item 61): pacote de conteúdo, app e Docker, tema, `Judge`, carga no banco, tentativas e nota do dia, lógica do drill, tela e integração. Merge previsto como `v0.8.0`. As fatias 1 (pacote de conteúdo) e 2 (app e Docker) estão prontas; o `docker compose up --build` foi rodado pelo usuário em 2026-10-31, porque o Docker não está disponível onde o Claude trabalha. Pendências técnicas levantadas na reorganização:
    - conferir o sha256 ao baixar de novo (hoje o pipeline grava o novo sem comparar);
    - no manifesto, a transcrição do episódio não tem checksum, e a entrada do episódio não tem `fetched_at`;
-   - a revisão diária fica, por enquanto, como no doc 04: um comando rodado à mão. Rever o melhor caminho ao implementar (usuário, 2026-10-30).
+   - a revisão diária fica, por enquanto, como no doc 04: um comando rodado à mão. Rever o melhor caminho ao implementar (usuário, 2026-10-30);
+   - ao finalizar o app, o usuário revê se o mise continua por `bin/mise-local`, com tudo em `tmp/mise`, ou passa a rodar normalmente (usuário, 2026-10-31).
 5. **Pré-requisito para estudar com o MVP**, que é só fala (Fase 0 do [README](../README.md#roadmap)): o Dell já está pronto para IA e pode entrar no desenvolvimento (usuário, 2026-10-27). Falta escolher e configurar o modelo de transcrição, pelo benchmark com as gravações do usuário (`data/golden-set/RECORDING.md`, item 8). O HTTPS local, com certificado próprio, é feito quando o app for testado de fato nos aparelhos (usuário, 2026-10-27); sem ele, o Chrome não libera o microfone. Quando o áudio das fichas for gerado, o usuário ouve os 210 da voz americana antes de eles entrarem.
 6. **Depois:**
    - avaliar skills do Claude Code para Elixir e Python, no momento certo. Nenhuma das encontradas é oficial; ler o conteúdo antes de adotar, evitar *hooks* de terceiros e preferir uma skill nossa em `.claude/skills/` (usuário, 2026-10-30);
@@ -72,4 +73,7 @@ python3 -m fluency.reminders.make_ics               # gera o .ics dos lembretes
 python3 -B -m fluency.judge.snapshot --check        # compara o julgamento com o retrato (--write grava de novo)
 python3 -B -m fluency.content.make_pack             # gera o pacote de conteúdo em tmp/packs/; pede árvore limpa
 bin/mise-local exec -- sh -c 'cd python && uv run pytest'   # testes do Python
+bin/mise-local exec -- sh -c 'cd elixir && mix test'        # testes do Elixir (--include integration, com o Judge no Docker)
+bin/mise-local exec -- sh -c 'cd elixir && mix setup && mix phx.server'   # app na máquina, em http://127.0.0.1:4000
+docker compose up --build                           # app no Docker; pede o .env (veja o .env.example)
 ```
