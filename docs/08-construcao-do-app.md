@@ -43,6 +43,7 @@ Decidida pelo usuário em 2026-10-27 e aplicada na branch `chore/estrutura-de-pa
   - segue o tema do sistema, com troca entre claro e escuro (usuário, 2026-10-30);
   - totalmente responsivo, sem adaptação a um aparelho específico: celular abaixo de 768 px, tablet de 768 a 1023 px e desktop a partir de 1024 px, o padrão do Tailwind (usuário, 2026-10-30);
 - **Paleta e fonte** (usuário, 2026-10-30): Dracula no escuro e Alucard no claro, o par oficial, com o roxo como destaque, e Fira Sans no texto e no IPA. Das 12 fontes do Google Fonts testadas contra os 36 caracteres das fichas de contração, seis têm todos: Fira Sans, Source Sans 3, Noto Sans, Charis SIL, Gentium Book Plus e Andika. A Andika ficou de fora porque, por padrão, o *a* dela tem a forma do *ɑ*.
+- **Tema no app:** os valores de `prototyping/design-system/tokens.json` ficam em `elixir/assets/css/app.css`, e um teste sem tag falha se os dois divergirem. A fonte fica em `elixir/priv/static/fonts/`, servida pelo próprio app, porque o build do Docker só enxerga `elixir/`. Os nomes das utilidades estão no [README do app](../elixir/README.md).
 - **Ícones** (usuário, 2026-10-30): Heroicons, no estilo `outline`.
   - botão grande de gravar, como nos áudios do Instagram: um toque começa, outro termina, e depois você pode ouvir e envia ou descarta. O app não detecta sozinho o fim da fala;
   - link discreto da contração para a ficha, porque quase toda resposta tem uma ([03](03-requisitos-do-app.md#contrações-como-soam));

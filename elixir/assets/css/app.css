@@ -18,77 +18,202 @@
   themes: false;
 }
 
-/* daisyUI theme plugin.
-  We ship with two themes, a light one inspired on Phoenix colors and a dark one inspired
-  on Elixir colors. Build your own at: https://daisyui.com/theme-generator/ */
-@plugin "daisyui/packages/bundle/daisyui-theme" {
-  name: "dark";
-  default: false;
-  prefersdark: true;
-  color-scheme: "dark";
-  --color-base-100: oklch(30.33% 0.016 252.42);
-  --color-base-200: oklch(25.26% 0.014 253.1);
-  --color-base-300: oklch(20.15% 0.012 254.09);
-  --color-base-content: oklch(97.807% 0.029 256.847);
-  --color-primary: oklch(58% 0.233 277.117);
-  --color-primary-content: oklch(96% 0.018 272.314);
-  --color-secondary: oklch(58% 0.233 277.117);
-  --color-secondary-content: oklch(96% 0.018 272.314);
-  --color-accent: oklch(60% 0.25 292.717);
-  --color-accent-content: oklch(96% 0.016 293.756);
-  --color-neutral: oklch(37% 0.044 257.287);
-  --color-neutral-content: oklch(98% 0.003 247.858);
-  --color-info: oklch(58% 0.158 241.966);
-  --color-info-content: oklch(97% 0.013 236.62);
-  --color-success: oklch(60% 0.118 184.704);
-  --color-success-content: oklch(98% 0.014 180.72);
-  --color-warning: oklch(66% 0.179 58.318);
-  --color-warning-content: oklch(98% 0.022 95.277);
-  --color-error: oklch(58% 0.253 17.585);
-  --color-error-content: oklch(96% 0.015 12.422);
-  --radius-selector: 0.25rem;
-  --radius-field: 0.25rem;
-  --radius-box: 0.5rem;
-  --size-selector: 0.21875rem;
-  --size-field: 0.21875rem;
-  --border: 1.5px;
-  --depth: 1;
-  --noise: 0;
-}
-
+/* Tema do Fluency Lab: Alucard no claro e Dracula no escuro. A fonte da verdade é
+   prototyping/design-system/tokens.json; test/fluency_lab_web/design_tokens_test.exs falha se
+   este arquivo divergir dela. */
 @plugin "daisyui/packages/bundle/daisyui-theme" {
   name: "light";
   default: true;
   prefersdark: false;
   color-scheme: "light";
-  --color-base-100: oklch(98% 0 0);
-  --color-base-200: oklch(96% 0.001 286.375);
-  --color-base-300: oklch(92% 0.004 286.32);
-  --color-base-content: oklch(21% 0.006 285.885);
-  --color-primary: oklch(70% 0.213 47.604);
-  --color-primary-content: oklch(98% 0.016 73.684);
-  --color-secondary: oklch(55% 0.027 264.364);
-  --color-secondary-content: oklch(98% 0.002 247.839);
-  --color-accent: oklch(0% 0 0);
-  --color-accent-content: oklch(100% 0 0);
-  --color-neutral: oklch(44% 0.017 285.786);
-  --color-neutral-content: oklch(98% 0 0);
-  --color-info: oklch(62% 0.214 259.815);
-  --color-info-content: oklch(97% 0.014 254.604);
-  --color-success: oklch(70% 0.14 182.503);
-  --color-success-content: oklch(98% 0.014 180.72);
-  --color-warning: oklch(66% 0.179 58.318);
-  --color-warning-content: oklch(98% 0.022 95.277);
-  --color-error: oklch(58% 0.253 17.585);
-  --color-error-content: oklch(96% 0.015 12.422);
-  --radius-selector: 0.25rem;
-  --radius-field: 0.25rem;
-  --radius-box: 0.5rem;
-  --size-selector: 0.21875rem;
-  --size-field: 0.21875rem;
-  --border: 1.5px;
-  --depth: 1;
+  --color-base-100: oklch(98.688% 0.021 95.277);
+  --color-base-200: oklch(96.188% 0.021 95.277);
+  --color-base-300: oklch(93.688% 0.021 95.277);
+  --color-base-content: oklch(23.929% 0.000 89.876);
+  --color-base-muted: oklch(50.835% 0.041 97.059);
+  --color-primary: oklch(50.908% 0.188 287.145);
+  --color-primary-content: oklch(98.688% 0.021 95.277);
+  --color-secondary: oklch(46.825% 0.177 4.963);
+  --color-secondary-content: oklch(98.688% 0.021 95.277);
+  --color-accent: oklch(52.053% 0.131 48.459);
+  --color-accent-content: oklch(98.688% 0.021 95.277);
+  --color-neutral: oklch(85.904% 0.021 285.958);
+  --color-neutral-content: oklch(23.929% 0.000 89.876);
+  --color-info: oklch(49.609% 0.106 236.172);
+  --color-info-content: oklch(98.688% 0.021 95.277);
+  --color-success: oklch(47.843% 0.155 141.896);
+  --color-success-content: oklch(98.688% 0.021 95.277);
+  --color-warning: oklch(54.404% 0.104 93.877);
+  --color-warning-content: oklch(98.688% 0.021 95.277);
+  --color-error: oklch(56.318% 0.184 30.077);
+  --color-error-content: oklch(98.688% 0.021 95.277);
+  --radius-selector: 1rem;
+  --radius-field: 0.5rem;
+  --radius-box: 1rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 0;
   --noise: 0;
+}
+
+@plugin "daisyui/packages/bundle/daisyui-theme" {
+  name: "dark";
+  default: false;
+  prefersdark: true;
+  color-scheme: "dark";
+  --color-base-100: oklch(28.822% 0.022 277.508);
+  --color-base-200: oklch(26.805% 0.02 277.508);
+  --color-base-300: oklch(24.787% 0.019 277.508);
+  --color-base-content: oklch(97.747% 0.007 106.545);
+  --color-base-muted: oklch(80% 0.02 277.508);
+  --color-primary: oklch(74.202% 0.148 301.883);
+  --color-primary-content: oklch(14.84% 0.029 301.883);
+  --color-secondary: oklch(75.461% 0.183 346.812);
+  --color-secondary-content: oklch(15.092% 0.036 346.812);
+  --color-accent: oklch(83.392% 0.124 66.558);
+  --color-accent-content: oklch(16.678% 0.024 66.558);
+  --color-neutral: oklch(39.445% 0.032 275.524);
+  --color-neutral-content: oklch(87.889% 0.006 275.524);
+  --color-info: oklch(88.263% 0.093 212.846);
+  --color-info-content: oklch(17.652% 0.018 212.846);
+  --color-success: oklch(87.099% 0.219 148.024);
+  --color-success-content: oklch(17.419% 0.043 148.024);
+  --color-warning: oklch(95.533% 0.134 112.757);
+  --color-warning-content: oklch(19.106% 0.026 112.757);
+  --color-error: oklch(68.22% 0.206 24.43);
+  --color-error-content: oklch(13.644% 0.041 24.43);
+  --radius-selector: 1rem;
+  --radius-field: 0.5rem;
+  --radius-box: 1rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 0;
+  --noise: 0;
+}
+
+/* color-base-muted não existe no daisyUI: o valor vem por tema, nos blocos acima. Aqui só se
+   registra o nome no Tailwind, para text-base-muted e border-base-muted existirem. Com
+   `reference`, a variável não é emitida, e o valor abaixo fica só como reserva do var(). */
+@theme reference {
+  --color-base-muted: currentColor;
+}
+
+/* Apelidos das cores de resultado. Com `inline`, a utilidade usa var(--color-success) direto e
+   segue o tema do elemento; com `static`, a variável --color-result-* existe também no CSS. */
+@theme inline static {
+  --color-result-correct: var(--color-success);
+  --color-result-wrong: var(--color-error);
+  --color-result-unrecognized: var(--color-warning);
+  --color-result-repeat: var(--color-info);
+  --color-result-not-understood: var(--color-neutral);
+}
+
+/* A escala de espaço do DS colide com a do Tailwind (p-5 é 20px e space-5 é 24px), por isso os
+   nomes explícitos: p-space-5, gap-space-5. Os breakpoints do DS são o md e o lg padrão. */
+@theme {
+  --font-sans: "Fira Sans", "Noto Sans", system-ui, sans-serif;
+  --default-mono-font-family: var(--font-sans);
+
+  --spacing-space-1: 4px;
+  --spacing-space-2: 8px;
+  --spacing-space-3: 12px;
+  --spacing-space-4: 16px;
+  --spacing-space-5: 24px;
+  --spacing-space-6: 32px;
+  --spacing-space-7: 48px;
+
+  --text-title-lg: 28px;
+  --text-title-lg--line-height: 34px;
+  --text-title-lg--font-weight: 600;
+  --text-title: 20px;
+  --text-title--line-height: 26px;
+  --text-title--font-weight: 600;
+  --text-prompt: 24px;
+  --text-prompt--line-height: 31px;
+  --text-prompt--font-weight: 600;
+  --text-body: 16px;
+  --text-body--line-height: 24px;
+  --text-body--font-weight: 400;
+  --text-body-sm: 14px;
+  --text-body-sm--line-height: 20px;
+  --text-body-sm--font-weight: 400;
+  --text-label: 13px;
+  --text-label--line-height: 18px;
+  --text-label--font-weight: 600;
+  --text-caption: 12px;
+  --text-caption--line-height: 16px;
+  --text-caption--font-weight: 400;
+  --text-ipa: 18px;
+  --text-ipa--line-height: 26px;
+  --text-ipa--font-weight: 400;
+
+  --spacing-touch: 44px;
+  --spacing-record: 80px;
+  --container-reading: 680px;
+  --container-panel: 1200px;
+  --container-nav: 256px;
+  --container-side: 360px;
+
+  /* Sem sombra (DS, "Forma e profundidade"): shadow-* e afins nem chegam a existir. */
+  --shadow-*: initial;
+  --inset-shadow-*: initial;
+  --drop-shadow-*: initial;
+  --text-shadow-*: initial;
+}
+
+/* A fonte é servida pelo próprio app: nada de CDN, porque ele roda na rede de casa. */
+@font-face {
+  font-family: "Fira Sans";
+  src: url("/fonts/FiraSans-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Fira Sans";
+  src: url("/fonts/FiraSans-Medium.ttf") format("truetype");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Fira Sans";
+  src: url("/fonts/FiraSans-SemiBold.ttf") format("truetype");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Regras globais do README do DS. Levam !important numa camada baixa para valer também sobre
+   os componentes do daisyUI, as utilidades e o estilo inline. */
+@layer base {
+  /* Nenhum itálico: o a itálico se parece com o ɑ, e no IPA são sons diferentes. */
+  html {
+    font-synthesis-style: none;
+  }
+
+  *,
+  ::before,
+  ::after,
+  ::placeholder {
+    font-style: normal !important;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-primary) !important;
+    outline-offset: 2px !important;
+  }
+
+  /* Sombras fixas do daisyUI, que depth: 0 não alcança. */
+  .modal-box,
+  .timeline-box,
+  .menu-horizontal details > ul {
+    box-shadow: none !important;
+  }
 }
 
 /* Add variants based on LiveView classes */

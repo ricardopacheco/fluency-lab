@@ -41,6 +41,7 @@ defmodule FluencyLabWeb.Router do
       pipe_through :browser
 
       live_dashboard "/dashboard", metrics: FluencyLabWeb.Telemetry
+      get "/theme", FluencyLabWeb.Dev.ThemeController, :show
     end
   end
 end
