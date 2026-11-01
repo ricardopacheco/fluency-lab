@@ -104,7 +104,7 @@ Todos os comandos rodam da raiz do repositório.
    O app o procura em `JUDGE_URL`; o padrão é esse endereço. Com ele de pé, `mix test --include integration` confere o contrato contra o serviço real.
 9. **Rodar no Docker:** as portas ficam só em `127.0.0.1`: o app na 4000, com o volume `./storage`, e o Judge na 8001, só com `./tmp/packs`, sem escrita. O Judge precisa do pacote do passo 6: sem pacote válido, ou com um pacote gerado de outro código do julgamento, ele fica de pé em 503, dizendo o motivo, e o app sobe assim mesmo.
    ```bash
-   cp .env.example .env   # e preencha o SECRET_KEY_BASE, como o arquivo explica
+   cp .env.example .env   # preencha o SECRET_KEY_BASE e, no Docker rootless, o APP_USER, como o arquivo explica
    docker compose up --build
    curl -X POST http://127.0.0.1:8001/v1/reload   # depois de gerar outro pacote, sem reiniciar
    ```

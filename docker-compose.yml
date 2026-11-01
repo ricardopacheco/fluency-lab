@@ -5,6 +5,8 @@ services:
       target: app
       args:
         APP_UID: ${APP_UID:-1000}
+    # No Docker rootless, o .env põe APP_USER=0: veja o .env.example.
+    user: ${APP_USER:-app}
     environment:
       SECRET_KEY_BASE: ${SECRET_KEY_BASE:?defina em .env; veja .env.example}
       PHX_HOST: ${PHX_HOST:-127.0.0.1}
