@@ -23,6 +23,10 @@ end
 config :fluency_lab, FluencyLabWeb.Endpoint,
   http: [port: String.to_integer(System.get_env("PORT", "4000"))]
 
+# O serviço de julgamento. O padrão é a porta que o docker-compose.yml publica nesta máquina.
+config :fluency_lab, FluencyLab.Judge.HTTP,
+  base_url: System.get_env("JUDGE_URL", "http://127.0.0.1:8001")
+
 if config_env() == :dev do
   # Reload browser tabs when matching files change.
   config :fluency_lab, FluencyLabWeb.Endpoint,

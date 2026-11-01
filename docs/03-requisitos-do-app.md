@@ -59,7 +59,7 @@ Quando você acerta, o app mostra os outros bons exemplos, porque aprender muita
 
 - **Autocorreção no meio da frase** (*"She work… she works"*): o app mostra um **lembrete breve** do tropeço e **pede para repetir** a frase inteira, sem tropeço. A tentativa com autocorreção vale **50**; a repetição seguinte conta normalmente.
 - **Lembretes breves** são uma forma de feedback em todo o app: mostram só o contraste, sem a explicação completa. Exemplos: *work → works*, *in Monday → on Monday*.
-- Hesitações (*uh*, *um*) são ignoradas antes de comparar com o gabarito.
+- Hesitações (*uh*, *um*) são ignoradas antes de tudo: das regras fixas e da comparação com o gabarito.
 
 ### Regras: biblioteca revisada e regras fixas
 

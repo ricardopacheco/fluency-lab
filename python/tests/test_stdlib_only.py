@@ -46,7 +46,7 @@ def test_judge_e_make_pack_rodam_sem_site_packages():
     code = f"""
 import sys
 sys.path.insert(0, {str(ROOT / "python")!r})
-from fluency.judge import frames, lint, normalize, snapshot
+from fluency.judge import frames, item, lint, normalize, pack, snapshot
 from fluency.content import make_pack
 assert lint.Linter().check("He work from home.")
 """

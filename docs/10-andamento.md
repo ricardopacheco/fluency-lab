@@ -36,7 +36,7 @@ Ao retomar, comece por aqui. Ao encerrar uma sessão, atualize este arquivo. Aqu
    4. **fluxos**: a navegação entre as telas e o drill passo a passo, [no canvas dos esboços](https://claude.ai/artifact/FgxuLBo1kpWkBbz7P2DS5Y), aprovados pelo usuário em 2026-10-30;
    5. ~~guardar as versões aprovadas em `prototyping/`~~: **feito** em 2026-10-30.
 3. ~~**Registro nos bons exemplos**~~ (item 56): **feito** em 2026-10-30, na `main` como `v0.7.0`, com a `verification-4`.
-4. **Construção do app**, com os agentes especializados, na branch `feat/esqueleto-do-drill`. A primeira entrega é o drill de ponta a ponta, sem voz, em 9 fatias (item 61): pacote de conteúdo, app e Docker, tema, `Judge`, carga no banco, tentativas e nota do dia, lógica do drill, tela e integração. Merge previsto como `v0.8.0`. As fatias 1 (pacote de conteúdo), 2 (app e Docker) e 3 (tema) estão prontas; o `docker compose up --build` da fatia 2 foi rodado pelo usuário em 2026-10-31, porque o Docker não está disponível onde o Claude trabalha. Pendências técnicas levantadas na reorganização:
+4. **Construção do app**, com os agentes especializados, na branch `feat/esqueleto-do-drill`. A primeira entrega é o drill de ponta a ponta, sem voz, em 9 fatias (item 61): pacote de conteúdo, app e Docker, tema, `Judge`, carga no banco, tentativas e nota do dia, lógica do drill, tela e integração. Merge previsto como `v0.8.0`. As fatias 1 (pacote de conteúdo), 2 (app e Docker), 3 (tema) e 4 (`Judge`) estão prontas. O Docker não está disponível onde o Claude trabalha, então só o usuário roda o `docker compose up --build`. No Docker rootless da máquina dele, o `app` não grava em `storage/`; a correção é o próximo passo. Pendências técnicas levantadas na reorganização:
    - conferir o sha256 ao baixar de novo (hoje o pipeline grava o novo sem comparar);
    - no manifesto, a transcrição do episódio não tem checksum, e a entrada do episódio não tem `fetched_at`;
    - a revisão diária fica, por enquanto, como no doc 04: um comando rodado à mão. Rever o melhor caminho ao implementar (usuário, 2026-10-30);
@@ -72,8 +72,10 @@ python3 -B -m fluency.content.eval_linters --scan 3000000 --report data/content/
 python3 -m fluency.reminders.make_ics               # gera o .ics dos lembretes
 python3 -B -m fluency.judge.snapshot --check        # compara o julgamento com o retrato (--write grava de novo)
 python3 -B -m fluency.content.make_pack             # gera o pacote de conteúdo em tmp/packs/; pede árvore limpa
-bin/mise-local exec -- sh -c 'cd python && uv run pytest'   # testes do Python
-bin/mise-local exec -- sh -c 'cd elixir && mix test'        # testes do Elixir (--include integration, com o Judge no Docker)
+bin/mise-local exec -- sh -c 'cd python && uv run --extra judge pytest'   # testes do Python
+bin/mise-local exec -- sh -c 'cd python && uv run --extra judge uvicorn fluency.services.judge:app --host 127.0.0.1 --port 8001'   # Judge na máquina; lê tmp/packs/current ou JUDGE_PACK
+bin/mise-local exec -- sh -c 'cd elixir && mix test'        # testes do Elixir (--include integration, com o Judge de pé em JUDGE_URL)
 bin/mise-local exec -- sh -c 'cd elixir && mix setup && mix phx.server'   # app na máquina, em http://127.0.0.1:4000
-docker compose up --build                           # app no Docker; pede o .env (veja o .env.example)
+docker compose up --build                           # app e Judge no Docker; pede o .env (veja o .env.example) e, para o Judge, o pacote
+curl -X POST http://127.0.0.1:8001/v1/reload        # o Judge lê o pacote current de novo, sem reiniciar
 ```

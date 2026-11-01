@@ -27,6 +27,8 @@ Instruções para o Claude neste projeto. A fonte da verdade das decisões é `d
 - Trabalhar **só dentro desta pasta**. Fora dela, nenhuma leitura e nenhuma escrita. A regra é inviolável e vale para o Claude, os agentes e as ferramentas que eles rodam (usuário, 2026-10-31).
   - Se uma tarefa precisar sair da pasta, parar e avisar o usuário, sem procurar outro caminho.
   - O mise roda por `bin/mise-local`, com tudo em `tmp/mise`.
+  - `/tmp` e o scratchpad do ambiente também são fora: temporários vão em `tmp/`, mesmo que o ambiente indique outro lugar.
+  - `git` e `docker` também rodam por `bin/mise-local exec --`, para não lerem a configuração da pasta do usuário.
 - **Toda memória do projeto fica aqui:** neste arquivo e em `docs/`. O projeto vai rodar em outra máquina.
 
 ## Regras absolutas

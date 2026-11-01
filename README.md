@@ -22,7 +22,7 @@ fluency-lab/
 ├── docs/            documentação do projeto: decisões, requisitos, arquitetura e andamento
 ├── data/            arquivos de dados, todos commitados: o material, o conjunto de referência,
 │                    os catálogos e o manifesto dos downloads, o CMUdict e os contratos
-├── python/          todo o código Python, no pacote fluency (julgamento, conteúdo,
+├── python/          todo o código Python, no pacote fluency (julgamento, serviços HTTP, conteúdo,
 │                    conjunto de referência, pipeline de downloads e lembretes)
 ├── elixir/          o app Phoenix
 ├── storage/         dados privados, fora do git: banco, gravações, áudio gerado e backups
@@ -48,7 +48,7 @@ fluency-lab/
 |---|---|---|
 | git | recente | Clonar e versionar |
 | Python | 3.14 | Os scripts de dados, conteúdo e conjunto de referência. Só a biblioteca padrão: não há nada para instalar. |
-| uv | 0.13.6, fixa no `mise.toml` | Os testes e, quando existirem, os serviços. O núcleo não tem dependências; os serviços declaram as suas em extras de `python/pyproject.toml`, e as versões ficam em `python/uv.lock`. |
+| uv | 0.13.6, fixa no `mise.toml` | Os testes e os serviços. O núcleo não tem dependências; os serviços declaram as suas em extras de `python/pyproject.toml`, e as versões ficam em `python/uv.lock`. |
 | Espaço em disco | 1,5 GB para os downloads básicos (tier 1); uns 30 GB com tudo | Os downloads, em `tmp/downloads/` |
 | Erlang e Elixir | 29.1.2 e 1.20.5-otp-29, fixas no `mise.toml` | O app, na máquina |
 | Docker | recente | O app e os serviços em contêiner |
@@ -85,7 +85,7 @@ Todos os comandos rodam da raiz do repositório.
    Os arquivos gerados (`items.jsonl` e os `REVIEW.md`) devem sair idênticos aos commitados: `git status` limpo.
 5. **Rodar os testes** (não precisa de download):
    ```bash
-   bin/mise-local exec -- sh -c 'cd python && uv run pytest'
+   bin/mise-local exec -- sh -c 'cd python && uv run --extra judge pytest'
    ```
 6. **Gerar o pacote de conteúdo**, a partir de uma árvore limpa, com tudo em `reviewed`:
    ```bash
@@ -96,12 +96,19 @@ Todos os comandos rodam da raiz do repositório.
    bin/mise-local exec -- sh -c 'cd elixir && mix setup && mix phx.server'   # http://127.0.0.1:4000
    bin/mise-local exec -- sh -c 'cd elixir && mix test'
    ```
-8. **Rodar o app no Docker:** a porta fica só em `127.0.0.1:4000`, e o único volume é `./storage`.
+8. **Rodar o serviço de julgamento na máquina:** ele lê `tmp/packs/current` (ou a pasta do `JUDGE_PACK`) e só recebe texto. O contrato está em [`data/contracts/judge/v1.json`](data/contracts/judge/v1.json).
+   ```bash
+   bin/mise-local exec -- sh -c 'cd python && uv run --extra judge uvicorn fluency.services.judge:app --host 127.0.0.1 --port 8001'
+   curl http://127.0.0.1:8001/v1/health
+   ```
+   O app o procura em `JUDGE_URL`; o padrão é esse endereço. Com ele de pé, `mix test --include integration` confere o contrato contra o serviço real.
+9. **Rodar no Docker:** as portas ficam só em `127.0.0.1`: o app na 4000, com o volume `./storage`, e o Judge na 8001, só com `./tmp/packs`, sem escrita. O Judge precisa do pacote do passo 6: sem pacote válido, ou com um pacote gerado de outro código do julgamento, ele fica de pé em 503, dizendo o motivo, e o app sobe assim mesmo.
    ```bash
    cp .env.example .env   # e preencha o SECRET_KEY_BASE, como o arquivo explica
    docker compose up --build
+   curl -X POST http://127.0.0.1:8001/v1/reload   # depois de gerar outro pacote, sem reiniciar
    ```
-   Este passo ainda vai trazer os serviços Python, o HTTPS local e a restauração do backup ([07](docs/07-pontos-em-aberto.md), item 2).
+   Depois de mudar o código do julgamento, são três passos: commit, pacote novo e `docker compose up --build`. Este passo ainda vai trazer os outros serviços Python, o HTTPS local e a restauração do backup ([07](docs/07-pontos-em-aberto.md), item 2).
 
 ## Documentos
 

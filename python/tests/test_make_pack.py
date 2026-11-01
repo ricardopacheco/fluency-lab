@@ -195,6 +195,27 @@ def test_codigo_do_julgamento_novo_cria_versao(repo):
     assert current_name(repo) != first
 
 
+@pytest.mark.parametrize("module", ["item.py", "pack.py"])
+def test_novos_modulos_do_julgamento_entram_no_codigo(repo, module):
+    assert make(repo).returncode == 0
+    first = current_name(repo)
+    with open(repo / "python/fluency/judge" / module, "a", encoding="utf-8") as f:
+        f.write("\n# mudança\n")
+    commit_all(repo)
+    assert make(repo).returncode == 0
+    assert current_name(repo) != first
+
+
+def test_camada_http_nao_entra_no_codigo_do_julgamento(repo):
+    assert make(repo).returncode == 0
+    before = versions(repo)
+    with open(repo / "python/fluency/services/judge.py", "a", encoding="utf-8") as f:
+        f.write("\n# mudança\n")
+    commit_all(repo)
+    assert make(repo).returncode == 0
+    assert versions(repo) == before
+
+
 def test_mudar_o_retrato_nao_cria_versao(repo):
     assert make(repo).returncode == 0
     before = versions(repo)

@@ -11,6 +11,8 @@ config :fluency_lab,
   ecto_repos: [FluencyLab.Repo],
   generators: [timestamp_type: :utc_datetime]
 
+config :fluency_lab, FluencyLab.Judge, impl: FluencyLab.Judge.HTTP
+
 # Configure the endpoint
 config :fluency_lab, FluencyLabWeb.Endpoint,
   url: [host: "localhost"],

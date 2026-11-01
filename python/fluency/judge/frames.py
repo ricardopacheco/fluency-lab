@@ -13,6 +13,9 @@ sem pontuação, contrações sem ambiguidade expandidas).
 
 judge() dá os três resultados (docs/03, respostas pessoais): as regras fixas
 rodam antes dos moldes.
+
+Frames guarda as lacunas e o cache de uma pasta de dados, para cada pacote carregado ter os seus. As
+funções soltas (matches, judge...) usam o Frames de data/ ou de FLUENCY_DATA, lido no primeiro uso.
 """
 
 import json
@@ -72,11 +75,7 @@ def load_slots(path=SLOTS_FILE, closed=False):
     return resolved
 
 
-SLOTS = load_slots()
-CLOSED_SLOTS = load_slots(closed=True)
-
-
-def _translate(frame, slots=SLOTS):
+def _translate(frame, slots):
     """Cada palavra ou lacuna vira ' ' + átomo; a resposta normalizada é
     comparada com um espaço na frente. Assim um trecho opcional leva o próprio
     espaço junto: 'I [usually] wake' → ' i(?: usually)? wake'."""
@@ -105,32 +104,69 @@ def _translate(frame, slots=SLOTS):
     return "^" + "".join(out) + "$"
 
 
-@lru_cache(maxsize=None)
+class Frames:
+    """Os moldes sobre as lacunas de um slots.json, com o próprio cache."""
+
+    def __init__(self, slots_file):
+        self.slots = load_slots(slots_file)
+        self.closed_slots = load_slots(slots_file, closed=True)
+        self._compiled = {}
+
+    def compile(self, frame, closed=False):
+        key = (frame, closed)
+        if key not in self._compiled:
+            self._compiled[key] = re.compile(_translate(frame, self.closed_slots if closed else self.slots))
+        return self._compiled[key]
+
+    def matches(self, frame, answer, closed=False):
+        return bool(self.compile(frame, closed).match(" " + normalize(answer)))
+
+    def via_open_slot(self, frames, answer):
+        """A resposta só é aceita com uma lacuna aberta (profissão, tarefa, empresa, lugar):
+        o app diz "certo", e a tentativa também vai para a revisão diária."""
+        return any(self.matches(f, answer) for f in frames) and not any(self.matches(f, answer, closed=True) for f in frames)
+
+    def judge(self, frames, answer, linter, linters_off=()):
+        """(resultado, achados das regras fixas, conflito). Resultado: "certo",
+        "errado" (uma regra fixa disparou) ou "nao_reconhecido" (nenhum molde
+        aceitou e nenhuma regra disparou). Conflito: a regra disparou e um molde
+        também aceitou; a tentativa vai para a revisão, para achar falso positivo.
+        linters_off: regras fixas que não valem no item (I have 8 years, de experiência)."""
+        hits = [h for h in linter.check(answer) if h["linter"] not in linters_off]
+        accepted = any(self.matches(f, answer) for f in frames)
+        if hits:
+            return "errado", hits, accepted
+        return ("certo" if accepted else "nao_reconhecido"), [], False
+
+
+@lru_cache(maxsize=1)
+def default_frames():
+    return Frames(SLOTS_FILE)
+
+
 def compile_frame(frame, closed=False):
-    return re.compile(_translate(frame, CLOSED_SLOTS if closed else SLOTS))
+    return default_frames().compile(frame, closed)
 
 
 def matches(frame, answer, closed=False):
-    return bool(compile_frame(frame, closed).match(" " + normalize(answer)))
+    return default_frames().matches(frame, answer, closed)
 
 
 def via_open_slot(frames, answer):
-    """A resposta só é aceita com uma lacuna aberta (profissão, tarefa, empresa, lugar):
-    o app diz "certo", e a tentativa também vai para a revisão diária."""
-    return any(matches(f, answer) for f in frames) and not any(matches(f, answer, closed=True) for f in frames)
+    return default_frames().via_open_slot(frames, answer)
 
 
 def judge(frames, answer, linter, linters_off=()):
-    """(resultado, achados das regras fixas, conflito). Resultado: "certo",
-    "errado" (uma regra fixa disparou) ou "nao_reconhecido" (nenhum molde
-    aceitou e nenhuma regra disparou). Conflito: a regra disparou e um molde
-    também aceitou; a tentativa vai para a revisão, para achar falso positivo.
-    linters_off: regras fixas que não valem no item (I have 8 years, de experiência)."""
-    hits = [h for h in linter.check(answer) if h["linter"] not in linters_off]
-    accepted = any(matches(f, answer) for f in frames)
-    if hits:
-        return "errado", hits, accepted
-    return ("certo" if accepted else "nao_reconhecido"), [], False
+    return default_frames().judge(frames, answer, linter, linters_off)
+
+
+def __getattr__(name):
+    # Lidos só se alguém pedir: o serviço carrega o próprio pacote, e no Docker data/ não existe.
+    if name == "SLOTS":
+        return default_frames().slots
+    if name == "CLOSED_SLOTS":
+        return default_frames().closed_slots
+    raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
 
 
 if __name__ == "__main__":

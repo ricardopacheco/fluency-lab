@@ -68,7 +68,7 @@ def not_reviewed(data):
 
 def snapshot_problems():
     """Um pacote não sai com o julgamento diferente do retrato gravado."""
-    from fluency.judge.snapshot import SNAPSHOT, build, differences   # aqui: importar o julgamento já lê data/
+    from fluency.judge.snapshot import SNAPSHOT, build, differences   # aqui: o serviço usa este módulo, e o retrato fica fora da imagem dele
 
     if not SNAPSHOT.exists():
         return [f"{SNAPSHOT} não existe: grave com fluency.judge.snapshot --write"]

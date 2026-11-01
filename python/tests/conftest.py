@@ -3,6 +3,7 @@
 Assim eles passam com a árvore suja, e a recusa de árvore suja do make_pack é testada de verdade.
 """
 
+import json
 import os
 import shutil
 import subprocess
@@ -50,6 +51,31 @@ def replace_in_file(path, old, new):
     text = path.read_text(encoding="utf-8")
     assert old in text
     path.write_text(text.replace(old, new, 1), encoding="utf-8")
+
+
+def clone_pack(source, packs, version, change=None):
+    """Uma versão nova de um pacote pronto, com o manifesto certo, sem rodar o make_pack. change(pasta) mexe nela."""
+    from fluency.content.make_pack import MANIFEST, _sha256, content_digest
+
+    folder = packs / version
+    shutil.copytree(Path(source).resolve(), folder)
+    if change:
+        change(folder)
+    manifest = json.loads((folder / MANIFEST).read_text(encoding="utf-8"))
+    files = {p.relative_to(folder).as_posix(): p.read_bytes() for p in folder.rglob("*") if p.is_file() and p.name != MANIFEST}
+    manifest["files"] = {rel: {"sha256": _sha256(data), "bytes": len(data)} for rel, data in files.items()}
+    manifest["content_sha256"] = content_digest(manifest["files"])
+    manifest["version"] = version
+    (folder / MANIFEST).write_text(json.dumps(manifest, ensure_ascii=False), encoding="utf-8")
+    return folder
+
+
+def point_current(packs, version):
+    """Troca o link current como o make_pack troca."""
+    from fluency.content.make_pack import switch_current
+
+    switch_current(packs, version)
+    return packs / "current"
 
 
 @pytest.fixture(scope="session")

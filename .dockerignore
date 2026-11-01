@@ -3,6 +3,18 @@
 *
 !elixir/
 
+# O Judge: só o que o serviço importa. Os pacotes vêm do volume, e data/ fica de fora.
+!python/pyproject.toml
+!python/uv.lock
+!python/fluency/__init__.py
+!python/fluency/paths.py
+!python/fluency/content/__init__.py
+!python/fluency/content/make_pack.py
+!python/fluency/judge/
+!python/fluency/services/
+python/fluency/judge/snapshot.py
+python/**/__pycache__/
+
 # O que é gerado em elixir/ fica de fora; o build gera de novo.
 elixir/_build/
 elixir/deps/

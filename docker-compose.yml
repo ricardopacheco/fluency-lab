@@ -8,6 +8,11 @@ services:
     environment:
       SECRET_KEY_BASE: ${SECRET_KEY_BASE:?defina em .env; veja .env.example}
       PHX_HOST: ${PHX_HOST:-127.0.0.1}
+      JUDGE_URL: http://judge:8000
+    depends_on:
+      # Só a ordem de subida: o app fica de pé mesmo com o Judge em 503, e avisa depois.
+      judge:
+        condition: service_started
     ports:
       # Só nesta máquina: a porta nunca fica aberta à rede.
       - "127.0.0.1:4000:4000"
@@ -19,4 +24,18 @@ services:
       timeout: 5s
       retries: 3
       start_period: 20s
+    restart: unless-stopped
+
+  judge:
+    build:
+      context: .
+      target: judge
+    environment:
+      JUDGE_PACK: /packs/current
+    ports:
+      # Só nesta máquina: o app na máquina e os testes :integration usam esta porta.
+      - "127.0.0.1:8001:8000"
+    volumes:
+      # Só os pacotes, sem escrita. Sem ./storage: o Judge nunca enxerga áudio nem o banco (Regra 1).
+      - ./tmp/packs:/packs:ro
     restart: unless-stopped

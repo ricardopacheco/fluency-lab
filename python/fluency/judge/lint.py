@@ -61,7 +61,7 @@ def load_cmudict(path=CMUDICT):
 
 
 class Linter:
-    def __init__(self, directory=LINTERS_DIR):
+    def __init__(self, directory=LINTERS_DIR, cmudict=CMUDICT):
         lexicon = json.loads((directory / "lexicon.json").read_text(encoding="utf-8"))
         config = json.loads((directory / "linters.json").read_text(encoding="utf-8"))
         lists = build_lists(lexicon)
@@ -74,7 +74,7 @@ class Linter:
             compiled["before_regex"] = [re.compile(expand(p, lists)) for p in spec.get("unless_before", [])]
             self.rules.append(compiled)
         # Carrega aqui, e não na primeira frase: sem o dicionário, o processo para antes de julgar.
-        self.first_phone = load_cmudict() if any(r.get("special") == "a_an" for r in self.rules) else {}
+        self.first_phone = load_cmudict(cmudict) if any(r.get("special") == "a_an" for r in self.rules) else {}
 
     def check(self, text):
         original = " ".join(text.replace("’", "'").replace("‘", "'").split())

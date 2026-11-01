@@ -32,7 +32,7 @@ A GPU de 4 GB fica só para o LLM. Transcrição, voz, pronúncia e julgamento r
 |---|---|---|---|
 | Interface e lógica | Phoenix LiveView, com Phoenix Channels para o áudio | — | Dell |
 | Banco | SQLite via `ecto_sqlite3` | — | Dell, em `storage/` |
-| Julgamento das respostas | Serviço Python com o mesmo código do pipeline de conteúdo: o pacote `fluency.judge`, com o normalizador (`normalize.py`), as regras fixas (`lint.py`) e os moldes (`frames.py`). Uma implementação só, e as medições feitas continuam valendo. A regra do *a/an* depende do CMUdict, que fica commitado em `data/` (licença BSD; 2026-10-27). | — | Dell (CPU) |
+| Julgamento das respostas | Serviço Python com o mesmo código do pipeline de conteúdo: o pacote `fluency.judge`, com o normalizador (`normalize.py`), as regras fixas (`lint.py`) e os moldes (`frames.py`). Uma implementação só, e as medições feitas continuam valendo. A regra do *a/an* depende do CMUdict, que fica commitado em `data/` (licença BSD; 2026-10-27). A camada HTTP é FastAPI (item 61), em `fluency.services.judge`, e lê o pacote do volume `./tmp/packs`, sem escrita e sem enxergar `storage/`. O contrato está em [`data/contracts/judge/v1.json`](../data/contracts/judge/v1.json). | — | Dell (CPU) |
 | Transcrição para exibir | Parakeet TDT 0.6B v2 (int8) | faster-whisper small.en (int8) | CPU |
 | Transcrição como prova | Parakeet CTC ou wav2vec2 CTC | — | CPU |
 | Pronúncia | `facebook/wav2vec2-lv-60-espeak-cv-ft` + espeak-ng. Avaliar o OpenPronounce (MIT) como ponto de partida. | Montreal Forced Aligner | CPU |

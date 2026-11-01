@@ -24,12 +24,12 @@
 Decidida pelo usuário em 2026-10-27 e aplicada na branch `chore/estrutura-de-pastas`. A árvore de pastas, com o que vai em cada uma, fica no [README](../README.md#como-o-projeto-está-organizado).
 
 - **`data/`** é commitado obrigatoriamente; **`storage/`** (dados privados) e **`tmp/`** (descartável) ficam fora do git, só com o `.keep`. Os formatos dos dados ficam no [`data/README.md`](../data/README.md).
-- **`python/`** tem todo o código Python, no pacote `fluency`. O núcleo do julgamento (`fluency.judge`: normalizador, regras fixas e moldes) é o código que o serviço `Judge` vai usar (item 51); `fluency.paths` reúne os caminhos.
+- **`python/`** tem todo o código Python, no pacote `fluency`. O núcleo do julgamento (`fluency.judge`: normalizador, regras fixas, moldes e `judge_item`) é o código que o serviço `Judge` usa (item 51); `fluency.paths` reúne os caminhos.
 - **`elixir/`** tem o app Phoenix; a documentação gerada pelo Elixir fica na raiz dele. **`devops/`** nasce se forem precisos scripts de setup, e **`prototyping/`** na sessão de design.
 - **Docker:** `Dockerfile` e `docker-compose.yml` ficam na raiz (usuário, 2026-10-31). Cada serviço é um alvo do mesmo `Dockerfile`, e o `.dockerignore` é uma lista de permissão, para nada de `storage/` entrar numa imagem.
 - **Elixir e Erlang na máquina:** as versões ficam no `mise.toml` e casam com a imagem do Docker. Os comandos rodam por `bin/mise-local`, com tudo em `tmp/mise`.
 - **Dependências do Python:** `python/pyproject.toml`, com as versões em `python/uv.lock`. O núcleo só usa a biblioteca padrão, e cada serviço declara as suas num extra.
-- A organização interna dos serviços em `python/` e de `elixir/` será decidida passo a passo, com os agentes especializados.
+- **Serviços Python:** ficam em `fluency.services`, um módulo por serviço, só com a camada HTTP. A regra de julgamento continua em `fluency.judge`, para a camada HTTP não entrar no `judge_code_sha256` (proposta dos agentes, na fatia 4). O resto da organização interna de `python/` e de `elixir/` será decidido passo a passo, com os agentes especializados.
 - Os arquivos de `storage/` ficam num serviço compatível com S3, local, usado pelo Elixir e pelo Python; a ferramenta será decidida depois ([05](05-arquitetura.md#dados-e-backup)).
 
 ## Frontend
@@ -104,7 +104,7 @@ Decidido pelo usuário em 2026-10-27 ([07](07-pontos-em-aberto.md), item 14).
 - **Implementação real:** HTTP para o serviço Python (ou o Ollama, no `Tutor`).
 - **Nos testes de unidade:** Mox. Cada teste diz o que o serviço devolve e confere a chamada; as expectativas ficam isoladas por processo, então os testes rodam em paralelo.
 - **No desenvolvimento:** o `Speech` falso transforma o texto digitado nas duas transcrições, e duas versões separadas por `|` simulam a divergência do ouvinte exigente. O `Judge` é o real, porque roda nesta máquina, no Docker.
-- **Contratos:** exemplos de chamada e resposta em JSON, guardados no repositório e usados pelos testes dos dois lados (Mox no Elixir e testes do serviço Python), para o falso não se afastar do real.
+- **Contratos:** exemplos de chamada e resposta em JSON, guardados no repositório e usados pelos testes dos dois lados (Mox no Elixir e testes do serviço Python), para o falso não se afastar do real. O uso do `Judge`, com os erros e os tempos, está no [README do app](../elixir/README.md#judge).
 - A configuração de cada ambiente escolhe a implementação. Assim, toda a regra de negócio é testável aqui, sem IA.
 
 ### Testes
@@ -116,7 +116,7 @@ Decidido pelo usuário em 2026-10-27 ([07](07-pontos-em-aberto.md), item 14).
   | Tag | Precisa de | Onde roda |
   |---|---|---|
   | (nenhuma) | Nada externo | Aqui e no Dell (`mix test`) |
-  | `:integration` | O `Judge` real, no Docker | Aqui, com `mix test --include integration` |
+  | `:integration` | O `Judge` real, em `JUDGE_URL`; por padrão, `127.0.0.1:8001`, a porta do Docker e da máquina | Aqui, com `mix test --include integration` |
   | `:requires_ai` | O `Speech` real e, na Fase 4, o `Tutor` | No Dell, com `mix test --include requires_ai` |
 
   As duas tags ficam excluídas por padrão em `test_helper.exs`. Assim nada fica esquecido como `:skip`: o teste existe e roda no lugar certo.

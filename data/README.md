@@ -8,7 +8,7 @@ Tudo nesta pasta é commitado. Os downloads ficam em `tmp/downloads/` (fora do g
 |---|---|
 | `content/` | O material de estudo: a lição 1, as regras, as regras fixas, as listas dos moldes e as fichas de contrações |
 | `golden-set/` | O conjunto de referência, que mede os corretores. Tem o [próprio README](golden-set/README.md). |
-| `contracts/` | Os contratos em JSON compartilhados com o Elixir. Hoje, o [retrato do julgamento](#contractsjudgesnapshotjsonl-o-retrato-do-julgamento). |
+| `contracts/` | Os contratos em JSON compartilhados com o Elixir. Hoje, o [retrato do julgamento](#contractsjudgesnapshotjsonl-o-retrato-do-julgamento) e o [contrato do serviço](#contractsjudgev1json-o-contrato-do-serviço). |
 | `pipeline/` | As fontes de download, os catálogos de episódios e o manifesto dos downloads |
 | `reminders/` | Os lembretes provisórios, em `.ics` |
 | `cmudict/` | O dicionário de pronúncia CMUdict (licença BSD), usado pela regra fixa do *a/an* |
@@ -50,7 +50,7 @@ Campos de cada tipo:
 | `prompt.from`, `prompt.cue` | em `transform` | A frase de partida e a pista: `(she)`, `(my brother)`, `(they)`, `(negative)`, `(question)` ou `(right now)` |
 | `prompt.question` | em `frame` | A pergunta pessoal |
 | `prompt.situation_pt` | em `chunk` | A situação, em português |
-| `accepted` | em `cue_pt`, `transform` e `chunk` | As respostas aceitas, comparadas depois do normalizador (`python/fluency/judge/normalize.py`) |
+| `accepted` | em `cue_pt`, `transform` e `chunk` | As respostas aceitas, comparadas depois do normalizador (`python/fluency/judge/normalize.py`). `...`, em qualquer posição, aceita continuação livre, inclusive vazia, e a resposta aceita só assim também vai à revisão diária. |
 | `frames` | em `frame` | Os moldes (sintaxe [abaixo](#sintaxe-dos-moldes)) |
 | `model_answer` | em `frame` | A resposta modelo |
 | `structure` | em `frame` | 1 a 3 estruturas, mostradas depois de uma resposta não reconhecida (sintaxe [abaixo](#a-estrutura-tem-outra-sintaxe)) |
@@ -393,8 +393,52 @@ O que o normalizador, as regras fixas e os moldes respondem hoje, um caso por li
 | `form` | Cada frase de `accepted`, `model_answer` e `examples` | `source`, `id`, `field`, `normalized`; nos itens `frame`, também `result`, `conflict`, `open_slot` |
 | `linter_test` | Cada frase de `tests` de `linters.json` | `id`, `expect` (`hit` ou `miss`) |
 | `golden` | Cada frase do conjunto de referência (`text` e `accepted`) | `id`, `field`, `normalized` |
+| `judge_item` | O que `judge_item()` responde: as baterias nos itens `frame` e, em cada item, as formas aceitas, hesitações, vazio, resposta fora da lista e regra fixa. Vem no fim do arquivo. | `source`, `id`, `type`, `variant`, `result`, `conflict`, `review` |
 
-`hits` é a lista de achados de `Linter.check()`: `linter`, `rule_id`, `type`, `span`, `start` e `end`. `result` é `certo`, `errado` ou `nao_reconhecido`, de `frames.judge()`, e `open_slot` diz se a resposta só foi aceita por uma lacuna aberta.
+`hits` é a lista de achados de `Linter.check()`: `linter`, `rule_id`, `type`, `span`, `start` e `end`. `result` é `certo`, `errado` ou `nao_reconhecido`, de `frames.judge()` ou `judge_item()`; `open_slot` diz se a resposta só foi aceita por uma lacuna aberta, e `review` traz os motivos para ir à revisão diária.
+
+## `contracts/judge/v1.json`: o contrato do serviço
+
+O que o serviço de julgamento (`python/fluency/services/judge.py`) recebe e responde, com exemplos de item real da lição 1. O teste do Python (`test_judge_contract.py`) confere cada exemplo contra o serviço de verdade, e o Elixir usa o mesmo arquivo ([08](../docs/08-construcao-do-app.md#serviços-externos-atrás-de-interfaces-behaviours)). Mudança que quebra quem consome vira um `v2.json`.
+
+| Chave | O que é |
+|---|---|
+| `limits` | Os limites do pedido, iguais às constantes do serviço |
+| `values` | Os valores de `result` e de `review` |
+| `volatile` | Os campos que mudam com o pacote e o código (`pack_version`, `judge_code_sha256`, `problems`). Nos exemplos são amostras: confira o formato. |
+| `fields` | Os campos de cada corpo: pedido, julgamento, achado, erro e estado |
+| `states` | Em que estado o serviço está em cada exemplo: `loaded`, `no_pack` ou `current_altered` |
+| `examples` | `name`, `state`, `method`, `path`, `request` (ou `raw_body_bytes`), `status` e `response` |
+
+| Rota | Respostas |
+|---|---|
+| `POST /v1/judge` | 200 com `pack_version`, `result`, `hits` e `review`; 404 item desconhecido; 413 corpo acima do limite; 422 pedido inválido (campo a mais, limite, base64), sem devolver a resposta enviada; 503 sem pacote, nunca um julgamento |
+| `GET /v1/health` | 200 com `status`, `pack_version` e `judge_code_sha256`; 503 sem pacote válido, com `problems` |
+| `POST /v1/reload` | Lê o `current` de novo e roda o `verify_pack`, inclusive o código do julgamento. 200 com a versão nova; 409 com `problems`, e o que estava carregado continua |
+
+**Os motivos de `review`** ([03](../docs/03-requisitos-do-app.md#comparação-das-respostas)):
+
+| Motivo | Quando |
+|---|---|
+| `conflito` | Uma regra fixa disparou e a lista ou o molde também aceitou. O resultado é `errado`. |
+| `lacuna_aberta` | `certo` só por uma lacuna aberta |
+| `reticencias` | `certo` só por uma forma com `...` |
+| `nao_reconhecido` | Toda tentativa não reconhecida, inclusive a transcrição vazia |
+
+**Como `judge_item()` julga** (`python/fluency/judge/item.py`):
+
+- **Hesitações:** `uh` e `um`, em qualquer caixa, saem antes de tudo, com a vírgula em volta (*He, um, work* → *He work*, para a regra fixa ver). Reticências e dois-pontos colados saem junto, e o fim de frase fica (*Where you work, um?* continua pergunta). *umbrella*, *mum*, *uh-huh* e *um-hum* não são hesitação. Nenhuma forma do conteúdo tem essas palavras, e um teste confere.
+- **Vazio:** sem nenhuma palavra depois disso, é `nao_reconhecido` em todos os tipos.
+- **`start` e `end`** dos achados contam na resposta sem hesitações e com os espaços colapsados. Para marcar o trecho na tela, use `span`, que é o texto como foi falado.
+
+**Limites do pedido** (proposta do Claude, a aprovar pelo usuário; os números são medidos, menos onde se diz):
+
+| Limite | Valor | De onde vem |
+|---|---|---|
+| `answer_max_chars` | 1.000 | A resposta mais longa de todo o material (3.030 frases: formas, baterias e conjunto de referência) tem 76 caracteres. 1.000 são cerca de 170 palavras, um minuto de fala pela estimativa do Claude. Com ele, o pior caso achado de moldes e regras fixas foi de cerca de 25 ms por resposta, em 84.660 tentativas construídas a partir dos moldes. |
+| `word_max_chars` | 64 | A maior palavra do CMUdict tem 28 caracteres. Acima de 64 é base64 ou lixo, e não fala (o dobro, com folga, é estimativa do Claude). |
+| `item_id_max_chars` | 64 | Estimativa do Claude: os IDs de hoje têm 7. |
+| `body_max_bytes` | 6.128 | O pior JSON válido: cada caractere como `\uXXXX`, mais os nomes dos campos. É conferido antes de ler o corpo, então áudio não chega à memória. |
 
 ## `tmp/packs/`: o pacote de conteúdo
 
@@ -415,9 +459,10 @@ tmp/packs/
 ```
 
 - **A mesma estrutura de `data/`:** com `FLUENCY_DATA=tmp/packs/current`, o mesmo código lê o pacote. O caminho é resolvido na importação, então quem já abriu fica na versão que abriu.
+- **O serviço troca de pacote sem reiniciar:** `fluency.judge.pack.Pack` lê uma pasta, com as próprias lacunas, regras fixas e cache, sem passar pelo `FLUENCY_DATA`. O `JUDGE_PACK` diz a pasta (padrão: `tmp/packs/current`), e o link é resolvido uma vez por leitura, para nunca misturar duas versões.
 - **Ficam de fora:** o que serve só para montar ou medir: `handwritten.json`, `registers.json`, baterias, verificações, os `REVIEW.md` e `EVAL.md`, o conjunto de referência e o retrato.
 - **Recusas:** árvore do git suja, qualquer item, regra ou ficha que não esteja em `reviewed`, dizendo qual, e julgamento diferente do retrato (`fluency.judge.snapshot`).
-- **Sem mudança, sem versão nova:** com o conteúdo e o código do julgamento iguais aos do `current`, o comando só avisa. Um commit só de documentação não gera versão. O código do julgamento é `python/fluency/judge/*.py`, menos o `snapshot.py`.
+- **Sem mudança, sem versão nova:** com o conteúdo e o código do julgamento iguais aos do `current`, o comando só avisa. Um commit só de documentação não gera versão. O código do julgamento é `python/fluency/judge/*.py`, menos o `snapshot.py`; a camada HTTP (`python/fluency/services/`) não muda resultado e fica de fora.
 - **Versão:** data local e sequência do dia (`2026.10.30-1`, regra 6 da carga).
 
 `manifest.json`:
@@ -439,7 +484,7 @@ Os lembretes provisórios até o app existir, para adicionar ao calendário do c
 
 ## Como regenerar e validar
 
-Sempre da raiz do repositório, no formato `PYTHONPATH=python python3 -B -m fluency.<pacote>.<script>`. O `-B` evita gravar `__pycache__`. O passo a passo do setup está no [README](../README.md#passo-a-passo). Os testes rodam com `bin/mise-local exec -- sh -c 'cd python && uv run pytest'`.
+Sempre da raiz do repositório, no formato `PYTHONPATH=python python3 -B -m fluency.<pacote>.<script>`. O `-B` evita gravar `__pycache__`. O passo a passo do setup está no [README](../README.md#passo-a-passo). Os testes rodam com `bin/mise-local exec -- sh -c 'cd python && uv run --extra judge pytest'`; o extra `judge` traz o FastAPI, porque eles sobem o serviço.
 
 | Comando | O que faz | Grava | Precisa do download |
 |---|---|---|---|
