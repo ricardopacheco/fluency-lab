@@ -76,7 +76,7 @@ ARG APP_UID=1000
 
 # O curl serve ao healthcheck do docker-compose.yml.
 RUN apt-get update -y \
-    && apt-get install -y --no-install-recommends curl libncurses6 libstdc++6 openssl \
+    && apt-get install -y --no-install-recommends curl libncurses6 libsctp1 libstdc++6 openssl \
     && rm -rf /var/lib/apt/lists/* \
     && useradd --create-home --uid "${APP_UID}" app \
     && mkdir /app /storage \
