@@ -36,7 +36,22 @@ Ao retomar, comece por aqui. Ao encerrar uma sessão, atualize este arquivo. Aqu
    4. **fluxos**: a navegação entre as telas e o drill passo a passo, [no canvas dos esboços](https://claude.ai/artifact/FgxuLBo1kpWkBbz7P2DS5Y), aprovados pelo usuário em 2026-10-30;
    5. ~~guardar as versões aprovadas em `prototyping/`~~: **feito** em 2026-10-30.
 3. ~~**Registro nos bons exemplos**~~ (item 56): **feito** em 2026-10-30, na `main` como `v0.7.0`, com a `verification-4`.
-4. **Construção do app**, com os agentes especializados, na branch `feat/esqueleto-do-drill`. A primeira entrega é o drill de ponta a ponta, sem voz, em 9 fatias (item 61): pacote de conteúdo, app e Docker, tema, `Judge`, carga no banco, tentativas e nota do dia, lógica do drill, tela e integração. Merge previsto como `v0.8.0`. As fatias 1 (pacote de conteúdo), 2 (app e Docker), 3 (tema) e 4 (`Judge`) estão prontas. O Docker não está disponível onde o Claude trabalha, então só o usuário roda o `docker compose up --build`. No Docker rootless da máquina dele, o `app` não grava em `storage/`; a correção é o próximo passo. Pendências técnicas levantadas na reorganização:
+4. **Construção do app**, com os agentes especializados, na branch `feat/esqueleto-do-drill`. A primeira entrega é o drill de ponta a ponta, sem voz, em 9 fatias (item 61): pacote de conteúdo, app e Docker, tema, `Judge`, carga no banco, tentativas e nota do dia, lógica do drill, tela e integração. Merge previsto como `v0.8.0`. As fatias 1 (pacote de conteúdo), 2 (app e Docker), 3 (tema) e 4 (`Judge`) estão prontas, e o `app` e o `judge` subiram no Docker do usuário em 2026-11-01. **A próxima é a fatia 5.**
+   - **Ao retomar:**
+     - cada fatia passa por um agente especializado, é conferida pelo Claude e apresentada ao usuário, e só tem commit depois da aprovação dele;
+     - o Docker não está disponível onde o Claude trabalha, então só o usuário roda o `docker compose up --build`, fora do ai-jail. O Docker dele é rootless, e o `.env` dele já tem `APP_USER=0`;
+     - depois de mudar o código do julgamento: commit, `make_pack` (por `bin/mise-local exec --`) e `docker compose up --build`. O pacote atual é o `2026.10.31-2`.
+   - **Fatia 5:** `Content` e `Settings`, com a carga idempotente do pacote. Proposta do Claude, a confirmar com o usuário: o `app` lê `./tmp/packs` sem escrita, como o `judge`. O app compara `status.pack_version` com a versão carregada, porque `health/0` e `reload/0` não recebem versão.
+   - **Fatia 6:** `Attempts` e nota do dia.
+   - **Fatia 7:** `Drills.Session` pura e `Speech` falso. Cuidar da resposta guardada em `assign` do LiveView, que aparece em relatório de crash.
+   - **Fatia 8:** a tela do drill. Conferir o contorno duplo no foco de `<label class="input">` e o `font-bold` de `core_components.ex`, que pede um peso 700 que a fonte não tem.
+   - **Fatia 9:** integração e documentação. No merge, alinhar a versão do `mix.exs` (hoje `0.1.0`) com a `v0.8.0`.
+   - **Com o usuário:**
+     - conferir se o aviso do `libsctp.so.1` sumiu do log do `app` depois do próximo `docker compose up --build`: o `libsctp1` entrou na imagem, mas não foi testado;
+     - apagar o que os agentes deixaram fora da pasta, se ainda existir: o scratchpad da sessão de 2026-10-31 em `/tmp/claude-1000/` e o uv em `~/.local/share/mise` (`mise uninstall uv@0.13.6`).
+   - **Tarefa separada:** trocar o `httpx` pelo `httpx2` nos testes do Python, por causa do aviso de obsoleto do Starlette.
+
+   Pendências técnicas levantadas na reorganização:
    - conferir o sha256 ao baixar de novo (hoje o pipeline grava o novo sem comparar);
    - no manifesto, a transcrição do episódio não tem checksum, e a entrada do episódio não tem `fetched_at`;
    - a revisão diária fica, por enquanto, como no doc 04: um comando rodado à mão. Rever o melhor caminho ao implementar (usuário, 2026-10-30);
