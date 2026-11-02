@@ -1,6 +1,6 @@
 # 10 — Andamento (onde paramos)
 
-**Atualizado em:** 2026-10-31.
+**Atualizado em:** 2026-11-02.
 
 Ao retomar, comece por aqui. Ao encerrar uma sessão, atualize este arquivo. Aqui ficam só o estado e o próximo passo. As decisões ficam em [07](07-pontos-em-aberto.md); o histórico, nos commits e nos arquivos de verificação (`verification-*.md`).
 
@@ -36,13 +36,14 @@ Ao retomar, comece por aqui. Ao encerrar uma sessão, atualize este arquivo. Aqu
    4. **fluxos**: a navegação entre as telas e o drill passo a passo, [no canvas dos esboços](https://claude.ai/artifact/FgxuLBo1kpWkBbz7P2DS5Y), aprovados pelo usuário em 2026-10-30;
    5. ~~guardar as versões aprovadas em `prototyping/`~~: **feito** em 2026-10-30.
 3. ~~**Registro nos bons exemplos**~~ (item 56): **feito** em 2026-10-30, na `main` como `v0.7.0`, com a `verification-4`.
-4. **Construção do app**, com os agentes especializados, na branch `feat/esqueleto-do-drill`. A primeira entrega é o drill de ponta a ponta, sem voz, em 9 fatias (item 61): pacote de conteúdo, app e Docker, tema, `Judge`, carga no banco, tentativas e nota do dia, lógica do drill, tela e integração. Merge previsto como `v0.8.0`. As fatias 1 (pacote de conteúdo), 2 (app e Docker), 3 (tema), 4 (`Judge`), 5 (carga e `Settings`) e 6 (tentativas e nota do dia) estão prontas, e o usuário confirmou o Docker em 2026-11-02. **A próxima é a fatia 7.**
+4. **Construção do app**, com os agentes especializados, na branch `feat/esqueleto-do-drill`. A primeira entrega é o drill de ponta a ponta, sem voz, em 9 fatias (item 61): pacote de conteúdo, app e Docker, tema, `Judge`, carga no banco, tentativas e nota do dia, lógica do drill, tela e integração. Merge previsto como `v0.8.0`. As fatias 1 (pacote de conteúdo), 2 (app e Docker), 3 (tema), 4 (`Judge`), 5 (carga e `Settings`), 6 (tentativas e nota do dia) e 7 (lógica do drill) estão prontas, e o usuário confirmou o Docker em 2026-11-02. **A próxima é a fatia 8.**
    - **Ao retomar:**
      - cada fatia passa por um agente especializado, é conferida pelo Claude e apresentada ao usuário, e só tem commit depois da aprovação dele;
      - o Docker não está disponível onde o Claude trabalha, então só o usuário roda o `docker compose up --build`, fora do ai-jail. O Docker dele é rootless, e o `.env` dele já tem `APP_USER=0`;
      - depois de mudar o código do julgamento: commit, `make_pack` (por `bin/mise-local exec --`), `docker compose up --build` e a carga do pacote. O pacote atual é o `2026.10.31-2`.
-   - **Fatia 7:** `Drills.Session` pura e `Speech` falso. Cuidar da resposta guardada em `assign` do LiveView, que aparece em relatório de crash.
-   - **Fatia 8:** a tela do drill. Conferir o contorno duplo no foco de `<label class="input">` e o `font-bold` de `core_components.ex`, que pede um peso 700 que a fonte não tem.
+   - **Fatia 8:** a tela do drill. A API está em `elixir/README.md`, "Speech" e "Drills". A tela pede o item por `next_session/1`, e não por `start/2`: um `start` direto num item que já contou numa carga anterior do mesmo dia abre na pista, e a nova tentativa entraria na média. Conferir o contorno duplo no foco de `<label class="input">` e o `font-bold` de `core_components.ex`, que pede um peso 700 que a fonte não tem. Levar ao usuário, com recomendação: se a ficha da P-CONTRACTIONS abre sozinha (proposta: só conta `card_opened` se o usuário abrir), o riscado e a troca do passo 3 (proposta: `List.myers_difference/2`) e como juntar a resposta modelo e as outras formas no acerto.
+   - **Antes do `Speech` real:** decidir o que fazer com `:answer_too_long` e `:invalid_request`, que hoje viram `{:judge, _}` e deixam a sessão parada (proposta: tratar como não reconhecida).
+   - **Com o detector de autocorreção:** de onde vem o lembrete breve (*work → works*), que hoje não tem dado.
    - **Fatia 9:** integração e documentação. No merge, alinhar a versão do `mix.exs` (hoje `0.1.0`) com a `v0.8.0`.
    - **Com o usuário:**
      - conferir se o aviso do `libsctp.so.1` sumiu do log do `app` depois do próximo `docker compose up --build`: o `libsctp1` entrou na imagem, mas não foi testado;

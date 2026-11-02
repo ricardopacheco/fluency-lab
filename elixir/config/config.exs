@@ -13,6 +13,9 @@ config :fluency_lab,
 
 config :fluency_lab, FluencyLab.Judge, impl: FluencyLab.Judge.HTTP
 
+# Ainda não existe Speech real: na release, o drill não julga. O falso só entra em dev.exs e test.exs.
+config :fluency_lab, FluencyLab.Speech, impl: FluencyLab.Speech.NotConfigured
+
 # Em toda escrita, o commit só volta depois de chegar ao disco: o histórico de aprendizagem não se
 # perde numa queda de energia (decisão do usuário, 2026-11-02; docs/07, item 61). O padrão do
 # ecto_sqlite3 é :normal, que no WAL pode perder os últimos commits.

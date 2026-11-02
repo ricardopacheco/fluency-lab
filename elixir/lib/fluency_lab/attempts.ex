@@ -188,6 +188,76 @@ defmodule FluencyLab.Attempts do
   end
 
   @doc """
+  O que não contou no dia, por item e por motivo: `%{item_id => %{not_recognized: 2, ...}}`. Com isso,
+  quem conduz o drill sabe o que ficou encerrado no dia sem tentativa contada e quantos pedidos de
+  repetição já foram feitos.
+  """
+  @spec not_counted_by_item(Date.t()) :: %{String.t() => %{atom() => pos_integer()}}
+  def not_counted_by_item(%Date{} = date) do
+    from(a in Attempt,
+      where: a.practiced_on == ^date and a.counted == false,
+      group_by: [a.item_id, a.not_counted_reason],
+      select: {a.item_id, a.not_counted_reason, count(a.id)}
+    )
+    |> Repo.all()
+    |> Enum.group_by(&elem(&1, 0), fn {_item_id, reason, count} -> {reason, count} end)
+    |> Map.new(fn {item_id, reasons} -> {item_id, Map.new(reasons)} end)
+  end
+
+  @doc """
+  A tentativa em que o item parou na dica no dia, para reabrir uma sessão perdida (decisão do usuário,
+  2026-11-02), ou `nil`. Vale quando a última tentativa do item no dia, de qualquer tipo:
+
+    * é a única errada contada do dia. A tentativa não guarda `after_error`, e a segunda errada do mesmo
+      item é a que vai ao passo 3;
+    * foi julgada na carga em uso. Depois de outra carga, a dica pode não valer mais.
+
+  A única exceção é uma segunda errada logo depois da meia-noite, com a primeira no dia anterior: ela
+  parece a primeira do dia novo. O descarte não é tentativa, então não muda nada.
+  """
+  @spec pending_hint(String.t(), Date.t()) :: Attempt.t() | nil
+  def pending_hint(item_id, %Date{} = date) do
+    case pending_hints(date) do
+      nil -> nil
+      query -> query |> where([a], a.item_id == ^item_id) |> Repo.one()
+    end
+  end
+
+  @doc "Os itens parados na dica no dia, como em `pending_hint/2`, que continuam na fila."
+  @spec pending_hint_item_ids(Date.t()) :: MapSet.t(String.t())
+  def pending_hint_item_ids(%Date{} = date) do
+    case pending_hints(date) do
+      nil -> MapSet.new()
+      query -> query |> select([a], a.item_id) |> Repo.all() |> MapSet.new()
+    end
+  end
+
+  defp pending_hints(date) do
+    with %Content.Load{id: load_id} <- Content.current_load() do
+      last =
+        from a in Attempt,
+          where: a.practiced_on == ^date,
+          group_by: a.item_id,
+          select: %{id: max(a.id)}
+
+      one_wrong =
+        from a in Attempt,
+          where: a.practiced_on == ^date and a.counted == true and a.result == :errado,
+          group_by: a.item_id,
+          having: count(a.id) == 1,
+          select: %{item_id: a.item_id}
+
+      # A tentativa contada é sempre de `kind: :drill`: uma restrição do banco garante.
+      from a in Attempt,
+        join: l in subquery(last),
+        on: a.id == l.id,
+        join: w in subquery(one_wrong),
+        on: a.item_id == w.item_id,
+        where: a.counted == true and a.result == :errado and a.content_load_id == ^load_id
+    end
+  end
+
+  @doc """
   O apoio usado num item, nas tentativas daquele dia: `hint_shown`, `examples_seen`, `card_opened`,
   `pt_opened`, `repeat_requests` e `discards`. Um apoio aberto depois da meia-noite vale para o dia da
   tentativa que o mostrou.

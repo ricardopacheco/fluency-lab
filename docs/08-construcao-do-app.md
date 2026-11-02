@@ -170,6 +170,23 @@ Proposta dos agentes, na fatia 6. A migração é `elixir/priv/repo/migrations/*
 - **Índices:** `(practiced_on, item_id)` para a nota e o que já contou no dia, `(item_id, practiced_on)` para a curva por item, e os das duas tabelas de apoio. Um teste confere o plano das consultas. As `{:array, :map}` de `hits` seguem o [motivo acima](#esquema-do-conteúdo-e-do-settings): as regras que mais dispararam saem por `json_each`, filtrando antes pela data.
 - **Colunas futuras:** fluência, áudio e pronúncia entram por `ALTER TABLE ... ADD COLUMN`, vazias nas tentativas antigas, o que funciona com os gatilhos no lugar. O retorno da revisão e a contestação ([04](04-revisao-e-confianca.md#4-você-decide-no-final)) também precisam de tabela própria, porque a tentativa não muda; quando vierem, a nota terá de consultá-la.
 
+### Organização de `Drills` e `Speech`
+
+Proposta dos agentes, na fatia 7. O fluxo vem de [03](03-requisitos-do-app.md#fluxo-de-correção) e do [07](07-pontos-em-aberto.md), itens 49, 59 e 61, e a API está no [README do app](../elixir/README.md#drills).
+
+- **`Drills.Session` é pura:** a máquina de estados de um item, sem banco nem rede. `submit/2` recebe a gravação já julgada e devolve a sessão seguinte e os efeitos (o que gravar), sem gravar. Assim, cada caminho do fluxo se testa sem nada externo, e um erro na gravação não faz a sessão andar: quem chama fica com a anterior.
+- **`Drills.Session.View` é o que a tela mostra num estado:** só texto de conteúdo revisado ou o que o usuário disse, e nenhuma mensagem fixa. A tela escolhe a mensagem no Gettext por `state`, `type` e `hint.kind`.
+- **`Drills` amarra o resto, nesta ordem:** confere a versão do pacote, transcreve, julga as duas transcrições, pede à `Session` a transição e grava. Serviços externos ficam fora da transação, e a tentativa e o apoio que ela mostra entram numa transação só.
+- **Uma carga no meio da sessão** (`{:pack_changed, _}`): o que está na tela pode não ser mais o item, e repetir não adiantaria, então o erro é outro, e quem chama pede o próximo.
+- **A fila e a volta ao item saem de `Attempts.not_counted_by_item/1`:** o que não contou no dia, por item e por motivo. A regra de encerrado fica em `Session.closed_today?/1`, e quem volta a um item no mesmo dia continua com os pedidos e as não reconhecidas já gastos, para a tela e a fila não discordarem. A sessão volta à pista, sem a dica de antes, com uma exceção, abaixo.
+- **Sessão perdida depois de um primeiro erro** (reload, celular bloqueado, Wi-Fi; decisão do usuário, 2026-11-02): o item fica na fila de hoje, na frente dos outros e fora de `done`, e reabre em `:hint`, igual à tela original, com a segunda tentativa valendo normalmente. Só no mesmo dia.
+  - **Condição** (`Attempts.pending_hint/2`): a última tentativa do item no dia, de qualquer tipo, é a única errada contada do dia e foi julgada na carga em uso. Assim, a errada vinda de `:say_again`, `:not_recognized` ou `:self_corrected` retoma; a segunda errada, a marca interna e o acerto, não.
+  - **Sem coluna nova:** a tentativa não guarda `after_error`, e "a única errada contada do dia" faz o papel dele. O único caso que escapa é a segunda errada logo depois da meia-noite, com a primeira no dia anterior: se a sessão se perder nesse ponto, ela reabre na dica em vez de ir ao treino.
+  - **Sem gravar nada:** a sessão sai do que a tentativa já guarda (`Session.resume_hint/3`), e o apoio aberto depois cita a tentativa original. A transcrição de prova continua fora da sessão.
+  - **Outra carga no meio do dia:** não retoma, e o item fica como já contado, porque a dica pode não valer mais. O mesmo pacote de novo não é outra carga.
+- **O `Speech` falso fica em `elixir/lib_dev/`,** compilado só em desenvolvimento e nos testes (`elixirc_paths`, em `mix.exs`), e não entra na imagem, que copia só `elixir/lib`. Na release, `Speech.NotConfigured` devolve erro, e o drill não julga.
+- **A fala fora do `inspect`:** `Session`, `View` e `Speech.Transcription` mostram só o item, o estado e o modelo. A sessão guarda a transcrição de exibição e os `span` enquanto a tela os mostra, e nunca a transcrição de prova nem os vereditos. O relatório de crash do Elixir passa pelo `inspect`; um despejo cru do processo, como o `erl_crash.dump` ou o `~p` do Erlang, mostra os campos.
+
 ### O fuso
 
 **Decidido pelo usuário em 2026-11-02** ([07](07-pontos-em-aberto.md), item 61): `APP_TIMEZONE`, com `America/Sao_Paulo` no `.env.example` e no `docker-compose.yml`. O dia vira à meia-noite nesse fuso, e a data é calculada ao gravar, guardada na linha e nunca recalculada. Sem fuso válido, a subida falha, com a mensagem dizendo o que fazer.

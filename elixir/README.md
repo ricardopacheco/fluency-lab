@@ -92,6 +92,9 @@ Os dois sobem só o banco, rodam as migrações que faltarem, carregam e compara
 | `day_scores(date)` | `%{item_id => nota}`, só dos itens com nota |
 | `day_average(date)` | A média das notas dos itens no dia, para a tela Hoje, ou `nil` |
 | `counted_item_ids(date)` | Um `MapSet` com os itens que já contaram no dia, os que o drill pula |
+| `not_counted_by_item(date)` | `%{item_id => %{motivo => quantas}}`, o que não contou no dia. `Drills.Session.closed_today?/1` diz, a partir disso, se o item foi encerrado |
+| `pending_hint(item_id, date)` | O `%Attempt{}` em que o item parou na dica depois de um primeiro erro, para reabrir a sessão perdida, ou `nil` ([docs/08](../docs/08-construcao-do-app.md#organização-de-drills-e-speech)) |
+| `pending_hint_item_ids(date)` | Um `MapSet` com os itens parados assim, que continuam na fila |
 | `support_summary(item_id, date)` | `hint_shown`, `examples_seen`, `card_opened`, `pt_opened`, `repeat_requests` e `discards` |
 
 Todas as de gravação aceitam `now:`, um instante em UTC, para os testes. A nota é arredondada para baixo, e a média do dia usa as notas já arredondadas.
@@ -115,11 +118,71 @@ Attempts.record_attempt(%{
 - **O que quem chama decide:** em que ponto do fluxo a tentativa está (`kind`, `after_error`, `not_understood`). O resultado, se conta, o motivo e os pontos saem de `Attempts.Outcome`, e o item, a versão, a carga, o `Settings` e a data, do banco e do relógio.
 - **Versões iguais:** os dois vereditos precisam ser da versão carregada agora. Se uma carga passou no meio, a gravação recusa com `:pack_mismatch`, e nada entra.
 - **A barra lateral não conta:** o que se abre nela simplesmente não chama `record_support/3`.
-- **`counted_item_ids/1` só traz o que contou.** O item que terminou o dia sem nenhuma tentativa contada fica de fora, e [docs/03](../docs/03-requisitos-do-app.md#fluxo-de-correção) diz que ele volta no dia seguinte: quem monta a fila precisa cuidar disso.
+- **`counted_item_ids/1` só traz o que contou.** O item encerrado no dia sem nenhuma tentativa contada fica de fora, e `Drills.queue/1` o pula com `not_counted_by_item/1`.
 - **A fala do usuário:** o `Attempt` e o `Transcripts` escondem as transcrições e os `span` no `inspect`, e nada aqui os registra em log. Os testes estão em `test/fluency_lab/attempts/privacy_test.exs`. Quem guarda o `Attempt` ou os textos num *assign* precisa cuidar do mesmo.
 - **Tentativa digitada:** só em desenvolvimento e nos testes, e um banco nunca mistura origens.
 
 **O fuso:** `APP_TIMEZONE`, um nome da base IANA. Na máquina, o padrão é `America/Sao_Paulo`; na release, a variável é obrigatória, e um nome inválido impede a subida ([docs/08](../docs/08-construcao-do-app.md#o-fuso)).
+
+## Speech
+
+`FluencyLab.Speech` devolve as duas transcrições de um envio. A implementação vem da configuração: `Speech.Fake` em desenvolvimento e nos testes, e `Speech.NotConfigured` na release, enquanto não existe o `Speech` real. O falso fica em `lib_dev/`, fora do que a release compila.
+
+| Função | Sucesso | Erros |
+|---|---|---|
+| `transcribe({:typed, texto})` | `{:ok, %Transcription{display, proof, model, origin}}` | `:not_configured`, `:invalid_input`, `{:unavailable, motivo}` |
+
+No falso, `a|b` dá a transcrição de exibição `a` e a de prova `b`, com os espaços em volta tirados. `display` e `proof` ficam fora do `inspect`, e nenhum erro traz a entrada.
+
+## Drills
+
+`FluencyLab.Drills` conduz o drill, e `FluencyLab.Drills.Session`, pura, decide o fluxo ([docs/08](../docs/08-construcao-do-app.md#organização-de-drills-e-speech)). Cada função que muda algo recebe a sessão e devolve a próxima; num erro, a sessão continua sendo a que quem chama já tem.
+
+| Função | Devolve |
+|---|---|
+| `queue(opts)` | `%{items: [id], done: n, total: n}`: a fila do dia, para o progresso (*19 / 25*). O item parado na dica vem na frente e não entra em `done`. |
+| `next_session(opts)` | `{:ok, %Session{}}`, `:finished` quando a fila acaba, ou `{:error, :no_pack}` |
+| `start(item_id, opts)` | `{:ok, %Session{}}` ou o erro `:no_pack`, `:unknown_item` ou `:retired_item`. Se o item parou na dica hoje, a sessão reabre em `:hint`, sem gravar nada; senão, em `:prompt`. |
+| `view(session)` | `%Session.View{}`, o que a tela mostra agora |
+| `submit(session, {:typed, texto}, opts)` | `{:ok, próxima}` ou o erro abaixo. `self_corrected: true` é o campo do detector, por enquanto. |
+| `discard(session, opts)` | `{:ok, session}`, com o descarte contado, ou `{:error, {:invalid_event, estado} \| {:record, motivo}}` |
+| `advance(session)` | `{:ok, próxima}` no botão *Next* ou *Say it out loud*, ou `{:error, {:invalid_event, estado}}` |
+| `open_pt(session, opts)` | `{:ok, [rule_pt]}`, vazio numa dica sem regra, com `:pt_opened` registrado. Só na dica. |
+| `open_card(session, contração, opts)` | `{:ok, %Card{}}`, com `:card_opened` registrado, ou o erro `:no_feedback` ou `:unknown_card`. Na barra lateral, a tela chama `Content.get_card/1`, que não registra. |
+
+Todas aceitam `now:`, um instante em UTC, para os testes.
+
+**Os erros de `submit/3`:**
+
+| Erro | O que quer dizer | O que a tela faz |
+|---|---|---|
+| `{:judge, motivo}` | O `Judge` não julgou: `:no_pack`, `{:unavailable, _}`, `{:pack_mismatch, _}` e os demais. Nada foi gravado (regra 8). | Avisa e deixa repetir com a mesma sessão |
+| `{:speech, motivo}` | Sem transcrição. Na release, `:not_configured`. Nada foi gravado. | Avisa |
+| `{:pack_changed, %{session, loaded}}` | Uma carga passou desde o começo da sessão | Pede `next_session/1` |
+| `{:record, motivo}` | O `Attempts` recusou, e nada foi gravado | Avisa |
+| `{:invalid_event, estado}` | A sessão não espera gravação | É erro de programação |
+
+**Os estados:**
+
+| Estado | Mostra (em `%View{}`) | O que vem depois |
+|---|---|---|
+| `:prompt` | `prompt` | `submit`, `discard` |
+| `:say_again` | `prompt`, `repeat: %{request, limit}` | `submit`, `discard` |
+| `:hint` | `you`, `marked`, `hint`, `opens_cards`. Nunca `answer` nem `examples`. | `submit`, `discard` |
+| `:not_recognized` | `you`, `hint` | `submit`, `discard` |
+| `:self_corrected` | `you` | `submit`, `discard` |
+| `:correct` | `you`, `answer`, `examples` | `advance` para `:done` |
+| `:answer` | `you`, `marked`, `opens_cards`, `answer`, `examples`, `rules` | `advance` para `:training` |
+| `:not_understood`, `:not_recognized_again` | `examples` | `advance` para `:training` |
+| `:training` | `answer` e `examples` (só `examples`, se não veio do passo 3) | `submit`, `discard` |
+| `:done` | `closure`, `notice`, `returns_tomorrow` | `next_session` |
+
+- **`hint`:** `%{kind: :reminders, reminders, rule_ids}`, `%{kind: :first_words, words}` ou `%{kind: :structure, structure}`. As reticências de `*Let me…*` são da tela.
+- **`answer` e cada um de `examples`:** `%{text, register, note, contractions}`. `register` é `:neutral`, `:formal` ou `:informal`, `note` é a nuance em inglês ou `nil`, e `contractions` são as que têm ficha. O `...` de uma forma aparece como está no conteúdo.
+- **`marked`:** o `span` de cada achado. A resposta fica em `you`, e o `span` se procura nela.
+- **`closure`:** `:correct`, `:wrong`, `:not_understood`, `:not_recognized` ou `:internal_mark`; nos três últimos, `returns_tomorrow` é `true`. `notice` é `:could_not_judge`, o aviso breve da marca interna.
+
+**A fala do usuário:** `Session` e `View` só mostram o item e o estado num `inspect`, então podem ir para um *assign*, e os erros não trazem texto. O `test/fluency_lab/drills/privacy_test.exs` derruba um processo com a sessão no estado, no nível de log que imprime esse estado.
 
 ## Tema
 

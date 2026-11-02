@@ -1,0 +1,135 @@
+defmodule FluencyLab.DrillsFixtures do
+  @moduledoc """
+  Itens e vereditos para conduzir uma sessão sem banco nem rede. O texto é só dado de teste. Os itens saem
+  de `Item.from_pack/1`, como os do pacote, com mais de uma forma aceita, para dar o que mostrar.
+  """
+
+  import FluencyLab.AttemptsFixtures
+  import FluencyLab.ContentFixtures
+
+  alias FluencyLab.Content.{Item, Rule}
+  alias FluencyLab.Drills.Session
+  alias FluencyLab.Settings.Values
+
+  @pack "2026.01.01-1"
+
+  def pack, do: @pack
+
+  @doc "As linhas de item de cada tipo, com o que a tela mostra de cada um."
+  def rich_item(type, id \\ nil)
+
+  def rich_item(:cue_pt, id) do
+    Map.merge(item(:cue_pt, id || "T01-001"), %{
+      "accepted" => ["I gotta get some sleep.", "I need to sleep.", "I need some sleep."],
+      "rule_ids" => ["R-A"],
+      "registers" => %{
+        "I gotta get some sleep." => "informal",
+        "I need to sleep." => "neutral",
+        "I need some sleep." => "neutral"
+      },
+      "notes" => %{"I need some sleep." => %{"en" => "A note.", "pt" => "Uma nota."}}
+    })
+  end
+
+  def rich_item(:transform, id) do
+    Map.merge(item(:transform, id || "T01-002"), %{"rule_ids" => ["R-A", "R-B"]})
+  end
+
+  def rich_item(:frame, id) do
+    Map.merge(item(:frame, id || "T01-003"), %{
+      "structure" => ["I'm a/an [job].", "I work as a/an [job]."],
+      "examples" => ["I'm a teacher.", "I work as a nurse."],
+      "registers" => %{
+        "I'm a developer." => "neutral",
+        "I'm a teacher." => "neutral",
+        "I work as a nurse." => "neutral"
+      }
+    })
+  end
+
+  def rich_item(:chunk, id) do
+    Map.merge(item(:chunk, id || "T01-004"), %{
+      "accepted" => ["Let me think about that.", "Let me think.", "Hmm, let me think."],
+      "registers" => %{
+        "Let me think about that." => "neutral",
+        "Let me think." => "neutral",
+        "Hmm, let me think." => "informal"
+      },
+      "notes" => %{}
+    })
+  end
+
+  @doc "A regra com um resumo e um português só dela, para o teste ver qual chegou."
+  def rich_rule(id) do
+    Map.merge(rule(id), %{
+      "title" => "Title #{id}",
+      "reminder" => "reminder #{id}",
+      "rule_en" => "rule_en #{id}",
+      "rule_pt" => "rule_pt #{id}"
+    })
+  end
+
+  @doc "O conteúdo completo de um pacote de teste, com os itens acima."
+  def rich_content do
+    %{
+      items: [
+        rich_item(:cue_pt),
+        rich_item(:transform),
+        rich_item(:frame),
+        rich_item(:chunk)
+      ],
+      rules: [rich_rule("R-A"), rich_rule("R-B"), rich_rule("P-CONTRACTIONS")],
+      cards: [card("I'm"), card("don't"), card("gonna")]
+    }
+  end
+
+  @doc """
+  Uma sessão do tipo `type`. Opções: `:repeat_requests`, `:chunk_hint_words`, `:item` (a linha do item) e
+  `:history`.
+  """
+  def session(type, opts \\ []) do
+    {:ok, {item, version}} = Item.from_pack(Keyword.get(opts, :item, rich_item(type)))
+
+    rules =
+      for row <- [rich_rule("R-A"), rich_rule("R-B")], row["id"] in version.rule_ids do
+        {:ok, rule} = Rule.from_pack(row)
+        rule
+      end
+
+    Session.new(%{item | current_version: version},
+      values: %Values{
+        points_correct: 100,
+        points_self_corrected: 50,
+        points_wrong: 0,
+        repeat_requests: Keyword.get(opts, :repeat_requests, 3),
+        chunk_hint_words: Keyword.get(opts, :chunk_hint_words, 2)
+      },
+      pack_version: @pack,
+      rules: rules,
+      contractions: ["I'm", "don't", "gonna"],
+      history: Keyword.get(opts, :history, %{})
+    )
+  end
+
+  @doc """
+  Uma gravação julgada em que as duas transcrições dão `result`, para `Session.submit/2`. Opções:
+  `:proof` (o resultado da prova, para divergir), `:you`, `:hits`, `:proof_hits`, `:rules` (linhas de regra)
+  e `:self_corrected`.
+  """
+  def judged(result, opts \\ []) do
+    %{
+      verdict: verdict(result, @pack, hits: Keyword.get(opts, :hits, [])),
+      proof_verdict:
+        verdict(Keyword.get(opts, :proof, result), @pack,
+          hits: Keyword.get(opts, :proof_hits, [])
+        ),
+      you: Keyword.get(opts, :you, "what the user said"),
+      self_corrected: Keyword.get(opts, :self_corrected, false),
+      rules:
+        for row <- Keyword.get(opts, :rules, []) do
+          {:ok, rule} = Rule.from_pack(row)
+          rule
+        end
+    }
+  end
+end

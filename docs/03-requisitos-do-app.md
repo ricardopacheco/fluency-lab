@@ -34,10 +34,12 @@ Web app na rede local, aberta no Google Chrome (PC e Poco), para prática exaust
 1. Se você erra, o app dá uma dica curta (ver abaixo), e só a dica.
 2. Você tenta de novo.
 3. Se errar outra vez, o app mostra a resposta certa destacada, os outros bons exemplos e uma regra curta. A destacada é sempre `neutral` (decisão do usuário, 2026-10-30): a primeira forma aceita neutra; na pergunta pessoal, a resposta modelo do item.
-4. Você repete a resposta certa em voz alta, e o app pode pedir mais repetições.
+4. Você repete a resposta certa em voz alta, e o app pode pedir mais repetições. Na primeira entrega, é uma repetição só (decisão do usuário, 2026-11-02; o número é estimativa do Claude, sem fonte).
 5. O erro entra na repetição espaçada.
 
 **Nova tentativa que não dá para julgar** (decisão do usuário, 2026-10-30): se a tentativa depois do erro não for reconhecida ou as duas transcrições divergirem, o backend grava uma marca interna para a revisão do Claude, que você não vê, e o app mostra só um aviso breve (toast). Na revisão, o Claude vê essas marcas e a solução é decidida em par. A tentativa não conta, o drill segue para o próximo item, e o item volta no dia seguinte. As marcas têm contadores no backend, para a revisão medir essas falhas.
+
+**Sessão perdida na dica** (decisão do usuário, 2026-11-02): se a sessão se perder depois do primeiro erro, porque você saiu da tela, recarregou, o celular bloqueou ou a conexão caiu, o item continua na fila do dia e reabre na dica, com a segunda tentativa valendo normalmente. Assim, uma queda de conexão não vira nota 0.
 
 Os bons exemplos não aparecem no passo 1, para que a nova tentativa seja de lembrar, e não de ler (decisão do usuário, 2026-10-27). Você os vê depois de acertar, no passo 3 e depois de uma segunda tentativa não reconhecida.
 

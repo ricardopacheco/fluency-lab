@@ -10,6 +10,7 @@ config :fluency_lab, FluencyLab.Repo,
 
 # As tentativas digitadas só existem aqui e nos testes (docs/07, item 61). A release não lê este arquivo.
 config :fluency_lab, FluencyLab.Attempts, allow_fake_speech: true
+config :fluency_lab, FluencyLab.Speech, impl: FluencyLab.Speech.Fake
 
 # For development, we disable any cache and enable
 # debugging and code reloading.
