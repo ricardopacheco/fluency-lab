@@ -10,6 +10,8 @@ services:
     environment:
       SECRET_KEY_BASE: ${SECRET_KEY_BASE:?defina em .env; veja .env.example}
       PHX_HOST: ${PHX_HOST:-127.0.0.1}
+      # O dia de estudo vira à meia-noite neste fuso, seja qual for o do contêiner.
+      APP_TIMEZONE: ${APP_TIMEZONE:-America/Sao_Paulo}
       JUDGE_URL: http://judge:8000
       CONTENT_PACK: /packs/current
     depends_on:

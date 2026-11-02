@@ -9,6 +9,8 @@ config :fluency_lab, FluencyLab.Repo,
 
 config :fluency_lab, FluencyLab.Judge, impl: FluencyLab.Judge.Mock
 
+config :fluency_lab, FluencyLab.Attempts, allow_fake_speech: true
+
 # We don't run a server during test. If one is required,
 # you can enable the server option below.
 config :fluency_lab, FluencyLabWeb.Endpoint,

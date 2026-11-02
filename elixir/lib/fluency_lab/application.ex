@@ -7,6 +7,9 @@ defmodule FluencyLab.Application do
 
   @impl true
   def start(_type, _args) do
+    # A data de cada tentativa sai deste fuso: sem ele válido, é melhor nem subir.
+    FluencyLab.Attempts.Clock.validate!()
+
     children = [
       FluencyLabWeb.Telemetry,
       FluencyLab.Repo,

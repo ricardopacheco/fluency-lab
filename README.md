@@ -91,7 +91,7 @@ Todos os comandos rodam da raiz do repositório.
    ```bash
    python3 -B -m fluency.content.make_pack   # grava em tmp/packs/; o formato está em data/README.md
    ```
-7. **Rodar o app na máquina:** o banco fica em `storage/fluency_lab_dev.db`, ou onde `DATABASE_PATH` mandar.
+7. **Rodar o app na máquina:** o banco fica em `storage/fluency_lab_dev.db`, ou onde `DATABASE_PATH` mandar. O dia de estudo vira à meia-noite no fuso de `APP_TIMEZONE`; o padrão é `America/Sao_Paulo`.
    ```bash
    bin/mise-local exec -- sh -c 'cd elixir && mix setup && mix phx.server'   # http://127.0.0.1:4000
    bin/mise-local exec -- sh -c 'cd elixir && mix test'
@@ -108,7 +108,7 @@ Todos os comandos rodam da raiz do repositório.
    O app o procura em `JUDGE_URL`; o padrão é esse endereço. Com ele de pé, `mix test --include integration` confere o contrato contra o serviço real.
 9. **Rodar no Docker:** as portas ficam só em `127.0.0.1`: o app na 4000, com o volume `./storage` e `./tmp/packs` sem escrita, e o Judge na 8001, só com `./tmp/packs`, sem escrita. O Judge precisa do pacote do passo 6: sem pacote válido, ou com um pacote gerado de outro código do julgamento, ele fica de pé em 503, dizendo o motivo, e o app sobe assim mesmo.
    ```bash
-   cp .env.example .env   # preencha o SECRET_KEY_BASE e, no Docker rootless, o APP_USER, como o arquivo explica
+   cp .env.example .env   # preencha o SECRET_KEY_BASE, confira o APP_TIMEZONE e, no Docker rootless, o APP_USER, como o arquivo explica
    docker compose up --build
    docker compose exec app bin/fluency_lab eval "FluencyLab.Release.load_content()"   # carrega o pacote no banco
    curl -X POST http://127.0.0.1:8001/v1/reload   # depois de gerar outro pacote, sem reiniciar

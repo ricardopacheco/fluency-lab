@@ -49,7 +49,7 @@ Os testes de `:integration` usam `JUDGE_STATE` para saber em que estado o servi�
 
 - **`%ItemVersion{}`:** `number`, `theme`, `cefr`, `ai_generated`, `prompt`, `accepted`, `frames`, `model_answer`, `structure`, `examples`, `linters_off`, `rule_ids`, `registers`, `notes` e `source`, como no [formato do item](../data/README.md#itemsjsonl). A licença sai de `ItemVersion.license/1`.
 - **`type`** é `:cue_pt`, `:transform`, `:frame` ou `:chunk`. Os JSONs têm chaves em string, e `changes` também: `load.changes["items"]["retired"]`.
-- **As fatias seguintes:** a tentativa guarda `item.current_version_id`, a versão do pacote (`current_version/0`) e o `id` de `Settings.current/0`. A repetição espaçada fica ligada a `item.id`.
+- **As fatias seguintes:** a repetição espaçada fica ligada a `item.id`.
 
 **O comando:**
 
@@ -77,6 +77,49 @@ Os dois sobem só o banco, rodam as migrações que faltarem, carregam e compara
 | `points_wrong` | 0 | Idem | 0 a 100 |
 | `repeat_requests` | 3 | [docs/03](../docs/03-requisitos-do-app.md#ouvinte-exigente); docs/07, item 49 | 0 a 10 |
 | `chunk_hint_words` | 2 | [docs/03](../docs/03-requisitos-do-app.md#fluxo-de-correção), por estimativa do Claude | 1 a 10 |
+
+## Attempts
+
+`FluencyLab.Attempts` guarda o histórico de aprendizagem, sem conduzir o drill: quem chama passa o que já aconteceu. O esquema e o porquê estão em [docs/08](../docs/08-construcao-do-app.md#esquema-das-tentativas).
+
+| Função | Devolve |
+|---|---|
+| `record_attempt(attrs, opts)` | `{:ok, %Attempt{}}` ou o erro `:fake_speech_refused`, `{:invalid, campos}`, `:no_pack`, `:unknown_item`, `:retired_item`, `{:pack_mismatch, %{expected, got}}` ou `{:database, mensagem}` |
+| `record_support(attempt_id, kind, opts)` | `{:ok, %SupportEvent{}}` ou o erro `:unknown_attempt`, `:unknown_card`, `{:invalid, campos}` ou `{:database, mensagem}`. `kind` é `:hint_shown`, `:examples_seen`, `:pt_opened` ou `:card_opened`, este com `card: "I'm"`. |
+| `record_discard(item_id, opts)` | `{:ok, %Discard{}}` ou o erro `:unknown_item` ou `{:database, mensagem}` |
+| `today(opts)` | A data local de agora, a mesma que a gravação usaria |
+| `day_score(item_id, date)` | A nota do item no dia, ou `nil` sem tentativa que conte, o que é diferente de 0 |
+| `day_scores(date)` | `%{item_id => nota}`, só dos itens com nota |
+| `day_average(date)` | A média das notas dos itens no dia, para a tela Hoje, ou `nil` |
+| `counted_item_ids(date)` | Um `MapSet` com os itens que já contaram no dia, os que o drill pula |
+| `support_summary(item_id, date)` | `hint_shown`, `examples_seen`, `card_opened`, `pt_opened`, `repeat_requests` e `discards` |
+
+Todas as de gravação aceitam `now:`, um instante em UTC, para os testes. A nota é arredondada para baixo, e a média do dia usa as notas já arredondadas.
+
+```elixir
+Attempts.record_attempt(%{
+  item_id: "W01-001",
+  verdict: verdict_da_exibicao,        # %Judge.Verdict{}, de cada transcrição
+  proof_verdict: verdict_da_prova,
+  transcripts: %Transcripts{display: "...", proof: "..."},
+  speech_origin: :fake,                # ou :local
+  speech_model: "fake",                # a identificação que o Speech der
+  # Opcionais:
+  kind: :drill,                        # :training_repeat, :end_of_day
+  after_error: false,                  # true na nova tentativa depois de um erro
+  not_understood: false,               # true na gravação que diverge, esgotados os pedidos
+  self_corrected: false                # true quando o detector vier
+})
+```
+
+- **O que quem chama decide:** em que ponto do fluxo a tentativa está (`kind`, `after_error`, `not_understood`). O resultado, se conta, o motivo e os pontos saem de `Attempts.Outcome`, e o item, a versão, a carga, o `Settings` e a data, do banco e do relógio.
+- **Versões iguais:** os dois vereditos precisam ser da versão carregada agora. Se uma carga passou no meio, a gravação recusa com `:pack_mismatch`, e nada entra.
+- **A barra lateral não conta:** o que se abre nela simplesmente não chama `record_support/3`.
+- **`counted_item_ids/1` só traz o que contou.** O item que terminou o dia sem nenhuma tentativa contada fica de fora, e [docs/03](../docs/03-requisitos-do-app.md#fluxo-de-correção) diz que ele volta no dia seguinte: quem monta a fila precisa cuidar disso.
+- **A fala do usuário:** o `Attempt` e o `Transcripts` escondem as transcrições e os `span` no `inspect`, e nada aqui os registra em log. Os testes estão em `test/fluency_lab/attempts/privacy_test.exs`. Quem guarda o `Attempt` ou os textos num *assign* precisa cuidar do mesmo.
+- **Tentativa digitada:** só em desenvolvimento e nos testes, e um banco nunca mistura origens.
+
+**O fuso:** `APP_TIMEZONE`, um nome da base IANA. Na máquina, o padrão é `America/Sao_Paulo`; na release, a variável é obrigatória, e um nome inválido impede a subida ([docs/08](../docs/08-construcao-do-app.md#o-fuso)).
 
 ## Tema
 

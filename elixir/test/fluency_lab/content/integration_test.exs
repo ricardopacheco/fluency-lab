@@ -116,4 +116,32 @@ defmodule FluencyLab.Content.IntegrationTest do
     assert output =~ "Judge: na mesma versão, #{expected}."
     assert {:ok, ^expected} = Content.judge_status()
   end
+
+  test "um veredito real do Judge vira tentativa, com o achado e os motivos" do
+    alias FluencyLab.Attempts
+    alias FluencyLab.Attempts.Transcripts
+
+    assert {:ok, %{load: load}} = Content.load_pack()
+    id = "W01-001"
+    answer = "She work at home."
+
+    assert {:ok, verdict} = Judge.HTTP.judge(id, answer, load.version)
+
+    assert {:ok, attempt} =
+             Attempts.record_attempt(%{
+               item_id: id,
+               verdict: verdict,
+               proof_verdict: verdict,
+               transcripts: %Transcripts{display: answer, proof: answer},
+               speech_origin: :fake,
+               speech_model: "fake"
+             })
+
+    read = Repo.get!(Attempts.Attempt, attempt.id)
+
+    assert read.result == verdict.result
+    assert Enum.map(read.hits, & &1["rule_id"]) == Enum.map(verdict.hits, & &1.rule_id)
+    assert read.review == verdict.review
+    assert read.content_load_id == load.id
+  end
 end

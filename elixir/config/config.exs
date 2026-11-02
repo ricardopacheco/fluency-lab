@@ -13,6 +13,14 @@ config :fluency_lab,
 
 config :fluency_lab, FluencyLab.Judge, impl: FluencyLab.Judge.HTTP
 
+# Em toda escrita, o commit só volta depois de chegar ao disco: o histórico de aprendizagem não se
+# perde numa queda de energia (decisão do usuário, 2026-11-02; docs/07, item 61). O padrão do
+# ecto_sqlite3 é :normal, que no WAL pode perder os últimos commits.
+config :fluency_lab, FluencyLab.Repo, synchronous: :full
+
+# O banco de fusos vai dentro da release, e nada o atualiza pela rede (docs/08, "O fuso").
+config :tzdata, :autoupdate, :disabled
+
 # Configure the endpoint
 config :fluency_lab, FluencyLabWeb.Endpoint,
   url: [host: "localhost"],

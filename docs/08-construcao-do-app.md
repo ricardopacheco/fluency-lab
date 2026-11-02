@@ -133,7 +133,52 @@ Proposta dos agentes, na fatia 5. As migrações ficam em `elixir/priv/repo/migr
 
 - Todas as tabelas são `STRICT`, que também impede `NULL` em chave primária de texto. `foreign_keys` e WAL são os padrões do `ecto_sqlite3`, e um teste confere.
 - **Carga com o app de pé:** o comando no Docker é outro processo sobre o mesmo arquivo. O WAL deixa o app ler durante a carga, e a transação usa `BEGIN IMMEDIATE`, porque um `BEGIN` comum que passa de leitura para escrita falha na hora, sem esperar o `busy_timeout`, se outro processo gravou nesse meio-tempo.
+- **`synchronous` full** (decisão do usuário, 2026-11-02; [07](07-pontos-em-aberto.md), item 61): em `config.exs`, para todos os ambientes, porque o padrão do `ecto_sqlite3`, `normal`, pode perder os últimos commits numa queda de energia. Um teste confere o valor em vigor na conexão. Custo medido na máquina de desenvolvimento, em 2026-11-02, com 1.500 gravações de tentativa em cada modo, em lotes alternados, com o pacote real, em btrfs: mediana de 1,19 ms contra 0,47 ms, p99 de 1,85 ms contra 0,77 ms e máximo de 14,6 ms contra 4,2 ms. Falta medir no Dell e no Morefine, mas uma tentativa por gravação não deve sentir isso.
 - **`busy_timeout`:** o padrão, de 2 s, basta. A primeira carga levou 95 ms, a recarga sem mudança 8 ms (medido na máquina de desenvolvimento), e a carga que espera outro escritor por mais de 2 s desiste com o banco intacto. O WAL pede que os dois processos estejam na mesma máquina, sem pasta de rede: por isso, o comando roda dentro do contêiner do app.
+
+### Esquema das tentativas
+
+Proposta dos agentes, na fatia 6. A migração é `elixir/priv/repo/migrations/*_create_attempts.exs`, e a API está no [README do app](../elixir/README.md#attempts). As regras vêm de [03](03-requisitos-do-app.md#estatísticas-sempre-gravadas) e do [07](07-pontos-em-aberto.md), itens 21, 59 e 61.
+
+| Tabela | O que guarda | Por quê |
+|---|---|---|
+| `attempts` | Uma linha por gravação enviada, conte ou não: data local, instante em UTC, item, versão, carga, `Settings`, tipo, origem e modelo da transcrição, resultados, achados, motivos de revisão, pontos e as duas transcrições | A revisão lê as transcrições das até 4 gravações de um item não entendido ([03](03-requisitos-do-app.md#ouvinte-exigente)). |
+| `attempt_support_events` | Um apoio usado na tela: dica, bons exemplos, ficha ou botão PT, com a tentativa cujo feedback o mostrou | O que acontece na tela vem depois de gravada a tentativa e não volta. Por ser acréscimo, a tentativa não muda. |
+| `item_discards` | Um descarte: item, data local e instante | Só a contagem por item ([03](03-requisitos-do-app.md#ouvinte-exigente)). Linha em vez de contador, porque o contador pediria `UPDATE` e perderia o dia. |
+
+**Se conta:** a coluna `counted` é explícita, com `not_counted_reason`, e a nota só olha para ela.
+
+| `not_counted_reason` | Quando |
+|---|---|
+| (vazio) | Certa ou errada, numa tentativa normal: conta |
+| `not_recognized` | Não reconhecida |
+| `repeat_request` | As transcrições divergem, e o app pede para repetir |
+| `not_understood` | Divergem de novo, esgotados os pedidos |
+| `internal_mark` | Não reconhecida ou divergente depois de um erro: a marca interna da revisão |
+| `training_repeat` | A repetição em voz alta depois de ver a resposta (`kind`) |
+| `end_of_day` | A repetição do fim do dia, julgada à parte (`kind`) |
+
+- **`result`** é `certo`, `errado`, `nao_reconhecido`, `divergente` ou `nao_entendido`, e `display_result` e `proof_result` guardam o que cada transcrição deu, para a revisão e para as "entendidas de primeira". Restrições `CHECK` impedem uma linha incoerente, como uma que conte sem pontos ou com a repetição do fim do dia.
+- **Os pontos ficam gravados** com a versão do `Settings` que valia, e a nota é a média deles (item 59). Mudar o `Settings` nunca muda uma nota antiga.
+- **A carga, e não a versão em texto:** `content_load_id` diz qual carga estava em uso, e a versão sai dela. A mesma versão pode voltar por `--allow-older`, em outra carga. Um veredito de outra versão é recusado na gravação, numa transação que pede a vaga de escrita no começo, então nenhuma carga passa entre a conferência e a escrita (regra 8).
+- **`item_id` e `drill_type` junto da versão:** servem às consultas por item e ao histórico sem depender de outra tabela. Um gatilho recusa uma versão ou um tipo que não sejam os do item.
+- **Pedidos de repetição** não têm linha de apoio: cada um já é uma tentativa com `repeat_request`, e `support_summary/2` os conta. Assim, a mesma coisa não fica em dois lugares.
+- **Revisão diária:** o pacote sai de `review` não vazio, que junta os motivos das duas transcrições, e de `not_counted_reason` em `not_understood` ou `internal_mark`. Os contadores de marcas são uma contagem dessa coluna.
+- **Tentativa digitada** (item 61): só com `allow_fake_speech: true`, que existe só em `config/dev.exs` e `config/test.exs`, e a release não lê esses arquivos. Além disso, um gatilho impede origens misturadas num mesmo banco, nos dois sentidos, para um `DATABASE_PATH` trocado falhar alto em vez de misturar os dados. Isso vale desde a primeira linha, e por isso basta olhar a primeira, sem a conta crescer com o histórico.
+- **O histórico é protegido no próprio banco:** gatilhos recusam `UPDATE` e `DELETE` nas três tabelas, e as chaves estrangeiras apontam para versões que também não mudam.
+- **Fora do log:** a gravação usa `log: false`, porque o log de consultas do Ecto escreve os parâmetros. As transcrições e os achados ficam com `redact: true` no esquema, e `Attempts.Transcripts` não mostra nada num `inspect`.
+- **Índices:** `(practiced_on, item_id)` para a nota e o que já contou no dia, `(item_id, practiced_on)` para a curva por item, e os das duas tabelas de apoio. Um teste confere o plano das consultas. As `{:array, :map}` de `hits` seguem o [motivo acima](#esquema-do-conteúdo-e-do-settings): as regras que mais dispararam saem por `json_each`, filtrando antes pela data.
+- **Colunas futuras:** fluência, áudio e pronúncia entram por `ALTER TABLE ... ADD COLUMN`, vazias nas tentativas antigas, o que funciona com os gatilhos no lugar. O retorno da revisão e a contestação ([04](04-revisao-e-confianca.md#4-você-decide-no-final)) também precisam de tabela própria, porque a tentativa não muda; quando vierem, a nota terá de consultá-la.
+
+### O fuso
+
+**Decidido pelo usuário em 2026-11-02** ([07](07-pontos-em-aberto.md), item 61): `APP_TIMEZONE`, com `America/Sao_Paulo` no `.env.example` e no `docker-compose.yml`. O dia vira à meia-noite nesse fuso, e a data é calculada ao gravar, guardada na linha e nunca recalculada. Sem fuso válido, a subida falha, com a mensagem dizendo o que fazer.
+
+**Proposta dos agentes, na fatia 6:** a biblioteca `tzdata`, do Hex, com a atualização pela rede desligada (`config :tzdata, :autoupdate, :disabled`).
+
+- **Por que não o pacote do Debian com `TZ`:** com um nome errado, a libc cai em UTC sem avisar, e o dia viraria na hora errada em silêncio; além disso, só dá para conferir `TZ` mudando o ambiente do processo. Com o `tzdata`, o fuso é um argumento, os dados vão dentro da release, e o teste usa data fixa sem tocar em nada global. O `Dockerfile` não muda.
+- **O que fica a cuidar:** a base é a da versão do pacote (hoje a IANA 2026d). Se o Brasil mudar de regra, é `mix deps.update tzdata` e um novo `docker compose up --build`. O app só precisa dela para virar o dia certo, e as datas já gravadas não mudam.
+- **Na máquina,** sem a variável, vale `America/Sao_Paulo`, como nos outros padrões locais. Na release, ela é obrigatória.
 
 ### Serviços externos atrás de interfaces (behaviours)
 

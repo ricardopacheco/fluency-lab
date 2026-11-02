@@ -36,12 +36,11 @@ Ao retomar, comece por aqui. Ao encerrar uma sessão, atualize este arquivo. Aqu
    4. **fluxos**: a navegação entre as telas e o drill passo a passo, [no canvas dos esboços](https://claude.ai/artifact/FgxuLBo1kpWkBbz7P2DS5Y), aprovados pelo usuário em 2026-10-30;
    5. ~~guardar as versões aprovadas em `prototyping/`~~: **feito** em 2026-10-30.
 3. ~~**Registro nos bons exemplos**~~ (item 56): **feito** em 2026-10-30, na `main` como `v0.7.0`, com a `verification-4`.
-4. **Construção do app**, com os agentes especializados, na branch `feat/esqueleto-do-drill`. A primeira entrega é o drill de ponta a ponta, sem voz, em 9 fatias (item 61): pacote de conteúdo, app e Docker, tema, `Judge`, carga no banco, tentativas e nota do dia, lógica do drill, tela e integração. Merge previsto como `v0.8.0`. As fatias 1 (pacote de conteúdo), 2 (app e Docker), 3 (tema), 4 (`Judge`) e 5 (carga e `Settings`) estão prontas, e o `app` e o `judge` subiram no Docker do usuário em 2026-11-01. **A próxima é a fatia 6.**
+4. **Construção do app**, com os agentes especializados, na branch `feat/esqueleto-do-drill`. A primeira entrega é o drill de ponta a ponta, sem voz, em 9 fatias (item 61): pacote de conteúdo, app e Docker, tema, `Judge`, carga no banco, tentativas e nota do dia, lógica do drill, tela e integração. Merge previsto como `v0.8.0`. As fatias 1 (pacote de conteúdo), 2 (app e Docker), 3 (tema), 4 (`Judge`), 5 (carga e `Settings`) e 6 (tentativas e nota do dia) estão prontas, e o usuário confirmou o Docker em 2026-11-02. **A próxima é a fatia 7.**
    - **Ao retomar:**
      - cada fatia passa por um agente especializado, é conferida pelo Claude e apresentada ao usuário, e só tem commit depois da aprovação dele;
      - o Docker não está disponível onde o Claude trabalha, então só o usuário roda o `docker compose up --build`, fora do ai-jail. O Docker dele é rootless, e o `.env` dele já tem `APP_USER=0`;
      - depois de mudar o código do julgamento: commit, `make_pack` (por `bin/mise-local exec --`), `docker compose up --build` e a carga do pacote. O pacote atual é o `2026.10.31-2`.
-   - **Fatia 6:** `Attempts` e nota do dia.
    - **Fatia 7:** `Drills.Session` pura e `Speech` falso. Cuidar da resposta guardada em `assign` do LiveView, que aparece em relatório de crash.
    - **Fatia 8:** a tela do drill. Conferir o contorno duplo no foco de `<label class="input">` e o `font-bold` de `core_components.ex`, que pede um peso 700 que a fonte não tem.
    - **Fatia 9:** integração e documentação. No merge, alinhar a versão do `mix.exs` (hoje `0.1.0`) com a `v0.8.0`.

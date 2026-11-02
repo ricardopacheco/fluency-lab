@@ -71,6 +71,7 @@ defmodule FluencyLab.MixProject do
       {:jason, "~> 1.2"},
       {:bandit, "~> 1.5"},
       {:req, "~> 0.7"},
+      {:tzdata, "~> 1.2"},
       {:mox, "~> 1.2", only: :test}
     ]
   end

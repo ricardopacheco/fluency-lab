@@ -31,6 +31,22 @@ config :fluency_lab, FluencyLab.Judge.HTTP,
 config :fluency_lab, FluencyLab.Content,
   pack_path: System.get_env("CONTENT_PACK", Path.expand("../../tmp/packs/current", __DIR__))
 
+# O fuso do dia de estudo. A data de cada tentativa sai dele (docs/07, item 61), e FluencyLab.Application
+# recusa subir com um nome que não existe. Na release, a variável é obrigatória, para o dia nunca virar
+# num fuso que ninguém escolheu.
+timezone =
+  if config_env() == :prod do
+    System.get_env("APP_TIMEZONE") ||
+      raise """
+      environment variable APP_TIMEZONE is missing.
+      For example: America/Sao_Paulo
+      """
+  else
+    System.get_env("APP_TIMEZONE", "America/Sao_Paulo")
+  end
+
+config :fluency_lab, FluencyLab.Attempts.Clock, timezone: timezone
+
 if config_env() == :dev do
   # Reload browser tabs when matching files change.
   config :fluency_lab, FluencyLabWeb.Endpoint,
