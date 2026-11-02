@@ -31,6 +31,53 @@ O `AGENTS.md` veio do gerador do Phoenix (`mix phx.new`) e traz as convenções 
 
 Os testes de `:integration` usam `JUDGE_STATE` para saber em que estado o serviço está: `loaded` (o padrão), `no_pack` ou `current_altered`, como no contrato.
 
+## Content
+
+`FluencyLab.Content` guarda o pacote de conteúdo no banco, pelas regras da carga ([docs/03](../docs/03-requisitos-do-app.md#conteúdo)). O motivo do esquema e as recusas estão em [docs/08](../docs/08-construcao-do-app.md#carga-do-pacote).
+
+| Função | Devolve |
+|---|---|
+| `load_pack(path, opts)` | `{:ok, %{status: :loaded \| :unchanged, load: %Load{}}}`, ou o erro `{:refused, problemas}`, `{:older_pack, %{pack, loaded}}` ou `{:database, mensagem}`. Os dois argumentos são opcionais: sem `path`, usa `CONTENT_PACK`, e `allow_older: true` aceita um pacote mais antigo. |
+| `current_load()` | A carga em uso: `version`, `git_commit`, `item_count`, `rule_count`, `card_count`, `linter_count`, `contractions_key_pt`, `contractions_key_en` e `changes`. `nil` antes da primeira. |
+| `current_version()` | A versão em uso, a que `Judge.judge/3` recebe |
+| `get_item(id)` | `%Item{type, retired_load_id, current_version: %ItemVersion{}}`, mesmo aposentado |
+| `get_item_version(id)` | A versão exata que uma tentativa praticou |
+| `list_active_items()` | Os itens ativos, por ID, com a versão atual |
+| `get_rule(id)`, `get_card(contraction)` | A regra e a ficha, mesmo aposentadas |
+| `list_active_cards()` | As fichas ativas |
+| `judge_status()` | `{:ok, versão}` ou `{:error, {:different_version, %{loaded, judge}} \| {:no_pack, problemas} \| {:unavailable, motivo} \| :out_of_contract}` (regra 8). Não chama o `reload`. |
+
+- **`%ItemVersion{}`:** `number`, `theme`, `cefr`, `ai_generated`, `prompt`, `accepted`, `frames`, `model_answer`, `structure`, `examples`, `linters_off`, `rule_ids`, `registers`, `notes` e `source`, como no [formato do item](../data/README.md#itemsjsonl). A licença sai de `ItemVersion.license/1`.
+- **`type`** é `:cue_pt`, `:transform`, `:frame` ou `:chunk`. Os JSONs têm chaves em string, e `changes` também: `load.changes["items"]["retired"]`.
+- **As fatias seguintes:** a tentativa guarda `item.current_version_id`, a versão do pacote (`current_version/0`) e o `id` de `Settings.current/0`. A repetição espaçada fica ligada a `item.id`.
+
+**O comando:**
+
+```bash
+mix content.load [--path PASTA] [--allow-older]
+bin/fluency_lab eval 'FluencyLab.Release.load_content()'     # ou load_content(path: "...", allow_older: true)
+```
+
+Os dois sobem só o banco, rodam as migrações que faltarem, carregam e comparam com o `Judge`. Pacote recusado sai com o código 1; `Judge` noutra versão ou fora do ar só gera um aviso, sem desfazer a carga, e o comando nunca chama o `reload`.
+
+## Settings
+
+`FluencyLab.Settings` guarda os valores configuráveis, com histórico. A primeira versão nasce na migração, então `current/0` sempre tem o que devolver, inclusive nos testes.
+
+| Função | Devolve |
+|---|---|
+| `current()` | `%Version{id, values: %Values{}, inserted_at}`, a versão em vigor |
+| `update(attrs)` | `{:ok, %Version{}}`, com uma versão nova, ou `{:error, changeset}`. Sem mudança real, a versão em vigor. |
+| `get_version(id)`, `list_versions()` | Uma versão; todas, da mais nova para a mais antiga |
+
+| Valor | Primeira versão | De onde vem | Faixa aceita (estimativa do agente) |
+|---|---|---|---|
+| `points_correct` | 100 | [docs/03](../docs/03-requisitos-do-app.md#repetição-espaçada-guiada-pela-pontuação); docs/07, itens 21 e 59 | 0 a 100 |
+| `points_self_corrected` | 50 | Idem | 0 a 100, entre a errada e a certa |
+| `points_wrong` | 0 | Idem | 0 a 100 |
+| `repeat_requests` | 3 | [docs/03](../docs/03-requisitos-do-app.md#ouvinte-exigente); docs/07, item 49 | 0 a 10 |
+| `chunk_hint_words` | 2 | [docs/03](../docs/03-requisitos-do-app.md#fluxo-de-correção), por estimativa do Claude | 1 a 10 |
+
 ## Tema
 
 O tema fica em `assets/css/app.css`, com os valores de [`prototyping/design-system/tokens.json`](../prototyping/design-system/tokens.json), e as regras de uso, no [README do Design System](../prototyping/design-system/README.md). O `test/fluency_lab_web/design_tokens_test.exs` falha se o CSS ou as fontes divergirem. Por isso, o `mix test` precisa do repositório inteiro, não só de `elixir/`.

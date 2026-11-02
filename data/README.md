@@ -273,7 +273,7 @@ Cada ficha:
 | `examples` | sim | Frases com a contração. Numa ficha `standard`, nenhuma regra fixa pode disparar. |
 | `wrong` | não | Pares `{"wrong", "right"}` de erro típico. Nenhuma regra fixa pode disparar na forma certa. |
 | `rule_ids` | não | IDs de `rules.jsonl` |
-| `audio` | não | O lugar do áudio da ficha. Hoje é `null` em todas, e o formato do valor ainda não foi definido. |
+| `audio` | não | O lugar do áudio da ficha. Hoje é `null` em todas, e o formato do valor ainda não foi definido. Até lá, a carga do app recusa um valor preenchido. |
 | `status` | sim | `draft` ou `reviewed` |
 
 ## Sintaxe dos moldes
@@ -464,6 +464,7 @@ tmp/packs/
 - **Recusas:** árvore do git suja, qualquer item, regra ou ficha que não esteja em `reviewed`, dizendo qual, e julgamento diferente do retrato (`fluency.judge.snapshot`).
 - **Sem mudança, sem versão nova:** com o conteúdo e o código do julgamento iguais aos do `current`, o comando só avisa. Um commit só de documentação não gera versão. O código do julgamento é `python/fluency/judge/*.py`, menos o `snapshot.py`; a camada HTTP (`python/fluency/services/`) não muda resultado e fica de fora.
 - **Versão:** data local e sequência do dia (`2026.10.30-1`, regra 6 da carga).
+- **O app lê daqui:** `CONTENT_PACK` diz a pasta (`/packs/current` no Docker; na máquina, `tmp/packs/current`), e a carga é um comando ([08](../docs/08-construcao-do-app.md#carga-do-pacote)). Ele guarda os itens, as regras, as fichas e a contagem das regras fixas, e nunca as listas do julgamento. **Um campo novo em item, regra ou ficha precisa entrar primeiro no app:** a carga recusa campo desconhecido, para ele não se perder em silêncio.
 
 `manifest.json`:
 

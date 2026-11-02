@@ -36,12 +36,11 @@ Ao retomar, comece por aqui. Ao encerrar uma sessão, atualize este arquivo. Aqu
    4. **fluxos**: a navegação entre as telas e o drill passo a passo, [no canvas dos esboços](https://claude.ai/artifact/FgxuLBo1kpWkBbz7P2DS5Y), aprovados pelo usuário em 2026-10-30;
    5. ~~guardar as versões aprovadas em `prototyping/`~~: **feito** em 2026-10-30.
 3. ~~**Registro nos bons exemplos**~~ (item 56): **feito** em 2026-10-30, na `main` como `v0.7.0`, com a `verification-4`.
-4. **Construção do app**, com os agentes especializados, na branch `feat/esqueleto-do-drill`. A primeira entrega é o drill de ponta a ponta, sem voz, em 9 fatias (item 61): pacote de conteúdo, app e Docker, tema, `Judge`, carga no banco, tentativas e nota do dia, lógica do drill, tela e integração. Merge previsto como `v0.8.0`. As fatias 1 (pacote de conteúdo), 2 (app e Docker), 3 (tema) e 4 (`Judge`) estão prontas, e o `app` e o `judge` subiram no Docker do usuário em 2026-11-01. **A próxima é a fatia 5.**
+4. **Construção do app**, com os agentes especializados, na branch `feat/esqueleto-do-drill`. A primeira entrega é o drill de ponta a ponta, sem voz, em 9 fatias (item 61): pacote de conteúdo, app e Docker, tema, `Judge`, carga no banco, tentativas e nota do dia, lógica do drill, tela e integração. Merge previsto como `v0.8.0`. As fatias 1 (pacote de conteúdo), 2 (app e Docker), 3 (tema), 4 (`Judge`) e 5 (carga e `Settings`) estão prontas, e o `app` e o `judge` subiram no Docker do usuário em 2026-11-01. **A próxima é a fatia 6.**
    - **Ao retomar:**
      - cada fatia passa por um agente especializado, é conferida pelo Claude e apresentada ao usuário, e só tem commit depois da aprovação dele;
      - o Docker não está disponível onde o Claude trabalha, então só o usuário roda o `docker compose up --build`, fora do ai-jail. O Docker dele é rootless, e o `.env` dele já tem `APP_USER=0`;
-     - depois de mudar o código do julgamento: commit, `make_pack` (por `bin/mise-local exec --`) e `docker compose up --build`. O pacote atual é o `2026.10.31-2`.
-   - **Fatia 5:** `Content` e `Settings`, com a carga idempotente do pacote. Proposta do Claude, a confirmar com o usuário: o `app` lê `./tmp/packs` sem escrita, como o `judge`. O app compara `status.pack_version` com a versão carregada, porque `health/0` e `reload/0` não recebem versão.
+     - depois de mudar o código do julgamento: commit, `make_pack` (por `bin/mise-local exec --`), `docker compose up --build` e a carga do pacote. O pacote atual é o `2026.10.31-2`.
    - **Fatia 6:** `Attempts` e nota do dia.
    - **Fatia 7:** `Drills.Session` pura e `Speech` falso. Cuidar da resposta guardada em `assign` do LiveView, que aparece em relatório de crash.
    - **Fatia 8:** a tela do drill. Conferir o contorno duplo no foco de `<label class="input">` e o `font-bold` de `core_components.ex`, que pede um peso 700 que a fonte não tem.
@@ -91,6 +90,8 @@ bin/mise-local exec -- sh -c 'cd python && uv run --extra judge pytest'   # test
 bin/mise-local exec -- sh -c 'cd python && uv run --extra judge uvicorn fluency.services.judge:app --host 127.0.0.1 --port 8001'   # Judge na máquina; lê tmp/packs/current ou JUDGE_PACK
 bin/mise-local exec -- sh -c 'cd elixir && mix test'        # testes do Elixir (--include integration, com o Judge de pé em JUDGE_URL)
 bin/mise-local exec -- sh -c 'cd elixir && mix setup && mix phx.server'   # app na máquina, em http://127.0.0.1:4000
+bin/mise-local exec -- sh -c 'cd elixir && mix content.load'   # carrega o pacote no banco (CONTENT_PACK ou tmp/packs/current); DATABASE_PATH troca o banco
 docker compose up --build                           # app e Judge no Docker; pede o .env (veja o .env.example) e, para o Judge, o pacote
+docker compose exec app bin/fluency_lab eval "FluencyLab.Release.load_content()"   # carrega o pacote no banco, no Docker
 curl -X POST http://127.0.0.1:8001/v1/reload        # o Judge lê o pacote current de novo, sem reiniciar
 ```

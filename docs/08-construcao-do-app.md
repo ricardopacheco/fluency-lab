@@ -26,7 +26,7 @@ Decidida pelo usuário em 2026-10-27 e aplicada na branch `chore/estrutura-de-pa
 - **`data/`** é commitado obrigatoriamente; **`storage/`** (dados privados) e **`tmp/`** (descartável) ficam fora do git, só com o `.keep`. Os formatos dos dados ficam no [`data/README.md`](../data/README.md).
 - **`python/`** tem todo o código Python, no pacote `fluency`. O núcleo do julgamento (`fluency.judge`: normalizador, regras fixas, moldes e `judge_item`) é o código que o serviço `Judge` usa (item 51); `fluency.paths` reúne os caminhos.
 - **`elixir/`** tem o app Phoenix; a documentação gerada pelo Elixir fica na raiz dele. **`devops/`** nasce se forem precisos scripts de setup, e **`prototyping/`** na sessão de design.
-- **Docker:** `Dockerfile` e `docker-compose.yml` ficam na raiz (usuário, 2026-10-31). Cada serviço é um alvo do mesmo `Dockerfile`, e o `.dockerignore` é uma lista de permissão, para nada de `storage/` entrar numa imagem. O `app` roda sem root; no Docker rootless, o `.env` põe `APP_USER=0`, porque ali o root do contêiner é o usuário da máquina, e só ele grava em `./storage` (usuário, 2026-11-01).
+- **Docker:** `Dockerfile` e `docker-compose.yml` ficam na raiz (usuário, 2026-10-31). Cada serviço é um alvo do mesmo `Dockerfile`, e o `.dockerignore` é uma lista de permissão, para nada de `storage/` entrar numa imagem. O `app` roda sem root; no Docker rootless, o `.env` põe `APP_USER=0`, porque ali o root do contêiner é o usuário da máquina, e só ele grava em `./storage` (usuário, 2026-11-01). O `app` também lê `./tmp/packs`, sem escrita, como o `judge` (usuário, 2026-11-02).
 - **Elixir e Erlang na máquina:** as versões ficam no `mise.toml` e casam com a imagem do Docker. Os comandos rodam por `bin/mise-local`, com tudo em `tmp/mise`.
 - **Dependências do Python:** `python/pyproject.toml`, com as versões em `python/uv.lock`. O núcleo só usa a biblioteca padrão, e cada serviço declara as suas num extra.
 - **Serviços Python:** ficam em `fluency.services`, um módulo por serviço, só com a camada HTTP. A regra de julgamento continua em `fluency.judge`, para a camada HTTP não entrar no `judge_code_sha256` (proposta dos agentes, na fatia 4). O resto da organização interna de `python/` e de `elixir/` será decidido passo a passo, com os agentes especializados.
@@ -81,7 +81,7 @@ Decididos pelo usuário em 2026-10-27 ([07](07-pontos-em-aberto.md), item 14).
 
 | Contexto | Única responsabilidade |
 |---|---|
-| `Content` | Carregar e versionar o pacote de conteúdo gerado do repositório ([03](03-requisitos-do-app.md#conteúdo)): itens, regras, fichas de contrações e listas, com fonte e licença. Na carga, pede o áudio modelo e guarda o resultado da checagem e a aprovação do usuário no áudio das fichas. |
+| `Content` | Carregar e versionar o pacote de conteúdo gerado do repositório ([03](03-requisitos-do-app.md#conteúdo)): itens, regras e fichas de contrações, com fonte e licença. As listas do julgamento ficam só no pacote ([abaixo](#carga-do-pacote)). Na carga, pede o áudio modelo e guarda o resultado da checagem e a aprovação do usuário no áudio das fichas. |
 | `Drills` | Conduzir o drill: pista → gravação → julgamento → dica → nova tentativa → bons exemplos, incluindo os pedidos de repetição do ouvinte exigente |
 | `Attempts` | Registrar cada tentativa com tudo o que ela grava ([03](03-requisitos-do-app.md#estatísticas-sempre-gravadas)). Calcula pausas e flags a partir dos tempos por palavra que o Python devolve, com os limites em vigor, e guarda a revisão das flags. |
 | `Scheduling` | Repetição espaçada: o que volta e quando |
@@ -95,6 +95,45 @@ Decididos pelo usuário em 2026-10-27 ([07](07-pontos-em-aberto.md), item 14).
 
 - **Tempos brutos:** o Python devolve o início e o fim de cada palavra, e o Elixir aplica os limites. Se um limite mudar, as medidas são recalculadas a partir dos tempos guardados, sem rodar os modelos de novo.
 - **Mensagens fixas em inglês e português** (o botão PT): no Gettext do Phoenix, sem contexto próprio.
+
+### Carga do pacote
+
+**Decidido pelo usuário em 2026-11-02** ([07](07-pontos-em-aberto.md), item 53):
+
+- O `app` alcança o pacote por um volume só de leitura, `./tmp/packs:/packs:ro`, igual ao do `judge`. `CONTENT_PACK` diz a pasta: `/packs/current` no Docker; na máquina, o padrão é `tmp/packs/current` do repositório.
+- A carga é disparada por comando: `mix content.load` na máquina e `bin/fluency_lab eval "FluencyLab.Release.load_content()"` na release, por `docker compose exec app`. A tela Material vem depois e chama a mesma função de `Content`. Não há carga automática ao subir.
+
+**Proposta dos agentes, na fatia 5:**
+
+- **Listas do `Judge`:** lacunas (`slots.json`), léxico, padrões das regras fixas e CMUdict não vão para o banco. Só o serviço de julgamento as usa, e copiá-las criaria uma segunda fonte. Do `linters.json`, a carga guarda só a contagem. Os `frames` de cada item entram, porque são parte da forma do item (regra 5 da carga).
+- **Pacote mais antigo que o atual:** recusado, dizendo as duas versões. A volta de propósito pede `--allow-older` (`allow_older: true` na release). Sem isso, um `current` trocado sem querer aposentaria itens em silêncio. Na volta, o item aponta de novo para a versão que já existia, sem criar uma igual, e nada novo se perde.
+- **Regras e fichas** são citadas por ID (`rule_ids`, a dica, o feedback e, depois, a aprovação do áudio), então seguem as regras 3 e 4: o ID fica, e o que sai do pacote fica aposentado e volta a ser ativo se voltar. O texto delas é atualizado no lugar, sem versão, porque nenhuma tentativa guarda esse texto, e o texto antigo está no commit da carga.
+- **Recusas além das 9 regras:** campo desconhecido em item, regra ou ficha (ele se perderia em silêncio), arquivo sem nenhuma linha, ID repetido, regra citada que não está no pacote, a mesma versão com outro conteúdo e `audio` preenchido numa ficha, enquanto o formato não existir.
+
+### Esquema do conteúdo e do `Settings`
+
+Proposta dos agentes, na fatia 5. As migrações ficam em `elixir/priv/repo/migrations/`.
+
+| Tabela | O que guarda | Por quê |
+|---|---|---|
+| `content_loads` | Uma linha por carga real: versão, commit, hashes, contagens, a chave de leitura das fichas e o que mudou, por ID | Regra 6. A última é a versão em uso. |
+| `content_items` | A identidade do item: ID, tipo, a versão atual e a carga que o aposentou | Regras 3 e 4. A repetição espaçada fica ligada aqui e sobrevive a uma mudança de forma. |
+| `content_item_versions` | A forma do item naquele momento | Regra 5. A tentativa aponta para esta tabela. |
+| `content_rules`, `content_cards` | As regras e as fichas, com a carga que as aposentou | Ver acima. |
+| `settings_versions` | Os valores configuráveis de cada versão | A tentativa guarda o `id` da versão que valia. |
+
+- **A versão do pacote e a do item dizem coisas diferentes:** uma mudança nas lacunas ou nas regras fixas gera um pacote novo sem nenhuma versão nova de item. Por isso, a tentativa precisa guardar as duas.
+- **JSON em texto, em vez de mais tabelas,** para `prompt`, `accepted`, `frames`, `examples`, `registers`, `notes`, `source` e afins: são lidos sempre junto com o item, na ordem do pacote (a destacada é a primeira forma neutra), nunca são filtrados e não mudam dentro de uma versão. Seriam mais de 8 tabelas sem nenhuma consulta. Coluna própria só para o que pode virar filtro: tipo, tema e nível. Se o reforço por regra precisar, `json_each` resolve com estes volumes.
+- **`Settings` em JSON numa coluna,** em vez de uma coluna por valor: uma coluna nova daria um valor inventado às versões antigas, e a conversão para o SM-2 é uma tabela. Valor novo entra numa migração que grava uma versão nova, e nas antigas ele fica `nil`.
+- **A primeira versão do `Settings` nasce na migração,** com os valores escritos por extenso. Toda migração roda uma vez só e no mesmo caminho (app, release e testes), então ninguém vê a tabela vazia.
+- **O histórico é protegido no próprio banco:** gatilhos recusam `UPDATE` e `DELETE` em `content_loads`, `content_item_versions` e `settings_versions`, e `DELETE` em `content_items`, `content_rules` e `content_cards`.
+- **Índices:** só o único em `(item_id, number)`, além das chaves primárias. As listas são de centenas de linhas, lidas inteiras, e as cargas nunca são apagadas, então as chaves estrangeiras para elas não precisam de índice.
+
+**SQLite** (conferido na fatia 5):
+
+- Todas as tabelas são `STRICT`, que também impede `NULL` em chave primária de texto. `foreign_keys` e WAL são os padrões do `ecto_sqlite3`, e um teste confere.
+- **Carga com o app de pé:** o comando no Docker é outro processo sobre o mesmo arquivo. O WAL deixa o app ler durante a carga, e a transação usa `BEGIN IMMEDIATE`, porque um `BEGIN` comum que passa de leitura para escrita falha na hora, sem esperar o `busy_timeout`, se outro processo gravou nesse meio-tempo.
+- **`busy_timeout`:** o padrão, de 2 s, basta. A primeira carga levou 95 ms, a recarga sem mudança 8 ms (medido na máquina de desenvolvimento), e a carga que espera outro escritor por mais de 2 s desiste com o banco intacto. O WAL pede que os dois processos estejam na mesma máquina, sem pasta de rede: por isso, o comando roda dentro do contêiner do app.
 
 ### Serviços externos atrás de interfaces (behaviours)
 
@@ -125,6 +164,8 @@ Decidido pelo usuário em 2026-10-27 ([07](07-pontos-em-aberto.md), item 14).
 ### Configuração de regras de negócio
 
 Os parâmetros da repetição espaçada ficam numa configuração editável, nunca espalhados pelo código. Isso inclui a pontuação por tentativa, a conversão da pontuação do dia para a qualidade do SM-2, o fator de facilidade inicial e o mínimo, os critérios de domínio, o teto do pacote de revisão, o número de palavras da dica das frases-ponte, o número de pedidos de repetição e os limites de pausa e de flag. Cada medida guarda os limites com que foi feita. Assim, mudar a regra é editar um valor, não fazer um deploy.
+
+O `Settings` começa só com o que o drill usa, e os outros entram quando forem usados (usuário, 2026-11-02): pontuação por tentativa (100, 50 e 0; [03](03-requisitos-do-app.md#repetição-espaçada-guiada-pela-pontuação)), pedidos de repetição (3; [03](03-requisitos-do-app.md#ouvinte-exigente)) e palavras da dica das frases-ponte (2, por estimativa do Claude; [03](03-requisitos-do-app.md#fluxo-de-correção)).
 
 ### Cache
 

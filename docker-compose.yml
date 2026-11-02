@@ -11,6 +11,7 @@ services:
       SECRET_KEY_BASE: ${SECRET_KEY_BASE:?defina em .env; veja .env.example}
       PHX_HOST: ${PHX_HOST:-127.0.0.1}
       JUDGE_URL: http://judge:8000
+      CONTENT_PACK: /packs/current
     depends_on:
       # Só a ordem de subida: o app fica de pé mesmo com o Judge em 503, e avisa depois.
       judge:
@@ -20,6 +21,8 @@ services:
       - "127.0.0.1:4000:4000"
     volumes:
       - ./storage:/storage
+      # Só os pacotes, sem escrita: a carga lê daqui (docs/03, "Regras da carga").
+      - ./tmp/packs:/packs:ro
     healthcheck:
       test: ["CMD", "curl", "--fail", "--silent", "--show-error", "http://127.0.0.1:4000/health"]
       interval: 30s

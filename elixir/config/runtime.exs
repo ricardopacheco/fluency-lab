@@ -27,6 +27,10 @@ config :fluency_lab, FluencyLabWeb.Endpoint,
 config :fluency_lab, FluencyLab.Judge.HTTP,
   base_url: System.get_env("JUDGE_URL", "http://127.0.0.1:8001")
 
+# O pacote de conteúdo. O padrão é o do repositório, na máquina; no Docker, CONTENT_PACK aponta o volume.
+config :fluency_lab, FluencyLab.Content,
+  pack_path: System.get_env("CONTENT_PACK", Path.expand("../../tmp/packs/current", __DIR__))
+
 if config_env() == :dev do
   # Reload browser tabs when matching files change.
   config :fluency_lab, FluencyLabWeb.Endpoint,

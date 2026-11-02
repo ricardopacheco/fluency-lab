@@ -96,19 +96,25 @@ Todos os comandos rodam da raiz do repositório.
    bin/mise-local exec -- sh -c 'cd elixir && mix setup && mix phx.server'   # http://127.0.0.1:4000
    bin/mise-local exec -- sh -c 'cd elixir && mix test'
    ```
+   **Carregar o pacote no banco** do passo 6. A carga é sempre um comando, e nada carrega sozinho ao subir. Carregar de novo o mesmo pacote não muda nada, e um pacote alterado ou com material fora de `reviewed` é recusado:
+   ```bash
+   bin/mise-local exec -- sh -c 'cd elixir && mix content.load'   # lê CONTENT_PACK ou tmp/packs/current
+   ```
 8. **Rodar o serviço de julgamento na máquina:** ele lê `tmp/packs/current` (ou a pasta do `JUDGE_PACK`) e só recebe texto. O contrato está em [`data/contracts/judge/v1.json`](data/contracts/judge/v1.json).
    ```bash
    bin/mise-local exec -- sh -c 'cd python && uv run --extra judge uvicorn fluency.services.judge:app --host 127.0.0.1 --port 8001'
    curl http://127.0.0.1:8001/v1/health
    ```
    O app o procura em `JUDGE_URL`; o padrão é esse endereço. Com ele de pé, `mix test --include integration` confere o contrato contra o serviço real.
-9. **Rodar no Docker:** as portas ficam só em `127.0.0.1`: o app na 4000, com o volume `./storage`, e o Judge na 8001, só com `./tmp/packs`, sem escrita. O Judge precisa do pacote do passo 6: sem pacote válido, ou com um pacote gerado de outro código do julgamento, ele fica de pé em 503, dizendo o motivo, e o app sobe assim mesmo.
+9. **Rodar no Docker:** as portas ficam só em `127.0.0.1`: o app na 4000, com o volume `./storage` e `./tmp/packs` sem escrita, e o Judge na 8001, só com `./tmp/packs`, sem escrita. O Judge precisa do pacote do passo 6: sem pacote válido, ou com um pacote gerado de outro código do julgamento, ele fica de pé em 503, dizendo o motivo, e o app sobe assim mesmo.
    ```bash
    cp .env.example .env   # preencha o SECRET_KEY_BASE e, no Docker rootless, o APP_USER, como o arquivo explica
    docker compose up --build
+   docker compose exec app bin/fluency_lab eval "FluencyLab.Release.load_content()"   # carrega o pacote no banco
    curl -X POST http://127.0.0.1:8001/v1/reload   # depois de gerar outro pacote, sem reiniciar
    ```
-   Depois de mudar o código do julgamento, são três passos: commit, pacote novo e `docker compose up --build`. Este passo ainda vai trazer os outros serviços Python, o HTTPS local e a restauração do backup ([07](docs/07-pontos-em-aberto.md), item 2).
+   Depois de gerar outro pacote, são os dois comandos: a carga avisa se o Judge estiver noutra versão, e, enquanto as versões forem diferentes, nada é julgado.
+   Depois de mudar o código do julgamento, são quatro passos: commit, pacote novo, `docker compose up --build` e a carga. Este passo ainda vai trazer os outros serviços Python, o HTTPS local e a restauração do backup ([07](docs/07-pontos-em-aberto.md), item 2).
 
 ## Documentos
 
