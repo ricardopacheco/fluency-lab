@@ -12,7 +12,7 @@
 | Cache local | ETS, só quando houver necessidade |
 | Testes | Automatizados. Os que dependem de IA ficam marcados e não rodam nesta máquina (sem IA); rodam no Dell, que já está pronto para IA e pode entrar no desenvolvimento (usuário, 2026-10-27). |
 | Organização do backend | Módulos com responsabilidade única, em 10 contextos no MVP e o `Tutor` na Fase 4 ([Backend](#backend)) |
-| Infra | Docker (padrão do seu perfil) |
+| Infra | Docker (padrão do seu perfil). A produção roda no Dell, e o PC e o celular usam o app por ele; o PC é a máquina de desenvolvimento ([07](07-pontos-em-aberto.md), item 63) |
 | Login | Nenhum: o app só roda na rede de casa |
 | Navegador | Google Chrome atual, no PC e no celular (2026-10-27) |
 | Elixir e Python | O Elixir é o app: banco, tempo real e interface. O Python cuida da IA e do julgamento das respostas, em serviços HTTP; o julgamento usa o mesmo código do pipeline de conteúdo (2026-10-27, [05](05-arquitetura.md#visão-geral)) |
@@ -21,7 +21,7 @@
 
 ## Estrutura do repositório
 
-Decidida pelo usuário em 2026-10-27 e aplicada na branch `chore/estrutura-de-pastas`. A árvore de pastas, com o que vai em cada uma, fica no [README](../README.md#como-o-projeto-está-organizado).
+Decidida pelo usuário em 2026-10-27 e aplicada na branch `chore/estrutura-de-pastas`. A árvore de pastas, com o que vai em cada uma, fica no [README](../README.md#organização-do-repositório).
 
 - **`data/`** é commitado obrigatoriamente; **`storage/`** (dados privados) e **`tmp/`** (descartável) ficam fora do git, só com o `.keep`. Os formatos dos dados ficam no [`data/README.md`](../data/README.md).
 - **`python/`** tem todo o código Python, no pacote `fluency`. O núcleo do julgamento (`fluency.judge`: normalizador, regras fixas, moldes e `judge_item`) é o código que o serviço `Judge` usa (item 51); `fluency.paths` reúne os caminhos.

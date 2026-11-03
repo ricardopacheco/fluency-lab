@@ -14,7 +14,7 @@
    ├── judge normalizador, regras fixas e moldes (sem IA)                    [CPU]
    ├── stt   Parakeet TDT → exibição · Parakeet CTC / wav2vec2 CTC → prova   [CPU]
    ├── pron  espeak-ng + wav2vec2 de fonemas → nota por som                  [CPU]
-   ├── tts   Kokoro (fallback: Piper)                                        [CPU]
+   ├── tts   Kokoro (reserva: Gemini, só com o texto do conteúdo)            [CPU]
    └── llm   Qwen3.5-4B Q4 via Ollama ou llama.cpp (CUDA 12)                 [GPU]
 
  Syncthing (pasta de entrada) · lembretes no próprio app (WebSocket) · backup
@@ -36,9 +36,9 @@ A GPU de 4 GB fica só para o LLM. Transcrição, voz, pronúncia e julgamento r
 | Transcrição para exibir | Parakeet TDT 0.6B v2 (int8) | faster-whisper small.en (int8) | CPU |
 | Transcrição como prova | Parakeet CTC ou wav2vec2 CTC | — | CPU |
 | Pronúncia | `facebook/wav2vec2-lv-60-espeak-cv-ft` + espeak-ng. Avaliar o OpenPronounce (MIT) como ponto de partida. | Montreal Forced Aligner | CPU |
-| Voz (TTS) | Kokoro-82M via Kokoro-FastAPI, velocidade 0,8 ou 1,0, vozes US e UK | Piper | CPU |
+| Voz (TTS) | Kokoro-82M via Kokoro-FastAPI, velocidade 0,8 ou 1,0, vozes US e UK | Gemini, se a qualidade do Kokoro não agradar; só recebe o texto do conteúdo (usuário, 2026-11-03) | CPU |
 | LLM (Ollama) | Candidatos, decididos pelo conjunto de referência: `qwen3:4b-instruct-2507` q4_K_M (~2,5 GB, só texto) e `qwen3.5:4b` com `think: false` (~3,3 GB; inclui encoder de visão e pode transbordar para a CPU — conferir em `ollama ps`) | `gemma3:4b`; `qwen3.5:2b` como opção rápida | GPU |
-| HTTPS na rede local | Certificado próprio (autoassinado), criado quando o app for testado de fato nos aparelhos e instalado no PC e no Poco (decisão do usuário, 2026-10-27). Sem HTTPS, o navegador não libera o microfone. | Let's Encrypt via DNS-01 | Dell |
+| HTTPS na rede local | Certificado próprio (autoassinado), criado quando o app for testado de fato nos aparelhos e instalado no PC e no Poco (decisão do usuário, 2026-10-27), com os nomes do DNS local da rede (Pi-hole). Entra na entrega da voz, porque o PC também usa o app pelo Dell (usuário, 2026-11-03). Sem HTTPS, o navegador não libera o microfone. | Let's Encrypt via DNS-01 | Dell |
 | Começo e fim da fala | Um toque começa a gravação e outro termina; depois, você envia ou descarta. O app nunca detecta sozinho o fim da fala ([07](07-pontos-em-aberto.md), item 5). Só o áudio enviado é analisado, e as pausas dentro dele são medidas como fluência. | — | Navegador |
 | Ingestão de gravações | Syncthing → pasta de entrada | USB | Dell |
 | Lembretes | Agendador no app, SQLite e entrega por WebSocket (LiveView/PubSub) para as abas abertas, sem push ([03](03-requisitos-do-app.md#lembretes)) | `.ics` no calendário do celular (Fase 0) | Dell |
@@ -87,6 +87,7 @@ Nos drills não há LLM no caminho. A comparação com as respostas aceitas sai 
 - Backup automático e sob demanda (decisão do usuário, 2026-10-27): uma rotina agendada no próprio app Elixir (cron) gera o backup todo dia, e um botão gera na hora. Só com o que é nosso; você guarda os arquivos num dispositivo local. Nada vai para a nuvem ([07](07-pontos-em-aberto.md), item 37). A restauração é testada.
 - Mudar de máquina ou voltar de uma formatação: o setup do README e a restauração a partir do backup ([07](07-pontos-em-aberto.md), item 2).
 - O backup usa formatos abertos (os dados em JSON ou CSV, as gravações como arquivos de áudio), e a restauração lê esses mesmos formatos.
+- **As gravações ficam em FLAC,** sem perda, porque são a matéria-prima para transcrever de novo e para a nota de pronúncia. Ocupam perto de 1 MB por minuto de fala (estimativa do Claude). **O backup** compacta a pasta inteira num `.tar.zst` (`tar` com `zstd -19 --long -T0`) ([07](07-pontos-em-aberto.md), itens 7 e 37; 2026-11-03).
 
 ## Riscos
 
