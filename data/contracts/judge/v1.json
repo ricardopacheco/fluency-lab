@@ -1,0 +1,769 @@
+{
+  "contract": "judge",
+  "version": 1,
+  "description": "O serviço HTTP de julgamento: o que o Elixir (Mox e cliente) e o Python (testes do serviço) conferem. Campo novo numa resposta é compatível: o cliente ignora o que não conhece. Mudança que quebra quem consome vira um v2.json.",
+  "states": {
+    "loaded": "Pacote válido carregado.",
+    "no_pack": "O serviço subiu sem pacote válido.",
+    "current_altered": "Pacote válido carregado, e o link current passou a apontar para um pacote com um arquivo alterado."
+  },
+  "limits": {
+    "note": "Os padrões do serviço; os exemplos valem com eles. Cada um muda com uma variável de ambiente do Judge: JUDGE_ANSWER_MAX_CHARS, JUDGE_WORD_MAX_CHARS e JUDGE_ITEM_ID_MAX_CHARS. body_max_bytes não se configura: é answer_max_chars × 6 + item_id_max_chars + 64.",
+    "answer_max_chars": 1000,
+    "word_max_chars": 64,
+    "item_id_max_chars": 64,
+    "body_max_bytes": 6128
+  },
+  "values": {
+    "result": [
+      "certo",
+      "errado",
+      "nao_reconhecido"
+    ],
+    "review": [
+      "conflito",
+      "lacuna_aberta",
+      "reticencias",
+      "nao_reconhecido"
+    ]
+  },
+  "volatile": {
+    "note": "Mudam com o pacote e com o código; nos exemplos, são amostras. Confira o formato, não o valor. content_sha256 é o do manifesto do pacote carregado e vai junto de pack_version em toda resposta, null quando ela é null: com ele, o app recusa a mesma versão com outro conteúdo (regra 8 da carga).",
+    "pack_version": "^\\d{4}\\.\\d{2}\\.\\d{2}-\\d+$",
+    "content_sha256": "^[0-9a-f]{64}$",
+    "judge_code_sha256": "^[0-9a-f]{64}$",
+    "problems": "lista de textos, não vazia; os textos podem mudar"
+  },
+  "fields": {
+    "request": {
+      "item_id": "texto, de 1 a limits.item_id_max_chars caracteres",
+      "answer": "texto, até limits.answer_max_chars caracteres, nenhuma palavra acima de limits.word_max_chars; pode ser vazio. Campo a mais dá 422."
+    },
+    "judged": {
+      "pack_version": "a versão do pacote que julgou (regra 8 da carga). Junto vai content_sha256 (veja volatile)",
+      "content_sha256": "o content_sha256 do manifesto do pacote que julgou",
+      "result": "um de values.result",
+      "hits": "os achados das regras fixas; vazio se nenhuma disparou",
+      "review": "os motivos para a tentativa ir à revisão diária, de values.review; vazio se não vai"
+    },
+    "hit": {
+      "linter": "o ID da regra fixa",
+      "rule_id": "o ID da regra em rules.jsonl",
+      "type": "o tipo do erro",
+      "span": "o trecho em que a regra fixa disparou, no texto que ela viu: a resposta sem hesitações, com os apóstrofos curvos trocados pelo reto e os espaços colapsados; as maiúsculas ficam. Não é o texto exato da transcrição: para marcá-lo na tela, procure-o nela com essa tolerância.",
+      "start": "início do trecho nesse mesmo texto, em pontos de código (o índice de texto do Python)",
+      "end": "fim do trecho, na mesma contagem"
+    },
+    "error": {
+      "pack_version": "a versão carregada, ou null. Junto vai content_sha256 (veja volatile)",
+      "content_sha256": "o content_sha256 do manifesto do pacote carregado, ou null junto com pack_version",
+      "error": "unknown_item, no_pack, invalid_request ou body_too_large",
+      "problems": "só em no_pack",
+      "detail": "só em invalid_request: loc, type e msg, nunca a resposta enviada"
+    },
+    "status": {
+      "status": "ok, unavailable (saúde) ou rejected (recarga)",
+      "pack_version": "a versão carregada, ou null. Junto vai content_sha256 (veja volatile)",
+      "content_sha256": "o content_sha256 do manifesto do pacote carregado, ou null junto com pack_version",
+      "judge_code_sha256": "o hash do código em execução",
+      "problems": "só em unavailable e rejected"
+    }
+  },
+  "examples": [
+    {
+      "name": "cue_pt: forma da lista",
+      "state": "loaded",
+      "method": "POST",
+      "path": "/v1/judge",
+      "request": {
+        "item_id": "W01-001",
+        "answer": "I need to sleep."
+      },
+      "status": 200,
+      "response": {
+        "pack_version": "2026.10.31-1",
+        "content_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "result": "certo",
+        "hits": [],
+        "review": []
+      }
+    },
+    {
+      "name": "cue_pt: fora da lista e sem regra fixa",
+      "state": "loaded",
+      "method": "POST",
+      "path": "/v1/judge",
+      "request": {
+        "item_id": "W01-001",
+        "answer": "I need sleeping."
+      },
+      "status": 200,
+      "response": {
+        "pack_version": "2026.10.31-1",
+        "content_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "result": "nao_reconhecido",
+        "hits": [],
+        "review": [
+          "nao_reconhecido"
+        ]
+      }
+    },
+    {
+      "name": "cue_pt: hesitação antes da regra fixa",
+      "state": "loaded",
+      "method": "POST",
+      "path": "/v1/judge",
+      "request": {
+        "item_id": "W01-001",
+        "answer": "Um, he work from home."
+      },
+      "status": 200,
+      "response": {
+        "pack_version": "2026.10.31-1",
+        "content_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "result": "errado",
+        "hits": [
+          {
+            "linter": "LN-3S-MISSING",
+            "rule_id": "R-PS-3S",
+            "type": "agreement",
+            "span": "he work",
+            "start": 0,
+            "end": 7
+          }
+        ],
+        "review": []
+      }
+    },
+    {
+      "name": "transform: forma da lista",
+      "state": "loaded",
+      "method": "POST",
+      "path": "/v1/judge",
+      "request": {
+        "item_id": "W01-026",
+        "answer": "She works at home."
+      },
+      "status": 200,
+      "response": {
+        "pack_version": "2026.10.31-1",
+        "content_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "result": "certo",
+        "hits": [],
+        "review": []
+      }
+    },
+    {
+      "name": "transform: hesitação não muda o resultado",
+      "state": "loaded",
+      "method": "POST",
+      "path": "/v1/judge",
+      "request": {
+        "item_id": "W01-026",
+        "answer": "She, uh, works at home."
+      },
+      "status": 200,
+      "response": {
+        "pack_version": "2026.10.31-1",
+        "content_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "result": "certo",
+        "hits": [],
+        "review": []
+      }
+    },
+    {
+      "name": "transform: fora da lista e sem regra fixa",
+      "state": "loaded",
+      "method": "POST",
+      "path": "/v1/judge",
+      "request": {
+        "item_id": "W01-026",
+        "answer": "Banana."
+      },
+      "status": 200,
+      "response": {
+        "pack_version": "2026.10.31-1",
+        "content_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "result": "errado",
+        "hits": [],
+        "review": []
+      }
+    },
+    {
+      "name": "transform: regra fixa",
+      "state": "loaded",
+      "method": "POST",
+      "path": "/v1/judge",
+      "request": {
+        "item_id": "W01-026",
+        "answer": "She work at home."
+      },
+      "status": 200,
+      "response": {
+        "pack_version": "2026.10.31-1",
+        "content_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "result": "errado",
+        "hits": [
+          {
+            "linter": "LN-3S-MISSING",
+            "rule_id": "R-PS-3S",
+            "type": "agreement",
+            "span": "She work",
+            "start": 0,
+            "end": 8
+          }
+        ],
+        "review": []
+      }
+    },
+    {
+      "name": "transform: transcrição vazia",
+      "state": "loaded",
+      "method": "POST",
+      "path": "/v1/judge",
+      "request": {
+        "item_id": "W01-026",
+        "answer": ""
+      },
+      "status": 200,
+      "response": {
+        "pack_version": "2026.10.31-1",
+        "content_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "result": "nao_reconhecido",
+        "hits": [],
+        "review": [
+          "nao_reconhecido"
+        ]
+      }
+    },
+    {
+      "name": "transform: só hesitações",
+      "state": "loaded",
+      "method": "POST",
+      "path": "/v1/judge",
+      "request": {
+        "item_id": "W01-026",
+        "answer": "Um, uh."
+      },
+      "status": 200,
+      "response": {
+        "pack_version": "2026.10.31-1",
+        "content_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "result": "nao_reconhecido",
+        "hits": [],
+        "review": [
+          "nao_reconhecido"
+        ]
+      }
+    },
+    {
+      "name": "frame: molde sem lacuna aberta",
+      "state": "loaded",
+      "method": "POST",
+      "path": "/v1/judge",
+      "request": {
+        "item_id": "W01-051",
+        "answer": "I work in the army."
+      },
+      "status": 200,
+      "response": {
+        "pack_version": "2026.10.31-1",
+        "content_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "result": "certo",
+        "hits": [],
+        "review": []
+      }
+    },
+    {
+      "name": "frame: aceita só por lacuna aberta",
+      "state": "loaded",
+      "method": "POST",
+      "path": "/v1/judge",
+      "request": {
+        "item_id": "W01-051",
+        "answer": "I'm a backend developer."
+      },
+      "status": 200,
+      "response": {
+        "pack_version": "2026.10.31-1",
+        "content_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "result": "certo",
+        "hits": [],
+        "review": [
+          "lacuna_aberta"
+        ]
+      }
+    },
+    {
+      "name": "frame: regra fixa",
+      "state": "loaded",
+      "method": "POST",
+      "path": "/v1/judge",
+      "request": {
+        "item_id": "W01-051",
+        "answer": "I have 38 years."
+      },
+      "status": 200,
+      "response": {
+        "pack_version": "2026.10.31-1",
+        "content_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "result": "errado",
+        "hits": [
+          {
+            "linter": "LN-HAVE-AGE",
+            "rule_id": "R-BE-AGE",
+            "type": "be_have",
+            "span": "I have 38 years.",
+            "start": 0,
+            "end": 16
+          }
+        ],
+        "review": []
+      }
+    },
+    {
+      "name": "frame: regra fixa e molde, com hesitação",
+      "state": "loaded",
+      "method": "POST",
+      "path": "/v1/judge",
+      "request": {
+        "item_id": "W01-051",
+        "answer": "Um, I'm a engineer."
+      },
+      "status": 200,
+      "response": {
+        "pack_version": "2026.10.31-1",
+        "content_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "result": "errado",
+        "hits": [
+          {
+            "linter": "LN-A-AN",
+            "rule_id": "R-ART-AN",
+            "type": "article",
+            "span": "a engineer",
+            "start": 4,
+            "end": 14
+          }
+        ],
+        "review": [
+          "conflito"
+        ]
+      }
+    },
+    {
+      "name": "frame: nenhum molde e nenhuma regra",
+      "state": "loaded",
+      "method": "POST",
+      "path": "/v1/judge",
+      "request": {
+        "item_id": "W01-051",
+        "answer": "I teach English at a high school."
+      },
+      "status": 200,
+      "response": {
+        "pack_version": "2026.10.31-1",
+        "content_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "result": "nao_reconhecido",
+        "hits": [],
+        "review": [
+          "nao_reconhecido"
+        ]
+      }
+    },
+    {
+      "name": "frame: regra fixa desligada no item (linters_off)",
+      "state": "loaded",
+      "method": "POST",
+      "path": "/v1/judge",
+      "request": {
+        "item_id": "W01-069",
+        "answer": "I have 8 years."
+      },
+      "status": 200,
+      "response": {
+        "pack_version": "2026.10.31-1",
+        "content_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "result": "nao_reconhecido",
+        "hits": [],
+        "review": [
+          "nao_reconhecido"
+        ]
+      }
+    },
+    {
+      "name": "chunk: forma da lista",
+      "state": "loaded",
+      "method": "POST",
+      "path": "/v1/judge",
+      "request": {
+        "item_id": "W01-076",
+        "answer": "Let me think about that for a second."
+      },
+      "status": 200,
+      "response": {
+        "pack_version": "2026.10.31-1",
+        "content_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "result": "certo",
+        "hits": [],
+        "review": []
+      }
+    },
+    {
+      "name": "chunk: forma sem reticências na lista",
+      "state": "loaded",
+      "method": "POST",
+      "path": "/v1/judge",
+      "request": {
+        "item_id": "W01-080",
+        "answer": "Let me give you an example."
+      },
+      "status": 200,
+      "response": {
+        "pack_version": "2026.10.31-1",
+        "content_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "result": "certo",
+        "hits": [],
+        "review": []
+      }
+    },
+    {
+      "name": "chunk: aceita só por reticências, no fim",
+      "state": "loaded",
+      "method": "POST",
+      "path": "/v1/judge",
+      "request": {
+        "item_id": "W01-078",
+        "answer": "Just to clarify, the deadline is Friday."
+      },
+      "status": 200,
+      "response": {
+        "pack_version": "2026.10.31-1",
+        "content_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "result": "certo",
+        "hits": [],
+        "review": [
+          "reticencias"
+        ]
+      }
+    },
+    {
+      "name": "chunk: aceita só por reticências, no meio",
+      "state": "loaded",
+      "method": "POST",
+      "path": "/v1/judge",
+      "request": {
+        "item_id": "W01-078",
+        "answer": "So you're asking about the deadline, right?"
+      },
+      "status": 200,
+      "response": {
+        "pack_version": "2026.10.31-1",
+        "content_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "result": "certo",
+        "hits": [],
+        "review": [
+          "reticencias"
+        ]
+      }
+    },
+    {
+      "name": "chunk: reticências com continuação vazia",
+      "state": "loaded",
+      "method": "POST",
+      "path": "/v1/judge",
+      "request": {
+        "item_id": "W01-078",
+        "answer": "Just to clarify."
+      },
+      "status": 200,
+      "response": {
+        "pack_version": "2026.10.31-1",
+        "content_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "result": "certo",
+        "hits": [],
+        "review": [
+          "reticencias"
+        ]
+      }
+    },
+    {
+      "name": "chunk: regra fixa e reticências",
+      "state": "loaded",
+      "method": "POST",
+      "path": "/v1/judge",
+      "request": {
+        "item_id": "W01-082",
+        "answer": "I think he work from home."
+      },
+      "status": 200,
+      "response": {
+        "pack_version": "2026.10.31-1",
+        "content_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "result": "errado",
+        "hits": [
+          {
+            "linter": "LN-3S-MISSING",
+            "rule_id": "R-PS-3S",
+            "type": "agreement",
+            "span": "he work",
+            "start": 8,
+            "end": 15
+          }
+        ],
+        "review": [
+          "conflito"
+        ]
+      }
+    },
+    {
+      "name": "chunk: fora da lista e sem regra fixa",
+      "state": "loaded",
+      "method": "POST",
+      "path": "/v1/judge",
+      "request": {
+        "item_id": "W01-082",
+        "answer": "Bananas are nice."
+      },
+      "status": 200,
+      "response": {
+        "pack_version": "2026.10.31-1",
+        "content_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "result": "nao_reconhecido",
+        "hits": [],
+        "review": [
+          "nao_reconhecido"
+        ]
+      }
+    },
+    {
+      "name": "chunk: transcrição vazia",
+      "state": "loaded",
+      "method": "POST",
+      "path": "/v1/judge",
+      "request": {
+        "item_id": "W01-078",
+        "answer": ""
+      },
+      "status": 200,
+      "response": {
+        "pack_version": "2026.10.31-1",
+        "content_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "result": "nao_reconhecido",
+        "hits": [],
+        "review": [
+          "nao_reconhecido"
+        ]
+      }
+    },
+    {
+      "name": "item desconhecido",
+      "state": "loaded",
+      "method": "POST",
+      "path": "/v1/judge",
+      "request": {
+        "item_id": "W99-999",
+        "answer": "I need to sleep."
+      },
+      "status": 404,
+      "response": {
+        "pack_version": "2026.10.31-1",
+        "content_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "error": "unknown_item"
+      }
+    },
+    {
+      "name": "sem pacote válido: 503, nunca um julgamento",
+      "state": "no_pack",
+      "method": "POST",
+      "path": "/v1/judge",
+      "request": {
+        "item_id": "W01-001",
+        "answer": "I need to sleep."
+      },
+      "status": 503,
+      "response": {
+        "pack_version": null,
+        "content_sha256": null,
+        "error": "no_pack",
+        "problems": [
+          "falta: cmudict/cmudict.dict"
+        ]
+      }
+    },
+    {
+      "name": "campo a mais",
+      "state": "loaded",
+      "method": "POST",
+      "path": "/v1/judge",
+      "request": {
+        "item_id": "W01-001",
+        "answer": "I need to sleep.",
+        "audio": "UklGRiQAAABXQVZF"
+      },
+      "status": 422,
+      "response": {
+        "pack_version": "2026.10.31-1",
+        "content_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "error": "invalid_request",
+        "detail": [
+          {
+            "loc": [
+              "body",
+              "audio"
+            ],
+            "type": "extra_forbidden",
+            "msg": "Extra inputs are not permitted"
+          }
+        ]
+      }
+    },
+    {
+      "name": "sem a resposta",
+      "state": "loaded",
+      "method": "POST",
+      "path": "/v1/judge",
+      "request": {
+        "item_id": "W01-001"
+      },
+      "status": 422,
+      "response": {
+        "pack_version": "2026.10.31-1",
+        "content_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "error": "invalid_request",
+        "detail": [
+          {
+            "loc": [
+              "body",
+              "answer"
+            ],
+            "type": "missing",
+            "msg": "Field required"
+          }
+        ]
+      }
+    },
+    {
+      "name": "resposta acima do limite",
+      "state": "loaded",
+      "method": "POST",
+      "path": "/v1/judge",
+      "request": {
+        "item_id": "W01-001",
+        "answer": "a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a"
+      },
+      "status": 422,
+      "response": {
+        "pack_version": "2026.10.31-1",
+        "content_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "error": "invalid_request",
+        "detail": [
+          {
+            "loc": [
+              "body",
+              "answer"
+            ],
+            "type": "string_too_long",
+            "msg": "String should have at most 1000 characters"
+          }
+        ]
+      }
+    },
+    {
+      "name": "áudio em base64 no lugar da resposta",
+      "state": "loaded",
+      "method": "POST",
+      "path": "/v1/judge",
+      "request": {
+        "item_id": "W01-001",
+        "answer": "UklGRiQAAABXQVZFZm10IBAAAAABAAEAgD4AAAB9AAACABAAZGF0YQAAAAAUklGRiQAAABXQVZF"
+      },
+      "status": 422,
+      "response": {
+        "pack_version": "2026.10.31-1",
+        "content_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "error": "invalid_request",
+        "detail": [
+          {
+            "loc": [
+              "body",
+              "answer"
+            ],
+            "type": "value_error",
+            "msg": "Value error, palavra com mais de 64 caracteres: este serviço só recebe texto falado"
+          }
+        ]
+      }
+    },
+    {
+      "name": "corpo acima do limite: recusado antes de ser lido",
+      "state": "loaded",
+      "method": "POST",
+      "path": "/v1/judge",
+      "raw_body_bytes": 6129,
+      "status": 413,
+      "response": {
+        "pack_version": "2026.10.31-1",
+        "content_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "error": "body_too_large"
+      }
+    },
+    {
+      "name": "saúde com pacote válido",
+      "state": "loaded",
+      "method": "GET",
+      "path": "/v1/health",
+      "status": 200,
+      "response": {
+        "status": "ok",
+        "pack_version": "2026.10.31-1",
+        "content_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "judge_code_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+      }
+    },
+    {
+      "name": "saúde sem pacote válido",
+      "state": "no_pack",
+      "method": "GET",
+      "path": "/v1/health",
+      "status": 503,
+      "response": {
+        "status": "unavailable",
+        "pack_version": null,
+        "content_sha256": null,
+        "judge_code_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "problems": [
+          "falta: cmudict/cmudict.dict"
+        ]
+      }
+    },
+    {
+      "name": "recarga de um pacote bom",
+      "state": "loaded",
+      "method": "POST",
+      "path": "/v1/reload",
+      "status": 200,
+      "response": {
+        "status": "ok",
+        "pack_version": "2026.10.31-1",
+        "content_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "judge_code_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+      }
+    },
+    {
+      "name": "recarga de um pacote ruim: mantém o que está carregado",
+      "state": "current_altered",
+      "method": "POST",
+      "path": "/v1/reload",
+      "status": 409,
+      "response": {
+        "status": "rejected",
+        "pack_version": "2026.10.31-1",
+        "content_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "judge_code_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "problems": [
+          "alterado: content/frames/slots.json"
+        ]
+      }
+    }
+  ]
+}

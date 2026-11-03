@@ -1,6 +1,6 @@
 # 10 — Andamento (onde paramos)
 
-**Atualizado em:** 2026-10-30.
+**Atualizado em:** 2026-11-03.
 
 Ao retomar, comece por aqui. Ao encerrar uma sessão, atualize este arquivo. Aqui ficam só o estado e o próximo passo. As decisões ficam em [07](07-pontos-em-aberto.md); o histórico, nos commits e nos arquivos de verificação (`verification-*.md`).
 
@@ -36,19 +36,39 @@ Ao retomar, comece por aqui. Ao encerrar uma sessão, atualize este arquivo. Aqu
    4. **fluxos**: a navegação entre as telas e o drill passo a passo, [no canvas dos esboços](https://claude.ai/artifact/FgxuLBo1kpWkBbz7P2DS5Y), aprovados pelo usuário em 2026-10-30;
    5. ~~guardar as versões aprovadas em `prototyping/`~~: **feito** em 2026-10-30.
 3. ~~**Registro nos bons exemplos**~~ (item 56): **feito** em 2026-10-30, na `main` como `v0.7.0`, com a `verification-4`.
-4. **Construção do app**, com os agentes especializados. Pendências técnicas levantadas na reorganização:
-   - `pyproject` e gerenciador de dependências quando nascer o primeiro serviço Python;
-   - transformar o retrato do núcleo de julgamento num teste permanente, que vira o lado Python dos contratos;
+4. **Construção do app**, com os agentes especializados. A ~~**primeira entrega**~~ (item 61) foi **feita** em 2026-11-03, na `main` como `v0.8.0`: o drill de ponta a ponta, sem voz, em 9 fatias.
+   - **As fatias:** pacote de conteúdo, app e Docker, tema, `Judge`, carga no banco, tentativas e nota do dia, lógica do drill, tela e integração.
+   - **A fatia 9** foi uma revisão da branch inteira pelos três agentes, com as correções aprovadas pelo usuário.
+   - **Conferido pelo usuário:** o teste da tela no navegador em 2026-11-02, e o Docker, com o Judge no mesmo pacote e sem o aviso do `libsctp.so.1`, em 2026-11-03.
+
+   **A próxima entrega do app ainda será definida em par.**
+   - **Ao retomar:**
+     - cada fatia passa por um agente especializado, é conferida pelo Claude e apresentada ao usuário, e só tem commit depois da aprovação dele;
+     - o Docker não está disponível onde o Claude trabalha, então só o usuário roda o `docker compose up --build`, fora do ai-jail. O Docker dele é rootless, e o `.env` dele já tem `APP_USER=0`;
+     - depois de mudar o código do julgamento: commit, `make_pack` (por `bin/mise-local exec --`), `docker compose up --build` e a carga do pacote. O pacote atual é o `2026.10.31-2`.
+   - **Para testar o fluxo no navegador:** só com `mix phx.server`, porque a release do Docker não tem `Speech` e mostra um aviso. Os passos estão em `elixir/README.md`, "Para testar na máquina".
+   - **Telas futuras do drill:** pedir o item por `next_session/1`, e não por `start/2`. Um `start` direto num item que já contou numa carga anterior do mesmo dia abre na pista, e a nova tentativa entraria na média.
+   - **Antes do `Speech` real:** decidir o que fazer com `:answer_too_long` e `:invalid_request`, que hoje viram `{:judge, _}` e deixam a sessão parada (proposta: tratar como não reconhecida).
+   - **Com o detector de autocorreção:** de onde vem o lembrete breve (*work → works*), que hoje não tem dado.
+   - **Com o usuário:** revisar as demais mensagens fixas em português, traduzidas pela agente (`elixir/priv/gettext/pt/LC_MESSAGES/default.po`). As 5 que o botão PT mostra na dica e as 3 da sessão desatualizada foram aprovadas em 2026-11-03.
+   - **Pendências da revisão da fatia 9** (usuário, 2026-11-03):
+     - **Na próxima mudança do julgamento,** porque mexem em arquivos que entram no `judge_code_sha256` e pedem pacote novo:
+       - tirar o código morto: `SLOTS` e `CLOSED_SLOTS` de `frames.py`, e `normalize` de `lint.py`;
+       - juntar os três leitores de JSONL;
+       - trocar o `splitlines()` por `split("\n")`, como no Elixir. Hoje, um U+2028 dentro de uma nota pararia o Judge e não a carga.
+     - **Quando importar:** as consultas repetidas por item no drill, que levam cerca de 6 ms com um ano de histórico (estimativa do agente).
+     - **Com a tela de Configurações:** uma sessão aberta que atravessa uma mudança do `Settings` grava a versão nova, embora o limite de pedidos tenha vindo da antiga.
+     - **A lista de campos aceitos** existe no Python (`make_pack`) e no Elixir (a carga), e nenhum teste confere se as duas batem.
+   - **Tarefa separada:** trocar o `httpx` pelo `httpx2` nos testes do Python, por causa do aviso de obsoleto do Starlette.
+
+   Pendências técnicas levantadas na reorganização:
    - conferir o sha256 ao baixar de novo (hoje o pipeline grava o novo sem comparar);
-   - alinhar a versão do Python (o README diz 3.10+, a máquina usa 3.14 e o exemplo de Docker usa 3.13);
-   - os IDs da lição saem da ordem do build (`build_week01.py`). Antes do pacote de conteúdo, guardar o ID no `handwritten.json`, para respeitar as regras 3 a 5 da carga (proposta do agente de Python);
-   - sem o CMUdict, a regra do *a/an* se desliga sem aviso; o código deveria parar com erro;
-   - a regra fixa LN-SHORT-ANS-CONTRACTION usa o tipo `contraction`, que não existe na taxonomia do conjunto de referência, e nenhum script confere isso;
-   - os itens escritos pelo Claude (`frame` e `chunk`) não têm `source.license`, mas o doc 03 diz que cada item guarda a fonte e a licença;
    - no manifesto, a transcrição do episódio não tem checksum, e a entrada do episódio não tem `fetched_at`;
-   - a revisão diária fica, por enquanto, como no doc 04: um comando rodado à mão. Rever o melhor caminho ao implementar (usuário, 2026-10-30).
+   - a revisão diária fica, por enquanto, como no doc 04: um comando rodado à mão. Rever o melhor caminho ao implementar (usuário, 2026-10-30);
+   - ao finalizar o app, o usuário revê se o mise continua por `bin/mise-local`, com tudo em `tmp/mise`, ou passa a rodar normalmente (usuário, 2026-10-31).
 5. **Pré-requisito para estudar com o MVP**, que é só fala (Fase 0 do [README](../README.md#roadmap)): o Dell já está pronto para IA e pode entrar no desenvolvimento (usuário, 2026-10-27). Falta escolher e configurar o modelo de transcrição, pelo benchmark com as gravações do usuário (`data/golden-set/RECORDING.md`, item 8). O HTTPS local, com certificado próprio, é feito quando o app for testado de fato nos aparelhos (usuário, 2026-10-27); sem ele, o Chrome não libera o microfone. Quando o áudio das fichas for gerado, o usuário ouve os 210 da voz americana antes de eles entrarem.
 6. **Depois:**
+   - avaliar skills do Claude Code para Elixir e Python, no momento certo. Nenhuma das encontradas é oficial; ler o conteúdo antes de adotar, evitar *hooks* de terceiros e preferir uma skill nossa em `.claude/skills/` (usuário, 2026-10-30);
    - fala conectada (item 60), conteúdo avançado, na branch `content/fala-conectada`, depois do início da construção do app;
    - no dicionário: expressões comuns e *phrasal verbs*, com texto, áudio e exemplos, e uma forma de trazer conteúdo de redes sociais, com cuidado com a licença e a qualidade, porque ele não vem revisado (item 55);
    - lembretes extras e repositório remoto, adiados pelo usuário em 2026-10-27;
@@ -75,4 +95,14 @@ python3 -B -m fluency.content.eval_frames --battery data/content/packs/week-01/f
 python3 -B -m fluency.content.validate_contractions # valida as fichas de contrações e gera o REVIEW.md
 python3 -B -m fluency.content.eval_linters --scan 3000000 --report data/content/linters/EVAL.md   # regras fixas (uns 4 min)
 python3 -m fluency.reminders.make_ics               # gera o .ics dos lembretes
+python3 -B -m fluency.judge.snapshot --check        # compara o julgamento com o retrato (--write grava de novo)
+bin/mise-local exec -- sh -c 'PYTHONPATH=python python3 -B -m fluency.content.make_pack'   # gera o pacote em tmp/packs/; pede árvore limpa
+bin/mise-local exec -- sh -c 'cd python && uv run --extra judge pytest'   # testes do Python
+bin/mise-local exec -- sh -c 'cd python && uv run --extra judge uvicorn fluency.services.judge:app --host 127.0.0.1 --port 8001'   # Judge na máquina; lê tmp/packs/current ou JUDGE_PACK, e os limites em JUDGE_*_MAX_CHARS
+bin/mise-local exec -- sh -c 'cd elixir && mix test'        # testes do Elixir (--include integration, com o Judge de pé em JUDGE_URL)
+bin/mise-local exec -- sh -c 'cd elixir && mix setup && mix phx.server'   # app na máquina, em http://127.0.0.1:4000
+bin/mise-local exec -- sh -c 'cd elixir && mix content.load'   # carrega o pacote no banco (CONTENT_PACK ou tmp/packs/current); DATABASE_PATH troca o banco
+docker compose up --build                           # app e Judge no Docker; pede o .env (veja o .env.example) e, para o Judge, o pacote
+docker compose exec app bin/fluency_lab eval "FluencyLab.Release.load_content()"   # carrega o pacote no banco, no Docker
+curl -X POST http://127.0.0.1:8001/v1/reload        # o Judge lê o pacote current de novo, sem reiniciar
 ```

@@ -26,6 +26,8 @@ REGISTERS = {"standard": "", "informal": " *(informal)*", "nonstandard": " *(for
 STATUSES = {"draft", "reviewed"}
 REQUIRED = ["contraction", "group", "register", "full", "ipa_us", "ipa_uk", "sounds_like", "warnings_en", "warnings_pt",
             "examples", "status"]
+# Com REQUIRED, os campos que a carga do app aceita numa ficha; ela recusa os outros, e o make_pack também.
+OPTIONAL = ["written", "sounds_like_uk", "wrong", "rule_ids", "audio"]
 # A chave de leitura usa só letras do português, com os acentos da chave, e começa com maiúscula.
 APPROX = re.compile(r"^[A-ZÁÉÊÍÓÔÚÂ][a-záéêíóôúâ]*$")
 
@@ -52,6 +54,7 @@ def check(data, linter, ipa_dict, rule_ids):
     for item in data["items"]:
         c = item.get("contraction", "?")
         problems += [f"{c}: falta {f}" for f in REQUIRED if not item.get(f)]
+        problems += [f"{c}: campo desconhecido {f}" for f in sorted(item.keys() - {*REQUIRED, *OPTIONAL})]
         problems += [f"{c}: regra inexistente {r}" for r in item.get("rule_ids", []) if r not in rule_ids]
         if c in seen:
             problems.append(f"{c}: repetida")

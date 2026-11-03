@@ -76,7 +76,7 @@ Quando falta uma palavra, o `span` é a palavra vizinha e a correção inclui a 
 
 ## Como usar
 
-Os scripts não têm dependências: basta Python 3.10 ou mais novo, só com a biblioteca padrão. Rode da raiz do repositório:
+Os scripts não têm dependências: basta Python 3.14, só com a biblioteca padrão. Rode da raiz do repositório:
 
 ```bash
 PYTHONPATH=python python3 -B -m fluency.golden_set.validate    # valida e mostra estatísticas
@@ -88,7 +88,7 @@ PYTHONPATH=python python3 -B -m fluency.golden_set.score_stt data/golden-set/res
 Com Docker:
 
 ```bash
-docker run --rm -v "$PWD":/w -w /w -e PYTHONPATH=python python:3.13-slim python -m fluency.golden_set.validate
+docker run --rm -v "$PWD":/w -w /w -e PYTHONPATH=python python:3.14-slim python -m fluency.golden_set.validate
 ```
 
 Todas as proporções vêm com intervalo de confiança de 95% (Wilson). Com ~140 erros, diferenças de poucos pontos entre versões costumam ser ruído.

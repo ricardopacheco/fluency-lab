@@ -19,7 +19,7 @@ Web app na rede local, aberta no Google Chrome (PC e Poco), para prática exaust
 ## Drills
 
 - Pista visual ou sonora → você fala → o app compara com as respostas aceitas.
-- **Só fala** (decisão do usuário, 2026-10-27): falar treina falar ([02](02-plano-de-estudos.md#princípios)). Digitar existe só na transcrição falsa, para os testes e para o ambiente de desenvolvimento, e não grava estatística de estudo.
+- **Só fala** (decisão do usuário, 2026-10-27): falar treina falar ([02](02-plano-de-estudos.md#princípios)). Digitar existe só na transcrição falsa, para os testes e para o ambiente de desenvolvimento, e não grava estatística de estudo: as tentativas digitadas ficam só num banco de desenvolvimento, com o motor marcado como falso, e o banco real nasce vazio, com a voz (decisão do usuário, 2026-10-30).
 - **Áudio modelo** (decisão do usuário, 2026-10-27): voz sintética do Kokoro, gerada na carga do pacote de conteúdo, com a voz americana por padrão e a britânica como opção. O app marca sempre que é voz sintética.
   - **Onde toca:** na pista da transformação e na pergunta pessoal; na resposta destacada do passo 3 e na repetição em voz alta; nos bons exemplos, depois do acerto. As pistas em português (PT → EN e frase-ponte) não têm áudio.
   - **A sua gravação** (decisão do usuário, 2026-10-30): depois do acerto, você pode ouvir a própria fala e comparar com os bons exemplos. Ela toca só na rede de casa.
@@ -34,10 +34,14 @@ Web app na rede local, aberta no Google Chrome (PC e Poco), para prática exaust
 1. Se você erra, o app dá uma dica curta (ver abaixo), e só a dica.
 2. Você tenta de novo.
 3. Se errar outra vez, o app mostra a resposta certa destacada, os outros bons exemplos e uma regra curta. A destacada é sempre `neutral` (decisão do usuário, 2026-10-30): a primeira forma aceita neutra; na pergunta pessoal, a resposta modelo do item.
-4. Você repete a resposta certa em voz alta, e o app pode pedir mais repetições.
+4. Você repete a resposta certa em voz alta, e o app pode pedir mais repetições. Na primeira entrega, é uma repetição só (decisão do usuário, 2026-11-02; o número é estimativa do Claude, sem fonte).
 5. O erro entra na repetição espaçada.
 
 **Nova tentativa que não dá para julgar** (decisão do usuário, 2026-10-30): se a tentativa depois do erro não for reconhecida ou as duas transcrições divergirem, o backend grava uma marca interna para a revisão do Claude, que você não vê, e o app mostra só um aviso breve (toast). Na revisão, o Claude vê essas marcas e a solução é decidida em par. A tentativa não conta, o drill segue para o próximo item, e o item volta no dia seguinte. As marcas têm contadores no backend, para a revisão medir essas falhas.
+
+**Sessão perdida na dica** (decisão do usuário, 2026-11-02): se a sessão se perder depois do primeiro erro, porque você saiu da tela, recarregou, o celular bloqueou ou a conexão caiu, o item continua na fila do dia e reabre na dica, com a segunda tentativa valendo normalmente. Assim, uma queda de conexão não vira nota 0.
+
+**Sessão desatualizada** (decisão do usuário, 2026-11-03): se o mesmo item for respondido em outra tela ou em outro aparelho, ou se o dia virar com o item aberto, a resposta seguinte não é gravada. O app avisa brevemente e segue para o próximo item da fila. Assim, uma aba esquecida não grava de novo um item já encerrado nem muda a nota do dia.
 
 Os bons exemplos não aparecem no passo 1, para que a nova tentativa seja de lembrar, e não de ler (decisão do usuário, 2026-10-27). Você os vê depois de acertar, no passo 3 e depois de uma segunda tentativa não reconhecida.
 
@@ -59,7 +63,7 @@ Quando você acerta, o app mostra os outros bons exemplos, porque aprender muita
 
 - **Autocorreção no meio da frase** (*"She work… she works"*): o app mostra um **lembrete breve** do tropeço e **pede para repetir** a frase inteira, sem tropeço. A tentativa com autocorreção vale **50**; a repetição seguinte conta normalmente.
 - **Lembretes breves** são uma forma de feedback em todo o app: mostram só o contraste, sem a explicação completa. Exemplos: *work → works*, *in Monday → on Monday*.
-- Hesitações (*uh*, *um*) são ignoradas antes de comparar com o gabarito.
+- Hesitações (*uh*, *um*) são ignoradas antes de tudo: das regras fixas e da comparação com o gabarito.
 
 ### Regras: biblioteca revisada e regras fixas
 
@@ -80,6 +84,8 @@ Um banco de frases para começar a falar e ganhar tempo, especialmente em entrev
 
 - Antes de comparar, o app normaliza a resposta: minúsculas, sem pontuação, contrações sem ambiguidade expandidas (*I'm* → *I am*).
 - **Formas que viram a mesma coisa:** *OK* = *okay*; *%* = *percent*.
+- **Reticências nas frases-ponte** (decisão do usuário, 2026-10-30): `...` aceita continuação livre, inclusive vazia, e a tentativa também vai para a revisão diária, como numa lacuna aberta.
+- **Transcrição vazia** (decisão do usuário, 2026-10-30): não reconhecido em todos os tipos, porque silêncio ou falha do microfone não é erro de inglês.
 - **Contrações ambíguas** ficam como estão e cada item lista as duas formas: *'s* (is, has ou posse) e *'d* (would ou had).
 - A transcrição pode escrever números como palavra ou como dígito (*one hundred* ou *100*). Os itens listam as duas formas até a saída real da transcrição local ser medida.
 - **As regras fixas rodam antes da lista**, em todos os tipos. Se uma disparar, a resposta está errada e o feedback cita a regra.
@@ -151,7 +157,7 @@ A tabela está em `data/content/contractions/contractions.json`, e a revisão le
 - **Validação:** `python/fluency/content/validate_contractions.py`.
 
 **No app** (decisão do usuário, 2026-10-27):
-- **Pelo feedback:** a contração vira um link para a ficha quando aparece na resposta destacada, num bom exemplo ou na sua resposta. A ficha também abre quando dispara uma regra fixa ligada à P-CONTRACTIONS (*Yes, I'm.*). Como quase toda resposta tem uma contração, o link precisa ser discreto ([08](08-construcao-do-app.md#frontend)).
+- **Pelo feedback:** a contração vira um link para a ficha quando aparece na resposta destacada, num bom exemplo ou na sua resposta. Quando dispara uma regra fixa ligada à P-CONTRACTIONS (*Yes, I'm.*), a dica traz o link para a ficha, que não abre sozinha para não interromper a dica e só conta como apoio se você abrir (decisão do usuário, 2026-11-02). Como quase toda resposta tem uma contração, o link precisa ser discreto ([08](08-construcao-do-app.md#frontend)).
 - **Numa tela de consulta** com as 70 fichas, separadas entre contrações gramaticais e reduções informais.
 - **Sem drill próprio:** quando for preciso treinar contrações, elas entram como conteúdo nos 4 tipos de drill, por exemplo uma transformação *I am tired.* + (contraction) → *I'm tired.*
 - **Áudio da ficha:** a contração sozinha e os 2 exemplos, na voz do Kokoro. Aqui o som é o próprio conteúdo, e a checagem por transcrição não pega o erro mais provável, porque depois da normalização *I'm* e *I am* são a mesma coisa. Por isso, o áudio só entra na ficha depois que você o ouve, com o IPA ao lado, e marca "ok". O "ruim" é gerado de novo com outra voz; se continuar ruim, a ficha fica sem aquele áudio. Começa pela voz americana (210 áudios); a britânica entra quando você ouvir a dela também.
@@ -217,6 +223,7 @@ Os serviços online que você testou "entendiam" mesmo quando você falava errad
   - Assim, só se pede repetição quando a divergência muda o resultado, sem marcar um trecho-alvo em cada item.
   - **Limite:** se os dois modelos "corrigirem" o seu erro do mesmo jeito, ninguém percebe. Por isso o par de modelos sai do benchmark com as suas gravações, que mede o erro mantido por modelo ([07](07-pontos-em-aberto.md), item 8), e você pode contestar ([04](04-revisao-e-confianca.md#4-você-decide-no-final)).
   - A confiança do modelo (transcrição "incerta") fica fora do MVP; volta se o benchmark mostrar que ajuda.
+  - **Depois de um erro** (decisão do usuário, 2026-10-30): se a nova tentativa divergir, vale a marca interna do [fluxo de correção](#fluxo-de-correção), sem pedidos de repetição.
   - **Se a repetição também divergir** (decisão do usuário, 2026-10-27): o app pede de novo, até 3 vezes (configurável). Se ainda divergir, a tentativa não conta, como na segunda tentativa não reconhecida: o app mostra os bons exemplos com áudio e pede uma repetição em voz alta, que é treino. O item volta no dia seguinte, fica registrado como "não entendido" e vai para a revisão diária do Claude, só com as transcrições das até 4 gravações, nunca com o áudio. O Claude tenta entender onde foi o problema e sugere soluções, inclusive ajustar ou melhorar o item, ou trocá-lo por outro semelhante; a decisão é em par.
 - **Entendidas de primeira pelos modelos** (decisão do usuário, 2026-10-27): a porcentagem de tentativas enviadas em que, já na primeira gravação, as duas transcrições deram o mesmo resultado. É um indício, como as pausas: mede o quanto os modelos entendem você, não o quanto uma pessoa entenderia.
   - **Comparação com a voz sintética:** o áudio modelo de cada item passa pelos mesmos dois modelos e pelo mesmo julgamento. Se até ele divergir, o item fica marcado como "difícil para os modelos" e sai da conta, porque o problema não é você.
@@ -413,7 +420,7 @@ Visões (decisão do usuário, 2026-10-27):
 | 5 | Mudança de forma (formas aceitas, moldes, listas, exemplos, pontuação da pista): mesmo ID, versão nova, e o histórico e a repetição espaçada continuam. Mudança no sentido da pista ou no tipo: ID novo, e o antigo é aposentado. Quem decide se é forma ou sentido é o par, ao alterar o material. | O histórico antigo não descreve um exercício diferente |
 | 6 | O manifesto traz a versão do conteúdo, com data e sequência (`2026.10.27-1`), e o commit do git. Cada carga registra a versão. | É a versão que cada tentativa grava |
 | 7 | O app confere os checksums do manifesto antes de carregar | Pacote corrompido ou editado à mão é recusado |
-| 8 | O `Judge` informa em cada resposta a versão que carregou. Se ela for diferente da do app, o app não julga e avisa. | Nunca se julga com as listas de outra versão |
+| 8 | O `Judge` informa em cada resposta a versão que carregou e o `content_sha256` dela. Se um dos dois for diferente do que o app carregou, o app não julga e avisa (o `content_sha256`: usuário, 2026-11-03). | Nunca se julga com as listas de outro pacote, nem com outro conteúdo sob o mesmo número de versão |
 | 9 | O áudio modelo só é gerado para texto novo ou alterado, pela combinação de texto e voz | Não refaz todo o áudio a cada carga |
 - Os formatos dos arquivos do material ficam no `data/README.md`, escrito na reorganização das pastas ([08](08-construcao-do-app.md#estrutura-do-repositório)).
 - Cada item guarda sua fonte e sua licença.

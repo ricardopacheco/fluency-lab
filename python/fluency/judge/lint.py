@@ -44,8 +44,10 @@ def expand(pattern, lists):
 
 
 def load_cmudict(path=CMUDICT):
+    """Palavra → primeiro fonema. Sem o dicionário, a regra do a/an deixaria de julgar, então o erro é alto."""
     if not path.exists():
-        return None
+        raise FileNotFoundError(f"CMUdict não encontrado em {path}: a regra fixa do a/an (LN-A-AN) depende dele. "
+                                "O arquivo é commitado em data/cmudict/; restaure-o com o git.")
     first = {}
     with open(path, encoding="utf-8", errors="replace") as f:
         for line in f:
@@ -53,11 +55,13 @@ def load_cmudict(path=CMUDICT):
             if len(parts) < 2 or "(" in parts[0]:
                 continue
             first.setdefault(parts[0].lower(), re.sub(r"\d", "", parts[1]))
+    if not first:
+        raise ValueError(f"CMUdict sem nenhuma palavra em {path}: a regra fixa do a/an (LN-A-AN) depende dele.")
     return first
 
 
 class Linter:
-    def __init__(self, directory=LINTERS_DIR):
+    def __init__(self, directory=LINTERS_DIR, cmudict=CMUDICT):
         lexicon = json.loads((directory / "lexicon.json").read_text(encoding="utf-8"))
         config = json.loads((directory / "linters.json").read_text(encoding="utf-8"))
         lists = build_lists(lexicon)
@@ -69,7 +73,8 @@ class Linter:
             compiled["unless_regex"] = [re.compile(expand(p, lists)) for p in spec.get("unless", [])]
             compiled["before_regex"] = [re.compile(expand(p, lists)) for p in spec.get("unless_before", [])]
             self.rules.append(compiled)
-        self.first_phone = None
+        # Carrega aqui, e não na primeira frase: sem o dicionário, o processo para antes de julgar.
+        self.first_phone = load_cmudict(cmudict) if any(r.get("special") == "a_an" for r in self.rules) else {}
 
     def check(self, text):
         original = " ".join(text.replace("’", "'").replace("‘", "'").split())
@@ -90,8 +95,6 @@ class Linter:
         return findings
 
     def _check_a_an(self, rule, original, normalized):
-        if self.first_phone is None:
-            self.first_phone = load_cmudict() or {}
         findings = []
         for match in re.finditer(r"\b(a|an)\s+([a-z][a-z'-]*)\b", normalized):
             article = original[match.start(1):match.end(1)]

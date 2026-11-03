@@ -1,5 +1,7 @@
 __pycache__/
 *.pyc
+.venv/
+.pytest_cache/
 
 # descartável: downloads (baixados de novo pelo manifesto), logs e verificações
 tmp/*
@@ -10,3 +12,6 @@ storage/*
 !storage/.keep
 
 .claude/settings.local.json
+
+# segredos do Docker; o modelo é o .env.example
+.env

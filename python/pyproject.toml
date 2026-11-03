@@ -1,0 +1,29 @@
+[project]
+name = "fluency"
+version = "0.0.0"  # campo obrigatório, sem uso: a versão do projeto é a tag do git
+description = "Fluency Lab: julgamento das respostas, conteúdo, conjunto de referência, pipeline e lembretes."
+requires-python = ">=3.14"
+# O núcleo e os scripts usam só a biblioteca padrão. Cada serviço declara o que precisa num extra.
+dependencies = []
+
+[project.optional-dependencies]
+judge = [
+    "fastapi>=0.162.0",
+    # O serviço importa o pydantic direto (o modelo do pedido); não depende de o FastAPI continuar trazendo-o.
+    "pydantic>=2.14.2",
+    "uvicorn>=0.54.0",
+]
+
+[tool.uv]
+# Não é instalado: fluency.paths acha data/ e tmp/ a partir da própria pasta, e roda com PYTHONPATH=python.
+package = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[dependency-groups]
+dev = [
+    "httpx>=0.28.1",
+    "pytest>=9.2.0",
+]

@@ -420,7 +420,7 @@
   {
    "id": "LN-SHORT-ANS-CONTRACTION",
    "rule_id": "P-CONTRACTIONS",
-   "type": "contraction",
+   "type": "auxiliary",
    "pattern": "\\b(?:i'm|you're|we're|they're|he's|she's|it's|i've|you've|we've|they've|i'll|you'll|we'll|they'll|he'll|she'll|it'll|i'd|you'd|we'd|they'd|he'd|she'd)(?=\\s*(?:[!?]|\\.(?!\\s*\\.)|$))",
    "tests": {
     "hit": [

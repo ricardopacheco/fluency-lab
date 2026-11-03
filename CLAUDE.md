@@ -24,7 +24,12 @@ Instruções para o Claude neste projeto. A fonte da verdade das decisões é `d
 
 ## Acesso e memória
 
-- Trabalhar **só dentro desta pasta**. Não ler nem gravar fora dela.
+- Trabalhar **só dentro desta pasta**. Fora dela, nenhuma leitura e nenhuma escrita. A regra é inviolável e vale para o Claude, os agentes e as ferramentas que eles rodam (usuário, 2026-10-31).
+  - Se uma tarefa precisar sair da pasta, parar e avisar o usuário, sem procurar outro caminho.
+  - O mise roda por `bin/mise-local`, com tudo em `tmp/mise`.
+  - A exceção é `/tmp/claude-1000`, onde fica o scratchpad do ambiente: ela pode receber os temporários de uma tarefa (usuário, 2026-11-03).
+  - Toda listagem ou busca (`ls`, `find`, `grep -r`, `rg`, `du`) parte de uma das duas pastas permitidas, a do projeto ou `/tmp/claude-1000`, e nunca de `/`, de `~` ou de outra pasta (usuário, 2026-11-03).
+  - `git` e `docker` também rodam por `bin/mise-local exec --`, para não lerem a configuração da pasta do usuário.
 - **Toda memória do projeto fica aqui:** neste arquivo e em `docs/`. O projeto vai rodar em outra máquina.
 
 ## Regras absolutas
@@ -54,6 +59,6 @@ Todo conteúdo novo passa por estas etapas antes de ficar `reviewed`:
 
 O conjunto de referência (`data/golden-set/`) mede os corretores. A estrutura das pastas está em `docs/08`, e os formatos dos dados em `data/README.md`.
 
-## Stack (quando construir o app)
+## Stack do app
 
 Phoenix LiveView com daisyUI, SQLite, ETS só se precisar, serviços Python para a IA e o julgamento, testes com as tags `:integration` e `:requires_ai`, Docker e sem login. Ver `docs/08`.
