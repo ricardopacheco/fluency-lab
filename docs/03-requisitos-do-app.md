@@ -41,6 +41,8 @@ Web app na rede local, aberta no Google Chrome (PC e Poco), para prática exaust
 
 **Sessão perdida na dica** (decisão do usuário, 2026-11-02): se a sessão se perder depois do primeiro erro, porque você saiu da tela, recarregou, o celular bloqueou ou a conexão caiu, o item continua na fila do dia e reabre na dica, com a segunda tentativa valendo normalmente. Assim, uma queda de conexão não vira nota 0.
 
+**Sessão desatualizada** (decisão do usuário, 2026-11-03): se o mesmo item for respondido em outra tela ou em outro aparelho, ou se o dia virar com o item aberto, a resposta seguinte não é gravada. O app avisa brevemente e segue para o próximo item da fila. Assim, uma aba esquecida não grava de novo um item já encerrado nem muda a nota do dia.
+
 Os bons exemplos não aparecem no passo 1, para que a nova tentativa seja de lembrar, e não de ler (decisão do usuário, 2026-10-27). Você os vê depois de acertar, no passo 3 e depois de uma segunda tentativa não reconhecida.
 
 **A dica** (decisão do usuário, 2026-10-27) sai da biblioteca de regras, sem texto novo. Cada regra tem um resumo curto (`reminder`), e cada regra fixa aponta para uma regra.
@@ -418,7 +420,7 @@ Visões (decisão do usuário, 2026-10-27):
 | 5 | Mudança de forma (formas aceitas, moldes, listas, exemplos, pontuação da pista): mesmo ID, versão nova, e o histórico e a repetição espaçada continuam. Mudança no sentido da pista ou no tipo: ID novo, e o antigo é aposentado. Quem decide se é forma ou sentido é o par, ao alterar o material. | O histórico antigo não descreve um exercício diferente |
 | 6 | O manifesto traz a versão do conteúdo, com data e sequência (`2026.10.27-1`), e o commit do git. Cada carga registra a versão. | É a versão que cada tentativa grava |
 | 7 | O app confere os checksums do manifesto antes de carregar | Pacote corrompido ou editado à mão é recusado |
-| 8 | O `Judge` informa em cada resposta a versão que carregou. Se ela for diferente da do app, o app não julga e avisa. | Nunca se julga com as listas de outra versão |
+| 8 | O `Judge` informa em cada resposta a versão que carregou e o `content_sha256` dela. Se um dos dois for diferente do que o app carregou, o app não julga e avisa (o `content_sha256`: usuário, 2026-11-03). | Nunca se julga com as listas de outro pacote, nem com outro conteúdo sob o mesmo número de versão |
 | 9 | O áudio modelo só é gerado para texto novo ou alterado, pela combinação de texto e voz | Não refaz todo o áudio a cada carga |
 - Os formatos dos arquivos do material ficam no `data/README.md`, escrito na reorganização das pastas ([08](08-construcao-do-app.md#estrutura-do-repositório)).
 - Cada item guarda sua fonte e sua licença.

@@ -1,6 +1,6 @@
 # 10 — Andamento (onde paramos)
 
-**Atualizado em:** 2026-11-02.
+**Atualizado em:** 2026-11-03.
 
 Ao retomar, comece por aqui. Ao encerrar uma sessão, atualize este arquivo. Aqui ficam só o estado e o próximo passo. As decisões ficam em [07](07-pontos-em-aberto.md); o histórico, nos commits e nos arquivos de verificação (`verification-*.md`).
 
@@ -36,7 +36,12 @@ Ao retomar, comece por aqui. Ao encerrar uma sessão, atualize este arquivo. Aqu
    4. **fluxos**: a navegação entre as telas e o drill passo a passo, [no canvas dos esboços](https://claude.ai/artifact/FgxuLBo1kpWkBbz7P2DS5Y), aprovados pelo usuário em 2026-10-30;
    5. ~~guardar as versões aprovadas em `prototyping/`~~: **feito** em 2026-10-30.
 3. ~~**Registro nos bons exemplos**~~ (item 56): **feito** em 2026-10-30, na `main` como `v0.7.0`, com a `verification-4`.
-4. **Construção do app**, com os agentes especializados, na branch `feat/esqueleto-do-drill`. A primeira entrega é o drill de ponta a ponta, sem voz, em 9 fatias (item 61): pacote de conteúdo, app e Docker, tema, `Judge`, carga no banco, tentativas e nota do dia, lógica do drill, tela e integração. Merge previsto como `v0.8.0`. As fatias 1 (pacote de conteúdo), 2 (app e Docker), 3 (tema), 4 (`Judge`), 5 (carga e `Settings`), 6 (tentativas e nota do dia), 7 (lógica do drill) e 8 (tela do drill) estão prontas, e o usuário confirmou o Docker e o teste da tela no navegador em 2026-11-02. **A próxima é a fatia 9.**
+4. **Construção do app**, com os agentes especializados. A ~~**primeira entrega**~~ (item 61) foi **feita** em 2026-11-03, na `main` como `v0.8.0`: o drill de ponta a ponta, sem voz, em 9 fatias.
+   - **As fatias:** pacote de conteúdo, app e Docker, tema, `Judge`, carga no banco, tentativas e nota do dia, lógica do drill, tela e integração.
+   - **A fatia 9** foi uma revisão da branch inteira pelos três agentes, com as correções aprovadas pelo usuário.
+   - **Conferido pelo usuário:** o teste da tela no navegador em 2026-11-02, e o Docker, com o Judge no mesmo pacote e sem o aviso do `libsctp.so.1`, em 2026-11-03.
+
+   **A próxima entrega do app ainda será definida em par.**
    - **Ao retomar:**
      - cada fatia passa por um agente especializado, é conferida pelo Claude e apresentada ao usuário, e só tem commit depois da aprovação dele;
      - o Docker não está disponível onde o Claude trabalha, então só o usuário roda o `docker compose up --build`, fora do ai-jail. O Docker dele é rootless, e o `.env` dele já tem `APP_USER=0`;
@@ -45,11 +50,15 @@ Ao retomar, comece por aqui. Ao encerrar uma sessão, atualize este arquivo. Aqu
    - **Telas futuras do drill:** pedir o item por `next_session/1`, e não por `start/2`. Um `start` direto num item que já contou numa carga anterior do mesmo dia abre na pista, e a nova tentativa entraria na média.
    - **Antes do `Speech` real:** decidir o que fazer com `:answer_too_long` e `:invalid_request`, que hoje viram `{:judge, _}` e deixam a sessão parada (proposta: tratar como não reconhecida).
    - **Com o detector de autocorreção:** de onde vem o lembrete breve (*work → works*), que hoje não tem dado.
-   - **Fatia 9:** integração e documentação. No merge, alinhar a versão do `mix.exs` (hoje `0.1.0`) com a `v0.8.0`.
-   - **Com o usuário:**
-     - revisar as mensagens fixas em português, a começar pelas 5 que o botão PT mostra na dica; a tradução é da agente (`elixir/priv/gettext/pt/LC_MESSAGES/default.po`);
-     - conferir se o aviso do `libsctp.so.1` sumiu do log do `app` depois do próximo `docker compose up --build`: o `libsctp1` entrou na imagem, mas não foi testado;
-     - apagar o que os agentes deixaram fora da pasta, se ainda existir: o scratchpad da sessão de 2026-10-31 em `/tmp/claude-1000/` e o uv em `~/.local/share/mise` (`mise uninstall uv@0.13.6`).
+   - **Com o usuário:** revisar as demais mensagens fixas em português, traduzidas pela agente (`elixir/priv/gettext/pt/LC_MESSAGES/default.po`). As 5 que o botão PT mostra na dica e as 3 da sessão desatualizada foram aprovadas em 2026-11-03.
+   - **Pendências da revisão da fatia 9** (usuário, 2026-11-03):
+     - **Na próxima mudança do julgamento,** porque mexem em arquivos que entram no `judge_code_sha256` e pedem pacote novo:
+       - tirar o código morto: `SLOTS` e `CLOSED_SLOTS` de `frames.py`, e `normalize` de `lint.py`;
+       - juntar os três leitores de JSONL;
+       - trocar o `splitlines()` por `split("\n")`, como no Elixir. Hoje, um U+2028 dentro de uma nota pararia o Judge e não a carga.
+     - **Quando importar:** as consultas repetidas por item no drill, que levam cerca de 6 ms com um ano de histórico (estimativa do agente).
+     - **Com a tela de Configurações:** uma sessão aberta que atravessa uma mudança do `Settings` grava a versão nova, embora o limite de pedidos tenha vindo da antiga.
+     - **A lista de campos aceitos** existe no Python (`make_pack`) e no Elixir (a carga), e nenhum teste confere se as duas batem.
    - **Tarefa separada:** trocar o `httpx` pelo `httpx2` nos testes do Python, por causa do aviso de obsoleto do Starlette.
 
    Pendências técnicas levantadas na reorganização:
@@ -87,9 +96,9 @@ python3 -B -m fluency.content.validate_contractions # valida as fichas de contra
 python3 -B -m fluency.content.eval_linters --scan 3000000 --report data/content/linters/EVAL.md   # regras fixas (uns 4 min)
 python3 -m fluency.reminders.make_ics               # gera o .ics dos lembretes
 python3 -B -m fluency.judge.snapshot --check        # compara o julgamento com o retrato (--write grava de novo)
-python3 -B -m fluency.content.make_pack             # gera o pacote de conteúdo em tmp/packs/; pede árvore limpa
+bin/mise-local exec -- sh -c 'PYTHONPATH=python python3 -B -m fluency.content.make_pack'   # gera o pacote em tmp/packs/; pede árvore limpa
 bin/mise-local exec -- sh -c 'cd python && uv run --extra judge pytest'   # testes do Python
-bin/mise-local exec -- sh -c 'cd python && uv run --extra judge uvicorn fluency.services.judge:app --host 127.0.0.1 --port 8001'   # Judge na máquina; lê tmp/packs/current ou JUDGE_PACK
+bin/mise-local exec -- sh -c 'cd python && uv run --extra judge uvicorn fluency.services.judge:app --host 127.0.0.1 --port 8001'   # Judge na máquina; lê tmp/packs/current ou JUDGE_PACK, e os limites em JUDGE_*_MAX_CHARS
 bin/mise-local exec -- sh -c 'cd elixir && mix test'        # testes do Elixir (--include integration, com o Judge de pé em JUDGE_URL)
 bin/mise-local exec -- sh -c 'cd elixir && mix setup && mix phx.server'   # app na máquina, em http://127.0.0.1:4000
 bin/mise-local exec -- sh -c 'cd elixir && mix content.load'   # carrega o pacote no banco (CONTENT_PACK ou tmp/packs/current); DATABASE_PATH troca o banco

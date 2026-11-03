@@ -4,7 +4,7 @@ Plano de estudos e web app local para praticar **fala em inglês** à exaustão,
 
 **Objetivo:** chegar a uma fala entre C1 e C2 na CEFR, com foco em entrevistas e conversas. O app roda na rede de casa, sem login e sem nada pago, e a voz nunca sai de lá ([01](docs/01-perfil-e-objetivos.md)).
 
-> **Status:** Fase 0. As decisões antes de construir o app estão fechadas (`v0.4.0`). O [conjunto de referência v0.2](data/golden-set/README.md), a lição 1 e as fichas de contrações estão prontos e revisados. O app está em construção: por enquanto, só o esqueleto. O estado em detalhe fica em [10](docs/10-andamento.md).
+> **Status:** Fase 0. As decisões antes de construir o app estão fechadas (`v0.4.0`). O [conjunto de referência v0.2](data/golden-set/README.md), a lição 1 e as fichas de contrações estão prontos e revisados. O app está em construção e já tem o drill dos 4 tipos de ponta a ponta, ainda sem voz: a resposta é digitada, só na máquina de desenvolvimento. O estado em detalhe fica em [10](docs/10-andamento.md).
 
 ## Regras absolutas
 
@@ -47,7 +47,8 @@ fluency-lab/
 | Ferramenta | Versão | Para quê |
 |---|---|---|
 | git | recente | Clonar e versionar |
-| Python | 3.14 | Os scripts de dados, conteúdo e conjunto de referência. Só a biblioteca padrão: não há nada para instalar. |
+| mise | recente, em qualquer pasta do `PATH` | Instala o uv, o Erlang e o Elixir dentro do projeto, por `bin/mise-local` |
+| Python | 3.14, do sistema (`/usr/bin` ou `/usr/local/bin`, fora da pasta pessoal) | Os scripts de dados, conteúdo e conjunto de referência. Só a biblioteca padrão: não há nada para instalar. O uv usa este Python e não baixa outro. |
 | uv | 0.13.6, fixa no `mise.toml` | Os testes e os serviços. O núcleo não tem dependências; os serviços declaram as suas em extras de `python/pyproject.toml`, e as versões ficam em `python/uv.lock`. |
 | Espaço em disco | 1,5 GB para os downloads básicos (tier 1); uns 30 GB com tudo | Os downloads, em `tmp/downloads/` |
 | Erlang e Elixir | 29.1.2 e 1.20.5-otp-29, fixas no `mise.toml` | O app, na máquina |
@@ -89,13 +90,15 @@ Todos os comandos rodam da raiz do repositório.
    ```
 6. **Gerar o pacote de conteúdo**, a partir de uma árvore limpa, com tudo em `reviewed`:
    ```bash
-   python3 -B -m fluency.content.make_pack   # grava em tmp/packs/; o formato está em data/README.md
+   bin/mise-local exec -- sh -c 'PYTHONPATH=python python3 -B -m fluency.content.make_pack'   # grava em tmp/packs/; o formato está em data/README.md
    ```
+   Pelo `bin/mise-local`, o git não lê a configuração da sua pasta pessoal. O pacote é recusado se a árvore não estiver limpa, se algo não estiver em `reviewed`, se o julgamento mudou sem atualizar o retrato ou se houver um campo que a carga do app recusaria.
 7. **Rodar o app na máquina:** o banco fica em `storage/fluency_lab_dev.db`, ou onde `DATABASE_PATH` mandar. O dia de estudo vira à meia-noite no fuso de `APP_TIMEZONE`; o padrão é `America/Sao_Paulo`.
    ```bash
-   bin/mise-local exec -- sh -c 'cd elixir && mix setup && mix phx.server'   # http://127.0.0.1:4000
+   bin/mise-local exec -- sh -c 'cd elixir && mix setup && mix phx.server'   # o drill em http://127.0.0.1:4000/drill
    bin/mise-local exec -- sh -c 'cd elixir && mix test'
    ```
+   O drill precisa do pacote carregado (abaixo) e do serviço de julgamento (passo 8). Na máquina, a resposta é digitada; o passo a passo do teste no navegador está no [README do app](elixir/README.md#a-tela-do-drill).
    **Carregar o pacote no banco** do passo 6. A carga é sempre um comando, e nada carrega sozinho ao subir. Carregar de novo o mesmo pacote não muda nada, e um pacote alterado ou com material fora de `reviewed` é recusado:
    ```bash
    bin/mise-local exec -- sh -c 'cd elixir && mix content.load'   # lê CONTENT_PACK ou tmp/packs/current
@@ -105,7 +108,8 @@ Todos os comandos rodam da raiz do repositório.
    bin/mise-local exec -- sh -c 'cd python && uv run --extra judge uvicorn fluency.services.judge:app --host 127.0.0.1 --port 8001'
    curl http://127.0.0.1:8001/v1/health
    ```
-   O app o procura em `JUDGE_URL`; o padrão é esse endereço. Com ele de pé, `mix test --include integration` confere o contrato contra o serviço real.
+   O app o procura em `JUDGE_URL`; o padrão é esse endereço. Com ele de pé, `mix test --include integration` confere o contrato contra o serviço real. A recarga só é testada se o pacote `current` for o mesmo que o Judge já carregou, para o teste não trocar o pacote dele.
+   Os limites do pedido (resposta, palavra e ID) mudam com `JUDGE_ANSWER_MAX_CHARS`, `JUDGE_WORD_MAX_CHARS` e `JUDGE_ITEM_ID_MAX_CHARS`. Sem elas, valem os padrões do [`data/README.md`](data/README.md).
 9. **Rodar no Docker:** as portas ficam só em `127.0.0.1`: o app na 4000, com o volume `./storage` e `./tmp/packs` sem escrita, e o Judge na 8001, só com `./tmp/packs`, sem escrita. O Judge precisa do pacote do passo 6: sem pacote válido, ou com um pacote gerado de outro código do julgamento, ele fica de pé em 503, dizendo o motivo, e o app sobe assim mesmo.
    ```bash
    cp .env.example .env   # preencha o SECRET_KEY_BASE, confira o APP_TIMEZONE e, no Docker rootless, o APP_USER, como o arquivo explica
@@ -113,7 +117,7 @@ Todos os comandos rodam da raiz do repositório.
    docker compose exec app bin/fluency_lab eval "FluencyLab.Release.load_content()"   # carrega o pacote no banco
    curl -X POST http://127.0.0.1:8001/v1/reload   # depois de gerar outro pacote, sem reiniciar
    ```
-   Depois de gerar outro pacote, são os dois comandos: a carga avisa se o Judge estiver noutra versão, e, enquanto as versões forem diferentes, nada é julgado.
+   Depois de gerar outro pacote, são os dois comandos. A carga avisa se o Judge estiver noutro pacote, com outra versão ou outro conteúdo, e, enquanto os pacotes forem diferentes, nada é julgado.
    Depois de mudar o código do julgamento, são quatro passos: commit, pacote novo, `docker compose up --build` e a carga. Este passo ainda vai trazer os outros serviços Python, o HTTPS local e a restauração do backup ([07](docs/07-pontos-em-aberto.md), item 2).
 
 ## Documentos
