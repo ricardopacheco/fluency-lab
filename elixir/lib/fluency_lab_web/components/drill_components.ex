@@ -33,7 +33,12 @@ defmodule FluencyLabWeb.DrillComponents do
     ~H"""
     <.cue view={@view} />
     <.say_again :if={@view.state == :say_again} view={@view} />
-    <.hint_card :if={@view.state in [:hint, :not_recognized]} view={@view} pt={@pt} />
+    <.hint_card
+      :if={@view.state in [:hint, :not_recognized]}
+      view={@view}
+      pt={@pt}
+      connected={@connected}
+    />
     <.self_corrected :if={@view.state == :self_corrected} view={@view} />
     <div class="flex-1" />
     <.notices error={@error} judge_warning={@judge_warning} />
@@ -350,21 +355,26 @@ defmodule FluencyLabWeb.DrillComponents do
 
   # A dica: passo 1 e não reconhecida. Só a dica, sem bons exemplos (docs/03, "Fluxo de correção"). Só aqui
   # existe o botão PT nesta entrega (docs/07, item 61).
+  #
+  # A dica é o único estado com a fala que se abre no `mount`, quando a sessão perdida reabre. A fala e as
+  # fichas que saem dela só são desenhadas com o LiveView conectado, como o campo: a primeira resposta, em HTML
+  # puro, não passa por `FluencyLabWeb.LogPrivacy`, e um erro ao desenhá-la poderia levar a fala ao log.
 
   attr :view, View, required: true
   attr :pt, :map, default: nil
+  attr :connected, :boolean, default: true
 
   defp hint_card(assigns) do
     ~H"""
     <section id="result" class={card_class()}>
       <.chip kind={hint_chip(@view)} />
-      <.you_text view={@view} class="text-title font-normal" />
+      <.you_text :if={@connected} view={@view} class="text-title font-normal" />
       <p :if={hint_lead(@view.hint)} class={muted_class()}>{hint_lead(@view.hint)}</p>
       <.hint_body hint={@view.hint} />
       <p :if={@view.state == :not_recognized} class={muted_class()}>
         {gettext("This try doesn't count.")}
       </p>
-      <.open_cards view={@view} />
+      <.open_cards :if={@connected} view={@view} />
       <div class="flex items-center gap-space-2">
         <button
           id="pt-button"

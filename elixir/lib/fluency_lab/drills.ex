@@ -12,8 +12,12 @@ defmodule FluencyLab.Drills do
     * `{:judge, motivo}`: nada foi julgado nem gravado (docs/03, regra 8 da carga). `motivo` é o erro de
       `FluencyLab.Judge.judge/3`: `:no_pack`, `{:unavailable, _}`, `{:pack_mismatch, _}` e os demais;
     * `{:speech, motivo}`: nada foi julgado nem gravado. Na release, sem `Speech` real, é `:not_configured`;
-    * `{:pack_changed, %{session: versão, loaded: versão}}`: uma carga passou desde o começo da sessão, e
-      o que está na tela pode não ser mais o item. Quem chama pede o próximo a `next_session/1`;
+    * `{:pack_changed, %{session: versão, loaded: versão}}`: uma carga passou desde o começo da sessão,
+      antes de julgar ou entre o julgamento e a gravação, e o que está na tela pode não ser mais o item.
+      Nada foi gravado. Quem chama pede o próximo a `next_session/1`;
+    * `{:stale_session, :day_changed | :item_changed}`: a sessão está desatualizada. O dia de estudo virou
+      desde que ela abriu, ou outra tentativa do item entrou no dia, de outra aba ou de outro aparelho.
+      Nada foi gravado, e quem chama pede o próximo a `next_session/1`, como em `:pack_changed`;
     * `{:record, motivo}`: o `Attempts` recusou, com os erros de `record_attempt/2`, e nada ficou gravado;
     * `{:invalid_event, estado}`: a sessão não espera uma gravação neste estado.
 
@@ -26,7 +30,7 @@ defmodule FluencyLab.Drills do
   alias FluencyLab.Attempts
   alias FluencyLab.Attempts.Transcripts
   alias FluencyLab.Content
-  alias FluencyLab.Content.{Card, Item}
+  alias FluencyLab.Content.{Card, Load}
   alias FluencyLab.Drills.Session
   alias FluencyLab.Judge
   alias FluencyLab.Repo
@@ -41,6 +45,7 @@ defmodule FluencyLab.Drills do
           {:judge, Judge.judge_error()}
           | {:speech, Speech.error()}
           | {:pack_changed, %{session: String.t(), loaded: String.t() | nil}}
+          | {:stale_session, :day_changed | :item_changed}
           | {:record, Attempts.record_error() | term()}
           | {:invalid_event, Session.state()}
 
@@ -85,39 +90,58 @@ defmodule FluencyLab.Drills do
   @doc """
   A sessão do próximo item da fila. A fila acabar é um estado: `:finished`. Sem pacote carregado,
   `{:error, :no_pack}`. Opção: `now:`, para testes.
+
+  A fila e a abertura leem o mesmo instante do banco, então uma carga no meio não faz `start/2` recusar
+  o item que a fila escolheu: não há `:unknown_item` nem `:retired_item` aqui.
   """
   @spec next_session(keyword()) :: {:ok, Session.t()} | :finished | {:error, :no_pack}
   def next_session(opts \\ []) do
-    case {Content.current_version(), queue(opts).items} do
-      {nil, _items} -> {:error, :no_pack}
-      {_version, []} -> :finished
-      {_version, [item_id | _]} -> start(item_id, opts)
-    end
+    read(fn ->
+      case {Content.current_load(), queue(opts).items} do
+        {nil, _items} -> {:error, :no_pack}
+        {_load, []} -> :finished
+        {_load, [item_id | _]} -> start(item_id, opts)
+      end
+    end)
   end
 
   @doc """
   A sessão de um item, na pista ou, se ele parou na dica depois de um primeiro erro, de volta à dica, sem
   gravar nada. Devolve `{:ok, sessão}` ou o erro `:no_pack`, `:unknown_item` ou `:retired_item`.
   Opção: `now:`, para testes.
+
+  A sessão guarda o pacote, o dia e a última tentativa do item nele, lidos no mesmo instante do banco que
+  o resto, para `submit/3` reconhecer uma sessão desatualizada.
   """
   @spec start(String.t(), keyword()) ::
           {:ok, Session.t()} | {:error, :no_pack | :unknown_item | :retired_item}
   def start(item_id, opts \\ []) do
-    with {:ok, version} <- loaded_version(),
-         {:ok, item} <- active_item(item_id) do
-      date = Attempts.today(opts)
+    read(fn ->
+      with {:ok, load} <- Content.fetch_current_load(),
+           {:ok, item} <- Content.fetch_active_item(item_id) do
+        date = Attempts.today(opts)
 
-      session =
-        Session.new(item,
-          values: Settings.current().values,
-          pack_version: version,
-          rules: read_rules(item.current_version.rule_ids),
-          contractions: Enum.map(Content.list_active_cards(), & &1.contraction),
-          history: Map.get(Attempts.not_counted_by_item(date), item_id, %{})
-        )
+        session =
+          Session.new(item,
+            values: Settings.current().values,
+            pack: Load.pack(load),
+            day: date,
+            seen_attempt_id: Attempts.last_attempt_id(item_id, date),
+            rules: read_rules(item.current_version.rule_ids),
+            contractions: Enum.map(Content.list_active_cards(), & &1.contraction),
+            history: Map.get(Attempts.not_counted_by_item(date), item_id, %{})
+          )
 
-      {:ok, resume_if_pending(session, Attempts.pending_hint(item_id, date))}
-    end
+        {:ok, resume_if_pending(session, Attempts.pending_hint(item_id, date))}
+      end
+    end)
+  end
+
+  # As leituras numa transação: no WAL do SQLite, ela vê o banco de um instante só, mesmo que uma carga
+  # ou uma gravação termine no meio. Só lê, então não pede a vaga de escrita.
+  defp read(fun) do
+    {:ok, result} = Repo.transaction(fun)
+    result
   end
 
   defp resume_if_pending(session, nil), do: session
@@ -139,14 +163,18 @@ defmodule FluencyLab.Drills do
   """
   @spec practiced_in_theme(Session.t(), pos_integer()) :: [String.t()]
   def practiced_in_theme(%Session{} = session, limit \\ 3) do
-    active = Map.new(Content.list_active_items(), &{&1.id, &1})
+    in_theme =
+      for item <- Content.list_active_items(),
+          item.current_version.theme == session.theme,
+          into: %{},
+          do: {item.id, item}
 
-    Attempts.practiced_item_ids()
+    in_theme
+    |> Map.keys()
+    |> Attempts.practiced_item_ids()
     |> Enum.reject(&(&1 == session.item_id))
-    |> Enum.flat_map(&List.wrap(active[&1]))
-    |> Enum.filter(&(&1.current_version.theme == session.theme))
     |> Enum.take(limit)
-    |> Enum.map(&Session.answer_text/1)
+    |> Enum.map(&Session.answer_text(in_theme[&1]))
   end
 
   @doc "O que a tela mostra agora. Veja `FluencyLab.Drills.Session.View`."
@@ -157,6 +185,9 @@ defmodule FluencyLab.Drills do
   Envia uma gravação: transcreve, julga as duas transcrições, grava a tentativa e o apoio que a tela vai
   mostrar, numa só transação, e devolve `{:ok, próxima}`. Com qualquer erro, nada fica gravado. Para os
   erros, veja o módulo.
+
+  Na mesma transação da gravação, confere se a sessão está em dia: o dia de estudo é o mesmo de quando
+  ela abriu, e a última tentativa do item nesse dia é a que ela conhece.
 
   Opções: `self_corrected: true`, que o detector vai preencher (docs/07, item 61), e `now:`, para testes.
   """
@@ -246,30 +277,24 @@ defmodule FluencyLab.Drills do
     |> Enum.map(fn {_key, item} -> item end)
   end
 
-  defp loaded_version do
-    case Content.current_version() do
-      nil -> {:error, :no_pack}
-      version -> {:ok, version}
-    end
-  end
-
-  defp active_item(item_id) do
-    case Content.get_item(item_id) do
-      nil -> {:error, :unknown_item}
-      %Item{retired_load_id: nil} = item -> {:ok, item}
-      %Item{} -> {:error, :retired_item}
-    end
-  end
-
   defp read_rules(rule_ids) do
     rule_ids |> Enum.map(&Content.get_rule/1) |> Enum.reject(&is_nil/1)
   end
 
-  defp check_pack(%Session{pack_version: version}) do
-    case Content.current_version() do
-      ^version -> :ok
-      loaded -> {:error, {:pack_changed, %{session: version, loaded: loaded}}}
+  # Antes de julgar: o Judge recebe o pacote da sessão, e com outro carregado no app o veredito seria
+  # recusado na gravação de qualquer jeito.
+  defp check_pack(%Session{pack: pack} = session) do
+    case Content.current_load() do
+      %Load{} = load ->
+        if Load.pack(load) == pack, do: :ok, else: pack_changed(session, load.version)
+
+      nil ->
+        pack_changed(session, nil)
     end
+  end
+
+  defp pack_changed(%Session{pack: pack}, loaded) do
+    {:error, {:pack_changed, %{session: pack.version, loaded: loaded}}}
   end
 
   defp transcribe(input) do
@@ -279,16 +304,20 @@ defmodule FluencyLab.Drills do
     end
   end
 
-  defp judge(%Session{item_id: item_id, pack_version: version}, answer) do
-    case Judge.judge(item_id, answer, version) do
+  defp judge(%Session{item_id: item_id, pack: pack}, answer) do
+    case Judge.judge(item_id, answer, pack) do
       {:ok, verdict} -> {:ok, verdict}
       {:error, reason} -> {:error, {:judge, reason}}
     end
   end
 
   # A tentativa e o apoio que ela mostra entram juntos: um apoio sem tentativa não diz nada, e uma tentativa
-  # gravada sem a sessão andar seria gravada de novo na repetição.
+  # gravada sem a sessão andar seria gravada de novo na repetição. A transação pede a vaga de escrita no
+  # começo, então nada entra entre a conferência da sessão e a escrita.
   defp record(session, speech, judged, effects, opts) do
+    # Um instante só: o dia que se confere é o dia que se grava.
+    opts = Keyword.put_new_lazy(opts, :now, &DateTime.utc_now/0)
+
     attrs =
       Map.merge(effects.attempt, %{
         item_id: session.item_id,
@@ -300,10 +329,11 @@ defmodule FluencyLab.Drills do
       })
 
     transaction =
-      guard_database(fn ->
+      Repo.guard(fn ->
         Repo.transaction(
           fn ->
-            with {:ok, attempt} <- Attempts.record_attempt(attrs, opts),
+            with :ok <- check_fresh(session, opts),
+                 {:ok, attempt} <- Attempts.record_attempt(attrs, opts),
                  :ok <- record_support(attempt.id, effects.support, opts) do
               attempt.id
             else
@@ -314,7 +344,37 @@ defmodule FluencyLab.Drills do
         )
       end)
 
-    with {:error, reason} <- transaction, do: {:error, {:record, reason}}
+    case transaction do
+      {:ok, attempt_id} ->
+        {:ok, attempt_id}
+
+      {:error, {:stale_session, _why} = reason} ->
+        {:error, reason}
+
+      # Uma carga passou entre o julgamento e a gravação: é o mesmo caso de antes de julgar.
+      {:error, {:pack_mismatch, %{expected: loaded}}} ->
+        pack_changed(session, loaded.version)
+
+      {:error, reason} ->
+        {:error, {:record, reason}}
+    end
+  end
+
+  # A sessão ainda é a que viu o item: o dia de estudo não virou, e nenhuma tentativa do item entrou nele
+  # desde que ela abriu, de outra aba ou de outro aparelho (docs/08, "Organização de Drills e Speech").
+  defp check_fresh(%Session{} = session, opts) do
+    date = Attempts.today(opts)
+
+    cond do
+      date != session.day ->
+        {:error, {:stale_session, :day_changed}}
+
+      Attempts.last_attempt_id(session.item_id, date) != session.seen_attempt_id ->
+        {:error, {:stale_session, :item_changed}}
+
+      true ->
+        :ok
+    end
   end
 
   defp record_support(attempt_id, kinds, opts) do
@@ -324,12 +384,5 @@ defmodule FluencyLab.Drills do
         {:error, reason} -> {:halt, {:error, reason}}
       end
     end)
-  end
-
-  defp guard_database(fun) do
-    fun.()
-  rescue
-    error in [Exqlite.Error, DBConnection.ConnectionError] ->
-      {:error, {:database, Exception.message(error)}}
   end
 end

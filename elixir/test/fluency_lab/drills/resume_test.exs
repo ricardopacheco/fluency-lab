@@ -2,7 +2,7 @@ defmodule FluencyLab.Drills.ResumeTest do
   @moduledoc """
   A sessão que se perde depois de um primeiro erro volta à dica no mesmo dia (decisão do usuário,
   2026-11-02). "Perder" aqui é só chamar `Drills.start/2` de novo: a sessão em memória não passa adiante.
-  O texto digitado escolhe o veredito, como em `FluencyLab.DrillsTest`.
+  O texto digitado escolhe o veredito: veja `FluencyLab.DrillsFixtures.scripted/2`.
   """
   use FluencyLab.DataCase, async: false
 
@@ -16,7 +16,6 @@ defmodule FluencyLab.Drills.ResumeTest do
   alias FluencyLab.Content
   alias FluencyLab.Drills
   alias FluencyLab.Drills.Session
-  alias FluencyLab.Judge
 
   @pack "2026.01.01-1"
   @cue "T01-001"
@@ -39,24 +38,9 @@ defmodule FluencyLab.Drills.ResumeTest do
     root = packs_root()
     assert {:ok, %{status: :loaded}} = Content.load_pack(write_pack(root, @pack, rich_content()))
 
-    stub(Judge.Mock, :judge, fn _item, answer, version -> {:ok, scripted(answer, version)} end)
+    stub_judge()
 
     %{root: root}
-  end
-
-  defp scripted("right" <> _, version), do: verdict(:certo, version)
-  defp scripted("wrong" <> _, version), do: verdict(:errado, version)
-
-  defp scripted("rule" <> _ = said, version) do
-    verdict(:errado, version, hits: [hit("R-B", said)])
-  end
-
-  defp scripted("yes, i'm" = said, version) do
-    verdict(:errado, version, hits: [hit("P-CONTRACTIONS", said)])
-  end
-
-  defp scripted(_unknown, version) do
-    verdict(:nao_reconhecido, version, review: [:nao_reconhecido])
   end
 
   defp start!(item_id \\ @cue, opts \\ []) do
@@ -321,7 +305,7 @@ defmodule FluencyLab.Drills.ResumeTest do
 
       for kind <- [:training_repeat, :end_of_day] do
         assert {:ok, _} =
-                 Attempts.record_attempt(attempt_attrs(@cue, :certo, @pack, kind: kind),
+                 Attempts.record_attempt(attempt_attrs(@cue, :certo, loaded_pack(), kind: kind),
                    now: @noon
                  )
 
@@ -417,15 +401,17 @@ defmodule FluencyLab.Drills.ResumeTest do
       assert Attempts.day_score(@cue, @next_day) == 0
     end
 
-    test "limite conhecido: a segunda errada logo depois da meia-noite parece a primeira do dia" do
+    test "a sessão de ontem não grava depois da meia-noite, então nada parece a primeira errada do dia" do
       before_midnight = ~U[2026-11-03 02:59:00Z]
       after_midnight = ~U[2026-11-03 03:01:00Z]
 
       session = start!(@cue, now: before_midnight) |> submit!("wrong", now: before_midnight)
-      assert submit!(session, "wrong", now: after_midnight).state == :answer
 
-      # A tentativa não guarda after_error, e o dia novo só tem esta errada.
-      assert start!(@cue, now: after_midnight).state == :hint
+      assert {:error, {:stale_session, :day_changed}} =
+               Drills.submit(session, {:typed, "wrong"}, now: after_midnight)
+
+      assert start!(@cue, now: after_midnight).state == :prompt
+      refute MapSet.member?(Attempts.pending_hint_item_ids(@next_day), @cue)
     end
   end
 

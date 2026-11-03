@@ -85,6 +85,7 @@ source = { virtual = "." }
 [package.optional-dependencies]
 judge = [
     { name = "fastapi" },
+    { name = "pydantic" },
     { name = "uvicorn" },
 ]
 
@@ -97,6 +98,7 @@ dev = [
 [package.metadata]
 requires-dist = [
     { name = "fastapi", marker = "extra == 'judge'", specifier = ">=0.162.0" },
+    { name = "pydantic", marker = "extra == 'judge'", specifier = ">=2.14.2" },
     { name = "uvicorn", marker = "extra == 'judge'", specifier = ">=0.54.0" },
 ]
 provides-extras = ["judge"]

@@ -1,7 +1,8 @@
 """Gera o pacote de conteúdo: os arquivos que o app e o Judge usam, com manifesto de versão e checksums
 (docs/03, "Conteúdo"; docs/07, item 53; formato em data/README.md).
 
-Recusa árvore do git suja, material que não esteja em reviewed e julgamento fora do retrato, e diz o quê. O pacote espelha data/,
+Recusa árvore do git suja, material que não esteja em reviewed, campo que a carga do app recusa e julgamento fora do
+retrato, e diz o quê. O pacote espelha data/,
 para o mesmo código o ler com FLUENCY_DATA=tmp/packs/current. Sem mudança no conteúdo nem no código do
 julgamento, não cria versão nova.
 
@@ -26,10 +27,15 @@ MANIFEST = "manifest.json"
 MANIFEST_KEYS = {"version", "commit", "created_at", "content_sha256", "judge_code_sha256", "files"}
 JUDGE_DIR = Path(__file__).resolve().parents[1] / "judge"
 NOT_JUDGE_CODE = {"snapshot.py"}   # o retrato só confere o julgamento; mudar o retrato não muda um resultado
+RULES = "content/rules/rules.jsonl"
+CARDS = "content/contractions/contractions.json"
 # Fora do pacote: handwritten.json, registers.json, baterias, verificações, REVIEW.md e EVAL.md.
-FIXED_FILES = ("cmudict/LICENSE", "cmudict/cmudict.dict",
-               "content/contractions/contractions.json", "content/frames/slots.json",
-               "content/linters/lexicon.json", "content/linters/linters.json", "content/rules/rules.jsonl")
+FIXED_FILES = ("cmudict/LICENSE", "cmudict/cmudict.dict", CARDS, "content/frames/slots.json",
+               "content/linters/lexicon.json", "content/linters/linters.json", RULES)
+# O git sem a configuração da máquina e sem as variáveis GIT_* de quem chama (um hook as põe): um excludesFile ou um
+# status.showUntrackedFiles=no de fora esconderia um arquivo novo. Sem excludesFile, o git leria o
+# ~/.config/git/ignore, que é global mesmo sem configuração.
+GIT_ENV = {"GIT_CONFIG_GLOBAL": os.devnull, "GIT_CONFIG_NOSYSTEM": "1"}
 
 
 def _sha256(data):
@@ -48,22 +54,55 @@ def pack_files(data):
     return sorted((*FIXED_FILES, *lesson_files(data)))
 
 
+def _git(*args):
+    env = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")} | GIT_ENV
+    command = ["git", "-C", str(ROOT), "-c", f"core.excludesFile={os.devnull}", *args]
+    return subprocess.run(command, capture_output=True, text=True, env=env)
+
+
 def git_problems():
-    """O que impede chamar o pacote de "gerado deste commit"."""
-    result = subprocess.run(["git", "-C", str(ROOT), "status", "--porcelain"], capture_output=True, text=True)
+    """O que impede chamar o pacote de "gerado deste commit". Cada arquivo novo aparece pelo nome, mesmo numa pasta nova."""
+    result = _git("status", "--porcelain", "--untracked-files=all")
     if result.returncode:
         return [f"git status falhou: {result.stderr.strip()}"]
     return [f"árvore do git suja: {line}" for line in result.stdout.splitlines()]
 
 
+def _groups(data):
+    """(arquivo, chave do nome, linhas) de cada item, regra e ficha."""
+    groups = [(rel, "id", _jsonl(data / rel)) for rel in lesson_files(data)]
+    groups.append((RULES, "id", _jsonl(data / RULES)))
+    groups.append((CARDS, "contraction", json.loads((data / CARDS).read_text(encoding="utf-8"))["items"]))
+    return groups
+
+
 def not_reviewed(data):
     """Regra 1 da carga: só material reviewed, e cada exceção é dita pelo nome."""
-    groups = [(rel, "id", _jsonl(data / rel)) for rel in lesson_files(data)]
-    groups.append(("content/rules/rules.jsonl", "id", _jsonl(data / "content/rules/rules.jsonl")))
-    cards = "content/contractions/contractions.json"
-    groups.append((cards, "contraction", json.loads((data / cards).read_text(encoding="utf-8"))["items"]))
     return [f"{rel}: {row.get(key, '?')} está em {row.get('status', 'sem status')!r}, não em 'reviewed'"
-            for rel, key, rows in groups for row in rows if row.get("status") != "reviewed"]
+            for rel, key, rows in _groups(data) for row in rows if row.get("status") != "reviewed"]
+
+
+def refused_by_app(data):
+    """O campo que a carga do app recusa (data/README.md, "Campos de cada tipo"): um pacote que o app não carrega
+    não vira o current. As listas são as do build da lição e dos validadores."""
+    # Aqui: o serviço usa este módulo, e o build e os validadores ficam fora da imagem dele.
+    from fluency.content import build_week01, validate_contractions, validate_rules
+
+    allowed = {RULES: validate_rules.REQUIRED | validate_rules.OPTIONAL,
+               CARDS: {*validate_contractions.REQUIRED, *validate_contractions.OPTIONAL}}
+    problems = []
+    for rel, key, rows in _groups(data):
+        for row in rows:
+            name = f"{rel}: {row.get(key, '?')}"
+            fields = allowed.get(rel) or build_week01.ITEM_FIELDS.get(row.get("type"))
+            if fields is None:
+                problems.append(f"{name} tem o tipo {row.get('type')!r}, que a carga do app não conhece")
+                continue
+            problems += [f"{name} tem o campo {field!r}, que a carga do app não conhece"
+                         for field in sorted(row.keys() - fields)]
+            if rel == CARDS and row.get("audio") is not None:
+                problems.append(f"{name} tem audio preenchido, e a carga do app o recusa até o formato dele existir")
+    return problems
 
 
 def snapshot_problems():
@@ -72,7 +111,10 @@ def snapshot_problems():
 
     if not SNAPSHOT.exists():
         return [f"{SNAPSHOT} não existe: grave com fluency.judge.snapshot --write"]
-    removed, added = differences(build(), SNAPSHOT.read_text(encoding="utf-8").splitlines())
+    try:
+        removed, added = differences(build(), SNAPSHOT.read_text(encoding="utf-8").splitlines())
+    except Exception as e:   # material que o julgamento não lê, como um tipo de item desconhecido: diz, sem traceback
+        return [f"o retrato não pôde ser montado: {type(e).__name__}: {e}"]
     if not removed and not added:
         return []
     return [f"o julgamento difere do retrato ({len(removed)} linha(s) saíram e {len(added)} entraram): veja fluency.judge.snapshot --check"]
@@ -149,7 +191,7 @@ def make_pack():
     missing = [rel for rel in pack_files(DATA) if not (DATA / rel).is_file()]
     if missing or not lesson_files(DATA):
         raise SystemExit(f"Pacote recusado. Faltam arquivos: {missing or 'nenhuma lição em content/packs/'}")
-    refused = git_problems() + not_reviewed(DATA) + snapshot_problems()
+    refused = git_problems() + not_reviewed(DATA) + refused_by_app(DATA) + snapshot_problems()
     if refused:
         raise SystemExit("Pacote recusado:\n  " + "\n  ".join(refused))
 
@@ -168,7 +210,10 @@ def make_pack():
             print(f"Nada mudou: o pacote continua em {manifest['version']} ({current.resolve()}).")
             return manifest["version"]
 
-    commit = subprocess.run(["git", "-C", str(ROOT), "rev-parse", "HEAD"], capture_output=True, text=True, check=True).stdout.strip()
+    result = _git("rev-parse", "HEAD")
+    if result.returncode:
+        raise SystemExit(f"git rev-parse falhou: {result.stderr.strip()}")
+    commit = result.stdout.strip()
     PACKS.mkdir(parents=True, exist_ok=True)
     version = next_version(PACKS, datetime.now().strftime("%Y.%m.%d"))
     manifest = {"version": version, "commit": commit,

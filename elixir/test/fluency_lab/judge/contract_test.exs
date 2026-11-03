@@ -8,7 +8,7 @@ defmodule FluencyLab.Judge.ContractTest do
   alias FluencyLab.Judge.{HTTP, Hit, Status, Verdict}
   alias FluencyLab.JudgeContract
 
-  @version JudgeContract.sample_version()
+  @pack JudgeContract.sample_pack()
   @plug {Req.Test, __MODULE__}
 
   for example <- JudgeContract.examples() do
@@ -25,9 +25,9 @@ defmodule FluencyLab.Judge.ContractTest do
         |> Req.Test.json(example["response"])
       end)
 
-      result = JudgeContract.call(example, @version, plug: @plug)
+      result = JudgeContract.call(example, @pack, plug: @plug)
 
-      assert JudgeContract.mask(result) == JudgeContract.expected(example, @version)
+      assert JudgeContract.mask(result) == JudgeContract.expected(example, @pack)
 
       assert_received {:request, method, path, body}
       assert {method, path} == {example["method"], example["path"]}
@@ -35,6 +35,25 @@ defmodule FluencyLab.Judge.ContractTest do
       if example["path"] == "/v1/judge" and JudgeContract.client_can_send?(example) do
         assert Jason.decode!(body) == example["request"]
       end
+    end
+  end
+
+  # Regra 8 da carga: a mesma versão com outro conteúdo é outro pacote, e o veredito não passa.
+  for example <- JudgeContract.examples(),
+      example["path"] == "/v1/judge",
+      example["response"]["pack_version"] != nil do
+    test "exemplo com outro conteúdo na mesma versão: #{example["name"]}" do
+      example = unquote(Macro.escape(example))
+      app = %{@pack | content_sha256: String.duplicate("1", 64)}
+
+      Req.Test.stub(__MODULE__, fn conn ->
+        conn
+        |> Plug.Conn.put_status(example["status"])
+        |> Req.Test.json(example["response"])
+      end)
+
+      assert JudgeContract.call(example, app, plug: @plug) ==
+               {:error, {:pack_mismatch, %{expected: app, got: @pack}}}
     end
   end
 
@@ -68,13 +87,16 @@ defmodule FluencyLab.Judge.ContractTest do
       assert sorted_keys(fields["hit"]) == struct_keys(Hit)
       assert sorted_keys(fields["status"]) == struct_keys(Status)
       assert sorted_keys(fields["request"]) == ~w(answer item_id)
-      assert sorted_keys(fields["error"]) == ~w(detail error pack_version problems)
+
+      assert sorted_keys(fields["error"]) ==
+               ~w(content_sha256 detail error pack_version problems)
     end
 
     test "os formatos voláteis são os que o cliente confere", %{contract: contract} do
       volatile = contract["volatile"]
 
       assert volatile["pack_version"] == "^\\d{4}\\.\\d{2}\\.\\d{2}-\\d+$"
+      assert volatile["content_sha256"] == "^[0-9a-f]{64}$"
       assert volatile["judge_code_sha256"] == "^[0-9a-f]{64}$"
     end
 
@@ -85,7 +107,7 @@ defmodule FluencyLab.Judge.ContractTest do
       for value <- contract["values"]["result"] do
         serve_verdict(%{"result" => value})
 
-        assert {:ok, %Verdict{result: result}} = HTTP.judge("W01-001", "x", @version, plug: @plug)
+        assert {:ok, %Verdict{result: result}} = HTTP.judge("W01-001", "x", @pack, plug: @plug)
         assert result == JudgeContract.results()[value]
       end
     end
@@ -98,7 +120,7 @@ defmodule FluencyLab.Judge.ContractTest do
         serve_verdict(%{"review" => [value]})
 
         assert {:ok, %Verdict{review: [review]}} =
-                 HTTP.judge("W01-001", "x", @version, plug: @plug)
+                 HTTP.judge("W01-001", "x", @pack, plug: @plug)
 
         assert review == JudgeContract.reviews()[value]
       end
@@ -108,7 +130,13 @@ defmodule FluencyLab.Judge.ContractTest do
   defp serve_verdict(fields) do
     body =
       Map.merge(
-        %{"pack_version" => @version, "result" => "certo", "hits" => [], "review" => []},
+        %{
+          "pack_version" => @pack.version,
+          "content_sha256" => @pack.content_sha256,
+          "result" => "certo",
+          "hits" => [],
+          "review" => []
+        },
         fields
       )
 

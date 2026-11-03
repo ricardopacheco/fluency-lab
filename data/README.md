@@ -63,6 +63,8 @@ Campos de cada tipo:
 | `source.base`, `source.base_en_id` | em `transform` | A frase-base e o ID dela no Tatoeba |
 | `source.by` | em `frame` e `chunk` | Quem escreveu: `claude` |
 
+A carga do app recusa um campo fora destas duas tabelas, ou de outro tipo (`frames` num `cue_pt`), e o `make_pack` também. No Python, a lista é o `ITEM_FIELDS` do `build_week01.py`.
+
 ### `registers.json`
 
 O registro dos bons exemplos ([07](../docs/07-pontos-em-aberto.md), item 56). Tem `note`, `formal`, `informal` e `notes`. `formal` e `informal` ligam a frase, pelo texto exato, à fonte do rótulo; o que não está neles é `neutral`. `notes` liga a frase à nuance, em `en` e `pt`. Ao mudar uma frase no `handwritten.json`, mude também aqui. O build põe a primeira forma neutra no começo de `accepted`, porque a resposta destacada é sempre `neutral`.
@@ -182,7 +184,7 @@ Respostas escritas para medir os moldes das perguntas pessoais, uma por linha. O
 
 ## `content/rules/rules.jsonl`: a biblioteca de regras
 
-Uma regra por linha. O validador recusa campo desconhecido: um campo novo precisa entrar primeiro em `validate_rules.py`.
+Uma regra por linha. O validador, a carga do app e o `make_pack` recusam campo desconhecido: um campo novo entra primeiro no app e em `REQUIRED` ou `OPTIONAL` do `validate_rules.py`.
 
 | Campo | Obrigatório | O que é |
 |---|---|---|
@@ -257,7 +259,7 @@ No topo:
 | `key_en` | não | A mesma chave em inglês, com os mesmos itens. O código não lê. |
 | `items` | sim | As 70 fichas (abaixo) |
 
-Cada ficha:
+Cada ficha (o validador, a carga do app e o `make_pack` recusam campo desconhecido: um campo novo entra primeiro no app e em `REQUIRED` ou `OPTIONAL` do `validate_contractions.py`):
 
 | Campo | Obrigatório | O que é |
 |---|---|---|
@@ -273,7 +275,7 @@ Cada ficha:
 | `examples` | sim | Frases com a contração. Numa ficha `standard`, nenhuma regra fixa pode disparar. |
 | `wrong` | não | Pares `{"wrong", "right"}` de erro típico. Nenhuma regra fixa pode disparar na forma certa. |
 | `rule_ids` | não | IDs de `rules.jsonl` |
-| `audio` | não | O lugar do áudio da ficha. Hoje é `null` em todas, e o formato do valor ainda não foi definido. Até lá, a carga do app recusa um valor preenchido. |
+| `audio` | não | O lugar do áudio da ficha. Hoje é `null` em todas, e o formato do valor ainda não foi definido. Até lá, a carga do app e o `make_pack` recusam um valor preenchido. |
 | `status` | sim | `draft` ou `reviewed` |
 
 ## Sintaxe dos moldes
@@ -403,18 +405,20 @@ O que o serviço de julgamento (`python/fluency/services/judge.py`) recebe e res
 
 | Chave | O que é |
 |---|---|
-| `limits` | Os limites do pedido, iguais às constantes do serviço |
+| `limits` | Os padrões dos limites do pedido, iguais aos do serviço (`Limits`), e numa nota, como mudá-los. Os exemplos valem com os padrões. |
 | `values` | Os valores de `result` e de `review` |
-| `volatile` | Os campos que mudam com o pacote e o código (`pack_version`, `judge_code_sha256`, `problems`). Nos exemplos são amostras: confira o formato. |
+| `volatile` | Os campos que mudam com o pacote e o código (`pack_version`, `content_sha256`, `judge_code_sha256`, `problems`). Nos exemplos são amostras: confira o formato. |
 | `fields` | Os campos de cada corpo: pedido, julgamento, achado, erro e estado |
 | `states` | Em que estado o serviço está em cada exemplo: `loaded`, `no_pack` ou `current_altered` |
 | `examples` | `name`, `state`, `method`, `path`, `request` (ou `raw_body_bytes`), `status` e `response` |
 
 | Rota | Respostas |
 |---|---|
-| `POST /v1/judge` | 200 com `pack_version`, `result`, `hits` e `review`; 404 item desconhecido; 413 corpo acima do limite; 422 pedido inválido (campo a mais, limite, base64), sem devolver a resposta enviada; 503 sem pacote, nunca um julgamento |
-| `GET /v1/health` | 200 com `status`, `pack_version` e `judge_code_sha256`; 503 sem pacote válido, com `problems` |
+| `POST /v1/judge` | 200 com `pack_version`, `content_sha256`, `result`, `hits` e `review`; 404 item desconhecido; 413 corpo acima do limite; 422 pedido inválido (campo a mais, limite, base64), sem devolver a resposta enviada; 503 sem pacote, nunca um julgamento |
+| `GET /v1/health` | 200 com `status`, `pack_version`, `content_sha256` e `judge_code_sha256`; 503 sem pacote válido, com `problems` |
 | `POST /v1/reload` | Lê o `current` de novo e roda o `verify_pack`, inclusive o código do julgamento. 200 com a versão nova; 409 com `problems`, e o que estava carregado continua |
+
+**De qual pacote saiu a resposta** (regra 8 da carga, [03](../docs/03-requisitos-do-app.md#conteúdo)): toda resposta que traz o `pack_version` traz junto o `content_sha256` do manifesto, inclusive os erros, e os dois são `null` sem pacote. A versão sozinha não basta: um pacote gerado de novo depois de apagar `tmp/packs/`, ou em outra máquina, pode ter o mesmo nome e outro conteúdo. O app compara os dois e, se um deles for diferente, não julga.
 
 **Os motivos de `review`** ([03](../docs/03-requisitos-do-app.md#comparação-das-respostas)):
 
@@ -429,16 +433,19 @@ O que o serviço de julgamento (`python/fluency/services/judge.py`) recebe e res
 
 - **Hesitações:** `uh` e `um`, em qualquer caixa, saem antes de tudo, com a vírgula em volta (*He, um, work* → *He work*, para a regra fixa ver). Reticências e dois-pontos colados saem junto, e o fim de frase fica (*Where you work, um?* continua pergunta). *umbrella*, *mum*, *uh-huh* e *um-hum* não são hesitação. Nenhuma forma do conteúdo tem essas palavras, e um teste confere.
 - **Vazio:** sem nenhuma palavra depois disso, é `nao_reconhecido` em todos os tipos.
-- **`start` e `end`** dos achados contam na resposta sem hesitações e com os espaços colapsados. Para marcar o trecho na tela, use `span`, que é o texto como foi falado.
+- **`span`, `start` e `end`** dos achados falam do texto que as regras fixas veem: a resposta sem hesitações, com os apóstrofos curvos trocados pelo reto e os espaços colapsados; as maiúsculas ficam. `start` e `end` contam nesse texto, em pontos de código (o índice de texto do Python). Por isso o `span` nem sempre aparece igual na transcrição (*He, um, doesn’t works* dá *doesn't works*): para marcá-lo na tela, procure-o nela com essa tolerância.
 
-**Limites do pedido** (proposta do Claude, a aprovar pelo usuário; os números são medidos, menos onde se diz):
+**Limites do pedido** (valores aprovados pelo usuário em 2026-11-03; os números são medidos, menos onde se diz):
 
-| Limite | Valor | De onde vem |
+| Limite | Padrão | De onde vem |
 |---|---|---|
 | `answer_max_chars` | 1.000 | A resposta mais longa de todo o material (3.030 frases: formas, baterias e conjunto de referência) tem 76 caracteres. 1.000 são cerca de 170 palavras, um minuto de fala pela estimativa do Claude. Com ele, o pior caso achado de moldes e regras fixas foi de cerca de 25 ms por resposta, em 84.660 tentativas construídas a partir dos moldes. |
 | `word_max_chars` | 64 | A maior palavra do CMUdict tem 28 caracteres. Acima de 64 é base64 ou lixo, e não fala (o dobro, com folga, é estimativa do Claude). |
 | `item_id_max_chars` | 64 | Estimativa do Claude: os IDs de hoje têm 7. |
-| `body_max_bytes` | 6.128 | O pior JSON válido: cada caractere como `\uXXXX`, mais os nomes dos campos. É conferido antes de ler o corpo, então áudio não chega à memória. |
+| `body_max_bytes` | 6.128 | Não se configura: sai dos outros, `answer_max_chars × 6 + item_id_max_chars + 64`. São 6 bytes por caractere da resposta (um `\uXXXX`), 1 por caractere do `item_id` e 64 para os nomes dos campos e a pontuação. É conferido antes de ler o corpo, então áudio não chega à memória. |
+
+- **Para mudar um limite:** ponha a variável no ambiente do `Judge`, como o `JUDGE_PACK`: `JUDGE_ANSWER_MAX_CHARS`, `JUDGE_WORD_MAX_CHARS` ou `JUDGE_ITEM_ID_MAX_CHARS`. Na máquina, ela vai antes do `uvicorn`; no Docker, no `environment` do serviço `judge`, no `docker-compose.yml`. Sem a variável, ou com ela vazia, vale o padrão. Um valor que não seja um inteiro maior que zero impede a subida, e a mensagem diz a variável e o padrão. Ao subir, o serviço registra no log os limites em uso.
+- **O que cabe no corpo:** todo pedido do app. Ele manda UTF-8 cru (o Jason só escapa aspas, barra invertida e caracteres de controle): um caractere ocupa até 4 bytes, ou 6 quando é de controle e vira `\u00XX`, e os IDs do conteúdo são ASCII. A conta não fecha em dois casos, nenhum deles do app: um `item_id` com caracteres fora do ASCII, que ocupam mais de 1 byte; e, num JSON só com ASCII (o padrão do `json.dumps` do Python), um caractere fora do BMP, como um emoji, que vira um par de `\uXXXX`, com 12 bytes. Nesses casos, um pedido dentro dos limites de caracteres pode levar 413.
 
 ## `tmp/packs/`: o pacote de conteúdo
 
@@ -461,10 +468,10 @@ tmp/packs/
 - **A mesma estrutura de `data/`:** com `FLUENCY_DATA=tmp/packs/current`, o mesmo código lê o pacote. O caminho é resolvido na importação, então quem já abriu fica na versão que abriu.
 - **O serviço troca de pacote sem reiniciar:** `fluency.judge.pack.Pack` lê uma pasta, com as próprias lacunas, regras fixas e cache, sem passar pelo `FLUENCY_DATA`. O `JUDGE_PACK` diz a pasta (padrão: `tmp/packs/current`), e o link é resolvido uma vez por leitura, para nunca misturar duas versões.
 - **Ficam de fora:** o que serve só para montar ou medir: `handwritten.json`, `registers.json`, baterias, verificações, os `REVIEW.md` e `EVAL.md`, o conjunto de referência e o retrato.
-- **Recusas:** árvore do git suja, qualquer item, regra ou ficha que não esteja em `reviewed`, dizendo qual, e julgamento diferente do retrato (`fluency.judge.snapshot`).
+- **Recusas:** árvore do git suja (com cada arquivo novo pelo nome, sem ler a configuração do git da máquina), qualquer item, regra ou ficha que não esteja em `reviewed` ou que tenha um campo que a carga do app recusa, dizendo qual, e julgamento diferente do retrato (`fluency.judge.snapshot`).
 - **Sem mudança, sem versão nova:** com o conteúdo e o código do julgamento iguais aos do `current`, o comando só avisa. Um commit só de documentação não gera versão. O código do julgamento é `python/fluency/judge/*.py`, menos o `snapshot.py`; a camada HTTP (`python/fluency/services/`) não muda resultado e fica de fora.
 - **Versão:** data local e sequência do dia (`2026.10.30-1`, regra 6 da carga).
-- **O app lê daqui:** `CONTENT_PACK` diz a pasta (`/packs/current` no Docker; na máquina, `tmp/packs/current`), e a carga é um comando ([08](../docs/08-construcao-do-app.md#carga-do-pacote)). Ele guarda os itens, as regras, as fichas e a contagem das regras fixas, e nunca as listas do julgamento. **Um campo novo em item, regra ou ficha precisa entrar primeiro no app:** a carga recusa campo desconhecido, para ele não se perder em silêncio.
+- **O app lê daqui:** `CONTENT_PACK` diz a pasta (`/packs/current` no Docker; na máquina, `tmp/packs/current`), e a carga é um comando ([08](../docs/08-construcao-do-app.md#carga-do-pacote)). Ele guarda os itens, as regras, as fichas e a contagem das regras fixas, e nunca as listas do julgamento. **Um campo novo em item, regra ou ficha precisa entrar primeiro no app:** a carga recusa campo desconhecido, para ele não se perder em silêncio. O `make_pack` recusa o mesmo, para um pacote que o app não carrega nunca virar o `current`; as listas dele são o `ITEM_FIELDS` do `build_week01.py` e o `REQUIRED` e o `OPTIONAL` do `validate_rules.py` e do `validate_contractions.py`.
 
 `manifest.json`:
 

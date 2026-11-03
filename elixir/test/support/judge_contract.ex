@@ -3,6 +3,9 @@ defmodule FluencyLab.JudgeContract do
   O contrato do Judge (`data/contracts/judge/v1.json`) nos termos do cliente: como cada exemplo se
   chama e o que deve voltar. Serve aos testes com `plug`, aos de `:integration` e aos mocks.
 
+  O pacote de cada chamada é um `FluencyLab.Judge.pack()`: o das amostras do contrato, nos testes com
+  `plug`, e o do serviço, nos de `:integration`.
+
   As funções não têm cláusula genérica de propósito: um caso novo no contrato as faz falhar.
   """
 
@@ -18,8 +21,9 @@ defmodule FluencyLab.JudgeContract do
     "nao_reconhecido" => :nao_reconhecido
   }
 
-  # A versão das amostras do contrato.
-  def sample_version, do: "2026.10.31-1"
+  # O pacote das amostras do contrato.
+  def sample_pack,
+    do: %{version: "2026.10.31-1", content_sha256: String.duplicate("0", 64)}
 
   def load, do: @path |> File.read!() |> Jason.decode!()
   def examples, do: load()["examples"]
@@ -33,13 +37,13 @@ defmodule FluencyLab.JudgeContract do
   def client_can_send?(%{"path" => "/v1/judge"}), do: false
   def client_can_send?(_health_or_reload), do: true
 
-  def call(%{"path" => "/v1/judge"} = example, version, options) do
+  def call(%{"path" => "/v1/judge"} = example, pack, options) do
     {item_id, answer} = judge_args(example)
-    HTTP.judge(item_id, answer, version, options)
+    HTTP.judge(item_id, answer, pack, options)
   end
 
-  def call(%{"path" => "/v1/health"}, _version, options), do: HTTP.health(options)
-  def call(%{"path" => "/v1/reload"}, _version, options), do: HTTP.reload(options)
+  def call(%{"path" => "/v1/health"}, _pack, options), do: HTTP.health(options)
+  def call(%{"path" => "/v1/reload"}, _pack, options), do: HTTP.reload(options)
 
   defp judge_args(%{"request" => %{"item_id" => item_id, "answer" => answer}}),
     do: {item_id, answer}
@@ -47,13 +51,14 @@ defmodule FluencyLab.JudgeContract do
   defp judge_args(_example), do: {"W01-001", "I need to sleep."}
 
   @doc "O que o cliente deve devolver, sem os campos voláteis. Compare com `mask/1`."
-  def expected(%{"path" => "/v1/judge", "status" => 200, "response" => response}, version) do
+  def expected(%{"path" => "/v1/judge", "status" => 200, "response" => response}, pack) do
     {:ok,
      %Verdict{
        result: Map.fetch!(@results, response["result"]),
        hits: Enum.map(response["hits"], &hit/1),
        review: Enum.map(response["review"], &Map.fetch!(@reviews, &1)),
-       pack_version: version
+       pack_version: pack.version,
+       content_sha256: pack.content_sha256
      }}
   end
 
@@ -94,9 +99,9 @@ defmodule FluencyLab.JudgeContract do
 
   def expected(
         %{"path" => "/v1/health", "status" => 200, "response" => %{"status" => "ok"}},
-        version
+        pack
       ),
-      do: {:ok, status(:ok, version)}
+      do: {:ok, status(:ok, pack)}
 
   def expected(
         %{"path" => "/v1/health", "status" => 503, "response" => %{"status" => "unavailable"}},
@@ -106,15 +111,15 @@ defmodule FluencyLab.JudgeContract do
 
   def expected(
         %{"path" => "/v1/reload", "status" => 200, "response" => %{"status" => "ok"}},
-        version
+        pack
       ),
-      do: {:ok, status(:ok, version)}
+      do: {:ok, status(:ok, pack)}
 
   def expected(
         %{"path" => "/v1/reload", "status" => 409, "response" => %{"status" => "rejected"}},
-        version
+        pack
       ),
-      do: {:error, {:rejected, status(:rejected, version)}}
+      do: {:error, {:rejected, status(:rejected, pack)}}
 
   @doc "Tira de um retorno do cliente o que muda com o pacote e o código (`volatile` no contrato)."
   def mask({:ok, %Status{} = status}), do: {:ok, mask_status(status)}
@@ -126,10 +131,11 @@ defmodule FluencyLab.JudgeContract do
   defp mask_status(%Status{} = status),
     do: %{status | judge_code_sha256: :volatile, problems: :volatile}
 
-  defp status(status, version) do
+  defp status(status, pack) do
     %Status{
       status: status,
-      pack_version: version,
+      pack_version: pack && pack.version,
+      content_sha256: pack && pack.content_sha256,
       judge_code_sha256: :volatile,
       problems: if(status == :ok, do: [], else: :volatile)
     }

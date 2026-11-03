@@ -18,6 +18,40 @@ defmodule FluencyLabWeb.DrillTextTest do
              ] = DrillText.segments("She work at home.", ["she WORK"])
     end
 
+    test "o trecho se acha com hesitação e pontuação entre as palavras, e marca o que foi dito" do
+      assert [
+               %{text: "He, um, work", marked: true},
+               %{text: " from home.", marked: false}
+             ] = DrillText.segments("He, um, work from home.", ["He work"])
+
+      assert [%{text: "she uh... Work", marked: true}, _] =
+               DrillText.segments("she uh... Work at home.", ["She work"])
+    end
+
+    test "o apóstrofo reto do trecho casa com o curvo da fala, mesmo com espaços a mais no trecho" do
+      assert [%{text: "He don’t", marked: true}, %{text: " like it.", marked: false}] =
+               DrillText.segments("He don’t like it.", ["He  don't"])
+    end
+
+    test "o que só parece hesitação não é: umbrella e mum continuam palavras" do
+      assert [%{marked: false}] = DrillText.segments("He umbrella work.", ["He work"])
+      assert [%{marked: false}] = DrillText.segments("He mum work.", ["He work"])
+      assert [%{marked: false}] = DrillText.segments("He uh-huh work.", ["He work"])
+    end
+
+    test "o trecho começa e termina em limite de palavra" do
+      assert [%{marked: false}] = DrillText.segments("The worker.", ["he work"])
+    end
+
+    test "cada ocorrência é marcada, e a contração dentro dela continua com link" do
+      segments = DrillText.segments("I'm, um, sure. I’m sure.", ["I'm sure"], ["I'm"])
+
+      assert Enum.filter(segments, & &1.marked) |> Enum.map_join("|", & &1.text) ==
+               "I'm|, um, sure|I’m| sure"
+
+      assert [%{text: "I'm", card: "I'm", marked: true} | _] = segments
+    end
+
     test "um trecho que não está na frase não marca nada" do
       assert [%{text: "She works.", marked: false}] = DrillText.segments("She works.", ["um she"])
     end
@@ -99,10 +133,29 @@ defmodule FluencyLabWeb.DrillTextTest do
       assert {:ok, _} = DrillText.diff("She eats", "She works")
       assert DrillText.diff("We eats", "She works") == :unrelated
     end
+
+    test "o hífen vale espaço: well known e well-known não são uma correção" do
+      assert DrillText.diff("It's well known.", "It's well-known.") ==
+               {:ok, [eq: "It's", eq: "well-known."]}
+
+      assert DrillText.diff("It's well-known.", "It's well known.") ==
+               {:ok, [eq: "It's", eq: "well", eq: "known."]}
+    end
+
+    test "uma palavra com hífen que muda em parte muda inteira, e a ordem é riscar e depois trocar" do
+      assert DrillText.diff("It's well done.", "It's well-known.") ==
+               {:ok, [eq: "It's", del: "well", del: "done.", ins: "well-known."]}
+    end
+
+    test "uma palavra a mais no meio de uma com hífen aparece uma vez só" do
+      assert DrillText.diff("It's well big known.", "It's well-known.") ==
+               {:ok, [eq: "It's", eq: "well-known.", del: "big"]}
+    end
   end
 
-  test "same_words?/2 ignora maiúsculas, pontuação e o apóstrofo curvo" do
+  test "same_words?/2 segue a regra de Phrase: caixa, pontuação, apóstrofo curvo e hífen" do
     assert DrillText.same_words?("I’m OK!", "i'm ok")
+    assert DrillText.same_words?("It's well known.", "it’s well-known")
     refute DrillText.same_words?("I'm OK", "I am OK")
   end
 end

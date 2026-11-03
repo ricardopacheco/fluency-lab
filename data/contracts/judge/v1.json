@@ -1,13 +1,14 @@
 {
   "contract": "judge",
   "version": 1,
-  "description": "O serviço HTTP de julgamento: o que o Elixir (Mox e cliente) e o Python (testes do serviço) conferem. Mudança que quebra quem consome vira um v2.json.",
+  "description": "O serviço HTTP de julgamento: o que o Elixir (Mox e cliente) e o Python (testes do serviço) conferem. Campo novo numa resposta é compatível: o cliente ignora o que não conhece. Mudança que quebra quem consome vira um v2.json.",
   "states": {
     "loaded": "Pacote válido carregado.",
     "no_pack": "O serviço subiu sem pacote válido.",
     "current_altered": "Pacote válido carregado, e o link current passou a apontar para um pacote com um arquivo alterado."
   },
   "limits": {
+    "note": "Os padrões do serviço; os exemplos valem com eles. Cada um muda com uma variável de ambiente do Judge: JUDGE_ANSWER_MAX_CHARS, JUDGE_WORD_MAX_CHARS e JUDGE_ITEM_ID_MAX_CHARS. body_max_bytes não se configura: é answer_max_chars × 6 + item_id_max_chars + 64.",
     "answer_max_chars": 1000,
     "word_max_chars": 64,
     "item_id_max_chars": 64,
@@ -27,18 +28,20 @@
     ]
   },
   "volatile": {
-    "note": "Mudam com o pacote e com o código; nos exemplos, são amostras. Confira o formato, não o valor.",
+    "note": "Mudam com o pacote e com o código; nos exemplos, são amostras. Confira o formato, não o valor. content_sha256 é o do manifesto do pacote carregado e vai junto de pack_version em toda resposta, null quando ela é null: com ele, o app recusa a mesma versão com outro conteúdo (regra 8 da carga).",
     "pack_version": "^\\d{4}\\.\\d{2}\\.\\d{2}-\\d+$",
+    "content_sha256": "^[0-9a-f]{64}$",
     "judge_code_sha256": "^[0-9a-f]{64}$",
     "problems": "lista de textos, não vazia; os textos podem mudar"
   },
   "fields": {
     "request": {
-      "item_id": "texto, 1 a 64 caracteres",
-      "answer": "texto, até 1000 caracteres, nenhuma palavra acima de 64; pode ser vazio. Campo a mais dá 422."
+      "item_id": "texto, de 1 a limits.item_id_max_chars caracteres",
+      "answer": "texto, até limits.answer_max_chars caracteres, nenhuma palavra acima de limits.word_max_chars; pode ser vazio. Campo a mais dá 422."
     },
     "judged": {
-      "pack_version": "a versão do pacote que julgou (regra 8 da carga)",
+      "pack_version": "a versão do pacote que julgou (regra 8 da carga). Junto vai content_sha256 (veja volatile)",
+      "content_sha256": "o content_sha256 do manifesto do pacote que julgou",
       "result": "um de values.result",
       "hits": "os achados das regras fixas; vazio se nenhuma disparou",
       "review": "os motivos para a tentativa ir à revisão diária, de values.review; vazio se não vai"
@@ -47,19 +50,21 @@
       "linter": "o ID da regra fixa",
       "rule_id": "o ID da regra em rules.jsonl",
       "type": "o tipo do erro",
-      "span": "o trecho, como foi falado",
-      "start": "início do trecho na resposta sem hesitações e com os espaços colapsados",
+      "span": "o trecho em que a regra fixa disparou, no texto que ela viu: a resposta sem hesitações, com os apóstrofos curvos trocados pelo reto e os espaços colapsados; as maiúsculas ficam. Não é o texto exato da transcrição: para marcá-lo na tela, procure-o nela com essa tolerância.",
+      "start": "início do trecho nesse mesmo texto, em pontos de código (o índice de texto do Python)",
       "end": "fim do trecho, na mesma contagem"
     },
     "error": {
-      "pack_version": "a versão carregada, ou null",
+      "pack_version": "a versão carregada, ou null. Junto vai content_sha256 (veja volatile)",
+      "content_sha256": "o content_sha256 do manifesto do pacote carregado, ou null junto com pack_version",
       "error": "unknown_item, no_pack, invalid_request ou body_too_large",
       "problems": "só em no_pack",
       "detail": "só em invalid_request: loc, type e msg, nunca a resposta enviada"
     },
     "status": {
       "status": "ok, unavailable (saúde) ou rejected (recarga)",
-      "pack_version": "a versão carregada, ou null",
+      "pack_version": "a versão carregada, ou null. Junto vai content_sha256 (veja volatile)",
+      "content_sha256": "o content_sha256 do manifesto do pacote carregado, ou null junto com pack_version",
       "judge_code_sha256": "o hash do código em execução",
       "problems": "só em unavailable e rejected"
     }
@@ -77,6 +82,7 @@
       "status": 200,
       "response": {
         "pack_version": "2026.10.31-1",
+        "content_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
         "result": "certo",
         "hits": [],
         "review": []
@@ -94,6 +100,7 @@
       "status": 200,
       "response": {
         "pack_version": "2026.10.31-1",
+        "content_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
         "result": "nao_reconhecido",
         "hits": [],
         "review": [
@@ -113,6 +120,7 @@
       "status": 200,
       "response": {
         "pack_version": "2026.10.31-1",
+        "content_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
         "result": "errado",
         "hits": [
           {
@@ -139,6 +147,7 @@
       "status": 200,
       "response": {
         "pack_version": "2026.10.31-1",
+        "content_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
         "result": "certo",
         "hits": [],
         "review": []
@@ -156,6 +165,7 @@
       "status": 200,
       "response": {
         "pack_version": "2026.10.31-1",
+        "content_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
         "result": "certo",
         "hits": [],
         "review": []
@@ -173,6 +183,7 @@
       "status": 200,
       "response": {
         "pack_version": "2026.10.31-1",
+        "content_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
         "result": "errado",
         "hits": [],
         "review": []
@@ -190,6 +201,7 @@
       "status": 200,
       "response": {
         "pack_version": "2026.10.31-1",
+        "content_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
         "result": "errado",
         "hits": [
           {
@@ -216,6 +228,7 @@
       "status": 200,
       "response": {
         "pack_version": "2026.10.31-1",
+        "content_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
         "result": "nao_reconhecido",
         "hits": [],
         "review": [
@@ -235,6 +248,7 @@
       "status": 200,
       "response": {
         "pack_version": "2026.10.31-1",
+        "content_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
         "result": "nao_reconhecido",
         "hits": [],
         "review": [
@@ -254,6 +268,7 @@
       "status": 200,
       "response": {
         "pack_version": "2026.10.31-1",
+        "content_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
         "result": "certo",
         "hits": [],
         "review": []
@@ -271,6 +286,7 @@
       "status": 200,
       "response": {
         "pack_version": "2026.10.31-1",
+        "content_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
         "result": "certo",
         "hits": [],
         "review": [
@@ -290,6 +306,7 @@
       "status": 200,
       "response": {
         "pack_version": "2026.10.31-1",
+        "content_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
         "result": "errado",
         "hits": [
           {
@@ -316,6 +333,7 @@
       "status": 200,
       "response": {
         "pack_version": "2026.10.31-1",
+        "content_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
         "result": "errado",
         "hits": [
           {
@@ -344,6 +362,7 @@
       "status": 200,
       "response": {
         "pack_version": "2026.10.31-1",
+        "content_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
         "result": "nao_reconhecido",
         "hits": [],
         "review": [
@@ -363,6 +382,7 @@
       "status": 200,
       "response": {
         "pack_version": "2026.10.31-1",
+        "content_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
         "result": "nao_reconhecido",
         "hits": [],
         "review": [
@@ -382,6 +402,7 @@
       "status": 200,
       "response": {
         "pack_version": "2026.10.31-1",
+        "content_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
         "result": "certo",
         "hits": [],
         "review": []
@@ -399,6 +420,7 @@
       "status": 200,
       "response": {
         "pack_version": "2026.10.31-1",
+        "content_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
         "result": "certo",
         "hits": [],
         "review": []
@@ -416,6 +438,7 @@
       "status": 200,
       "response": {
         "pack_version": "2026.10.31-1",
+        "content_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
         "result": "certo",
         "hits": [],
         "review": [
@@ -435,6 +458,7 @@
       "status": 200,
       "response": {
         "pack_version": "2026.10.31-1",
+        "content_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
         "result": "certo",
         "hits": [],
         "review": [
@@ -454,6 +478,7 @@
       "status": 200,
       "response": {
         "pack_version": "2026.10.31-1",
+        "content_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
         "result": "certo",
         "hits": [],
         "review": [
@@ -473,6 +498,7 @@
       "status": 200,
       "response": {
         "pack_version": "2026.10.31-1",
+        "content_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
         "result": "errado",
         "hits": [
           {
@@ -501,6 +527,7 @@
       "status": 200,
       "response": {
         "pack_version": "2026.10.31-1",
+        "content_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
         "result": "nao_reconhecido",
         "hits": [],
         "review": [
@@ -520,6 +547,7 @@
       "status": 200,
       "response": {
         "pack_version": "2026.10.31-1",
+        "content_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
         "result": "nao_reconhecido",
         "hits": [],
         "review": [
@@ -539,6 +567,7 @@
       "status": 404,
       "response": {
         "pack_version": "2026.10.31-1",
+        "content_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
         "error": "unknown_item"
       }
     },
@@ -554,6 +583,7 @@
       "status": 503,
       "response": {
         "pack_version": null,
+        "content_sha256": null,
         "error": "no_pack",
         "problems": [
           "falta: cmudict/cmudict.dict"
@@ -573,6 +603,7 @@
       "status": 422,
       "response": {
         "pack_version": "2026.10.31-1",
+        "content_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
         "error": "invalid_request",
         "detail": [
           {
@@ -597,6 +628,7 @@
       "status": 422,
       "response": {
         "pack_version": "2026.10.31-1",
+        "content_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
         "error": "invalid_request",
         "detail": [
           {
@@ -622,6 +654,7 @@
       "status": 422,
       "response": {
         "pack_version": "2026.10.31-1",
+        "content_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
         "error": "invalid_request",
         "detail": [
           {
@@ -647,6 +680,7 @@
       "status": 422,
       "response": {
         "pack_version": "2026.10.31-1",
+        "content_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
         "error": "invalid_request",
         "detail": [
           {
@@ -669,6 +703,7 @@
       "status": 413,
       "response": {
         "pack_version": "2026.10.31-1",
+        "content_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
         "error": "body_too_large"
       }
     },
@@ -681,6 +716,7 @@
       "response": {
         "status": "ok",
         "pack_version": "2026.10.31-1",
+        "content_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
         "judge_code_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
       }
     },
@@ -693,6 +729,7 @@
       "response": {
         "status": "unavailable",
         "pack_version": null,
+        "content_sha256": null,
         "judge_code_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
         "problems": [
           "falta: cmudict/cmudict.dict"
@@ -708,6 +745,7 @@
       "response": {
         "status": "ok",
         "pack_version": "2026.10.31-1",
+        "content_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
         "judge_code_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
       }
     },
@@ -720,6 +758,7 @@
       "response": {
         "status": "rejected",
         "pack_version": "2026.10.31-1",
+        "content_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
         "judge_code_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
         "problems": [
           "alterado: content/frames/slots.json"

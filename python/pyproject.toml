@@ -9,6 +9,8 @@ dependencies = []
 [project.optional-dependencies]
 judge = [
     "fastapi>=0.162.0",
+    # O serviço importa o pydantic direto (o modelo do pedido); não depende de o FastAPI continuar trazendo-o.
+    "pydantic>=2.14.2",
     "uvicorn>=0.54.0",
 ]
 

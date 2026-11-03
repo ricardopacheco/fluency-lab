@@ -104,7 +104,7 @@ defmodule FluencyLab.Content.IntegrationTest do
     assert [_ | _] = Content.current_load().contractions_key_pt
   end
 
-  test "o comando compara a versão carregada com a do Judge real" do
+  test "o comando compara o pacote carregado com o do Judge real" do
     expected = manifest()["version"]
 
     output =
@@ -113,8 +113,8 @@ defmodule FluencyLab.Content.IntegrationTest do
       end)
 
     assert output =~ "Pacote #{expected} carregado"
-    assert output =~ "Judge: na mesma versão, #{expected}."
-    assert {:ok, ^expected} = Content.judge_status()
+    assert output =~ "Judge: no mesmo pacote, #{expected}."
+    assert {:ok, %{version: ^expected}} = Content.judge_status()
   end
 
   test "um veredito real do Judge vira tentativa, com o achado e os motivos" do
@@ -125,7 +125,7 @@ defmodule FluencyLab.Content.IntegrationTest do
     id = "W01-001"
     answer = "She work at home."
 
-    assert {:ok, verdict} = Judge.HTTP.judge(id, answer, load.version)
+    assert {:ok, verdict} = Judge.HTTP.judge(id, answer, Load.pack(load))
 
     assert {:ok, attempt} =
              Attempts.record_attempt(%{

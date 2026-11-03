@@ -12,8 +12,9 @@ defmodule FluencyLab.Attempts do
     * `{:invalid, campos}`: os nomes dos campos errados, nunca os valores;
     * `:no_pack`: nenhum pacote carregado;
     * `:unknown_item`, `:retired_item`: o item não existe ou saiu do pacote;
-    * `{:pack_mismatch, %{expected: versão, got: versão}}`: o veredito veio de outra versão do pacote
-      que a carregada agora. Nada é gravado (docs/03, regra 8 da carga);
+    * `{:pack_mismatch, %{expected: pacote, got: pacote}}`: o veredito veio de outro pacote que o
+      carregado agora, pela versão ou pelo `content_sha256` (`FluencyLab.Judge.pack()`). Nada é gravado
+      (docs/03, regra 8 da carga);
     * `{:database, mensagem}`: o banco recusou, inclusive por ter tentativas de outra origem.
 
   ## A fala do usuário
@@ -27,7 +28,8 @@ defmodule FluencyLab.Attempts do
 
   alias FluencyLab.Attempts.{Attempt, Clock, Discard, Outcome, SupportEvent, Transcripts}
   alias FluencyLab.Content
-  alias FluencyLab.Content.{Card, Item}
+  alias FluencyLab.Content.{Card, Item, Load}
+  alias FluencyLab.Judge
   alias FluencyLab.Judge.{Hit, Verdict}
   alias FluencyLab.Repo
   alias FluencyLab.Settings
@@ -45,13 +47,16 @@ defmodule FluencyLab.Attempts do
     :self_corrected
   ]
 
+  # O botão PT conta uma vez por tentativa. O banco garante com um índice único parcial.
+  @once_per_attempt [:pt_opened]
+
   @type record_error ::
           :fake_speech_refused
           | {:invalid, [atom()]}
           | :no_pack
           | :unknown_item
           | :retired_item
-          | {:pack_mismatch, %{expected: String.t(), got: String.t()}}
+          | {:pack_mismatch, %{expected: Judge.pack(), got: Judge.pack()}}
           | {:database, String.t()}
 
   @doc """
@@ -86,7 +91,7 @@ defmodule FluencyLab.Attempts do
          :ok <- check_origin(input.speech_origin) do
       now = opts |> Keyword.get(:now, DateTime.utc_now()) |> usec()
 
-      guard_database(fn ->
+      Repo.guard(fn ->
         Repo.transaction(fn -> write_attempt(input, now) end, mode: :immediate)
       end)
     end
@@ -100,6 +105,9 @@ defmodule FluencyLab.Attempts do
 
   O que se abre na barra lateral não conta: nesse caso, quem chama não registra (docs/03). Os pedidos
   de repetição não passam por aqui, porque cada um já é uma tentativa com `:repeat_request`.
+
+  Abrir duas vezes gera duas linhas, menos `:pt_opened`, que conta uma vez por tentativa: da segunda
+  vez em diante, devolve `{:ok, evento}` com o evento já gravado, o da primeira vez, e não grava outro.
 
   Devolve `{:ok, %SupportEvent{}}` ou o erro `:unknown_attempt`, `:unknown_card`, `{:invalid, campos}`
   ou `{:database, mensagem}`.
@@ -120,7 +128,7 @@ defmodule FluencyLab.Attempts do
         {:error, {:invalid, [:attempt_id]}}
 
       true ->
-        guard_database(fn -> write_support(attempt_id, kind, card, opts) end)
+        Repo.guard(fn -> write_support(attempt_id, kind, card, opts) end)
     end
   end
 
@@ -132,7 +140,7 @@ defmodule FluencyLab.Attempts do
   def record_discard(item_id, opts \\ []) do
     now = opts |> Keyword.get(:now, DateTime.utc_now()) |> usec()
 
-    guard_database(fn ->
+    Repo.guard(fn ->
       if Repo.exists?(from i in Item, where: i.id == ^item_id) do
         Repo.insert(%Discard{
           item_id: item_id,
@@ -157,12 +165,16 @@ defmodule FluencyLab.Attempts do
   """
   @spec day_score(String.t(), Date.t()) :: non_neg_integer() | nil
   def day_score(item_id, %Date{} = date) do
-    date |> counted_on() |> where([a], a.item_id == ^item_id) |> scores() |> Map.get(item_id)
+    date
+    |> day_scores_query()
+    |> where([a], a.item_id == ^item_id)
+    |> scores()
+    |> Map.get(item_id)
   end
 
   @doc "As notas do dia, só dos itens com alguma tentativa que conte: `%{item_id => nota}`."
   @spec day_scores(Date.t()) :: %{String.t() => non_neg_integer()}
-  def day_scores(%Date{} = date), do: date |> counted_on() |> scores()
+  def day_scores(%Date{} = date), do: date |> day_scores_query() |> scores()
 
   @doc """
   A média das notas dos itens no dia, arredondada para baixo, para a tela Hoje. Cada item pesa igual,
@@ -179,27 +191,27 @@ defmodule FluencyLab.Attempts do
   @doc "Os itens que já têm tentativa que contou no dia, os que o drill pula (docs/07, item 61)."
   @spec counted_item_ids(Date.t()) :: MapSet.t(String.t())
   def counted_item_ids(%Date{} = date) do
-    date
-    |> counted_on()
-    |> select([a], a.item_id)
-    |> distinct(true)
-    |> Repo.all()
-    |> MapSet.new()
+    date |> counted_item_ids_query() |> Repo.all() |> MapSet.new()
   end
 
   @doc """
-  Os itens que já contaram em algum dia, do praticado por último ao mais antigo. Serve às frases do tema na
-  barra lateral do drill (docs/07, item 58).
+  O `id` da última tentativa do item no dia, de qualquer tipo, ou `nil` sem nenhuma. Os `id` só crescem
+  e nenhuma tentativa se apaga, então um valor diferente do que se leu antes quer dizer que outra
+  tentativa entrou nesse meio-tempo. É o que `FluencyLab.Drills` confere antes de gravar.
   """
-  @spec practiced_item_ids() :: [String.t()]
-  def practiced_item_ids do
-    Repo.all(
-      from a in Attempt,
-        where: a.counted,
-        group_by: a.item_id,
-        order_by: [desc: max(a.id)],
-        select: a.item_id
-    )
+  @spec last_attempt_id(String.t(), Date.t()) :: pos_integer() | nil
+  def last_attempt_id(item_id, %Date{} = date) do
+    item_id |> last_attempt_id_query(date) |> Repo.one()
+  end
+
+  @doc """
+  Dos itens `item_ids`, os que já contaram em algum dia, do praticado por último ao mais antigo. Serve às
+  frases do tema na barra lateral do drill (docs/07, item 58): quem chama passa os itens do tema, e o
+  filtro fica no banco, sem ler o histórico dos outros itens.
+  """
+  @spec practiced_item_ids([String.t()]) :: [String.t()]
+  def practiced_item_ids(item_ids) when is_list(item_ids) do
+    item_ids |> practiced_item_ids_query() |> Repo.all()
   end
 
   @doc """
@@ -209,11 +221,8 @@ defmodule FluencyLab.Attempts do
   """
   @spec not_counted_by_item(Date.t()) :: %{String.t() => %{atom() => pos_integer()}}
   def not_counted_by_item(%Date{} = date) do
-    from(a in Attempt,
-      where: a.practiced_on == ^date and a.counted == false,
-      group_by: [a.item_id, a.not_counted_reason],
-      select: {a.item_id, a.not_counted_reason, count(a.id)}
-    )
+    date
+    |> not_counted_by_item_query()
     |> Repo.all()
     |> Enum.group_by(&elem(&1, 0), fn {_item_id, reason, count} -> {reason, count} end)
     |> Map.new(fn {item_id, reasons} -> {item_id, Map.new(reasons)} end)
@@ -225,10 +234,15 @@ defmodule FluencyLab.Attempts do
 
     * é a única errada contada do dia. A tentativa não guarda `after_error`, e a segunda errada do mesmo
       item é a que vai ao passo 3;
+    * não tem, no dia, nenhuma certa contada sem autocorreção. Essa encerra o item, e uma errada depois
+      dela só pode vir de uma aba desatualizada. A certa com autocorreção pede a repetição (docs/03,
+      "Fluxo de correção"), e a errada que vem dela retoma;
     * foi julgada na carga em uso. Depois de outra carga, a dica pode não valer mais.
 
   A única exceção é uma segunda errada logo depois da meia-noite, com a primeira no dia anterior: ela
-  parece a primeira do dia novo. O descarte não é tentativa, então não muda nada.
+  parece a primeira do dia novo. Pelo drill, ela não chega a ser gravada, porque a sessão aberta no dia
+  anterior é recusada (`FluencyLab.Drills`, `{:stale_session, :day_changed}`). O descarte não é
+  tentativa, então não muda nada.
   """
   @spec pending_hint(String.t(), Date.t()) :: Attempt.t() | nil
   def pending_hint(item_id, %Date{} = date) do
@@ -248,27 +262,8 @@ defmodule FluencyLab.Attempts do
   end
 
   defp pending_hints(date) do
-    with %Content.Load{id: load_id} <- Content.current_load() do
-      last =
-        from a in Attempt,
-          where: a.practiced_on == ^date,
-          group_by: a.item_id,
-          select: %{id: max(a.id)}
-
-      one_wrong =
-        from a in Attempt,
-          where: a.practiced_on == ^date and a.counted == true and a.result == :errado,
-          group_by: a.item_id,
-          having: count(a.id) == 1,
-          select: %{item_id: a.item_id}
-
-      # A tentativa contada é sempre de `kind: :drill`: uma restrição do banco garante.
-      from a in Attempt,
-        join: l in subquery(last),
-        on: a.id == l.id,
-        join: w in subquery(one_wrong),
-        on: a.item_id == w.item_id,
-        where: a.counted == true and a.result == :errado and a.content_load_id == ^load_id
+    with %Load{id: load_id} <- Content.current_load() do
+      pending_hints_query(date, load_id)
     end
   end
 
@@ -279,43 +274,110 @@ defmodule FluencyLab.Attempts do
   """
   @spec support_summary(String.t(), Date.t()) :: %{atom() => non_neg_integer()}
   def support_summary(item_id, %Date{} = date) do
-    events =
-      Repo.all(
-        from e in SupportEvent,
+    queries = support_summary_queries(item_id, date)
+
+    SupportEvent.kinds()
+    |> Map.new(&{&1, 0})
+    |> Map.merge(Map.new(Repo.all(queries.events)))
+    |> Map.merge(%{
+      repeat_requests: Repo.aggregate(queries.repeat_requests, :count),
+      discards: Repo.aggregate(queries.discards, :count)
+    })
+  end
+
+  # As consultas das leituras. São públicas só para o teste do plano (attempts_test.exs, "as consultas"),
+  # que confere o SQL destas mesmas consultas, por `Repo.to_sql/2`, e não uma cópia à mão.
+
+  @doc false
+  def day_scores_query(date) do
+    date
+    |> counted_on()
+    |> group_by([a], a.item_id)
+    |> select([a], {a.item_id, sum(a.points), count(a.id)})
+  end
+
+  @doc false
+  def counted_item_ids_query(date) do
+    date |> counted_on() |> select([a], a.item_id) |> distinct(true)
+  end
+
+  @doc false
+  def last_attempt_id_query(item_id, date) do
+    from a in Attempt,
+      where: a.practiced_on == ^date and a.item_id == ^item_id,
+      select: max(a.id)
+  end
+
+  @doc false
+  def practiced_item_ids_query(item_ids) do
+    from a in Attempt,
+      where: a.item_id in ^item_ids and a.counted == true,
+      group_by: a.item_id,
+      order_by: [desc: max(a.id)],
+      select: a.item_id
+  end
+
+  @doc false
+  def not_counted_by_item_query(date) do
+    from a in Attempt,
+      where: a.practiced_on == ^date and a.counted == false,
+      group_by: [a.item_id, a.not_counted_reason],
+      select: {a.item_id, a.not_counted_reason, count(a.id)}
+  end
+
+  @doc false
+  def pending_hints_query(date, load_id) do
+    last =
+      from a in Attempt,
+        where: a.practiced_on == ^date,
+        group_by: a.item_id,
+        select: %{id: max(a.id)}
+
+    # Uma errada contada e nenhuma certa limpa contada no dia. A tentativa contada é sempre de
+    # `kind: :drill`, e só certa ou errada: as restrições do banco garantem.
+    one_wrong =
+      from a in Attempt,
+        where: a.practiced_on == ^date and a.counted == true,
+        group_by: a.item_id,
+        having:
+          filter(count(a.id), a.result == :errado) == 1 and
+            filter(count(a.id), a.result == :certo and not a.self_corrected) == 0,
+        select: %{item_id: a.item_id}
+
+    from a in Attempt,
+      join: l in subquery(last),
+      on: a.id == l.id,
+      join: w in subquery(one_wrong),
+      on: a.item_id == w.item_id,
+      where: a.counted == true and a.result == :errado and a.content_load_id == ^load_id
+  end
+
+  @doc false
+  def support_summary_queries(item_id, date) do
+    %{
+      events:
+        from(e in SupportEvent,
           join: a in assoc(e, :attempt),
           where: a.item_id == ^item_id and a.practiced_on == ^date,
           group_by: e.kind,
           select: {e.kind, count(e.id)}
-      )
-
-    repeat_requests =
-      Repo.aggregate(
+        ),
+      repeat_requests:
         from(a in Attempt,
           where:
             a.item_id == ^item_id and a.practiced_on == ^date and
               a.not_counted_reason == :repeat_request
         ),
-        :count
-      )
-
-    discards =
-      Repo.aggregate(
-        from(d in Discard, where: d.item_id == ^item_id and d.practiced_on == ^date),
-        :count
-      )
-
-    SupportEvent.kinds()
-    |> Map.new(&{&1, 0})
-    |> Map.merge(Map.new(events))
-    |> Map.merge(%{repeat_requests: repeat_requests, discards: discards})
+      discards: from(d in Discard, where: d.item_id == ^item_id and d.practiced_on == ^date)
+    }
   end
 
   # A gravação da tentativa, numa transação com a vaga de escrita pedida no começo (veja `Content.Loader`).
   # Assim, nenhuma carga de pacote passa entre a conferência da versão e a gravação.
 
   defp write_attempt(input, now) do
-    with {:ok, load} <- current_load(),
-         {:ok, item} <- active_item(input.item_id),
+    with {:ok, load} <- Content.fetch_current_load(),
+         {:ok, item} <- Content.fetch_active_item(input.item_id),
          :ok <- check_pack(input, load),
          settings = Settings.current(),
          {:ok, outcome} <- Outcome.evaluate(outcome_input(input), settings.values) do
@@ -353,28 +415,16 @@ defmodule FluencyLab.Attempts do
     end
   end
 
-  defp current_load do
-    case Content.current_load() do
-      nil -> {:error, :no_pack}
-      load -> {:ok, load}
-    end
-  end
-
-  defp active_item(item_id) do
-    case Repo.get(Item, item_id) do
-      nil -> {:error, :unknown_item}
-      %Item{retired_load_id: nil} = item -> {:ok, item}
-      %Item{} -> {:error, :retired_item}
-    end
-  end
-
+  # A versão e o content_sha256 dos dois vereditos, contra os da carga (regra 8).
   defp check_pack(%{verdict: verdict, proof_verdict: proof}, load) do
-    case Enum.find([verdict, proof], &(&1.pack_version != load.version)) do
+    expected = Load.pack(load)
+
+    case Enum.find([verdict, proof], &(Verdict.pack(&1) != expected)) do
       nil ->
         :ok
 
-      %Verdict{pack_version: got} ->
-        {:error, {:pack_mismatch, %{expected: load.version, got: got}}}
+      %Verdict{} = other ->
+        {:error, {:pack_mismatch, %{expected: expected, got: Verdict.pack(other)}}}
     end
   end
 
@@ -410,16 +460,28 @@ defmodule FluencyLab.Attempts do
       card && not Repo.exists?(from c in Card, where: c.contraction == ^card) ->
         {:error, :unknown_card}
 
-      true ->
-        now = opts |> Keyword.get(:now, DateTime.utc_now()) |> usec()
+      kind in @once_per_attempt ->
+        # A vaga de escrita no começo: duas abas não gravam o mesmo apoio entre a busca e o INSERT.
+        Repo.transaction(
+          fn ->
+            Repo.get_by(SupportEvent, attempt_id: attempt_id, kind: kind) ||
+              Repo.insert!(support(attempt_id, kind, card, opts))
+          end,
+          mode: :immediate
+        )
 
-        Repo.insert(%SupportEvent{
-          attempt_id: attempt_id,
-          kind: kind,
-          card_contraction: card,
-          occurred_at: now
-        })
+      true ->
+        Repo.insert(support(attempt_id, kind, card, opts))
     end
+  end
+
+  defp support(attempt_id, kind, card, opts) do
+    %SupportEvent{
+      attempt_id: attempt_id,
+      kind: kind,
+      card_contraction: card,
+      occurred_at: opts |> Keyword.get(:now, DateTime.utc_now()) |> usec()
+    }
   end
 
   defp counted_on(date) do
@@ -429,8 +491,6 @@ defmodule FluencyLab.Attempts do
   # Os pontos já ficam gravados com a versão do `Settings` que valia, então a nota não olha a atual.
   defp scores(query) do
     query
-    |> group_by([a], a.item_id)
-    |> select([a], {a.item_id, sum(a.points), count(a.id)})
     |> Repo.all()
     |> Map.new(fn {item_id, sum, count} -> {item_id, floor_mean(sum, count)} end)
   end
@@ -496,11 +556,4 @@ defmodule FluencyLab.Attempts do
   # O instante sempre em microssegundos, mesmo vindo de um teste com ~U[... 12:00:00Z].
   defp usec(%DateTime{microsecond: {value, _precision}} = now),
     do: %{now | microsecond: {value, 6}}
-
-  defp guard_database(fun) do
-    fun.()
-  rescue
-    error in [Exqlite.Error, Ecto.ConstraintError, DBConnection.ConnectionError] ->
-      {:error, {:database, Exception.message(error)}}
-  end
 end

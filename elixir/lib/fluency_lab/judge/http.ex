@@ -17,17 +17,17 @@ defmodule FluencyLab.Judge.HTTP do
   @reload_timeout 5_000
 
   @impl true
-  def judge(item_id, answer, pack_version, options \\ [])
+  def judge(item_id, answer, pack, options \\ [])
 
-  def judge(item_id, answer, pack_version, options)
-      when is_binary(item_id) and is_binary(answer) and is_binary(pack_version) do
+  def judge(item_id, answer, %{version: version, content_sha256: sha}, options)
+      when is_binary(item_id) and is_binary(answer) and is_binary(version) and is_binary(sha) do
     # O Jason cita o texto no erro de um binário inválido: ele não pode nem chegar lá.
     if String.valid?(item_id) and String.valid?(answer) do
       json = %{item_id: item_id, answer: answer}
       request_options = [method: :post, url: "/v1/judge", json: json]
 
       with {:ok, response} <- request(request_options, @receive_timeout, options) do
-        judged(response, pack_version)
+        judged(response, %{version: version, content_sha256: sha})
       end
     else
       {:error, :invalid_request}
@@ -35,7 +35,7 @@ defmodule FluencyLab.Judge.HTTP do
   end
 
   # Uma cláusula para o resto, e não um FunctionClauseError, porque o relatório dele traz os argumentos.
-  def judge(_item_id, _answer, _pack_version, _options), do: {:error, :invalid_request}
+  def judge(_item_id, _answer, _pack, _options), do: {:error, :invalid_request}
 
   @impl true
   def health(options \\ []) do
@@ -91,11 +91,20 @@ defmodule FluencyLab.Judge.HTTP do
     end
   end
 
-  # A versão vem antes do status: um 404 de outra versão fala do pacote, não do item (regra 8 da carga).
-  defp judged(%Req.Response{status: status, body: %{"pack_version" => got} = body}, expected) do
+  # O pacote vem antes do status: um 404 de outro pacote fala do pacote, não do item (regra 8 da carga).
+  # A versão e o content_sha256 vêm juntos em toda resposta, e os dois são null juntos, sem pacote.
+  defp judged(
+         %Req.Response{
+           status: status,
+           body: %{"pack_version" => version, "content_sha256" => sha} = body
+         },
+         expected
+       ) do
+    got = %{version: version, content_sha256: sha}
+
     cond do
-      is_nil(got) -> judged_body(status, body)
-      not Verdict.pack_version?(got) -> {:error, :out_of_contract}
+      is_nil(version) and is_nil(sha) -> judged_body(status, body)
+      not (Verdict.pack_version?(version) and Verdict.sha256?(sha)) -> {:error, :out_of_contract}
       got != expected -> {:error, {:pack_mismatch, %{expected: expected, got: got}}}
       true -> judged_body(status, body)
     end

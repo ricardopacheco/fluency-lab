@@ -21,9 +21,10 @@ defmodule FluencyLabWeb.DesignTokensTest do
              ~w(breakpoint color daisy name radius size spacing type version)
   end
 
-  describe "as pendências da fonte e do foco (docs/10, fatia 8)" do
+  describe "a fonte e o foco" do
     test "nada pede um peso que a Fira Sans do projeto não tem" do
-      files = Path.wildcard(Path.expand("../../lib/fluency_lab_web/**/*.{ex,heex}", __DIR__))
+      files =
+        Path.wildcard(Path.expand("../../{lib,lib_dev}/fluency_lab_web/**/*.{ex,heex}", __DIR__))
 
       assert files != []
 

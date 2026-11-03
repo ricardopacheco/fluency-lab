@@ -28,6 +28,12 @@ defmodule FluencyLab.Drills.Session do
   A sessão que se perde depois de um primeiro erro reabre em `:hint`, por `resume_hint/3`. É o único
   estado em que se volta sem passar pela pista (decisão do usuário, 2026-11-02).
 
+  ## O que a sessão viu
+
+  `pack` é o pacote carregado quando ela abriu, `day` é o dia de estudo, e `seen_attempt_id` é a última
+  tentativa do item naquele dia que ela conhece: a que já existia ao abrir ou a que ela mesma gravou
+  (`put_attempt/2`). Com isso, `FluencyLab.Drills` recusa a gravação de uma sessão desatualizada.
+
   ## O que fica guardado
 
   Da fala, só o que a tela está mostrando: a transcrição de exibição e os `span`, que somem na troca de
@@ -37,6 +43,7 @@ defmodule FluencyLab.Drills.Session do
 
   alias FluencyLab.Attempts.Attempt
   alias FluencyLab.Content.{Item, ItemVersion, Rule}
+  alias FluencyLab.Drills.Phrase
   alias FluencyLab.Drills.Session.View
   alias FluencyLab.Judge.Verdict
   alias FluencyLab.Settings.Values
@@ -55,7 +62,7 @@ defmodule FluencyLab.Drills.Session do
   @enforce_keys [
     :item_id,
     :type,
-    :pack_version,
+    :pack,
     :prompt,
     :answer,
     :forms,
@@ -64,6 +71,8 @@ defmodule FluencyLab.Drills.Session do
   ]
   defstruct @enforce_keys ++
               [
+                :day,
+                :seen_attempt_id,
                 :first_words,
                 :theme,
                 :closure,
@@ -121,7 +130,9 @@ defmodule FluencyLab.Drills.Session do
   A sessão de um item, com a versão atual em `current_version`. Opções:
 
     * `:values`: o `%Values{}` em vigor, de onde vêm os pedidos de repetição e as palavras da dica;
-    * `:pack_version`: a versão carregada;
+    * `:pack`: o pacote carregado, a versão e o `content_sha256` (`FluencyLab.Judge.pack()`);
+    * `:day` e `:seen_attempt_id`: o dia de estudo e a última tentativa do item nele, de
+      `Attempts.last_attempt_id/2`;
     * `:rules`: as regras do item, como `%Rule{}`;
     * `:contractions`: as contrações que têm ficha;
     * `:history`: o que já não contou hoje neste item, de `Attempts.not_counted_by_item/1`. Quem volta a
@@ -138,7 +149,9 @@ defmodule FluencyLab.Drills.Session do
       item_id: item.id,
       type: item.type,
       theme: version.theme,
-      pack_version: Keyword.fetch!(opts, :pack_version),
+      pack: Keyword.fetch!(opts, :pack),
+      day: Keyword.get(opts, :day),
+      seen_attempt_id: Keyword.get(opts, :seen_attempt_id),
       prompt: prompt(item.type, version),
       answer: highlighted(item.type, version),
       forms: Enum.map(Enum.uniq(texts), &form(&1, version, contractions)),
@@ -234,9 +247,13 @@ defmodule FluencyLab.Drills.Session do
 
   def advance(%__MODULE__{state: state}), do: {:error, {:invalid_event, state}}
 
-  @doc "Guarda a tentativa cujo feedback está na tela, a que o apoio aberto depois vai citar."
-  @spec put_attempt(t(), integer()) :: t()
-  def put_attempt(%__MODULE__{} = session, attempt_id), do: %{session | attempt_id: attempt_id}
+  @doc """
+  Guarda a tentativa que a sessão acabou de gravar: é a do feedback na tela, a que o apoio aberto depois
+  vai citar, e passa a ser a última do item que a sessão conhece.
+  """
+  @spec put_attempt(t(), pos_integer()) :: t()
+  def put_attempt(%__MODULE__{} = session, attempt_id),
+    do: %{session | attempt_id: attempt_id, seen_attempt_id: attempt_id}
 
   @doc """
   As regras da dica na tela, as que o botão PT mostra (docs/03, "Idioma e sotaque"). Devolve `{:ok, ids}`,
@@ -485,15 +502,8 @@ defmodule FluencyLab.Drills.Session do
 
   # Depois do acerto, as outras formas: nem a modelo, que já está na tela, nem a que o usuário disse.
   defp correct_forms(%{feedback: %{you: you}} = session) do
-    said = loose(you)
-    session |> other_forms() |> Enum.reject(&(loose(&1.text) == said))
-  end
-
-  defp loose(text) do
-    text
-    |> String.downcase()
-    |> String.replace(~r/[^\p{L}\p{N}]+/u, " ")
-    |> String.trim()
+    said = Phrase.words(you)
+    session |> other_forms() |> Enum.reject(&(Phrase.words(&1.text) == said))
   end
 
   # O conteúdo do item, lido uma vez.

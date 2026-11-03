@@ -8,11 +8,13 @@ from fastapi.testclient import TestClient
 
 from conftest import ROOT, clone_pack, point_current
 from fluency.content.make_pack import judge_code_digest
-from fluency.services.judge import ANSWER_MAX_CHARS, BODY_MAX_BYTES, ITEM_ID_MAX_CHARS, WORD_MAX_CHARS, create_app
+from fluency.services.judge import Limits, create_app
 
 CONTRACT = json.loads((ROOT / "data/contracts/judge/v1.json").read_text(encoding="utf-8"))
 VERSION = "2026.01.01-1"
 BAD = "2026.01.01-2"
+# Vai sempre junto de pack_version (volatile), e os dois são null juntos.
+WITH_VERSION = "content_sha256"
 
 
 def corrupt(folder):
@@ -57,7 +59,11 @@ def call(client, example):
     return client.request(example["method"], example["path"], json=example.get("request"))
 
 
-def check_volatile(sample, real, expected_version):
+def content_of(folder):
+    return json.loads((folder / "manifest.json").read_text(encoding="utf-8"))["content_sha256"]
+
+
+def check_volatile(sample, real, expected_version, expected_content):
     """Os campos que mudam com o pacote: o formato e o valor deste serviço, não o valor da amostra."""
     volatile = CONTRACT["volatile"]
     sample, real = dict(sample), dict(real)
@@ -65,6 +71,8 @@ def check_volatile(sample, real, expected_version):
         assert re.fullmatch(volatile["pack_version"], sample["pack_version"])
         assert real.pop("pack_version") == expected_version
         sample.pop("pack_version")
+        assert re.fullmatch(volatile["content_sha256"], sample.pop("content_sha256"))
+        assert real.pop("content_sha256") == expected_content
     if "judge_code_sha256" in sample:
         assert re.fullmatch(volatile["judge_code_sha256"], sample.pop("judge_code_sha256"))
         assert real.pop("judge_code_sha256") == judge_code_digest()
@@ -79,7 +87,8 @@ def test_exemplo_contra_o_servico(example, request):
     client = request.getfixturevalue(example["state"])
     response = call(client, example)
     assert response.status_code == example["status"], response.text
-    sample, real = check_volatile(example["response"], response.json(), VERSION)
+    content = content_of(request.getfixturevalue("packs") / VERSION)
+    sample, real = check_volatile(example["response"], response.json(), VERSION, content)
     assert real == sample
 
 
@@ -106,6 +115,22 @@ def test_cobre_os_codigos():
         ("/v1/health", 200), ("/v1/health", 503), ("/v1/reload", 200), ("/v1/reload", 409)}
 
 
-def test_limites_iguais_aos_do_servico():
-    assert CONTRACT["limits"] == {"answer_max_chars": ANSWER_MAX_CHARS, "word_max_chars": WORD_MAX_CHARS,
-                                  "item_id_max_chars": ITEM_ID_MAX_CHARS, "body_max_bytes": BODY_MAX_BYTES}
+def test_content_sha256_vai_junto_da_versao_em_toda_resposta():
+    """Regra 8 da carga: onde vai pack_version, vai content_sha256, e os dois são null juntos."""
+    for example in CONTRACT["examples"]:
+        response = example["response"]
+        assert ("pack_version" in response) == (WITH_VERSION in response), example["name"]
+        if "pack_version" in response:
+            assert (response["pack_version"] is None) == (response[WITH_VERSION] is None), example["name"]
+    assert WITH_VERSION in CONTRACT["volatile"]
+
+
+def test_limites_sao_os_padroes_do_servico():
+    limits = dict(CONTRACT["limits"])
+    assert "JUDGE_ANSWER_MAX_CHARS" in limits.pop("note")
+    assert limits == Limits().as_dict()
+    for name in ("answer_max_chars", "word_max_chars", "item_id_max_chars"):
+        assert Limits.variable(name) in CONTRACT["limits"]["note"]
+    examples = {e["name"]: e for e in CONTRACT["examples"]}
+    assert examples["corpo acima do limite: recusado antes de ser lido"]["raw_body_bytes"] == Limits().body_max_bytes + 1
+    assert len(examples["resposta acima do limite"]["request"]["answer"]) == Limits().answer_max_chars + 1

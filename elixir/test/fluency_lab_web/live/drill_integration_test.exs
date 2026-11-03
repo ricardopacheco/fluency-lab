@@ -1,55 +1,28 @@
 defmodule FluencyLabWeb.DrillIntegrationTest do
   @moduledoc """
   Uma sessão pela tela para cada um dos 4 tipos, contra o `Judge` real, em `JUDGE_URL`, com o pacote real do
-  repositório (`tmp/packs/current`). A transcrição é o `Speech` falso, e o que a tela mostra é o conteúdo
-  revisado. Precisa do serviço com o mesmo pacote.
+  repositório (`CONTENT_PACK` ou `tmp/packs/current`). A transcrição é o `Speech` falso, e o que a tela mostra
+  é o conteúdo revisado. Precisa do serviço com o mesmo pacote (`FluencyLab.JudgeIntegration`).
   """
   use FluencyLabWeb.ConnCase, async: false
 
+  import FluencyLabWeb.DrillLiveHelpers, except: [open: 1]
   import Phoenix.LiveViewTest
 
   alias FluencyLab.Attempts
   alias FluencyLab.Content
-  alias FluencyLab.Judge
-  alias FluencyLab.Judge.{HTTP, Status}
+  alias FluencyLab.JudgeIntegration
+  alias FluencyLabWeb.DrillLiveHelpers
 
   @moduletag :integration
 
-  @pack_path Path.expand("../../../../tmp/packs/current", __DIR__)
+  setup {JudgeIntegration, :real_judge_with_disk_pack}
 
-  setup do
-    previous = Application.fetch_env!(:fluency_lab, Judge)
-    Application.put_env(:fluency_lab, Judge, impl: HTTP)
-    on_exit(fn -> Application.put_env(:fluency_lab, Judge, previous) end)
-
-    assert {:ok, %{status: :loaded, load: load}} = Content.load_pack(@pack_path)
-    assert {:ok, %Status{pack_version: judge_version}} = HTTP.health()
-
-    assert load.version == judge_version,
-           "o Judge está em #{judge_version}, e o pacote em #{load.version}"
-
-    :ok
-  end
-
+  # A tela aberta, já sem o aviso do Judge: ele está no mesmo pacote.
   defp open(conn) do
-    {:ok, view, _html} = live(conn, ~p"/drill")
+    view = DrillLiveHelpers.open(conn)
     refute has_element?(view, "#judge-warning")
     view
-  end
-
-  defp say(view, text) do
-    view |> form("form[phx-submit=submit]", %{answer: text}) |> render_submit()
-  end
-
-  defp primary(view), do: view |> element("#primary-action") |> render_click()
-
-  defp text_of(html, selector) do
-    html
-    |> LazyHTML.from_fragment()
-    |> LazyHTML.query(selector)
-    |> LazyHTML.text()
-    |> String.replace(~r/\s+/u, " ")
-    |> String.trim()
   end
 
   # A fila intercala os tipos: W01-001 (PT → EN), W01-026 (transformação), W01-051 (pergunta pessoal) e
@@ -209,17 +182,9 @@ defmodule FluencyLabWeb.DrillIntegrationTest do
   test "o Judge fora do ar: o aviso antes de gravar, o erro próprio, e repetir funciona", %{
     conn: conn
   } do
-    previous = Application.fetch_env!(:fluency_lab, HTTP)
+    judge_up = JudgeIntegration.judge_down!()
 
-    Application.put_env(
-      :fluency_lab,
-      HTTP,
-      Keyword.put(previous, :base_url, "http://127.0.0.1:1")
-    )
-
-    on_exit(fn -> Application.put_env(:fluency_lab, HTTP, previous) end)
-
-    {:ok, view, _html} = live(conn, ~p"/drill")
+    view = DrillLiveHelpers.open(conn)
     assert text_of(render(view), "#judge-warning") =~ "The judge isn't responding"
 
     html = say(view, "I need to sleep.")
@@ -227,7 +192,7 @@ defmodule FluencyLabWeb.DrillIntegrationTest do
     assert Attempts.day_score("W01-001", today()) == nil
     assert Attempts.not_counted_by_item(today()) == %{}
 
-    Application.put_env(:fluency_lab, HTTP, previous)
+    judge_up.()
     assert text_of(say(view, "I need to sleep."), "#result") =~ "Correct"
   end
 end

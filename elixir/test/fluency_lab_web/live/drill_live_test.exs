@@ -1,22 +1,22 @@
 defmodule FluencyLabWeb.DrillLiveTest do
   @moduledoc """
   A tela, estado por estado, com o `Judge` no Mox e o `Speech` falso. O texto digitado escolhe o veredito:
-  veja `scripted/2`. `a|b` faz as transcrições divergirem. `@tag items:` escolhe os itens do pacote.
+  veja `FluencyLab.DrillsFixtures.scripted/2`. `a|b` faz as transcrições divergirem. `@tag items:` escolhe os
+  itens do pacote.
   """
   use FluencyLabWeb.ConnCase, async: false
 
   import FluencyLab.AttemptsFixtures
   import FluencyLab.ContentFixtures
   import FluencyLab.DrillsFixtures
+  import FluencyLabWeb.DrillLiveHelpers
   import Mox
   import Phoenix.LiveViewTest
 
   alias FluencyLab.Attempts
-  alias FluencyLab.Attempts.Attempt
   alias FluencyLab.Content
   alias FluencyLab.Judge
   alias FluencyLab.Judge.Status
-  alias FluencyLab.Repo
   alias FluencyLab.Speech
 
   @cue "T01-001"
@@ -40,62 +40,31 @@ defmodule FluencyLabWeb.DrillLiveTest do
     content = %{rich_content() | items: items}
     root = packs_root()
 
-    unless tags[:no_pack] do
-      assert {:ok, %{status: :loaded}} = Content.load_pack(write_pack(root, pack(), content))
-    end
+    judge_pack =
+      if tags[:no_pack] do
+        pack_of(pack())
+      else
+        assert {:ok, %{status: :loaded}} = Content.load_pack(write_pack(root, pack(), content))
+        loaded_pack()
+      end
 
-    stub(Judge.Mock, :judge, fn _item, answer, version -> {:ok, scripted(answer, version)} end)
-    stub(Judge.Mock, :health, fn -> {:ok, healthy(pack())} end)
+    stub_judge()
+    stub(Judge.Mock, :health, fn -> {:ok, healthy(judge_pack)} end)
 
     %{root: root}
   end
 
-  defp healthy(version) do
-    %Status{status: :ok, pack_version: version, judge_code_sha256: "c", problems: []}
-  end
-
-  defp scripted("right" <> _, version), do: verdict(:certo, version)
-  defp scripted("She works" <> _, version), do: verdict(:certo, version)
-  defp scripted("Yes, I'm" = said, version), do: rule_verdict(said, "P-CONTRACTIONS", version)
-  defp scripted("She work" <> _, version), do: rule_verdict("She work", "R-B", version)
-  defp scripted("She is" <> _, version), do: verdict(:errado, version)
-  defp scripted("He work" <> _, version), do: verdict(:errado, version)
-  defp scripted("wrong" <> _, version), do: verdict(:errado, version)
-  defp scripted(_unknown, version), do: verdict(:nao_reconhecido, version)
-
-  defp rule_verdict(span, rule_id, version) do
-    verdict(:errado, version, hits: [hit(rule_id, span)])
-  end
-
-  defp open(conn) do
-    {:ok, view, _html} = live(conn, ~p"/drill")
-    view
-  end
-
-  defp say(view, text) do
-    view |> form("form[phx-submit=submit]", %{answer: text}) |> render_submit()
-  end
-
-  defp primary(view), do: view |> element("#primary-action") |> render_click()
-
-  defp attempts(item_id \\ @cue) do
-    import Ecto.Query
-    Repo.all(from a in Attempt, where: a.item_id == ^item_id, order_by: a.id)
+  defp healthy(%{version: version, content_sha256: sha}) do
+    %Status{
+      status: :ok,
+      pack_version: version,
+      content_sha256: sha,
+      judge_code_sha256: "c",
+      problems: []
+    }
   end
 
   defp today, do: Attempts.today()
-  defp summary(item_id \\ @cue), do: Attempts.support_summary(item_id, today())
-
-  # Os espaços sozinhos entre duas tags somem no parser do LiveViewTest. O espaço de verdade é conferido em
-  # `drill_components_test.exs`, com o HTML que o componente gera.
-  defp text_of(html, selector) do
-    html
-    |> LazyHTML.from_fragment()
-    |> LazyHTML.query(selector)
-    |> LazyHTML.text()
-    |> String.replace(~r/\s+/u, " ")
-    |> String.trim()
-  end
 
   describe "a primeira resposta, em HTML puro" do
     test "mostra a pista, mas ainda sem campo: um Enter faria um GET com o texto na URL", %{
@@ -527,16 +496,18 @@ defmodule FluencyLabWeb.DrillLiveTest do
     for {error, message} <- [
           {{:unavailable, :timeout}, "The judge isn&#39;t responding. Nothing was saved."},
           {:no_pack, "The judge has no content pack. Nothing was saved."},
-          {{:pack_mismatch, %{expected: "a", got: "b"}},
-           "The judge is on another content version. Nothing was saved."},
+          {{:pack_mismatch,
+            %{
+              expected: %{version: "2026.01.01-1", content_sha256: String.duplicate("a", 64)},
+              got: %{version: "2026.01.01-1", content_sha256: String.duplicate("b", 64)}
+            }}, "The judge is on another content version. Nothing was saved."},
           {:answer_too_long, "The judge couldn&#39;t judge this answer. Nothing was saved."},
           {:out_of_contract, "The judge couldn&#39;t judge this answer. Nothing was saved."}
         ] do
       @error Macro.escape(error)
       @message message
-      test "{:judge, #{inspect(error)}}: nada anda, nada é gravado, e repetir funciona", %{
-        conn: conn
-      } do
+      @label error |> inspect() |> String.slice(0, 30)
+      test "{:judge, #{@label}}: nada anda, nada é gravado, e repetir funciona", %{conn: conn} do
         view = open(conn)
         form_before = view |> element("form[phx-submit=submit]") |> render() |> form_id()
 
@@ -551,7 +522,7 @@ defmodule FluencyLabWeb.DrillLiveTest do
         # O campo continua o mesmo, com o que foi digitado, para repetir.
         assert view |> element("form[phx-submit=submit]") |> render() |> form_id() == form_before
 
-        stub(Judge.Mock, :judge, fn _item, answer, version -> {:ok, scripted(answer, version)} end)
+        stub_judge()
 
         html = say(view, "right")
 
@@ -575,12 +546,15 @@ defmodule FluencyLabWeb.DrillLiveTest do
       assert attempts() == []
     end
 
+    @tag items: [:cue_pt, :transform]
     test "{:record, motivo}: recusou, e nada é gravado", %{conn: conn} do
       view = open(conn)
 
-      stub(Judge.Mock, :judge, fn _item, _answer, _version ->
-        {:ok, verdict(:certo, "2020.01.01-1")}
-      end)
+      # O banco recusa a mistura de origens: já há uma tentativa de voz, em outro item.
+      assert {:ok, _} =
+               Attempts.record_attempt(
+                 attempt_attrs(@transform, :certo, loaded_pack(), speech_origin: :local)
+               )
 
       html = say(view, "right")
 
@@ -611,8 +585,10 @@ defmodule FluencyLabWeb.DrillLiveTest do
         | items: [rich_item(:cue_pt), rich_item(:transform), rich_item(:chunk)]
       }
 
-      newer = "2026.01.02-1"
-      assert {:ok, %{status: :loaded}} = Content.load_pack(write_pack(root, newer, content))
+      assert {:ok, %{status: :loaded}} =
+               Content.load_pack(write_pack(root, "2026.01.02-1", content))
+
+      newer = loaded_pack()
       stub(Judge.Mock, :health, fn -> {:ok, healthy(newer)} end)
 
       html = say(view, "right")
@@ -622,6 +598,58 @@ defmodule FluencyLabWeb.DrillLiveTest do
       assert attempts() == []
 
       # A sessão nova é da versão nova.
+      assert text_of(say(view, "right"), "#result") =~ "Correct"
+      assert length(attempts()) == 1
+    end
+
+    test "{:pack_changed, _} na gravação, com um veredito de outro conteúdo: o mesmo aviso", %{
+      conn: conn
+    } do
+      view = open(conn)
+      other = %{loaded_pack() | content_sha256: String.duplicate("1", 64)}
+      stub(Judge.Mock, :judge, fn _item, _answer, _pack -> {:ok, verdict(:certo, other)} end)
+
+      html = say(view, "right")
+
+      assert text_of(html, "#drill-toast") =~ "The content was updated, so the drill moved on."
+      assert attempts() == []
+    end
+
+    test "{:stale_session, :item_changed}: outra tela respondeu o item, e esta segue sem gravar",
+         %{
+           conn: conn
+         } do
+      first = open(conn)
+      second = open(conn)
+
+      assert text_of(say(first, "right"), "#result") =~ "Correct"
+
+      html = say(second, "wrong")
+
+      assert text_of(html, "#drill-toast") =~
+               "This item was answered on another screen, so the drill moved on."
+
+      assert html =~ "That&#39;s all for today."
+      assert [%{result: :certo}] = attempts()
+      assert Attempts.day_score(@cue, today()) == 100
+    end
+
+    test "{:stale_session, :day_changed}: o dia virou com a tela aberta, e nada é gravado", %{
+      conn: conn
+    } do
+      view = open(conn)
+
+      # A sessão foi aberta ontem: o dia que ela guarda já passou.
+      :sys.replace_state(view.pid, fn state ->
+        update_in(state.socket.assigns.session.day, &Date.add(&1, -1))
+      end)
+
+      html = say(view, "right")
+
+      assert text_of(html, "#drill-toast") =~ "A new day started, so the drill moved on."
+      assert html =~ "Eu preciso dormir."
+      assert attempts() == []
+
       assert text_of(say(view, "right"), "#result") =~ "Correct"
       assert length(attempts()) == 1
     end
@@ -635,6 +663,7 @@ defmodule FluencyLabWeb.DrillLiveTest do
              %Status{
                status: :unavailable,
                pack_version: nil,
+               content_sha256: nil,
                judge_code_sha256: nil,
                problems: ["x"]
              }}}, "The judge has no content pack"},
@@ -652,7 +681,7 @@ defmodule FluencyLabWeb.DrillLiveTest do
     end
 
     test "o Judge em outra versão diz as duas", %{conn: conn} do
-      stub(Judge.Mock, :health, fn -> {:ok, healthy("2020.01.01-1")} end)
+      stub(Judge.Mock, :health, fn -> {:ok, healthy(pack_of("2020.01.01-1"))} end)
       view = open(conn)
       text = text_of(render(view), "#judge-warning")
 
@@ -660,12 +689,22 @@ defmodule FluencyLabWeb.DrillLiveTest do
       assert text =~ pack()
     end
 
+    test "o Judge na mesma versão com outro conteúdo diz isso", %{conn: conn} do
+      other = %{loaded_pack() | content_sha256: String.duplicate("1", 64)}
+      stub(Judge.Mock, :health, fn -> {:ok, healthy(other)} end)
+      view = open(conn)
+
+      assert text_of(render(view), "#judge-warning") =~
+               "The judge has other content under version #{pack()}"
+    end
+
     test "Check again: o aviso some quando o Judge volta", %{conn: conn} do
       stub(Judge.Mock, :health, fn -> {:error, {:unavailable, :econnrefused}} end)
       view = open(conn)
       assert has_element?(view, "#judge-warning")
 
-      stub(Judge.Mock, :health, fn -> {:ok, healthy(pack())} end)
+      loaded = loaded_pack()
+      stub(Judge.Mock, :health, fn -> {:ok, healthy(loaded)} end)
       view |> element("#judge-warning button") |> render_click()
       refute has_element?(view, "#judge-warning")
     end

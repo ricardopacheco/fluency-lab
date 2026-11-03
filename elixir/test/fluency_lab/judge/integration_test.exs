@@ -5,24 +5,31 @@ defmodule FluencyLab.Judge.IntegrationTest do
   Roda os exemplos do estado em que o serviço está. `JUDGE_STATE` diz qual é: `loaded` por padrão,
   `no_pack` com o serviço sem pacote válido e `current_altered` depois de alterar um arquivo do
   pacote para onde o `current` aponta.
+
+  A recarga de um pacote bom só roda se o `current` do disco já for o pacote do serviço, pela versão e pelo
+  `content_sha256`: senão, ela trocaria o pacote dele no meio dos testes, e o teste é pulado com a razão.
   """
   use ExUnit.Case, async: false
 
   alias FluencyLab.Judge.{HTTP, Status, Verdict}
-  alias FluencyLab.JudgeContract
+  alias FluencyLab.{JudgeContract, JudgeIntegration}
 
   @moduletag :integration
 
   @state System.get_env("JUDGE_STATE", "loaded")
 
+  # Decidido ao compilar, porque o ExUnit só pula pelo que a tag diz antes de rodar. Fora do
+  # `--include integration`, o arquivo compila sem chamar o serviço.
+  @reload_skip if(JudgeIntegration.included?(), do: JudgeIntegration.reload_skip_reason())
+
   setup_all do
-    version =
+    pack =
       case HTTP.health() do
-        {:ok, %Status{pack_version: version}} -> version
-        {:error, {:no_pack, %Status{}}} -> JudgeContract.sample_version()
+        {:ok, %Status{} = status} -> Status.pack(status)
+        {:error, {:no_pack, %Status{}}} -> JudgeContract.sample_pack()
       end
 
-    %{version: version}
+    %{pack: pack}
   end
 
   test "JUDGE_STATE é um estado do contrato" do
@@ -30,29 +37,40 @@ defmodule FluencyLab.Judge.IntegrationTest do
   end
 
   for example <- JudgeContract.examples(), example["state"] == @state do
-    test "exemplo: #{example["name"]}", %{version: version} do
+    if example["path"] == "/v1/reload" and example["status"] == 200 and @reload_skip do
+      @tag skip: @reload_skip
+    end
+
+    test "exemplo: #{example["name"]}", %{pack: pack} do
       example = unquote(Macro.escape(example))
 
-      result = JudgeContract.call(example, version, forward_if_needed(example))
+      result = JudgeContract.call(example, pack, forward_if_needed(example))
 
-      assert JudgeContract.mask(result) == JudgeContract.expected(example, version)
+      assert JudgeContract.mask(result) == JudgeContract.expected(example, pack)
     end
   end
 
   if @state == "loaded" do
-    test "a resposta da regra 8 com o serviço de verdade" do
-      assert {:error, {:pack_mismatch, %{expected: "1999.01.01-1", got: got}}} =
-               HTTP.judge("W01-001", "I need to sleep.", "1999.01.01-1")
+    test "a resposta da regra 8 com o serviço de verdade", %{pack: pack} do
+      other_version = %{pack | version: "1999.01.01-1"}
 
-      assert Verdict.pack_version?(got)
+      assert {:error, {:pack_mismatch, %{expected: ^other_version, got: ^pack}}} =
+               HTTP.judge("W01-001", "I need to sleep.", other_version)
+
+      assert Verdict.pack_version?(pack.version)
     end
 
-    test "uma conexão parada além do keep-alive do uvicorn (5 s) não vira erro", %{
-      version: version
-    } do
-      assert {:ok, %Verdict{}} = HTTP.judge("W01-001", "I need to sleep.", version)
+    test "a mesma versão com outro conteúdo também é recusada", %{pack: pack} do
+      other_content = %{pack | content_sha256: String.duplicate("0", 64)}
+
+      assert {:error, {:pack_mismatch, %{expected: ^other_content, got: ^pack}}} =
+               HTTP.judge("W01-001", "I need to sleep.", other_content)
+    end
+
+    test "uma conexão parada além do keep-alive do uvicorn (5 s) não vira erro", %{pack: pack} do
+      assert {:ok, %Verdict{}} = HTTP.judge("W01-001", "I need to sleep.", pack)
       Process.sleep(6_000)
-      assert {:ok, %Verdict{}} = HTTP.judge("W01-001", "I need to sleep.", version)
+      assert {:ok, %Verdict{}} = HTTP.judge("W01-001", "I need to sleep.", pack)
     end
   end
 

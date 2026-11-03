@@ -1,8 +1,8 @@
 defmodule FluencyLab.Drills.IntegrationTest do
   @moduledoc """
   Uma sessão por tipo de item, contra o `Judge` real, em `JUDGE_URL`, com o pacote real do repositório
-  (`tmp/packs/current`), carregado no banco de teste. A transcrição é o `Speech` falso, e a nota sai do
-  `Attempts`, como na tela. Precisa do serviço com o mesmo pacote.
+  (`CONTENT_PACK` ou `tmp/packs/current`), carregado no banco de teste. A transcrição é o `Speech` falso, e a
+  nota sai do `Attempts`, como na tela. Precisa do serviço com o mesmo pacote (`FluencyLab.JudgeIntegration`).
   """
   use FluencyLab.DataCase, async: false
 
@@ -13,28 +13,14 @@ defmodule FluencyLab.Drills.IntegrationTest do
   alias FluencyLab.Content
   alias FluencyLab.Drills
   alias FluencyLab.Drills.Session
-  alias FluencyLab.Judge
-  alias FluencyLab.Judge.{HTTP, Status}
+  alias FluencyLab.JudgeIntegration
 
   @moduletag :integration
 
-  @pack_path Path.expand("../../../../tmp/packs/current", __DIR__)
   @noon ~U[2026-11-02 15:00:00Z]
   @day ~D[2026-11-02]
 
-  setup do
-    previous = Application.fetch_env!(:fluency_lab, Judge)
-    Application.put_env(:fluency_lab, Judge, impl: HTTP)
-    on_exit(fn -> Application.put_env(:fluency_lab, Judge, previous) end)
-
-    assert {:ok, %{status: :loaded, load: load}} = Content.load_pack(@pack_path)
-    assert {:ok, %Status{pack_version: judge_version}} = HTTP.health()
-
-    assert load.version == judge_version,
-           "o Judge está em #{judge_version}, e o pacote em #{load.version}"
-
-    :ok
-  end
+  setup {JudgeIntegration, :real_judge_with_disk_pack}
 
   defp start!(item_id) do
     assert {:ok, session} = Drills.start(item_id, now: @noon)
@@ -231,26 +217,21 @@ defmodule FluencyLab.Drills.IntegrationTest do
 
       session = start!("W01-001")
 
-      assert {:error, {:judge, {:pack_mismatch, %{expected: "2099.01.01-1", got: got}}}} =
+      assert {:error, {:judge, {:pack_mismatch, %{expected: expected, got: got}}}} =
                Drills.submit(session, {:typed, "I need to sleep."}, now: @noon)
 
-      assert got != "2099.01.01-1"
+      assert expected.version == "2099.01.01-1"
+      assert got.version != "2099.01.01-1"
       assert Attempts.day_score("W01-001", @day) == nil
       assert Attempts.not_counted_by_item(@day) == %{}
     end
 
     test "o Judge fora do ar: o erro próprio, e repetir depois funciona" do
       session = start!("W01-001")
-      previous = Application.fetch_env!(:fluency_lab, HTTP)
-
-      Application.put_env(
-        :fluency_lab,
-        HTTP,
-        Keyword.put(previous, :base_url, "http://127.0.0.1:1")
-      )
+      judge_up = JudgeIntegration.judge_down!()
 
       result = Drills.submit(session, {:typed, "I need to sleep."}, now: @noon)
-      Application.put_env(:fluency_lab, HTTP, previous)
+      judge_up.()
 
       assert {:error, {:judge, {:unavailable, _}}} = result
       assert Attempts.day_score("W01-001", @day) == nil

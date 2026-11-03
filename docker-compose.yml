@@ -39,6 +39,10 @@ services:
       target: judge
     environment:
       JUDGE_PACK: /packs/current
+      # Os limites do pedido (data/README.md). Vazio vale o padrão: veja o .env.example.
+      JUDGE_ANSWER_MAX_CHARS: ${JUDGE_ANSWER_MAX_CHARS:-}
+      JUDGE_WORD_MAX_CHARS: ${JUDGE_WORD_MAX_CHARS:-}
+      JUDGE_ITEM_ID_MAX_CHARS: ${JUDGE_ITEM_ID_MAX_CHARS:-}
     ports:
       # Só nesta máquina: o app na máquina e os testes :integration usam esta porta.
       - "127.0.0.1:8001:8000"

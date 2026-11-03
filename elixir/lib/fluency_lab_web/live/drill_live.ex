@@ -9,12 +9,17 @@ defmodule FluencyLabWeb.DrillLive do
   O `mount` sempre pede o item a `Drills.next_session/1`. Reload e reconexão caem no mesmo caminho e reabrem na
   dica, sem gravar nada (docs/03, "Sessão perdida na dica").
 
+  ## A sessão desatualizada
+
+  Uma carga no meio (`{:pack_changed, _}`), o dia que virou ou outra aba que gravou no mesmo item
+  (`{:stale_session, _}`) não gravam nada: a tela avisa brevemente e pede o próximo a `Drills.next_session/1`.
+
   ## A fala do usuário
 
   A sessão e a visão ficam em *assigns* e já se escondem num `inspect`. O texto digitado só passa pelo evento
-  `submit` e nunca vira *assign*. O que o Phoenix registraria está coberto por `filter_parameters`
-  (`config/config.exs`) e por `FluencyLabWeb.LogPrivacy`, e os testes estão em
-  `test/fluency_lab_web/live/drill_privacy_test.exs`.
+  `submit` e nunca vira *assign*. A fala da dica reaberta só é desenhada com o LiveView conectado, como o
+  campo. O que o Phoenix registraria está coberto por `filter_parameters` (`config/config.exs`) e por
+  `FluencyLabWeb.LogPrivacy`, e os testes estão em `test/fluency_lab_web/live/drill_privacy_test.exs`.
   """
   use FluencyLabWeb, :live_view
 
@@ -169,6 +174,9 @@ defmodule FluencyLabWeb.DrillLive do
       {:error, {:pack_changed, _versions}} ->
         message = gettext("The content was updated, so the drill moved on.")
         {:noreply, socket |> show_toast(message) |> load_next()}
+
+      {:error, {:stale_session, why}} ->
+        {:noreply, socket |> show_toast(stale_message(why)) |> load_next()}
 
       {:error, reason} ->
         {:noreply, assign(socket, :error, error_message(reason))}
@@ -365,17 +373,30 @@ defmodule FluencyLabWeb.DrillLive do
     gettext("The judge has no content pack, so answers can't be judged right now.")
   end
 
-  defp judge_warning({:different_version, %{loaded: loaded, judge: judge}}) do
+  defp judge_warning({:different_pack, %{loaded: %{version: same}, judge: %{version: same}}}) do
+    gettext(
+      "The judge has other content under version %{version}, so answers can't be judged right now.",
+      version: same
+    )
+  end
+
+  defp judge_warning({:different_pack, %{loaded: loaded, judge: judge}}) do
     gettext(
       "The judge is on content version %{judge} and the app on %{loaded}, so answers can't be judged right now.",
-      judge: judge,
-      loaded: loaded
+      judge: judge.version,
+      loaded: loaded && loaded.version
     )
   end
 
   defp judge_warning(:out_of_contract) do
     gettext("The judge sent an unexpected reply, so answers can't be judged right now.")
   end
+
+  # A sessão desatualizada: nada foi gravado, e o drill segue pelo que está no banco agora.
+  defp stale_message(:day_changed), do: gettext("A new day started, so the drill moved on.")
+
+  defp stale_message(:item_changed),
+    do: gettext("This item was answered on another screen, so the drill moved on.")
 
   # Cada erro tem a sua mensagem. Nenhum traz o texto digitado: só átomos e versões (`FluencyLab.Drills`).
   defp error_message({:judge, {:unavailable, _reason}}) do

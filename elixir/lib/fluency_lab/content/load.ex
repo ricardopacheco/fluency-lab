@@ -25,6 +25,11 @@ defmodule FluencyLab.Content.Load do
 
   @type t :: %__MODULE__{}
 
+  @doc "O pacote da carga, na forma que o `FluencyLab.Judge` confere: a versão e o `content_sha256`."
+  @spec pack(t()) :: FluencyLab.Judge.pack()
+  def pack(%__MODULE__{version: version, content_sha256: sha}),
+    do: %{version: version, content_sha256: sha}
+
   @doc "A ordem das versões: data e depois a sequência, como número (`-10` vem depois de `-9`)."
   def version_order(version) do
     [date, sequence] = String.split(version, "-")

@@ -7,6 +7,7 @@ defmodule FluencyLab.AttemptsTest do
   alias FluencyLab.Attempts
   alias FluencyLab.Attempts.{Attempt, Discard, SupportEvent, Transcripts}
   alias FluencyLab.Content
+  alias FluencyLab.Content.Load
   alias FluencyLab.Settings
 
   @pack "2026.01.01-1"
@@ -36,7 +37,7 @@ defmodule FluencyLab.AttemptsTest do
   defp record(item, result) when is_binary(item), do: record(item, result, [])
 
   defp record(item, result, overrides) do
-    {pack, overrides} = Keyword.pop(overrides, :pack, @pack)
+    {pack, overrides} = Keyword.pop_lazy(overrides, :pack, &loaded_pack/0)
     {now, overrides} = Keyword.pop(overrides, :now, @noon)
 
     Attempts.record_attempt(attempt_attrs(item, result, pack, overrides), now: now)
@@ -82,8 +83,8 @@ defmodule FluencyLab.AttemptsTest do
 
       attempt =
         record!(:errado,
-          verdict: verdict(:errado, @pack, hits: [hit], review: [:conflito]),
-          proof_verdict: verdict(:errado, @pack, review: [:lacuna_aberta, :conflito]),
+          verdict: verdict(:errado, loaded_pack(), hits: [hit], review: [:conflito]),
+          proof_verdict: verdict(:errado, loaded_pack(), review: [:lacuna_aberta, :conflito]),
           transcripts: %Transcripts{display: "She work.", proof: "She works."}
         )
 
@@ -103,8 +104,8 @@ defmodule FluencyLab.AttemptsTest do
     test "a transcrição vazia é gravada como vazia, e não como ausente" do
       attempt =
         record!(:nao_reconhecido,
-          verdict: verdict(:nao_reconhecido, @pack, review: [:nao_reconhecido]),
-          proof_verdict: verdict(:nao_reconhecido, @pack, review: [:nao_reconhecido]),
+          verdict: verdict(:nao_reconhecido, loaded_pack(), review: [:nao_reconhecido]),
+          proof_verdict: verdict(:nao_reconhecido, loaded_pack(), review: [:nao_reconhecido]),
           transcripts: %Transcripts{display: "", proof: ""}
         )
 
@@ -115,8 +116,8 @@ defmodule FluencyLab.AttemptsTest do
     end
 
     test "a tabela de regras que mais dispararam sai dos hits em JSON" do
-      record!(:errado, verdict: verdict(:errado, @pack, hits: [hit("R-A"), hit("R-B")]))
-      record!(:errado, verdict: verdict(:errado, @pack, hits: [hit("R-A")]))
+      record!(:errado, verdict: verdict(:errado, loaded_pack(), hits: [hit("R-A"), hit("R-B")]))
+      record!(:errado, verdict: verdict(:errado, loaded_pack(), hits: [hit("R-A")]))
 
       %{rows: rows} =
         Repo.query!("""
@@ -133,7 +134,7 @@ defmodule FluencyLab.AttemptsTest do
   describe "record_attempt/2: as recusas" do
     @tag :no_pack
     test "sem nenhum pacote carregado" do
-      assert record(:certo) == {:error, :no_pack}
+      assert record(:certo, pack: @pack) == {:error, :no_pack}
       assert attempt_count() == 0
     end
 
@@ -150,22 +151,38 @@ defmodule FluencyLab.AttemptsTest do
                  )
                )
 
-      assert record(:certo, pack: "2026.01.01-2") == {:error, :retired_item}
+      assert record(:certo) == {:error, :retired_item}
       assert attempt_count() == 0
     end
 
     test "um veredito de outra versão do pacote: regra 8 da carga" do
-      assert record(:certo, pack: "2025.12.31-1") ==
-               {:error, {:pack_mismatch, %{expected: @pack, got: "2025.12.31-1"}}}
+      expected = loaded_pack()
+      other = pack_of("2025.12.31-1")
 
-      assert record(:certo, proof_verdict: verdict(:certo, "2025.12.31-1")) ==
-               {:error, {:pack_mismatch, %{expected: @pack, got: "2025.12.31-1"}}}
+      assert record(:certo, pack: other) ==
+               {:error, {:pack_mismatch, %{expected: expected, got: other}}}
+
+      assert record(:certo, proof_verdict: verdict(:certo, other)) ==
+               {:error, {:pack_mismatch, %{expected: expected, got: other}}}
+
+      assert attempt_count() == 0
+    end
+
+    test "um veredito da mesma versão com outro conteúdo: regra 8 da carga" do
+      expected = loaded_pack()
+      other = %{expected | content_sha256: String.duplicate("1", 64)}
+
+      assert record(:certo, pack: other) ==
+               {:error, {:pack_mismatch, %{expected: expected, got: other}}}
+
+      assert record(:certo, proof_verdict: verdict(:certo, other)) ==
+               {:error, {:pack_mismatch, %{expected: expected, got: other}}}
 
       assert attempt_count() == 0
     end
 
     test "campos errados: diz quais, e nada entra" do
-      attrs = attempt_attrs(@item, :certo, @pack)
+      attrs = attempt_attrs(@item, :certo, loaded_pack())
 
       for {field, value} <- [
             verdict: :certo,
@@ -193,9 +210,9 @@ defmodule FluencyLab.AttemptsTest do
 
     test "um resultado ou um motivo fora do contrato do Judge" do
       for verdict <- [
-            verdict(:quase, @pack),
-            verdict(:certo, @pack, review: [:outro]),
-            verdict(:errado, @pack, hits: [%{"rule_id" => "R-A"}])
+            verdict(:quase, loaded_pack()),
+            verdict(:certo, loaded_pack(), review: [:outro]),
+            verdict(:errado, loaded_pack(), hits: [%{"rule_id" => "R-A"}])
           ] do
         assert {:error, {:invalid, [:verdict]}} = record(:certo, verdict: verdict)
       end
@@ -283,7 +300,7 @@ defmodule FluencyLab.AttemptsTest do
     test "as divergências viram a tentativa, com o resultado de cada transcrição" do
       attempt =
         record!(:certo,
-          proof_verdict: verdict(:errado, @pack, hits: [hit("R-A")]),
+          proof_verdict: verdict(:errado, loaded_pack(), hits: [hit("R-A")]),
           transcripts: %Transcripts{display: "She works.", proof: "She work."}
         )
 
@@ -509,7 +526,7 @@ defmodule FluencyLab.AttemptsTest do
       assert Repo.get!(Attempt, ctx.first.id) == ctx.first
       assert Content.get_item_version(ctx.first.item_version_id).number == 1
 
-      second = record!(:certo, pack: "2026.01.01-2")
+      second = record!(:certo)
 
       assert second.item_version_id == new_version
       assert second.content_load_id == ctx.load.id
@@ -517,21 +534,23 @@ defmodule FluencyLab.AttemptsTest do
     end
 
     test "as duas versões entram na mesma nota, porque o item é o mesmo: regra 5 da carga" do
-      record!(:certo, pack: "2026.01.01-2")
+      record!(:certo)
 
       assert Attempts.day_score(@item, @day) == 50
       assert Attempts.counted_item_ids(@day) == MapSet.new([@item])
     end
 
-    test "o veredito da versão antiga já não entra" do
-      assert record(:certo) ==
-               {:error, {:pack_mismatch, %{expected: "2026.01.01-2", got: @pack}}}
+    test "o veredito da versão antiga já não entra", ctx do
+      old = Load.pack(Repo.get!(Load, ctx.first.content_load_id))
+
+      assert record(:certo, pack: old) ==
+               {:error, {:pack_mismatch, %{expected: Load.pack(ctx.load), got: old}}}
     end
 
     test "um item sem mudança continua na mesma versão, com o pacote novo gravado", ctx do
       before = Content.get_item(@other).current_version_id
 
-      second = record!(@other, :certo, pack: "2026.01.01-2")
+      second = record!(@other, :certo)
 
       assert second.item_version_id == before
       assert second.content_load_id == ctx.load.id
@@ -589,7 +608,7 @@ defmodule FluencyLab.AttemptsTest do
     test "registra cada apoio, e abrir duas vezes gera duas linhas", %{attempt: attempt} do
       now = ~U[2026-11-02 15:00:05Z]
 
-      for kind <- [:hint_shown, :examples_seen, :pt_opened, :pt_opened] do
+      for kind <- [:hint_shown, :examples_seen, :examples_seen, :pt_opened] do
         assert {:ok, %SupportEvent{kind: ^kind, card_contraction: nil}} =
                  Attempts.record_support(attempt.id, kind, now: now)
       end
@@ -599,8 +618,34 @@ defmodule FluencyLab.AttemptsTest do
 
       assert occurred_at == ~U[2026-11-02 15:00:05.000000Z]
 
-      assert %{hint_shown: 1, examples_seen: 1, pt_opened: 2, card_opened: 1} =
+      assert %{hint_shown: 1, examples_seen: 2, pt_opened: 1, card_opened: 1} =
                Attempts.support_summary(@item, @day)
+    end
+
+    test "o botão PT conta uma vez por tentativa: a segunda devolve o da primeira", %{
+      attempt: attempt
+    } do
+      assert {:ok, %SupportEvent{} = first} =
+               Attempts.record_support(attempt.id, :pt_opened, now: ~U[2026-11-02 15:00:05Z])
+
+      assert {:ok, ^first} =
+               Attempts.record_support(attempt.id, :pt_opened, now: ~U[2026-11-02 15:00:09Z])
+
+      assert %{pt_opened: 1} = Attempts.support_summary(@item, @day)
+      assert Repo.aggregate(SupportEvent, :count) == 1
+
+      # Outra tentativa, do mesmo item, tem o próprio.
+      other = record!(:errado)
+      assert {:ok, %SupportEvent{}} = Attempts.record_support(other.id, :pt_opened)
+      assert %{pt_opened: 2} = Attempts.support_summary(@item, @day)
+    end
+
+    test "o banco também recusa o segundo PT da mesma tentativa", %{attempt: attempt} do
+      {:ok, event} = Attempts.record_support(attempt.id, :pt_opened)
+
+      assert_raise Exqlite.Error, ~r/já existe/, fn ->
+        Repo.insert!(%{event | id: nil})
+      end
     end
 
     test "não altera a tentativa", %{attempt: attempt} do
@@ -809,44 +854,121 @@ defmodule FluencyLab.AttemptsTest do
     end
   end
 
-  describe "practiced_item_ids/0" do
-    test "o que já contou, em qualquer dia, do praticado por último ao mais antigo" do
+  describe "practiced_item_ids/1" do
+    test "dos itens pedidos, o que já contou, em qualquer dia, do praticado por último ao mais antigo" do
       yesterday = ~U[2026-11-01 15:00:00Z]
 
       assert {:ok, _} =
-               Attempts.record_attempt(attempt_attrs(@other, :certo, @pack), now: yesterday)
+               Attempts.record_attempt(attempt_attrs(@other, :certo, loaded_pack()),
+                 now: yesterday
+               )
 
-      assert {:ok, _} = Attempts.record_attempt(attempt_attrs(@item, :errado, @pack), now: @noon)
+      assert {:ok, _} =
+               Attempts.record_attempt(attempt_attrs(@item, :errado, loaded_pack()), now: @noon)
 
-      assert Attempts.practiced_item_ids() == [@item, @other]
+      assert Attempts.practiced_item_ids([@other, @item, "T01-003"]) == [@item, @other]
+    end
+
+    test "o que ficou fora da lista não vem, nem uma lista vazia traz algo" do
+      record!(@other, :certo)
+      record!(@item, :certo)
+
+      assert Attempts.practiced_item_ids([@other]) == [@other]
+      assert Attempts.practiced_item_ids([]) == []
     end
 
     test "o que não contou fica de fora" do
       assert {:ok, _} =
-               Attempts.record_attempt(attempt_attrs(@item, :nao_reconhecido, @pack), now: @noon)
+               Attempts.record_attempt(attempt_attrs(@item, :nao_reconhecido, loaded_pack()),
+                 now: @noon
+               )
 
-      assert Attempts.practiced_item_ids() == []
+      assert Attempts.practiced_item_ids([@item]) == []
+    end
+  end
+
+  describe "last_attempt_id/2" do
+    test "a última tentativa do item no dia, de qualquer tipo, ou nil" do
+      assert Attempts.last_attempt_id(@item, @day) == nil
+
+      record!(:errado)
+      last = record!(:nao_reconhecido)
+      record!(@other, :certo)
+      record!(:certo, now: ~U[2026-11-03 15:00:00Z])
+
+      assert Attempts.last_attempt_id(@item, @day) == last.id
+      assert Attempts.last_attempt_id("T01-003", @day) == nil
+    end
+  end
+
+  describe "pending_hint/2: a certa que encerra o item" do
+    test "uma errada depois de uma certa limpa, como de uma aba desatualizada, não para na dica" do
+      record!(:certo)
+      record!(:errado)
+
+      assert Attempts.pending_hint(@item, @day) == nil
+      refute MapSet.member?(Attempts.pending_hint_item_ids(@day), @item)
+    end
+
+    test "a certa com autocorreção pede a repetição, e a errada que vem dela para na dica" do
+      record!(:certo, self_corrected: true)
+      wrong = record!(:errado)
+
+      assert Attempts.pending_hint(@item, @day) == wrong
+      assert MapSet.member?(Attempts.pending_hint_item_ids(@day), @item)
+    end
+
+    test "a certa de outro item ou de outro dia não muda nada" do
+      record!(@other, :certo)
+      record!(:certo, now: ~U[2026-11-01 15:00:00Z])
+      wrong = record!(:errado)
+
+      assert Attempts.pending_hint(@item, @day) == wrong
     end
   end
 
   describe "as consultas" do
-    test "as da nota usam índice, sem varrer o histórico" do
-      for {sql, index} <- [
-            {"SELECT sum(points) FROM attempts WHERE practiced_on = '2026-11-02' AND counted = 1",
-             "attempts_practiced_on_item_id_index"},
-            {"SELECT sum(points) FROM attempts WHERE practiced_on = '2026-11-02' AND counted = 1 GROUP BY item_id",
-             "attempts_practiced_on_item_id_index"},
-            {"SELECT count(*) FROM item_discards WHERE item_id = 'x' AND practiced_on = '2026-11-02'",
-             "item_discards_item_id_practiced_on_index"},
-            {"SELECT count(*) FROM attempt_support_events WHERE attempt_id = 1",
-             "attempt_support_events_attempt_id_index"}
+    # O SQL é o das próprias consultas, por Repo.to_sql/2: se uma delas mudar, o plano conferido muda junto.
+    defp plan(query, kind \\ :all) do
+      {sql, params} = Repo.to_sql(kind, query)
+      %{rows: rows} = Repo.query!("EXPLAIN QUERY PLAN " <> sql, params)
+      {sql, Enum.map_join(rows, "\n", &List.last/1)}
+    end
+
+    test "usam índice, sem varrer o histórico" do
+      support = Attempts.support_summary_queries(@item, @day)
+
+      for {name, query, indexes} <- [
+            {"day_scores", Attempts.day_scores_query(@day),
+             ["attempts_practiced_on_item_id_index"]},
+            {"counted_item_ids", Attempts.counted_item_ids_query(@day),
+             ["attempts_practiced_on_item_id_index"]},
+            {"not_counted_by_item", Attempts.not_counted_by_item_query(@day),
+             ["attempts_practiced_on_item_id_index"]},
+            {"practiced_item_ids", Attempts.practiced_item_ids_query([@item, @other]),
+             ["attempts_item_id_practiced_on_index"]},
+            {"last_attempt_id", Attempts.last_attempt_id_query(@item, @day),
+             ["attempts_item_id_practiced_on_index"]},
+            {"pending_hints", Attempts.pending_hints_query(@day, Content.current_load().id),
+             ["attempts_practiced_on_item_id_index", "INTEGER PRIMARY KEY"]},
+            {"support_summary: apoios", support.events,
+             ["attempts_item_id_practiced_on_index", "attempt_support_events_attempt_id_index"]},
+            {"support_summary: pedidos de repetição", support.repeat_requests,
+             ["attempts_item_id_practiced_on_index"]},
+            {"support_summary: descartes", support.discards,
+             ["item_discards_item_id_practiced_on_index"]}
           ] do
-        %{rows: rows} = Repo.query!("EXPLAIN QUERY PLAN " <> sql)
-        plan = Enum.map_join(rows, "\n", &List.last/1)
+        {sql, plan} = plan(query)
 
-        assert plan =~ index, "#{sql}\n#{plan}"
+        for index <- indexes, do: assert(plan =~ index, "#{name}\n#{sql}\n#{plan}")
+
+        # Uma linha "SCAN" sobre uma tabela é a varredura; sobre uma subconsulta (s1, s2), não.
+        refute plan =~ ~r/^SCAN (?!s\d)/m, "#{name}\n#{sql}\n#{plan}"
       end
+    end
 
+    test "a curva por item, que ainda não tem consulta no código, tem o índice dela" do
+      # A tela por item ainda não existe (docs/08, "Esquema das tentativas"). Quando vier, entra acima.
       %{rows: rows} =
         Repo.query!(
           "EXPLAIN QUERY PLAN SELECT sum(points) FROM attempts WHERE item_id = 'x' AND practiced_on >= '2026-01-01' GROUP BY practiced_on"

@@ -341,7 +341,8 @@ defmodule FluencyLab.ContentTest do
     test "o ID e o número de uma versão não se repetem" do
       version = Content.get_item("T01-001").current_version
 
-      assert_raise Ecto.ConstraintError, fn ->
+      # O gatilho contra o REPLACE recusa antes do índice único (migração *_protect_history.exs).
+      assert_raise Exqlite.Error, ~r/content_item_versions: a linha já existe/, fn ->
         Repo.insert!(%{version | id: nil, number: version.number})
       end
     end
@@ -351,6 +352,32 @@ defmodule FluencyLab.ContentTest do
     test "antes da primeira carga, não há versão em uso" do
       assert Content.current_load() == nil
       assert Content.current_version() == nil
+      assert Content.fetch_current_load() == {:error, :no_pack}
+    end
+
+    test "fetch_current_load/0 dá a carga em uso, e Load.pack/1, o pacote que o Judge confere", %{
+      root: root
+    } do
+      dir = write_pack(root, "2026.01.01-1")
+      load = load!(dir)
+
+      assert Content.fetch_current_load() == {:ok, load}
+
+      assert Load.pack(load) == %{
+               version: "2026.01.01-1",
+               content_sha256: read_manifest(dir)["content_sha256"]
+             }
+    end
+
+    test "fetch_active_item/1: o item ativo com a versão atual, ou por que não", %{root: root} do
+      load!(write_pack(root, "2026.01.01-1"))
+      load!(write_pack(root, "2026.01.02-1", items: [item(:cue_pt, "T01-001")]))
+
+      assert {:ok, %Item{id: "T01-001", current_version: %ItemVersion{}}} =
+               Content.fetch_active_item("T01-001")
+
+      assert Content.fetch_active_item("T01-002") == {:error, :retired_item}
+      assert Content.fetch_active_item("T99-999") == {:error, :unknown_item}
     end
 
     test "cada carga real registra versão, commit e quando foi", %{root: root} do

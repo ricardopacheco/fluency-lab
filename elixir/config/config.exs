@@ -19,7 +19,11 @@ config :fluency_lab, FluencyLab.Speech, impl: FluencyLab.Speech.NotConfigured
 # Em toda escrita, o commit só volta depois de chegar ao disco: o histórico de aprendizagem não se
 # perde numa queda de energia (decisão do usuário, 2026-11-02; docs/07, item 61). O padrão do
 # ecto_sqlite3 é :normal, que no WAL pode perder os últimos commits.
-config :fluency_lab, FluencyLab.Repo, synchronous: :full
+config :fluency_lab, FluencyLab.Repo,
+  synchronous: :full,
+  # Com isto, a linha que um INSERT OR REPLACE apagaria passa pelo gatilho de DELETE, que recusa. É um
+  # reforço: a migração *_protect_history.exs já recusa o REPLACE em cada tabela protegida.
+  custom_pragmas: [recursive_triggers: true]
 
 # O banco de fusos vai dentro da release, e nada o atualiza pela rede (docs/08, "O fuso").
 config :tzdata, :autoupdate, :disabled

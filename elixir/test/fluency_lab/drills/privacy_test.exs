@@ -190,7 +190,16 @@ defmodule FluencyLab.Drills.PrivacyTest do
 
     Application.put_env(:fluency_lab, Speech, previous)
     result = Drills.submit(session, {:typed, @display})
-    assert {:error, {:record, {:pack_mismatch, _}}} = result
+    assert {:error, {:pack_changed, _}} = result
+    refute_secrets(inspected(result))
+
+    stub(Judge.Mock, :judge, fn _item, _answer, pack ->
+      {:ok, verdict(:errado, pack, hits: [hit("R-A", @span)])}
+    end)
+
+    # Uma sessão que não conhece a tentativa já gravada no item, como a de outra aba.
+    result = Drills.submit(%{session | seen_attempt_id: nil}, {:typed, @display})
+    assert {:error, {:stale_session, :item_changed}} = result
     refute_secrets(inspected(result))
   end
 

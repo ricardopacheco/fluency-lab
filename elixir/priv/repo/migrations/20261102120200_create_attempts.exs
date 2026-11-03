@@ -187,11 +187,14 @@ defmodule FluencyLab.Repo.Migrations.CreateAttempts do
     end
   end
 
+  # Voltar esta migração apagaria o histórico de aprendizagem, que nunca se perde. Um banco de
+  # desenvolvimento descartável recomeça apagando o arquivo, e uma mudança no esquema vem numa migração
+  # nova, para a frente.
   def down do
-    # Os gatilhos caem junto com cada tabela, e as filhas caem antes das mães.
-    drop table(:item_discards)
-    drop table(:attempt_support_events)
-    drop table(:attempts)
+    raise Ecto.MigrationError,
+      message:
+        "a migração das tentativas não volta: o down apagaria o histórico de aprendizagem. " <>
+          "Mude o esquema numa migração nova"
   end
 
   defp one_of(name, column, values) do

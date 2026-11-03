@@ -6,6 +6,8 @@ defmodule FluencyLab.Content.Command do
   alias FluencyLab.Content.Load
   alias FluencyLab.Repo
 
+  @reload_hint " Para ele ler o pacote: curl -X POST <endereço do Judge>/v1/reload"
+
   @doc "Sobe só o banco, sem o app, e carrega. Devolve `:ok` ou `:error`; o aviso sobre o `Judge` não é erro."
   def run(opts) do
     Application.ensure_loaded(:fluency_lab)
@@ -96,14 +98,11 @@ defmodule FluencyLab.Content.Command do
   # Regra 8 da carga: a carga vale de qualquer jeito, e quem decide recarregar o Judge é o usuário.
   defp report_judge do
     case Content.judge_status() do
-      {:ok, version} ->
-        IO.puts("Judge: na mesma versão, #{version}.")
+      {:ok, %{version: version}} ->
+        IO.puts("Judge: no mesmo pacote, #{version}.")
 
-      {:error, {:different_version, %{loaded: loaded, judge: judge}}} ->
-        warn(
-          "o Judge está na versão #{judge}, e o app carregou a #{loaded}. Nada é julgado até as " <>
-            "duas coincidirem. Para ele ler o pacote: curl -X POST <endereço do Judge>/v1/reload"
-        )
+      {:error, {:different_pack, %{loaded: loaded, judge: judge}}} ->
+        warn(different_pack(loaded, judge) <> @reload_hint)
 
       {:error, {:no_pack, problems}} ->
         warn("o Judge está sem pacote válido: #{Enum.join(problems, "; ")}")
@@ -115,6 +114,21 @@ defmodule FluencyLab.Content.Command do
         warn("a resposta do Judge está fora do contrato.")
     end
   end
+
+  defp different_pack(%{version: same, content_sha256: loaded}, %{
+         version: same,
+         content_sha256: judge
+       }) do
+    "o Judge tem a versão #{same} com outro conteúdo (content_sha256 #{short(judge)}, e o do app é " <>
+      "#{short(loaded)}). Nada é julgado até os dois pacotes coincidirem."
+  end
+
+  defp different_pack(loaded, judge) do
+    "o Judge está na versão #{judge.version}, e o app carregou a #{loaded && loaded.version}. Nada é " <>
+      "julgado até as duas coincidirem."
+  end
+
+  defp short(sha), do: String.slice(sha, 0, 12)
 
   defp warn(message), do: IO.puts(:stderr, "Aviso: " <> message)
 end

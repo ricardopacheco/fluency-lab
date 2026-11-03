@@ -1,7 +1,8 @@
 defmodule FluencyLab.Attempts.SupportEvent do
   @moduledoc """
   Um apoio usado na tela, ligado à tentativa cujo feedback o mostrou (docs/03, "Estatísticas"). Vem
-  depois de gravada a tentativa e nunca a altera, e abrir duas vezes gera duas linhas.
+  depois de gravada a tentativa e nunca a altera. Abrir duas vezes gera duas linhas, menos o botão PT,
+  que conta uma vez por tentativa (um índice único parcial garante).
   """
   use Ecto.Schema
 

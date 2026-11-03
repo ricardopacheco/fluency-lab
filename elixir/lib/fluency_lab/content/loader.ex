@@ -15,10 +15,7 @@ defmodule FluencyLab.Content.Loader do
   @spec run(Pack.t(), keyword()) ::
           {:ok, %{status: :loaded | :unchanged, load: Load.t()}} | {:error, term()}
   def run(%Pack{} = pack, opts) do
-    Repo.transaction(fn -> load(pack, opts) end, mode: :immediate)
-  rescue
-    error in [Exqlite.Error, Ecto.ConstraintError, DBConnection.ConnectionError] ->
-      {:error, {:database, Exception.message(error)}}
+    Repo.guard(fn -> Repo.transaction(fn -> load(pack, opts) end, mode: :immediate) end)
   end
 
   defp load(pack, opts) do

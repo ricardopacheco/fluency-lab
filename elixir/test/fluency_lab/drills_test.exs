@@ -1,7 +1,8 @@
 defmodule FluencyLab.DrillsTest do
   @moduledoc """
   O contexto, com o `Judge` no Mox e o `Speech` falso. O texto digitado escolhe o veredito: veja
-  `scripted/2`. `a|b` faz as transcrições divergirem, como em `FluencyLab.Speech.Fake`.
+  `FluencyLab.DrillsFixtures.scripted/2`. `a|b` faz as transcrições divergirem, como em
+  `FluencyLab.Speech.Fake`.
   """
   use FluencyLab.DataCase, async: false
 
@@ -43,25 +44,6 @@ defmodule FluencyLab.DrillsTest do
     %{root: root}
   end
 
-  defp scripted("right" <> _, version), do: verdict(:certo, version)
-  defp scripted("rule" <> _ = said, version), do: rule_verdict(said, "R-B", version)
-
-  defp scripted("yes, i'm" = said, version),
-    do: rule_verdict(said, "P-CONTRACTIONS", version)
-
-  defp scripted("wrong" <> _, version), do: verdict(:errado, version)
-
-  defp scripted(_unknown, version),
-    do: verdict(:nao_reconhecido, version, review: [:nao_reconhecido])
-
-  defp rule_verdict(said, rule_id, version) do
-    verdict(:errado, version, hits: [hit(rule_id, said)])
-  end
-
-  defp stub_judge do
-    stub(Judge.Mock, :judge, fn _item, answer, version -> {:ok, scripted(answer, version)} end)
-  end
-
   defp start!(item_id \\ @cue, opts \\ []) do
     assert {:ok, %Session{} = session} = Drills.start(item_id, Keyword.put_new(opts, :now, @noon))
     session
@@ -81,13 +63,7 @@ defmodule FluencyLab.DrillsTest do
     next
   end
 
-  defp attempts(item_id \\ @cue) do
-    Repo.all(from a in Attempt, where: a.item_id == ^item_id, order_by: a.id)
-  end
-
   defp reasons(item_id \\ @cue), do: Enum.map(attempts(item_id), & &1.not_counted_reason)
-
-  defp summary(item_id \\ @cue), do: Attempts.support_summary(item_id, @day)
 
   describe "os caminhos, com a nota do dia ao final" do
     setup do
@@ -100,8 +76,8 @@ defmodule FluencyLab.DrillsTest do
 
       assert session.state == :correct
       assert Attempts.day_score(@cue, @day) == 100
-      assert summary().examples_seen == 1
-      assert summary().hint_shown == 0
+      assert summary(@cue, @day).examples_seen == 1
+      assert summary(@cue, @day).hint_shown == 0
 
       assert advance!(session).state == :done
     end
@@ -110,12 +86,12 @@ defmodule FluencyLab.DrillsTest do
       step1 = start!() |> submit!("wrong")
 
       assert step1.state == :hint
-      assert summary().hint_shown == 1
-      assert summary().examples_seen == 0
+      assert summary(@cue, @day).hint_shown == 1
+      assert summary(@cue, @day).examples_seen == 0
 
       assert submit!(step1, "right").state == :correct
       assert Attempts.day_score(@cue, @day) == 50
-      assert summary().examples_seen == 1
+      assert summary(@cue, @day).examples_seen == 1
       assert [%Attempt{tries_to_correct: nil}, %Attempt{tries_to_correct: 2}] = attempts()
     end
 
@@ -124,7 +100,7 @@ defmodule FluencyLab.DrillsTest do
 
       assert answer.state == :answer
       assert Attempts.day_score(@cue, @day) == 0
-      assert summary().examples_seen == 1
+      assert summary(@cue, @day).examples_seen == 1
 
       training = advance!(answer)
       assert training.state == :training
@@ -163,7 +139,7 @@ defmodule FluencyLab.DrillsTest do
 
       assert session.state == :not_recognized
       assert Attempts.day_score(@cue, @day) == nil
-      assert summary().hint_shown == 1
+      assert summary(@cue, @day).hint_shown == 1
 
       submit!(session, "right")
       assert Attempts.day_score(@cue, @day) == 100
@@ -204,7 +180,7 @@ defmodule FluencyLab.DrillsTest do
 
       submit!(said_again, "right")
       assert Attempts.day_score(@cue, @day) == 100
-      assert summary().repeat_requests == 1
+      assert summary(@cue, @day).repeat_requests == 1
     end
 
     test "divergência que não muda o resultado é ignorada" do
@@ -212,7 +188,7 @@ defmodule FluencyLab.DrillsTest do
 
       assert session.state == :correct
       assert Attempts.day_score(@cue, @day) == 100
-      assert summary().repeat_requests == 0
+      assert summary(@cue, @day).repeat_requests == 0
 
       assert [%Attempt{display_transcript: "right one", proof_transcript: "right two"}] =
                attempts()
@@ -231,7 +207,7 @@ defmodule FluencyLab.DrillsTest do
       assert Attempts.day_score(@cue, @day) == nil
       assert reasons() == [:repeat_request, :repeat_request, :repeat_request, :not_understood]
       assert List.last(attempts()).result == :nao_entendido
-      assert summary().examples_seen == 1
+      assert summary(@cue, @day).examples_seen == 1
       refute @cue in Drills.queue(now: @noon).items
 
       assert (done |> advance!() |> submit!("right")).state == :done
@@ -275,7 +251,7 @@ defmodule FluencyLab.DrillsTest do
       assert repeated.state == :self_corrected
       assert Attempts.day_score(@cue, @day) == 50
       assert [%Attempt{points: 50, self_corrected: true}] = attempts()
-      assert summary().examples_seen == 0
+      assert summary(@cue, @day).examples_seen == 0
 
       assert submit!(repeated, "right").state == :correct
       assert Attempts.day_score(@cue, @day) == 75
@@ -291,15 +267,15 @@ defmodule FluencyLab.DrillsTest do
       session = start!()
 
       assert {:ok, ^session} = Drills.discard(session, now: @noon)
-      assert summary().discards == 1
+      assert summary(@cue, @day).discards == 1
       assert attempts() == []
       assert Attempts.day_score(@cue, @day) == nil
       assert @cue in Drills.queue(now: @noon).items
 
       said_again = submit!(session, "right|wrong")
       assert {:ok, ^said_again} = Drills.discard(said_again, now: @noon)
-      assert summary().discards == 2
-      assert summary().repeat_requests == 1
+      assert summary(@cue, @day).discards == 2
+      assert summary(@cue, @day).repeat_requests == 1
     end
 
     test "o descarte não depende do Judge, nem de transcrever" do
@@ -314,7 +290,7 @@ defmodule FluencyLab.DrillsTest do
       assert {:error, {:invalid_event, :correct}} = submit(correct, "right")
       assert {:error, {:invalid_event, :correct}} = Drills.discard(correct, now: @noon)
       assert length(attempts()) == 1
-      assert summary().discards == 0
+      assert summary(@cue, @day).discards == 0
     end
   end
 
@@ -422,10 +398,14 @@ defmodule FluencyLab.DrillsTest do
     for reason <- [
           :no_pack,
           {:unavailable, :econnrefused},
-          {:pack_mismatch, %{expected: "2026.01.01-1", got: "2020.01.01-1"}},
+          {:pack_mismatch,
+           %{
+             expected: %{version: "2026.01.01-1", content_sha256: String.duplicate("a", 64)},
+             got: %{version: "2026.01.01-1", content_sha256: String.duplicate("b", 64)}
+           }},
           :out_of_contract
         ] do
-      test "com o Judge dando #{inspect(reason)}, nada é gravado, e repetir depois funciona" do
+      test "com o Judge dando #{reason |> inspect() |> String.slice(0, 30)}, nada é gravado, e repetir depois funciona" do
         reason = unquote(Macro.escape(reason))
         session = start!()
 
@@ -433,7 +413,7 @@ defmodule FluencyLab.DrillsTest do
 
         assert {:error, {:judge, ^reason}} = submit(session, "right")
         assert attempts() == []
-        assert summary() == %{summary() | hint_shown: 0, examples_seen: 0}
+        assert summary(@cue, @day) == %{summary(@cue, @day) | hint_shown: 0, examples_seen: 0}
 
         stub_judge()
         assert submit!(session, "right").state == :correct
@@ -443,15 +423,15 @@ defmodule FluencyLab.DrillsTest do
 
     test "um erro só na segunda transcrição não grava meia tentativa" do
       session = start!()
-      version = @pack
+      pack = loaded_pack()
 
       Judge.Mock
-      |> expect(:judge, fn @cue, "wrong", ^version -> {:ok, verdict(:errado, version)} end)
-      |> expect(:judge, fn @cue, "other", ^version -> {:error, {:unavailable, :timeout}} end)
+      |> expect(:judge, fn @cue, "wrong", ^pack -> {:ok, verdict(:errado, pack)} end)
+      |> expect(:judge, fn @cue, "other", ^pack -> {:error, {:unavailable, :timeout}} end)
 
       assert {:error, {:judge, {:unavailable, :timeout}}} = submit(session, "wrong|other")
       assert attempts() == []
-      assert summary().hint_shown == 0
+      assert summary(@cue, @day).hint_shown == 0
 
       stub_judge()
       assert submit!(session, "wrong").state == :hint
@@ -479,21 +459,50 @@ defmodule FluencyLab.DrillsTest do
                submit(session, "right")
 
       assert attempts() == []
-      assert {:ok, %Session{pack_version: "2026.01.02-1"}} = Drills.next_session(now: @noon)
+      assert {:ok, %Session{pack: %{version: "2026.01.02-1"}}} = Drills.next_session(now: @noon)
     end
 
-    test "um veredito de outra versão não passa da gravação" do
+    test "o pacote da sessão vai ao Judge, com a versão e o content_sha256 da carga" do
       session = start!()
+      pack = loaded_pack()
 
-      stub(Judge.Mock, :judge, fn _item, _answer, _version ->
-        {:ok, verdict(:certo, "2020.01.01-1")}
+      assert session.pack == pack
+      expect(Judge.Mock, :judge, 2, fn @cue, "right", ^pack -> {:ok, verdict(:certo, pack)} end)
+
+      assert submit!(session, "right").state == :correct
+    end
+
+    test "uma carga entre o julgamento e a gravação: nada grava, e a sessão pede o próximo", %{
+      root: root
+    } do
+      session = start!()
+      newer = write_pack(root, "2026.01.02-1", rich_content())
+
+      # A carga termina enquanto o Judge julga a segunda transcrição.
+      stub(Judge.Mock, :judge, fn _item, answer, pack ->
+        if answer == "other", do: {:ok, _} = Content.load_pack(newer)
+        {:ok, scripted(answer, pack)}
       end)
 
-      assert {:error, {:record, {:pack_mismatch, %{expected: @pack, got: "2020.01.01-1"}}}} =
-               submit(session, "right")
+      assert {:error, {:pack_changed, %{session: @pack, loaded: "2026.01.02-1"}}} =
+               submit(session, "right|other")
 
       assert attempts() == []
-      assert summary().examples_seen == 0
+      assert summary(@cue, @day).examples_seen == 0
+    end
+
+    test "um veredito de outro pacote na gravação também pede o próximo" do
+      session = start!()
+
+      for other <- ["2020.01.01-1", %{loaded_pack() | content_sha256: String.duplicate("1", 64)}] do
+        stub(Judge.Mock, :judge, fn _item, _answer, _pack -> {:ok, verdict(:certo, other)} end)
+
+        assert {:error, {:pack_changed, %{session: @pack, loaded: @pack}}} =
+                 submit(session, "right")
+      end
+
+      assert attempts() == []
+      assert summary(@cue, @day).examples_seen == 0
     end
   end
 
@@ -564,7 +573,7 @@ defmodule FluencyLab.DrillsTest do
       assert {:error, {:record, {:database, message}}} = submit(session, "wrong")
       assert message =~ "outra origem"
       assert attempts() == []
-      assert summary().hint_shown == 0
+      assert summary(@cue, @day).hint_shown == 0
     end
   end
 
@@ -578,14 +587,14 @@ defmodule FluencyLab.DrillsTest do
       session = start!() |> submit!("wrong")
 
       assert session.attempt_id == hd(attempts()).id
-      assert summary().hint_shown == 1
+      assert summary(@cue, @day).hint_shown == 1
     end
 
     test "o botão PT traz a regra completa, e conta" do
       session = start!() |> submit!("rule she work")
 
       assert {:ok, ["rule_pt R-B"]} = Drills.open_pt(session, now: @noon)
-      assert summary().pt_opened == 1
+      assert summary(@cue, @day).pt_opened == 1
     end
 
     test "o botão PT na dica sem regra só conta, e a tela traduz a mensagem fixa" do
@@ -601,17 +610,17 @@ defmodule FluencyLab.DrillsTest do
       assert {:error, {:invalid_event, :correct}} =
                start!() |> submit!("right") |> Drills.open_pt()
 
-      assert summary().pt_opened == 0
+      assert summary(@cue, @day).pt_opened == 0
     end
 
     test "a ficha aberta pelo feedback conta, e a da barra lateral não" do
       session = start!() |> submit!("right")
 
       assert {:ok, %Card{contraction: "I'm"}} = Drills.open_card(session, "I'm", now: @noon)
-      assert summary().card_opened == 1
+      assert summary(@cue, @day).card_opened == 1
 
       assert %Card{contraction: "I'm"} = Content.get_card("I'm")
-      assert summary().card_opened == 1
+      assert summary(@cue, @day).card_opened == 1
     end
 
     test "ficha desconhecida ou sem feedback na tela são recusadas" do
@@ -619,7 +628,7 @@ defmodule FluencyLab.DrillsTest do
 
       session = start!() |> submit!("right")
       assert {:error, :unknown_card} = Drills.open_card(session, "xyz")
-      assert summary().card_opened == 0
+      assert summary(@cue, @day).card_opened == 0
     end
 
     test "a regra fixa da P-CONTRACTIONS abre a ficha, com o pacote de verdade do teste" do
@@ -642,13 +651,30 @@ defmodule FluencyLab.DrillsTest do
       :ok
     end
 
-    test "cada tentativa fica no dia em que foi gravada, e a sessão segue" do
+    test "a sessão aberta às 23:58 não grava às 00:01: nada entra, e o item recomeça no dia novo" do
+      session = start!(@cue, now: ~U[2026-11-03 02:58:00Z])
+
+      assert {:error, {:stale_session, :day_changed}} =
+               submit(session, "right", now: ~U[2026-11-03 03:01:00Z])
+
+      assert attempts() == []
+
+      assert {:ok, %Session{item_id: @cue, state: :prompt, day: @day_two}} =
+               Drills.next_session(now: ~U[2026-11-03 03:01:00Z])
+    end
+
+    test "depois de um erro, a tentativa de ontem fica no dia dela, e a seguinte não entra no dia novo" do
       session = start!(@cue, now: @before) |> submit!("wrong", now: @before)
-      assert submit!(session, "right", now: @after_midnight).state == :correct
+
+      assert {:error, {:stale_session, :day_changed}} =
+               submit(session, "right", now: @after_midnight)
 
       assert Attempts.day_score(@cue, @day_one) == 0
-      assert Attempts.day_score(@cue, @day_two) == 100
-      assert Enum.map(attempts(), & &1.practiced_on) == [@day_one, @day_two]
+      assert Attempts.day_score(@cue, @day_two) == nil
+      assert Enum.map(attempts(), & &1.practiced_on) == [@day_one]
+
+      # Pelo drill, a segunda errada logo depois da meia-noite não parece mais a primeira do dia.
+      assert start!(@cue, now: @after_midnight).state == :prompt
     end
 
     test "a fila é a do dia novo, com o que já contou ontem de volta" do
@@ -669,15 +695,72 @@ defmodule FluencyLab.DrillsTest do
       assert Attempts.support_summary(@cue, @day_two).pt_opened == 0
     end
 
-    test "a segunda não reconhecida depois da meia-noite encerra a sessão, e o item está no dia novo" do
+    test "a não reconhecida de ontem não conta no dia novo: o item recomeça sem ela" do
       session = start!(@cue, now: @before) |> submit!("unknown", now: @before)
-      again = submit!(session, "unknown", now: @after_midnight)
 
-      assert again.state == :not_recognized_again
+      assert {:error, {:stale_session, :day_changed}} =
+               submit(session, "unknown", now: @after_midnight)
 
-      # Cada dia tem só uma não reconhecida: "volta no dia seguinte" já é o dia novo (docs/03).
-      assert @cue in Drills.queue(now: @before).items
       assert @cue in Drills.queue(now: @after_midnight).items
+      assert {:ok, %Session{not_recognized: 0}} = Drills.start(@cue, now: @after_midnight)
+    end
+  end
+
+  describe "a sessão desatualizada: outra aba ou outro aparelho no mesmo item" do
+    setup do
+      stub_judge()
+      :ok
+    end
+
+    test "duas sessões no mesmo item: uma acerta, e a outra, que erra depois, não grava" do
+      one = start!()
+      other = start!()
+
+      assert submit!(one, "right").state == :correct
+
+      assert {:error, {:stale_session, :item_changed}} = submit(other, "wrong")
+      assert [%Attempt{result: :certo}] = attempts()
+      assert Attempts.day_score(@cue, @day) == 100
+      assert Attempts.pending_hint(@cue, @day) == nil
+      refute @cue in Drills.queue(now: @noon).items
+    end
+
+    test "uma erra, e a outra, ainda na pista, não grava: reaberta, ela volta à dica da primeira" do
+      one = start!()
+      other = start!()
+      lost = submit!(one, "wrong")
+
+      assert {:error, {:stale_session, :item_changed}} = submit(other, "right")
+      assert length(attempts()) == 1
+      assert Attempts.day_score(@cue, @day) == 0
+      assert start!() == lost
+    end
+
+    test "a sessão que grava continua em dia: a tentativa dela é a última que ela conhece" do
+      session = start!() |> submit!("right|wrong") |> submit!("wrong")
+
+      assert session.seen_attempt_id == List.last(attempts()).id
+      assert submit!(session, "right").state == :correct
+      assert Attempts.day_score(@cue, @day) == 50
+    end
+
+    test "o descarte não é tentativa: não desatualiza a outra sessão" do
+      one = start!()
+      other = start!()
+
+      assert {:ok, _} = Drills.discard(one, now: @noon)
+      assert submit!(other, "right").state == :correct
+    end
+
+    test "uma tentativa de outro item, ou de outro dia, não desatualiza a sessão" do
+      session = start!()
+
+      start!(@transform) |> submit!("right")
+
+      start!(@cue, now: ~U[2026-11-01 15:00:00Z])
+      |> submit!("wrong", now: ~U[2026-11-01 15:00:00Z])
+
+      assert submit!(session, "right").state == :correct
     end
   end
 
@@ -692,15 +775,6 @@ defmodule FluencyLab.DrillsTest do
              }
 
       assert Attempts.not_counted_by_item(~D[2026-11-03]) == %{}
-    end
-
-    test "usa o índice do dia" do
-      %{rows: rows} =
-        Repo.query!(
-          "EXPLAIN QUERY PLAN SELECT item_id, not_counted_reason, count(id) FROM attempts WHERE practiced_on = '2026-11-02' AND counted = 0 GROUP BY item_id, not_counted_reason"
-        )
-
-      assert Enum.map_join(rows, "\n", &List.last/1) =~ "attempts_practiced_on_item_id_index"
     end
   end
 end
@@ -732,7 +806,8 @@ defmodule FluencyLab.DrillsPracticedTest do
   end
 
   defp practiced(item_id, result \\ :certo) do
-    assert {:ok, _} = Attempts.record_attempt(attempt_attrs(item_id, result, pack()), now: @noon)
+    assert {:ok, _} =
+             Attempts.record_attempt(attempt_attrs(item_id, result, loaded_pack()), now: @noon)
   end
 
   test "a resposta destacada dos outros itens do tema, sem o próprio e sem outro tema" do

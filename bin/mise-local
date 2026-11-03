@@ -2,6 +2,39 @@
 # Roda o mise com tudo dentro do projeto, em tmp/mise, sem tocar na pasta do usuário (CLAUDE.md, "Acesso e memória").
 root=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
 base="$root/tmp/mise"
+
+# Antes de trocar o PATH e o HOME: onde estão o mise e o python3 da máquina.
+mise=$(command -v mise) || {
+    echo "bin/mise-local: o mise não está no PATH. Instale-o (https://mise.jdx.dev) ou ponha a pasta dele no PATH, e rode de novo." >&2
+    exit 127
+}
+# O python3 do sistema, para o uv achá-lo sem baixar outro (UV_PYTHON_DOWNLOADS=never), em /usr/bin ou em
+# /usr/local/bin. Pula o que está na pasta do usuário, como os shims do mise e do pyenv, que leriam a configuração de lá.
+python_dir=
+old_ifs=$IFS
+IFS=:
+set -f
+for dir in $PATH; do
+    case $dir in
+        "" | [!/]*) continue ;;
+    esac
+    if [ -n "$HOME" ]; then
+        case $dir in
+            "$HOME" | "$HOME"/*) continue ;;
+        esac
+    fi
+    if [ -x "$dir/python3" ]; then
+        python_dir=$dir
+        break
+    fi
+done
+set +f
+IFS=$old_ifs
+case $python_dir in
+    "" | /usr/bin | /bin) python_dir= ;;
+    *) python_dir=":$python_dir" ;;
+esac
+
 mkdir -p "$base/home" "$base/config"
 
 export HOME="$base/home"
@@ -9,6 +42,6 @@ export XDG_CONFIG_HOME="$base/config" XDG_CACHE_HOME="$base/cache" XDG_DATA_HOME
 export MISE_DATA_DIR="$base/data" MISE_CACHE_DIR="$base/cache" MISE_STATE_DIR="$base/state" MISE_CONFIG_DIR="$base/config"
 export MISE_GLOBAL_CONFIG_FILE="$base/config/config.toml" MISE_SYSTEM_CONFIG_FILE="$base/config/system.toml"
 export MISE_TRUSTED_CONFIG_PATHS="$root" MISE_CEILING_PATHS="$(dirname -- "$root")"
-export PATH="$MISE_DATA_DIR/shims:/usr/bin:/bin"
+export PATH="$MISE_DATA_DIR/shims$python_dir:/usr/bin:/bin"
 
-exec /usr/bin/mise "$@"
+exec "$mise" "$@"

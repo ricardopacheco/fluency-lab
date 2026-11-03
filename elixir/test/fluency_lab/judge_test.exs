@@ -8,16 +8,16 @@ defmodule FluencyLab.JudgeTest do
 
   setup :verify_on_exit!
 
-  @version JudgeContract.sample_version()
+  @pack JudgeContract.sample_pack()
 
   test "o contexto passa cada exemplo do contrato pela implementação configurada" do
     for example <- JudgeContract.examples() do
-      expected = JudgeContract.expected(example, @version)
+      expected = JudgeContract.expected(example, @pack)
 
       case example["path"] do
         "/v1/judge" ->
-          expect(Judge.Mock, :judge, fn "W01-001", "resposta", @version -> expected end)
-          assert Judge.judge("W01-001", "resposta", @version) == expected
+          expect(Judge.Mock, :judge, fn "W01-001", "resposta", @pack -> expected end)
+          assert Judge.judge("W01-001", "resposta", @pack) == expected
 
         "/v1/health" ->
           expect(Judge.Mock, :health, fn -> expected end)
@@ -28,6 +28,15 @@ defmodule FluencyLab.JudgeTest do
           assert Judge.reload() == expected
       end
     end
+  end
+
+  test "o pacote vai inteiro à implementação: a mesma versão com outro conteúdo é outro pacote" do
+    other = %{@pack | content_sha256: String.duplicate("1", 64)}
+    mismatch = {:error, {:pack_mismatch, %{expected: other, got: @pack}}}
+
+    expect(Judge.Mock, :judge, fn "W01-001", "resposta", ^other -> mismatch end)
+
+    assert Judge.judge("W01-001", "resposta", other) == mismatch
   end
 
   test "fora dos testes, a implementação é o cliente HTTP" do

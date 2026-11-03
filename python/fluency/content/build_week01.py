@@ -31,6 +31,16 @@ LEXICON = CONTENT / "linters" / "lexicon.json"
 SEED = 20261025
 ID_FORMAT = re.compile(r"W01-\d{3}")
 PROJECT_LICENSE = "project-authored"   # texto próprio do projeto, sem licença de terceiros (data/README.md)
+# Os campos que a carga do app aceita em cada tipo de item (data/README.md, "Campos de cada tipo"); ela recusa os
+# outros, e o make_pack também. Um campo novo entra primeiro no app, depois aqui.
+ITEM_COMMON_FIELDS = frozenset({"id", "type", "status", "theme", "rule_ids", "cefr", "prompt", "source", "ai_generated",
+                                "registers", "notes"})
+ITEM_FIELDS = {
+    "cue_pt": ITEM_COMMON_FIELDS | {"accepted"},
+    "transform": ITEM_COMMON_FIELDS | {"accepted"},
+    "chunk": ITEM_COMMON_FIELDS | {"accepted"},
+    "frame": ITEM_COMMON_FIELDS | {"frames", "model_answer", "structure", "examples", "linters_off"},
+}
 LEVELS = ["A1", "A2", "B1", "B2", "C1", "C2"]
 CUE_QUOTA = {"routine_home": 7, "work_interview": 6, "people_family": 6, "food_weather_leisure": 6}
 STRETCH_SHARE = 0.2   # regra 80/20 do usuário

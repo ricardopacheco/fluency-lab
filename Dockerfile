@@ -12,7 +12,8 @@ FROM ${PYTHON_IMAGE} AS judge-build
 
 COPY --from=uv-bin /uv /usr/local/bin/uv
 
-ENV UV_PYTHON_DOWNLOADS=never UV_NO_CACHE=1
+# Compila o .venv aqui: a imagem final não grava bytecode, e o serviço sobe sem compilar as dependências.
+ENV UV_PYTHON_DOWNLOADS=never UV_NO_CACHE=1 UV_COMPILE_BYTECODE=1
 
 WORKDIR /srv/python
 COPY python/pyproject.toml python/uv.lock ./
@@ -88,11 +89,13 @@ COPY --from=app-build --chown=app:app /build/_build/prod/rel/fluency_lab ./
 USER app
 
 # LISTEN_IP abre a porta dentro do contêiner; quem a limita a 127.0.0.1 é o docker-compose.yml.
+# O pacote vem do volume, como no Judge (JUDGE_PACK).
 ENV LANG=C.UTF-8 \
     PHX_SERVER=true \
     PORT=4000 \
     LISTEN_IP=0.0.0.0 \
-    DATABASE_PATH=/storage/fluency_lab.db
+    DATABASE_PATH=/storage/fluency_lab.db \
+    CONTENT_PACK=/packs/current
 
 EXPOSE 4000
 

@@ -28,18 +28,20 @@ def pytest_configure(config):
         config.option.basetemp = str(ROOT / "tmp" / "pytest")
 
 
-def run_module(module, *args, root=ROOT, data=None):
-    """Roda python -m fluency... como na linha de comando, com o código de root e, se pedido, FLUENCY_DATA=data."""
-    env = {k: v for k, v in os.environ.items() if not k.startswith("GIT_") and k != "FLUENCY_DATA"} | _CLEAN
-    env["PYTHONPATH"] = str(Path(root) / "python")
+def run_module(module, *args, root=ROOT, data=None, env=None):
+    """Roda python -m fluency... como na linha de comando, com o código de root e, se pedido, FLUENCY_DATA=data.
+    env: variáveis a mais, por cima das outras."""
+    full = {k: v for k, v in os.environ.items() if not k.startswith("GIT_") and k != "FLUENCY_DATA"} | _CLEAN
+    full["PYTHONPATH"] = str(Path(root) / "python")
     if data is not None:
-        env["FLUENCY_DATA"] = str(data)
-    return subprocess.run([sys.executable, "-m", module, *map(str, args)], capture_output=True, text=True, cwd=root, env=env)
+        full["FLUENCY_DATA"] = str(data)
+    full |= env or {}
+    return subprocess.run([sys.executable, "-m", module, *map(str, args)], capture_output=True, text=True, cwd=root, env=full)
 
 
-def git(root, *args):
-    env = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")} | _CLEAN
-    return subprocess.run(["git", "-C", str(root), *args], capture_output=True, text=True, check=True, env=env).stdout
+def git(root, *args, env=None):
+    full = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")} | _CLEAN | (env or {})
+    return subprocess.run(["git", "-C", str(root), *args], capture_output=True, text=True, check=True, env=full).stdout
 
 
 def commit_all(root, message="teste"):

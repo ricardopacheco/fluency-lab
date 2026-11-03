@@ -105,7 +105,7 @@ def test_a_copia_do_contexto_importa_e_tem_o_mesmo_codigo_do_julgamento(tmp_path
         "import fluency, fluency.services.judge as s",
         "from fluency.content.make_pack import judge_code_digest as d",
         f"assert fluency.__file__.startswith({str(root)!r}), fluency.__file__",
-        "print(d(), s.app.state.service.pack is None)",
+        "print(d(), s.app.state.service.loaded is None)",
     ))
     env = {k: v for k, v in os.environ.items() if k not in ("PYTHONPATH", "FLUENCY_DATA")}
     env |= {"PYTHONPATH": str(root / "python"), "PYTHONDONTWRITEBYTECODE": "1"}
@@ -128,6 +128,8 @@ def test_imagens_com_versao_fixa_e_uv_igual_ao_mise():
 def test_estagios_do_judge():
     text = "\n".join(line for line in judge_stages().splitlines() if not line.startswith("#"))
     assert "uv sync --frozen --no-dev --extra judge" in text
+    build = text[:text.index("AS judge\n")]
+    assert re.search(r"^ENV .*\bUV_COMPILE_BYTECODE=1\b", build, re.M)   # o .venv já sai compilado
     assert "USER judge" in text and "useradd" in text
     final = text[text.index("AS judge\n"):]
     assert "uv" not in re.findall(r"^COPY (.*)$", final, re.M)[0].split("/")   # o uv fica só na construção
@@ -140,6 +142,13 @@ def test_estagios_do_judge():
 def test_app_continua_o_ultimo_alvo():
     last = re.findall(r"^FROM .*? AS (\S+)$", DOCKERFILE, re.M)[-1]
     assert last == "app"
+
+
+def test_os_dois_alvos_dizem_onde_esta_o_pacote():
+    """Como o JUDGE_PACK no Judge, o CONTENT_PACK no app: a imagem já aponta para o volume, sem depender do compose."""
+    app = DOCKERFILE[DOCKERFILE.index(" AS app\n"):]
+    assert re.search(r"^\s+CONTENT_PACK=/packs/current$", app, re.M)
+    assert re.search(r"^\s+JUDGE_PACK=/packs/current$", judge_stages(), re.M)
 
 
 # docker-compose.yml

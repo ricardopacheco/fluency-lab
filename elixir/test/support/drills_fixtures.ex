@@ -1,19 +1,67 @@
 defmodule FluencyLab.DrillsFixtures do
   @moduledoc """
-  Itens e vereditos para conduzir uma sessão sem banco nem rede. O texto é só dado de teste. Os itens saem
-  de `Item.from_pack/1`, como os do pacote, com mais de uma forma aceita, para dar o que mostrar.
+  Itens e vereditos para conduzir uma sessão sem banco nem rede, e o que os testes do drill leem do banco
+  depois. O texto é só dado de teste. Os itens saem de `Item.from_pack/1`, como os do pacote, com mais de uma
+  forma aceita, para dar o que mostrar.
   """
 
+  import Ecto.Query
   import FluencyLab.AttemptsFixtures
   import FluencyLab.ContentFixtures
 
+  alias FluencyLab.Attempts
+  alias FluencyLab.Attempts.Attempt
   alias FluencyLab.Content.{Item, Rule}
   alias FluencyLab.Drills.Session
+  alias FluencyLab.Judge
+  alias FluencyLab.Repo
   alias FluencyLab.Settings.Values
 
   @pack "2026.01.01-1"
 
+  @doc "A versão do pacote de teste."
   def pack, do: @pack
+
+  @doc """
+  O veredito que um texto digitado ganha, como se o Judge o julgasse, no pacote `pack`:
+
+    * começa com `right` ou `She works`: certa;
+    * começa com `rule`: errada pela regra fixa R-B, com o texto todo como trecho;
+    * começa com `She work`: errada pela R-B, com o trecho `She work`;
+    * `yes, i'm`, em qualquer caixa: errada pela regra fixa da P-CONTRACTIONS, com o texto todo;
+    * começa com `wrong`, `She is` ou `He work`: errada, sem regra fixa;
+    * o resto: não reconhecida.
+
+  Com o `Speech` falso, `a|b` dá a `a` na exibição e a `b` na prova.
+  """
+  def scripted(said, pack) do
+    cond do
+      String.starts_with?(said, ["right", "She works"]) -> verdict(:certo, pack)
+      String.starts_with?(said, "rule") -> rule_verdict(said, "R-B", pack)
+      String.starts_with?(said, "She work") -> rule_verdict("She work", "R-B", pack)
+      String.downcase(said) == "yes, i'm" -> rule_verdict(said, "P-CONTRACTIONS", pack)
+      String.starts_with?(said, ["wrong", "She is", "He work"]) -> verdict(:errado, pack)
+      true -> verdict(:nao_reconhecido, pack, review: [:nao_reconhecido])
+    end
+  end
+
+  @doc "Uma errada pela regra fixa `rule_id`, com `span` como trecho."
+  def rule_verdict(span, rule_id, pack), do: verdict(:errado, pack, hits: [hit(rule_id, span)])
+
+  @doc "O `Judge.Mock` julgando por `scripted/2`, no pacote que a sessão mandar."
+  def stub_judge do
+    Mox.stub(Judge.Mock, :judge, fn _item, answer, pack -> {:ok, scripted(answer, pack)} end)
+  end
+
+  @doc "As tentativas do item, na ordem em que entraram."
+  def attempts(item_id \\ "T01-001") do
+    Repo.all(from a in Attempt, where: a.item_id == ^item_id, order_by: a.id)
+  end
+
+  @doc "O apoio usado no item, no dia `date`: hoje, sem ele (`Attempts.support_summary/2`)."
+  def summary(item_id \\ "T01-001", date \\ Attempts.today()) do
+    Attempts.support_summary(item_id, date)
+  end
 
   @doc "As linhas de item de cada tipo, com o que a tela mostra de cada um."
   def rich_item(type, id \\ nil)
@@ -104,7 +152,7 @@ defmodule FluencyLab.DrillsFixtures do
         repeat_requests: Keyword.get(opts, :repeat_requests, 3),
         chunk_hint_words: Keyword.get(opts, :chunk_hint_words, 2)
       },
-      pack_version: @pack,
+      pack: pack_of(@pack),
       rules: rules,
       contractions: ["I'm", "don't", "gonna"],
       history: Keyword.get(opts, :history, %{})

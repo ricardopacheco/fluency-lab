@@ -37,6 +37,10 @@ defmodule FluencyLab.SchemaTest do
     assert %{rows: [[2]]} = Repo.query!("PRAGMA synchronous")
   end
 
+  test "o recursive_triggers está ligado na conexão: um REPLACE passa pelo gatilho de DELETE" do
+    assert %{rows: [[1]]} = Repo.query!("PRAGMA recursive_triggers")
+  end
+
   test "uma medida nova cabe numa migração futura, com os gatilhos do histórico no lugar" do
     # O caminho da fluência e da pronúncia (docs/08): coluna nova, vazia nas tentativas antigas.
     Repo.query!("ALTER TABLE attempts ADD COLUMN words_per_minute INTEGER")

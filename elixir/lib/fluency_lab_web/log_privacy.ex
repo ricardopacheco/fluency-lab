@@ -16,6 +16,10 @@ defmodule FluencyLabWeb.LogPrivacy do
     * o estado vira só o módulo da tela;
     * do motivo, ficam o tipo do erro e a pilha, com a aridade no lugar dos argumentos.
 
+  Valem dois relatórios: o de um LiveView já montado, cujo estado tem o `socket`, e o de uma queda no `mount`
+  conectado, cuja última mensagem é a do join (`{Phoenix.Channel, _, _, _}`). No join, a mensagem vira só o
+  tópico, e o estado, que ainda não é a tela, sai.
+
   O arquivo e a linha continuam no log, e são eles que importam para depurar. O resto dos relatórios segue
   sem mudança.
   """
@@ -48,6 +52,23 @@ defmodule FluencyLabWeb.LogPrivacy do
     Logger.Translator.translate(min_level, level, :report, {:logger, safe})
   end
 
+  def translate(
+        min_level,
+        level,
+        :report,
+        {:logger,
+         %{label: {:gen_server, :terminate}, last_message: {Phoenix.Channel, _, _, _}} = report}
+      ) do
+    safe = %{
+      report
+      | last_message: last_message(report.last_message),
+        state: :joining,
+        reason: reason(report.reason)
+    }
+
+    Logger.Translator.translate(min_level, level, :report, {:logger, safe})
+  end
+
   def translate(_min_level, _level, _kind, _message), do: :none
 
   defp last_message(%Phoenix.Socket.Message{event: event, payload: %{"event" => name}}) do
@@ -55,6 +76,10 @@ defmodule FluencyLabWeb.LogPrivacy do
   end
 
   defp last_message(%Phoenix.Socket.Message{event: event}), do: %{event: event}
+
+  defp last_message({Phoenix.Channel, _payload, _from, %Phoenix.Socket{topic: topic}}),
+    do: %{join: topic}
+
   defp last_message(_message), do: :hidden
 
   defp reason({error, [_ | _] = stack}) when is_list(stack),

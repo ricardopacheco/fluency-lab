@@ -7,7 +7,7 @@ import re
 import pytest
 
 from conftest import BATTERIES, LESSON, ROOT, commit_all, git, replace_in_file, run_module
-from fluency.content.make_pack import not_reviewed, pack_files
+from fluency.content.make_pack import JUDGE_DIR, NOT_JUDGE_CODE, not_reviewed, pack_files, refused_by_app
 
 MAKE_PACK = "fluency.content.make_pack"
 EXPECTED_FILES = {"manifest.json", "cmudict/LICENSE", "cmudict/cmudict.dict", "content/contractions/contractions.json",
@@ -52,6 +52,41 @@ def test_arquivo_commitado_alterado_tambem_suja(repo):
     assert result.returncode != 0 and "slots.json" in result.stderr
 
 
+def test_arquivo_numa_pasta_nova_aparece_pelo_nome(repo):
+    (repo / "data/content/nova/funda").mkdir(parents=True)
+    (repo / "data/content/nova/funda/x.json").write_text("{}")
+    result = make(repo)
+    assert result.returncode != 0 and "data/content/nova/funda/x.json" in result.stderr
+
+
+def test_configuracao_do_repositorio_nao_esconde_arquivo_novo(repo):
+    git(repo, "config", "status.showUntrackedFiles", "no")
+    (repo / "data/content/novo.txt").write_text("x")
+    assert git(repo, "status", "--porcelain") == ""   # sem o --untracked-files=all, passaria
+    result = make(repo)
+    assert result.returncode != 0 and "data/content/novo.txt" in result.stderr
+
+
+def hide_txt(folder):
+    """Uma configuração do git que esconde os .txt: o arquivo dela e o env que a faz valer, em cada nível."""
+    (folder / "ignore").write_text("*.txt\n")
+    (folder / "config").write_text(f"[core]\n\texcludesFile = {folder / 'ignore'}\n[status]\n\tshowUntrackedFiles = no\n")
+    (folder / "git").mkdir()
+    (folder / "git/ignore").write_text("*.txt\n")
+    return {"global": {"GIT_CONFIG_GLOBAL": str(folder / "config")},
+            "sistema": {"GIT_CONFIG_SYSTEM": str(folder / "config")},
+            "ignore padrão": {"XDG_CONFIG_HOME": str(folder)}}
+
+
+@pytest.mark.parametrize("level", ["global", "sistema", "ignore padrão"])
+def test_configuracao_da_maquina_nao_esconde_arquivo_novo(repo, tmp_path, level):
+    env = hide_txt(tmp_path)[level]
+    (repo / "data/content/novo.txt").write_text("x")
+    assert git(repo, "status", "--porcelain", env=env) == ""   # sem a proteção do make_pack, passaria
+    result = run_module(MAKE_PACK, root=repo, env=env)
+    assert result.returncode != 0 and "data/content/novo.txt" in result.stderr
+
+
 def test_item_em_draft_e_recusado_e_diz_qual(repo):
     set_first_status(repo / LESSON / "items.jsonl")
     commit_all(repo)
@@ -77,6 +112,52 @@ def test_ficha_em_draft_e_recusada_e_diz_qual(repo):
     commit_all(repo)
     result = make(repo)
     assert result.returncode != 0 and data["items"][3]["contraction"] in result.stderr
+
+
+def edit_jsonl(path, row_id, change):
+    rows = [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
+    change(next(r for r in rows if r["id"] == row_id))
+    path.write_text("".join(json.dumps(r, ensure_ascii=False, separators=(",", ":")) + "\n" for r in rows), encoding="utf-8")
+
+
+def edit_card(path, index, change):
+    data = json.loads(path.read_text(encoding="utf-8"))
+    change(data["items"][index])
+    path.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
+    return data["items"][index]["contraction"]
+
+
+ITEMS = LESSON + "/items.jsonl"
+RULES = "data/content/rules/rules.jsonl"
+CARDS = "data/content/contractions/contractions.json"
+
+
+@pytest.mark.parametrize("change, name, field", [
+    (lambda repo: edit_jsonl(repo / ITEMS, "W01-001", lambda r: r.update(hint="x")), "W01-001", "'hint'"),
+    # Campo de outro tipo: frames só existe em frame.
+    (lambda repo: edit_jsonl(repo / ITEMS, "W01-001", lambda r: r.update(frames=["I need {THING}."])), "W01-001", "'frames'"),
+    (lambda repo: edit_jsonl(repo / ITEMS, "W01-051", lambda r: r.update(accepted=["x"])), "W01-051", "'accepted'"),
+    (lambda repo: edit_jsonl(repo / ITEMS, "W01-076", lambda r: r.update(type="dialogue")), "W01-076", "'dialogue'"),
+    (lambda repo: edit_jsonl(repo / RULES, "R-PS-3S", lambda r: r.update(level="A1")), "R-PS-3S", "'level'"),
+    (lambda repo: edit_card(repo / CARDS, 3, lambda c: c.update(ipa="x")), None, "'ipa'"),
+    (lambda repo: edit_card(repo / CARDS, 3, lambda c: c.update(audio="a.mp3")), None, "audio preenchido"),
+], ids=["item", "item-de-outro-tipo", "frame-com-accepted", "tipo", "regra", "ficha", "audio"])
+def test_campo_que_a_carga_do_app_recusa_e_recusado(repo, change, name, field):
+    """Assim, um pacote que o app recusa não vira o current."""
+    name = change(repo) or name
+    commit_all(repo)
+    result = make(repo)
+    assert result.returncode != 0 and "Traceback" not in result.stderr
+    assert any(name in line and field in line and "carga do app" in line for line in result.stderr.splitlines()), result.stderr
+    assert not (repo / "tmp/packs").exists()
+
+
+def test_campo_opcional_conhecido_passa(repo):
+    edit_card(repo / CARDS, 3, lambda c: c.update(sounds_like_uk="Áim"))
+    edit_jsonl(repo / RULES, "R-PS-3S", lambda r: r.update(notes="x"))
+    edit_jsonl(repo / ITEMS, "W01-052", lambda r: r.update(linters_off=["LN-A-AN"]))
+    commit_all(repo)
+    assert refused_by_app(repo / "data") == []
 
 
 def test_julgamento_fora_do_retrato_e_recusado(repo):
@@ -216,6 +297,15 @@ def test_camada_http_nao_entra_no_codigo_do_julgamento(repo):
     assert versions(repo) == before
 
 
+def test_pasta_do_julgamento_so_tem_codigo_que_entra_no_hash():
+    """O judge_code_sha256 só lê os *.py de python/fluency/judge/, sem subpastas. Uma subpasta ou um arquivo de outro
+    tipo mudaria o julgamento sem mudar o hash."""
+    outside = [p.name for p in JUDGE_DIR.iterdir()
+               if (p.is_dir() and p.name != "__pycache__") or (not p.is_dir() and p.suffix != ".py")]
+    assert outside == [], f"fora do judge_code_sha256: {outside}"
+    assert NOT_JUDGE_CODE <= {p.name for p in JUDGE_DIR.glob("*.py")}
+
+
 def test_mudar_o_retrato_nao_cria_versao(repo):
     assert make(repo).returncode == 0
     before = versions(repo)
@@ -344,4 +434,5 @@ def test_fluency_data_faz_o_codigo_ler_do_pacote(built_pack):
 def test_pacote_real_de_data_tem_tudo_que_o_make_pack_pede():
     """Na árvore de verdade, sem gerar nada: nada em draft e nenhum arquivo faltando."""
     assert not_reviewed(ROOT / "data") == []
+    assert refused_by_app(ROOT / "data") == []
     assert all((ROOT / "data" / rel).is_file() for rel in pack_files(ROOT / "data"))

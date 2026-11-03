@@ -16,9 +16,12 @@ from fastapi.testclient import TestClient
 from conftest import ROOT, clone_pack, point_current
 from fluency.content.make_pack import judge_code_digest
 from fluency.services import judge as service_module
-from fluency.services.judge import ANSWER_MAX_CHARS, BODY_MAX_BYTES, WORD_MAX_CHARS, create_app
+from fluency.services.judge import LimitError, Limits, create_app
 
 V1, V2 = "2026.01.01-1", "2026.01.01-2"
+DEFAULT = Limits()
+ANSWER_MAX_CHARS, WORD_MAX_CHARS, BODY_MAX_BYTES = DEFAULT.answer_max_chars, DEFAULT.word_max_chars, DEFAULT.body_max_bytes
+LIMIT_VARIABLES = ("JUDGE_ANSWER_MAX_CHARS", "JUDGE_WORD_MAX_CHARS", "JUDGE_ITEM_ID_MAX_CHARS")
 SENTINEL = "Xylophone-sentinel-answer"
 ITEMS = "content/packs/week-01/items.jsonl"
 
@@ -28,6 +31,12 @@ def accept_banana(folder):
     rows = [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines()]
     next(r for r in rows if r["id"] == "W01-001")["accepted"].append("Banana.")
     path.write_text("\n".join(json.dumps(r, ensure_ascii=False) for r in rows) + "\n", encoding="utf-8")
+
+
+def stamp(packs, version):
+    """O que diz de qual pacote saiu a resposta: a versão e o content_sha256 do manifesto dela."""
+    manifest = json.loads((packs / version / "manifest.json").read_text(encoding="utf-8"))
+    return {"pack_version": version, "content_sha256": manifest["content_sha256"]}
 
 
 def corrupt(folder):
@@ -43,6 +52,12 @@ def packs(built_pack, tmp_path):
     clone_pack(built_pack[1], folder, V2, accept_banana)
     point_current(folder, V1)
     return folder
+
+
+@pytest.fixture(autouse=True)
+def default_limits(monkeypatch):
+    for name in LIMIT_VARIABLES:
+        monkeypatch.delenv(name, raising=False)
 
 
 @pytest.fixture
@@ -66,10 +81,10 @@ def judge(client, item_id="W01-001", answer="I need to sleep."):
     ("W01-001", "", "nao_reconhecido", ["nao_reconhecido"]),
     ("W01-026", "Banana.", "errado", []),
 ])
-def test_julga_e_diz_a_versao(client, item_id, answer, result, review):
+def test_julga_e_diz_a_versao(client, packs, item_id, answer, result, review):
     response = judge(client, item_id, answer)
     assert response.status_code == 200
-    assert response.json() == {"pack_version": V1, "result": result, "hits": [], "review": review}
+    assert response.json() == {**stamp(packs, V1), "result": result, "hits": [], "review": review}
 
 
 def test_achados_vem_com_a_regra(client):
@@ -78,10 +93,10 @@ def test_achados_vem_com_a_regra(client):
     assert body["hits"] == [{"linter": "LN-3S-MISSING", "rule_id": "R-PS-3S", "type": "agreement", "span": "She work", "start": 0, "end": 8}]
 
 
-def test_item_desconhecido_da_404_com_a_versao(client):
+def test_item_desconhecido_da_404_com_a_versao(client, packs):
     response = judge(client, "W99-999")
     assert response.status_code == 404
-    assert response.json() == {"pack_version": V1, "error": "unknown_item"}
+    assert response.json() == {**stamp(packs, V1), "error": "unknown_item"}
 
 
 # O que não passa
@@ -124,10 +139,10 @@ def test_palavra_no_limite_passa(client):
     assert judge(client, answer="a" * WORD_MAX_CHARS).status_code == 200
 
 
-def test_corpo_grande_nem_e_lido(client):
+def test_corpo_grande_nem_e_lido(client, packs):
     response = client.post("/v1/judge", content=b"x" * (BODY_MAX_BYTES + 1), headers={"content-type": "application/json"})
     assert response.status_code == 413
-    assert response.json() == {"pack_version": V1, "error": "body_too_large"}
+    assert response.json() == {**stamp(packs, V1), "error": "body_too_large"}
 
 
 def test_corpo_sem_tamanho_nao_passa(client):
@@ -135,12 +150,36 @@ def test_corpo_sem_tamanho_nao_passa(client):
     assert response.status_code == 413
 
 
-def test_o_maior_json_valido_cabe_no_corpo(client):
-    answer = "é" * (ANSWER_MAX_CHARS - 1)
-    words = " ".join(answer[i:i + WORD_MAX_CHARS] for i in range(0, 900, WORD_MAX_CHARS))
-    body = json.dumps({"item_id": "W01-001", "answer": words}, ensure_ascii=True).encode()
+def words_at_limit(char):
+    """A resposta no limite de caracteres, só com char, em palavras no limite de tamanho."""
+    word = char * WORD_MAX_CHARS
+    return ((word + " ") * (ANSWER_MAX_CHARS // len(word + " ") + 1))[:ANSWER_MAX_CHARS].rstrip()
+
+
+def post_raw(client, body):
+    return client.post("/v1/judge", content=body, headers={"content-type": "application/json"})
+
+
+@pytest.mark.parametrize("char", ["\x01", "\U0001F600", "é", '"'])
+def test_o_maior_pedido_do_app_cabe_no_corpo(client, char):
+    """O app manda UTF-8 cru, como o json.dumps sem ensure_ascii: até 4 bytes por caractere, ou 6 no \\u00XX de
+    um caractere de controle, que é o pior caso."""
+    body = json.dumps({"item_id": "W01-001", "answer": words_at_limit(char)}, ensure_ascii=False, separators=(",", ":")).encode()
     assert len(body) <= BODY_MAX_BYTES
-    assert client.post("/v1/judge", content=body, headers={"content-type": "application/json"}).status_code == 200
+    assert post_raw(client, body).status_code == 200
+
+
+def test_json_so_ascii_cabe_dentro_do_bmp(client):
+    body = json.dumps({"item_id": "W01-001", "answer": words_at_limit("é")}, ensure_ascii=True).encode()
+    assert len(body) <= BODY_MAX_BYTES
+    assert post_raw(client, body).status_code == 200
+
+
+def test_json_so_ascii_fora_do_bmp_pode_passar_do_corpo(client):
+    """O limite documentado em data/README.md: fora do BMP, o \\uXXXX vem em par, 12 bytes por caractere."""
+    body = json.dumps({"item_id": "W01-001", "answer": words_at_limit("\U0001F600")}, ensure_ascii=True).encode()
+    assert len(body) > BODY_MAX_BYTES
+    assert post_raw(client, body).status_code == 413
 
 
 def test_arquivo_de_audio_nao_passa(client):
@@ -183,13 +222,63 @@ def test_pior_caso_no_limite_fica_longe_de_travar(client, item_id, answer):
     assert time.perf_counter() - start < 1
 
 
+# Limites configuráveis
+
+
+def test_sem_variaveis_valem_os_padroes(packs):
+    limits = create_app(packs / "current").state.limits
+    assert limits == Limits(answer_max_chars=1000, word_max_chars=64, item_id_max_chars=64)
+    assert limits.body_max_bytes == 6128
+
+
+def test_variavel_vazia_vale_como_ausente(monkeypatch, packs):
+    for name in LIMIT_VARIABLES:
+        monkeypatch.setenv(name, " ")
+    assert create_app(packs / "current").state.limits == DEFAULT
+
+
+def test_limites_vem_das_variaveis_e_o_corpo_sai_deles(monkeypatch, packs):
+    monkeypatch.setenv("JUDGE_ANSWER_MAX_CHARS", "20")
+    monkeypatch.setenv("JUDGE_WORD_MAX_CHARS", "6")
+    monkeypatch.setenv("JUDGE_ITEM_ID_MAX_CHARS", "7")
+    with TestClient(create_app(packs / "current")) as c:
+        limits = c.app.state.limits
+        assert limits == Limits(20, 6, 7) and limits.body_max_bytes == 20 * 6 + 7 + 64
+        assert judge(c, "W01-001", "I need to sleep.").json()["result"] == "certo"
+        assert judge(c, "W01-001", ("a " * 20)[:21]).json()["detail"][0]["type"] == "string_too_long"
+        word = judge(c, "W01-001", "sleeping")
+        assert word.status_code == 422 and "mais de 6 caracteres" in word.json()["detail"][0]["msg"]
+        assert judge(c, "W01-0001", "x").json()["detail"][0]["type"] == "string_too_long"
+        assert post_raw(c, b"x" * (limits.body_max_bytes + 1)).status_code == 413
+
+
+@pytest.mark.parametrize("value", ["abc", "0", "-5", "1.5", "1e3", "64 kb", "١٠"])
+def test_limite_invalido_impede_a_subida_e_diz_o_que_fazer(monkeypatch, packs, value):
+    monkeypatch.setenv("JUDGE_WORD_MAX_CHARS", value)
+    with pytest.raises(LimitError) as error:
+        create_app(packs / "current")
+    message = str(error.value)
+    assert f"JUDGE_WORD_MAX_CHARS={value!r}" in message and "apague a variável" in message and "padrão, 64" in message
+
+
+def test_uvicorn_nao_sobe_com_limite_invalido(built_pack):
+    """No processo de verdade: sai na importação, com a mensagem e sem traceback."""
+    env = os.environ | {"PYTHONPATH": str(ROOT / "python"), "JUDGE_PACK": str(built_pack[1]), "PYTHONDONTWRITEBYTECODE": "1",
+                        "JUDGE_ANSWER_MAX_CHARS": "mil"}
+    command = [sys.executable, "-m", "uvicorn", "fluency.services.judge:app", "--host", "127.0.0.1", "--port", str(_free_port())]
+    result = subprocess.run(command, capture_output=True, text=True, env=env, cwd=ROOT, timeout=60)
+    assert result.returncode != 0
+    assert "O Judge não sobe" in result.stderr and "JUDGE_ANSWER_MAX_CHARS='mil'" in result.stderr
+    assert "Traceback" not in result.stderr
+
+
 # /v1/health
 
 
-def test_saude_com_pacote(client):
+def test_saude_com_pacote(client, packs):
     response = client.get("/v1/health")
     assert response.status_code == 200
-    assert response.json() == {"status": "ok", "pack_version": V1, "judge_code_sha256": judge_code_digest()}
+    assert response.json() == {"status": "ok", **stamp(packs, V1), "judge_code_sha256": judge_code_digest()}
 
 
 # Subida sem pacote válido
@@ -209,10 +298,12 @@ def test_sobe_em_503_dizendo_o_motivo_e_nao_julga(packs, break_it):
         assert health.status_code == 503
         body = health.json()
         assert body["status"] == "unavailable" and body["pack_version"] is None and body["problems"]
+        assert body["content_sha256"] is None
         assert body["judge_code_sha256"] == judge_code_digest()
         verdict = judge(c)
         assert verdict.status_code == 503
         assert verdict.json()["pack_version"] is None and verdict.json()["error"] == "no_pack" and verdict.json()["problems"]
+        assert verdict.json()["content_sha256"] is None
         assert "result" not in verdict.json()
 
 
@@ -271,8 +362,21 @@ def test_reload_bom_troca_de_versao(client, packs):
     assert judge(client, answer="Banana.").json()["pack_version"] == V1   # só troca com o reload
     response = client.post("/v1/reload")
     assert response.status_code == 200
-    assert response.json() == {"status": "ok", "pack_version": V2, "judge_code_sha256": judge_code_digest()}
-    assert judge(client, answer="Banana.").json() == {"pack_version": V2, "result": "certo", "hits": [], "review": []}
+    assert response.json() == {"status": "ok", **stamp(packs, V2), "judge_code_sha256": judge_code_digest()}
+    assert judge(client, answer="Banana.").json() == {**stamp(packs, V2), "result": "certo", "hits": [], "review": []}
+
+
+def test_mesma_versao_com_outro_conteudo_muda_o_content_sha256(client, packs, built_pack, tmp_path):
+    """Regra 8 da carga: só o content_sha256 mostra ao app que a versão de mesmo nome tem outro conteúdo."""
+    other = tmp_path / "outros"
+    clone_pack(built_pack[1], other, V1, accept_banana)
+    assert stamp(other, V1)["content_sha256"] != stamp(packs, V1)["content_sha256"]
+    client.app.state.service.pack_dir = other / V1
+    response = client.post("/v1/reload")
+    assert response.status_code == 200
+    assert response.json() == {"status": "ok", **stamp(other, V1), "judge_code_sha256": judge_code_digest()}
+    assert judge(client, answer="Banana.").json() == {**stamp(other, V1), "result": "certo", "hits": [], "review": []}
+    assert judge(client, "W99-999").json() == {**stamp(other, V1), "error": "unknown_item"}
 
 
 def test_reload_do_mesmo_pacote_nao_muda_nada(client):
@@ -296,7 +400,7 @@ def test_reload_ruim_mantem_o_carregado_e_da_409(client, packs, break_it, messag
     assert body["status"] == "rejected" and body["pack_version"] == V1
     assert any(message in p for p in body["problems"])
     assert client.get("/v1/health").json()["pack_version"] == V1
-    assert judge(client).json() == {"pack_version": V1, "result": "certo", "hits": [], "review": []}
+    assert judge(client).json() == {**stamp(packs, V1), "result": "certo", "hits": [], "review": []}
 
 
 def test_reload_confere_o_codigo_do_julgamento(client, packs):
@@ -351,7 +455,7 @@ def test_quem_julga_durante_a_leitura_fica_com_o_pacote_velho(client, packs, mon
     release.set()
     thread.join(30)
     assert result["response"].status_code == 200
-    assert judge(client, answer="Banana.").json() == {"pack_version": V2, "result": "certo", "hits": [], "review": []}
+    assert judge(client, answer="Banana.").json() == {**stamp(packs, V2), "result": "certo", "hits": [], "review": []}
 
 
 def test_verify_e_leitura_veem_a_mesma_versao(client, packs, monkeypatch):
@@ -372,6 +476,7 @@ def test_cada_resposta_sai_inteira_de_um_pacote(client, packs):
     """Com o reload trocando sem parar: a versão da resposta sempre casa com o que aquela versão julga."""
     stop = threading.Event()
     seen, wrong, failures = set(), [], []
+    contents = {version: stamp(packs, version)["content_sha256"] for version in (V1, V2)}
 
     def judging():
         while not stop.is_set():
@@ -382,7 +487,7 @@ def test_cada_resposta_sai_inteira_de_um_pacote(client, packs):
             body = response.json()
             seen.add(body["pack_version"])
             expected = "certo" if body["pack_version"] == V2 else "nao_reconhecido"
-            if body["result"] != expected:
+            if body["result"] != expected or body["content_sha256"] != contents[body["pack_version"]]:
                 wrong.append(body)
 
     threads = [threading.Thread(target=judging) for _ in range(4)]

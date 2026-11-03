@@ -1,8 +1,8 @@
 defmodule FluencyLabWeb.DrillPrivacyTest do
   @moduledoc """
-  O que o usuário disse (regra 1), na tela de verdade. A fatia 7 derrubou um `GenServer` que só imitava o
-  LiveView; aqui, cai o LiveView, com o evento real do formulário como última mensagem, no nível de log que
-  imprime tudo.
+  O que o usuário disse (regra 1), na tela de verdade. `test/fluency_lab/drills/privacy_test.exs` derruba um
+  `GenServer` que só imita o LiveView; aqui, cai o LiveView, com o evento real como última mensagem, no
+  `mount` ou depois dele, no nível de log que imprime tudo.
   """
   # O nível do Logger é global.
   use FluencyLabWeb.ConnCase, async: false
@@ -11,6 +11,7 @@ defmodule FluencyLabWeb.DrillPrivacyTest do
   import FluencyLab.AttemptsFixtures
   import FluencyLab.ContentFixtures
   import FluencyLab.DrillsFixtures
+  import FluencyLabWeb.DrillLiveHelpers
   import Mox
   import Phoenix.LiveViewTest
 
@@ -29,9 +30,15 @@ defmodule FluencyLabWeb.DrillPrivacyTest do
     assert {:ok, %{status: :loaded}} =
              Content.load_pack(write_pack(packs_root(), pack(), content))
 
-    stub(Judge.Mock, :health, fn ->
-      {:ok, %Status{status: :ok, pack_version: pack(), judge_code_sha256: "c", problems: []}}
-    end)
+    status = %Status{
+      status: :ok,
+      pack_version: pack(),
+      content_sha256: loaded_pack().content_sha256,
+      judge_code_sha256: "c",
+      problems: []
+    }
+
+    stub(Judge.Mock, :health, fn -> {:ok, status} end)
 
     level = Logger.level()
     Logger.configure(level: :debug)
@@ -44,15 +51,6 @@ defmodule FluencyLabWeb.DrillPrivacyTest do
     stub(Judge.Mock, :judge, fn _item, answer, version ->
       {:ok, verdict(:errado, version, hits: [hit("R-A", answer)])}
     end)
-  end
-
-  defp open(conn) do
-    {:ok, view, _html} = live(conn, ~p"/drill")
-    view
-  end
-
-  defp say(view, text) do
-    view |> form("form[phx-submit=submit]", %{answer: text}) |> render_submit()
   end
 
   # Deixa a dica na tela, com a primeira fala na sessão, e derruba o LiveView no envio seguinte.
@@ -131,6 +129,42 @@ defmodule FluencyLabWeb.DrillPrivacyTest do
       assert report =~ "terminating"
       assert report =~ ~s(name: "feedback_page")
       refute Regex.replace(~r/HANDLE EVENT.*\n.*Parameters.*\n/, report, "") =~ "xqz"
+    end
+
+    test "numa queda no mount da dica reaberta: a fala não vai para o HTML puro nem para o log",
+         %{
+           conn: conn
+         } do
+      stub_wrong()
+      view = open(conn)
+      say(view, @first)
+      stop(view)
+
+      # A primeira resposta, em HTML puro, reabre a dica sem a fala.
+      static = conn |> get(~p"/drill") |> html_response(200)
+      assert static =~ "reminder R-A"
+      refute static =~ "xqz"
+
+      # No mount conectado, a dica reaberta cai, com uma mensagem que traz a fala.
+      stub(Judge.Mock, :health, fn -> raise "boom with #{@first}" end)
+      Process.flag(:trap_exit, true)
+
+      report =
+        capture_log([level: :debug], fn ->
+          catch_exit(live(conn, ~p"/drill"))
+          Logger.flush()
+        end)
+
+      # A sentinela: o relatório é mesmo o do join do LiveView, com a última mensagem e o motivo.
+      assert report =~ "terminating"
+      assert report =~ "Last message"
+      assert report =~ "join:"
+      assert report =~ "lv:"
+      assert report =~ "RuntimeError"
+      assert report =~ "with the details hidden"
+
+      refute report =~ @first
+      refute report =~ "xqz"
     end
 
     test "o tradutor só mexe no relatório de um LiveView" do

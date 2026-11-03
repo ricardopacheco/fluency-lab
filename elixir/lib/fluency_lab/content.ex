@@ -57,7 +57,19 @@ defmodule FluencyLab.Content do
   @spec current_load() :: Load.t() | nil
   def current_load, do: Repo.one(from l in Load, order_by: [desc: l.id], limit: 1)
 
-  @doc "A versão em uso (regra 6 da carga), a que `FluencyLab.Judge.judge/3` recebe."
+  @doc """
+  A carga em uso, como `current_load/0`, ou `{:error, :no_pack}` antes da primeira. O pacote que
+  `FluencyLab.Judge.judge/3` recebe sai dela, por `FluencyLab.Content.Load.pack/1`.
+  """
+  @spec fetch_current_load() :: {:ok, Load.t()} | {:error, :no_pack}
+  def fetch_current_load do
+    case current_load() do
+      nil -> {:error, :no_pack}
+      load -> {:ok, load}
+    end
+  end
+
+  @doc "A versão em uso (regra 6 da carga)."
   @spec current_version() :: String.t() | nil
   def current_version,
     do: Repo.one(from l in Load, order_by: [desc: l.id], limit: 1, select: l.version)
@@ -65,6 +77,18 @@ defmodule FluencyLab.Content do
   @doc "O item com a versão atual, em `current_version`, mesmo aposentado."
   @spec get_item(String.t()) :: Item.t() | nil
   def get_item(id), do: Item |> Repo.get(id) |> Repo.preload(:current_version)
+
+  @doc """
+  O item que ainda se pratica, com a versão atual em `current_version`. Devolve `{:ok, %Item{}}` ou o
+  erro `:unknown_item`, se ele nunca existiu, ou `:retired_item`, se saiu do pacote (regra 4 da carga).
+  """
+  @spec fetch_active_item(String.t()) :: {:ok, Item.t()} | {:error, :unknown_item | :retired_item}
+  def fetch_active_item(id) do
+    case get_item(id) do
+      nil -> {:error, :unknown_item}
+      item -> if Item.retired?(item), do: {:error, :retired_item}, else: {:ok, item}
+    end
+  end
 
   @doc "Uma versão exata, a que uma tentativa praticou."
   @spec get_item_version(integer()) :: ItemVersion.t() | nil
@@ -97,25 +121,30 @@ defmodule FluencyLab.Content do
   end
 
   @doc """
-  Compara a versão carregada com a do `Judge` (regra 8 da carga). `health/0` não recebe versão, então a
-  conta é feita aqui. Não chama o `reload` do `Judge`, e não desfaz nada.
+  Compara o pacote carregado com o do `Judge`, pela versão e pelo `content_sha256` (regra 8 da carga).
+  `health/0` não recebe pacote, então a conta é feita aqui. Não chama o `reload` do `Judge`, e não
+  desfaz nada.
+
+  Devolve `{:ok, pacote}`, no formato de `FluencyLab.Judge.pack()`, ou o erro
+  `{:different_pack, %{loaded: pacote | nil, judge: pacote}}`, `{:no_pack, problemas}`,
+  `{:unavailable, motivo}` ou `:out_of_contract`.
   """
   @spec judge_status() ::
-          {:ok, String.t()}
+          {:ok, Judge.pack()}
           | {:error,
-             {:different_version, %{loaded: String.t() | nil, judge: String.t()}}
+             {:different_pack, %{loaded: Judge.pack() | nil, judge: Judge.pack()}}
              | {:no_pack, [String.t()]}
              | {:unavailable, term()}
              | :out_of_contract}
   def judge_status do
-    loaded = current_version()
+    loaded = with %Load{} = load <- current_load(), do: Load.pack(load)
 
     case Judge.health() do
-      {:ok, %Status{pack_version: ^loaded}} when is_binary(loaded) ->
-        {:ok, loaded}
-
-      {:ok, %Status{pack_version: judge}} ->
-        {:error, {:different_version, %{loaded: loaded, judge: judge}}}
+      {:ok, %Status{} = status} ->
+        case Status.pack(status) do
+          ^loaded when is_map(loaded) -> {:ok, loaded}
+          judge -> {:error, {:different_pack, %{loaded: loaded, judge: judge}}}
+        end
 
       {:error, {:no_pack, %Status{problems: problems}}} ->
         {:error, {:no_pack, problems}}

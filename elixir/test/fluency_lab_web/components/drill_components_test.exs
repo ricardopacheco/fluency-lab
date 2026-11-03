@@ -131,6 +131,29 @@ defmodule FluencyLabWeb.DrillComponentsTest do
       refute html =~ "<form"
       refute html =~ "<input"
     end
+
+    test "sem o LiveView conectado, a dica não traz a fala nem as fichas que saem dela" do
+      session =
+        :cue_pt
+        |> session()
+        |> submit!(
+          judged(:errado,
+            you: "Yes, xqz I'm",
+            hits: [FluencyLab.AttemptsFixtures.hit("P-CONTRACTIONS", "Yes, xqz I'm")],
+            rules: [rich_rule("P-CONTRACTIONS")]
+          )
+        )
+
+      assert Session.view(session).opens_cards == ["I'm"]
+
+      html = stage(session, connected: false)
+      refute html =~ "xqz"
+      refute html =~ ~s(id="you")
+      refute html =~ "opens-cards"
+      assert html =~ "reminder P-CONTRACTIONS"
+
+      assert stage(session) =~ "xqz"
+    end
   end
 
   describe "os avisos" do

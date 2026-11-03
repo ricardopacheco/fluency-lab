@@ -13,6 +13,8 @@ defmodule FluencyLab.Judge.PrivacyTest do
   alias FluencyLab.Judge.{HTTP, Hit, Verdict}
 
   @version "2026.10.31-1"
+  @sha String.duplicate("0", 64)
+  @pack %{version: @version, content_sha256: @sha}
   @plug {Req.Test, __MODULE__}
   @secret "xqzsegredodousuario"
 
@@ -34,34 +36,83 @@ defmodule FluencyLab.Judge.PrivacyTest do
   # O que o serviço faria de pior: repetir a resposta em todo campo de texto de cada corpo.
   @echoes [
     {"veredito com a fala no span", 200,
-     %{"pack_version" => @version, "result" => "errado", "hits" => [@hit], "review" => []}},
+     %{
+       "pack_version" => @version,
+       "content_sha256" => @sha,
+       "result" => "errado",
+       "hits" => [@hit],
+       "review" => []
+     }},
     {"result com a fala", 200,
-     %{"pack_version" => @version, "result" => @secret, "hits" => [], "review" => []}},
+     %{
+       "pack_version" => @version,
+       "content_sha256" => @sha,
+       "result" => @secret,
+       "hits" => [],
+       "review" => []
+     }},
     {"review com a fala", 200,
-     %{"pack_version" => @version, "result" => "certo", "hits" => [], "review" => [@secret]}},
+     %{
+       "pack_version" => @version,
+       "content_sha256" => @sha,
+       "result" => "certo",
+       "hits" => [],
+       "review" => [@secret]
+     }},
     {"achado torto com a fala", 200,
      %{
        "pack_version" => @version,
+       "content_sha256" => @sha,
        "result" => "errado",
        "hits" => [%{"span" => @secret}],
        "review" => []
      }},
     {"versão com a fala", 200,
-     %{"pack_version" => @secret, "result" => "certo", "hits" => [], "review" => []}},
+     %{
+       "pack_version" => @secret,
+       "content_sha256" => @sha,
+       "result" => "certo",
+       "hits" => [],
+       "review" => []
+     }},
+    {"content_sha256 com a fala", 200,
+     %{
+       "pack_version" => @version,
+       "content_sha256" => @secret,
+       "result" => "certo",
+       "hits" => [],
+       "review" => []
+     }},
     {"item desconhecido com a fala", 404,
-     %{"pack_version" => @version, "error" => "unknown_item", "answer" => @secret}},
+     %{
+       "pack_version" => @version,
+       "content_sha256" => @sha,
+       "error" => "unknown_item",
+       "answer" => @secret
+     }},
     {"sem pacote com a fala em problems", 503,
-     %{"pack_version" => nil, "error" => "no_pack", "problems" => [@secret]}},
+     %{
+       "pack_version" => nil,
+       "content_sha256" => nil,
+       "error" => "no_pack",
+       "problems" => [@secret]
+     }},
     {"pedido inválido com a fala no detalhe", 422,
      %{
        "pack_version" => @version,
+       "content_sha256" => @sha,
        "error" => "invalid_request",
        "detail" => [
          %{"loc" => ["body", @secret], "type" => @secret, "msg" => @secret, "input" => @secret}
        ]
      }},
     {"corpo grande com a fala", 413,
-     %{"pack_version" => @version, "error" => "body_too_large", "answer" => @secret}},
+     %{
+       "pack_version" => @version,
+       "content_sha256" => @sha,
+       "error" => "body_too_large",
+       "answer" => @secret
+     }},
     {"status estranho com a fala", 500, %{"detail" => @secret}}
   ]
 
@@ -73,13 +124,13 @@ defmodule FluencyLab.Judge.PrivacyTest do
         |> Req.Test.json(unquote(Macro.escape(body)))
       end)
 
-      assert_private(fn -> HTTP.judge("W01-001", @secret, @version, plug: @plug) end)
+      assert_private(fn -> HTTP.judge("W01-001", @secret, @pack, plug: @plug) end)
     end
   end
 
   test "o serviço devolve a fala fora de JSON" do
     Req.Test.stub(__MODULE__, &Req.Test.text(&1, @secret))
-    assert_private(fn -> HTTP.judge("W01-001", @secret, @version, plug: @plug) end)
+    assert_private(fn -> HTTP.judge("W01-001", @secret, @pack, plug: @plug) end)
 
     Req.Test.stub(__MODULE__, fn conn ->
       conn
@@ -87,28 +138,35 @@ defmodule FluencyLab.Judge.PrivacyTest do
       |> Plug.Conn.send_resp(200, "{" <> @secret)
     end)
 
-    assert_private(fn -> HTTP.judge("W01-001", @secret, @version, plug: @plug) end)
+    assert_private(fn -> HTTP.judge("W01-001", @secret, @pack, plug: @plug) end)
   end
 
   test "o serviço está fora" do
     Req.Test.stub(__MODULE__, &Req.Test.transport_error(&1, :econnrefused))
 
-    assert_private(fn -> HTTP.judge("W01-001", @secret, @version, plug: @plug) end)
+    assert_private(fn -> HTTP.judge("W01-001", @secret, @pack, plug: @plug) end)
   end
 
   test "a resposta com binário inválido ou de outro tipo volta como erro, sem exceção" do
     assert_private(fn ->
-      HTTP.judge("W01-001", <<0xFF, @secret::binary>>, @version, plug: @plug)
+      HTTP.judge("W01-001", <<0xFF, @secret::binary>>, @pack, plug: @plug)
     end)
 
     assert_private(fn ->
-      HTTP.judge("W01-001", String.to_charlist(@secret), @version, plug: @plug)
+      HTTP.judge("W01-001", String.to_charlist(@secret), @pack, plug: @plug)
     end)
   end
 
   test "o span chega a quem chama, mas não ao inspect" do
     hit = %Hit{linter: "L", rule_id: "R", type: "t", span: @secret, start: 0, end: 19}
-    verdict = %Verdict{result: :errado, hits: [hit], review: [], pack_version: @version}
+
+    verdict = %Verdict{
+      result: :errado,
+      hits: [hit],
+      review: [],
+      pack_version: @version,
+      content_sha256: @sha
+    }
 
     assert hit.span == @secret
     refute inspect(hit) =~ @secret

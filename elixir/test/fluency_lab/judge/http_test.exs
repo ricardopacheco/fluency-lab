@@ -8,8 +8,16 @@ defmodule FluencyLab.Judge.HTTPTest do
   @other_version "2026.11.02-3"
   @plug {Req.Test, __MODULE__}
   @sha String.duplicate("0", 64)
+  @other_sha String.duplicate("1", 64)
+  @pack %{version: @version, content_sha256: @sha}
 
-  @verdict %{"pack_version" => @version, "result" => "certo", "hits" => [], "review" => []}
+  @verdict %{
+    "pack_version" => @version,
+    "content_sha256" => @sha,
+    "result" => "certo",
+    "hits" => [],
+    "review" => []
+  }
   @hit %{
     "linter" => "LN-A-AN",
     "rule_id" => "R-ART-AN",
@@ -25,50 +33,119 @@ defmodule FluencyLab.Judge.HTTPTest do
     end)
   end
 
-  defp judge(answer \\ "I need to sleep.", version \\ @version) do
-    HTTP.judge("W01-001", answer, version, plug: @plug)
+  defp judge(answer \\ "I need to sleep.", pack \\ @pack) do
+    HTTP.judge("W01-001", answer, pack, plug: @plug)
   end
 
-  describe "a versão do pacote (regra 8 da carga)" do
+  describe "o pacote (regra 8 da carga)" do
     test "com outra versão, um veredito não é entregue" do
       serve(%{@verdict | "pack_version" => @other_version})
 
-      assert judge() == {:error, {:pack_mismatch, %{expected: @version, got: @other_version}}}
+      assert judge() ==
+               {:error,
+                {:pack_mismatch,
+                 %{expected: @pack, got: %{version: @other_version, content_sha256: @sha}}}}
     end
 
-    test "um 404 de outra versão fala do pacote, não do item" do
-      serve(404, %{"pack_version" => @other_version, "error" => "unknown_item"})
+    test "com a mesma versão e outro content_sha256, também não" do
+      serve(%{@verdict | "content_sha256" => @other_sha})
 
-      assert {:error, {:pack_mismatch, _}} = judge()
+      assert judge() ==
+               {:error,
+                {:pack_mismatch, %{expected: @pack, got: %{@pack | content_sha256: @other_sha}}}}
     end
 
-    test "um 422 e um 413 de outra versão também" do
-      detail = [%{"loc" => ["body", "answer"], "type" => "missing", "msg" => "m"}]
+    test "o app com outro conteúdo na mesma versão é o mesmo caso, do outro lado" do
+      serve(@verdict)
+      app = %{@pack | content_sha256: @other_sha}
 
-      serve(422, %{
+      assert judge("I need to sleep.", app) ==
+               {:error, {:pack_mismatch, %{expected: app, got: @pack}}}
+    end
+
+    test "um 404 de outro pacote fala do pacote, não do item" do
+      serve(404, %{
         "pack_version" => @other_version,
-        "error" => "invalid_request",
-        "detail" => detail
+        "content_sha256" => @sha,
+        "error" => "unknown_item"
       })
 
       assert {:error, {:pack_mismatch, _}} = judge()
 
-      serve(413, %{"pack_version" => @other_version, "error" => "body_too_large"})
+      serve(404, %{
+        "pack_version" => @version,
+        "content_sha256" => @other_sha,
+        "error" => "unknown_item"
+      })
+
       assert {:error, {:pack_mismatch, _}} = judge()
+    end
+
+    test "um 422 e um 413 de outro pacote também" do
+      detail = [%{"loc" => ["body", "answer"], "type" => "missing", "msg" => "m"}]
+
+      for {version, sha} <- [{@other_version, @sha}, {@version, @other_sha}] do
+        serve(422, %{
+          "pack_version" => version,
+          "content_sha256" => sha,
+          "error" => "invalid_request",
+          "detail" => detail
+        })
+
+        assert {:error, {:pack_mismatch, _}} = judge()
+
+        serve(413, %{
+          "pack_version" => version,
+          "content_sha256" => sha,
+          "error" => "body_too_large"
+        })
+
+        assert {:error, {:pack_mismatch, _}} = judge()
+      end
     end
 
     test "um 422 e um 413 sem pacote carregado valem como tais" do
       detail = [%{"loc" => ["body", "item_id"], "type" => "missing", "msg" => "m"}]
-      serve(422, %{"pack_version" => nil, "error" => "invalid_request", "detail" => detail})
+
+      serve(422, %{
+        "pack_version" => nil,
+        "content_sha256" => nil,
+        "error" => "invalid_request",
+        "detail" => detail
+      })
+
       assert judge() == {:error, :invalid_request}
 
-      serve(413, %{"pack_version" => nil, "error" => "body_too_large"})
+      serve(413, %{"pack_version" => nil, "content_sha256" => nil, "error" => "body_too_large"})
       assert judge() == {:error, :answer_too_long}
     end
 
-    test "uma versão fora do formato é resposta fora do contrato" do
-      serve(%{@verdict | "pack_version" => "qualquer coisa"})
+    test "uma versão ou um content_sha256 fora do formato é resposta fora do contrato" do
+      for body <- [
+            %{@verdict | "pack_version" => "qualquer coisa"},
+            %{@verdict | "content_sha256" => "curto"},
+            %{@verdict | "content_sha256" => String.upcase(@other_sha <> "a")},
+            Map.delete(@verdict, "content_sha256")
+          ] do
+        serve(body)
+        assert judge() == {:error, :out_of_contract}
+      end
+    end
 
+    test "a versão e o content_sha256 são null juntos, ou nenhum" do
+      serve(%{@verdict | "content_sha256" => nil})
+      assert judge() == {:error, :out_of_contract}
+
+      serve(503, %{
+        "pack_version" => nil,
+        "content_sha256" => @sha,
+        "error" => "no_pack",
+        "problems" => ["p"]
+      })
+
+      assert judge() == {:error, :out_of_contract}
+
+      serve(503, %{"pack_version" => nil, "error" => "no_pack", "problems" => ["p"]})
       assert judge() == {:error, :out_of_contract}
     end
   end
@@ -86,20 +163,23 @@ defmodule FluencyLab.Judge.HTTPTest do
       assert_raise ArgumentError, fn -> String.to_existing_atom(new_review) end
     end
 
-    for {name, body} <- [
-          {"sem result", %{"pack_version" => "2026.10.31-1", "hits" => [], "review" => []}},
-          {"sem hits", %{"pack_version" => "2026.10.31-1", "result" => "certo", "review" => []}},
-          {"sem review", %{"pack_version" => "2026.10.31-1", "result" => "certo", "hits" => []}},
-          {"sem versão", %{"result" => "certo", "hits" => [], "review" => []}},
-          {"versão null num veredito",
-           %{"pack_version" => nil, "result" => "certo", "hits" => [], "review" => []}},
-          {"hits não é lista",
-           %{"pack_version" => "2026.10.31-1", "result" => "certo", "hits" => "x", "review" => []}},
-          {"review não é lista",
-           %{"pack_version" => "2026.10.31-1", "result" => "certo", "hits" => [], "review" => "x"}}
+    for {name, change} <- [
+          {"sem result", {:delete, "result"}},
+          {"sem hits", {:delete, "hits"}},
+          {"sem review", {:delete, "review"}},
+          {"sem versão", {:delete, "pack_version"}},
+          {"versão null num veredito", {:put, %{"pack_version" => nil, "content_sha256" => nil}}},
+          {"hits não é lista", {:put, %{"hits" => "x"}}},
+          {"review não é lista", {:put, %{"review" => "x"}}}
         ] do
       test "200 #{name}" do
-        serve(unquote(Macro.escape(body)))
+        body =
+          case unquote(Macro.escape(change)) do
+            {:delete, key} -> Map.delete(@verdict, key)
+            {:put, fields} -> Map.merge(@verdict, fields)
+          end
+
+        serve(body)
 
         assert judge() == {:error, :out_of_contract}
       end
@@ -123,7 +203,10 @@ defmodule FluencyLab.Judge.HTTPTest do
     test "um achado bom vira %Hit{}, e campo a mais não atrapalha" do
       serve(%{@verdict | "hits" => [Map.put(@hit, "novo", 1)]})
 
-      assert {:ok, %Verdict{hits: [%Hit{span: "a engineer", start: 4, end: 14}]}} = judge()
+      assert {:ok, %Verdict{hits: [%Hit{span: "a engineer", start: 4, end: 14}]} = verdict} =
+               judge()
+
+      assert Verdict.pack(verdict) == @pack
     end
 
     test "um 404 de outra rota, sem o formato do contrato, não é item desconhecido" do
@@ -133,19 +216,33 @@ defmodule FluencyLab.Judge.HTTPTest do
     end
 
     test "status que o contrato não tem" do
-      serve(500, %{"pack_version" => @version, "error" => "unknown_item"})
+      serve(500, %{
+        "pack_version" => @version,
+        "content_sha256" => @sha,
+        "error" => "unknown_item"
+      })
 
       assert judge() == {:error, :out_of_contract}
     end
 
     test "503 de julgamento com versão" do
-      serve(503, %{"pack_version" => @version, "error" => "no_pack", "problems" => ["p"]})
+      serve(503, %{
+        "pack_version" => @version,
+        "content_sha256" => @sha,
+        "error" => "no_pack",
+        "problems" => ["p"]
+      })
 
       assert judge() == {:error, :out_of_contract}
     end
 
     test "422 sem detalhe" do
-      serve(422, %{"pack_version" => @version, "error" => "invalid_request", "detail" => []})
+      serve(422, %{
+        "pack_version" => @version,
+        "content_sha256" => @sha,
+        "error" => "invalid_request",
+        "detail" => []
+      })
 
       assert judge() == {:error, :out_of_contract}
     end
@@ -164,14 +261,23 @@ defmodule FluencyLab.Judge.HTTPTest do
     end
 
     test "saúde e recarga com corpo torto" do
-      ok = %{"status" => "ok", "pack_version" => @version, "judge_code_sha256" => @sha}
+      ok = %{
+        "status" => "ok",
+        "pack_version" => @version,
+        "content_sha256" => @sha,
+        "judge_code_sha256" => @sha
+      }
 
       for body <- [
             %{ok | "judge_code_sha256" => "curto"},
+            %{ok | "content_sha256" => "curto"},
             %{ok | "status" => "novo"},
             %{ok | "pack_version" => nil},
+            %{ok | "content_sha256" => nil},
+            %{ok | "pack_version" => nil, "content_sha256" => nil},
             Map.put(ok, "problems", ["p"]),
             Map.delete(ok, "judge_code_sha256"),
+            Map.delete(ok, "content_sha256"),
             %{}
           ] do
         serve(body)
@@ -180,27 +286,47 @@ defmodule FluencyLab.Judge.HTTPTest do
         assert HTTP.reload(plug: @plug) == {:error, :out_of_contract}
       end
 
-      for body <- [ok, Map.delete(%{ok | "status" => "unavailable"}, "pack_version")] do
+      unavailable = %{ok | "status" => "unavailable"}
+
+      for body <- [
+            ok,
+            Map.delete(unavailable, "pack_version"),
+            Map.put(%{unavailable | "pack_version" => nil}, "problems", ["p"])
+          ] do
         serve(503, body)
         assert HTTP.health(plug: @plug) == {:error, :out_of_contract}
       end
 
-      serve(503, %{ok | "status" => "unavailable"} |> Map.put("problems", ["p"]))
+      serve(503, Map.put(unavailable, "problems", ["p"]))
       assert HTTP.health(plug: @plug) == {:error, :out_of_contract}
 
       serve(409, %{ok | "status" => "rejected"} |> Map.put("problems", []))
       assert HTTP.reload(plug: @plug) == {:error, :out_of_contract}
     end
 
-    test "recarga recusada sem nada carregado traz a versão null" do
+    test "a saúde traz o pacote do serviço" do
+      serve(%{
+        "status" => "ok",
+        "pack_version" => @version,
+        "content_sha256" => @other_sha,
+        "judge_code_sha256" => @sha
+      })
+
+      assert {:ok, %Status{} = status} = HTTP.health(plug: @plug)
+      assert Status.pack(status) == %{version: @version, content_sha256: @other_sha}
+    end
+
+    test "recarga recusada sem nada carregado traz a versão e o content_sha256 null" do
       serve(409, %{
         "status" => "rejected",
         "pack_version" => nil,
+        "content_sha256" => nil,
         "judge_code_sha256" => @sha,
         "problems" => ["p"]
       })
 
-      assert {:error, {:rejected, %Status{pack_version: nil, problems: ["p"]}}} =
+      assert {:error,
+              {:rejected, %Status{pack_version: nil, content_sha256: nil, problems: ["p"]}}} =
                HTTP.reload(plug: @plug)
     end
   end
@@ -218,7 +344,8 @@ defmodule FluencyLab.Judge.HTTPTest do
       assert judge(nil) == {:error, :invalid_request}
       assert judge(~c"charlist") == {:error, :invalid_request}
       assert judge("x", nil) == {:error, :invalid_request}
-      assert HTTP.judge(nil, "x", @version, plug: @plug) == {:error, :invalid_request}
+      assert HTTP.judge(nil, "x", @pack, plug: @plug) == {:error, :invalid_request}
+      assert HTTP.judge("W01-001", "x", @version, plug: @plug) == {:error, :invalid_request}
     end
   end
 
@@ -241,7 +368,12 @@ defmodule FluencyLab.Judge.HTTPTest do
       Req.Test.expect(__MODULE__, 1, fn conn ->
         conn
         |> Plug.Conn.put_status(503)
-        |> Req.Test.json(%{"pack_version" => nil, "error" => "no_pack", "problems" => ["p"]})
+        |> Req.Test.json(%{
+          "pack_version" => nil,
+          "content_sha256" => nil,
+          "error" => "no_pack",
+          "problems" => ["p"]
+        })
       end)
 
       assert judge() == {:error, :no_pack}
@@ -270,7 +402,7 @@ defmodule FluencyLab.Judge.HTTPTest do
 
       {elapsed, result} =
         :timer.tc(
-          fn -> HTTP.judge("W01-001", "x", @version, base_url: "http://127.0.0.1:#{port}") end,
+          fn -> HTTP.judge("W01-001", "x", @pack, base_url: "http://127.0.0.1:#{port}") end,
           :millisecond
         )
 

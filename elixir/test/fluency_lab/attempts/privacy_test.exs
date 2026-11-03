@@ -36,11 +36,11 @@ defmodule FluencyLab.Attempts.PrivacyTest do
     attempt_attrs(
       @item,
       :errado,
-      @pack,
+      loaded_pack(),
       Keyword.merge(
         [
-          verdict: verdict(:errado, @pack, hits: [hit("R-A", @span)]),
-          proof_verdict: verdict(:errado, @pack, hits: [hit("R-A", @proof_span)]),
+          verdict: verdict(:errado, loaded_pack(), hits: [hit("R-A", @span)]),
+          proof_verdict: verdict(:errado, loaded_pack(), hits: [hit("R-A", @proof_span)]),
           transcripts: %Transcripts{display: @display, proof: @proof}
         ],
         overrides
