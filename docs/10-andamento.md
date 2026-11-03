@@ -41,14 +41,24 @@ Ao retomar, comece por aqui. Ao encerrar uma sessão, atualize este arquivo. Aqu
    - **A fatia 9** foi uma revisão da branch inteira pelos três agentes, com as correções aprovadas pelo usuário.
    - **Conferido pelo usuário:** o teste da tela no navegador em 2026-11-02, e o Docker, com o Judge no mesmo pacote e sem o aviso do `libsctp.so.1`, em 2026-11-03.
 
-   **A próxima entrega do app ainda será definida em par.**
+   **A segunda entrega é a voz no drill** (item 62), na branch `feat/voz-no-drill`, para entrar como `v0.10.0`. Antes dela vem a `v0.9.0`, na branch `docs/readme-e-entrega-2`, que reorganiza o README em Overview e Setup e registra as decisões de 2026-11-03 (itens 7, 8, 37, 49, 62 e 63).
+   - **As 5 fatias:**
+     1. o contrato do serviço de transcrição e o `Speech` real, contra um serviço falso;
+     2. o botão de gravar, as gravações em FLAC em `storage/` e a tela do roteiro;
+     3. o serviço de transcrição com os modelos candidatos, no Docker;
+     4. o benchmark com as 119 gravações do usuário e a escolha dos modelos em par;
+     5. a integração, o tempo de resposta e o HTTPS.
+
+     As fatias 1 e 2 são feitas aqui, e as 3 a 5 no Dell, com o Claude Code de lá.
+   - **Antes da fatia 3:** o usuário cria o remoto privado, clona o projeto no Dell e configura o Dell, seguindo o "Setup" do README.
+   - **Antes da fatia 5:** o usuário confere no Pi-hole os nomes do DNS local do Dell e dos aparelhos.
    - **Ao retomar:**
      - cada fatia passa por um agente especializado, é conferida pelo Claude e apresentada ao usuário, e só tem commit depois da aprovação dele;
-     - o Docker não está disponível onde o Claude trabalha, então só o usuário roda o `docker compose up --build`, fora do ai-jail. O Docker dele é rootless, e o `.env` dele já tem `APP_USER=0`;
+     - no PC de desenvolvimento, o Docker não está disponível para o Claude, então só o usuário roda o `docker compose up --build`, fora do ai-jail. O Docker dele é rootless, e o `.env` dele já tem `APP_USER=0`;
      - depois de mudar o código do julgamento: commit, `make_pack` (por `bin/mise-local exec --`), `docker compose up --build` e a carga do pacote. O pacote atual é o `2026.10.31-2`.
    - **Para testar o fluxo no navegador:** só com `mix phx.server`, porque a release do Docker não tem `Speech` e mostra um aviso. Os passos estão em `elixir/README.md`, "Para testar na máquina".
    - **Telas futuras do drill:** pedir o item por `next_session/1`, e não por `start/2`. Um `start` direto num item que já contou numa carga anterior do mesmo dia abre na pista, e a nova tentativa entraria na média.
-   - **Antes do `Speech` real:** decidir o que fazer com `:answer_too_long` e `:invalid_request`, que hoje viram `{:judge, _}` e deixam a sessão parada (proposta: tratar como não reconhecida).
+   - **Na fatia 1 da voz:** decidir o que fazer com `:answer_too_long` e `:invalid_request`, que hoje viram `{:judge, _}` e deixam a sessão parada (proposta: tratar como não reconhecida).
    - **Com o detector de autocorreção:** de onde vem o lembrete breve (*work → works*), que hoje não tem dado.
    - **Com o usuário:** revisar as demais mensagens fixas em português, traduzidas pela agente (`elixir/priv/gettext/pt/LC_MESSAGES/default.po`). As 5 que o botão PT mostra na dica e as 3 da sessão desatualizada foram aprovadas em 2026-11-03.
    - **Pendências da revisão da fatia 9** (usuário, 2026-11-03):
@@ -66,15 +76,21 @@ Ao retomar, comece por aqui. Ao encerrar uma sessão, atualize este arquivo. Aqu
    - no manifesto, a transcrição do episódio não tem checksum, e a entrada do episódio não tem `fetched_at`;
    - a revisão diária fica, por enquanto, como no doc 04: um comando rodado à mão. Rever o melhor caminho ao implementar (usuário, 2026-10-30);
    - ao finalizar o app, o usuário revê se o mise continua por `bin/mise-local`, com tudo em `tmp/mise`, ou passa a rodar normalmente (usuário, 2026-10-31).
-5. **Pré-requisito para estudar com o MVP**, que é só fala (Fase 0 do [README](../README.md#roadmap)): o Dell já está pronto para IA e pode entrar no desenvolvimento (usuário, 2026-10-27). Falta escolher e configurar o modelo de transcrição, pelo benchmark com as gravações do usuário (`data/golden-set/RECORDING.md`, item 8). O HTTPS local, com certificado próprio, é feito quando o app for testado de fato nos aparelhos (usuário, 2026-10-27); sem ele, o Chrome não libera o microfone. Quando o áudio das fichas for gerado, o usuário ouve os 210 da voz americana antes de eles entrarem.
+5. **O que falta para estudar com o MVP, além da voz** (Fase 1 do [README](../README.md#roadmap); item 49):
+   - o áudio do conteúdo: o Kokoro, com o Gemini de reserva. Quando o áudio das fichas for gerado, o usuário ouve os 210 da voz americana antes de eles entrarem;
+   - a repetição espaçada (SM-2) e a tela Hoje;
+   - o backup e a restauração;
+   - a revisão diária.
+
+   O Dell está pronto para ser configurado (usuário, 2026-11-03). A transcrição roda no processador, então a voz não precisa do driver nem do CUDA, que só entram com o LLM, na Fase 4.
 6. **Depois:**
    - avaliar skills do Claude Code para Elixir e Python, no momento certo. Nenhuma das encontradas é oficial; ler o conteúdo antes de adotar, evitar *hooks* de terceiros e preferir uma skill nossa em `.claude/skills/` (usuário, 2026-10-30);
    - fala conectada (item 60), conteúdo avançado, na branch `content/fala-conectada`, depois do início da construção do app;
    - no dicionário: expressões comuns e *phrasal verbs*, com texto, áudio e exemplos, e uma forma de trazer conteúdo de redes sociais, com cuidado com a licença e a qualidade, porque ele não vem revisado (item 55);
-   - lembretes extras e repositório remoto, adiados pelo usuário em 2026-10-27;
+   - lembretes extras, adiados pelo usuário em 2026-10-27;
    - ao integrar o LLM (Fase 4): uma tarefa para os ajustes e a calibração (prompt, configuração, personas, nível) e para decidir se entram ferramentas (item 12);
    - dicas de ouro na conversa (item 48, Fase 4);
-   - pesquisar mais áudio real pronto, para os drills da Fase 2 (usuário, 2026-10-27);
+   - pesquisar mais áudio real pronto, para os drills da Fase 2 (usuário, 2026-10-27). O usuário propõe trechos curtos de vídeos do YouTube, só o áudio, para fins educacionais (2026-11-03). A decidir na Fase 2: os termos do YouTube proíbem baixar sem um botão de download, mesmo um trecho curto, e a lei brasileira permite citar trechos para estudo, com a fonte (ponto levantado pelo Claude). Cada trecho guarda a fonte e a licença, como todo item;
    - definir o critério do estágio 2 do domínio, com semanas de dados reais e flags revisadas;
    - distribuir as até 3h diárias entre os blocos do doc 02, com os dados de uso (item 3);
    - na implementação: a forma exata de medir o tempo praticado por atividade (item 3);
