@@ -10,6 +10,9 @@ defmodule FluencyLab.Application do
     # A data de cada tentativa sai deste fuso: sem ele válido, é melhor nem subir.
     FluencyLab.Attempts.Clock.validate!()
 
+    # A fala do usuário fica fora do relatório de crash de um LiveView (regra 1).
+    Logger.add_translator({FluencyLabWeb.LogPrivacy, :translate})
+
     children = [
       FluencyLabWeb.Telemetry,
       FluencyLab.Repo,

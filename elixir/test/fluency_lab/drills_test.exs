@@ -705,6 +705,67 @@ defmodule FluencyLab.DrillsTest do
   end
 end
 
+defmodule FluencyLab.DrillsPracticedTest do
+  @moduledoc "As frases do tema na barra lateral (docs/07, item 58)."
+  use FluencyLab.DataCase, async: false
+
+  import FluencyLab.AttemptsFixtures
+  import FluencyLab.ContentFixtures
+  import FluencyLab.DrillsFixtures
+
+  alias FluencyLab.Attempts
+  alias FluencyLab.Content
+  alias FluencyLab.Drills
+
+  @noon ~U[2026-11-02 15:00:00Z]
+
+  setup do
+    other_theme = Map.put(rich_item(:frame), "theme", "work_interview")
+
+    content = %{
+      rich_content()
+      | items: [rich_item(:cue_pt), rich_item(:transform), other_theme, rich_item(:chunk)]
+    }
+
+    assert {:ok, _} = Content.load_pack(write_pack(packs_root(), pack(), content))
+    :ok
+  end
+
+  defp practiced(item_id, result \\ :certo) do
+    assert {:ok, _} = Attempts.record_attempt(attempt_attrs(item_id, result, pack()), now: @noon)
+  end
+
+  test "a resposta destacada dos outros itens do tema, sem o próprio e sem outro tema" do
+    practiced("T01-001")
+    practiced("T01-002")
+    practiced("T01-003")
+
+    assert {:ok, session} = Drills.start("T01-001", now: @noon)
+
+    assert Drills.practiced_in_theme(session) == ["She works at home."]
+  end
+
+  test "o que não contou não é praticado, e o limite vale" do
+    practiced("T01-002", :nao_reconhecido)
+    practiced("T01-004")
+
+    assert {:ok, session} = Drills.start("T01-001", now: @noon)
+    assert Drills.practiced_in_theme(session) == ["Let me think about that."]
+
+    practiced("T01-002")
+    assert length(Drills.practiced_in_theme(session, 1)) == 1
+  end
+
+  test "ler não grava nada" do
+    practiced("T01-002")
+    assert {:ok, session} = Drills.start("T01-001", now: @noon)
+
+    before = Attempts.support_summary("T01-002", ~D[2026-11-02])
+    Drills.practiced_in_theme(session)
+    assert Attempts.support_summary("T01-002", ~D[2026-11-02]) == before
+  end
+end
+
 defmodule FluencyLab.DrillsNoPackTest do
   use FluencyLab.DataCase, async: false
 

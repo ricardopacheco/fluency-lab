@@ -21,6 +21,7 @@ defmodule FluencyLabWeb.Router do
     pipe_through :browser
 
     get "/", PageController, :home
+    live "/drill", DrillLive
   end
 
   # Other scopes may use custom stacks.

@@ -188,6 +188,21 @@ defmodule FluencyLab.Attempts do
   end
 
   @doc """
+  Os itens que já contaram em algum dia, do praticado por último ao mais antigo. Serve às frases do tema na
+  barra lateral do drill (docs/07, item 58).
+  """
+  @spec practiced_item_ids() :: [String.t()]
+  def practiced_item_ids do
+    Repo.all(
+      from a in Attempt,
+        where: a.counted,
+        group_by: a.item_id,
+        order_by: [desc: max(a.id)],
+        select: a.item_id
+    )
+  end
+
+  @doc """
   O que não contou no dia, por item e por motivo: `%{item_id => %{not_recognized: 2, ...}}`. Com isso,
   quem conduz o drill sabe o que ficou encerrado no dia sem tentativa contada e quantos pedidos de
   repetição já foram feitos.

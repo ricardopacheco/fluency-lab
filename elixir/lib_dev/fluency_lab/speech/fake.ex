@@ -30,6 +30,9 @@ defmodule FluencyLab.Speech.Fake do
 
   def transcribe(_input), do: {:error, :invalid_input}
 
+  @impl true
+  def input_mode, do: :typed
+
   defp versions(text) do
     case String.split(text, "|", parts: 2) do
       [same] -> {same, same}

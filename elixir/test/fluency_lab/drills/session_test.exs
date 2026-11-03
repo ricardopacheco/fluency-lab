@@ -230,7 +230,13 @@ defmodule FluencyLab.Drills.SessionTest do
       assert texts(view.examples) == ["I gotta get some sleep.", "I need some sleep."]
 
       assert view.rules == [
-               %{id: "R-B", title: "Title R-B", reminder: "reminder R-B", rule_en: "rule_en R-B"}
+               %{
+                 id: "R-B",
+                 title: "Title R-B",
+                 reminder: "reminder R-B",
+                 rule_en: "rule_en R-B",
+                 wrong: [%{"wrong" => "He work.", "right" => "He works."}]
+               }
              ]
 
       assert view.hint == nil

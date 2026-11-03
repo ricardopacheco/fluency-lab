@@ -70,6 +70,13 @@ config :logger, :default_formatter,
 # Use Jason for JSON parsing in Phoenix
 config :phoenix, :json_library, Jason
 
+# O campo da resposta é a fala do usuário em texto (regra 1): fica fora dos logs de parâmetros do Phoenix e do
+# LiveView, em todo nível, e da última mensagem de um crash. O resto do crash fica em FluencyLabWeb.LogPrivacy.
+config :phoenix, :filter_parameters, ["password", "answer"]
+
+# A interface é em inglês, e o português só aparece no botão PT (docs/03, "Idioma e sotaque").
+config :fluency_lab, FluencyLabWeb.Gettext, default_locale: "en"
+
 # Import environment specific config. This must remain at the bottom
 # of this file so it overrides the configuration defined above.
 import_config "#{config_env()}.exs"

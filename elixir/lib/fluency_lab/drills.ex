@@ -126,6 +126,29 @@ defmodule FluencyLab.Drills do
     Session.resume_hint(session, attempt, read_rules(Session.fired_rule_ids(attempt)))
   end
 
+  @doc """
+  O que esta instalação aceita como resposta: `:typed`, só com o `Speech` falso, ou `:none`, na release,
+  enquanto não existe `Speech` real. A tela não oferece o que não funcionaria (docs/07, item 61).
+  """
+  @spec input_mode() :: Speech.input_mode()
+  defdelegate input_mode(), to: Speech
+
+  @doc """
+  As respostas destacadas de outros itens do mesmo tema já praticados, os mais recentes primeiro, para a
+  barra lateral (docs/07, item 58). Lê o que já existe, e nada aqui conta como apoio usado.
+  """
+  @spec practiced_in_theme(Session.t(), pos_integer()) :: [String.t()]
+  def practiced_in_theme(%Session{} = session, limit \\ 3) do
+    active = Map.new(Content.list_active_items(), &{&1.id, &1})
+
+    Attempts.practiced_item_ids()
+    |> Enum.reject(&(&1 == session.item_id))
+    |> Enum.flat_map(&List.wrap(active[&1]))
+    |> Enum.filter(&(&1.current_version.theme == session.theme))
+    |> Enum.take(limit)
+    |> Enum.map(&Session.answer_text/1)
+  end
+
   @doc "O que a tela mostra agora. Veja `FluencyLab.Drills.Session.View`."
   @spec view(Session.t()) :: Session.View.t()
   defdelegate view(session), to: Session

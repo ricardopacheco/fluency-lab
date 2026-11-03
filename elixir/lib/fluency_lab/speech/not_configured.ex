@@ -8,4 +8,7 @@ defmodule FluencyLab.Speech.NotConfigured do
 
   @impl true
   def transcribe(_input), do: {:error, :not_configured}
+
+  @impl true
+  def input_mode, do: :none
 end

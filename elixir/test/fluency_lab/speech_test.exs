@@ -7,6 +7,17 @@ defmodule FluencyLab.SpeechTest do
   @config Path.expand("../../config/config.exs", __DIR__)
   @dockerfile Path.expand("../../../Dockerfile", __DIR__)
 
+  describe "o que a instalação aceita" do
+    test "o falso aceita texto digitado, e a release não aceita nada (docs/07, item 61)" do
+      assert Fake.input_mode() == :typed
+      assert NotConfigured.input_mode() == :none
+    end
+
+    test "a configuração dos testes usa o falso, e Speech.input_mode/0 pergunta à implementação" do
+      assert Speech.input_mode() == :typed
+    end
+  end
+
   describe "a transcrição falsa" do
     test "o texto digitado vira as duas transcrições" do
       assert {:ok, %Transcription{display: "She works.", proof: "She works.", model: "fake"}} =

@@ -21,6 +21,26 @@ defmodule FluencyLabWeb.DesignTokensTest do
              ~w(breakpoint color daisy name radius size spacing type version)
   end
 
+  describe "as pendências da fonte e do foco (docs/10, fatia 8)" do
+    test "nada pede um peso que a Fira Sans do projeto não tem" do
+      files = Path.wildcard(Path.expand("../../lib/fluency_lab_web/**/*.{ex,heex}", __DIR__))
+
+      assert files != []
+
+      for file <- files, do: refute(File.read!(file) =~ ~r/font-(bold|extrabold|black)\b/, file)
+    end
+
+    test "<label class=\"input\"> tem um contorno só: o do rótulo, e o campo de dentro fica sem",
+         %{
+           css: css
+         } do
+      assert css =~
+               ~r/label\.input:focus-within\s*\{\s*outline: 2px solid var\(--color-primary\) !important/
+
+      assert css =~ ~r/label\.input input:focus-visible\s*\{\s*outline: none !important/
+    end
+  end
+
   describe "temas do daisyUI" do
     test "claro e escuro batem exatamente com os tokens", %{tokens: tokens, themes: themes} do
       assert themes["light"] == expected_theme(tokens, "light", "true", "false")

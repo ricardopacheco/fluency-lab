@@ -185,7 +185,23 @@ Proposta dos agentes, na fatia 7. O fluxo vem de [03](03-requisitos-do-app.md#fl
   - **Sem gravar nada:** a sessão sai do que a tentativa já guarda (`Session.resume_hint/3`), e o apoio aberto depois cita a tentativa original. A transcrição de prova continua fora da sessão.
   - **Outra carga no meio do dia:** não retoma, e o item fica como já contado, porque a dica pode não valer mais. O mesmo pacote de novo não é outra carga.
 - **O `Speech` falso fica em `elixir/lib_dev/`,** compilado só em desenvolvimento e nos testes (`elixirc_paths`, em `mix.exs`), e não entra na imagem, que copia só `elixir/lib`. Na release, `Speech.NotConfigured` devolve erro, e o drill não julga.
-- **A fala fora do `inspect`:** `Session`, `View` e `Speech.Transcription` mostram só o item, o estado e o modelo. A sessão guarda a transcrição de exibição e os `span` enquanto a tela os mostra, e nunca a transcrição de prova nem os vereditos. O relatório de crash do Elixir passa pelo `inspect`; um despejo cru do processo, como o `erl_crash.dump` ou o `~p` do Erlang, mostra os campos.
+- **A fala fora do `inspect`:** `Session`, `View` e `Speech.Transcription` mostram só o item, o estado e o modelo. A sessão guarda a transcrição de exibição e os `span` enquanto a tela os mostra, e nunca a transcrição de prova nem os vereditos. O relatório de crash do Elixir passa pelo `inspect`; um despejo cru do processo, como o `erl_crash.dump` ou o `~p` do Erlang, mostra os campos. No LiveView, o relatório tem outro caminho, [abaixo](#a-tela-do-drill).
+
+### A tela do drill
+
+Proposta dos agentes, na fatia 8. O desenho vem de `prototyping/esbocos/` e dos componentes de `prototyping/design-system/components/`, e o uso está no [README do app](../elixir/README.md#a-tela-do-drill).
+
+- **Sem voz nesta entrega** ([07](07-pontos-em-aberto.md), item 61): a entrada é um campo de texto, que só existe com o `Speech` falso.
+- **`Speech.input_mode/0` diz o que a instalação aceita:** `:typed` no falso e `:none` no `NotConfigured`. É um *callback* do *behaviour*, e a tela pergunta por `Drills.input_mode/0`. Assim, ela nunca oferece um campo que falharia só no envio, a resposta vem da implementação em uso e não de um teste de ambiente, e o `Speech` real entra com um valor novo, para o áudio.
+- **`:done` não tem tela própria:** o item acabou, e o drill segue para o próximo, com o aviso breve da marca interna, se houver, como no `FlowDrill` ([03](03-requisitos-do-app.md#fluxo-de-correção)). Uma tela de `:done` pediria um toque a mais em todo item, e nenhum esboço a desenha.
+- **`:self_corrected`:** a tela existe, mas só o detector chega a ela. O lembrete breve (*work → works*) não tem dado ainda.
+- **O riscado do passo 3 é um diff por palavras** (`List.myers_difference/2`), sem maiúsculas e sem pontuação. Quando menos da metade das palavras da resposta está na fala (estimativa do agente), a tela mostra a modelo e o que foi dito, separados, porque riscar tudo pareceria uma correção que ninguém escreveu.
+- **A barra lateral** ([07](07-pontos-em-aberto.md), item 58) só tem o tema até a resposta aparecer. Depois, traz a ficha, as frases do tema já praticadas e, no passo 3, o cartão de feedback. O cartão usa só os pares `wrong` da regra: o DS pede antes as frases erradas da própria pessoa, mas para elas não existe forma corrigida revisada.
+- **As fichas:** o link no feedback chama `Drills.open_card/3` e conta. A barra lateral chama `Content.get_card/1` e não conta. A regra fixa ligada à P-CONTRACTIONS oferece a ficha com um link, e só conta se a pessoa abrir.
+- **O botão PT** conta uma vez por dica: fechar e abrir de novo não é outro apoio. Traz a `rule_pt` e, pelo Gettext, a tradução das mensagens fixas do cartão.
+- **Um erro no envio** não anda a sessão nem limpa o campo: repetir é só tocar em *Send*. O aviso do `Judge` sai de `Content.judge_status/0`, ao abrir cada item, com o LiveView conectado.
+- **A fala fora dos logs, na tela:** o `filter_parameters` tem o campo `answer` e cobre o log do evento, em nível `:debug`, e a última mensagem de um crash, porque o `Inspect` de `Phoenix.Socket.Message` aplica o mesmo filtro. Ele não cobre a mensagem do erro nem os argumentos na pilha, que também podem trazer a fala. Como o `GenServer` por baixo é o do LiveView, o `format_status` não é nosso, e o caminho é um tradutor do `Logger`: `FluencyLabWeb.LogPrivacy`, que deixa do relatório só o nome do evento, o módulo da tela, o tipo do erro e a pilha, com a aridade no lugar dos argumentos. Os testes derrubam o LiveView de verdade, com o evento real.
+- **O campo só existe com o LiveView conectado:** na primeira resposta, em HTML puro, um Enter antes do JavaScript faria um GET nativo, com o texto na URL, no histórico e nos logs. Sem `phx-change`, nada sai do navegador antes do *Send*, e a recuperação de formulário, que só procura `form[phx-change]`, não reenvia o texto na reconexão.
 
 ### O fuso
 

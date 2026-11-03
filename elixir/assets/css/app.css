@@ -208,6 +208,17 @@
     outline-offset: 2px !important;
   }
 
+  /* <label class="input">: o contorno fica só no rótulo, que é a caixa visível. Sem isso, o campo de
+     dentro ganha o contorno da regra acima, e o daisyUI desenha outro no rótulo. */
+  label.input:focus-within {
+    outline: 2px solid var(--color-primary) !important;
+    outline-offset: 2px !important;
+  }
+
+  label.input input:focus-visible {
+    outline: none !important;
+  }
+
   /* Sombras fixas do daisyUI, que depth: 0 não alcança. */
   .modal-box,
   .timeline-box,

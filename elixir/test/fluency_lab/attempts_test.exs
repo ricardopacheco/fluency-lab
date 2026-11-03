@@ -809,6 +809,26 @@ defmodule FluencyLab.AttemptsTest do
     end
   end
 
+  describe "practiced_item_ids/0" do
+    test "o que já contou, em qualquer dia, do praticado por último ao mais antigo" do
+      yesterday = ~U[2026-11-01 15:00:00Z]
+
+      assert {:ok, _} =
+               Attempts.record_attempt(attempt_attrs(@other, :certo, @pack), now: yesterday)
+
+      assert {:ok, _} = Attempts.record_attempt(attempt_attrs(@item, :errado, @pack), now: @noon)
+
+      assert Attempts.practiced_item_ids() == [@item, @other]
+    end
+
+    test "o que não contou fica de fora" do
+      assert {:ok, _} =
+               Attempts.record_attempt(attempt_attrs(@item, :nao_reconhecido, @pack), now: @noon)
+
+      assert Attempts.practiced_item_ids() == []
+    end
+  end
+
   describe "as consultas" do
     test "as da nota usam índice, sem varrer o histórico" do
       for {sql, index} <- [

@@ -95,6 +95,7 @@ Os dois sobem só o banco, rodam as migrações que faltarem, carregam e compara
 | `not_counted_by_item(date)` | `%{item_id => %{motivo => quantas}}`, o que não contou no dia. `Drills.Session.closed_today?/1` diz, a partir disso, se o item foi encerrado |
 | `pending_hint(item_id, date)` | O `%Attempt{}` em que o item parou na dica depois de um primeiro erro, para reabrir a sessão perdida, ou `nil` ([docs/08](../docs/08-construcao-do-app.md#organização-de-drills-e-speech)) |
 | `pending_hint_item_ids(date)` | Um `MapSet` com os itens parados assim, que continuam na fila |
+| `practiced_item_ids()` | Os itens que já contaram em algum dia, do praticado por último ao mais antigo |
 | `support_summary(item_id, date)` | `hint_shown`, `examples_seen`, `card_opened`, `pt_opened`, `repeat_requests` e `discards` |
 
 Todas as de gravação aceitam `now:`, um instante em UTC, para os testes. A nota é arredondada para baixo, e a média do dia usa as notas já arredondadas.
@@ -131,6 +132,7 @@ Attempts.record_attempt(%{
 | Função | Sucesso | Erros |
 |---|---|---|
 | `transcribe({:typed, texto})` | `{:ok, %Transcription{display, proof, model, origin}}` | `:not_configured`, `:invalid_input`, `{:unavailable, motivo}` |
+| `input_mode()` | `:typed` no falso e `:none` na release: o que a tela pode oferecer | |
 
 No falso, `a|b` dá a transcrição de exibição `a` e a de prova `b`, com os espaços em volta tirados. `display` e `proof` ficam fora do `inspect`, e nenhum erro traz a entrada.
 
@@ -143,6 +145,8 @@ No falso, `a|b` dá a transcrição de exibição `a` e a de prova `b`, com os e
 | `queue(opts)` | `%{items: [id], done: n, total: n}`: a fila do dia, para o progresso (*19 / 25*). O item parado na dica vem na frente e não entra em `done`. |
 | `next_session(opts)` | `{:ok, %Session{}}`, `:finished` quando a fila acaba, ou `{:error, :no_pack}` |
 | `start(item_id, opts)` | `{:ok, %Session{}}` ou o erro `:no_pack`, `:unknown_item` ou `:retired_item`. Se o item parou na dica hoje, a sessão reabre em `:hint`, sem gravar nada; senão, em `:prompt`. |
+| `input_mode()` | `:typed` ou `:none`, de `Speech.input_mode/0` |
+| `practiced_in_theme(session, limite)` | As respostas destacadas de outros itens do mesmo tema já praticados, para a barra lateral. O limite padrão é 3. |
 | `view(session)` | `%Session.View{}`, o que a tela mostra agora |
 | `submit(session, {:typed, texto}, opts)` | `{:ok, próxima}` ou o erro abaixo. `self_corrected: true` é o campo do detector, por enquanto. |
 | `discard(session, opts)` | `{:ok, session}`, com o descarte contado, ou `{:error, {:invalid_event, estado} \| {:record, motivo}}` |
@@ -172,17 +176,39 @@ Todas aceitam `now:`, um instante em UTC, para os testes.
 | `:not_recognized` | `you`, `hint` | `submit`, `discard` |
 | `:self_corrected` | `you` | `submit`, `discard` |
 | `:correct` | `you`, `answer`, `examples` | `advance` para `:done` |
-| `:answer` | `you`, `marked`, `opens_cards`, `answer`, `examples`, `rules` | `advance` para `:training` |
+| `:answer` | `you`, `marked`, `opens_cards`, `answer`, `examples`, `rules`, com `%{id, title, reminder, rule_en, wrong}` | `advance` para `:training` |
 | `:not_understood`, `:not_recognized_again` | `examples` | `advance` para `:training` |
 | `:training` | `answer` e `examples` (só `examples`, se não veio do passo 3) | `submit`, `discard` |
 | `:done` | `closure`, `notice`, `returns_tomorrow` | `next_session` |
 
+- **`theme`:** o código do tema, em todos os estados. O rótulo é da tela.
 - **`hint`:** `%{kind: :reminders, reminders, rule_ids}`, `%{kind: :first_words, words}` ou `%{kind: :structure, structure}`. As reticências de `*Let me…*` são da tela.
 - **`answer` e cada um de `examples`:** `%{text, register, note, contractions}`. `register` é `:neutral`, `:formal` ou `:informal`, `note` é a nuance em inglês ou `nil`, e `contractions` são as que têm ficha. O `...` de uma forma aparece como está no conteúdo.
 - **`marked`:** o `span` de cada achado. A resposta fica em `you`, e o `span` se procura nela.
 - **`closure`:** `:correct`, `:wrong`, `:not_understood`, `:not_recognized` ou `:internal_mark`; nos três últimos, `returns_tomorrow` é `true`. `notice` é `:could_not_judge`, o aviso breve da marca interna.
 
 **A fala do usuário:** `Session` e `View` só mostram o item e o estado num `inspect`, então podem ir para um *assign*, e os erros não trazem texto. O `test/fluency_lab/drills/privacy_test.exs` derruba um processo com a sessão no estado, no nível de log que imprime esse estado.
+
+## A tela do drill
+
+`FluencyLabWeb.DrillLive`, em `/drill`. Ela fala com `FluencyLab.Drills` e só lê duas coisas do `Content`: `judge_status/0`, o aviso antes de gravar, e `get_card/1`, as fichas da barra lateral, que não contam. As peças de cada estado ficam em `FluencyLabWeb.DrillComponents`, e o que se faz com o texto (trecho marcado, links de contração, riscado), em `FluencyLabWeb.DrillText`. O porquê está em [docs/08](../docs/08-construcao-do-app.md#a-tela-do-drill).
+
+**Para testar na máquina:** no Docker, a release não julga, porque não existe `Speech` real. Aqui, o `Speech` é o falso, e a resposta é digitada.
+
+```bash
+# Da raiz do repositório. O Judge, se o do Docker não estiver de pé:
+bin/mise-local exec -- sh -c 'cd python && uv run --extra judge uvicorn fluency.services.judge:app --host 127.0.0.1 --port 8001'
+
+# Em outro terminal: o pacote no banco de desenvolvimento e o app. JUDGE_URL é opcional na porta 8001.
+bin/mise-local exec -- sh -c 'cd elixir && mix content.load'
+bin/mise-local exec -- sh -c 'cd elixir && JUDGE_URL=http://127.0.0.1:8001 mix phx.server'
+```
+
+Abra `http://127.0.0.1:4000/drill`. `a|b` faz as duas transcrições divergirem, e um campo vazio é não reconhecido. As tentativas ficam só no banco de desenvolvimento, em `storage/fluency_lab_dev.db`, e nunca se misturam às de voz.
+
+**A fala fora dos logs:** o campo `answer` está em `filter_parameters` (`config/config.exs`), e `FluencyLabWeb.LogPrivacy` tira a fala do relatório de crash de um LiveView. Os testes estão em `test/fluency_lab_web/live/drill_privacy_test.exs`. Um novo evento que carregue a fala precisa de um parâmetro com `answer` no nome ou de uma linha nova no filtro.
+
+**As mensagens fixas** ficam em `priv/gettext`, em `en` e `pt`. Depois de mudar uma: `mix gettext.extract --merge`, e o `test/fluency_lab_web/gettext_test.exs` falha se faltar a tradução.
 
 ## Tema
 

@@ -65,6 +65,7 @@ defmodule FluencyLab.Drills.Session do
   defstruct @enforce_keys ++
               [
                 :first_words,
+                :theme,
                 :closure,
                 :notice,
                 :feedback,
@@ -136,6 +137,7 @@ defmodule FluencyLab.Drills.Session do
     %__MODULE__{
       item_id: item.id,
       type: item.type,
+      theme: version.theme,
       pack_version: Keyword.fetch!(opts, :pack_version),
       prompt: prompt(item.type, version),
       answer: highlighted(item.type, version),
@@ -248,6 +250,12 @@ defmodule FluencyLab.Drills.Session do
 
   def hint_rule_ids(%__MODULE__{state: state}), do: {:error, {:invalid_event, state}}
 
+  @doc "A resposta destacada de um item, com a versão atual em `current_version`."
+  @spec answer_text(Item.t()) :: String.t()
+  def answer_text(%Item{current_version: %ItemVersion{} = version} = item) do
+    highlighted(item.type, version)
+  end
+
   @doc "O que a tela mostra neste estado. Veja `FluencyLab.Drills.Session.View`."
   @spec view(t()) :: View.t()
   def view(%__MODULE__{} = session) do
@@ -256,6 +264,7 @@ defmodule FluencyLab.Drills.Session do
         state: session.state,
         item_id: session.item_id,
         type: session.type,
+        theme: session.theme,
         prompt: session.prompt,
         closure: session.closure,
         returns_tomorrow: session.closure in @returns_tomorrow
@@ -384,7 +393,14 @@ defmodule FluencyLab.Drills.Session do
 
   defp rule_summaries(rules) do
     Map.new(rules, fn %Rule{} = rule ->
-      {rule.id, %{id: rule.id, title: rule.title, reminder: rule.reminder, rule_en: rule.rule_en}}
+      {rule.id,
+       %{
+         id: rule.id,
+         title: rule.title,
+         reminder: rule.reminder,
+         rule_en: rule.rule_en,
+         wrong: rule.wrong || []
+       }}
     end)
   end
 

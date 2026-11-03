@@ -417,7 +417,7 @@ defmodule FluencyLabWeb.CoreComponents do
     <ul class="list">
       <li :for={item <- @item} class="list-row">
         <div class="list-col-grow">
-          <div class="font-bold">{item.title}</div>
+          <div class="font-semibold">{item.title}</div>
           <div>{render_slot(item)}</div>
         </div>
       </li>

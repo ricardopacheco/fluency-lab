@@ -5,7 +5,7 @@ defmodule FluencyLab.Drills.Session.View do
 
   | Campo | O que é | Em que estados |
   |---|---|---|
-  | `state`, `item_id`, `type`, `prompt` | O estado, o item e a pista (`pt`; `from` e `cue`; `question`; `situation_pt`) | Todos |
+  | `state`, `item_id`, `type`, `theme`, `prompt` | O estado, o item, o tema e a pista (`pt`; `from` e `cue`; `question`; `situation_pt`) | Todos |
   | `you` | A transcrição de exibição | `:hint`, `:not_recognized`, `:self_corrected`, `:correct`, `:answer` |
   | `you_contractions` | As contrações de `you` que têm ficha | Os mesmos |
   | `marked` | Os trechos marcados: o `span` de cada achado, nunca `start` e `end` | `:hint`, `:answer` |
@@ -14,7 +14,7 @@ defmodule FluencyLab.Drills.Session.View do
   | `repeat` | `%{request: n, limit: m}`, para "Request n of m" | `:say_again` |
   | `answer` | A resposta destacada (um exemplo) | `:correct`, `:answer`, `:training` depois do passo 3 |
   | `examples` | Os bons exemplos: `%{text, register, note, contractions}` | `:correct`, `:answer`, `:not_understood`, `:not_recognized_again`, `:training` |
-  | `rules` | A regra curta: `%{id, title, reminder, rule_en}` | `:answer` |
+  | `rules` | A regra curta: `%{id, title, reminder, rule_en, wrong}`, com os pares `%{"wrong", "right"}` | `:answer` |
   | `closure` | Como o item termina: `:correct`, `:wrong`, `:not_understood`, `:not_recognized`, `:internal_mark` | Assim que se sabe |
   | `returns_tomorrow` | O item só volta amanhã | Junto com `closure` |
   | `notice` | `:could_not_judge`, o aviso breve da marca interna | `:done` |
@@ -28,6 +28,7 @@ defmodule FluencyLab.Drills.Session.View do
     :state,
     :item_id,
     :type,
+    :theme,
     :prompt,
     :you,
     :hint,
