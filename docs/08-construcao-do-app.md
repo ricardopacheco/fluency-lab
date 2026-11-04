@@ -170,7 +170,7 @@ Proposta dos agentes, na fatia 6. A migração é `elixir/priv/repo/migrations/*
 - **`item_id` e `drill_type` junto da versão:** servem às consultas por item e ao histórico sem depender de outra tabela. Um gatilho recusa uma versão ou um tipo que não sejam os do item.
 - **Pedidos de repetição** não têm linha de apoio: cada um já é uma tentativa com `repeat_request`, e `support_summary/2` os conta. Assim, a mesma coisa não fica em dois lugares.
 - **Revisão diária:** o pacote sai de `review` não vazio, que junta os motivos das duas transcrições, e de `not_counted_reason` em `not_understood` ou `internal_mark`. Os contadores de marcas são uma contagem dessa coluna.
-- **Tentativa digitada** (item 61): só com `allow_fake_speech: true`, que existe só em `config/dev.exs` e `config/test.exs`, e a release não lê esses arquivos. Além disso, um gatilho impede origens misturadas num mesmo banco, nos dois sentidos, para um `DATABASE_PATH` trocado falhar alto em vez de misturar os dados. Isso vale desde a primeira linha, e por isso basta olhar a primeira, sem a conta crescer com o histórico.
+- **Tentativa digitada** (item 61): só com `allow_fake_speech: true`, que existe só em `config/dev.exs` e `config/test.exs`, e a release não lê esses arquivos. É uma chave do app, lida por `Speech.fake_allowed?/0`, e vale também para o cliente da transcrição, que recusa um serviço com `origin: fake` (fatia 1 da voz). Além disso, um gatilho impede origens misturadas num mesmo banco, nos dois sentidos, para um `DATABASE_PATH` trocado falhar alto em vez de misturar os dados. Isso vale desde a primeira linha, e por isso basta olhar a primeira, sem a conta crescer com o histórico.
 - **O histórico é protegido no próprio banco:** gatilhos recusam `UPDATE`, `DELETE` e `REPLACE` nas três tabelas.
   - As chaves estrangeiras da versão do item, da carga e do `Settings` apontam para linhas que também não mudam.
   - A do item e a da ficha apontam para uma identidade que não muda, embora o texto da ficha seja atualizado no lugar.
@@ -213,14 +213,14 @@ Proposta dos agentes, na fatia 7. O fluxo vem de [03](03-requisitos-do-app.md#fl
   - **Sem gravar nada:** a sessão sai do que a tentativa já guarda (`Session.resume_hint/3`), e o apoio aberto depois cita a tentativa original. A transcrição de prova continua fora da sessão.
   - **Outra carga no meio do dia:** não retoma, e o item fica como já contado, porque a dica pode não valer mais. O mesmo pacote de novo não é outra carga.
 - **O `Speech` falso fica em `elixir/lib_dev/`,** como a página `/dev/theme`, compilado só em desenvolvimento e nos testes (`elixirc_paths`, em `mix.exs`), e não entra na imagem, que copia só `elixir/lib`. Na release, `Speech.NotConfigured` devolve erro, e o drill não julga.
-- **A fala fora do `inspect`:** `Session`, `View` e `Speech.Transcription` mostram só o item, o estado e o modelo. A sessão guarda a transcrição de exibição e os `span` enquanto a tela os mostra, e nunca a transcrição de prova nem os vereditos. O relatório de crash do Elixir passa pelo `inspect`; um despejo cru do processo, como o `erl_crash.dump` ou o `~p` do Erlang, mostra os campos. No LiveView, o relatório tem outro caminho, [abaixo](#a-tela-do-drill).
+- **A fala fora do `inspect`:** `Session` e `View` mostram só o item e o estado, e `Speech.Transcription`, só a origem. O `Audio`, as transcrições, as palavras e o nome dos modelos também ficam fora. A sessão guarda a transcrição de exibição e os `span` enquanto a tela os mostra, e nunca a transcrição de prova nem os vereditos. O relatório de crash do Elixir passa pelo `inspect`; um despejo cru do processo, como o `erl_crash.dump` ou o `~p` do Erlang, mostra os campos. No LiveView, o relatório tem outro caminho, [abaixo](#a-tela-do-drill).
 
 ### A tela do drill
 
 Proposta dos agentes, na fatia 8. O desenho vem de `prototyping/esbocos/` e dos componentes de `prototyping/design-system/components/`, e o uso está no [README do app](../elixir/README.md#a-tela-do-drill).
 
 - **Sem voz nesta entrega** ([07](07-pontos-em-aberto.md), item 61): a entrada é um campo de texto, que só existe com o `Speech` falso.
-- **`Speech.input_mode/0` diz o que a instalação aceita:** `:typed` no falso e `:none` no `NotConfigured`. É um *callback* do *behaviour*, e a tela pergunta por `Drills.input_mode/0`. Assim, ela nunca oferece um campo que falharia só no envio, a resposta vem da implementação em uso e não de um teste de ambiente, e o `Speech` real entra com um valor novo, para o áudio.
+- **`Speech.input_mode/0` diz o que a instalação aceita:** `:typed` no falso, `:audio` no cliente real e `:none` no `NotConfigured`. A tela passa a tratar o `:audio` na fatia 2a da voz. É um *callback* do *behaviour*, e a tela pergunta por `Drills.input_mode/0`. Assim, ela nunca oferece um campo que falharia só no envio, a resposta vem da implementação em uso e não de um teste de ambiente, e o `Speech` real entra com um valor novo, para o áudio.
 - **`:done` não tem tela própria:** o item acabou, e o drill segue para o próximo, com o aviso breve da marca interna, se houver, como no `FlowDrill` ([03](03-requisitos-do-app.md#fluxo-de-correção)). Uma tela de `:done` pediria um toque a mais em todo item, e nenhum esboço a desenha.
 - **`:self_corrected`:** a tela existe, mas só o detector chega a ela. O lembrete breve (*work → works*) não tem dado ainda.
 - **O riscado do passo 3 é um diff por palavras** (`List.myers_difference/2`). Quando menos da metade das palavras da resposta está na fala (estimativa do agente), a tela mostra a modelo e o que foi dito, separados, porque riscar tudo pareceria uma correção que ninguém escreveu.
@@ -254,7 +254,8 @@ Decidido pelo usuário em 2026-10-27 ([07](07-pontos-em-aberto.md), item 14).
 - **Nos testes de unidade:** Mox. Cada teste diz o que o serviço devolve e confere a chamada; as expectativas ficam isoladas por processo, então os testes rodam em paralelo.
 - **No desenvolvimento:** o `Speech` falso transforma o texto digitado nas duas transcrições, e duas versões separadas por `|` simulam a divergência do ouvinte exigente. O `Judge` é o real, porque roda nesta máquina, pelo `uv` ou no Docker.
 - **Os limites do pedido ao `Judge`** (resposta, palavra e ID) são configuráveis por variável de ambiente, e o do corpo sai dos outros três (usuário, 2026-11-03). Os valores e o motivo de cada um ficam no [`data/README.md`](../data/README.md).
-- **Contratos:** exemplos de chamada e resposta em JSON, guardados no repositório e usados pelos testes dos dois lados (Mox no Elixir e testes do serviço Python), para o falso não se afastar do real. O uso do `Judge`, com os erros e os tempos, está no [README do app](../elixir/README.md#judge).
+- **Contratos:** exemplos de chamada e resposta em JSON, guardados no repositório e usados pelos testes dos dois lados (Mox no Elixir e testes do serviço Python), para o falso não se afastar do real. O uso do `Judge` e do `Speech`, com os erros e os tempos, está no [README do app](../elixir/README.md#judge).
+- **A transcrição:** o contrato está em [`data/contracts/speech/v1.json`](../data/contracts/speech/v1.json), com fixtures de áudio sintético. O núcleo fica em `fluency.speech`, com o `speech_code_sha256`, como o `judge_code_sha256`, e a camada HTTP em `fluency.services.speech`. O motor roteirizado, para os testes e o desenvolvimento, fica fora da imagem e fora do hash.
 - A configuração de cada ambiente escolhe a implementação. Assim, toda a regra de negócio é testável aqui, sem IA.
 
 ### Testes
@@ -266,7 +267,7 @@ Decidido pelo usuário em 2026-10-27 ([07](07-pontos-em-aberto.md), item 14).
   | Tag | Precisa de | Onde roda |
   |---|---|---|
   | (nenhuma) | Nada externo | Aqui e no Dell (`mix test`) |
-  | `:integration` | O `Judge` real, em `JUDGE_URL`; por padrão, `127.0.0.1:8001`, a porta do Docker e da máquina | Aqui, com `mix test --include integration` |
+  | `:integration` | O `Judge` real, em `JUDGE_URL` (por padrão, `127.0.0.1:8001`), e o serviço de transcrição com o motor roteirizado, em `SPEECH_URL` (por padrão, `127.0.0.1:8002`) | Aqui, com `mix test --include integration` |
   | `:requires_ai` | O `Speech` real e, na Fase 4, o `Tutor` | No Dell, com `mix test --include requires_ai` |
 
   As duas tags ficam excluídas por padrão em `test_helper.exs`. Assim nada fica esquecido como `:skip`: o teste existe e roda no lugar certo.

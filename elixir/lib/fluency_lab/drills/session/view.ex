@@ -15,6 +15,7 @@ defmodule FluencyLab.Drills.Session.View do
   | `answer` | A resposta destacada (um exemplo) | `:correct`, `:answer`, `:training` depois do passo 3 |
   | `examples` | Os bons exemplos: `%{text, register, note, contractions}` | `:correct`, `:answer`, `:not_understood`, `:not_recognized_again`, `:training` |
   | `rules` | A regra curta: `%{id, title, reminder, rule_en, wrong}`, com os pares `%{"wrong", "right"}` | `:answer` |
+  | `unchecked` | Por que a resposta não deu para conferir: `:too_long`, `:not_speech` ou `nil` (docs/03, "Gravação") | `:not_recognized`, `:not_recognized_again` |
   | `closure` | Como o item termina: `:correct`, `:wrong`, `:not_understood`, `:not_recognized`, `:internal_mark` | Assim que se sabe |
   | `returns_tomorrow` | O item só volta amanhã | Junto com `closure` |
   | `notice` | `:could_not_judge`, o aviso breve da marca interna | `:done` |
@@ -36,6 +37,7 @@ defmodule FluencyLab.Drills.Session.View do
     :answer,
     :closure,
     :notice,
+    :unchecked,
     you_contractions: [],
     marked: [],
     opens_cards: [],

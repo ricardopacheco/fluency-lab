@@ -150,6 +150,42 @@ defmodule FluencyLab.Judge.HTTPTest do
     end
   end
 
+  describe "o 422 da resposta (docs/03, \"Gravação\")" do
+    defp serve_detail(detail) do
+      serve(422, %{
+        "pack_version" => @version,
+        "content_sha256" => @sha,
+        "error" => "invalid_request",
+        "detail" => detail
+      })
+    end
+
+    test "o value_error em answer é a palavra que não é fala, seja qual for o msg" do
+      serve_detail([%{"loc" => ["body", "answer"], "type" => "value_error", "msg" => "x"}])
+      assert judge() == {:error, :answer_not_speech}
+    end
+
+    test "o limite da resposta vem antes da palavra" do
+      serve_detail([
+        %{"loc" => ["body", "answer"], "type" => "value_error", "msg" => "m"},
+        %{"loc" => ["body", "answer"], "type" => "string_too_long", "msg" => "m"}
+      ])
+
+      assert judge() == {:error, :answer_too_long}
+    end
+
+    test "o value_error em outro campo, ou outro erro em answer, continua pedido inválido" do
+      for entry <- [
+            %{"loc" => ["body", "item_id"], "type" => "value_error", "msg" => "m"},
+            %{"loc" => ["body", "answer"], "type" => "string_type", "msg" => "m"},
+            %{"loc" => ["body", "answer"], "type" => "missing", "msg" => "m"}
+          ] do
+        serve_detail([entry])
+        assert judge() == {:error, :invalid_request}
+      end
+    end
+  end
+
   describe "resposta fora do contrato" do
     test "valor novo em result ou review vira erro, e nunca um átomo novo" do
       new_result = "resultado_novo_#{System.unique_integer([:positive])}"

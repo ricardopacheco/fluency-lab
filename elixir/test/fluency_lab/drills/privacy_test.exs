@@ -174,7 +174,14 @@ defmodule FluencyLab.Drills.PrivacyTest do
     session = feedback_session()
 
     stub(Judge.Mock, :judge, fn _item, _answer, _version -> {:error, :invalid_request} end)
-    assert {:error, {:judge, :invalid_request}} = Drills.submit(session, {:typed, @display})
+
+    log =
+      capture_log(fn ->
+        assert {:error, {:judge, :invalid_request}} = Drills.submit(session, {:typed, @display})
+      end)
+
+    assert log =~ "invalid"
+    refute_secrets(log)
 
     previous = Application.fetch_env!(:fluency_lab, Speech)
     on_exit(fn -> Application.put_env(:fluency_lab, Speech, previous) end)

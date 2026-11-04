@@ -41,26 +41,30 @@ Ao retomar, comece por aqui. Ao encerrar uma sessão, atualize este arquivo. Aqu
    - **A fatia 9** foi uma revisão da branch inteira pelos três agentes, com as correções aprovadas pelo usuário.
    - **Conferido pelo usuário:** o teste da tela no navegador em 2026-11-02, e o Docker, com o Judge no mesmo pacote e sem o aviso do `libsctp.so.1`, em 2026-11-03.
 
-   **A segunda entrega é a voz no drill** (item 62), na branch `feat/voz-no-drill`, para entrar como `v0.10.0`. Antes dela vem a `v0.9.0`, na branch `docs/readme-e-entrega-2`, que reorganiza o README em Overview e Setup e registra as decisões de 2026-11-03 (itens 7, 8, 37, 49, 62 e 63).
-   - **As 5 fatias:**
-     1. o contrato do serviço de transcrição e o `Speech` real, contra um serviço falso;
-     2. o botão de gravar, as gravações em FLAC em `storage/` e a tela do roteiro;
-     3. o serviço de transcrição com os modelos candidatos, no Docker;
-     4. o benchmark com as 119 gravações do usuário e a escolha dos modelos em par;
-     5. a integração, o tempo de resposta e o HTTPS.
+   **A segunda entrega é a voz no drill** (item 62), na branch `feat/voz-no-drill`, para entrar como `v0.10.0`. O desenho foi aprovado em 2026-11-03 e está no item 62. A `v0.9.0` já está na `main`, com o README em Overview e Setup.
+   - **As fatias:**
+     1. ~~o contrato do serviço de transcrição, o serviço falso e o `Speech` real, mais as marcas `too_long` e `not_speech`~~: **feita** em 2026-11-03;
+     2. (2a) o botão de gravar, o envio e as gravações em FLAC; (2b) a tela do roteiro em `/benchmark`. **É a próxima.** Na 2a, a tela passa a tratar o `input_mode` `:audio`; o `speech_model` da tentativa, hoje o nome dos dois modelos, dá lugar à tabela de modelos; e convém olhar o cartão de uma fala de 60 s, que mostra o texto inteiro;
+     3. o serviço de transcrição com os modelos candidatos, no Docker, e o HTTPS;
+     4. a gravação das 119 frases, no celular, e a escolha dos modelos em par;
+     5. a integração e o tempo de resposta.
 
      As fatias 1 e 2 são feitas aqui, e as 3 a 5 no Dell, com o Claude Code de lá.
-   - **Antes da fatia 3:** o usuário cria o remoto privado, clona o projeto no Dell e configura o Dell, seguindo o "Setup" do README.
-   - **Antes da fatia 5:** o usuário confere no Pi-hole os nomes do DNS local do Dell e dos aparelhos.
+   - **Antes da fatia 3:**
+     - o usuário cria o remoto privado, clona o projeto no Dell e o configura, seguindo o "Setup" do README;
+     - o usuário confere no Pi-hole os nomes do DNS local do Dell e dos aparelhos, para o HTTPS.
+   - **Na fatia 2b:** o `RECORDING.md` ainda pede `GS-001.wav`, e passa a pedir FLAC, pelo `render.py`.
+   - **No backup:**
+     - o doc 05 pede os dados em JSON ou CSV, mas o `.tar.zst` leva o arquivo SQLite. Decidir quando o backup vier;
+     - as gravações em FLAC somam uns 5 a 6 GB por ano, por estimativa dos agentes, e o zstd quase não as comprime.
    - **Ao retomar:**
      - cada fatia passa por um agente especializado, é conferida pelo Claude e apresentada ao usuário, e só tem commit depois da aprovação dele;
      - no PC de desenvolvimento, o Docker não está disponível para o Claude, então só o usuário roda o `docker compose up --build`, fora do ai-jail. O Docker dele é rootless, e o `.env` dele já tem `APP_USER=0`;
      - depois de mudar o código do julgamento: commit, `make_pack` (por `bin/mise-local exec --`), `docker compose up --build` e a carga do pacote. O pacote atual é o `2026.10.31-2`.
    - **Para testar o fluxo no navegador:** só com `mix phx.server`, porque a release do Docker não tem `Speech` e mostra um aviso. Os passos estão em `elixir/README.md`, "Para testar na máquina".
    - **Telas futuras do drill:** pedir o item por `next_session/1`, e não por `start/2`. Um `start` direto num item que já contou numa carga anterior do mesmo dia abre na pista, e a nova tentativa entraria na média.
-   - **Na fatia 1 da voz:** decidir o que fazer com `:answer_too_long` e `:invalid_request`, que hoje viram `{:judge, _}` e deixam a sessão parada (proposta: tratar como não reconhecida).
    - **Com o detector de autocorreção:** de onde vem o lembrete breve (*work → works*), que hoje não tem dado.
-   - **Com o usuário:** revisar as demais mensagens fixas em português, traduzidas pela agente (`elixir/priv/gettext/pt/LC_MESSAGES/default.po`). As 5 que o botão PT mostra na dica e as 3 da sessão desatualizada foram aprovadas em 2026-11-03.
+   - **Com o usuário:** revisar as demais mensagens fixas em português, traduzidas pela agente (`elixir/priv/gettext/pt/LC_MESSAGES/default.po`). As 5 que o botão PT mostra na dica, as 3 da sessão desatualizada e as 2 das marcas `too_long` e `not_speech` foram aprovadas em 2026-11-03. O `mix gettext.extract --merge` cria um `pt/errors.po` que não usamos e precisa ser apagado.
    - **Pendências da revisão da fatia 9** (usuário, 2026-11-03):
      - **Na próxima mudança do julgamento,** porque mexem em arquivos que entram no `judge_code_sha256` e pedem pacote novo:
        - tirar o código morto: `SLOTS` e `CLOSED_SLOTS` de `frames.py`, e `normalize` de `lint.py`;
@@ -88,6 +92,7 @@ Ao retomar, comece por aqui. Ao encerrar uma sessão, atualize este arquivo. Aqu
    - fala conectada (item 60), conteúdo avançado, na branch `content/fala-conectada`, depois do início da construção do app;
    - no dicionário: expressões comuns e *phrasal verbs*, com texto, áudio e exemplos, e uma forma de trazer conteúdo de redes sociais, com cuidado com a licença e a qualidade, porque ele não vem revisado (item 55);
    - lembretes extras, adiados pelo usuário em 2026-10-27;
+   - **na Fase 3:** desenhar a fala longa, como uma resposta de entrevista, nos módulos de monólogo e de conversa. O drill vai até 60 s, e o limite de duração do serviço de transcrição já é configurável (usuário, 2026-11-03);
    - ao integrar o LLM (Fase 4): uma tarefa para os ajustes e a calibração (prompt, configuração, personas, nível) e para decidir se entram ferramentas (item 12);
    - dicas de ouro na conversa (item 48, Fase 4);
    - pesquisar mais áudio real pronto, para os drills da Fase 2 (usuário, 2026-10-27). O usuário propõe trechos curtos de vídeos do YouTube, só o áudio, para fins educacionais (2026-11-03). A decidir na Fase 2: os termos do YouTube proíbem baixar sem um botão de download, mesmo um trecho curto, e a lei brasileira permite citar trechos para estudo, com a fonte (ponto levantado pelo Claude). Cada trecho guarda a fonte e a licença, como todo item;
@@ -113,9 +118,10 @@ python3 -B -m fluency.content.eval_linters --scan 3000000 --report data/content/
 python3 -m fluency.reminders.make_ics               # gera o .ics dos lembretes
 python3 -B -m fluency.judge.snapshot --check        # compara o julgamento com o retrato (--write grava de novo)
 bin/mise-local exec -- sh -c 'PYTHONPATH=python python3 -B -m fluency.content.make_pack'   # gera o pacote em tmp/packs/; pede árvore limpa
-bin/mise-local exec -- sh -c 'cd python && uv run --extra judge pytest'   # testes do Python
+bin/mise-local exec -- sh -c 'cd python && uv run --extra judge --extra speech pytest'   # testes do Python
+bin/mise-local exec -- sh -c 'cd python && SPEECH_ENGINE=scripted uv run --extra speech uvicorn fluency.services.speech:app --host 127.0.0.1 --port 8002'   # transcrição com o motor roteirizado
 bin/mise-local exec -- sh -c 'cd python && uv run --extra judge uvicorn fluency.services.judge:app --host 127.0.0.1 --port 8001'   # Judge na máquina; lê tmp/packs/current ou JUDGE_PACK, e os limites em JUDGE_*_MAX_CHARS
-bin/mise-local exec -- sh -c 'cd elixir && mix test'        # testes do Elixir (--include integration, com o Judge de pé em JUDGE_URL)
+bin/mise-local exec -- sh -c 'cd elixir && mix test'        # testes do Elixir (--include integration, com o Judge na 8001 e a transcrição na 8002)
 bin/mise-local exec -- sh -c 'cd elixir && mix setup && mix phx.server'   # app na máquina, em http://127.0.0.1:4000
 bin/mise-local exec -- sh -c 'cd elixir && mix content.load'   # carrega o pacote no banco (CONTENT_PACK ou tmp/packs/current); DATABASE_PATH troca o banco
 docker compose up --build                           # app e Judge no Docker; pede o .env (veja o .env.example) e, para o Judge, o pacote

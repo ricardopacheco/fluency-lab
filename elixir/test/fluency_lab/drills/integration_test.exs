@@ -7,7 +7,15 @@ defmodule FluencyLab.Drills.IntegrationTest do
   use FluencyLab.DataCase, async: false
 
   import FluencyLab.ContentFixtures, only: [packs_root: 0, write_pack: 3]
-  import FluencyLab.DrillsFixtures, only: [rich_content: 0, rich_item: 2]
+
+  import FluencyLab.DrillsFixtures,
+    only: [
+      attempts: 1,
+      not_speech_answer: 0,
+      rich_content: 0,
+      rich_item: 2,
+      too_long_answer: 0
+    ]
 
   alias FluencyLab.Attempts
   alias FluencyLab.Content
@@ -206,6 +214,30 @@ defmodule FluencyLab.Drills.IntegrationTest do
       assert Attempts.day_score("W01-026", @day) == 0
       refute "W01-026" in Drills.queue(now: @noon).items
       assert start!("W01-026").state == :prompt
+    end
+  end
+
+  describe "a resposta que não dá para conferir, com o Judge de verdade (docs/03, \"Gravação\")" do
+    test "longa demais: não reconhecida, com a marca too_long" do
+      session = start!("W01-001") |> submit!(too_long_answer())
+
+      assert Session.view(session).state == :not_recognized
+      assert Session.view(session).unchecked == :too_long
+      assert [%{review: [:nao_reconhecido, :too_long]}] = attempts("W01-001")
+    end
+
+    test "uma palavra que não é fala: não reconhecida, com a marca not_speech" do
+      session = start!("W01-001") |> submit!("I need #{not_speech_answer()}")
+
+      assert Session.view(session).unchecked == :not_speech
+      assert [%{review: [:nao_reconhecido, :not_speech]}] = attempts("W01-001")
+    end
+
+    test "só a exibição passou do limite: as duas divergem" do
+      said_again = start!("W01-001") |> submit!("#{too_long_answer()}|I need to sleep.")
+
+      assert said_again.state == :say_again
+      assert [%{result: :divergente, review: [:nao_reconhecido, :too_long]}] = attempts("W01-001")
     end
   end
 

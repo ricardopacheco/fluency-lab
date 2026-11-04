@@ -89,6 +89,9 @@ defmodule FluencyLabWeb.DrillComponents do
       <p :if={@view.state == :not_understood} class="text-title font-normal">
         {gettext("The app couldn't make this one out.")}
       </p>
+      <p :if={@view.unchecked} id="unchecked" class="text-title font-normal">
+        {unchecked_message(@view.unchecked)}
+      </p>
       <p class={muted_class()}>{gettext("It doesn't count, and it comes back tomorrow.")}</p>
     </section>
     <.example_list examples={@view.examples} heading={good_answers_heading(@view)} />
@@ -369,6 +372,9 @@ defmodule FluencyLabWeb.DrillComponents do
     <section id="result" class={card_class()}>
       <.chip kind={hint_chip(@view)} />
       <.you_text :if={@connected} view={@view} class="text-title font-normal" />
+      <p :if={@view.unchecked} id="unchecked" class="text-body">
+        {unchecked_message(@view.unchecked)}
+      </p>
       <p :if={hint_lead(@view.hint)} class={muted_class()}>{hint_lead(@view.hint)}</p>
       <.hint_body hint={@view.hint} />
       <p :if={@view.state == :not_recognized} class={muted_class()}>
@@ -434,10 +440,24 @@ defmodule FluencyLabWeb.DrillComponents do
 
   defp fixed_messages(%View{state: :not_recognized} = view) do
     Enum.reject(
-      [chip_label(hint_chip(view)), hint_lead(view.hint), gettext("This try doesn't count.")],
+      [
+        chip_label(hint_chip(view)),
+        unchecked_message(view.unchecked),
+        hint_lead(view.hint),
+        gettext("This try doesn't count.")
+      ],
       &is_nil/1
     )
   end
+
+  # Por que a resposta não deu para conferir (docs/03, "Gravação"; textos aprovados pelo usuário).
+  defp unchecked_message(:too_long),
+    do: gettext("Too long to check. Answer in one or two sentences.")
+
+  defp unchecked_message(:not_speech),
+    do: gettext("We couldn't check that answer. Please try again.")
+
+  defp unchecked_message(nil), do: nil
 
   # A autocorreção: o lembrete breve (work → works) não tem dado ainda (docs/10), e a tela só pede a repetição.
 

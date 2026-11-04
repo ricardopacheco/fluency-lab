@@ -73,14 +73,12 @@ defmodule FluencyLab.Attempts.RuntimeConfigTest do
       config = Config.Reader.read!(@runtime, env: :prod)[:fluency_lab]
 
       refute Keyword.has_key?(config[FluencyLab.Repo], :synchronous)
-      refute Keyword.has_key?(config, FluencyLab.Attempts)
+      refute Keyword.has_key?(config, :allow_fake_speech)
     end
 
     test "a release não libera a origem falsa; só o desenvolvimento e os testes" do
       allowed = fn env ->
-        Config.Reader.read!(@config, env: env)[:fluency_lab][FluencyLab.Attempts][
-          :allow_fake_speech
-        ]
+        Config.Reader.read!(@config, env: env)[:fluency_lab][:allow_fake_speech]
       end
 
       assert allowed.(:prod) == nil

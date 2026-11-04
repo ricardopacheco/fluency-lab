@@ -10,13 +10,14 @@ O `AGENTS.md` veio do gerador do Phoenix (`mix phx.new`) e traz as convenções 
 
 | Função | Sucesso | Erros |
 |---|---|---|
-| `judge(item_id, answer, pack)` | `{:ok, %Verdict{result, hits, review, pack_version, content_sha256}}` | `:no_pack`, `{:unavailable, motivo}`, `:unknown_item`, `:answer_too_long`, `:invalid_request`, `{:pack_mismatch, %{expected, got}}`, `:out_of_contract` |
+| `judge(item_id, answer, pack)` | `{:ok, %Verdict{result, hits, review, pack_version, content_sha256}}` | `:no_pack`, `{:unavailable, motivo}`, `:unknown_item`, `:answer_too_long`, `:answer_not_speech`, `:invalid_request`, `{:pack_mismatch, %{expected, got}}`, `:out_of_contract` |
 | `health()` | `{:ok, %Status{}}` | `{:no_pack, %Status{problems}}`, `{:unavailable, motivo}`, `:out_of_contract` |
 | `reload()` | `{:ok, %Status{}}` | `{:rejected, %Status{problems}}`, `{:unavailable, motivo}`, `:out_of_contract` |
 
 - **`pack`** é o pacote que o app carregou, `%{version, content_sha256}`, de `Content.Load.pack/1`. Toda resposta de outro pacote, pela versão ou pelo `content_sha256`, vira `:pack_mismatch`, mesmo um 404, e nenhum veredito é entregue (regra 8 da carga, [docs/03](../docs/03-requisitos-do-app.md)). `expected` e `got` trazem os dois valores, e `Verdict.pack/1` e `Status.pack/1` dão o pacote de um veredito e do serviço.
 - **`content_sha256`** vem em toda resposta, junto de `pack_version`, e os dois são `nil` juntos, sem pacote. Faltar um, ou vir só um, é `:out_of_contract`.
-- **Valores:** `result` é `:certo`, `:errado` ou `:nao_reconhecido`; `review` é uma lista de `:conflito`, `:lacuna_aberta`, `:reticencias` e `:nao_reconhecido`. Valor desconhecido vira `:out_of_contract`, e nunca um átomo novo ou um veredito parcial.
+- **Valores:** `result` é `:certo`, `:errado` ou `:nao_reconhecido`; `review` é uma lista de `:conflito`, `:lacuna_aberta`, `:reticencias` e `:nao_reconhecido`. Valor desconhecido vira `:out_of_contract`, e nunca um átomo novo ou um veredito parcial. As marcas `:too_long` e `:not_speech` também são motivos de `review`, mas são do app (veja [Drills](#drills)): o serviço que mandar uma delas responde fora do contrato.
+- **A resposta que o serviço não confere:** `:answer_too_long` é o 413 ou o 422 `string_too_long` em `answer`; `:answer_not_speech` é o 422 `value_error` em `answer`, a "palavra" acima de `word_max_chars`. O `msg` é texto livre e não entra na conta. Os outros 422 são `:invalid_request`.
 - **Marcar um achado na tela:** use `hit.span`, e não `start` e `end`, que contam na resposta sem hesitações. O `span` também não é o texto exato da fala, então `FluencyLabWeb.DrillText.segments/3` o procura com tolerância (veja [a tela do drill](#a-tela-do-drill)).
 - **Sem retentativa**, nem no `GET`. Para saber por que está sem pacote, chame `health()`.
 
@@ -131,14 +132,60 @@ Attempts.record_attempt(%{
 
 ## Speech
 
-`FluencyLab.Speech` devolve as duas transcrições de um envio. A implementação vem da configuração: `Speech.Fake` em desenvolvimento e nos testes, e `Speech.NotConfigured` na release, enquanto não existe o `Speech` real. O falso fica em `lib_dev/`, fora do que a release compila.
+`FluencyLab.Speech` devolve as duas transcrições de um envio. A implementação vem da configuração: `Speech.Fake` em desenvolvimento e nos testes, e `Speech.NotConfigured` na release. O cliente do serviço de transcrição, `Speech.HTTP`, segue o contrato [`data/contracts/speech/v1.json`](../data/contracts/speech/v1.json), mas nenhum ambiente o usa até a fatia 2a, a do botão de gravar ([docs/07](../docs/07-pontos-em-aberto.md), item 62). O falso fica em `lib_dev/`, fora do que a release compila.
 
 | Função | Sucesso | Erros |
 |---|---|---|
-| `transcribe({:typed, texto})` | `{:ok, %Transcription{display, proof, model, origin}}` | `:not_configured`, `:invalid_input`, `{:unavailable, motivo}` |
-| `input_mode()` | `:typed` no falso e `:none` na release: o que a tela pode oferecer | |
+| `transcribe({:typed, texto})`, `transcribe({:audio, %Audio{}})` | `{:ok, %Transcription{}}` | Abaixo |
+| `input_mode()` | `:typed` no falso, `:audio` no cliente HTTP e `:none` na release: o que a tela pode oferecer | |
+| `health()` | `{:ok, %Status{}}` | `:not_configured`, `{:not_ready, %Status{status, problems}}`, `{:unavailable, motivo}`, `:fake_speech_refused`, `:out_of_contract` |
+| `fake_allowed?()` | `true` só com `allow_fake_speech: true`, que existe só em `config/dev.exs` e `config/test.exs` | |
 
-No falso, `a|b` dá a transcrição de exibição `a` e a de prova `b`, com os espaços em volta tirados. `display` e `proof` ficam fora do `inspect`, e nenhum erro traz a entrada.
+- **`%FluencyLab.Audio{flac, duration_ms}`:** o FLAC da tentativa, 16 kHz, mono e 16 bits. `Audio.from_flac/1` lê a duração do STREAMINFO, em ms, arredondada para baixo, como o serviço; sem ela, `{:error, :invalid_audio}`. Nesta fatia, só embrulha o FLAC pronto: a codificação vem na 2a.
+- **`%Transcription{}`:** `origin` (`:local` ou `:fake`), `display` e `proof`, cada um um `%Transcript{model, text, words, time_step_ms}`, com as palavras em `%Word{word, start_ms, end_ms}`, e, do serviço, `audio` (`%{duration_ms, samples_sha256}`), `speech_code_sha256`, `config_sha256` e `timing_ms` (`%{decode, queue, display, proof, total}`). O texto digitado do falso não tem palavras nem tempos: `words`, `time_step_ms` e o que só o serviço dá ficam `nil`.
+- **`%Status{}`:** `status` (`:ok`, `:loading` ou `:unavailable`), `origin`, `config_sha256` e `models` (`%{display: %{model, time_step_ms}, proof: ...}`), `nil` antes de o motor carregar, `speech_code_sha256`, `limits` (`%{max_duration_ms, body_max_bytes}`) e `problems`, só em `:unavailable`.
+- **No falso,** `a|b` dá a transcrição de exibição `a` e a de prova `b`, com os espaços em volta tirados.
+
+**Os erros de `transcribe/1`** são só átomos, sem nada do áudio nem do texto:
+
+| Erro | Quando |
+|---|---|
+| `:not_configured` | Sem `Speech`, na release |
+| `:invalid_input` | A entrada não é a desta implementação: o texto no cliente HTTP, o áudio no falso |
+| `{:unavailable, motivo}` | O serviço não respondeu: fora do ar ou estourou o tempo |
+| `{:not_ready, :loading \| :unavailable}` | O 503: o motor ainda carrega ou não carregou. `health()` traz os `problems`. |
+| `{:invalid_audio, motivo}` | O 422 do áudio: `:not_flac`, `:sample_rate`, `:channels`, `:bits_per_sample`, `:unknown_length`, `:corrupt` ou `:md5_mismatch` |
+| `:audio_too_long` | O 422 da duração acima do limite do serviço |
+| `:body_too_large`, `:unsupported_media_type` | O 413 e o 415: o pedido saiu errado. O cliente não os provoca. |
+| `{:invalid_fake_transcript, motivo}` | Só no serviço roteirizado: `:missing`, `:not_base64url`, `:not_json` ou `:fields` |
+| `:transcription_failed` | O 500: o motor falhou |
+| `:fake_speech_refused` | O serviço é o falso (`origin: "fake"`), e a instalação não aceita a transcrição falsa |
+| `:out_of_contract` | A resposta não segue o contrato, inclusive com um valor desconhecido |
+
+- **O pedido** é o FLAC cru no corpo, com `content-type: audio/flac` e `Content-Length`, sem o item nem a resposta esperada: uma pista puxaria a transcrição para a forma certa.
+- **O que o cliente confere na resposta:** a regra das palavras do contrato (em ordem, sem sobreposição, entre 0 e a duração, e `text` igual às palavras juntadas por um espaço) e a duração, que precisa ser a do áudio enviado. Campo novo é compatível e fica de fora.
+- **A origem falsa:** o cliente recusa `origin: "fake"`, na transcrição e na saúde, sem `fake_allowed?()`. Assim, uma release apontada para o serviço falso nunca grava tentativa. O `Attempts` confere a mesma permissão.
+- **Sem retentativa**, nem no `GET`, e sem redirecionamento, como o `Judge`.
+- **O endereço** vem de `SPEECH_URL`, e o padrão é `http://127.0.0.1:8002`, a porta do serviço roteirizado nesta máquina.
+
+**A fala do usuário não vai para log, erro nem `inspect`.** O `%Audio{}` mostra só a duração; o `%Transcription{}`, só a origem; o `%Transcript{}`, só `time_step_ms`, porque o nome do modelo é texto livre do serviço; e o `%Word{}`, só os tempos. O cliente não usa o `Logger` nem levanta exceção com o áudio ou o texto. O `test/fluency_lab/speech/privacy_test.exs` confere com um serviço que devolve a fala em todos os campos.
+
+**Tempos** (estimativas do Claude, a medir no Dell na fatia 5):
+
+| Tempo | Valor | De onde vem |
+|---|---|---|
+| Conexão | 500 ms | O mesmo do `Judge`: o serviço fica na mesma máquina ou na rede de casa |
+| Saúde | 500 ms | Idem |
+| Transcrição | 3 s mais metade da duração do áudio: 7 s de fala dão 6,5 s, e 60 s dão 33 s | O [docs/05](../docs/05-arquitetura.md) estima de 0,4 a 1 s por transcrição. As duas transcrições a até 0,25 do tempo real cada, no processador do Dell, é estimativa. `Speech.HTTP.transcribe_timeout/1` faz a conta. |
+
+**Os testes:** `FluencyLab.SpeechContract`, em `test/support/`, traz o que cada exemplo do contrato deve devolver, e as fixtures do contrato (`data/contracts/speech/fixtures/`), todas sintéticas, silêncio ou senoide, nunca voz. Os exemplos passam pelo cliente com um `plug` e pela fachada com o `Speech.Mock` (Mox), e um teste compara os `fields` do contrato com os structs. Os de `:integration` rodam os exemplos do estado `ready` contra o serviço roteirizado, em `SPEECH_URL`; os de carregando, indisponível e falhando ficam no `plug`. O texto de cada transcrição vai no cabeçalho `X-Fake-Transcript`, que o cliente nunca manda sozinho: os testes o passam nas opções do `Req`, com `SpeechContract.fake_header(display, proof)`, que é `%{display: d, proof: p} |> Jason.encode!() |> Base.url_encode64(padding: false)`.
+
+O `mix test --include integration` roda os do `Judge` e os da transcrição juntos, então pede os dois serviços de pé: o `Judge` na 8001, com o pacote do disco, e o roteirizado na 8002.
+
+```bash
+# Da raiz do repositório: o serviço roteirizado, na porta 8002.
+bin/mise-local exec -- sh -c 'cd python && SPEECH_ENGINE=scripted uv run --extra speech uvicorn fluency.services.speech:app --host 127.0.0.1 --port 8002'
+```
 
 ## Drills
 
@@ -149,10 +196,10 @@ No falso, `a|b` dá a transcrição de exibição `a` e a de prova `b`, com os e
 | `queue(opts)` | `%{items: [id], done: n, total: n}`: a fila do dia, para o progresso (*19 / 25*). O item parado na dica vem na frente e não entra em `done`. |
 | `next_session(opts)` | `{:ok, %Session{}}`, `:finished` quando a fila acaba, ou `{:error, :no_pack}`. A fila e a abertura leem o banco numa transação, que no WAL do SQLite vê um instante só: uma carga no meio não faz o item escolhido virar `:unknown_item` ou `:retired_item`. |
 | `start(item_id, opts)` | `{:ok, %Session{}}` ou o erro `:no_pack`, `:unknown_item` ou `:retired_item`. Se o item parou na dica hoje, a sessão reabre em `:hint`, sem gravar nada; senão, em `:prompt`. A sessão guarda o pacote (`pack`), o dia (`day`) e a última tentativa do item nele (`seen_attempt_id`). |
-| `input_mode()` | `:typed` ou `:none`, de `Speech.input_mode/0` |
+| `input_mode()` | `:typed`, `:audio` ou `:none`, de `Speech.input_mode/0`. Hoje a tela só trata `:typed` e `:none`: o `:audio` entra com o botão de gravar, na fatia 2a. |
 | `practiced_in_theme(session, limite)` | As respostas destacadas de outros itens do mesmo tema já praticados, para a barra lateral. O limite padrão é 3. |
 | `view(session)` | `%Session.View{}`, o que a tela mostra agora |
-| `submit(session, {:typed, texto}, opts)` | `{:ok, próxima}` ou o erro abaixo. `self_corrected: true` é o campo do detector, por enquanto. |
+| `submit(session, entrada, opts)` | `{:ok, próxima}` ou o erro abaixo. A entrada é a de `Speech.transcribe/1`: `{:typed, texto}` ou `{:audio, %Audio{}}`. `self_corrected: true` é o campo do detector, por enquanto. |
 | `discard(session, opts)` | `{:ok, session}`, com o descarte contado, ou `{:error, {:invalid_event, estado} \| {:record, motivo}}` |
 | `advance(session)` | `{:ok, próxima}` no botão *Next* ou *Say it out loud*, ou `{:error, {:invalid_event, estado}}` |
 | `open_pt(session, opts)` | `{:ok, [rule_pt]}`, vazio numa dica sem regra, com `:pt_opened` registrado uma vez por tentativa. Fora da dica, `{:error, {:invalid_event, estado}}`; os outros erros são os de `Attempts.record_support/3`, como `:unknown_attempt` e `{:database, mensagem}`. |
@@ -164,8 +211,8 @@ Todas aceitam `now:`, um instante em UTC, para os testes.
 
 | Erro | O que quer dizer | O que a tela faz |
 |---|---|---|
-| `{:judge, motivo}` | O `Judge` não julgou: `:no_pack`, `{:unavailable, _}`, `{:pack_mismatch, _}` e os demais. Nada foi gravado (regra 8). | Avisa e deixa repetir com a mesma sessão |
-| `{:speech, motivo}` | Sem transcrição. Na release, `:not_configured`. Nada foi gravado. | Avisa |
+| `{:judge, motivo}` | O `Judge` não julgou: `:no_pack`, `{:unavailable, _}`, `{:pack_mismatch, _}` e os demais, menos `:answer_too_long` e `:answer_not_speech`, que viram não reconhecida (abaixo). `:invalid_request` é defeito do pedido e deixa uma linha de log, com o item e sem o texto. Nada foi gravado (regra 8). | Avisa e deixa repetir com a mesma sessão |
+| `{:speech, motivo}` | Sem transcrição, com um erro de `Speech.transcribe/1`. Na release, `:not_configured`. Nada foi gravado. | Avisa |
 | `{:pack_changed, %{session, loaded}}` | Uma carga passou desde o começo da sessão, antes de julgar ou entre o julgamento e a gravação, com as versões. Nada foi gravado. | Avisa brevemente e pede `next_session/1` |
 | `{:stale_session, :day_changed \| :item_changed}` | A sessão está desatualizada: o dia de estudo virou desde que ela abriu, ou outra tentativa do item entrou no dia, de outra aba ou de outro aparelho. A conferência é feita na mesma transação da gravação, e nada foi gravado. | Avisa brevemente e pede `next_session/1` |
 | `{:record, motivo}` | O `Attempts` recusou, e nada foi gravado | Avisa |
@@ -178,11 +225,11 @@ Todas aceitam `now:`, um instante em UTC, para os testes.
 | `:prompt` | `prompt` | `submit`, `discard` |
 | `:say_again` | `prompt`, `repeat: %{request, limit}` | `submit`, `discard` |
 | `:hint` | `you`, `marked`, `hint`, `opens_cards`. Nunca `answer` nem `examples`. | `submit`, `discard` |
-| `:not_recognized` | `you`, `hint` | `submit`, `discard` |
+| `:not_recognized` | `you`, `hint`, `unchecked` | `submit`, `discard` |
 | `:self_corrected` | `you` | `submit`, `discard` |
 | `:correct` | `you`, `answer`, `examples` | `advance` para `:done` |
 | `:answer` | `you`, `marked`, `opens_cards`, `answer`, `examples`, `rules`, com `%{id, title, reminder, rule_en, wrong}` | `advance` para `:training` |
-| `:not_understood`, `:not_recognized_again` | `examples` | `advance` para `:training` |
+| `:not_understood`, `:not_recognized_again` | `examples`; na segunda, também `unchecked` | `advance` para `:training` |
 | `:training` | `answer` e `examples` (só `examples`, se não veio do passo 3) | `submit`, `discard` |
 | `:done` | `closure`, `notice`, `returns_tomorrow` | `next_session` |
 
@@ -191,8 +238,24 @@ Todas aceitam `now:`, um instante em UTC, para os testes.
 - **`answer` e cada um de `examples`:** `%{text, register, note, contractions}`. `register` é `:neutral`, `:formal` ou `:informal`, `note` é a nuance em inglês ou `nil`, e `contractions` são as que têm ficha. O `...` de uma forma aparece como está no conteúdo.
 - **`marked`:** o `span` de cada achado. A resposta fica em `you`, e o `span` se procura nela, com tolerância (veja [a tela do drill](#a-tela-do-drill)).
 - **`closure`:** `:correct`, `:wrong`, `:not_understood`, `:not_recognized` ou `:internal_mark`; nos três últimos, `returns_tomorrow` é `true`. `notice` é `:could_not_judge`, o aviso breve da marca interna.
+- **`unchecked`:** por que a resposta não deu para conferir, `:too_long` ou `:not_speech`, ou `nil` (veja abaixo). A tela mostra a mensagem própria no cartão de não reconhecida.
+
+**A resposta que não dá para conferir** ([docs/03](../docs/03-requisitos-do-app.md), "Gravação"; docs/07, item 62):
+
+| Erro do `Judge` | Marca | Mensagem na tela |
+|---|---|---|
+| `:answer_too_long`: a resposta passou de `answer_max_chars` | `:too_long` | *Too long to check. Answer in one or two sentences.* |
+| `:answer_not_speech`: uma "palavra" passou de `word_max_chars` | `:not_speech` | *We couldn't check that answer. Please try again.* |
+
+- **Vira não reconhecida,** com o pacote da sessão e `review: [:nao_reconhecido, marca]`, por `Judge.Verdict.unchecked/2`, e segue o fluxo de toda não reconhecida: a dica na primeira, os bons exemplos na segunda e a marca interna depois de um erro, com o aviso breve de sempre.
+- **Por transcrição:** se só uma passou do limite, as duas divergem, e vale o pedido de repetição.
+- **A marca vai para os motivos de revisão** da tentativa, na coluna `review`. As duas marcas são definidas num lugar só, `Judge.Verdict` (`unchecked_reasons/0` e `review_reasons/0`), que também dá a lista do `Ecto.Enum` da coluna e da conferência do `Attempts`. A coluna não tem `CHECK` no banco, e o `Ecto.Enum` recusa um valor fora da lista ao gravar e ao ler.
+- **O PT** traduz a mensagem, com as outras do cartão.
+- **Para ver na máquina:** digite mais de 1.000 caracteres ou uma palavra com mais de 64. O falso manda o texto ao `Judge`, que o recusa como recusaria a transcrição.
 
 **A fala do usuário:** `Session` e `View` só mostram o item e o estado num `inspect`, então podem ir para um *assign*, e os erros não trazem texto. O `test/fluency_lab/drills/privacy_test.exs` derruba um processo com a sessão no estado, no nível de log que imprime esse estado.
+
+**Até a fatia 2a,** a tentativa grava só os textos das transcrições, a origem e o modelo, em `speech_model`: o nome, quando os dois são o mesmo, ou `exibição+prova`. As palavras, os tempos e os modelos em tabela entram com a migração da 2a.
 
 ## A tela do drill
 
@@ -202,7 +265,7 @@ Todas aceitam `now:`, um instante em UTC, para os testes.
 - **"É a mesma frase":** uma regra só, em `FluencyLab.Drills.Phrase`, para não repetir a forma que o usuário disse, para comparar a fala com a resposta e para o riscado: a caixa e a pontuação não contam, o apóstrofo curvo vale o reto, e o hífen vale espaço (`well-known` é `well known`). No riscado, uma palavra com hífen que muda em parte é riscada ou trocada inteira.
 - **A sessão desatualizada:** `{:pack_changed, _}` e `{:stale_session, _}` mostram um aviso breve e passam ao próximo item, sem gravar.
 
-**Para testar na máquina:** no Docker, a release não julga, porque não existe `Speech` real. Aqui, o `Speech` é o falso, e a resposta é digitada.
+**Para testar na máquina:** no Docker, a release não julga, porque o `Speech` real só entra na fatia 2a. Aqui, o `Speech` é o falso, e a resposta é digitada.
 
 ```bash
 # Da raiz do repositório. O Judge, se o do Docker não estiver de pé:

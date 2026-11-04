@@ -1,7 +1,7 @@
 [project]
 name = "fluency"
 version = "0.0.0"  # campo obrigatório, sem uso: a versão do projeto é a tag do git
-description = "Fluency Lab: julgamento das respostas, conteúdo, conjunto de referência, pipeline e lembretes."
+description = "Fluency Lab: julgamento das respostas, transcrição, conteúdo, conjunto de referência, pipeline e lembretes."
 requires-python = ">=3.14"
 # O núcleo e os scripts usam só a biblioteca padrão. Cada serviço declara o que precisa num extra.
 dependencies = []
@@ -11,6 +11,13 @@ judge = [
     "fastapi>=0.162.0",
     # O serviço importa o pydantic direto (o modelo do pedido); não depende de o FastAPI continuar trazendo-o.
     "pydantic>=2.14.2",
+    "uvicorn>=0.54.0",
+]
+speech = [
+    "fastapi>=0.162.0",
+    # Decodifica o FLAC. A roda serve a qualquer Python 3 e já traz a libsndfile; o cffi e o numpy, que ele puxa,
+    # têm rodas para o 3.14. O MD5 do STREAMINFO é conferido em fluency.speech.decode, porque a libsndfile não confere.
+    "soundfile>=0.14.0",
     "uvicorn>=0.54.0",
 ]
 

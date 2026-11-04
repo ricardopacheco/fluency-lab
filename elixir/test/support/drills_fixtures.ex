@@ -48,9 +48,36 @@ defmodule FluencyLab.DrillsFixtures do
   @doc "Uma errada pela regra fixa `rule_id`, com `span` como trecho."
   def rule_verdict(span, rule_id, pack), do: verdict(:errado, pack, hits: [hit(rule_id, span)])
 
-  @doc "O `Judge.Mock` julgando por `scripted/2`, no pacote que a sessão mandar."
+  # Os limites padrão do pedido ao Judge, do contrato.
+  @limits FluencyLab.JudgeContract.load()["limits"]
+
+  @doc """
+  O que o `Judge` responde a um texto, com os limites padrão do contrato (`data/contracts/judge/v1.json`): a
+  resposta acima de `answer_max_chars` dá `:answer_too_long`; uma palavra acima de `word_max_chars`,
+  `:answer_not_speech`; o resto, o veredito de `scripted/2`.
+  """
+  def judge_reply(answer, pack) do
+    cond do
+      String.length(answer) > @limits["answer_max_chars"] ->
+        {:error, :answer_too_long}
+
+      Enum.any?(String.split(answer), &(String.length(&1) > @limits["word_max_chars"])) ->
+        {:error, :answer_not_speech}
+
+      true ->
+        {:ok, scripted(answer, pack)}
+    end
+  end
+
+  @doc "Uma resposta acima do limite do `Judge`, feita de palavras curtas."
+  def too_long_answer, do: String.duplicate("word ", div(@limits["answer_max_chars"], 5) + 1)
+
+  @doc "Uma \"palavra\" acima do limite do `Judge`, que não é fala."
+  def not_speech_answer, do: String.duplicate("x", @limits["word_max_chars"] + 1)
+
+  @doc "O `Judge.Mock` respondendo por `judge_reply/2`, no pacote que a sessão mandar."
   def stub_judge do
-    Mox.stub(Judge.Mock, :judge, fn _item, answer, pack -> {:ok, scripted(answer, pack)} end)
+    Mox.stub(Judge.Mock, :judge, fn _item, answer, pack -> judge_reply(answer, pack) end)
   end
 
   @doc "As tentativas do item, na ordem em que entraram."
@@ -161,15 +188,20 @@ defmodule FluencyLab.DrillsFixtures do
 
   @doc """
   Uma gravação julgada em que as duas transcrições dão `result`, para `Session.submit/2`. Opções:
-  `:proof` (o resultado da prova, para divergir), `:you`, `:hits`, `:proof_hits`, `:rules` (linhas de regra)
-  e `:self_corrected`.
+  `:proof` (o resultado da prova, para divergir), `:you`, `:hits`, `:proof_hits`, `:review`, `:proof_review`,
+  `:rules` (linhas de regra) e `:self_corrected`.
   """
   def judged(result, opts \\ []) do
     %{
-      verdict: verdict(result, @pack, hits: Keyword.get(opts, :hits, [])),
+      verdict:
+        verdict(result, @pack,
+          hits: Keyword.get(opts, :hits, []),
+          review: Keyword.get(opts, :review, [])
+        ),
       proof_verdict:
         verdict(Keyword.get(opts, :proof, result), @pack,
-          hits: Keyword.get(opts, :proof_hits, [])
+          hits: Keyword.get(opts, :proof_hits, []),
+          review: Keyword.get(opts, :proof_review, [])
         ),
       you: Keyword.get(opts, :you, "what the user said"),
       self_corrected: Keyword.get(opts, :self_corrected, false),

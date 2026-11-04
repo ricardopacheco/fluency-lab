@@ -234,6 +234,8 @@ Os serviços online que você testou "entendiam" mesmo quando você falava errad
   - Depois de terminar, você pode ouvir a gravação (usuário, 2026-10-30) e escolhe enviar ou descartar e gravar de novo (por ruído ou uma interrupção, por exemplo). Só o áudio enviado é a resposta: só ele é analisado e conta.
   - O áudio descartado é apagado na hora, sem análise. Fica só a contagem de descartes por item, como mais um indício.
   - Pausas e silêncios são vistos na análise do áudio enviado, para medir a fluência (ver [Estatísticas](#estatísticas-sempre-gravadas)).
+  - **Limite** (usuário, 2026-11-03): a gravação de um drill vai até 60 s. Nos últimos 10 s, o botão mostra a contagem regressiva. Ao chegar ao limite, a gravação para e espera você enviar ou descartar.
+  - **Fala longa demais para conferir** (usuário, 2026-11-03): vira não reconhecida e vai à revisão, com a marca `too_long`. A tela diz *"Too long to check. Answer in one or two sentences."*. Uma "palavra" que não é fala, sinal de erro do modelo, recebe a marca `not_speech` e a mensagem *"We couldn't check that answer. Please try again."*.
 
 ## Conversa
 

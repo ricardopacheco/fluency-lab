@@ -7,10 +7,18 @@ defmodule FluencyLab.Drills do
   Cada função que muda algo recebe a sessão e devolve a próxima. Num erro, a sessão continua sendo a
   que quem chama já tem: ela não anda, e repetir depois funciona.
 
+  ## A resposta que não dá para conferir
+
+  Se o `Judge` recusa uma transcrição por ser longa demais (`:answer_too_long`) ou por ter uma "palavra" que
+  não é fala (`:answer_not_speech`), ela vira não reconhecida, com a marca `:too_long` ou `:not_speech` entre
+  os motivos de revisão (`FluencyLab.Judge.Verdict.unchecked/2`; docs/03, "Gravação"). A troca é por
+  transcrição: se só uma passou do limite, as duas divergem.
+
   ## Erros de `submit/3`
 
     * `{:judge, motivo}`: nada foi julgado nem gravado (docs/03, regra 8 da carga). `motivo` é o erro de
-      `FluencyLab.Judge.judge/3`: `:no_pack`, `{:unavailable, _}`, `{:pack_mismatch, _}` e os demais;
+      `FluencyLab.Judge.judge/3`: `:no_pack`, `{:unavailable, _}`, `{:pack_mismatch, _}` e os demais, menos
+      os dois acima. `:invalid_request` é defeito do pedido e deixa uma linha de log, sem o texto;
     * `{:speech, motivo}`: nada foi julgado nem gravado. Na release, sem `Speech` real, é `:not_configured`;
     * `{:pack_changed, %{session: versão, loaded: versão}}`: uma carga passou desde o começo da sessão,
       antes de julgar ou entre o julgamento e a gravação, e o que está na tela pode não ser mais o item.
@@ -33,10 +41,13 @@ defmodule FluencyLab.Drills do
   alias FluencyLab.Content.{Card, Load}
   alias FluencyLab.Drills.Session
   alias FluencyLab.Judge
+  alias FluencyLab.Judge.Verdict
   alias FluencyLab.Repo
   alias FluencyLab.Settings
   alias FluencyLab.Speech
   alias FluencyLab.Speech.Transcription
+
+  require Logger
 
   # A ordem da fila, a mesma do pacote (data/README.md, "items.jsonl").
   @types [:cue_pt, :transform, :frame, :chunk]
@@ -151,8 +162,9 @@ defmodule FluencyLab.Drills do
   end
 
   @doc """
-  O que esta instalação aceita como resposta: `:typed`, só com o `Speech` falso, ou `:none`, na release,
-  enquanto não existe `Speech` real. A tela não oferece o que não funcionaria (docs/07, item 61).
+  O que esta instalação aceita como resposta: `:typed`, só com o `Speech` falso, `:audio`, com o cliente
+  HTTP, que nenhum ambiente usa até a fatia 2a, ou `:none`, na release, enquanto o `Speech` real não entra.
+  A tela não oferece o que não funcionaria (docs/07, item 61).
   """
   @spec input_mode() :: Speech.input_mode()
   defdelegate input_mode(), to: Speech
@@ -199,12 +211,12 @@ defmodule FluencyLab.Drills do
     with :ok <- Session.check_awaiting(session),
          :ok <- check_pack(session),
          {:ok, speech} <- transcribe(input),
-         {:ok, verdict} <- judge(session, speech.display),
-         {:ok, proof} <- judge(session, speech.proof),
+         {:ok, verdict} <- judge(session, speech.display.text),
+         {:ok, proof} <- judge(session, speech.proof.text),
          judged = %{
            verdict: verdict,
            proof_verdict: proof,
-           you: speech.display,
+           you: speech.display.text,
            self_corrected: self_corrected,
            rules: read_rules(Session.fired_rule_ids(verdict, proof))
          },
@@ -307,7 +319,22 @@ defmodule FluencyLab.Drills do
   defp judge(%Session{item_id: item_id, pack: pack}, answer) do
     case Judge.judge(item_id, answer, pack) do
       {:ok, verdict} -> {:ok, verdict}
-      {:error, reason} -> {:error, {:judge, reason}}
+      {:error, reason} -> judge_error(reason, item_id, pack)
+    end
+  end
+
+  # A resposta longa demais ou que não é fala vira não reconhecida, com a marca (veja o módulo). O resto
+  # continua erro, e o pedido inválido, que é defeito nosso, deixa uma linha de log, sem o texto.
+  defp judge_error(reason, item_id, pack) do
+    case Verdict.unchecked(reason, pack) do
+      {:ok, verdict} ->
+        {:ok, verdict}
+
+      :error ->
+        if reason == :invalid_request,
+          do: Logger.warning("drills: the judge refused the request for #{item_id} as invalid")
+
+        {:error, {:judge, reason}}
     end
   end
 
@@ -323,9 +350,9 @@ defmodule FluencyLab.Drills do
         item_id: session.item_id,
         verdict: judged.verdict,
         proof_verdict: judged.proof_verdict,
-        transcripts: %Transcripts{display: speech.display, proof: speech.proof},
+        transcripts: %Transcripts{display: speech.display.text, proof: speech.proof.text},
         speech_origin: speech.origin,
-        speech_model: speech.model
+        speech_model: speech_model(speech)
       })
 
     transaction =
@@ -359,6 +386,13 @@ defmodule FluencyLab.Drills do
         {:error, {:record, reason}}
     end
   end
+
+  # A coluna tem um texto só até a fatia 2a, em que a tentativa passa a apontar os dois modelos (docs/07,
+  # item 62): o modelo, quando é o mesmo nas duas, ou os dois, como `exibição+prova`.
+  defp speech_model(%Transcription{display: %{model: same}, proof: %{model: same}}), do: same
+
+  defp speech_model(%Transcription{display: display, proof: proof}),
+    do: "#{display.model}+#{proof.model}"
 
   # A sessão ainda é a que viu o item: o dia de estudo não virou, e nenhuma tentativa do item entrou nele
   # desde que ela abriu, de outra aba ou de outro aparelho (docs/08, "Organização de Drills e Speech").

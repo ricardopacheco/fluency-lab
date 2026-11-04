@@ -129,6 +129,7 @@ defmodule FluencyLab.Judge.HTTP do
     cond do
       not Enum.all?(detail, &detail_entry?/1) -> {:error, :out_of_contract}
       Enum.any?(detail, &answer_too_long?/1) -> {:error, :answer_too_long}
+      Enum.any?(detail, &answer_not_speech?/1) -> {:error, :answer_not_speech}
       true -> {:error, :invalid_request}
     end
   end
@@ -146,4 +147,8 @@ defmodule FluencyLab.Judge.HTTP do
 
   defp answer_too_long?(%{"loc" => ["body", "answer"], "type" => "string_too_long"}), do: true
   defp answer_too_long?(_), do: false
+
+  # A palavra acima do limite (`word_max_chars`). O `msg` é texto livre e não serve para separar os casos.
+  defp answer_not_speech?(%{"loc" => ["body", "answer"], "type" => "value_error"}), do: true
+  defp answer_not_speech?(_), do: false
 end

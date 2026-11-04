@@ -4,6 +4,13 @@ defmodule FluencyLab.Judge.Verdict do
   (`data/README.md`, "Os motivos de `review`"), e fica vazio se ela não vai.
 
   `pack_version` e `content_sha256` dizem de que pacote saiu o veredito (regra 8 da carga, docs/03).
+
+  ## As marcas da resposta que não dá para conferir
+
+  A fala longa demais para o `Judge` e a "palavra" que não é fala viram não reconhecida, com a marca
+  `:too_long` ou `:not_speech` entre os motivos de `review` (docs/03, "Gravação"; docs/07, item 62). As
+  duas são do app, e não do serviço: `unchecked/2` monta o veredito, e o serviço que mandar uma delas
+  responde fora do contrato. Este módulo é o único lugar que as define.
   """
 
   alias FluencyLab.Judge.Hit
@@ -12,7 +19,9 @@ defmodule FluencyLab.Judge.Verdict do
   defstruct @enforce_keys
 
   @type result :: :certo | :errado | :nao_reconhecido
-  @type review_reason :: :conflito | :lacuna_aberta | :reticencias | :nao_reconhecido
+  @type unchecked_reason :: :too_long | :not_speech
+  @type review_reason ::
+          :conflito | :lacuna_aberta | :reticencias | :nao_reconhecido | unchecked_reason()
 
   @type t :: %__MODULE__{
           result: result(),
@@ -30,6 +39,39 @@ defmodule FluencyLab.Judge.Verdict do
     "reticencias" => :reticencias,
     "nao_reconhecido" => :nao_reconhecido
   }
+
+  # O erro do `Judge` e a marca que ele vira.
+  @unchecked %{answer_too_long: :too_long, answer_not_speech: :not_speech}
+
+  @doc """
+  Todos os motivos de `review` que uma tentativa pode gravar: os do serviço e as marcas do app. É a lista
+  do `Ecto.Enum` da coluna e da conferência do `Attempts`.
+  """
+  @spec review_reasons() :: [review_reason()]
+  def review_reasons, do: Map.values(@reviews) ++ unchecked_reasons()
+
+  @doc "As marcas da resposta que não dá para conferir: `:too_long` e `:not_speech`."
+  @spec unchecked_reasons() :: [unchecked_reason()]
+  def unchecked_reasons, do: Map.values(@unchecked)
+
+  @doc """
+  O veredito de uma resposta que o `Judge` recusou conferir por causa dela: `:answer_too_long` vira a marca
+  `:too_long`, e `:answer_not_speech`, a `:not_speech`. É não reconhecida, sem achados, com o pacote da
+  sessão. Outro erro devolve `:error`, e continua erro.
+  """
+  @spec unchecked(FluencyLab.Judge.judge_error(), FluencyLab.Judge.pack()) :: {:ok, t()} | :error
+  def unchecked(judge_error, %{version: version, content_sha256: sha}) do
+    with {:ok, mark} <- Map.fetch(@unchecked, judge_error) do
+      {:ok,
+       %__MODULE__{
+         result: :nao_reconhecido,
+         hits: [],
+         review: [:nao_reconhecido, mark],
+         pack_version: version,
+         content_sha256: sha
+       }}
+    end
+  end
 
   @doc "O pacote de que saiu o veredito, na forma de `FluencyLab.Judge.pack()`."
   @spec pack(t()) :: FluencyLab.Judge.pack()

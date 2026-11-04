@@ -170,10 +170,14 @@ A carga avisa se o Judge estiver noutro pacote, e nada é julgado até os dois b
    - **Os limites do pedido ao Judge** mudam com `JUDGE_ANSWER_MAX_CHARS`, `JUDGE_WORD_MAX_CHARS` e `JUDGE_ITEM_ID_MAX_CHARS` ([`data/README.md`](data/README.md)).
 6. **Rodar os testes:**
    ```bash
-   bin/mise-local exec -- sh -c 'cd python && uv run --extra judge pytest'
+   bin/mise-local exec -- sh -c 'cd python && uv run --extra judge --extra speech pytest'
    bin/mise-local exec -- sh -c 'cd elixir && mix test'                       # sem nada externo
-   bin/mise-local exec -- sh -c 'cd elixir && mix test --include integration' # com o Judge de pé
+   bin/mise-local exec -- sh -c 'cd elixir && mix test --include integration' # com os dois serviços de pé
    ```
-   A recarga do Judge só é testada se o pacote `current` for o que ele já carregou.
+   - **O `:integration` precisa** do Judge na 8001 e do serviço de transcrição com o motor roteirizado na 8002:
+     ```bash
+     bin/mise-local exec -- sh -c 'cd python && SPEECH_ENGINE=scripted uv run --extra speech uvicorn fluency.services.speech:app --host 127.0.0.1 --port 8002'
+     ```
+   - **A recarga do Judge** só é testada se o pacote `current` for o que ele já carregou.
 
 Depois de mudar o código do julgamento, são quatro passos: commit, pacote novo, `docker compose up --build` e a carga.

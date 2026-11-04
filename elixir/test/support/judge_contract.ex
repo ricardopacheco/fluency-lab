@@ -86,7 +86,11 @@ defmodule FluencyLab.JudgeContract do
       [%{"loc" => ["body", "answer"], "type" => "string_too_long"}] ->
         {:error, :answer_too_long}
 
-      [%{"type" => type}] when type in ~w(extra_forbidden missing value_error) ->
+      # A palavra acima do limite: não é fala (docs/03, "Gravação").
+      [%{"loc" => ["body", "answer"], "type" => "value_error"}] ->
+        {:error, :answer_not_speech}
+
+      [%{"type" => type}] when type in ~w(extra_forbidden missing) ->
         {:error, :invalid_request}
     end
   end

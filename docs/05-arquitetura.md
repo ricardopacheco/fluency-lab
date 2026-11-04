@@ -30,9 +30,10 @@ A GPU de 4 GB fica só para o LLM. Transcrição, voz, pronúncia e julgamento r
 
 | Componente | Escolha | Fallback | Onde roda |
 |---|---|---|---|
-| Interface e lógica | Phoenix LiveView, com Phoenix Channels para o áudio | — | Dell |
+| Interface e lógica | Phoenix LiveView, com o upload do LiveView para o áudio, um Channel no mesmo WebSocket ([07](07-pontos-em-aberto.md), item 62) | — | Dell |
 | Banco | SQLite via `ecto_sqlite3` | — | Dell, em `storage/` |
 | Julgamento das respostas | Serviço Python com o mesmo código do pipeline de conteúdo: o pacote `fluency.judge`, com o normalizador (`normalize.py`), as regras fixas (`lint.py`) e os moldes (`frames.py`). Uma implementação só, e as medições feitas continuam valendo. A regra do *a/an* depende do CMUdict, que fica commitado em `data/` (licença BSD; 2026-10-27). A camada HTTP é FastAPI (item 61), em `fluency.services.judge`, e lê o pacote do volume `./tmp/packs`, sem escrita e sem enxergar `storage/`. O contrato está em [`data/contracts/judge/v1.json`](../data/contracts/judge/v1.json). | — | Dell (CPU) |
+| Serviço de transcrição | Serviço Python (FastAPI) em `fluency.services.speech`, com o núcleo em `fluency.speech`. Recebe o FLAC que o app guarda e devolve, numa chamada só, as duas transcrições com o tempo de cada palavra. Lê o FLAC com o `soundfile`. O contrato está em [`data/contracts/speech/v1.json`](../data/contracts/speech/v1.json) (item 62). | — | Dell (CPU) |
 | Transcrição para exibir | Parakeet TDT 0.6B v2 (int8) | faster-whisper small.en (int8) | CPU |
 | Transcrição como prova | Parakeet CTC ou wav2vec2 CTC | — | CPU |
 | Pronúncia | `facebook/wav2vec2-lv-60-espeak-cv-ft` + espeak-ng. Avaliar o OpenPronounce (MIT) como ponto de partida. | Montreal Forced Aligner | CPU |
@@ -76,6 +77,8 @@ Nos drills não há LLM no caminho. A comparação com as respostas aceitas sai 
 ## Captura de áudio
 
 - O áudio é capturado com AudioWorklet, que lê a taxa de amostragem real do aparelho. Depois é convertido para 16 kHz mono Int16 e enviado por WebSocket seguro. Só vira resposta quando você envia; a gravação descartada é apagada na hora ([07](07-pontos-em-aberto.md), item 5).
+- O áudio fica no aparelho até o *Send* e sobe uma vez, pelo upload do LiveView. O descartado nunca sai do aparelho ([07](07-pontos-em-aberto.md), item 62).
+- O Chrome grava sem supressão de ruído, ganho automático e cancelamento de eco, que podem apagar o *s* de *works*.
 - O AudioContext é criado ou retomado num toque na tela, como o Chrome exige para tocar áudio.
 - O alvo é o Google Chrome atual, no PC e no Android.
 - Para o app não ouvir a própria voz: headset, ou gravar só depois que o áudio do app terminou.

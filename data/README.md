@@ -8,7 +8,7 @@ Tudo nesta pasta é commitado. Os downloads ficam em `tmp/downloads/` (fora do g
 |---|---|
 | `content/` | O material de estudo: a lição 1, as regras, as regras fixas, as listas dos moldes e as fichas de contrações |
 | `golden-set/` | O conjunto de referência, que mede os corretores. Tem o [próprio README](golden-set/README.md). |
-| `contracts/` | Os contratos em JSON compartilhados com o Elixir. Hoje, o [retrato do julgamento](#contractsjudgesnapshotjsonl-o-retrato-do-julgamento) e o [contrato do serviço](#contractsjudgev1json-o-contrato-do-serviço). |
+| `contracts/` | Os contratos em JSON compartilhados com o Elixir: o [retrato do julgamento](#contractsjudgesnapshotjsonl-o-retrato-do-julgamento), o [contrato do serviço de julgamento](#contractsjudgev1json-o-contrato-do-serviço) e o [da transcrição](#contractsspeechv1json-o-contrato-da-transcrição), com as fixtures de áudio sintético. |
 | `pipeline/` | As fontes de download, os catálogos de episódios e o manifesto dos downloads |
 | `reminders/` | Os lembretes provisórios, em `.ics` |
 | `cmudict/` | O dicionário de pronúncia CMUdict (licença BSD), usado pela regra fixa do *a/an* |
@@ -429,6 +429,13 @@ O que o serviço de julgamento (`python/fluency/services/judge.py`) recebe e res
 | `reticencias` | `certo` só por uma forma com `...` |
 | `nao_reconhecido` | Toda tentativa não reconhecida, inclusive a transcrição vazia |
 
+O app acrescenta duas marcas próprias, que o serviço não devolve ([03](../docs/03-requisitos-do-app.md#ouvinte-exigente)). Elas são gravadas junto de `nao_reconhecido`, quando o `Judge` recusa conferir a transcrição:
+
+| Marca | Quando |
+|---|---|
+| `too_long` | A transcrição passou do limite da resposta (413, ou o 422 `string_too_long` em `answer`) |
+| `not_speech` | A transcrição tem uma "palavra" acima do limite (o 422 `value_error` em `answer`), sinal de erro do modelo |
+
 **Como `judge_item()` julga** (`python/fluency/judge/item.py`):
 
 - **Hesitações:** `uh` e `um`, em qualquer caixa, saem antes de tudo, com a vírgula em volta (*He, um, work* → *He work*, para a regra fixa ver). Reticências e dois-pontos colados saem junto, e o fim de frase fica (*Where you work, um?* continua pergunta). *umbrella*, *mum*, *uh-huh* e *um-hum* não são hesitação. Nenhuma forma do conteúdo tem essas palavras, e um teste confere.
@@ -445,7 +452,52 @@ O que o serviço de julgamento (`python/fluency/services/judge.py`) recebe e res
 | `body_max_bytes` | 6.128 | Não se configura: sai dos outros, `answer_max_chars × 6 + item_id_max_chars + 64`. São 6 bytes por caractere da resposta (um `\uXXXX`), 1 por caractere do `item_id` e 64 para os nomes dos campos e a pontuação. É conferido antes de ler o corpo, então áudio não chega à memória. |
 
 - **Para mudar um limite:** ponha a variável no ambiente do `Judge`, como o `JUDGE_PACK`: `JUDGE_ANSWER_MAX_CHARS`, `JUDGE_WORD_MAX_CHARS` ou `JUDGE_ITEM_ID_MAX_CHARS`. Na máquina, ela vai antes do `uvicorn`; no Docker, no `environment` do serviço `judge`, no `docker-compose.yml`. Sem a variável, ou com ela vazia, vale o padrão. Um valor que não seja um inteiro maior que zero impede a subida, e a mensagem diz a variável e o padrão. Ao subir, o serviço registra no log os limites em uso.
-- **O que cabe no corpo:** todo pedido do app. Ele manda UTF-8 cru (o Jason só escapa aspas, barra invertida e caracteres de controle): um caractere ocupa até 4 bytes, ou 6 quando é de controle e vira `\u00XX`, e os IDs do conteúdo são ASCII. A conta não fecha em dois casos, nenhum deles do app: um `item_id` com caracteres fora do ASCII, que ocupam mais de 1 byte; e, num JSON só com ASCII (o padrão do `json.dumps` do Python), um caractere fora do BMP, como um emoji, que vira um par de `\uXXXX`, com 12 bytes. Nesses casos, um pedido dentro dos limites de caracteres pode levar 413.
+- **O que cabe no corpo (Judge):** todo pedido do app. Ele manda UTF-8 cru (o Jason só escapa aspas, barra invertida e caracteres de controle): um caractere ocupa até 4 bytes, ou 6 quando é de controle e vira `\u00XX`, e os IDs do conteúdo são ASCII. A conta não fecha em dois casos, nenhum deles do app: um `item_id` com caracteres fora do ASCII, que ocupam mais de 1 byte; e, num JSON só com ASCII (o padrão do `json.dumps` do Python), um caractere fora do BMP, como um emoji, que vira um par de `\uXXXX`, com 12 bytes. Nesses casos, um pedido dentro dos limites de caracteres pode levar 413.
+
+## `contracts/speech/v1.json`: o contrato da transcrição
+
+O que o serviço de transcrição (`python/fluency/services/speech.py`) recebe e responde ([07](../docs/07-pontos-em-aberto.md), item 62). O teste do Python (`test_speech_contract.py`) confere cada exemplo contra o serviço de verdade, e o Elixir usa o mesmo arquivo e as mesmas fixtures. Mudança que quebra quem consome vira um `v2.json`.
+
+- **O pedido** é o FLAC da tentativa, cru no corpo, com `Content-Type: audio/flac` e `Content-Length`: 16 kHz, mono, 16 bits, sem o item nem a resposta esperada. O STREAMINFO precisa declarar o número de amostras, que dá a duração antes de decodificar. O MD5 das amostras, se declarado, é conferido.
+- **A resposta** traz, numa chamada só, as duas transcrições (`display` e `proof`), cada uma com `model`, `text`, `words` (`word`, `start_ms`, `end_ms`) e `time_step_ms`. Junto vêm `origin` (`local` ou `fake`), `speech_code_sha256`, `config_sha256`, `audio` (`duration_ms` e `samples_sha256`) e `timing_ms`.
+- **A regra das palavras:** `0 ≤ start_ms ≤ end_ms ≤ duration_ms`, em ms inteiros, em ordem e sem sobreposição, e `text` é sempre as palavras juntadas por um espaço. O serviço só corta o fim da última palavra na duração; qualquer outro desvio do motor vira 500. Os tempos são brutos: o Elixir calcula as pausas.
+- **O motor falso** (`SPEECH_ENGINE=scripted`) confere e decodifica o áudio de verdade, mas tira o texto do cabeçalho `X-Fake-Transcript`, o JSON `{"display": …, "proof": …}` em UTF-8 e base64url, com tempos determinísticos e `origin: fake`. Ele fica fora da imagem e fora do `speech_code_sha256`.
+- **Privacidade:** o serviço não abre arquivo ao transcrever (o áudio fica em memória) e não põe áudio nem texto em log, erro ou traceback, nem no log de acesso do uvicorn. Os testes conferem com marcas no texto e nos metadados do FLAC.
+
+| Chave | O que é |
+|---|---|
+| `audio` | O formato do corpo: tipo, taxa, canais e bits |
+| `limits` | Os padrões, iguais aos do serviço (`Limits`), e como mudá-los |
+| `order` | A ordem em que os erros são conferidos |
+| `fake_transcript` | O cabeçalho do motor falso, com um exemplo do JSON e do valor em base64url |
+| `words` | A regra das palavras |
+| `values` | `origin`, `status`, `error`, os motivos de `invalid_audio` e de `invalid_fake_transcript` e as chaves de `timing_ms` |
+| `volatile` | Os campos que mudam com o código e o motor (`speech_code_sha256`, `config_sha256`, `timing_ms`, `problems`). Nos exemplos são amostras: confira o formato. |
+| `fields` | Os campos de cada corpo |
+| `states` | O estado do motor em cada exemplo: `ready`, `loading`, `unavailable` ou `failing` |
+| `fixtures` | O que é cada arquivo de `fixtures/` |
+| `examples` | `name`, `state`, `method`, `path`, `request` (`content_type`, `fake_transcript` ou `fake_transcript_header`, e `body` com `fixture`, `utf8` ou `filler_bytes`), `status` e `response` |
+
+| Rota | Respostas |
+|---|---|
+| `POST /v1/transcribe` | 200 com as duas transcrições; 413 `body_too_large` (acima do limite, ou enviado em partes, com `Transfer-Encoding`, em que o tamanho não se confere), antes de ler o corpo; 415 `unsupported_media_type`; 422 `invalid_fake_transcript` (só no motor falso), `invalid_audio` com `reason` (`not_flac`, `sample_rate`, `channels`, `bits_per_sample`, `unknown_length`, `corrupt`, `md5_mismatch`) ou `audio_too_long`; 500 `transcription_failed`, sem a mensagem do motor; 503 `loading` ou `unavailable` |
+| `GET /v1/health` | 200 com `status: ok`, `origin`, `config_sha256`, os modelos, `speech_code_sha256` e os limites; 503 em `loading` e em `unavailable`, este com `problems` |
+
+**Uma transcrição por vez:** um lock segura só o motor. A conferência e a decodificação ficam fora dele, então um áudio inválido é recusado sem esperar a vez. A espera aparece em `timing_ms.queue`.
+
+**O `speech_code_sha256`** cobre todo `*.py` de `python/fluency/speech/` e das subpastas, menos o `engines/scripted.py`. A camada HTTP fica fora, como a do julgamento. Um teste recusa arquivo que não seja `.py` nessa pasta, porque ele mudaria a transcrição sem mudar o hash.
+
+**Limites do pedido** (o limite de duração é do usuário, 2026-11-03; a conta do corpo é do Claude):
+
+| Limite | Padrão | De onde vem |
+|---|---|---|
+| `max_duration_ms` | 60.000 | A gravação de um drill vai até 60 s ([03](../docs/03-requisitos-do-app.md#ouvinte-exigente), "Gravação"). Muda com `SPEECH_MAX_DURATION_MS`. A duração é a do STREAMINFO, em ms inteiros, arredondada para baixo. |
+| `body_max_bytes` | 2.105.536 | Não se configura: `max_duration_ms × 34 + 65.536`. No pior caso, o FLAC guarda as amostras cruas, 32 bytes por ms a 16 kHz e 16 bits; mais 1/16 para os cabeçalhos dos quadros (o que cobre quadros de até 160 amostras; a libFLAC usa 1.152 ou mais) e 64 KiB para os metadados. É conferido antes de ler o corpo. |
+
+- **Para mudar o limite:** `SPEECH_MAX_DURATION_MS` no ambiente do serviço, antes do `uvicorn`. Sem a variável, ou com ela vazia, vale o padrão. Um valor que não seja um inteiro maior que zero impede a subida, e a mensagem diz a variável e o padrão. Ao subir, o serviço registra no log os limites em uso.
+- **Para rodar na máquina**, de `python/`: `SPEECH_ENGINE=scripted uv run --extra speech uvicorn fluency.services.speech:app --host 127.0.0.1 --port 8002`. Sem `SPEECH_ENGINE`, o serviço não sobe.
+
+**As fixtures** (`contracts/speech/fixtures/`) são só silêncio e senoide, nunca voz (regra 1). Saem de `python/tests/flac_writer.py`, um codificador FLAC mínimo só com a biblioteca padrão, então os bytes não dependem de biblioteca nenhuma e o decodificador do serviço é conferido contra um codificador independente. Um teste compara cada arquivo com o gerador, byte a byte. Para gravar de novo, de `python/`: `uv run python tests/flac_writer.py` (com `--check`, só confere).
 
 ## `tmp/packs/`: o pacote de conteúdo
 
@@ -492,7 +544,7 @@ Os lembretes provisórios até o app existir, para adicionar ao calendário do c
 
 ## Como regenerar e validar
 
-Sempre da raiz do repositório, no formato `PYTHONPATH=python python3 -B -m fluency.<pacote>.<script>`. O `-B` evita gravar `__pycache__`. O passo a passo do setup está no [README](../README.md#passo-a-passo). Os testes rodam com `bin/mise-local exec -- sh -c 'cd python && uv run --extra judge pytest'`; o extra `judge` traz o FastAPI, porque eles sobem o serviço.
+Sempre da raiz do repositório, no formato `PYTHONPATH=python python3 -B -m fluency.<pacote>.<script>`. O `-B` evita gravar `__pycache__`. O passo a passo do setup está no [README](../README.md#desenvolvimento). Os testes rodam com `bin/mise-local exec -- sh -c 'cd python && uv run --extra judge --extra speech pytest'`; os extras trazem o FastAPI e o `soundfile`, porque os testes sobem os dois serviços.
 
 | Comando | O que faz | Grava | Precisa do download |
 |---|---|---|---|
@@ -503,6 +555,7 @@ Sempre da raiz do repositório, no formato `PYTHONPATH=python python3 -B -m flue
 | `fluency.content.eval_frames [--battery <arquivo>] [--all]` | Julga uma bateria (sem `--battery`, a `frame-battery.jsonl`) | Nada | Não |
 | `fluency.content.make_pack [--verify [pasta]]` | Gera o pacote de conteúdo; com `--verify`, confere um pacote | `tmp/packs/` | Não |
 | `fluency.judge.snapshot --write` / `--check` | Grava ou compara o retrato do julgamento | `contracts/judge/snapshot.jsonl`, só com `--write` | Não |
+| `python/tests/flac_writer.py [--check]`, de `python/` | Grava ou confere as fixtures de áudio sintético da transcrição | `contracts/speech/fixtures/`, só sem `--check` | Não |
 | `fluency.judge.frames` | Testes internos dos moldes | Nada | Não |
 | `fluency.judge.lint "<frase>"` | Mostra as regras fixas que disparam | Nada | Não |
 | `fluency.content.apply_rule_changes <changes.json> [--sources …]` | Aplica um arquivo de mudanças às regras | `rules.jsonl` | Não |

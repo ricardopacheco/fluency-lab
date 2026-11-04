@@ -1,0 +1,578 @@
+{
+  "contract": "speech",
+  "version": 1,
+  "description": "O serviço HTTP de transcrição: o que o Elixir (Mox, cliente e testes de integração) e o Python (testes do serviço) conferem. O serviço recebe só o FLAC da tentativa, sem o item nem a resposta esperada, e devolve numa chamada as duas transcrições, com o tempo de cada palavra. Campo novo numa resposta é compatível: o cliente ignora o que não conhece. Mudança que quebra quem consome vira um v2.json.",
+  "states": {
+    "ready": "Motor carregado. Com o motor scripted, é o estado dos testes de integração do Elixir.",
+    "loading": "O motor ainda está carregando (os modelos podem demorar).",
+    "unavailable": "O motor não carregou.",
+    "failing": "O motor carregou, mas falha ao transcrever. Só os testes do Python chegam a este estado, com um motor de teste."
+  },
+  "audio": {
+    "content_type": "audio/flac",
+    "sample_rate": 16000,
+    "channels": 1,
+    "bits_per_sample": 16,
+    "note": "O corpo do POST é o arquivo FLAC cru, com Content-Length: nada de multipart, base64 ou outro campo. O STREAMINFO precisa declarar o número de amostras, que dá a duração antes de decodificar. O MD5 das amostras, se declarado (o libFLAC declara por padrão), é conferido."
+  },
+  "limits": {
+    "note": "Os padrões do serviço; os exemplos valem com eles. max_duration_ms muda com a variável SPEECH_MAX_DURATION_MS do serviço. body_max_bytes não se configura: é max_duration_ms × 34 + 65536 (o FLAC no pior caso, com as amostras cruas, ocupa 32 bytes por ms; mais 1/16 para os cabeçalhos dos quadros e 64 KiB para os metadados). A duração é a do STREAMINFO, em ms inteiros, arredondada para baixo.",
+    "max_duration_ms": 60000,
+    "body_max_bytes": 2105536
+  },
+  "order": "Os erros saem nesta ordem, e o primeiro que vale é o que volta: 413 (antes de ler o corpo; também com Transfer-Encoding, em que o tamanho não se confere), 415, 503, 422 invalid_fake_transcript (só no motor scripted), 422 invalid_audio ou audio_too_long (antes de decodificar, menos corrupt e md5_mismatch), 500.",
+  "fake_transcript": {
+    "header": "X-Fake-Transcript",
+    "note": "Só no motor scripted, o serviço falso do desenvolvimento e dos testes de integração; o motor real não lê o cabeçalho. O valor é o JSON {\"display\": texto, \"proof\": texto}, em UTF-8 e base64url, com ou sem o = do fim. O áudio é conferido e decodificado de verdade, e o texto de cada transcrição vem dali. Os tempos são determinísticos: as palavras (o texto separado nos espaços) dividem a duração em partes iguais, sem pausas, com as bordas arredondadas para baixo nos múltiplos de 10 ms. A ordem das chaves no JSON não importa.",
+    "example": {
+      "json": "{\"display\":\"She works at home.\",\"proof\":\"She work at home.\"}",
+      "header_value": "eyJkaXNwbGF5IjoiU2hlIHdvcmtzIGF0IGhvbWUuIiwicHJvb2YiOiJTaGUgd29yayBhdCBob21lLiJ9"
+    }
+  },
+  "words": "A regra das palavras, em toda transcrição: 0 ≤ start_ms ≤ end_ms ≤ audio.duration_ms, em ms inteiros; em ordem e sem sobreposição (cada palavra começa no fim da anterior ou depois); cada word é um texto não vazio e sem espaço; e text é sempre as palavras juntadas por um espaço. O serviço corta o fim da última palavra na duração, porque o passo do modelo pode passar do fim do áudio; qualquer outro desvio vira 500. Os tempos são brutos: o Elixir calcula as pausas.",
+  "values": {
+    "origin": ["local", "fake"],
+    "status": ["ok", "loading", "unavailable"],
+    "error": ["body_too_large", "unsupported_media_type", "loading", "unavailable", "invalid_fake_transcript", "invalid_audio", "audio_too_long", "transcription_failed"],
+    "invalid_audio": ["not_flac", "sample_rate", "channels", "bits_per_sample", "unknown_length", "corrupt", "md5_mismatch"],
+    "invalid_fake_transcript": ["missing", "not_base64url", "not_json", "fields"],
+    "timing_ms": ["decode", "queue", "display", "proof", "total"]
+  },
+  "volatile": {
+    "note": "Mudam com o código e com o motor; nos exemplos, são amostras. Confira o formato, não o valor.",
+    "speech_code_sha256": "^[0-9a-f]{64}$",
+    "config_sha256": "^[0-9a-f]{64}$",
+    "timing_ms": "objeto com as chaves de values.timing_ms, cada uma um inteiro ≥ 0",
+    "problems": "lista de textos, não vazia; os textos podem mudar"
+  },
+  "fields": {
+    "request": {
+      "content_type": "o cabeçalho Content-Type; audio/flac (parâmetros depois de ; são ignorados)",
+      "fake_transcript": "nos exemplos, o JSON que vai no cabeçalho X-Fake-Transcript, em base64url (veja fake_transcript)",
+      "fake_transcript_header": "nos exemplos, o valor literal do cabeçalho X-Fake-Transcript, sem codificar",
+      "body": "nos exemplos: {\"fixture\": arquivo de fixtures/}, {\"utf8\": texto} ou {\"filler_bytes\": n}, n bytes \"x\""
+    },
+    "transcribed": {
+      "origin": "um de values.origin: local (os modelos, na rede de casa) ou fake (o motor scripted). O app de produção recusa fake.",
+      "speech_code_sha256": "o hash do código do núcleo (python/fluency/speech/, sem a camada HTTP e sem o motor scripted)",
+      "config_sha256": "o hash da configuração do motor: os modelos e os parâmetros deles",
+      "audio": "duration_ms e samples_sha256",
+      "display": "a transcrição para exibir",
+      "proof": "a transcrição como prova",
+      "timing_ms": "o tempo de cada etapa, em ms inteiros: decode, queue (a espera pela vez, porque sai uma transcrição por vez), display, proof e total"
+    },
+    "audio": {
+      "duration_ms": "a duração do STREAMINFO, em ms inteiros, arredondada para baixo",
+      "samples_sha256": "o sha256 das amostras decodificadas (Int16 little-endian, mono): identifica o áudio, seja qual for a compressão do FLAC"
+    },
+    "transcription": {
+      "model": "o nome do modelo",
+      "text": "as palavras juntadas por um espaço; vazio sem palavras",
+      "words": "as palavras, na regra de words",
+      "time_step_ms": "a resolução dos tempos das palavras deste modelo"
+    },
+    "word": {
+      "word": "a palavra, como o modelo escreveu, com a pontuação colada",
+      "start_ms": "o início, em ms desde o começo do áudio",
+      "end_ms": "o fim, na mesma contagem"
+    },
+    "error": {
+      "error": "um de values.error",
+      "body_max_bytes": "só em body_too_large: o limite",
+      "expected": "só em unsupported_media_type (audio/flac) e em invalid_audio de sample_rate, channels e bits_per_sample",
+      "found": "só em invalid_audio de sample_rate, channels e bits_per_sample: o valor do arquivo",
+      "reason": "em invalid_audio, de values.invalid_audio; em invalid_fake_transcript, de values.invalid_fake_transcript",
+      "duration_ms": "só em audio_too_long: a duração do arquivo",
+      "max_duration_ms": "só em audio_too_long: o limite",
+      "problems": "só em unavailable: por que o motor não carregou"
+    },
+    "health": {
+      "status": "um de values.status; 200 só com ok",
+      "origin": "como em transcribed; null antes de o motor carregar",
+      "config_sha256": "como em transcribed; null antes de o motor carregar",
+      "models": "o model e o time_step_ms de display e de proof; null antes de o motor carregar",
+      "speech_code_sha256": "como em transcribed",
+      "limits": "max_duration_ms e body_max_bytes desta subida",
+      "problems": "só em unavailable"
+    }
+  },
+  "fixtures": {
+    "note": "Em fixtures/, todas sintéticas (silêncio ou senoide), nunca voz. Geradas por python/tests/flac_writer.py, um codificador só com a biblioteca padrão, e conferidas pelos testes. Servem ao Python e ao Elixir.",
+    "silence-1500ms.flac": "1,5 s de silêncio",
+    "sine-440hz-500ms.flac": "0,5 s de senoide de 440 Hz",
+    "silence-60000ms.flac": "60 s de silêncio: no limite de duração",
+    "silence-60001ms.flac": "60,001 s de silêncio: 1 ms acima do limite",
+    "silence-500ms-44100hz.flac": "a 44,1 kHz",
+    "silence-500ms-stereo.flac": "em dois canais",
+    "silence-500ms-24bit.flac": "com 24 bits",
+    "silence-1500ms-no-length.flac": "sem o número de amostras no STREAMINFO",
+    "silence-1500ms-bad-md5.flac": "com um MD5 que não confere",
+    "silence-1500ms-truncated.flac": "com os últimos 6 bytes cortados"
+  },
+  "examples": [
+    {
+      "name": "transcreve: o texto vem do roteiro, e os tempos dividem a duração",
+      "state": "ready",
+      "method": "POST",
+      "path": "/v1/transcribe",
+      "request": {
+        "content_type": "audio/flac",
+        "fake_transcript": {"display": "She works at home.", "proof": "She work at home."},
+        "body": {"fixture": "silence-1500ms.flac"}
+      },
+      "status": 200,
+      "response": {
+        "origin": "fake",
+        "speech_code_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "config_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "audio": {"duration_ms": 1500, "samples_sha256": "bb918147fe10391b43adeba4bd21b9ef32e5bd6c5076c3517733a05ed6dd0569"},
+        "display": {
+          "model": "scripted-display",
+          "text": "She works at home.",
+          "words": [
+            {"word": "She", "start_ms": 0, "end_ms": 370},
+            {"word": "works", "start_ms": 370, "end_ms": 750},
+            {"word": "at", "start_ms": 750, "end_ms": 1120},
+            {"word": "home.", "start_ms": 1120, "end_ms": 1500}
+          ],
+          "time_step_ms": 10
+        },
+        "proof": {
+          "model": "scripted-proof",
+          "text": "She work at home.",
+          "words": [
+            {"word": "She", "start_ms": 0, "end_ms": 370},
+            {"word": "work", "start_ms": 370, "end_ms": 750},
+            {"word": "at", "start_ms": 750, "end_ms": 1120},
+            {"word": "home.", "start_ms": 1120, "end_ms": 1500}
+          ],
+          "time_step_ms": 10
+        },
+        "timing_ms": {"decode": 0, "queue": 0, "display": 0, "proof": 0, "total": 0}
+      }
+    },
+    {
+      "name": "transcreve: senoide, as duas iguais",
+      "state": "ready",
+      "method": "POST",
+      "path": "/v1/transcribe",
+      "request": {
+        "content_type": "audio/flac",
+        "fake_transcript": {"display": "I need to sleep.", "proof": "I need to sleep."},
+        "body": {"fixture": "sine-440hz-500ms.flac"}
+      },
+      "status": 200,
+      "response": {
+        "origin": "fake",
+        "speech_code_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "config_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "audio": {"duration_ms": 500, "samples_sha256": "a062ea27b6ef124afe0e1f9509170dd90484a4bcc3c21d77f44f4a480d4cf0ad"},
+        "display": {
+          "model": "scripted-display",
+          "text": "I need to sleep.",
+          "words": [
+            {"word": "I", "start_ms": 0, "end_ms": 120},
+            {"word": "need", "start_ms": 120, "end_ms": 250},
+            {"word": "to", "start_ms": 250, "end_ms": 370},
+            {"word": "sleep.", "start_ms": 370, "end_ms": 500}
+          ],
+          "time_step_ms": 10
+        },
+        "proof": {
+          "model": "scripted-proof",
+          "text": "I need to sleep.",
+          "words": [
+            {"word": "I", "start_ms": 0, "end_ms": 120},
+            {"word": "need", "start_ms": 120, "end_ms": 250},
+            {"word": "to", "start_ms": 250, "end_ms": 370},
+            {"word": "sleep.", "start_ms": 370, "end_ms": 500}
+          ],
+          "time_step_ms": 10
+        },
+        "timing_ms": {"decode": 0, "queue": 0, "display": 0, "proof": 0, "total": 0}
+      }
+    },
+    {
+      "name": "transcreve: espaços a mais saem do texto, que é sempre as palavras juntadas por um espaço",
+      "state": "ready",
+      "method": "POST",
+      "path": "/v1/transcribe",
+      "request": {
+        "content_type": "audio/flac",
+        "fake_transcript": {"display": " Um,  he   work from home. ", "proof": "Um, he works from home."},
+        "body": {"fixture": "silence-1500ms.flac"}
+      },
+      "status": 200,
+      "response": {
+        "origin": "fake",
+        "speech_code_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "config_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "audio": {"duration_ms": 1500, "samples_sha256": "bb918147fe10391b43adeba4bd21b9ef32e5bd6c5076c3517733a05ed6dd0569"},
+        "display": {
+          "model": "scripted-display",
+          "text": "Um, he work from home.",
+          "words": [
+            {"word": "Um,", "start_ms": 0, "end_ms": 300},
+            {"word": "he", "start_ms": 300, "end_ms": 600},
+            {"word": "work", "start_ms": 600, "end_ms": 900},
+            {"word": "from", "start_ms": 900, "end_ms": 1200},
+            {"word": "home.", "start_ms": 1200, "end_ms": 1500}
+          ],
+          "time_step_ms": 10
+        },
+        "proof": {
+          "model": "scripted-proof",
+          "text": "Um, he works from home.",
+          "words": [
+            {"word": "Um,", "start_ms": 0, "end_ms": 300},
+            {"word": "he", "start_ms": 300, "end_ms": 600},
+            {"word": "works", "start_ms": 600, "end_ms": 900},
+            {"word": "from", "start_ms": 900, "end_ms": 1200},
+            {"word": "home.", "start_ms": 1200, "end_ms": 1500}
+          ],
+          "time_step_ms": 10
+        },
+        "timing_ms": {"decode": 0, "queue": 0, "display": 0, "proof": 0, "total": 0}
+      }
+    },
+    {
+      "name": "transcreve: texto fora do ASCII no roteiro",
+      "state": "ready",
+      "method": "POST",
+      "path": "/v1/transcribe",
+      "request": {
+        "content_type": "audio/flac",
+        "fake_transcript_header": "eyJkaXNwbGF5IjoiSeKAmW0gYSBiYWNrZW5kIGRldmVsb3Blci4iLCJwcm9vZiI6IknigJltIGEgYmFja2VuZCBkZXZlbG9wZXIuIn0",
+        "body": {"fixture": "silence-1500ms.flac"}
+      },
+      "status": 200,
+      "response": {
+        "origin": "fake",
+        "speech_code_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "config_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "audio": {"duration_ms": 1500, "samples_sha256": "bb918147fe10391b43adeba4bd21b9ef32e5bd6c5076c3517733a05ed6dd0569"},
+        "display": {
+          "model": "scripted-display",
+          "text": "I’m a backend developer.",
+          "words": [
+            {"word": "I’m", "start_ms": 0, "end_ms": 370},
+            {"word": "a", "start_ms": 370, "end_ms": 750},
+            {"word": "backend", "start_ms": 750, "end_ms": 1120},
+            {"word": "developer.", "start_ms": 1120, "end_ms": 1500}
+          ],
+          "time_step_ms": 10
+        },
+        "proof": {
+          "model": "scripted-proof",
+          "text": "I’m a backend developer.",
+          "words": [
+            {"word": "I’m", "start_ms": 0, "end_ms": 370},
+            {"word": "a", "start_ms": 370, "end_ms": 750},
+            {"word": "backend", "start_ms": 750, "end_ms": 1120},
+            {"word": "developer.", "start_ms": 1120, "end_ms": 1500}
+          ],
+          "time_step_ms": 10
+        },
+        "timing_ms": {"decode": 0, "queue": 0, "display": 0, "proof": 0, "total": 0}
+      }
+    },
+    {
+      "name": "transcreve: transcrição vazia",
+      "state": "ready",
+      "method": "POST",
+      "path": "/v1/transcribe",
+      "request": {
+        "content_type": "audio/flac",
+        "fake_transcript": {"display": "", "proof": ""},
+        "body": {"fixture": "silence-1500ms.flac"}
+      },
+      "status": 200,
+      "response": {
+        "origin": "fake",
+        "speech_code_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "config_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "audio": {"duration_ms": 1500, "samples_sha256": "bb918147fe10391b43adeba4bd21b9ef32e5bd6c5076c3517733a05ed6dd0569"},
+        "display": {"model": "scripted-display", "text": "", "words": [], "time_step_ms": 10},
+        "proof": {"model": "scripted-proof", "text": "", "words": [], "time_step_ms": 10},
+        "timing_ms": {"decode": 0, "queue": 0, "display": 0, "proof": 0, "total": 0}
+      }
+    },
+    {
+      "name": "transcreve: no limite de duração",
+      "state": "ready",
+      "method": "POST",
+      "path": "/v1/transcribe",
+      "request": {
+        "content_type": "audio/flac",
+        "fake_transcript": {"display": "Okay.", "proof": "OK."},
+        "body": {"fixture": "silence-60000ms.flac"}
+      },
+      "status": 200,
+      "response": {
+        "origin": "fake",
+        "speech_code_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "config_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "audio": {"duration_ms": 60000, "samples_sha256": "124617c1f65e92d3bc895fbd869e4bb16a30754b198f59e6e973949b9aaa1b01"},
+        "display": {"model": "scripted-display", "text": "Okay.", "words": [{"word": "Okay.", "start_ms": 0, "end_ms": 60000}], "time_step_ms": 10},
+        "proof": {"model": "scripted-proof", "text": "OK.", "words": [{"word": "OK.", "start_ms": 0, "end_ms": 60000}], "time_step_ms": 10},
+        "timing_ms": {"decode": 0, "queue": 0, "display": 0, "proof": 0, "total": 0}
+      }
+    },
+    {
+      "name": "áudio longo demais: recusado antes de decodificar",
+      "state": "ready",
+      "method": "POST",
+      "path": "/v1/transcribe",
+      "request": {
+        "content_type": "audio/flac",
+        "fake_transcript": {"display": "Okay.", "proof": "Okay."},
+        "body": {"fixture": "silence-60001ms.flac"}
+      },
+      "status": 422,
+      "response": {"error": "audio_too_long", "duration_ms": 60001, "max_duration_ms": 60000}
+    },
+    {
+      "name": "taxa de amostragem que não é 16 kHz",
+      "state": "ready",
+      "method": "POST",
+      "path": "/v1/transcribe",
+      "request": {
+        "content_type": "audio/flac",
+        "fake_transcript": {"display": "Okay.", "proof": "Okay."},
+        "body": {"fixture": "silence-500ms-44100hz.flac"}
+      },
+      "status": 422,
+      "response": {"error": "invalid_audio", "reason": "sample_rate", "expected": 16000, "found": 44100}
+    },
+    {
+      "name": "dois canais",
+      "state": "ready",
+      "method": "POST",
+      "path": "/v1/transcribe",
+      "request": {
+        "content_type": "audio/flac",
+        "fake_transcript": {"display": "Okay.", "proof": "Okay."},
+        "body": {"fixture": "silence-500ms-stereo.flac"}
+      },
+      "status": 422,
+      "response": {"error": "invalid_audio", "reason": "channels", "expected": 1, "found": 2}
+    },
+    {
+      "name": "24 bits por amostra",
+      "state": "ready",
+      "method": "POST",
+      "path": "/v1/transcribe",
+      "request": {
+        "content_type": "audio/flac",
+        "fake_transcript": {"display": "Okay.", "proof": "Okay."},
+        "body": {"fixture": "silence-500ms-24bit.flac"}
+      },
+      "status": 422,
+      "response": {"error": "invalid_audio", "reason": "bits_per_sample", "expected": 16, "found": 24}
+    },
+    {
+      "name": "STREAMINFO sem o número de amostras",
+      "state": "ready",
+      "method": "POST",
+      "path": "/v1/transcribe",
+      "request": {
+        "content_type": "audio/flac",
+        "fake_transcript": {"display": "Okay.", "proof": "Okay."},
+        "body": {"fixture": "silence-1500ms-no-length.flac"}
+      },
+      "status": 422,
+      "response": {"error": "invalid_audio", "reason": "unknown_length"}
+    },
+    {
+      "name": "MD5 que não confere",
+      "state": "ready",
+      "method": "POST",
+      "path": "/v1/transcribe",
+      "request": {
+        "content_type": "audio/flac",
+        "fake_transcript": {"display": "Okay.", "proof": "Okay."},
+        "body": {"fixture": "silence-1500ms-bad-md5.flac"}
+      },
+      "status": 422,
+      "response": {"error": "invalid_audio", "reason": "md5_mismatch"}
+    },
+    {
+      "name": "arquivo truncado",
+      "state": "ready",
+      "method": "POST",
+      "path": "/v1/transcribe",
+      "request": {
+        "content_type": "audio/flac",
+        "fake_transcript": {"display": "Okay.", "proof": "Okay."},
+        "body": {"fixture": "silence-1500ms-truncated.flac"}
+      },
+      "status": 422,
+      "response": {"error": "invalid_audio", "reason": "corrupt"}
+    },
+    {
+      "name": "corpo que não é FLAC",
+      "state": "ready",
+      "method": "POST",
+      "path": "/v1/transcribe",
+      "request": {
+        "content_type": "audio/flac",
+        "fake_transcript": {"display": "Okay.", "proof": "Okay."},
+        "body": {"utf8": "RIFF$WAVEfmt "}
+      },
+      "status": 422,
+      "response": {"error": "invalid_audio", "reason": "not_flac"}
+    },
+    {
+      "name": "corpo acima do limite: recusado antes de ser lido",
+      "state": "ready",
+      "method": "POST",
+      "path": "/v1/transcribe",
+      "request": {
+        "content_type": "audio/flac",
+        "fake_transcript": {"display": "Okay.", "proof": "Okay."},
+        "body": {"filler_bytes": 2105537}
+      },
+      "status": 413,
+      "response": {"error": "body_too_large", "body_max_bytes": 2105536}
+    },
+    {
+      "name": "tipo de conteúdo que não é audio/flac",
+      "state": "ready",
+      "method": "POST",
+      "path": "/v1/transcribe",
+      "request": {
+        "content_type": "audio/wav",
+        "fake_transcript": {"display": "Okay.", "proof": "Okay."},
+        "body": {"fixture": "silence-1500ms.flac"}
+      },
+      "status": 415,
+      "response": {"error": "unsupported_media_type", "expected": "audio/flac"}
+    },
+    {
+      "name": "motor scripted sem X-Fake-Transcript",
+      "state": "ready",
+      "method": "POST",
+      "path": "/v1/transcribe",
+      "request": {
+        "content_type": "audio/flac",
+        "body": {"fixture": "silence-1500ms.flac"}
+      },
+      "status": 422,
+      "response": {"error": "invalid_fake_transcript", "reason": "missing"}
+    },
+    {
+      "name": "X-Fake-Transcript que não é base64url",
+      "state": "ready",
+      "method": "POST",
+      "path": "/v1/transcribe",
+      "request": {
+        "content_type": "audio/flac",
+        "fake_transcript_header": "She works at home.",
+        "body": {"fixture": "silence-1500ms.flac"}
+      },
+      "status": 422,
+      "response": {"error": "invalid_fake_transcript", "reason": "not_base64url"}
+    },
+    {
+      "name": "X-Fake-Transcript sem a transcrição de prova",
+      "state": "ready",
+      "method": "POST",
+      "path": "/v1/transcribe",
+      "request": {
+        "content_type": "audio/flac",
+        "fake_transcript": {"display": "She works at home."},
+        "body": {"fixture": "silence-1500ms.flac"}
+      },
+      "status": 422,
+      "response": {"error": "invalid_fake_transcript", "reason": "fields"}
+    },
+    {
+      "name": "motor carregando: 503, nunca uma transcrição",
+      "state": "loading",
+      "method": "POST",
+      "path": "/v1/transcribe",
+      "request": {
+        "content_type": "audio/flac",
+        "fake_transcript": {"display": "Okay.", "proof": "Okay."},
+        "body": {"fixture": "silence-1500ms.flac"}
+      },
+      "status": 503,
+      "response": {"error": "loading"}
+    },
+    {
+      "name": "motor indisponível: 503, nunca uma transcrição",
+      "state": "unavailable",
+      "method": "POST",
+      "path": "/v1/transcribe",
+      "request": {
+        "content_type": "audio/flac",
+        "fake_transcript": {"display": "Okay.", "proof": "Okay."},
+        "body": {"fixture": "silence-1500ms.flac"}
+      },
+      "status": 503,
+      "response": {"error": "unavailable", "problems": ["o motor scripted não carregou: OSError: modelo ausente"]}
+    },
+    {
+      "name": "o motor falhou: 500, sem a mensagem dele",
+      "state": "failing",
+      "method": "POST",
+      "path": "/v1/transcribe",
+      "request": {
+        "content_type": "audio/flac",
+        "fake_transcript": {"display": "Okay.", "proof": "Okay."},
+        "body": {"fixture": "silence-1500ms.flac"}
+      },
+      "status": 500,
+      "response": {"error": "transcription_failed"}
+    },
+    {
+      "name": "saúde com o motor carregado",
+      "state": "ready",
+      "method": "GET",
+      "path": "/v1/health",
+      "status": 200,
+      "response": {
+        "status": "ok",
+        "origin": "fake",
+        "config_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "models": {
+          "display": {"model": "scripted-display", "time_step_ms": 10},
+          "proof": {"model": "scripted-proof", "time_step_ms": 10}
+        },
+        "speech_code_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "limits": {"max_duration_ms": 60000, "body_max_bytes": 2105536}
+      }
+    },
+    {
+      "name": "saúde com o motor carregando",
+      "state": "loading",
+      "method": "GET",
+      "path": "/v1/health",
+      "status": 503,
+      "response": {
+        "status": "loading",
+        "origin": null,
+        "config_sha256": null,
+        "models": null,
+        "speech_code_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "limits": {"max_duration_ms": 60000, "body_max_bytes": 2105536}
+      }
+    },
+    {
+      "name": "saúde com o motor indisponível",
+      "state": "unavailable",
+      "method": "GET",
+      "path": "/v1/health",
+      "status": 503,
+      "response": {
+        "status": "unavailable",
+        "origin": null,
+        "config_sha256": null,
+        "models": null,
+        "speech_code_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "limits": {"max_duration_ms": 60000, "body_max_bytes": 2105536},
+        "problems": ["o motor scripted não carregou: OSError: modelo ausente"]
+      }
+    }
+  ]
+}

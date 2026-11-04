@@ -16,7 +16,8 @@ defmodule FluencyLab.Judge do
     * `:no_pack`: o serviço está de pé, sem pacote válido. `health/0` traz o motivo;
     * `{:unavailable, motivo}`: o serviço não respondeu (fora do ar ou estourou o tempo);
     * `:unknown_item`: o pacote carregado não tem esse item;
-    * `:answer_too_long`: a resposta passou do limite do contrato;
+    * `:answer_too_long`: a resposta passou do limite do contrato, o 413 ou o 422 `string_too_long`;
+    * `:answer_not_speech`: uma "palavra" passou do limite, o 422 `value_error` em `answer`, e não é fala;
     * `:invalid_request`: o pedido foi recusado por outro motivo;
     * `{:pack_mismatch, %{expected: pacote, got: pacote}}`: o serviço está em outro pacote, pela versão
       ou pelo conteúdo. Vale para toda resposta com versão, e o veredito não é entregue;
@@ -41,6 +42,7 @@ defmodule FluencyLab.Judge do
           | unavailable()
           | :unknown_item
           | :answer_too_long
+          | :answer_not_speech
           | :invalid_request
           | {:pack_mismatch, %{expected: pack(), got: pack()}}
           | :out_of_contract

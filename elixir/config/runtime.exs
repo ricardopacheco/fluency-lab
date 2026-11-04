@@ -27,6 +27,11 @@ config :fluency_lab, FluencyLabWeb.Endpoint,
 config :fluency_lab, FluencyLab.Judge.HTTP,
   base_url: System.get_env("JUDGE_URL", "http://127.0.0.1:8001")
 
+# O serviço de transcrição. O padrão é a porta do serviço roteirizado nesta máquina (docs/07, item 62).
+# Nesta fatia, nenhum ambiente usa o Speech.HTTP: só os testes de :integration.
+config :fluency_lab, FluencyLab.Speech.HTTP,
+  base_url: System.get_env("SPEECH_URL", "http://127.0.0.1:8002")
+
 # O pacote de conteúdo. O padrão é o do repositório, na máquina; no Docker, CONTENT_PACK aponta o volume.
 config :fluency_lab, FluencyLab.Content,
   pack_path: System.get_env("CONTENT_PACK", Path.expand("../../tmp/packs/current", __DIR__))

@@ -86,6 +86,8 @@ def test_entra_no_contexto(path):
     "python/.venv/bin/python", "python/tests/conftest.py", "python/fluency/pipeline/fetch.py", "python/fluency/golden_set/score.py",
     "python/fluency/reminders/make_ics.py", "python/fluency/content/build_week01.py", "python/fluency/content/__pycache__/make_pack.cpython-314.pyc",
     "python/fluency/judge/snapshot.py", "python/fluency/judge/__pycache__/lint.cpython-314.pyc", "python/fluency/services/__pycache__/judge.cpython-314.pyc",
+    "python/fluency/services/speech.py", "python/fluency/speech/__init__.py", "python/fluency/speech/engines/scripted.py",
+    "data/contracts/speech/v1.json", "data/contracts/speech/fixtures/silence-1500ms.flac",
     "data/content/packs/week-01/items.jsonl", "data/contracts/judge/v1.json", "storage/gravacao.wav", "storage/fluency_lab.db",
     "tmp/packs/current/manifest.json", ".env", "docs/03-requisitos-do-app.md", "prototyping/x", "elixir/deps/x", "README.md",
 ])

@@ -13,6 +13,8 @@
 !python/fluency/judge/
 !python/fluency/services/
 python/fluency/judge/snapshot.py
+# A transcrição ganha um alvo próprio na fatia 3; até lá, nada dela entra na imagem do Judge.
+python/fluency/services/speech.py
 python/**/__pycache__/
 
 # O que é gerado em elixir/ fica de fora; o build gera de novo.

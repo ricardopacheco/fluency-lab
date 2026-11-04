@@ -134,9 +134,9 @@ defmodule FluencyLab.Attempts.PrivacyTest do
         )
       end)
 
-      previous = Application.fetch_env!(:fluency_lab, Attempts)
-      Application.delete_env(:fluency_lab, Attempts)
-      on_exit(fn -> Application.put_env(:fluency_lab, Attempts, previous) end)
+      previous = Application.fetch_env!(:fluency_lab, :allow_fake_speech)
+      Application.delete_env(:fluency_lab, :allow_fake_speech)
+      on_exit(fn -> Application.put_env(:fluency_lab, :allow_fake_speech, previous) end)
 
       assert_private(fn -> Attempts.record_attempt(attrs()) end)
     end

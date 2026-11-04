@@ -28,6 +28,10 @@ defmodule FluencyLab.Drills.Session do
   A sessão que se perde depois de um primeiro erro reabre em `:hint`, por `resume_hint/3`. É o único
   estado em que se volta sem passar pela pista (decisão do usuário, 2026-11-02).
 
+  A não reconhecida pode trazer a marca da resposta que não dá para conferir, `:too_long` ou `:not_speech`
+  (`FluencyLab.Judge.Verdict.unchecked/2`), em `unchecked`, para a tela dizer o porquê (docs/03,
+  "Gravação"). Ela vale só na não reconhecida em que veio.
+
   ## O que a sessão viu
 
   `pack` é o pacote carregado quando ela abriu, `day` é o dia de estudo, e `seen_attempt_id` é a última
@@ -79,6 +83,7 @@ defmodule FluencyLab.Drills.Session do
                 :notice,
                 :feedback,
                 :attempt_id,
+                :unchecked,
                 state: :prompt,
                 structure: [],
                 rules: %{},
@@ -243,7 +248,7 @@ defmodule FluencyLab.Drills.Session do
 
   def advance(%__MODULE__{state: state} = session)
       when state in [:answer, :not_understood, :not_recognized_again],
-      do: {:ok, %{session | state: :training, feedback: nil}}
+      do: {:ok, %{session | state: :training, feedback: nil, unchecked: nil}}
 
   def advance(%__MODULE__{state: state}), do: {:error, {:invalid_event, state}}
 
@@ -295,7 +300,7 @@ defmodule FluencyLab.Drills.Session do
   defp step(%__MODULE__{state: :training} = session, _judged), do: {done(session), []}
 
   defp step(%__MODULE__{} = session, judged) do
-    transition(session, result(judged), judged)
+    transition(%{session | unchecked: nil}, result(judged), judged)
   end
 
   defp transition(%{after_error: true} = session, result, _judged)
@@ -312,14 +317,15 @@ defmodule FluencyLab.Drills.Session do
      [:examples_seen]}
   end
 
-  defp transition(%{not_recognized: seen} = session, :nao_reconhecido, _judged)
+  defp transition(%{not_recognized: seen} = session, :nao_reconhecido, judged)
        when seen + 1 >= @not_recognized_limit do
     {%{
        session
        | state: :not_recognized_again,
          closure: :not_recognized,
          not_recognized: seen + 1,
-         feedback: nil
+         feedback: nil,
+         unchecked: unchecked(judged)
      }, [:examples_seen]}
   end
 
@@ -328,7 +334,8 @@ defmodule FluencyLab.Drills.Session do
        session
        | state: :not_recognized,
          not_recognized: seen + 1,
-         feedback: feedback(judged, session.rule_ids)
+         feedback: feedback(judged, session.rule_ids),
+         unchecked: unchecked(judged)
      }, [:hint_shown]}
   end
 
@@ -356,6 +363,11 @@ defmodule FluencyLab.Drills.Session do
 
   defp result(%{verdict: %Verdict{result: same}, proof_verdict: %Verdict{result: same}}), do: same
   defp result(_judged), do: :diverged
+
+  # A marca da exibição, que é a fala na tela, ou a da prova, se só ela passou do limite.
+  defp unchecked(%{verdict: verdict, proof_verdict: proof}) do
+    Enum.find(verdict.review ++ proof.review, &(&1 in Verdict.unchecked_reasons()))
+  end
 
   defp done(session), do: %{session | state: :done, feedback: nil}
 
@@ -432,7 +444,8 @@ defmodule FluencyLab.Drills.Session do
       with_you(view, session)
       | marked: session.feedback.marked,
         hint: hint(session),
-        opens_cards: opens_cards(session)
+        opens_cards: opens_cards(session),
+        unchecked: session.unchecked
     }
   end
 
@@ -459,7 +472,7 @@ defmodule FluencyLab.Drills.Session do
 
   defp fill(view, %{state: state} = session)
        when state in [:not_understood, :not_recognized_again, :training] do
-    %{view | examples: session.forms}
+    %{view | examples: session.forms, unchecked: session.unchecked}
   end
 
   defp fill(view, %{state: :done} = session), do: %{view | notice: session.notice}

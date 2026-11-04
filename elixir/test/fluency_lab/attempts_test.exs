@@ -735,32 +735,32 @@ defmodule FluencyLab.AttemptsTest do
 
   describe "a origem da transcrição" do
     setup do
-      previous = Application.fetch_env!(:fluency_lab, Attempts)
-      on_exit(fn -> Application.put_env(:fluency_lab, Attempts, previous) end)
+      previous = Application.fetch_env!(:fluency_lab, :allow_fake_speech)
+      on_exit(fn -> Application.put_env(:fluency_lab, :allow_fake_speech, previous) end)
     end
 
     test "sem a permissão, a tentativa digitada é recusada antes de tocar no banco" do
-      Application.delete_env(:fluency_lab, Attempts)
+      Application.delete_env(:fluency_lab, :allow_fake_speech)
 
       assert record(:certo) == {:error, :fake_speech_refused}
       assert attempt_count() == 0
     end
 
     test "uma permissão que não seja true também recusa" do
-      Application.put_env(:fluency_lab, Attempts, allow_fake_speech: "true")
+      Application.put_env(:fluency_lab, :allow_fake_speech, "true")
 
       assert record(:certo) == {:error, :fake_speech_refused}
     end
 
     test "sem a permissão, a origem de voz local é aceita" do
-      Application.delete_env(:fluency_lab, Attempts)
+      Application.delete_env(:fluency_lab, :allow_fake_speech)
 
       assert %{speech_origin: :local, speech_model: "tdt+ctc"} =
                record!(:certo, speech_origin: :local, speech_model: "tdt+ctc")
     end
 
     test "a origem falsa fica de fora também com o resto errado: a recusa vem primeiro" do
-      Application.delete_env(:fluency_lab, Attempts)
+      Application.delete_env(:fluency_lab, :allow_fake_speech)
 
       assert record("T99-999", :certo) == {:error, :fake_speech_refused}
     end

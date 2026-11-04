@@ -30,7 +30,7 @@ Instruções para o Claude neste projeto. A fonte da verdade das decisões é `d
   - A exceção é `/tmp/claude-1000`, onde fica o scratchpad do ambiente: ela pode receber os temporários de uma tarefa (usuário, 2026-11-03).
   - Toda listagem ou busca (`ls`, `find`, `grep -r`, `rg`, `du`) parte de uma das duas pastas permitidas, a do projeto ou `/tmp/claude-1000`, e nunca de `/`, de `~` ou de outra pasta (usuário, 2026-11-03).
   - `git` e `docker` também rodam por `bin/mise-local exec --`, para não lerem a configuração da pasta do usuário.
-- **Toda memória do projeto fica aqui:** neste arquivo e em `docs/`. A produção roda no Dell, que clona o projeto do remoto privado. Lá também há um Claude Code, para o trabalho em par no que precisa de IA ([07](docs/07-pontos-em-aberto.md), item 63).
+  - Os comandos rodam da raiz do projeto, com caminhos relativos (`grep -n x elixir/lib/...`), sem começar com `cd` e caminho absoluto, que pede permissão a cada comando. O `mix` roda por `bin/mise-local exec -- sh -c 'cd elixir && ...'` (usuário, 2026-11-03).- **Toda memória do projeto fica aqui:** neste arquivo e em `docs/`. A produção roda no Dell, que clona o projeto do remoto privado. Lá também há um Claude Code, para o trabalho em par no que precisa de IA ([07](docs/07-pontos-em-aberto.md), item 63).
 
 ## Regras absolutas
 

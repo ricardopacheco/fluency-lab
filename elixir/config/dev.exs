@@ -8,8 +8,9 @@ config :fluency_lab, FluencyLab.Repo,
   stacktrace: true,
   show_sensitive_data_on_connection_error: true
 
-# As tentativas digitadas só existem aqui e nos testes (docs/07, item 61). A release não lê este arquivo.
-config :fluency_lab, FluencyLab.Attempts, allow_fake_speech: true
+# A transcrição falsa e as tentativas digitadas só existem aqui e nos testes (docs/07, item 61). A release
+# não lê este arquivo. Vale para o Attempts e para o Speech.HTTP (FluencyLab.Speech.fake_allowed?/0).
+config :fluency_lab, allow_fake_speech: true
 config :fluency_lab, FluencyLab.Speech, impl: FluencyLab.Speech.Fake
 
 # For development, we disable any cache and enable

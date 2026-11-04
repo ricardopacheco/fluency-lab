@@ -13,7 +13,8 @@ config :fluency_lab,
 
 config :fluency_lab, FluencyLab.Judge, impl: FluencyLab.Judge.HTTP
 
-# Ainda não existe Speech real: na release, o drill não julga. O falso só entra em dev.exs e test.exs.
+# O Speech real (Speech.HTTP) entra na fatia 2a: até lá, na release, o drill não julga. O falso só entra em
+# dev.exs e test.exs.
 config :fluency_lab, FluencyLab.Speech, impl: FluencyLab.Speech.NotConfigured
 
 # Em toda escrita, o commit só volta depois de chegar ao disco: o histórico de aprendizagem não se

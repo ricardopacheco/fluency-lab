@@ -12,6 +12,7 @@ defmodule FluencyLab.Attempts.Attempt do
   use Ecto.Schema
 
   alias FluencyLab.Content.{Item, ItemVersion, Load}
+  alias FluencyLab.Judge.Verdict
   alias FluencyLab.Settings.Version
 
   @judged [:certo, :errado, :nao_reconhecido]
@@ -37,8 +38,8 @@ defmodule FluencyLab.Attempts.Attempt do
     field :hits, {:array, :map}, redact: true
     field :proof_hits, {:array, :map}, redact: true
 
-    field :review, {:array, Ecto.Enum},
-      values: [:conflito, :lacuna_aberta, :reticencias, :nao_reconhecido]
+    # Sem CHECK no banco: a lista vem de um lugar só, e o Ecto.Enum recusa o resto ao gravar e ao ler.
+    field :review, {:array, Ecto.Enum}, values: Verdict.review_reasons()
 
     field :self_corrected, :boolean
     field :counted, :boolean

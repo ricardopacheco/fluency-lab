@@ -334,6 +334,71 @@ defmodule FluencyLabWeb.DrillLiveTest do
     end
   end
 
+  describe "a resposta que não dá para conferir (docs/03, \"Gravação\")" do
+    # A resposta digitada passa pelo Speech falso e chega ao Judge, que a recusa como o real recusaria.
+
+    test "longa demais: a mensagem própria no cartão de não reconhecida, com a dica", %{
+      conn: conn
+    } do
+      html = conn |> open() |> say(too_long_answer())
+
+      assert text_of(html, "#result") =~ "Form not recognized"
+
+      assert text_of(html, "#unchecked") ==
+               "Too long to check. Answer in one or two sentences."
+
+      assert html =~ "reminder R-A"
+      assert html =~ "This try doesn&#39;t count."
+      assert [%{review: [:nao_reconhecido, :too_long]}] = attempts()
+    end
+
+    test "uma palavra que não é fala: a outra mensagem", %{conn: conn} do
+      html = conn |> open() |> say("I need #{not_speech_answer()}")
+
+      assert text_of(html, "#unchecked") == "We couldn't check that answer. Please try again."
+      assert [%{review: [:nao_reconhecido, :not_speech]}] = attempts()
+    end
+
+    test "a não reconhecida comum não tem a mensagem", %{conn: conn} do
+      view = open(conn)
+      say(view, "unknown")
+
+      refute has_element?(view, "#unchecked")
+    end
+
+    test "o botão PT traduz a mensagem", %{conn: conn} do
+      view = open(conn)
+      say(view, too_long_answer())
+
+      text = text_of(view |> element("#pt-button") |> render_click(), "#pt-text")
+
+      assert text =~ "Longa demais para conferir. Responda em uma ou duas frases."
+      assert text =~ "Esta tentativa não conta."
+    end
+
+    test "na segunda não reconhecida, a mensagem vem com os bons exemplos", %{conn: conn} do
+      view = open(conn)
+      say(view, "unknown")
+      html = say(view, "I need #{not_speech_answer()}")
+
+      assert html =~ "It doesn&#39;t count, and it comes back tomorrow."
+      assert text_of(html, "#unchecked") == "We couldn't check that answer. Please try again."
+      for form <- @cue_forms, do: assert(html =~ form)
+
+      primary(view)
+      refute has_element?(view, "#unchecked")
+    end
+
+    test "depois de um erro, o aviso breve de sempre", %{conn: conn} do
+      view = open(conn)
+      say(view, "wrong")
+      html = say(view, too_long_answer())
+
+      assert text_of(html, "#drill-toast") =~ "Saved for your next review."
+      refute html =~ "Too long to check."
+    end
+  end
+
   describe ":not_recognized_again" do
     test "bons exemplos, o aviso de amanhã e o treino", %{conn: conn} do
       view = open(conn)
@@ -501,7 +566,8 @@ defmodule FluencyLabWeb.DrillLiveTest do
               expected: %{version: "2026.01.01-1", content_sha256: String.duplicate("a", 64)},
               got: %{version: "2026.01.01-1", content_sha256: String.duplicate("b", 64)}
             }}, "The judge is on another content version. Nothing was saved."},
-          {:answer_too_long, "The judge couldn&#39;t judge this answer. Nothing was saved."},
+          # :answer_too_long e :answer_not_speech viram não reconhecida, mais acima.
+          {:unknown_item, "The judge couldn&#39;t judge this answer. Nothing was saved."},
           {:out_of_contract, "The judge couldn&#39;t judge this answer. Nothing was saved."}
         ] do
       @error Macro.escape(error)

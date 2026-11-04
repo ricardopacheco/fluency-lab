@@ -20,7 +20,7 @@ defmodule FluencyLab.DrillsTest do
   alias FluencyLab.Judge
   alias FluencyLab.Settings
   alias FluencyLab.Speech
-  alias FluencyLab.Speech.Transcription
+  alias FluencyLab.Speech.{Transcript, Transcription}
 
   @pack "2026.01.01-1"
   @cue "T01-001"
@@ -506,6 +506,116 @@ defmodule FluencyLab.DrillsTest do
     end
   end
 
+  describe "a resposta que não dá para conferir (docs/03, \"Gravação\")" do
+    setup do
+      stub_judge()
+      :ok
+    end
+
+    test "longa demais: não reconhecida, com a marca too_long na revisão" do
+      session = start!() |> submit!(too_long_answer())
+
+      assert session.state == :not_recognized
+      assert Session.view(session).unchecked == :too_long
+
+      assert [attempt] = attempts()
+      assert attempt.result == :nao_reconhecido
+      assert attempt.not_counted_reason == :not_recognized
+      assert attempt.review == [:nao_reconhecido, :too_long]
+      assert attempt.hits == []
+      assert Attempts.day_score(@cue, @day) == nil
+    end
+
+    test "uma palavra que não é fala: não reconhecida, com a marca not_speech" do
+      session = start!() |> submit!("I need #{not_speech_answer()}")
+
+      assert Session.view(session).unchecked == :not_speech
+      assert [%Attempt{review: [:nao_reconhecido, :not_speech]}] = attempts()
+    end
+
+    test "o veredito leva o pacote da sessão, e a gravação o confere como qualquer outro" do
+      session = start!()
+      pack = loaded_pack()
+
+      expect(Judge.Mock, :judge, 2, fn @cue, _answer, ^pack -> {:error, :answer_too_long} end)
+
+      assert submit!(session, "long").state == :not_recognized
+      assert [%Attempt{content_load_id: load_id}] = attempts()
+      assert load_id == Content.current_load().id
+    end
+
+    test "por transcrição: se só uma passou do limite, as duas divergem" do
+      session = start!() |> submit!("#{too_long_answer()}|right")
+
+      assert session.state == :say_again
+      assert [attempt] = attempts()
+      assert {attempt.display_result, attempt.proof_result} == {:nao_reconhecido, :certo}
+      assert attempt.result == :divergente
+      assert attempt.review == [:nao_reconhecido, :too_long]
+    end
+
+    test "as duas não reconhecidas, uma só pela marca: a marca vale para a tela" do
+      session = start!() |> submit!("unknown|#{not_speech_answer()}")
+
+      assert Session.view(session).unchecked == :not_speech
+      assert [%Attempt{review: [:nao_reconhecido, :not_speech]}] = attempts()
+    end
+
+    test "a segunda não reconhecida também mostra a marca, e a seguinte não a herda" do
+      session = start!() |> submit!("unknown")
+      assert Session.view(session).unchecked == nil
+
+      again = submit!(session, too_long_answer())
+      assert again.state == :not_recognized_again
+      assert Session.view(again).unchecked == :too_long
+
+      training = advance!(again)
+      assert Session.view(training).unchecked == nil
+    end
+
+    test "depois de um erro, vira a marca interna, com a marca entre os motivos" do
+      session = start!() |> submit!("wrong") |> submit!(too_long_answer())
+
+      assert session.state == :done
+      assert Session.view(session).notice == :could_not_judge
+
+      assert [_wrong, attempt] = attempts()
+      assert attempt.not_counted_reason == :internal_mark
+      assert attempt.review == [:nao_reconhecido, :too_long]
+    end
+
+    test "o resto do pedido inválido continua erro, com uma linha de log sem o texto" do
+      session = start!()
+      stub(Judge.Mock, :judge, fn _item, _answer, _pack -> {:error, :invalid_request} end)
+
+      log =
+        ExUnit.CaptureLog.capture_log(fn ->
+          assert {:error, {:judge, :invalid_request}} = submit(session, "xqzrespostasecreta")
+        end)
+
+      assert log =~ "drills: the judge refused the request for #{@cue} as invalid"
+      refute log =~ "xqzrespostasecreta"
+      assert attempts() == []
+    end
+
+    test "os outros erros do Judge continuam erro, sem log" do
+      session = start!()
+
+      for reason <- [:unknown_item, :out_of_contract, {:unavailable, :timeout}] do
+        stub(Judge.Mock, :judge, fn _item, _answer, _pack -> {:error, reason} end)
+
+        log =
+          ExUnit.CaptureLog.capture_log(fn ->
+            assert {:error, {:judge, ^reason}} = submit(session, "right")
+          end)
+
+        assert log == ""
+      end
+
+      assert attempts() == []
+    end
+  end
+
   describe "regra 8: sem transcrição, nada é julgado" do
     setup do
       previous = Application.fetch_env!(:fluency_lab, Speech)
@@ -544,14 +654,15 @@ defmodule FluencyLab.DrillsTest do
       :ok
     end
 
-    defp speech_says(origin) do
+    defp speech_says(origin, proof_model \\ nil) do
       expect(Speech.Mock, :transcribe, fn {:typed, text} ->
+        model = "#{origin}-model"
+
         {:ok,
          %Transcription{
-           display: text,
-           proof: text,
-           model: "#{origin}-model",
-           origin: origin
+           origin: origin,
+           display: %Transcript{model: model, text: text},
+           proof: %Transcript{model: proof_model || model, text: text}
          }}
       end)
     end
@@ -561,6 +672,13 @@ defmodule FluencyLab.DrillsTest do
       start!() |> submit!("right")
 
       assert [%Attempt{speech_origin: :local, speech_model: "local-model"}] = attempts()
+    end
+
+    test "com dois modelos, a tentativa guarda os dois, até a fatia 2a" do
+      speech_says(:local, "ctc")
+      start!() |> submit!("right")
+
+      assert [%Attempt{speech_model: "local-model+ctc"}] = attempts()
     end
 
     test "o banco recusa a mistura: nada grava, e a sessão não anda" do

@@ -41,6 +41,26 @@ def test_scripts_de_conteudo_so_importam_a_biblioteca_padrao(path):
     assert outside_stdlib(path) == []
 
 
+@pytest.mark.parametrize("name", ["__init__.py", "streaminfo.py"])
+def test_leitura_do_streaminfo_so_importa_a_biblioteca_padrao(name):
+    """O cabeçalho do FLAC se lê sem o extra speech (docs/07, item 62)."""
+    assert outside_stdlib(PACKAGE / "speech" / name) == []
+
+
+def test_streaminfo_roda_sem_site_packages():
+    code = f"""
+import sys
+sys.path.insert(0, {str(ROOT / "python")!r})
+from pathlib import Path
+from fluency.speech.streaminfo import check_format, read_streaminfo
+info = read_streaminfo(Path({str(ROOT / "data/contracts/speech/fixtures/silence-1500ms.flac")!r}).read_bytes())
+check_format(info)
+assert info.duration_ms == 1500
+"""
+    result = subprocess.run([sys.executable, "-B", "-I", "-S", "-c", code], capture_output=True, text=True, cwd=ROOT)
+    assert result.returncode == 0, result.stderr
+
+
 def test_judge_e_make_pack_rodam_sem_site_packages():
     """-I -S: sem site-packages e sem PYTHONPATH. Se algo de fora fosse importado, aqui daria erro."""
     code = f"""

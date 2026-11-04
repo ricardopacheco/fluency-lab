@@ -8,7 +8,8 @@ defmodule FluencyLab.Attempts do
 
   ## Erros de `record_attempt/2`
 
-    * `:fake_speech_refused`: tentativa digitada fora do desenvolvimento (docs/07, item 61);
+    * `:fake_speech_refused`: tentativa digitada fora do desenvolvimento (docs/07, item 61;
+      `FluencyLab.Speech.fake_allowed?/0`);
     * `{:invalid, campos}`: os nomes dos campos errados, nunca os valores;
     * `:no_pack`: nenhum pacote carregado;
     * `:unknown_item`, `:retired_item`: o item não existe ou saiu do pacote;
@@ -33,6 +34,7 @@ defmodule FluencyLab.Attempts do
   alias FluencyLab.Judge.{Hit, Verdict}
   alias FluencyLab.Repo
   alias FluencyLab.Settings
+  alias FluencyLab.Speech
 
   @known_fields [
     :item_id,
@@ -499,9 +501,7 @@ defmodule FluencyLab.Attempts do
   defp floor_mean(sum, count), do: div(sum, count)
 
   defp check_origin(:fake) do
-    if Application.get_env(:fluency_lab, __MODULE__, [])[:allow_fake_speech] == true,
-      do: :ok,
-      else: {:error, :fake_speech_refused}
+    if Speech.fake_allowed?(), do: :ok, else: {:error, :fake_speech_refused}
   end
 
   defp check_origin(:local), do: :ok
@@ -548,7 +548,7 @@ defmodule FluencyLab.Attempts do
   defp valid_verdict?(%Verdict{result: result, hits: hits, review: review}) do
     result in [:certo, :errado, :nao_reconhecido] and is_list(hits) and is_list(review) and
       Enum.all?(hits, &is_struct(&1, Hit)) and
-      Enum.all?(review, &(&1 in [:conflito, :lacuna_aberta, :reticencias, :nao_reconhecido]))
+      Enum.all?(review, &(&1 in Verdict.review_reasons()))
   end
 
   defp valid_verdict?(_value), do: false
