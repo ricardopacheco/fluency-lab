@@ -71,6 +71,17 @@ defmodule FluencyLabWeb.LogPrivacy do
 
   def translate(_min_level, _level, _kind, _message), do: :none
 
+  @doc """
+  Uma falha que o próprio código pegou, para o log, com as mesmas trocas do relatório: o tipo do erro e a
+  pilha, com a aridade no lugar dos argumentos, sem a mensagem. Serve ao envio da gravação, que roda fora do
+  LiveView (`FluencyLabWeb.DrillLive`) e não passa pelo tradutor.
+  """
+  @spec format_caught(:error | :exit | :throw, term(), Exception.stacktrace()) :: String.t()
+  def format_caught(kind, reason, stack) do
+    error = if kind == :error, do: Exception.normalize(:error, reason, stack), else: reason
+    Exception.format(:error, hidden(error), safe_stack(stack))
+  end
+
   defp last_message(%Phoenix.Socket.Message{event: event, payload: %{"event" => name}}) do
     %{event: event, name: name}
   end

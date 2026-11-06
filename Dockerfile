@@ -72,7 +72,7 @@ RUN mix release
 
 FROM ${RUNTIME_IMAGE} AS app
 
-# APP_UID é o dono de ./storage na máquina, para o usuário do contêiner poder gravar lá.
+# APP_UID é o dono de ./storage na máquina, para o usuário do contêiner poder gravar no banco, em ./storage/db.
 ARG APP_UID=1000
 
 # O curl serve ao healthcheck do docker-compose.yml.
@@ -80,8 +80,8 @@ RUN apt-get update -y \
     && apt-get install -y --no-install-recommends curl libncurses6 libsctp1 libstdc++6 openssl \
     && rm -rf /var/lib/apt/lists/* \
     && useradd --create-home --uid "${APP_UID}" app \
-    && mkdir /app /storage \
-    && chown app:app /app /storage
+    && mkdir -p /app /storage/db \
+    && chown app:app /app /storage/db
 
 WORKDIR /app
 COPY --from=app-build --chown=app:app /build/_build/prod/rel/fluency_lab ./
@@ -94,7 +94,7 @@ ENV LANG=C.UTF-8 \
     PHX_SERVER=true \
     PORT=4000 \
     LISTEN_IP=0.0.0.0 \
-    DATABASE_PATH=/storage/fluency_lab.db \
+    DATABASE_PATH=/storage/db/fluency_lab.db \
     CONTENT_PACK=/packs/current
 
 EXPOSE 4000

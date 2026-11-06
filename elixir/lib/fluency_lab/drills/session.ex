@@ -261,6 +261,17 @@ defmodule FluencyLab.Drills.Session do
     do: %{session | attempt_id: attempt_id, seen_attempt_id: attempt_id}
 
   @doc """
+  O que identifica o passo para a tela: o item e a última tentativa dele que a sessão viu, como
+  `"W01-001-42"`, ou `"W01-001-0"` sem nenhuma. Sai só do banco: a sessão que um *reload* ou uma reconexão
+  reabre no mesmo ponto tem o mesmo valor, e ele muda quando entra outra tentativa do item ou quando o item
+  muda. É o id do gravador, que assim não perde a gravação ainda não enviada (docs/08, "A gravação no
+  drill").
+  """
+  @spec step_key(t()) :: String.t()
+  def step_key(%__MODULE__{item_id: item_id, seen_attempt_id: seen}),
+    do: "#{item_id}-#{seen || 0}"
+
+  @doc """
   As regras da dica na tela, as que o botão PT mostra (docs/03, "Idioma e sotaque"). Devolve `{:ok, ids}`,
   vazio numa dica sem regra, ou `{:error, {:invalid_event, estado}}` fora da dica: o botão PT só entra
   nela nesta entrega (docs/07, item 61).

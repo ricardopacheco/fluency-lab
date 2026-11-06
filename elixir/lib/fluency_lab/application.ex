@@ -18,6 +18,11 @@ defmodule FluencyLab.Application do
       FluencyLab.Repo,
       {Ecto.Migrator,
        repos: Application.fetch_env!(:fluency_lab, :ecto_repos), skip: skip_migrations?()},
+      # Os envios da tela rodam aqui, fora do processo dela: uma aba fechada no meio não interrompe a
+      # transação da tentativa e do áudio (docs/08, "A voz na tentativa").
+      {Task.Supervisor, name: FluencyLab.TaskSupervisor},
+      # Com a voz: o bucket das gravações e a sobra de uma queda, antes de a tela aceitar um envio.
+      FluencyLab.Recordings.Startup,
       {Phoenix.PubSub, name: FluencyLab.PubSub},
       # Start a worker by calling: FluencyLab.Worker.start_link(arg)
       # {FluencyLab.Worker, arg},

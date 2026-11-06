@@ -110,10 +110,9 @@ Attempts.record_attempt(%{
   item_id: "W01-001",
   verdict: verdict_da_exibicao,        # %Judge.Verdict{}, de cada transcrição
   proof_verdict: verdict_da_prova,
-  transcripts: %Transcripts{display: "...", proof: "..."},
-  speech_origin: :fake,                # ou :local
-  speech_model: "fake",                # a identificação que o Speech der
+  transcription: transcription,        # %Speech.Transcription{}, como o Speech devolveu
   # Opcionais:
+  recording: audio,                    # %Audio{}: obrigatório na voz, proibido no texto
   kind: :drill,                        # :training_repeat, :end_of_day
   after_error: false,                  # true na nova tentativa depois de um erro
   not_understood: false,               # true na gravação que diverge, esgotados os pedidos
@@ -125,14 +124,58 @@ Attempts.record_attempt(%{
 - **O mesmo pacote:** os dois vereditos precisam ser do pacote carregado agora, pela versão e pelo `content_sha256`. Se uma carga passou no meio, a gravação recusa com `:pack_mismatch`, e nada entra.
 - **A barra lateral não conta:** o que se abre nela simplesmente não chama `record_support/3`.
 - **`counted_item_ids/1` só traz o que contou.** O item encerrado no dia sem nenhuma tentativa contada fica de fora, e `Drills.queue/1` o pula com `not_counted_by_item/1`.
-- **A fala do usuário:** o `Attempt` e o `Transcripts` escondem as transcrições e os `span` no `inspect`, e nada aqui os registra em log. Os testes estão em `test/fluency_lab/attempts/privacy_test.exs`. Quem guarda o `Attempt` ou os textos num *assign* precisa cuidar do mesmo.
+- **A voz** ([docs/07](../docs/07-pontos-em-aberto.md), item 62): da `transcription` saem a origem, os textos, as palavras com os tempos (`display_words` e `proof_words`, `[%Speech.Word{}]`, ou `nil` no texto digitado) e os dois modelos, em `display_model_id` e `proof_model_id`. Da `recording` saem `audio_sha256` e `audio_duration_ms`, e da transcrição, `audio_samples_sha256`. A transcrição e a gravação que não combinam são `{:invalid, [:transcription]}` ou `{:invalid, [:recording]}`.
+- **Os modelos** ficam em `speech_models` (`Attempts.SpeechModel`): a origem, o nome, `time_step_ms`, `config_sha256` e `speech_code_sha256`, juntos a identidade. A linha nasce na transação da primeira tentativa que a usa, nunca muda nem some, e o mesmo modelo é sempre a mesma linha.
+- **A fala do usuário:** o `Attempt` e o `Speech.Transcription` escondem as transcrições, as palavras e os `span` no `inspect`, o `SpeechModel` esconde o nome, e nada aqui os registra em log. Os testes estão em `test/fluency_lab/attempts/privacy_test.exs`. Quem guarda o `Attempt` ou os textos num *assign* precisa cuidar do mesmo.
 - **Tentativa digitada:** só em desenvolvimento e nos testes, e um banco nunca mistura origens.
 
 **O fuso:** `APP_TIMEZONE`, um nome da base IANA. Na máquina, o padrão é `America/Sao_Paulo`; na release, a variável é obrigatória, e um nome inválido impede a subida ([docs/08](../docs/08-construcao-do-app.md#o-fuso)).
 
+## Storage e Recordings
+
+`FluencyLab.Storage` fala com o S3 local, o VersityGW, e `FluencyLab.Recordings` decide o que vai para lá: as gravações das tentativas, em FLAC. O banco guarda só o hash, a duração e o hash das amostras ([docs/08](../docs/08-construcao-do-app.md#a-voz-na-tentativa)).
+
+**O `Storage`** é um *behaviour*: `Storage.S3`, pelo próprio `Req` com `aws_sigv4`, que entra com a voz (`SPEECH_URL`); `Storage.NotConfigured`, sem ela, em que nada sai; e o `Storage.Mock` (Mox) nos testes.
+
+| Função | Devolve |
+|---|---|
+| `put(chave, corpo)` | `:ok`. O envio leva o `Content-MD5`, que o S3 confere, e o corpo assinado por inteiro (`x-amz-content-sha256`). |
+| `delete(chave)` | `:ok`, também se a chave não existe |
+| `list(prefixo, marca)` | `{:ok, %{keys, next}}`, uma página, com a marca da próxima ou `nil` |
+| `head_bucket()`, `create_bucket()` | `:ok`; sem bucket, `{:status, 404}`, e o que já existe, `{:status, 409}` |
+| `bucket(banco)` | O nome do bucket: o do arquivo do banco, sem a extensão e com `_` trocado por `-` (`fluency-lab`, `fluency-lab-dev-voice`, `fluency-lab-test`) |
+
+- **Os erros:** `:not_configured` (sem o endereço ou as credenciais: nada saiu), `{:status, código}` (o S3 respondeu com erro), `{:unavailable, motivo}` (não respondeu; num envio, não se sabe se o objeto ficou) e `:out_of_contract`. Nenhum carrega o pedido, cujo `inspect` mostra o corpo, que é a voz.
+- **A configuração** vem só do `config/runtime.exs`, fora dos testes: `S3_URL`, `S3_ACCESS_KEY_ID` e `S3_SECRET_ACCESS_KEY`. Sem valor padrão: com voz, faltando uma das três, a subida falha, no desenvolvimento e na release. Sem endereço, nada sai.
+- **Os tempos:** 500 ms para conectar e 1.000 ms para a resposta, sem retentativa nem redirecionamento, porque o envio segura a vaga de escrita do banco, e os outros escritores esperam até o `busy_timeout` de 2 s (estimativas do agente de banco; a mediana medida de 1 MB foi de 7 ms).
+
+**O `Recordings`:**
+
+| Função | Devolve |
+|---|---|
+| `key(attempt)` | `{:ok, "attempts/2026-11/W01-001/123.flac"}`, com o mês de `practiced_on`, ou `{:error, :unsafe_item_id}` |
+| `upload(attempt, audio)` | `:ok` ou `{:error, {:storage, motivo, chave}}`. Roda dentro da transação da tentativa, como o último passo antes do commit. |
+| `after_rollback(motivo)` | Depois de desfazer: se o envio falhou de modo ambíguo (sem resposta do S3), o objeto sai pelo apagar protegido |
+| `forget(chave)` | O apagar protegido: `{:ok, :deleted}`, ou `{:ok, :kept}` se uma tentativa reclama a chave ou ela está fora do padrão, dentro de `BEGIN IMMEDIATE` |
+| `classify(chaves, donas)`, `owners(ids)`, `parse_key(chave)` | A escolha da sobra, sem S3: quem é dono de cada objeto é a tentativa com áudio do mesmo número, item e ano-mês |
+
+- **Ou o áudio vem correto, ou nada fica:** o `Drills` insere a tentativa e o apoio, envia o FLAC e só então faz o commit, numa transação só. Se o S3 respondeu com erro, nada ficou. Se a falha é ambígua, a transação se desfaz, e o objeto sai pelo `forget/1`. Se o commit falha depois de um envio bom, o objeto fica para a limpeza da subida, porque num erro de disco a tentativa pode reaparecer quando o banco abre de novo.
+- **A subida** (`Recordings.Startup`, entre as migrações e a tela, só com o `Storage.S3`):
+  - um nome de bucket que o S3 não aceita impede a subida;
+  - sem bucket e sem tentativa com áudio, o app o cria (o 409 conta como criado); com tentativas, não cria, e o erro vai para o log;
+  - lista `attempts/` página a página e apaga a sobra pelo `forget/1`. Uma chave fora do padrão só é contada, e com mais de 10 sobras nenhuma sai;
+  - enquanto o S3 não responde, cada passo tenta de novo a cada 1 s, num total de 30 s. Esgotado o tempo, ou numa falha, o erro vai para o log, e a subida continua.
+- **Nos testes de unidade,** o `Storage.Mock`. Os de `:integration` (`test/fluency_lab/storage/s3_integration_test.exs` e `test/fluency_lab/recordings/integration_test.exs`) usam o VersityGW de testes, em `127.0.0.1:8004`, com o endereço e as chaves fixas de `config/test.exs` (`fluency-lab-test` e `fluency-lab-test-secret`), e um bucket por teste (`FluencyLab.S3Integration`), porque o sandbox reaproveita os números das tentativas. Os testes não leem `S3_URL` nem as credenciais do ambiente.
+
+```bash
+# Da raiz do repositório: o VersityGW de testes, na porta 8004, com as chaves fixas de config/test.exs.
+mkdir -p tmp/elixir-test/s3
+bin/mise-local exec -- sh -c 'ROOT_ACCESS_KEY_ID=fluency-lab-test ROOT_SECRET_ACCESS_KEY=fluency-lab-test-secret exec versitygw --port 127.0.0.1:8004 --quiet posix --fsync --nometa tmp/elixir-test/s3'
+```
+
 ## Speech
 
-`FluencyLab.Speech` devolve as duas transcrições de um envio. A implementação vem da configuração: `Speech.Fake` em desenvolvimento e nos testes, e `Speech.NotConfigured` na release. O cliente do serviço de transcrição, `Speech.HTTP`, segue o contrato [`data/contracts/speech/v1.json`](../data/contracts/speech/v1.json), mas nenhum ambiente o usa até a fatia 2a, a do botão de gravar ([docs/07](../docs/07-pontos-em-aberto.md), item 62). O falso fica em `lib_dev/`, fora do que a release compila.
+`FluencyLab.Speech` devolve as duas transcrições de um envio. A implementação vem da configuração: `Speech.Fake` em desenvolvimento e nos testes, e `Speech.NotConfigured` na release. Com `SPEECH_URL`, no desenvolvimento e na release, entra o cliente do serviço de transcrição, `Speech.HTTP`, que segue o contrato [`data/contracts/speech/v1.json`](../data/contracts/speech/v1.json), e o drill grava ([docs/07](../docs/07-pontos-em-aberto.md), item 62). O falso fica em `lib_dev/`, fora do que a release compila.
 
 | Função | Sucesso | Erros |
 |---|---|---|
@@ -141,7 +184,7 @@ Attempts.record_attempt(%{
 | `health()` | `{:ok, %Status{}}` | `:not_configured`, `{:not_ready, %Status{status, problems}}`, `{:unavailable, motivo}`, `:fake_speech_refused`, `:out_of_contract` |
 | `fake_allowed?()` | `true` só com `allow_fake_speech: true`, que existe só em `config/dev.exs` e `config/test.exs` | |
 
-- **`%FluencyLab.Audio{flac, duration_ms}`:** o FLAC da tentativa, 16 kHz, mono e 16 bits. `Audio.from_flac/1` lê a duração do STREAMINFO, em ms, arredondada para baixo, como o serviço; sem ela, `{:error, :invalid_audio}`. Nesta fatia, só embrulha o FLAC pronto: a codificação vem na 2a.
+- **`%FluencyLab.Audio{flac, duration_ms, sha256}`:** o FLAC da tentativa, feito no navegador. `Audio.from_flac/1` confere o STREAMINFO antes de qualquer pedido: 16 kHz, mono, 16 bits, o número de amostras, o MD5 que não seja zero (o serviço só confere um MD5 que existe), até `Audio.max_duration_ms/0` (60 s) e até `Audio.max_flac_bytes/0` (2.105.536 bytes, a fórmula do contrato). A recusa é `{:error, {:invalid_audio, motivo}}`. Os dois limites ficam só ali, e o `test/fluency_lab/audio_test.exs` os prende ao contrato. A duração sai em ms, arredondada para baixo, como no serviço.
 - **`%Transcription{}`:** `origin` (`:local` ou `:fake`), `display` e `proof`, cada um um `%Transcript{model, text, words, time_step_ms}`, com as palavras em `%Word{word, start_ms, end_ms}`, e, do serviço, `audio` (`%{duration_ms, samples_sha256}`), `speech_code_sha256`, `config_sha256` e `timing_ms` (`%{decode, queue, display, proof, total}`). O texto digitado do falso não tem palavras nem tempos: `words`, `time_step_ms` e o que só o serviço dá ficam `nil`.
 - **`%Status{}`:** `status` (`:ok`, `:loading` ou `:unavailable`), `origin`, `config_sha256` e `models` (`%{display: %{model, time_step_ms}, proof: ...}`), `nil` antes de o motor carregar, `speech_code_sha256`, `limits` (`%{max_duration_ms, body_max_bytes}`) e `problems`, só em `:unavailable`.
 - **No falso,** `a|b` dá a transcrição de exibição `a` e a de prova `b`, com os espaços em volta tirados.
@@ -196,7 +239,7 @@ bin/mise-local exec -- sh -c 'cd python && SPEECH_ENGINE=scripted uv run --extra
 | `queue(opts)` | `%{items: [id], done: n, total: n}`: a fila do dia, para o progresso (*19 / 25*). O item parado na dica vem na frente e não entra em `done`. |
 | `next_session(opts)` | `{:ok, %Session{}}`, `:finished` quando a fila acaba, ou `{:error, :no_pack}`. A fila e a abertura leem o banco numa transação, que no WAL do SQLite vê um instante só: uma carga no meio não faz o item escolhido virar `:unknown_item` ou `:retired_item`. |
 | `start(item_id, opts)` | `{:ok, %Session{}}` ou o erro `:no_pack`, `:unknown_item` ou `:retired_item`. Se o item parou na dica hoje, a sessão reabre em `:hint`, sem gravar nada; senão, em `:prompt`. A sessão guarda o pacote (`pack`), o dia (`day`) e a última tentativa do item nele (`seen_attempt_id`). |
-| `input_mode()` | `:typed`, `:audio` ou `:none`, de `Speech.input_mode/0`. Hoje a tela só trata `:typed` e `:none`: o `:audio` entra com o botão de gravar, na fatia 2a. |
+| `input_mode()` | `:typed`, `:audio` ou `:none`, de `Speech.input_mode/0`: o campo digitado, o gravador ou o aviso de que não há transcrição |
 | `practiced_in_theme(session, limite)` | As respostas destacadas de outros itens do mesmo tema já praticados, para a barra lateral. O limite padrão é 3. |
 | `view(session)` | `%Session.View{}`, o que a tela mostra agora |
 | `submit(session, entrada, opts)` | `{:ok, próxima}` ou o erro abaixo. A entrada é a de `Speech.transcribe/1`: `{:typed, texto}` ou `{:audio, %Audio{}}`. `self_corrected: true` é o campo do detector, por enquanto. |
@@ -215,7 +258,7 @@ Todas aceitam `now:`, um instante em UTC, para os testes.
 | `{:speech, motivo}` | Sem transcrição, com um erro de `Speech.transcribe/1`. Na release, `:not_configured`. Nada foi gravado. | Avisa |
 | `{:pack_changed, %{session, loaded}}` | Uma carga passou desde o começo da sessão, antes de julgar ou entre o julgamento e a gravação, com as versões. Nada foi gravado. | Avisa brevemente e pede `next_session/1` |
 | `{:stale_session, :day_changed \| :item_changed}` | A sessão está desatualizada: o dia de estudo virou desde que ela abriu, ou outra tentativa do item entrou no dia, de outra aba ou de outro aparelho. A conferência é feita na mesma transação da gravação, e nada foi gravado. | Avisa brevemente e pede `next_session/1` |
-| `{:record, motivo}` | O `Attempts` recusou, e nada foi gravado | Avisa |
+| `{:record, motivo}` | O `Attempts` recusou, ou o envio da gravação ao S3 falhou (`{:storage, motivo}`), e nada foi gravado | Avisa |
 | `{:invalid_event, estado}` | A sessão não espera gravação | É erro de programação |
 
 **Os estados:**
@@ -255,7 +298,7 @@ Todas aceitam `now:`, um instante em UTC, para os testes.
 
 **A fala do usuário:** `Session` e `View` só mostram o item e o estado num `inspect`, então podem ir para um *assign*, e os erros não trazem texto. O `test/fluency_lab/drills/privacy_test.exs` derruba um processo com a sessão no estado, no nível de log que imprime esse estado.
 
-**Até a fatia 2a,** a tentativa grava só os textos das transcrições, a origem e o modelo, em `speech_model`: o nome, quando os dois são o mesmo, ou `exibição+prova`. As palavras, os tempos e os modelos em tabela entram com a migração da 2a.
+**A gravação da voz:** com `{:audio, %Audio{}}`, a tentativa, o apoio e o FLAC entram numa transação só, com o envio ao S3 como o último passo antes do commit ([Storage e Recordings](#storage-e-recordings)). O envio segura a vaga de escrita do banco por até 1,5 s. A tela roda `submit/3` num processo à parte, para uma aba fechada no meio não interromper a transação.
 
 ## A tela do drill
 
@@ -265,18 +308,11 @@ Todas aceitam `now:`, um instante em UTC, para os testes.
 - **"É a mesma frase":** uma regra só, em `FluencyLab.Drills.Phrase`, para não repetir a forma que o usuário disse, para comparar a fala com a resposta e para o riscado: a caixa e a pontuação não contam, o apóstrofo curvo vale o reto, e o hífen vale espaço (`well-known` é `well known`). No riscado, uma palavra com hífen que muda em parte é riscada ou trocada inteira.
 - **A sessão desatualizada:** `{:pack_changed, _}` e `{:stale_session, _}` mostram um aviso breve e passam ao próximo item, sem gravar.
 
-**Para testar na máquina:** no Docker, a release não julga, porque o `Speech` real só entra na fatia 2a. Aqui, o `Speech` é o falso, e a resposta é digitada.
+**Para testar na máquina:** com o `.env` copiado do `.env.example`, a voz é o padrão. O `SPEECH_URL` e o `S3_URL` dele ligam o `Speech.HTTP` e o S3, o drill grava num banco à parte (`storage/fluency_lab_dev_voice.db`), e o áudio vai ao VersityGW desta máquina, na 8003. Os comandos, com o Judge, a transcrição de teste e o VersityGW, estão no [README da raiz](../README.md#desenvolvimento), passo 5. A transcrição de teste recusa o áudio do navegador por falta do roteiro, então o FLAC gravado de verdade só passa pela transcrição com os modelos, no Dell.
 
-```bash
-# Da raiz do repositório. O Judge, se o do Docker não estiver de pé:
-bin/mise-local exec -- sh -c 'cd python && uv run --extra judge uvicorn fluency.services.judge:app --host 127.0.0.1 --port 8001'
+**Com a resposta digitada,** comentando as duas variáveis no `.env`, o `Speech` é o falso, e só o Judge precisa estar de pé. `a|b` faz as duas transcrições divergirem, e um campo vazio é não reconhecido. As tentativas ficam só no banco de desenvolvimento, em `storage/fluency_lab_dev.db`, e nunca se misturam às de voz.
 
-# Em outro terminal: o pacote no banco de desenvolvimento e o app. JUDGE_URL é opcional na porta 8001.
-bin/mise-local exec -- sh -c 'cd elixir && mix content.load'
-bin/mise-local exec -- sh -c 'cd elixir && JUDGE_URL=http://127.0.0.1:8001 mix phx.server'
-```
-
-Abra `http://127.0.0.1:4000/drill`. `a|b` faz as duas transcrições divergirem, e um campo vazio é não reconhecido. As tentativas ficam só no banco de desenvolvimento, em `storage/fluency_lab_dev.db`, e nunca se misturam às de voz.
+Abra `http://127.0.0.1:4000/drill`.
 
 **A fala fora dos logs:** o campo `answer` está em `filter_parameters` (`config/config.exs`), e `FluencyLabWeb.LogPrivacy` tira a fala do relatório de crash de um LiveView, depois de montado ou no `mount` conectado, cuja última mensagem é a do join. A fala da dica reaberta só é desenhada com o LiveView conectado, como o campo: a primeira resposta, em HTML puro, não passa pelo tradutor. Os testes estão em `test/fluency_lab_web/live/drill_privacy_test.exs`. Um novo evento que carregue a fala precisa de um parâmetro com `answer` no nome ou de uma linha nova no filtro.
 

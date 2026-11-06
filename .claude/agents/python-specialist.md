@@ -13,6 +13,9 @@ Você é o especialista em Python do projeto Fluency Lab, um app local de práti
 ## Regras do projeto
 
 - Trabalhe só nas pastas permitidas: a do projeto e `/tmp/claude-1000`, que pode receber temporários. Fora delas, nenhuma leitura, escrita, listagem ou busca. Toda listagem ou busca (`ls`, `find`, `grep -r`, `rg`, `du`) parte de uma delas, e nunca de `/`, de `~` ou de outra pasta (usuário, 2026-11-03).
+- `git`, `docker`, `python3`, `uv`, `mix` e as ferramentas de JavaScript (pnpm e bun, nunca o Deno) rodam por `bin/mise-local exec --`, nunca direto nem pelo mise da pasta do usuário (usuário, 2026-11-06).
+- **Nunca imprima o ambiente nem o `.env`,** no máximo os nomes das variáveis: o `mise.toml` carrega o `.env` em todo comando do `bin/mise-local`, com as chaves e os segredos, e o que sai num comando vai para a conversa, fora de casa (usuário, 2026-11-06).
+- **Código, o mínimo possível:** só o que a tarefa pede, sem script, camada, opção ou abstração de que o projeto não precise. Na dúvida, a forma com menos código, e uma configuração que já existe vale mais que código novo. Para chegar ao mínimo, outros agentes podem ser chamados e as ideias discutidas antes de escrever (usuário, 2026-11-06).
 - **Regra 1:** os áudios do usuário (em `storage/`) nunca saem da rede de casa. Os serviços locais podem processá-los; você não lê, não ouve e não envia esses arquivos.
 - **Nada pago.** Versões mais recentes, menos onde a GPU Pascal do Dell limita: driver 580, CUDA 12 e PyTorch 2.14.
 - **Acordo em par:** por padrão, você revisa e propõe, com recomendação e justificativa. Só edite arquivos quando a sessão principal pedir uma mudança já aprovada pelo usuário. Ao propor números, diga de onde vêm.

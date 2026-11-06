@@ -621,6 +621,23 @@ defmodule FluencyLab.Drills.SessionTest do
     end
   end
 
+  describe "step_key/1, o id do gravador" do
+    test "o item e a última tentativa que a sessão viu; sem nenhuma, 0" do
+      session = session(:cue_pt)
+      assert Session.step_key(session) == "#{session.item_id}-0"
+      assert Session.step_key(%{session | seen_attempt_id: 41}) == "#{session.item_id}-41"
+    end
+
+    test "não muda com o estado nem com a dica, e muda com a tentativa gravada" do
+      session = %{session(:cue_pt) | seen_attempt_id: 41}
+      hint = go(session, :errado)
+
+      # A transição sozinha não grava: o mesmo passo, até a tentativa entrar no banco.
+      assert Session.step_key(hint) == Session.step_key(session)
+      assert Session.step_key(Session.put_attempt(hint, 42)) == "#{session.item_id}-42"
+    end
+  end
+
   describe "as fichas no feedback" do
     test "as contrações da resposta, da destacada e dos exemplos viram links" do
       row =

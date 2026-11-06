@@ -1,7 +1,8 @@
 defmodule FluencyLab.Attempts.PrivacyTest do
   @moduledoc """
-  As transcrições e os `span` são a fala do usuário em texto: chegam a quem pediu, mas não a um
-  `inspect`, a um log nem a um erro, em nenhum caminho de `FluencyLab.Attempts`.
+  As transcrições, as palavras e os `span` são a fala do usuário em texto: chegam a quem pediu, mas não a
+  um `inspect`, a um log nem a um erro, em nenhum caminho de `FluencyLab.Attempts`. O nome dos modelos
+  também não, porque vem do serviço como texto livre.
   """
   # O nível do Logger é global, e aqui ele desce a :debug para pegar o log de consultas do Ecto.
   use FluencyLab.DataCase, async: false
@@ -11,7 +12,7 @@ defmodule FluencyLab.Attempts.PrivacyTest do
   import FluencyLab.ContentFixtures
 
   alias FluencyLab.Attempts
-  alias FluencyLab.Attempts.{Attempt, Transcripts}
+  alias FluencyLab.Attempts.{Attempt, SpeechModel}
   alias FluencyLab.Content
 
   # Em :debug, cada consulta iria para a tela de quem roda os testes.
@@ -22,7 +23,8 @@ defmodule FluencyLab.Attempts.PrivacyTest do
   @proof "xqzfalanaprova"
   @span "xqzfalanospan"
   @proof_span "xqzspandaprova"
-  @secrets [@display, @proof, @span, @proof_span]
+  @model "xqzfalanomodelo"
+  @secrets [@display, @proof, @span, @proof_span, @model]
 
   setup do
     assert {:ok, _} = Content.load_pack(write_pack(packs_root(), @pack))
@@ -41,7 +43,7 @@ defmodule FluencyLab.Attempts.PrivacyTest do
         [
           verdict: verdict(:errado, loaded_pack(), hits: [hit("R-A", @span)]),
           proof_verdict: verdict(:errado, loaded_pack(), hits: [hit("R-A", @proof_span)]),
-          transcripts: %Transcripts{display: @display, proof: @proof}
+          transcription: typed(@display, @proof)
         ],
         overrides
       )
@@ -100,22 +102,54 @@ defmodule FluencyLab.Attempts.PrivacyTest do
     assert_private(fn -> Attempts.support_summary(@item, attempt.practiced_on) end)
   end
 
-  test "o struct das transcrições e os atributos não mostram a fala" do
-    assert inspected(%Transcripts{display: @display, proof: @proof}) =~ "Transcripts"
-    refute_secrets(inspected(%Transcripts{display: @display, proof: @proof}))
+  test "a transcrição e os atributos não mostram a fala" do
+    assert inspected(typed(@display, @proof)) =~ "Transcription"
+    refute_secrets(inspected(typed(@display, @proof)))
     refute_secrets(inspected(attrs()))
+    refute_secrets(inspected(voice_attrs()))
+  end
+
+  # A voz: a fala nas palavras e no nome dos dois modelos.
+  defp voice_attrs(overrides \\ []) do
+    attrs(
+      Keyword.merge(
+        [
+          speech_origin: :local,
+          transcription: voiced(@display, @proof, models: {@model, @model <> "2"}),
+          recording: recording()
+        ],
+        overrides
+      )
+    )
+  end
+
+  test "a voz não põe as palavras nem os modelos no log nem no inspect" do
+    Application.delete_env(:fluency_lab, :allow_fake_speech)
+    on_exit(fn -> Application.put_env(:fluency_lab, :allow_fake_speech, true) end)
+
+    log = assert_private(fn -> Attempts.record_attempt(voice_attrs()) end)
+    refute log =~ "INSERT INTO \"speech_models\""
+
+    attempt = Repo.one!(Attempt)
+    assert [%{word: @display}] = attempt.display_words
+    assert Repo.get!(SpeechModel, attempt.display_model_id).name == @model
+
+    refute_secrets(inspected(attempt))
+    refute_secrets(inspected(Repo.all(SpeechModel)))
+    assert_private(fn -> Repo.get!(Attempt, attempt.id) end)
+    assert_private(fn -> Attempts.record_attempt(voice_attrs(recording: nil)) end)
   end
 
   describe "toda recusa fica sem a fala" do
     test "campos errados" do
       for overrides <- [
-            [speech_model: ""],
+            [transcription: typed(@display, @proof, models: {@model, ""})],
             [extra: @display],
             [speech_origin: @display],
             [kind: @display],
             [after_error: @display],
             [not_understood: true],
-            [transcripts: %{display: @display, proof: @proof}],
+            [transcription: %{display: @display, proof: @proof}],
             [verdict: @display],
             [item_id: 123]
           ] do
@@ -146,7 +180,7 @@ defmodule FluencyLab.Attempts.PrivacyTest do
 
       log =
         assert_private(fn ->
-          result = Attempts.record_attempt(attrs(speech_origin: :local, speech_model: "tdt+ctc"))
+          result = Attempts.record_attempt(voice_attrs())
           assert {:error, {:database, message}} = result
           assert message =~ "outra origem"
           result

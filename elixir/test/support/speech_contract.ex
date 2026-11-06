@@ -44,15 +44,16 @@ defmodule FluencyLab.SpeechContract do
     do: String.duplicate("x", bytes)
 
   @doc """
-  O `%Audio{}` de um exemplo. Sem duração no STREAMINFO, ou sem FLAC, a duração fica 0: só o tempo de espera
-  depende dela, e o serviço recusa esse áudio antes de transcrever.
+  O `%Audio{}` de um exemplo. O que `Audio.from_flac/1` recusa vai ao serviço como está, com a duração 0:
+  só o tempo de espera depende dela, e o serviço recusa esse áudio antes de transcrever. É assim que os
+  exemplos de áudio inválido chegam a ele.
   """
   def audio(example) do
     bytes = body(example)
 
     case Audio.from_flac(bytes) do
       {:ok, audio} -> audio
-      {:error, :invalid_audio} -> %Audio{flac: bytes, duration_ms: 0}
+      {:error, {:invalid_audio, _reason}} -> %Audio{flac: bytes, duration_ms: 0}
     end
   end
 

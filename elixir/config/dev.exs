@@ -1,15 +1,23 @@
 import Config
 
-# O banco fica em storage/, na raiz do repositório, fora do git (docs/05, "Dados e backup").
+# O banco fica em storage/, na raiz do repositório, fora do git (docs/05, "Dados e backup"). Com a voz
+# (SPEECH_URL; config/runtime.exs), o padrão é outro banco, porque um banco nunca mistura tentativas
+# digitadas e gravadas (docs/07, item 62).
+dev_database =
+  if System.get_env("SPEECH_URL", "") == "",
+    do: "fluency_lab_dev.db",
+    else: "fluency_lab_dev_voice.db"
+
 config :fluency_lab, FluencyLab.Repo,
   database:
-    System.get_env("DATABASE_PATH", Path.expand("../../storage/fluency_lab_dev.db", __DIR__)),
+    System.get_env("DATABASE_PATH", Path.expand("../../storage/#{dev_database}", __DIR__)),
   pool_size: 5,
   stacktrace: true,
   show_sensitive_data_on_connection_error: true
 
 # A transcrição falsa e as tentativas digitadas só existem aqui e nos testes (docs/07, item 61). A release
-# não lê este arquivo. Vale para o Attempts e para o Speech.HTTP (FluencyLab.Speech.fake_allowed?/0).
+# não lê este arquivo. Vale para o Attempts e para o Speech.HTTP (FluencyLab.Speech.fake_allowed?/0). Com
+# SPEECH_URL, o config/runtime.exs troca o falso pelo Speech.HTTP.
 config :fluency_lab, allow_fake_speech: true
 config :fluency_lab, FluencyLab.Speech, impl: FluencyLab.Speech.Fake
 

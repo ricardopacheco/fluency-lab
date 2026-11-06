@@ -4,12 +4,12 @@
 
 ```
  Google Chrome (PC / Poco)
-   │  HTTPS + WebSocket (áudio PCM 16 kHz mono)
+   │  HTTPS + WebSocket (áudio em FLAC, 16 kHz mono)
    ▼
  Caddy (TLS interno) ─── Dell 7567 · Arch/Omarchy · Docker ───────────────
    │
    ▼
- Phoenix LiveView (Elixir) ─── SQLite (Ecto) + storage/ (S3 local: áudio, revisão, backup)
+ Phoenix LiveView (Elixir) ─── SQLite (Ecto) + VersityGW (S3 local, em storage/: áudio, revisão, backup)
    │  HTTP interno
    ├── judge normalizador, regras fixas e moldes (sem IA)                    [CPU]
    ├── stt   Parakeet TDT → exibição · Parakeet CTC / wav2vec2 CTC → prova   [CPU]
@@ -32,6 +32,7 @@ A GPU de 4 GB fica só para o LLM. Transcrição, voz, pronúncia e julgamento r
 |---|---|---|---|
 | Interface e lógica | Phoenix LiveView, com o upload do LiveView para o áudio, um Channel no mesmo WebSocket ([07](07-pontos-em-aberto.md), item 62) | — | Dell |
 | Banco | SQLite via `ecto_sqlite3` | — | Dell, em `storage/` |
+| Arquivos (S3 local) | VersityGW, que guarda cada objeto como um arquivo comum. O Elixir fala com ele pelo próprio Req, que assina os pedidos ([abaixo](#dados-e-backup)). | — | Dell, em `storage/s3` |
 | Julgamento das respostas | Serviço Python com o mesmo código do pipeline de conteúdo: o pacote `fluency.judge`, com o normalizador (`normalize.py`), as regras fixas (`lint.py`) e os moldes (`frames.py`). Uma implementação só, e as medições feitas continuam valendo. A regra do *a/an* depende do CMUdict, que fica commitado em `data/` (licença BSD; 2026-10-27). A camada HTTP é FastAPI (item 61), em `fluency.services.judge`, e lê o pacote do volume `./tmp/packs`, sem escrita e sem enxergar `storage/`. O contrato está em [`data/contracts/judge/v1.json`](../data/contracts/judge/v1.json). | — | Dell (CPU) |
 | Serviço de transcrição | Serviço Python (FastAPI) em `fluency.services.speech`, com o núcleo em `fluency.speech`. Recebe o FLAC que o app guarda e devolve, numa chamada só, as duas transcrições com o tempo de cada palavra. Lê o FLAC com o `soundfile`. O contrato está em [`data/contracts/speech/v1.json`](../data/contracts/speech/v1.json) (item 62). | — | Dell (CPU) |
 | Transcrição para exibir | Parakeet TDT 0.6B v2 (int8) | faster-whisper small.en (int8) | CPU |
@@ -76,8 +77,9 @@ Nos drills não há LLM no caminho. A comparação com as respostas aceitas sai 
 
 ## Captura de áudio
 
-- O áudio é capturado com AudioWorklet, que lê a taxa de amostragem real do aparelho. Depois é convertido para 16 kHz mono Int16 e enviado por WebSocket seguro. Só vira resposta quando você envia; a gravação descartada é apagada na hora ([07](07-pontos-em-aberto.md), item 5).
+- O áudio é capturado com AudioWorklet, num AudioContext a 16 kHz: o próprio Chrome converte a taxa do microfone, e o gravador recebe 16 kHz mono, que vira Int16 (usuário, 2026-11-06). Só vira resposta quando você envia; a gravação descartada é apagada na hora ([07](07-pontos-em-aberto.md), item 5).
 - O áudio fica no aparelho até o *Send* e sobe uma vez, pelo upload do LiveView. O descartado nunca sai do aparelho ([07](07-pontos-em-aberto.md), item 62).
+- **O FLAC é feito no navegador,** com a libflac.js 5.6.0, que é a libFLAC 1.3.4 em WebAssembly, porque nenhum navegador codifica FLAC sozinho. O Mediabunny, a primeira escolha, ficou de fora porque grava o MD5 zerado. O servidor só confere o arquivo: o cabeçalho (16 kHz, mono, 16 bits, número de amostras, até 60 s) e o MD5 do áudio, que o serviço de transcrição confere ao ler ([07](07-pontos-em-aberto.md), item 62; usuário, 2026-11-03).
 - O Chrome grava sem supressão de ruído, ganho automático e cancelamento de eco, que podem apagar o *s* de *works*.
 - O AudioContext é criado ou retomado num toque na tela, como o Chrome exige para tocar áudio.
 - O alvo é o Google Chrome atual, no PC e no Android.
@@ -86,7 +88,10 @@ Nos drills não há LLM no caminho. A comparação com as respostas aceitas sai 
 ## Dados e backup
 
 - **Os dados privados ficam em `storage/`**, na raiz do projeto e fora do git (decisão do usuário, 2026-10-27): o banco SQLite com o histórico, as gravações do usuário, o áudio gerado, os pacotes da revisão e os arquivos do backup. Não confundir com `data/`, que é o material commitado ([08](08-construcao-do-app.md#estrutura-do-repositório)).
-- **Os arquivos** (áudio, pacotes da revisão, backups) ficam num serviço compatível com S3, usado pelo Elixir e pelo Python. Ele roda no Dell, na rede de casa, por causa das regras 1 e 2; a ferramenta será decidida depois.
+- **Os arquivos** (áudio, pacotes da revisão, backups) ficam no VersityGW, um serviço compatível com S3 que guarda cada objeto como um arquivo comum, em `storage/s3`. O Elixir fala com ele pelo próprio Req, e o Python também fala S3, para os dois terem um padrão só de envio de arquivos. Ele roda no Dell, na rede de casa, por causa das regras 1 e 2 (usuário, 2026-11-06; [07](07-pontos-em-aberto.md), item 62).
+  - **`--fsync`:** o VersityGW só confirma o envio com o arquivo no disco, como o banco com o `synchronous` full. Sem a opção, uma queda de energia deixaria a tentativa no banco sem o áudio.
+  - **`--nometa`:** a pasta guarda só os FLAC, sem os metadados do S3 em atributos do disco. O hash certo de cada áudio está no banco, e o backup não depende de o disco aceitar esses atributos. O Content-MD5 continua conferido no envio.
+  - **No Docker,** o app monta só `./storage/db`, com o banco, e o VersityGW só `./storage/s3`: o app chega ao áudio pelo S3, e o S3 nunca vê o banco.
 - Backup automático e sob demanda (decisão do usuário, 2026-10-27): uma rotina agendada no próprio app Elixir (cron) gera o backup todo dia, e um botão gera na hora. Só com o que é nosso; você guarda os arquivos num dispositivo local. Nada vai para a nuvem ([07](07-pontos-em-aberto.md), item 37). A restauração é testada.
 - Mudar de máquina ou voltar de uma formatação: o setup do README e a restauração a partir do backup ([07](07-pontos-em-aberto.md), item 2).
 - O backup usa formatos abertos (os dados em JSON ou CSV, as gravações como arquivos de áudio), e a restauração lê esses mesmos formatos.

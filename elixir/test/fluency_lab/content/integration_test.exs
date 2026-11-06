@@ -119,7 +119,7 @@ defmodule FluencyLab.Content.IntegrationTest do
 
   test "um veredito real do Judge vira tentativa, com o achado e os motivos" do
     alias FluencyLab.Attempts
-    alias FluencyLab.Attempts.Transcripts
+    alias FluencyLab.Speech.{Transcript, Transcription}
 
     assert {:ok, %{load: load}} = Content.load_pack()
     id = "W01-001"
@@ -132,9 +132,11 @@ defmodule FluencyLab.Content.IntegrationTest do
                item_id: id,
                verdict: verdict,
                proof_verdict: verdict,
-               transcripts: %Transcripts{display: answer, proof: answer},
-               speech_origin: :fake,
-               speech_model: "fake"
+               transcription: %Transcription{
+                 origin: :fake,
+                 display: %Transcript{model: "fake", text: answer},
+                 proof: %Transcript{model: "fake", text: answer}
+               }
              })
 
     read = Repo.get!(Attempts.Attempt, attempt.id)

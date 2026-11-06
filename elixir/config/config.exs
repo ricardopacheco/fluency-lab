@@ -13,9 +13,13 @@ config :fluency_lab,
 
 config :fluency_lab, FluencyLab.Judge, impl: FluencyLab.Judge.HTTP
 
-# O Speech real (Speech.HTTP) entra na fatia 2a: até lá, na release, o drill não julga. O falso só entra em
-# dev.exs e test.exs.
+# Sem SPEECH_URL, a release não tem transcrição, e o drill não julga. Com ela, entra o Speech.HTTP
+# (config/runtime.exs). O falso só entra em dev.exs e test.exs.
 config :fluency_lab, FluencyLab.Speech, impl: FluencyLab.Speech.NotConfigured
+
+# O S3 local das gravações só entra com a voz, e o endereço e as credenciais só vêm do config/runtime.exs
+# (docs/08, "A voz na tentativa"). Sem ele, nada sai.
+config :fluency_lab, FluencyLab.Storage, impl: FluencyLab.Storage.NotConfigured
 
 # Em toda escrita, o commit só volta depois de chegar ao disco: o histórico de aprendizagem não se
 # perde numa queda de energia (decisão do usuário, 2026-11-02; docs/07, item 61). O padrão do
@@ -46,11 +50,13 @@ config :phoenix_live_view,
   root_tag_attribute: "phx-r"
 
 # Configure esbuild (the version is required)
+# O .wasm da libflac.js (assets/vendor/libflacjs) sai ao lado do app.js, com hash no nome, e o import dele vira
+# o endereço /assets/js/...: o gravador o passa à biblioteca (assets/js/recorder.js).
 config :esbuild,
   version: "0.25.4",
   fluency_lab: [
     args:
-      ~w(js/app.js --bundle --target=es2022 --outdir=../priv/static/assets/js --external:/fonts/* --external:/images/* --alias:@=.),
+      ~w(js/app.js --bundle --target=es2022 --outdir=../priv/static/assets/js --external:/fonts/* --external:/images/* --alias:@=. --loader:.wasm=file --public-path=/assets/js),
     cd: Path.expand("../assets", __DIR__),
     env: %{"NODE_PATH" => [Path.expand("../deps", __DIR__), Mix.Project.build_path()]}
   ]

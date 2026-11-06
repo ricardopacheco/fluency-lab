@@ -19,7 +19,7 @@ defmodule FluencyLab.ProtectHistoryTest do
   @noon ~U[2026-11-02 15:00:00Z]
 
   @tables ~w(content_loads content_items content_item_versions content_rules content_cards
-             settings_versions attempts attempt_support_events item_discards)
+             settings_versions attempts attempt_support_events item_discards speech_models)
 
   setup do
     previous = Application.fetch_env!(:fluency_lab, Attempts.Clock)
@@ -78,12 +78,13 @@ defmodule FluencyLab.ProtectHistoryTest do
       assert snapshot() == before
     end
 
-    test "também pela outra chave única: o número da versão e o PT da tentativa" do
+    test "também pela outra chave única: o número da versão, o PT da tentativa e o modelo" do
       before = snapshot()
 
       for {table, where} <- [
             {"content_item_versions", "true"},
-            {"attempt_support_events", "kind = 'pt_opened'"}
+            {"attempt_support_events", "kind = 'pt_opened'"},
+            {"speech_models", "true"}
           ] do
         columns = columns(table, ["id"])
 

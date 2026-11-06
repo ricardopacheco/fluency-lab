@@ -5,10 +5,11 @@ defmodule FluencyLab.AttemptsTest do
   import FluencyLab.ContentFixtures
 
   alias FluencyLab.Attempts
-  alias FluencyLab.Attempts.{Attempt, Discard, SupportEvent, Transcripts}
+  alias FluencyLab.Attempts.{Attempt, Discard, SpeechModel, SupportEvent}
   alias FluencyLab.Content
   alias FluencyLab.Content.Load
   alias FluencyLab.Settings
+  alias FluencyLab.Speech.Word
 
   @pack "2026.01.01-1"
   @item "T01-001"
@@ -69,7 +70,11 @@ defmodule FluencyLab.AttemptsTest do
       assert attempt.settings_version_id == settings.id
       assert attempt.drill_type == :cue_pt
       assert attempt.speech_origin == :fake
-      assert attempt.speech_model == "fake"
+      assert attempt.display_model_id == attempt.proof_model_id
+
+      assert %SpeechModel{origin: :fake, name: "fake", time_step_ms: nil} =
+               Repo.get!(SpeechModel, attempt.display_model_id)
+
       assert attempt.kind == :drill
     end
 
@@ -85,7 +90,7 @@ defmodule FluencyLab.AttemptsTest do
         record!(:errado,
           verdict: verdict(:errado, loaded_pack(), hits: [hit], review: [:conflito]),
           proof_verdict: verdict(:errado, loaded_pack(), review: [:lacuna_aberta, :conflito]),
-          transcripts: %Transcripts{display: "She work.", proof: "She works."}
+          transcription: typed("She work.", "She works.")
         )
 
       read = Repo.get!(Attempt, attempt.id)
@@ -106,7 +111,7 @@ defmodule FluencyLab.AttemptsTest do
         record!(:nao_reconhecido,
           verdict: verdict(:nao_reconhecido, loaded_pack(), review: [:nao_reconhecido]),
           proof_verdict: verdict(:nao_reconhecido, loaded_pack(), review: [:nao_reconhecido]),
-          transcripts: %Transcripts{display: "", proof: ""}
+          transcription: typed("")
         )
 
       read = Repo.get!(Attempt, attempt.id)
@@ -187,9 +192,10 @@ defmodule FluencyLab.AttemptsTest do
       for {field, value} <- [
             verdict: :certo,
             proof_verdict: nil,
-            transcripts: %{display: "a", proof: "b"},
-            speech_origin: :cloud,
-            speech_model: "",
+            transcription: %{display: "a", proof: "b"},
+            transcription: typed("a", "b", origin: :cloud),
+            transcription: typed("a", "b", models: {"", "fake"}),
+            recording: "a.flac",
             kind: :other,
             after_error: "sim",
             self_corrected: nil
@@ -198,8 +204,8 @@ defmodule FluencyLab.AttemptsTest do
                  {:error, {:invalid, [field]}}
       end
 
-      assert Attempts.record_attempt(Map.delete(attrs, :transcripts)) ==
-               {:error, {:invalid, [:transcripts]}}
+      assert Attempts.record_attempt(Map.delete(attrs, :transcription)) ==
+               {:error, {:invalid, [:transcription]}}
 
       assert Attempts.record_attempt(Map.put(attrs, :extra, 1)) ==
                {:error, {:invalid, [:unknown_field]}}
@@ -221,8 +227,8 @@ defmodule FluencyLab.AttemptsTest do
     end
 
     test "transcrição que não é texto válido" do
-      assert {:error, {:invalid, [:transcripts]}} =
-               record(:certo, transcripts: %Transcripts{display: <<0xFF>>, proof: ""})
+      assert {:error, {:invalid, [:transcription]}} =
+               record(:certo, transcription: typed(<<0xFF>>, ""))
     end
 
     test "o banco recusa uma linha que a função não gravaria" do
@@ -301,7 +307,7 @@ defmodule FluencyLab.AttemptsTest do
       attempt =
         record!(:certo,
           proof_verdict: verdict(:errado, loaded_pack(), hits: [hit("R-A")]),
-          transcripts: %Transcripts{display: "She works.", proof: "She work."}
+          transcription: typed("She works.", "She work.")
         )
 
       assert attempt.display_result == :certo
@@ -755,8 +761,7 @@ defmodule FluencyLab.AttemptsTest do
     test "sem a permissão, a origem de voz local é aceita" do
       Application.delete_env(:fluency_lab, :allow_fake_speech)
 
-      assert %{speech_origin: :local, speech_model: "tdt+ctc"} =
-               record!(:certo, speech_origin: :local, speech_model: "tdt+ctc")
+      assert %{speech_origin: :local} = record!(:certo, speech_origin: :local)
     end
 
     test "a origem falsa fica de fora também com o resto errado: a recusa vem primeiro" do
@@ -769,7 +774,7 @@ defmodule FluencyLab.AttemptsTest do
       record!(:certo)
 
       assert {:error, {:database, message}} =
-               record(:certo, speech_origin: :local, speech_model: "tdt+ctc")
+               record(:certo, speech_origin: :local)
 
       assert message =~ "outra origem"
       assert attempt_count() == 1
@@ -777,10 +782,226 @@ defmodule FluencyLab.AttemptsTest do
       Repo.query!("DROP TRIGGER attempts_no_delete")
       Repo.delete_all(Attempt)
 
-      record!(:certo, speech_origin: :local, speech_model: "tdt+ctc")
+      record!(:certo, speech_origin: :local)
 
       assert {:error, {:database, message}} = record(:certo)
       assert message =~ "outra origem"
+    end
+  end
+
+  describe "a voz: os modelos, as palavras e a gravação (docs/07, item 62)" do
+    setup do
+      Application.delete_env(:fluency_lab, :allow_fake_speech)
+      on_exit(fn -> Application.put_env(:fluency_lab, :allow_fake_speech, true) end)
+    end
+
+    defp voice!(overrides \\ []) do
+      {speech, overrides} =
+        Keyword.pop_lazy(overrides, :transcription, fn -> voiced("She works.") end)
+
+      {recording, overrides} = Keyword.pop_lazy(overrides, :recording, fn -> recording() end)
+
+      record!(
+        :certo,
+        [speech_origin: :local, transcription: speech, recording: recording] ++ overrides
+      )
+    end
+
+    defp models, do: Repo.all(from m in SpeechModel, order_by: m.id)
+
+    test "grava as palavras, os dois modelos e a gravação, e lê de volta o mesmo" do
+      attempt = voice!()
+
+      assert [
+               %Word{word: "She", start_ms: 0, end_ms: 750},
+               %Word{word: "works.", start_ms: 750, end_ms: 1500}
+             ] = attempt.display_words
+
+      assert attempt.proof_words == attempt.display_words
+      assert attempt.audio_sha256 == String.duplicate("b", 64)
+      assert attempt.audio_samples_sha256 == String.duplicate("a", 64)
+      assert attempt.audio_duration_ms == 1500
+
+      assert [display, proof] = models()
+      assert attempt.display_model_id == display.id
+      assert attempt.proof_model_id == proof.id
+
+      assert %SpeechModel{origin: :local, name: "tdt", time_step_ms: 10} = display
+      assert display.config_sha256 == String.duplicate("d", 64)
+      assert display.speech_code_sha256 == String.duplicate("c", 64)
+      assert %SpeechModel{name: "ctc"} = proof
+
+      read = Repo.get!(Attempt, attempt.id)
+      assert read == attempt
+
+      # No banco, o mesmo formato do contrato.
+      %{rows: [[json]]} =
+        Repo.query!("SELECT display_words FROM attempts WHERE id = ?", [attempt.id], log: false)
+
+      assert [%{"word" => "She", "start_ms" => 0, "end_ms" => 750} | _] = Jason.decode!(json)
+    end
+
+    test "a transcrição vazia tem palavras vazias, e não ausentes" do
+      attempt =
+        voice!(
+          transcription: voiced(""),
+          verdict: verdict(:nao_reconhecido, loaded_pack()),
+          proof_verdict: verdict(:nao_reconhecido, loaded_pack())
+        )
+
+      assert attempt.display_words == []
+      assert Repo.get!(Attempt, attempt.id).proof_words == []
+    end
+
+    test "o mesmo modelo é a mesma linha; outra configuração ou outro código é outra" do
+      voice!()
+      voice!(recording: recording(1500, String.duplicate("e", 64)))
+      assert length(models()) == 2
+
+      voice!(transcription: voiced("She works.", nil, config_sha256: String.duplicate("1", 64)))
+
+      voice!(
+        transcription: voiced("She works.", nil, speech_code_sha256: String.duplicate("2", 64))
+      )
+
+      voice!(transcription: voiced("She works.", nil, time_step_ms: 80))
+      voice!(transcription: voiced("She works.", nil, models: {"tdt", "tdt"}))
+
+      assert length(models()) == 8
+    end
+
+    test "o modelo digitado é um só, com os NULL iguais" do
+      Application.put_env(:fluency_lab, :allow_fake_speech, true)
+      Repo.query!("DROP TRIGGER attempts_one_speech_origin")
+
+      record!(:certo)
+      record!(:errado)
+
+      assert [%SpeechModel{origin: :fake, name: "fake", time_step_ms: nil, config_sha256: nil}] =
+               models()
+
+      assert_raise Exqlite.Error, ~r/speech_models: a linha já existe/, fn ->
+        Repo.query!("INSERT INTO speech_models (origin, name) VALUES ('fake', 'fake')")
+      end
+
+      # Sem o gatilho, o índice único pela identidade também recusa.
+      Repo.query!("DROP TRIGGER speech_models_no_replace")
+
+      assert_raise Exqlite.Error, ~r/UNIQUE constraint failed/, fn ->
+        Repo.query!("INSERT INTO speech_models (origin, name) VALUES ('fake', 'fake')")
+      end
+    end
+
+    test "a gravação acompanha a transcrição: obrigatória na voz, proibida no texto e da mesma duração" do
+      assert {:error, {:invalid, [:recording]}} =
+               record(:certo, speech_origin: :local, recording: nil)
+
+      assert {:error, {:invalid, [:recording]}} =
+               record(:certo, speech_origin: :local, recording: recording(1499))
+
+      assert {:error, {:invalid, [:recording]}} =
+               record(:certo, speech_origin: :local, recording: recording(1500, "nao-e-hash"))
+
+      Application.put_env(:fluency_lab, :allow_fake_speech, true)
+      assert {:error, {:invalid, [:recording]}} = record(:certo, recording: recording())
+
+      assert attempt_count() == 0
+      assert models() == []
+    end
+
+    test "uma transcrição incoerente é recusada antes do banco" do
+      local = voiced("She works.")
+
+      for speech <- [
+            # Voz sem palavras, sem resolução, sem hashes ou sem áudio.
+            %{local | display: %{local.display | words: nil}},
+            %{local | proof: %{local.proof | time_step_ms: nil}},
+            %{local | config_sha256: nil},
+            %{local | speech_code_sha256: "x"},
+            %{local | audio: %{duration_ms: 1500, samples_sha256: nil}},
+            %{local | audio: nil},
+            # Uma palavra que não é palavra.
+            %{local | display: %{local.display | words: [%{"word" => "She"}]}},
+            # O texto digitado não tem tempos nem é local.
+            %{typed("She works.") | origin: :local},
+            %{typed("She works.") | config_sha256: String.duplicate("d", 64)}
+          ] do
+        assert {:error, {:invalid, [:transcription]}} = record(:certo, transcription: speech)
+      end
+
+      assert attempt_count() == 0
+    end
+
+    test "o banco amarra os modelos à origem e os tempos à resolução, mesmo à mão" do
+      attempt = voice!()
+      row = Map.take(attempt, Attempt.__schema__(:fields) -- [:id])
+      Application.put_env(:fluency_lab, :allow_fake_speech, true)
+      fake = Repo.insert!(%SpeechModel{origin: :fake, name: "fake"}, log: false)
+
+      digital =
+        Repo.insert!(
+          %SpeechModel{
+            origin: :local,
+            name: "tdt",
+            time_step_ms: 40,
+            config_sha256: String.duplicate("d", 64),
+            speech_code_sha256: String.duplicate("c", 64)
+          },
+          log: false
+        )
+
+      # O modelo do serviço roteirizado: com resolução, mas da origem falsa.
+      scripted = Repo.insert!(%{digital | id: nil, origin: :fake, name: "scripted"}, log: false)
+
+      for {change, message} <- [
+            {%{display_model_id: nil}, ~r/os dois modelos precisam existir/},
+            {%{proof_model_id: scripted.id}, ~r/os dois modelos precisam existir/},
+            {%{display_model_id: 999_999}, ~r/os dois modelos precisam existir/}
+          ] do
+        assert_raise Exqlite.Error, message, fn ->
+          Repo.insert!(struct(Attempt, Map.merge(row, change)), log: false)
+        end
+      end
+
+      # Um modelo local sem resolução não existe, nem à mão.
+      assert_raise Ecto.ConstraintError, ~r/speech_models_measured_together/, fn ->
+        Repo.insert!(%SpeechModel{origin: :local, name: "x"}, log: false)
+      end
+
+      # As palavras precisam vir do modelo com resolução, e a gravação, inteira.
+      no_recording = %{audio_sha256: nil, audio_samples_sha256: nil, audio_duration_ms: nil}
+
+      for {change, error, message} <- [
+            {%{display_words: nil}, Exqlite.Error,
+             ~r/os tempos das palavras não seguem o modelo/},
+            {%{audio_samples_sha256: nil}, Ecto.ConstraintError,
+             ~r/attempts_recording_is_coherent/},
+            {%{audio_sha256: "B" <> String.duplicate("b", 63)}, Ecto.ConstraintError,
+             ~r/attempts_recording_is_coherent/},
+            # A voz local sem gravação, com as palavras.
+            {no_recording, Ecto.ConstraintError, ~r/attempts_recording_is_coherent/},
+            {%{display_words: [%{word: "x"}]}, Ecto.ChangeError, ~r/display_words/}
+          ] do
+        assert_raise error, message, fn ->
+          Repo.insert!(struct(Attempt, Map.merge(row, change)), log: false)
+        end
+      end
+
+      assert %Attempt{} =
+               Repo.insert!(struct(Attempt, %{row | display_model_id: digital.id}), log: false)
+
+      # A voz do serviço roteirizado tem a origem falsa: os tempos só vêm do modelo com resolução.
+      Repo.query!("DROP TRIGGER attempts_one_speech_origin")
+      fake_row = %{row | speech_origin: :fake, proof_model_id: scripted.id}
+
+      assert_raise Exqlite.Error, ~r/os tempos das palavras não seguem o modelo/, fn ->
+        Repo.insert!(struct(Attempt, %{fake_row | display_model_id: fake.id}), log: false)
+      end
+
+      assert %Attempt{} =
+               Repo.insert!(struct(Attempt, %{fake_row | display_model_id: scripted.id}),
+                 log: false
+               )
     end
   end
 
@@ -797,8 +1018,11 @@ defmodule FluencyLab.AttemptsTest do
           {"attempts", "points", "100"},
           {"attempts", "display_transcript", "'outra coisa'"},
           {"attempts", "practiced_on", "'2020-01-01'"},
+          {"attempts", "display_model_id", "NULL"},
+          {"attempts", "audio_sha256", "NULL"},
           {"attempt_support_events", "kind", "'pt_opened'"},
-          {"item_discards", "practiced_on", "'2020-01-01'"}
+          {"item_discards", "practiced_on", "'2020-01-01'"},
+          {"speech_models", "name", "'outro'"}
         ] do
       test "recusa UPDATE de #{table}.#{column}" do
         assert_raise Exqlite.Error, ~r/proibido/, fn ->
@@ -807,7 +1031,7 @@ defmodule FluencyLab.AttemptsTest do
       end
     end
 
-    for table <- ~w(attempts attempt_support_events item_discards) do
+    for table <- ~w(attempts attempt_support_events item_discards speech_models) do
       test "recusa DELETE de #{table}" do
         assert_raise Exqlite.Error, ~r/proibido/, fn ->
           Repo.query!("DELETE FROM #{unquote(table)}")

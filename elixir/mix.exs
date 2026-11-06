@@ -21,7 +21,8 @@ defmodule FluencyLab.MixProject do
   def application do
     [
       mod: {FluencyLab.Application, []},
-      extra_applications: [:logger, :runtime_tools, :crypto]
+      # O :xmerl lê as respostas em XML do S3 local (FluencyLab.Storage.S3).
+      extra_applications: [:logger, :runtime_tools, :crypto, :xmerl]
     ]
   end
 

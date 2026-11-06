@@ -11,24 +11,24 @@ msgstr ""
 "Language: en\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: lib/fluency_lab_web/components/drill_components.ex:631
+#: lib/fluency_lab_web/components/drill_components.ex:651
 #, elixir-autogen, elixir-format
 msgid "%{count} more way"
 msgid_plural "%{count} more ways"
 msgstr[0] ""
 msgstr[1] ""
 
-#: lib/fluency_lab_web/components/drill_components.ex:134
+#: lib/fluency_lab_web/components/drill_components.ex:150
 #, elixir-autogen, elixir-format
 msgid "%{done} of %{total} items done."
 msgstr ""
 
-#: lib/fluency_lab_web/components/drill_components.ex:710
+#: lib/fluency_lab_web/components/drill_components.ex:730
 #, elixir-autogen, elixir-format
 msgid "%{page} of %{total}"
 msgstr ""
 
-#: lib/fluency_lab_web/components/drill_components.ex:68
+#: lib/fluency_lab_web/components/drill_components.ex:79
 #, elixir-autogen, elixir-format
 msgid "A good answer"
 msgstr ""
@@ -38,7 +38,7 @@ msgstr ""
 msgid "Actions"
 msgstr ""
 
-#: lib/fluency_lab_web/components/drill_components.ex:216
+#: lib/fluency_lab_web/components/drill_components.ex:232
 #, elixir-autogen, elixir-format
 msgid "Also useful in this theme"
 msgstr ""
@@ -49,232 +49,234 @@ msgstr ""
 msgid "Attempting to reconnect"
 msgstr ""
 
-#: lib/fluency_lab_web/components/drill_components.ex:292
+#: lib/fluency_lab_web/components/drill_components.ex:308
 #, elixir-autogen, elixir-format
 msgid "Change the sentence"
 msgstr ""
 
-#: lib/fluency_lab_web/components/drill_components.ex:798
+#: lib/fluency_lab_web/components/drill_components.ex:818
 #, elixir-autogen, elixir-format
 msgid "Check again"
 msgstr ""
 
-#: lib/fluency_lab_web/live/drill_live.ex:98
-#: lib/fluency_lab_web/live/drill_live.ex:120
+#: lib/fluency_lab_web/live/drill_live.ex:147
+#: lib/fluency_lab_web/live/drill_live.ex:169
 #, elixir-autogen, elixir-format
 msgid "Close"
 msgstr ""
 
-#: lib/fluency_lab_web/components/drill_components.ex:335
+#: lib/fluency_lab_web/components/drill_components.ex:351
 #, elixir-autogen, elixir-format
 msgid "Correct"
 msgstr ""
 
-#: lib/fluency_lab_web/components/drill_components.ex:760
+#: lib/fluency_lab_web/components/drill_components.ex:780
 #, elixir-autogen, elixir-format
 msgid "Corrected"
 msgstr ""
 
-#: lib/fluency_lab_web/live/drill_live.ex:48
+#: lib/fluency_lab_web/live/drill_live.ex:76
 #, elixir-autogen, elixir-format
 msgid "Drill"
 msgstr ""
 
-#: lib/fluency_lab_web/components/drill_components.ex:262
+#: lib/fluency_lab_web/components/drill_components.ex:278
 #, elixir-autogen, elixir-format
 msgid "Examples"
 msgstr ""
 
-#: lib/fluency_lab_web/components/drill_components.ex:702
+#: lib/fluency_lab_web/components/drill_components.ex:722
 #, elixir-autogen, elixir-format
 msgid "Feedback"
 msgstr ""
 
-#: lib/fluency_lab_web/components/drill_components.ex:273
+#: lib/fluency_lab_web/components/drill_components.ex:289
 #, elixir-autogen, elixir-format
 msgid "Food, weather and leisure"
 msgstr ""
 
-#: lib/fluency_lab_web/components/drill_components.ex:338
+#: lib/fluency_lab_web/components/drill_components.ex:354
 #, elixir-autogen, elixir-format
 msgid "Form not recognized"
 msgstr ""
 
-#: lib/fluency_lab_web/components/drill_components.ex:673
+#: lib/fluency_lab_web/components/drill_components.ex:693
 #, elixir-autogen, elixir-format
 msgid "Formal"
 msgstr ""
 
-#: lib/fluency_lab_web/components/drill_components.ex:680
+#: lib/fluency_lab_web/components/drill_components.ex:700
 #, elixir-autogen, elixir-format
 msgid "Formal: for meetings and interviews."
 msgstr ""
 
-#: lib/fluency_lab_web/components/drill_components.ex:690
+#: lib/fluency_lab_web/components/drill_components.ex:710
 #, elixir-autogen, elixir-format
 msgid "Good answers"
 msgstr ""
 
-#: lib/fluency_lab_web/components/drill_components.ex:687
+#: lib/fluency_lab_web/components/drill_components.ex:707
 #, elixir-autogen, elixir-format
 msgid "Good answers to %{question}"
 msgstr ""
 
-#: lib/fluency_lab_web/components/drill_components.ex:202
+#: lib/fluency_lab_web/components/drill_components.ex:218
 #, elixir-autogen, elixir-format
 msgid "How it sounds"
 msgstr ""
 
-#: lib/fluency_lab_web/components/drill_components.ex:672
-#: lib/fluency_lab_web/components/drill_components.ex:682
+#: lib/fluency_lab_web/components/drill_components.ex:692
+#: lib/fluency_lab_web/components/drill_components.ex:702
 #, elixir-autogen, elixir-format
 msgid "Informal"
 msgstr ""
 
-#: lib/fluency_lab_web/components/drill_components.ex:678
+#: lib/fluency_lab_web/components/drill_components.ex:698
 #, elixir-autogen, elixir-format
 msgid "Informal: for friends and relaxed conversation."
 msgstr ""
 
-#: lib/fluency_lab_web/components/drill_components.ex:95
+#: lib/fluency_lab_web/components/drill_components.ex:106
 #, elixir-autogen, elixir-format
 msgid "It doesn't count, and it comes back tomorrow."
 msgstr ""
 
-#: lib/fluency_lab_web/live/drill_live.ex:72
-#: lib/fluency_lab_web/live/drill_live.ex:78
-#: lib/fluency_lab_web/live/drill_live.ex:91
-#: lib/fluency_lab_web/live/drill_live.ex:96
+#: lib/fluency_lab_web/live/drill_live.ex:121
+#: lib/fluency_lab_web/live/drill_live.ex:127
+#: lib/fluency_lab_web/live/drill_live.ex:140
+#: lib/fluency_lab_web/live/drill_live.ex:145
 #, elixir-autogen, elixir-format
 msgid "More about this"
 msgstr ""
 
-#: lib/fluency_lab_web/components/drill_components.ex:671
+#: lib/fluency_lab_web/components/drill_components.ex:691
 #, elixir-autogen, elixir-format
 msgid "Neutral"
 msgstr ""
 
-#: lib/fluency_lab_web/components/drill_components.ex:675
+#: lib/fluency_lab_web/components/drill_components.ex:695
 #, elixir-autogen, elixir-format
 msgid "Neutral: fits almost any situation."
 msgstr ""
 
-#: lib/fluency_lab_web/components/drill_components.ex:59
-#: lib/fluency_lab_web/components/drill_components.ex:728
+#: lib/fluency_lab_web/components/drill_components.ex:70
+#: lib/fluency_lab_web/components/drill_components.ex:748
 #, elixir-autogen, elixir-format
 msgid "Next"
 msgstr ""
 
-#: lib/fluency_lab_web/components/drill_components.ex:147
+#: lib/fluency_lab_web/components/drill_components.ex:163
 #, elixir-autogen, elixir-format
 msgid "No content is loaded yet. Load the content pack first."
 msgstr ""
 
-#: lib/fluency_lab_web/components/drill_components.ex:683
+#: lib/fluency_lab_web/components/drill_components.ex:703
 #, elixir-autogen, elixir-format
 msgid "Nonstandard"
 msgstr ""
 
-#: lib/fluency_lab_web/components/drill_components.ex:337
+#: lib/fluency_lab_web/components/drill_components.ex:353
 #, elixir-autogen, elixir-format
 msgid "Not quite"
 msgstr ""
 
-#: lib/fluency_lab_web/components/drill_components.ex:340
+#: lib/fluency_lab_web/components/drill_components.ex:356
 #, elixir-autogen, elixir-format
 msgid "Not understood"
 msgstr ""
 
-#: lib/fluency_lab_web/components/drill_components.ex:467
+#: lib/fluency_lab_web/components/drill_components.ex:487
 #, elixir-autogen, elixir-format
 msgid "Now say the whole sentence, without stopping."
 msgstr ""
 
-#: lib/fluency_lab_web/components/drill_components.ex:591
+#: lib/fluency_lab_web/components/drill_components.ex:611
 #, elixir-autogen, elixir-format
 msgid "Open the %{contraction} card"
 msgstr ""
 
-#: lib/fluency_lab_web/components/drill_components.ex:56
-#: lib/fluency_lab_web/components/drill_components.ex:77
-#: lib/fluency_lab_web/components/drill_components.ex:116
+#: lib/fluency_lab_web/components/drill_components.ex:67
+#: lib/fluency_lab_web/components/drill_components.ex:88
+#: lib/fluency_lab_web/components/drill_components.ex:127
 #, elixir-autogen, elixir-format
 msgid "Other ways to say it"
 msgstr ""
 
-#: lib/fluency_lab_web/components/drill_components.ex:272
+#: lib/fluency_lab_web/components/drill_components.ex:288
 #, elixir-autogen, elixir-format
 msgid "People and family"
 msgstr ""
 
-#: lib/fluency_lab_web/components/drill_components.ex:293
+#: lib/fluency_lab_web/components/drill_components.ex:309
 #, elixir-autogen, elixir-format
 msgid "Personal question"
 msgstr ""
 
-#: lib/fluency_lab_web/components/drill_components.ex:718
+#: lib/fluency_lab_web/components/drill_components.ex:738
 #, elixir-autogen, elixir-format
 msgid "Previous"
 msgstr ""
 
-#: lib/fluency_lab_web/components/drill_components.ex:350
+#: lib/fluency_lab_web/components/drill_components.ex:366
 #, elixir-autogen, elixir-format
 msgid "Request %{request} of %{limit}. This try doesn't count."
 msgstr ""
 
-#: lib/fluency_lab_web/components/drill_components.ex:270
+#: lib/fluency_lab_web/components/drill_components.ex:286
 #, elixir-autogen, elixir-format
 msgid "Routine and home"
 msgstr ""
 
-#: lib/fluency_lab_web/live/drill_live.ex:260
+#: lib/fluency_lab_web/live/drill_live.ex:443
 #, elixir-autogen, elixir-format
 msgid "Saved for your next review."
 msgstr ""
 
-#: lib/fluency_lab_web/components/drill_components.ex:339
+#: lib/fluency_lab_web/components/drill_components.ex:355
 #, elixir-autogen, elixir-format
 msgid "Say it again"
 msgstr ""
 
-#: lib/fluency_lab_web/components/drill_components.ex:291
+#: lib/fluency_lab_web/components/drill_components.ex:307
 #, elixir-autogen, elixir-format
 msgid "Say it in English"
 msgstr ""
 
-#: lib/fluency_lab_web/components/drill_components.ex:80
-#: lib/fluency_lab_web/components/drill_components.ex:108
+#: lib/fluency_lab_web/components/drill_components.ex:91
+#: lib/fluency_lab_web/components/drill_components.ex:119
 #, elixir-autogen, elixir-format
 msgid "Say it out loud"
 msgstr ""
 
-#: lib/fluency_lab_web/components/drill_components.ex:100
-#: lib/fluency_lab_web/components/drill_components.ex:108
+#: lib/fluency_lab_web/components/drill_components.ex:111
+#: lib/fluency_lab_web/components/drill_components.ex:119
 #, elixir-autogen, elixir-format
 msgid "Say one out loud"
 msgstr ""
 
-#: lib/fluency_lab_web/components/drill_components.ex:336
+#: lib/fluency_lab_web/components/drill_components.ex:352
 #, elixir-autogen, elixir-format
 msgid "Self-corrected"
 msgstr ""
 
-#: lib/fluency_lab_web/components/drill_components.ex:871
+#: lib/fluency_lab_web/components/drill_components.ex:933
+#: lib/fluency_lab_web/components/drill_components.ex:1002
 #, elixir-autogen, elixir-format
 msgid "Send"
 msgstr ""
 
-#: lib/fluency_lab_web/components/drill_components.ex:868
+#: lib/fluency_lab_web/components/drill_components.ex:934
+#: lib/fluency_lab_web/components/drill_components.ex:999
 #, elixir-autogen, elixir-format
 msgid "Sending…"
 msgstr ""
 
-#: lib/fluency_lab_web/components/drill_components.ex:756
+#: lib/fluency_lab_web/components/drill_components.ex:776
 #, elixir-autogen, elixir-format
 msgid "Sentence"
 msgstr ""
 
-#: lib/fluency_lab_web/components/drill_components.ex:390
+#: lib/fluency_lab_web/components/drill_components.ex:406
 #, elixir-autogen, elixir-format
 msgid "Show in Portuguese"
 msgstr ""
@@ -284,153 +286,154 @@ msgstr ""
 msgid "Something went wrong!"
 msgstr ""
 
-#: lib/fluency_lab_web/components/drill_components.ex:348
+#: lib/fluency_lab_web/components/drill_components.ex:364
 #, elixir-autogen, elixir-format
 msgid "Sorry, could you say that again?"
 msgstr ""
 
-#: lib/fluency_lab_web/components/drill_components.ex:820
-#: lib/fluency_lab_web/live/drill_live.ex:419
+#: lib/fluency_lab_web/components/drill_components.ex:843
+#: lib/fluency_lab_web/live/drill_live.ex:603
 #, elixir-autogen, elixir-format
 msgid "Speech isn't set up in this installation, so nothing can be judged here."
 msgstr ""
 
-#: lib/fluency_lab_web/live/drill_live.ex:432
-#: lib/fluency_lab_web/live/drill_live.ex:436
+#: lib/fluency_lab_web/live/drill_live.ex:622
+#: lib/fluency_lab_web/live/drill_live.ex:626
 #, elixir-autogen, elixir-format
 msgid "That isn't possible on this screen."
 msgstr ""
 
-#: lib/fluency_lab_web/components/drill_components.ex:132
+#: lib/fluency_lab_web/components/drill_components.ex:148
 #, elixir-autogen, elixir-format
 msgid "That's all for today."
 msgstr ""
 
-#: lib/fluency_lab_web/components/drill_components.ex:90
+#: lib/fluency_lab_web/components/drill_components.ex:101
 #, elixir-autogen, elixir-format
 msgid "The app couldn't make this one out."
 msgstr ""
 
-#: lib/fluency_lab_web/live/drill_live.ex:175
+#: lib/fluency_lab_web/live/drill_live.ex:419
 #, elixir-autogen, elixir-format
 msgid "The content was updated, so the drill moved on."
 msgstr ""
 
-#: lib/fluency_lab_web/live/drill_live.ex:415
+#: lib/fluency_lab_web/live/drill_live.ex:599
 #, elixir-autogen, elixir-format
 msgid "The judge couldn't judge this answer. Nothing was saved. You can try again."
 msgstr ""
 
-#: lib/fluency_lab_web/live/drill_live.ex:373
+#: lib/fluency_lab_web/live/drill_live.ex:557
 #, elixir-autogen, elixir-format
 msgid "The judge has no content pack, so answers can't be judged right now."
 msgstr ""
 
-#: lib/fluency_lab_web/live/drill_live.ex:407
+#: lib/fluency_lab_web/live/drill_live.ex:591
 #, elixir-autogen, elixir-format
 msgid "The judge has no content pack. Nothing was saved. You can try again."
 msgstr ""
 
-#: lib/fluency_lab_web/live/drill_live.ex:411
+#: lib/fluency_lab_web/live/drill_live.ex:595
 #, elixir-autogen, elixir-format
 msgid "The judge is on another content version. Nothing was saved. You can try again."
 msgstr ""
 
-#: lib/fluency_lab_web/live/drill_live.ex:384
+#: lib/fluency_lab_web/live/drill_live.ex:568
 #, elixir-autogen, elixir-format
 msgid "The judge is on content version %{judge} and the app on %{loaded}, so answers can't be judged right now."
 msgstr ""
 
-#: lib/fluency_lab_web/live/drill_live.ex:369
+#: lib/fluency_lab_web/live/drill_live.ex:553
 #, elixir-autogen, elixir-format
 msgid "The judge isn't responding, so answers can't be judged right now."
 msgstr ""
 
-#: lib/fluency_lab_web/live/drill_live.ex:403
+#: lib/fluency_lab_web/live/drill_live.ex:587
 #, elixir-autogen, elixir-format
 msgid "The judge isn't responding. Nothing was saved. You can try again."
 msgstr ""
 
-#: lib/fluency_lab_web/live/drill_live.ex:392
+#: lib/fluency_lab_web/live/drill_live.ex:576
 #, elixir-autogen, elixir-format
 msgid "The judge sent an unexpected reply, so answers can't be judged right now."
 msgstr ""
 
-#: lib/fluency_lab_web/components/drill_components.ex:193
+#: lib/fluency_lab_web/components/drill_components.ex:209
 #, elixir-autogen, elixir-format
 msgid "Theme"
 msgstr ""
 
-#: lib/fluency_lab_web/live/drill_live.ex:423
+#: lib/fluency_lab_web/live/drill_live.ex:607
 #, elixir-autogen, elixir-format
 msgid "This answer couldn't be transcribed. Nothing was saved. You can try again."
 msgstr ""
 
-#: lib/fluency_lab_web/live/drill_live.ex:427
+#: lib/fluency_lab_web/live/drill_live.ex:617
 #, elixir-autogen, elixir-format
 msgid "This attempt couldn't be saved. Nothing was saved. You can try again."
 msgstr ""
 
-#: lib/fluency_lab_web/live/drill_live.ex:435
+#: lib/fluency_lab_web/live/drill_live.ex:625
 #, elixir-autogen, elixir-format
 msgid "This card doesn't exist."
 msgstr ""
 
-#: lib/fluency_lab_web/live/drill_live.ex:439
-#: lib/fluency_lab_web/live/drill_live.ex:442
-#: lib/fluency_lab_web/live/drill_live.ex:444
+#: lib/fluency_lab_web/live/drill_live.ex:629
+#: lib/fluency_lab_web/live/drill_live.ex:632
+#: lib/fluency_lab_web/live/drill_live.ex:634
 #, elixir-autogen, elixir-format
 msgid "This couldn't be saved. You can try again."
 msgstr ""
 
-#: lib/fluency_lab_web/components/drill_components.ex:111
+#: lib/fluency_lab_web/components/drill_components.ex:122
 #, elixir-autogen, elixir-format
 msgid "This is practice and doesn't count."
 msgstr ""
 
-#: lib/fluency_lab_web/components/drill_components.ex:381
-#: lib/fluency_lab_web/components/drill_components.ex:447
+#: lib/fluency_lab_web/components/drill_components.ex:397
+#: lib/fluency_lab_web/components/drill_components.ex:463
 #, elixir-autogen, elixir-format
 msgid "This try doesn't count."
 msgstr ""
 
-#: lib/fluency_lab_web/components/drill_components.ex:138
-#: lib/fluency_lab_web/components/drill_components.ex:166
+#: lib/fluency_lab_web/components/drill_components.ex:154
+#: lib/fluency_lab_web/components/drill_components.ex:182
 #, elixir-autogen, elixir-format
 msgid "Today"
 msgstr ""
 
-#: lib/fluency_lab_web/components/drill_components.ex:863
+#: lib/fluency_lab_web/components/drill_components.ex:925
+#: lib/fluency_lab_web/components/drill_components.ex:994
 #, elixir-autogen, elixir-format
 msgid "Try again"
 msgstr ""
 
-#: lib/fluency_lab_web/components/drill_components.ex:428
+#: lib/fluency_lab_web/components/drill_components.ex:444
 #, elixir-autogen, elixir-format
 msgid "Try starting with:"
 msgstr ""
 
-#: lib/fluency_lab_web/components/drill_components.ex:427
+#: lib/fluency_lab_web/components/drill_components.ex:443
 #, elixir-autogen, elixir-format
 msgid "Try this structure:"
 msgstr ""
 
-#: lib/fluency_lab_web/components/drill_components.ex:854
+#: lib/fluency_lab_web/components/drill_components.ex:985
 #, elixir-autogen, elixir-format
 msgid "Typing exists only in development. a|b makes the two transcriptions differ."
 msgstr ""
 
-#: lib/fluency_lab_web/components/drill_components.ex:252
+#: lib/fluency_lab_web/components/drill_components.ex:268
 #, elixir-autogen, elixir-format
 msgid "UK"
 msgstr ""
 
-#: lib/fluency_lab_web/components/drill_components.ex:248
+#: lib/fluency_lab_web/components/drill_components.ex:264
 #, elixir-autogen, elixir-format
 msgid "US"
 msgstr ""
 
-#: lib/fluency_lab_web/components/drill_components.ex:258
+#: lib/fluency_lab_web/components/drill_components.ex:274
 #, elixir-autogen, elixir-format
 msgid "Watch out"
 msgstr ""
@@ -440,23 +443,23 @@ msgstr ""
 msgid "We can't find the internet"
 msgstr ""
 
-#: lib/fluency_lab_web/components/drill_components.ex:294
+#: lib/fluency_lab_web/components/drill_components.ex:310
 #, elixir-autogen, elixir-format
 msgid "What would you say?"
 msgstr ""
 
-#: lib/fluency_lab_web/components/drill_components.ex:271
+#: lib/fluency_lab_web/components/drill_components.ex:287
 #, elixir-autogen, elixir-format
 msgid "Work and interviews"
 msgstr ""
 
-#: lib/fluency_lab_web/components/drill_components.ex:494
+#: lib/fluency_lab_web/components/drill_components.ex:514
 #, elixir-autogen, elixir-format
 msgid "You said"
 msgstr ""
 
-#: lib/fluency_lab_web/components/drill_components.ex:841
-#: lib/fluency_lab_web/components/drill_components.ex:849
+#: lib/fluency_lab_web/components/drill_components.ex:972
+#: lib/fluency_lab_web/components/drill_components.ex:980
 #, elixir-autogen, elixir-format
 msgid "Your answer"
 msgstr ""
@@ -466,27 +469,117 @@ msgstr ""
 msgid "close"
 msgstr ""
 
-#: lib/fluency_lab_web/live/drill_live.ex:396
+#: lib/fluency_lab_web/live/drill_live.ex:580
 #, elixir-autogen, elixir-format
 msgid "A new day started, so the drill moved on."
 msgstr ""
 
-#: lib/fluency_lab_web/live/drill_live.ex:377
+#: lib/fluency_lab_web/live/drill_live.ex:561
 #, elixir-autogen, elixir-format
 msgid "The judge has other content under version %{version}, so answers can't be judged right now."
 msgstr ""
 
-#: lib/fluency_lab_web/live/drill_live.ex:399
+#: lib/fluency_lab_web/live/drill_live.ex:583
 #, elixir-autogen, elixir-format
 msgid "This item was answered on another screen, so the drill moved on."
 msgstr ""
 
-#: lib/fluency_lab_web/components/drill_components.ex:454
+#: lib/fluency_lab_web/components/drill_components.ex:471
 #, elixir-autogen, elixir-format
 msgid "Too long to check. Answer in one or two sentences."
 msgstr ""
 
-#: lib/fluency_lab_web/components/drill_components.ex:455
+#: lib/fluency_lab_web/components/drill_components.ex:474
 #, elixir-autogen, elixir-format
 msgid "We couldn't check that answer. Please try again."
+msgstr ""
+
+#: lib/fluency_lab_web/components/drill_components.ex:905
+#, elixir-autogen, elixir-format
+msgid "%{time} recorded"
+msgstr ""
+
+#: lib/fluency_lab_web/components/drill_components.ex:918
+#, elixir-autogen, elixir-format
+msgid "Listen"
+msgstr ""
+
+#: lib/fluency_lab_web/components/drill_components.ex:1015
+#, elixir-autogen, elixir-format
+msgid "Microphone access is blocked. Allow it in the browser's site settings and try again."
+msgstr ""
+
+#: lib/fluency_lab_web/components/drill_components.ex:1018
+#, elixir-autogen, elixir-format
+msgid "No microphone was found."
+msgstr ""
+
+#: lib/fluency_lab_web/components/drill_components.ex:1021
+#, elixir-autogen, elixir-format
+msgid "Nothing was recorded. Try again."
+msgstr ""
+
+#: lib/fluency_lab_web/components/drill_components.ex:882
+#, elixir-autogen, elixir-format
+msgid "Start recording"
+msgstr ""
+
+#: lib/fluency_lab_web/components/drill_components.ex:894
+#, elixir-autogen, elixir-format
+msgid "Stop recording"
+msgstr ""
+
+#: lib/fluency_lab_web/components/drill_components.ex:887
+#, elixir-autogen, elixir-format
+msgid "Tap to record"
+msgstr ""
+
+#: lib/fluency_lab_web/components/drill_components.ex:900
+#, elixir-autogen, elixir-format
+msgid "Tap to stop"
+msgstr ""
+
+#: lib/fluency_lab_web/components/drill_components.ex:1019
+#, elixir-autogen, elixir-format
+msgid "The microphone couldn't start. Another app may be using it."
+msgstr ""
+
+#: lib/fluency_lab_web/components/drill_components.ex:1013
+#, elixir-autogen, elixir-format
+msgid "The microphone only works over HTTPS or on this computer, at 127.0.0.1."
+msgstr ""
+
+#: lib/fluency_lab_web/components/drill_components.ex:909
+#, elixir-autogen, elixir-format
+msgid "The recording stopped at the 1-minute limit."
+msgstr ""
+
+#: lib/fluency_lab_web/components/drill_components.ex:1020
+#, elixir-autogen, elixir-format
+msgid "This browser can't record here. Use an up-to-date Google Chrome."
+msgstr ""
+
+#: lib/fluency_lab_web/live/drill_live.ex:643
+#, elixir-autogen, elixir-format
+msgid "This recording couldn't be sent. Nothing was saved. You can try again."
+msgstr ""
+
+#: lib/fluency_lab_web/live/drill_live.ex:638
+#, elixir-autogen, elixir-format
+msgid "This recording isn't a valid audio file. Nothing was saved. Record it again."
+msgstr ""
+
+#: lib/fluency_lab_web/components/drill_components.ex:956
+#, elixir-autogen, elixir-format
+msgid "Checking your answer…"
+msgstr ""
+
+#: lib/fluency_lab_web/components/drill_components.ex:1022
+#, elixir-autogen, elixir-format
+msgid "This recording couldn't be prepared. Send it again or record it again."
+msgstr ""
+
+#: lib/fluency_lab_web/live/drill_live.ex:613
+#, elixir-autogen, elixir-format
+msgid "Recordings can't be saved right now: their storage isn't ready. Nothing was saved."
 msgstr ""

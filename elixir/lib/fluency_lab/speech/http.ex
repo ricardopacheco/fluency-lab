@@ -10,8 +10,8 @@ defmodule FluencyLab.Speech.HTTP do
   Como o `FluencyLab.Judge.HTTP`: sem retentativa, nem no `GET`, porque um 503 é um estado do contrato, e
   sem redirecionamento. Os erros só carregam átomos, e o cliente não usa o `Logger`.
 
-  Nesta fatia, nenhum ambiente o usa: o desenvolvimento e os testes continuam com o `Speech.Fake`, e a
-  release com o `Speech.NotConfigured`.
+  Entra com `SPEECH_URL`, no desenvolvimento e na release (`config/runtime.exs`). Sem ela, o desenvolvimento
+  fica com o `Speech.Fake`, e a release com o `Speech.NotConfigured`; os testes usam o falso e o Mox.
   """
 
   @behaviour FluencyLab.Speech

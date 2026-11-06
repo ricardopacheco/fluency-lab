@@ -26,11 +26,13 @@ Decidida pelo usuário em 2026-10-27 e aplicada na branch `chore/estrutura-de-pa
 - **`data/`** é commitado obrigatoriamente; **`storage/`** (dados privados) e **`tmp/`** (descartável) ficam fora do git, só com o `.keep`. Os formatos dos dados ficam no [`data/README.md`](../data/README.md).
 - **`python/`** tem todo o código Python, no pacote `fluency`. O núcleo do julgamento (`fluency.judge`: normalizador, regras fixas, moldes e `judge_item`) é o código que o serviço `Judge` usa (item 51); `fluency.paths` reúne os caminhos.
 - **`elixir/`** tem o app Phoenix; a documentação gerada pelo Elixir fica na raiz dele. **`devops/`** nasce se forem precisos scripts de setup, e **`prototyping/`** na sessão de design.
-- **Docker:** `Dockerfile` e `docker-compose.yml` ficam na raiz (usuário, 2026-10-31). Cada serviço é um alvo do mesmo `Dockerfile`, e o `.dockerignore` é uma lista de permissão, para nada de `storage/` entrar numa imagem. O `app` roda sem root; no Docker rootless, o `.env` põe `APP_USER=0`, porque ali o root do contêiner é o usuário da máquina, e só ele grava em `./storage` (usuário, 2026-11-01). O `app` também lê `./tmp/packs`, sem escrita, como o `judge` (usuário, 2026-11-02).
+- **Docker:** `Dockerfile` e `docker-compose.yml` ficam na raiz (usuário, 2026-10-31). Cada serviço é um alvo do mesmo `Dockerfile`, e o `.dockerignore` é uma lista de permissão, para nada de `storage/` entrar numa imagem. O `app` roda sem root; no Docker rootless, o `.env` põe `APP_USER=0`, porque ali o root do contêiner é o usuário da máquina, e só ele grava em `./storage` (usuário, 2026-11-01). O `app` monta só `./storage/db`, e o `s3`, o VersityGW, só `./storage/s3`, sem porta aberta fora da rede do Compose (usuário, 2026-11-06). O `app` também lê `./tmp/packs`, sem escrita, como o `judge` (usuário, 2026-11-02).
 - **Elixir e Erlang na máquina:** as versões ficam no `mise.toml` e casam com a imagem do Docker. Os comandos rodam por `bin/mise-local`, com tudo em `tmp/mise`.
+- **O `.env`** é um só, na raiz, separado em três partes comentadas: as variáveis comuns, as do Elixir e as do Python. O `.env.example` traz valores padrão que já funcionam, inclusive as chaves do S3 e o `SECRET_KEY_BASE`, porque o app roda só na rede de casa, e o setup é `cp .env.example .env`, sem script. Para trocar um valor, edita-se o `.env` e reinicia-se o que o usa. O `docker-compose.yml` o lê, e na máquina o `mise.toml` o carrega em todo comando do `bin/mise-local`, para o Elixir e o Python, e repassa as chaves do S3 com os nomes que o VersityGW lê, sem `export`. Sem ele, o mise segue em silêncio, e quem para é o app que precisa de uma variável que falta. Os testes não dependem dele (usuário, 2026-11-06).
 - **Dependências do Python:** `python/pyproject.toml`, com as versões em `python/uv.lock`. O núcleo só usa a biblioteca padrão, e cada serviço declara as suas num extra.
 - **Serviços Python:** ficam em `fluency.services`, um módulo por serviço, só com a camada HTTP. A regra de julgamento continua em `fluency.judge`, para a camada HTTP não entrar no `judge_code_sha256` (proposta dos agentes, na fatia 4). O resto da organização interna de `python/` e de `elixir/` será decidido passo a passo, com os agentes especializados.
-- Os arquivos de `storage/` ficam num serviço compatível com S3, local, usado pelo Elixir e pelo Python; a ferramenta será decidida depois ([05](05-arquitetura.md#dados-e-backup)).
+- Os arquivos de `storage/` ficam no VersityGW, o S3 local, usado pelo Elixir, pelo próprio Req, e pelo Python ([05](05-arquitetura.md#dados-e-backup)). A versão fica fixa no `mise.toml` e na imagem do Docker, iguais.
+- **JavaScript:** pnpm e bun, pelo `bin/mise-local`, com as versões fixas no `mise.toml` quando a primeira tarefa precisar deles. O Deno não é usado (usuário, 2026-11-06).
 
 ## Frontend
 
@@ -91,6 +93,8 @@ Decididos pelo usuário em 2026-10-27 ([07](07-pontos-em-aberto.md), item 14).
 | `Settings` | Os valores configuráveis, com histórico de versões. Cada tentativa aponta a versão que valia. |
 | `Judge` | Falar com o serviço Python de julgamento (item 51) |
 | `Speech` | Falar com os serviços de transcrição e de voz; a pronúncia entra na Fase 2 |
+| `Storage` | Falar com o S3 local, o VersityGW: enviar, apagar e listar objetos (usuário, 2026-11-06) |
+| `Recordings` | As gravações das tentativas no S3: a chave, o envio na transação da tentativa e a limpeza da sobra na subida ([abaixo](#a-voz-na-tentativa); usuário, 2026-11-06) |
 | `Tutor` | Falar com o LLM local (Ollama). Não existe no MVP; nasce na Fase 4. |
 
 - **Tempos brutos:** o Python devolve o início e o fim de cada palavra, e o Elixir aplica os limites. Se um limite mudar, as medidas são recalculadas a partir dos tempos guardados, sem rodar os modelos de novo.
@@ -148,7 +152,7 @@ Proposta dos agentes, na fatia 6. A migração é `elixir/priv/repo/migrations/*
 
 | Tabela | O que guarda | Por quê |
 |---|---|---|
-| `attempts` | Uma linha por gravação enviada, conte ou não: data local, instante em UTC, item, versão, carga, `Settings`, tipo, origem e modelo da transcrição, resultados, achados, motivos de revisão, pontos e as duas transcrições | A revisão lê as transcrições das até 4 gravações de um item não entendido ([03](03-requisitos-do-app.md#ouvinte-exigente)). |
+| `attempts` | Uma linha por gravação enviada, conte ou não: data local, instante em UTC, item, versão, carga, `Settings`, tipo, origem e os dois modelos da transcrição, resultados, achados, motivos de revisão, pontos, as duas transcrições com o tempo de cada palavra e os dados da gravação ([abaixo](#a-voz-na-tentativa)) | A revisão lê as transcrições das até 4 gravações de um item não entendido ([03](03-requisitos-do-app.md#ouvinte-exigente)). |
 | `attempt_support_events` | Um apoio usado na tela: dica, bons exemplos, ficha ou botão PT, com a tentativa cujo feedback o mostrou | O que acontece na tela vem depois de gravada a tentativa e não volta. Por ser acréscimo, a tentativa não muda. O botão PT conta uma vez por tentativa, com um índice único parcial (usuário, 2026-11-03). |
 | `item_discards` | Um descarte: item, data local e instante | Só a contagem por item ([03](03-requisitos-do-app.md#ouvinte-exigente)). Linha em vez de contador, porque o contador pediria `UPDATE` e perderia o dia. |
 
@@ -175,10 +179,41 @@ Proposta dos agentes, na fatia 6. A migração é `elixir/priv/repo/migrations/*
   - As chaves estrangeiras da versão do item, da carga e do `Settings` apontam para linhas que também não mudam.
   - A do item e a da ficha apontam para uma identidade que não muda, embora o texto da ficha seja atualizado no lugar.
   - O `down` da migração das tentativas recusa, para um *rollback* não apagar o histórico.
-- **Fora do log:** a gravação usa `log: false`, porque o log de consultas do Ecto escreve os parâmetros. As transcrições e os achados ficam com `redact: true` no esquema, e `Attempts.Transcripts` não mostra nada num `inspect`. A telemetria do Ecto leva os parâmetros mesmo com `log: false`. Hoje, nenhum *handler* os lê; um *reporter* futuro precisa filtrá-los.
+- **Fora do log:** a gravação usa `log: false`, porque o log de consultas do Ecto escreve os parâmetros. As transcrições, as palavras, os achados e o nome dos modelos ficam com `redact: true` no esquema e não aparecem num `inspect`. A telemetria do Ecto leva os parâmetros mesmo com `log: false`. Hoje, nenhum *handler* os lê; um *reporter* futuro precisa filtrá-los.
 - **Índices:** `(practiced_on, item_id)` para a nota e o que já contou no dia, `(item_id, practiced_on)` para a curva por item, e os das duas tabelas de apoio. Um teste confere o plano das consultas reais, geradas por `Repo.to_sql/2`. As frases já praticadas de um tema são filtradas pelos IDs do tema no banco, sem ler o histórico inteiro. As `{:array, :map}` de `hits` seguem o [motivo acima](#esquema-do-conteúdo-e-do-settings): as regras que mais dispararam saem por `json_each`, filtrando antes pela data.
-- **Colunas futuras:** fluência, áudio e pronúncia entram por `ALTER TABLE ... ADD COLUMN`, vazias nas tentativas antigas, o que funciona com os gatilhos no lugar.
+- **Colunas futuras:** fluência e pronúncia entram por `ALTER TABLE ... ADD COLUMN`, vazias nas tentativas antigas, o que funciona com os gatilhos no lugar, como as da voz ([abaixo](#a-voz-na-tentativa)).
   - **Um valor novo numa lista de `CHECK`** (`drill_type`, `kind`, `not_counted_reason` e o tipo do apoio) pede reconstruir a tabela, porque o SQLite não altera um `CHECK`. A reconstrução desliga as chaves estrangeiras fora da transação e recria os gatilhos e os índices. O retorno da revisão e a contestação ([04](04-revisao-e-confianca.md#4-você-decide-no-final)) também precisam de tabela própria, porque a tentativa não muda; quando vierem, a nota terá de consultá-la.
+
+### A voz na tentativa
+
+Decisões do usuário, 2026-11-06, sobre as propostas do agente de banco na fatia 2a da voz ([07](07-pontos-em-aberto.md), item 62). A migração é `elixir/priv/repo/migrations/20261103200000_speech_models_and_recordings.exs`.
+
+| Tabela | O que guarda | Por quê |
+|---|---|---|
+| `speech_models` | Um modelo de transcrição como ele rodou: a origem, o nome, a resolução dos tempos e os hashes da configuração e do código do motor | É a versão do modelo de transcrição que toda tentativa grava ([03](03-requisitos-do-app.md#estatísticas-sempre-gravadas)). A tentativa aponta dois, o de exibição e o de prova. |
+
+- **A identidade do modelo inclui os dois hashes:** uma configuração ou um código novo do motor pode mudar o texto, então nasce outra linha, e as tentativas antigas continuam apontando a antiga. Assim, o benchmark e as estatísticas comparam o antes e o depois. A linha nunca muda nem some.
+- **As palavras** ficam em `display_words` e `proof_words`, no formato do contrato (`word`, `start_ms`, `end_ms`): `NULL` na tentativa digitada, que não tem tempos, e `[]` na transcrição vazia. As pausas são calculadas na leitura.
+- **A gravação, sem o áudio:** `audio_sha256` (o hash do FLAC guardado), `audio_samples_sha256` (o hash das amostras, o mesmo seja qual for a compressão) e `audio_duration_ms`. O teste do esquema só aceita essas três colunas de áudio, para o áudio nunca entrar no banco.
+- **A migração** entra por `ADD COLUMN`. O `NOT NULL` dos dois modelos fica num gatilho, porque o SQLite não o aceita numa coluna nova com chave estrangeira, e o `down` recusa, como o das tentativas.
+- **O áudio fica no S3 local** (o VersityGW; [05](05-arquitetura.md#dados-e-backup)), num bucket por banco, para o desenvolvimento, os testes e a produção nunca se misturarem. A chave é `attempts/<ano-mês>/<item>/<tentativa>.flac`, com o mês de `practiced_on`, o dia de estudo, que nunca é recalculado.
+- **O bucket sai do nome do banco,** sem a extensão e com `_` trocado por `-`, porque o S3 recusa `_`: `fluency-lab`, `fluency-lab-dev-voice` e `fluency-lab-test`. Uma variável própria poderia ligar o banco de desenvolvimento ao bucket da produção, e a limpeza veria todo o áudio de lá como sobra. Um nome que o S3 não aceite impede a subida. Nos testes, cada teste cria o próprio bucket, porque os testes reaproveitam os números das tentativas.
+- **Quem cria o bucket é o app, na subida,** e só se o banco ainda não tem tentativa com áudio. Com tentativas e sem bucket, ele não cria: o log registra o erro, e o envio falha com o áudio no aparelho e a mensagem "Recordings can't be saved right now: their storage isn't ready. Nothing was saved." ("As gravações não podem ser guardadas agora: o armazenamento delas não está pronto. Nada foi guardado."), porque tentar de novo não resolve (usuário, 2026-11-06). Um bucket vazio criado em silêncio esconderia uma restauração incompleta.
+- **O cliente é o próprio Req,** com `aws_sigv4`, sem dependência nova e sem endereço padrão: sem configuração, nada sai. O endereço e as credenciais vêm de `S3_URL`, `S3_ACCESS_KEY_ID` e `S3_SECRET_ACCESS_KEY`, só pelo `config/runtime.exs`, sem valor padrão; com voz, faltando uma delas, a subida falha, no desenvolvimento e na release (usuário, 2026-11-06). No desenvolvimento com voz, as duas chaves vêm do `.env`, carregado pelo `mise.toml` ([acima](#estrutura-do-repositório)). Os testes usam endereço e chaves fixas próprias e não dependem das variáveis do ambiente. Os erros não carregam o pedido, porque o `inspect` dele mostra o corpo, que é a voz.
+- **Ou o áudio vem correto, ou nada fica:**
+  1. o Elixir confere o cabeçalho, e o serviço de transcrição decodifica o FLAC e confere o MD5, antes de existir tentativa. O Elixir não decodifica FLAC;
+  2. numa transação só, a tentativa é inserida, o objeto sobe com o Content-MD5, que o S3 confere, e só então vem o commit;
+  3. se o envio ao S3 falha, nada fica, e o áudio continua no aparelho, para enviar de novo ou descartar.
+
+  O Elixir recusa o FLAC com o MD5 zerado, porque o serviço só confere um MD5 que existe. O envio da gravação roda num processo à parte da tela, para uma aba fechada no meio não deixar sobra. A resposta digitada, que não passa pelo S3 e só existe no desenvolvimento, continua no processo da tela (usuário, 2026-11-06).
+- **O tempo do envio:** a transação segura a vaga de escrita do banco do INSERT ao commit, e os outros escritores, como a carga do pacote, esperam até o `busy_timeout` de 2 s. Por isso, o envio tem 500 ms para conectar e 1.000 ms para a resposta, sem nova tentativa; a mediana medida de um envio de 1 MB foi de 7 ms (estimativas e medida do agente de banco, 2026-11-06, a medir no Dell).
+- **Depois de uma falha:** se o S3 respondeu com erro, nada foi gravado, e basta desfazer a transação. Se a falha é ambígua (tempo esgotado ou conexão caída), o objeto pode ter ficado: depois de desfazer, ele sai pelo mesmo apagar protegido da limpeza. A conexão recusada também conta como ambígua: o apagar roda, falha do mesmo jeito e deixa uma linha no log, porque separar esse caso pediria mais código (usuário, 2026-11-06). Se o commit falha, o objeto fica para a limpeza da subida, porque num erro de disco a tentativa pode reaparecer quando o banco abre de novo, e um apagar imediato a deixaria sem áudio.
+- **A sobra:** uma queda entre o envio e o commit deixa um objeto sem tentativa, que a subida seguinte apaga, antes de a tela aceitar um envio. Uma falha nessa limpeza não impede a subida, e a próxima subida tenta de novo.
+  - **Pela chave inteira:** o SQLite dá o mesmo número a uma tentativa depois de uma inserção desfeita (`AUTOINCREMENT` também volta no rollback). Por isso, a limpeza lista o bucket inteiro e confere o mês, o item e o número de cada objeto com o banco. Uma chave fora do padrão nunca é apagada, só contada.
+  - **O apagar protegido:** dentro de `BEGIN IMMEDIATE`, confere de novo que nenhuma tentativa reclama a chave e só então apaga. Um envio em andamento segura a vaga de escrita, então nunca se apaga o objeto de uma tentativa prestes a ser gravada.
+  - **A trava:** com mais de 10 objetos sem tentativa (estimativa do agente de banco), não apaga nenhum e registra no log. Cada queda deixa no máximo um, então muitos indicam banco e bucket de momentos diferentes.
+  - **O tempo:** a listagem de um ano (36.500 objetos, por 100 envios por dia, estimativa do Claude) levou cerca de 1 s no PC de desenvolvimento. A limpeza tem 30 s no total (estimativa do agente de banco).
+- **No lugar de uma tentativa, vale o banco:** o envio sobrescreve o que estiver ali, porque um objeto naquela chave não pertence a nenhuma tentativa gravada. O caso quase não ocorre, porque a limpeza da subida tira as sobras antes. O que resta é restaurar o banco e o bucket de momentos diferentes, e por isso os dois são copiados e restaurados juntos.
 
 ### Organização de `Drills` e `Speech`
 
@@ -193,7 +228,7 @@ Proposta dos agentes, na fatia 7. O fluxo vem de [03](03-requisitos-do-app.md#fl
   4. pede à `Session` a transição;
   5. grava.
 
-  Serviços externos ficam fora da transação. A tentativa e o apoio que ela mostra entram numa transação só, que também confere se a sessão ainda está em dia.
+  Serviços externos ficam fora da transação, menos o envio do áudio ao S3, que entra nela para a tentativa e o áudio ficarem juntos ou não ficar nenhum ([acima](#a-voz-na-tentativa); usuário, 2026-11-06). A tentativa e o apoio que ela mostra entram numa transação só, que também confere se a sessão ainda está em dia.
 - **Uma carga no meio da sessão** (`{:pack_changed, _}`): o que está na tela pode não ser mais o item, e repetir não adiantaria, então o erro é outro, e quem chama pede o próximo.
   - Uma carga entre o julgamento e a gravação dá o mesmo erro.
   - A fila e a abertura do item são lidas numa transação só, para uma carga não aposentar o item entre as duas.
@@ -235,6 +270,22 @@ Proposta dos agentes, na fatia 8. O desenho vem de `prototyping/esbocos/` e dos 
   - **A primeira resposta HTTP:** a fala da dica reaberta só é desenhada com o LiveView conectado, para não entrar nela (revisão da fatia 9).
 - **O campo só existe com o LiveView conectado:** na primeira resposta, em HTML puro, um Enter antes do JavaScript faria um GET nativo, com o texto na URL, no histórico e nos logs. Sem `phx-change`, nada sai do navegador antes do *Send*, e a recuperação de formulário, que só procura `form[phx-change]`, não reenvia o texto na reconexão.
 
+### A gravação no drill
+
+Decisões do usuário, 2026-11-06, sobre as propostas do agente de Elixir na fatia 2a da voz ([07](07-pontos-em-aberto.md), item 62). O gravador é o gancho `Recorder`, em `elixir/assets/js/recorder.js`.
+
+- **O FLAC é feito no navegador, no *Send*,** com a libflac.js ([05](05-arquitetura.md#captura-de-áudio)). O descartado nunca é codificado, e a biblioteca carrega enquanto a pessoa fala.
+- **O Chrome converte para 16 kHz,** com um `AudioContext` nessa taxa. Sem ela, a tela diz que o navegador não grava ali.
+- **O tempo conta as amostras,** a partir do primeiro áudio, e não o relógio. A contagem regressiva dos últimos 10 s fica dentro do botão de parar, e no limite de 60 s a tela diz que a gravação parou ali.
+- **O *Listen*** toca no aparelho as mesmas amostras que viram o FLAC.
+- **O upload** tem no máximo 2.105.536 bytes (60.000 ms × 34 + 64 KiB, a fórmula do contrato da transcrição) e passa por um `validator` de `audio/flac`, porque o `mime` não conhece `.flac`. Quem confere o arquivo de verdade é o `Audio.from_flac/1`. O upload chama o `Drills.submit/3`, como a resposta digitada.
+- **A espera pelo último pedaço do áudio** é de até 1 s (estimativa do agente). Ele costuma chegar em milissegundos.
+- **A voz liga com `SPEECH_URL`,** também na release. No desenvolvimento, ela é o padrão, pelo `SPEECH_URL` e o `S3_URL` do `.env`, e a resposta digitada fica ao comentar as duas (usuário, 2026-11-06). A voz usa outro banco, `storage/fluency_lab_dev_voice.db`, porque um banco nunca mistura tentativas digitadas e gravadas.
+- **"Guardado", e não "gravado", nas mensagens:** "nada foi gravado" seria ambíguo numa tela de gravação.
+- **Uma reconexão** não perde a gravação ainda não enviada: o id do gravador sai do item e da última tentativa dele que a sessão viu, e não do `form_key`, que volta a 0 quando o LiveView se reconecta. O id muda quando o banco tem outra tentativa do item ou quando o item muda.
+- **A barra de progresso** mostra o envio e, depois, corre sem número até o resultado, porque a parte demorada é a transcrição, e não o envio. O visual é o da barra de progresso do drill, e a variante entra no Design System, em `prototyping/`. Para o leitor de tela, ela diz "Checking your answer…" ("Conferindo a resposta…").
+- **O FLAC que não pôde ser preparado:** a mensagem pede para enviar de novo ou gravar outra vez, e não "tentar de novo", para não se confundir com o botão *Try again*, que descarta a gravação.
+
 ### O fuso
 
 **Decidido pelo usuário em 2026-11-02** ([07](07-pontos-em-aberto.md), item 61): `APP_TIMEZONE`, com `America/Sao_Paulo` no `.env.example` e no `docker-compose.yml`. O dia vira à meia-noite nesse fuso, e a data é calculada ao gravar, guardada na linha e nunca recalculada. Sem fuso válido, a subida falha, com a mensagem dizendo o que fazer.
@@ -267,7 +318,7 @@ Decidido pelo usuário em 2026-10-27 ([07](07-pontos-em-aberto.md), item 14).
   | Tag | Precisa de | Onde roda |
   |---|---|---|
   | (nenhuma) | Nada externo | Aqui e no Dell (`mix test`) |
-  | `:integration` | O `Judge` real, em `JUDGE_URL` (por padrão, `127.0.0.1:8001`), e o serviço de transcrição com o motor roteirizado, em `SPEECH_URL` (por padrão, `127.0.0.1:8002`) | Aqui, com `mix test --include integration` |
+  | `:integration` | O `Judge` real, em `JUDGE_URL` (por padrão, `127.0.0.1:8001`), o serviço de transcrição com o motor roteirizado, em `SPEECH_URL` (por padrão, `127.0.0.1:8002`), e o VersityGW de testes, em `127.0.0.1:8004`, com os dados em `tmp/elixir-test/s3`. O VersityGW do desenvolvimento com voz fica na 8003, com os dados em `storage/s3` | Aqui, com `mix test --include integration` |
   | `:requires_ai` | O `Speech` real e, na Fase 4, o `Tutor` | No Dell, com `mix test --include requires_ai` |
 
   As duas tags ficam excluídas por padrão em `test_helper.exs`. Assim nada fica esquecido como `:skip`: o teste existe e roda no lugar certo.

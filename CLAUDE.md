@@ -17,6 +17,7 @@ Instruções para o Claude neste projeto. A fonte da verdade das decisões é `d
   - As tags seguem `vX.Y.Z`: `0.x` enquanto não houver app em uso; cada branch que entra sobe o Y; uma correção sobe o Z; a `1.0.0` sai quando o MVP estiver em uso.
   - A branch já incorporada é apagada (`git branch -d`).
   - As versões do conteúdo (conjunto de referência, regras) são outras e seguem separadas.
+- **Código, o mínimo possível:** só o que a tarefa pede, sem script, camada, opção ou abstração de que o projeto não precise. Na dúvida, a forma com menos código, e uma configuração que já existe vale mais que código novo. Para chegar ao mínimo, outros agentes podem ser chamados e as ideias discutidas antes de escrever (usuário, 2026-11-06).
 - **Ao codar, chamar agentes especializados** em Elixir/Erlang, Python e banco de dados, para ajudar a organizar o código e o fluxo da aplicação (pedido do usuário, 2026-10-27).
 - **A cada decisão confirmada, atualizar a documentação:** registrar a decisão, procurar inconsistências e duplicidades em todos os docs, no README e neste arquivo, e remover o que ficou desnecessário.
   - Duplicidade e texto desatualizado saem direto, listados no resumo. Tirar uma decisão, uma justificativa ou uma referência pede consulta.
@@ -29,8 +30,10 @@ Instruções para o Claude neste projeto. A fonte da verdade das decisões é `d
   - O mise roda por `bin/mise-local`, com tudo em `tmp/mise`.
   - A exceção é `/tmp/claude-1000`, onde fica o scratchpad do ambiente: ela pode receber os temporários de uma tarefa (usuário, 2026-11-03).
   - Toda listagem ou busca (`ls`, `find`, `grep -r`, `rg`, `du`) parte de uma das duas pastas permitidas, a do projeto ou `/tmp/claude-1000`, e nunca de `/`, de `~` ou de outra pasta (usuário, 2026-11-03).
-  - `git` e `docker` também rodam por `bin/mise-local exec --`, para não lerem a configuração da pasta do usuário.
-  - Os comandos rodam da raiz do projeto, com caminhos relativos (`grep -n x elixir/lib/...`), sem começar com `cd` e caminho absoluto, que pede permissão a cada comando. O `mix` roda por `bin/mise-local exec -- sh -c 'cd elixir && ...'` (usuário, 2026-11-03).- **Toda memória do projeto fica aqui:** neste arquivo e em `docs/`. A produção roda no Dell, que clona o projeto do remoto privado. Lá também há um Claude Code, para o trabalho em par no que precisa de IA ([07](docs/07-pontos-em-aberto.md), item 63).
+  - **Nunca imprimir o ambiente nem o `.env`,** no máximo os nomes das variáveis. O `mise.toml` carrega o `.env` em todo comando do `bin/mise-local`, com as chaves e os segredos, e o que sai num comando vai para a conversa, fora de casa (usuário, 2026-11-06).
+  - `git` e `docker` também rodam por `bin/mise-local exec --`, para não lerem a configuração da pasta do usuário. O mesmo vale para `python3`, `uv`, `mix` e as ferramentas de JavaScript, que são o pnpm e o bun, e nunca o Deno (usuário, 2026-11-06).
+  - Os comandos rodam da raiz do projeto, com caminhos relativos (`grep -n x elixir/lib/...`), sem começar com `cd` e caminho absoluto, que pede permissão a cada comando. O `mix` roda por `bin/mise-local exec -- sh -c 'cd elixir && ...'` (usuário, 2026-11-03).
+- **Toda memória do projeto fica aqui:** neste arquivo e em `docs/`. A produção roda no Dell, que clona o projeto do remoto privado. Lá também há um Claude Code, para o trabalho em par no que precisa de IA ([07](docs/07-pontos-em-aberto.md), item 63).
 
 ## Regras absolutas
 

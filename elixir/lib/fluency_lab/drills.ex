@@ -26,8 +26,16 @@ defmodule FluencyLab.Drills do
     * `{:stale_session, :day_changed | :item_changed}`: a sessão está desatualizada. O dia de estudo virou
       desde que ela abriu, ou outra tentativa do item entrou no dia, de outra aba ou de outro aparelho.
       Nada foi gravado, e quem chama pede o próximo a `next_session/1`, como em `:pack_changed`;
-    * `{:record, motivo}`: o `Attempts` recusou, com os erros de `record_attempt/2`, e nada ficou gravado;
+    * `{:record, motivo}`: nada ficou gravado. O `Attempts` recusou, com os erros de `record_attempt/2`,
+      ou o envio da gravação ao S3 falhou, com `{:storage, motivo}` e o erro de `FluencyLab.Storage`;
     * `{:invalid_event, estado}`: a sessão não espera uma gravação neste estado.
+
+  ## A gravação
+
+  Com `{:audio, %Audio{}}`, a tentativa e o FLAC entram juntos, ou nenhum entra: o envio ao S3 é o último
+  passo da transação da tentativa, antes do commit (`FluencyLab.Recordings`; docs/08, "A voz na tentativa").
+  Ele segura a vaga de escrita do banco durante o envio, que tem 1,5 s no máximo. Quem chama da tela roda
+  `submit/3` num processo à parte, para uma aba fechada no meio não interromper a transação.
 
   ## A fala do usuário
 
@@ -36,12 +44,13 @@ defmodule FluencyLab.Drills do
   """
 
   alias FluencyLab.Attempts
-  alias FluencyLab.Attempts.Transcripts
+  alias FluencyLab.Audio
   alias FluencyLab.Content
   alias FluencyLab.Content.{Card, Load}
   alias FluencyLab.Drills.Session
   alias FluencyLab.Judge
   alias FluencyLab.Judge.Verdict
+  alias FluencyLab.Recordings
   alias FluencyLab.Repo
   alias FluencyLab.Settings
   alias FluencyLab.Speech
@@ -163,8 +172,8 @@ defmodule FluencyLab.Drills do
 
   @doc """
   O que esta instalação aceita como resposta: `:typed`, só com o `Speech` falso, `:audio`, com o cliente
-  HTTP, que nenhum ambiente usa até a fatia 2a, ou `:none`, na release, enquanto o `Speech` real não entra.
-  A tela não oferece o que não funcionaria (docs/07, item 61).
+  HTTP, que entra com `SPEECH_URL`, ou `:none`, na release sem `SPEECH_URL`. A tela não oferece o que não
+  funcionaria (docs/07, itens 61 e 62).
   """
   @spec input_mode() :: Speech.input_mode()
   defdelegate input_mode(), to: Speech
@@ -194,9 +203,9 @@ defmodule FluencyLab.Drills do
   defdelegate view(session), to: Session
 
   @doc """
-  Envia uma gravação: transcreve, julga as duas transcrições, grava a tentativa e o apoio que a tela vai
-  mostrar, numa só transação, e devolve `{:ok, próxima}`. Com qualquer erro, nada fica gravado. Para os
-  erros, veja o módulo.
+  Envia uma gravação: transcreve, julga as duas transcrições, grava a tentativa, o apoio que a tela vai
+  mostrar e, com o áudio, o FLAC no S3, numa só transação, e devolve `{:ok, próxima}`. Com qualquer erro,
+  nada fica gravado. Para os erros, veja o módulo.
 
   Na mesma transação da gravação, confere se a sessão está em dia: o dia de estudo é o mesmo de quando
   ela abriu, e a última tentativa do item nesse dia é a que ela conhece.
@@ -221,10 +230,14 @@ defmodule FluencyLab.Drills do
            rules: read_rules(Session.fired_rule_ids(verdict, proof))
          },
          {:ok, next, effects} <- Session.submit(session, judged),
-         {:ok, attempt_id} <- record(session, speech, judged, effects, opts) do
+         {:ok, attempt_id} <- record(session, speech, judged, effects, recording(input), opts) do
       {:ok, Session.put_attempt(next, attempt_id)}
     end
   end
+
+  # A gravação que vai ao S3 com a tentativa. O texto digitado não tem.
+  defp recording({:audio, %Audio{} = audio}), do: audio
+  defp recording(_typed), do: nil
 
   @doc """
   *Try again* antes de enviar: só conta o descarte (docs/03, "Ouvinte exigente"), sem julgar nada, e a
@@ -338,10 +351,15 @@ defmodule FluencyLab.Drills do
     end
   end
 
-  # A tentativa e o apoio que ela mostra entram juntos: um apoio sem tentativa não diz nada, e uma tentativa
-  # gravada sem a sessão andar seria gravada de novo na repetição. A transação pede a vaga de escrita no
-  # começo, então nada entra entre a conferência da sessão e a escrita.
-  defp record(session, speech, judged, effects, opts) do
+  # A tentativa, o apoio que ela mostra e a gravação entram juntos: um apoio sem tentativa não diz nada, uma
+  # tentativa gravada sem a sessão andar seria gravada de novo na repetição, e uma tentativa de voz sem o
+  # áudio, ou um áudio sem tentativa, não servem a ninguém (docs/08, "A voz na tentativa"). A transação pede
+  # a vaga de escrita no começo, então nada entra entre a conferência da sessão e a escrita.
+  #
+  # O envio ao S3 é o último passo antes do commit: se ele falha, a transação se desfaz, e o
+  # `Recordings.after_rollback/1` decide se o objeto sai. Se o commit falha depois de um envio bom, o objeto
+  # fica para a limpeza da subida (veja `FluencyLab.Recordings`).
+  defp record(session, speech, judged, effects, audio, opts) do
     # Um instante só: o dia que se confere é o dia que se grava.
     opts = Keyword.put_new_lazy(opts, :now, &DateTime.utc_now/0)
 
@@ -350,9 +368,8 @@ defmodule FluencyLab.Drills do
         item_id: session.item_id,
         verdict: judged.verdict,
         proof_verdict: judged.proof_verdict,
-        transcripts: %Transcripts{display: speech.display.text, proof: speech.proof.text},
-        speech_origin: speech.origin,
-        speech_model: speech_model(speech)
+        transcription: speech,
+        recording: audio
       })
 
     transaction =
@@ -361,7 +378,8 @@ defmodule FluencyLab.Drills do
           fn ->
             with :ok <- check_fresh(session, opts),
                  {:ok, attempt} <- Attempts.record_attempt(attrs, opts),
-                 :ok <- record_support(attempt.id, effects.support, opts) do
+                 :ok <- record_support(attempt.id, effects.support, opts),
+                 :ok <- upload(attempt, audio) do
               attempt.id
             else
               {:error, reason} -> Repo.rollback(reason)
@@ -382,17 +400,17 @@ defmodule FluencyLab.Drills do
       {:error, {:pack_mismatch, %{expected: loaded}}} ->
         pack_changed(session, loaded.version)
 
+      {:error, {:storage, reason, _key} = failure} ->
+        Recordings.after_rollback(failure)
+        {:error, {:record, {:storage, reason}}}
+
       {:error, reason} ->
         {:error, {:record, reason}}
     end
   end
 
-  # A coluna tem um texto só até a fatia 2a, em que a tentativa passa a apontar os dois modelos (docs/07,
-  # item 62): o modelo, quando é o mesmo nas duas, ou os dois, como `exibição+prova`.
-  defp speech_model(%Transcription{display: %{model: same}, proof: %{model: same}}), do: same
-
-  defp speech_model(%Transcription{display: display, proof: proof}),
-    do: "#{display.model}+#{proof.model}"
+  defp upload(_attempt, nil), do: :ok
+  defp upload(attempt, %Audio{} = audio), do: Recordings.upload(attempt, audio)
 
   # A sessão ainda é a que viu o item: o dia de estudo não virou, e nenhuma tentativa do item entrou nele
   # desde que ela abriu, de outra aba ou de outro aparelho (docs/08, "Organização de Drills e Speech").

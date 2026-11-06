@@ -6,11 +6,20 @@ defmodule FluencyLab.Attempts.Attempt do
   `FluencyLab.Judge.Hit`. `review` junta os motivos das duas para ir à revisão diária, e a marca interna
   fica em `not_counted_reason`.
 
-  As transcrições e os achados, cujo `span` é o que foi falado, ficam fora do `inspect` e dos
+  A voz (docs/07, item 62):
+
+    * `display_model` e `proof_model`: os dois modelos de transcrição (`FluencyLab.Attempts.SpeechModel`);
+    * `display_words` e `proof_words`: as palavras de cada transcrição, com os tempos
+      (`FluencyLab.Attempts.Words`). `nil` no texto digitado;
+    * `audio_sha256`, `audio_samples_sha256` e `audio_duration_ms`: a gravação, cujo FLAC fica no S3 local
+      (`FluencyLab.Recordings`). `nil` no texto digitado.
+
+  As transcrições, as palavras e os achados, cujo `span` é o que foi falado, ficam fora do `inspect` e dos
   changesets inspecionados.
   """
   use Ecto.Schema
 
+  alias FluencyLab.Attempts.{SpeechModel, Words}
   alias FluencyLab.Content.{Item, ItemVersion, Load}
   alias FluencyLab.Judge.Verdict
   alias FluencyLab.Settings.Version
@@ -28,7 +37,8 @@ defmodule FluencyLab.Attempts.Attempt do
 
     field :drill_type, Ecto.Enum, values: [:cue_pt, :transform, :frame, :chunk]
     field :speech_origin, Ecto.Enum, values: [:fake, :local]
-    field :speech_model, :string
+    belongs_to :display_model, SpeechModel
+    belongs_to :proof_model, SpeechModel
 
     field :kind, Ecto.Enum, values: [:drill, :training_repeat, :end_of_day]
     field :display_result, Ecto.Enum, values: @judged
@@ -59,6 +69,13 @@ defmodule FluencyLab.Attempts.Attempt do
 
     field :display_transcript, :string, redact: true
     field :proof_transcript, :string, redact: true
+
+    field :display_words, Words, redact: true
+    field :proof_words, Words, redact: true
+
+    field :audio_sha256, :string
+    field :audio_samples_sha256, :string
+    field :audio_duration_ms, :integer
   end
 
   @type t :: %__MODULE__{}

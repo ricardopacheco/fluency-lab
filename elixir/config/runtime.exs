@@ -28,9 +28,36 @@ config :fluency_lab, FluencyLab.Judge.HTTP,
   base_url: System.get_env("JUDGE_URL", "http://127.0.0.1:8001")
 
 # O serviço de transcrição. O padrão é a porta do serviço roteirizado nesta máquina (docs/07, item 62).
-# Nesta fatia, nenhum ambiente usa o Speech.HTTP: só os testes de :integration.
 config :fluency_lab, FluencyLab.Speech.HTTP,
   base_url: System.get_env("SPEECH_URL", "http://127.0.0.1:8002")
+
+# A voz entra quando a transcrição está configurada: com SPEECH_URL, o drill grava; sem ele, fica o padrão
+# do ambiente, a resposta digitada no desenvolvimento e nada na release (docs/07, item 62). No
+# desenvolvimento, o banco também muda (config/dev.exs). Nos testes, SPEECH_URL só aponta o serviço
+# roteirizado dos testes de :integration, e o Speech continua o de config/test.exs.
+#
+# Com a voz, entra também o S3 local das gravações, o VersityGW (docs/08, "A voz na tentativa"), e o
+# endereço e as credenciais vêm só daqui, sem valor padrão: faltando uma das três variáveis, a subida falha,
+# no desenvolvimento e na release.
+if config_env() != :test and System.get_env("SPEECH_URL", "") != "" do
+  config :fluency_lab, FluencyLab.Speech, impl: FluencyLab.Speech.HTTP
+  config :fluency_lab, FluencyLab.Storage, impl: FluencyLab.Storage.S3
+
+  s3 = [
+    url: System.get_env("S3_URL", ""),
+    access_key_id: System.get_env("S3_ACCESS_KEY_ID", ""),
+    secret_access_key: System.get_env("S3_SECRET_ACCESS_KEY", "")
+  ]
+
+  if "" in Keyword.values(s3) do
+    raise """
+    environment variables S3_URL, S3_ACCESS_KEY_ID and S3_SECRET_ACCESS_KEY are required with SPEECH_URL:
+    the recordings go to the local S3. See .env.example.
+    """
+  end
+
+  config :fluency_lab, FluencyLab.Storage.S3, s3
+end
 
 # O pacote de conteúdo. O padrão é o do repositório, na máquina; no Docker, CONTENT_PACK aponta o volume.
 config :fluency_lab, FluencyLab.Content,
@@ -74,7 +101,7 @@ if config_env() == :prod do
     System.get_env("DATABASE_PATH") ||
       raise """
       environment variable DATABASE_PATH is missing.
-      For example: /storage/fluency_lab.db
+      For example: /storage/db/fluency_lab.db
       """
 
   config :fluency_lab, FluencyLab.Repo,

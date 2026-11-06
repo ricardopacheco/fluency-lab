@@ -28,6 +28,12 @@ defmodule FluencyLabWeb.DrillComponents do
   attr :error, :string, default: nil
   attr :judge_warning, :string, default: nil
 
+  attr :recording, :map,
+    default: nil,
+    doc:
+      "Só no modo `:audio`: `%{upload, limit_ms, countdown_ms, key, progress}`, o upload `:audio`, os " <>
+        "limites, o id do gravador e o progresso do envio (`nil`, de 0 a 100 ou `:checking`)."
+
   def stage(%{view: %View{state: state}} = assigns)
       when state in [:prompt, :say_again, :hint, :not_recognized, :self_corrected] do
     ~H"""
@@ -42,7 +48,12 @@ defmodule FluencyLabWeb.DrillComponents do
     <.self_corrected :if={@view.state == :self_corrected} view={@view} />
     <div class="flex-1" />
     <.notices error={@error} judge_warning={@judge_warning} />
-    <.recorder input_mode={@input_mode} connected={@connected} form_key={@form_key} />
+    <.recorder
+      input_mode={@input_mode}
+      connected={@connected}
+      form_key={@form_key}
+      recording={@recording}
+    />
     """
   end
 
@@ -118,7 +129,12 @@ defmodule FluencyLabWeb.DrillComponents do
     />
     <div class="flex-1" />
     <.notices error={@error} judge_warning={@judge_warning} />
-    <.recorder input_mode={@input_mode} connected={@connected} form_key={@form_key} />
+    <.recorder
+      input_mode={@input_mode}
+      connected={@connected}
+      form_key={@form_key}
+      recording={@recording}
+    />
     """
   end
 
@@ -805,17 +821,20 @@ defmodule FluencyLabWeb.DrillComponents do
     """
   end
 
-  # A entrada desta entrega: um campo de texto, só com o Speech falso, e nada que finja funcionar sem ele.
+  # A entrada: a gravação, com o Speech real, ou um campo de texto, só com o Speech falso, e nada que finja
+  # funcionar sem eles.
   #
-  # O campo só existe com o LiveView conectado. Na primeira resposta, em HTML puro, ainda sem o JavaScript, um
-  # Enter faria um GET nativo, com o texto na URL e, portanto, no histórico e nos logs.
+  # As duas só existem com o LiveView conectado. Na primeira resposta, em HTML puro, ainda sem o JavaScript, um
+  # Enter no campo faria um GET nativo, com o texto na URL e, portanto, no histórico e nos logs, e o gravador
+  # não teria como enviar.
   #
-  # Sem phx-change: nada sai do navegador antes do Send, e a recuperação de formulário na reconexão não reenvia
-  # o texto digitado.
+  # Sem phx-change no campo: nada sai do navegador antes do Send, e a recuperação de formulário na reconexão
+  # não reenvia o texto digitado.
 
   attr :input_mode, :atom, required: true
   attr :connected, :boolean, required: true
   attr :form_key, :integer, required: true
+  attr :recording, :map, default: nil
 
   defp recorder(%{input_mode: :none} = assigns) do
     ~H"""
@@ -829,6 +848,114 @@ defmodule FluencyLabWeb.DrillComponents do
   defp recorder(%{connected: false} = assigns) do
     ~H"""
     <div class="min-h-32 pb-space-5" />
+    """
+  end
+
+  # A gravação (docs/03, "Gravação"; DS, RecordButton): um toque começa, outro termina, e depois Listen, Try
+  # again ou Send. Quem grava, mostra o estado e envia é o gancho `Recorder` (`assets/js/recorder.js`), pelo
+  # upload `:audio`. Os textos ficam todos aqui, e o gancho só mostra e esconde: `data-show` diz em que
+  # estados um elemento aparece, e `data-error`, qual erro do aparelho ele explica.
+  #
+  # O gancho tem `phx-update="ignore"`, então o servidor não mexe no que ele mostra. O id sai do item e da
+  # última tentativa dele (`Session.step_key/1`): uma reconexão mantém o gancho e a gravação ainda não enviada,
+  # e quando o drill anda, o id novo monta outro gancho do zero. O formulário do upload e a barra do envio
+  # ficam fora dele, porque o servidor os atualiza durante o envio.
+
+  defp recorder(%{input_mode: :audio} = assigns) do
+    ~H"""
+    <div class="flex flex-col gap-space-3 pb-space-5">
+      <form id="audio-upload" phx-change="check_audio" phx-submit="check_audio" class="hidden">
+        <.live_file_input upload={@recording.upload} />
+      </form>
+      <div
+        id={"recorder-#{@recording.key}"}
+        phx-hook="Recorder"
+        phx-update="ignore"
+        data-limit-ms={@recording.limit_ms}
+        data-countdown-ms={@recording.countdown_ms}
+        class="flex flex-col items-center gap-space-3"
+      >
+        <div data-show="idle starting" class="flex flex-col items-center gap-space-2">
+          <button
+            type="button"
+            data-action="record"
+            aria-label={gettext("Start recording")}
+            class={record_class()}
+          >
+            <.icon name="hero-microphone" class="size-8" />
+          </button>
+          <span class={muted_class()}>{gettext("Tap to record")}</span>
+        </div>
+        <div data-show="recording" hidden class="flex flex-col items-center gap-space-2">
+          <span data-elapsed class="text-title tabular-nums">0:00</span>
+          <button
+            type="button"
+            data-action="stop"
+            aria-label={gettext("Stop recording")}
+            class={[record_class(), "m-space-2 outline-4 outline-offset-4 outline-primary"]}
+          >
+            <span data-stop-icon class="flex"><.icon name="hero-stop" class="size-8" /></span>
+            <span data-countdown hidden class="text-title-lg tabular-nums"></span>
+          </button>
+          <span class={muted_class()}>{gettext("Tap to stop")}</span>
+        </div>
+        <div data-show="review sending" hidden class="flex w-full flex-col gap-space-3">
+          <span
+            data-recorded
+            data-template={gettext("%{time} recorded", time: "%{time}")}
+            class={[muted_class(), "text-center"]}
+          ></span>
+          <p data-limit-note hidden class={[muted_class(), "text-center"]}>
+            {gettext("The recording stopped at the 1-minute limit.")}
+          </p>
+          <div class="flex flex-wrap gap-space-2">
+            <button
+              type="button"
+              data-action="listen"
+              aria-pressed="false"
+              class="btn btn-outline min-h-14 flex-1 basis-24"
+            >
+              <.icon name="hero-play" class="size-5" />{gettext("Listen")}
+            </button>
+            <button
+              type="button"
+              data-action="discard"
+              class="btn btn-outline min-h-14 flex-1 basis-24"
+            >
+              <.icon name="hero-trash" class="size-5" />{gettext("Try again")}
+            </button>
+            <button
+              type="button"
+              data-action="send"
+              class="btn btn-primary min-h-14 flex-1 basis-24"
+            >
+              <.icon name="hero-paper-airplane" class="size-5" />
+              <span data-show="review">{gettext("Send")}</span>
+              <span data-show="sending" hidden>{gettext("Sending…")}</span>
+            </button>
+          </div>
+        </div>
+        <p
+          :for={{error, message} <- recorder_errors()}
+          data-error={error}
+          role="alert"
+          hidden
+          class={[notice_class(), "w-full"]}
+        >
+          <.icon name="hero-exclamation-triangle" class="size-5 flex-none" />
+          <span>{message}</span>
+        </p>
+      </div>
+      <%!-- O envio: o upload, com o valor, e depois sem número, até o resultado (DS, DrillProgress). --%>
+      <progress
+        :if={@recording.progress}
+        id="send-progress"
+        class="progress progress-primary h-1.5 w-full"
+        value={if @recording.progress != :checking, do: @recording.progress}
+        max="100"
+        aria-label={gettext("Checking your answer…")}
+      />
+    </div>
     """
   end
 
@@ -879,6 +1006,23 @@ defmodule FluencyLabWeb.DrillComponents do
     """
   end
 
+  # Os erros que só o aparelho vê, antes de qualquer envio. As chaves são as de `assets/js/recorder.js`.
+  defp recorder_errors do
+    [
+      insecure:
+        gettext("The microphone only works over HTTPS or on this computer, at 127.0.0.1."),
+      denied:
+        gettext(
+          "Microphone access is blocked. Allow it in the browser's site settings and try again."
+        ),
+      no_device: gettext("No microphone was found."),
+      busy: gettext("The microphone couldn't start. Another app may be using it."),
+      unsupported: gettext("This browser can't record here. Use an up-to-date Google Chrome."),
+      empty: gettext("Nothing was recorded. Try again."),
+      encode: gettext("This recording couldn't be prepared. Send it again or record it again.")
+    ]
+  end
+
   attr :event, :string, required: true
   attr :label, :string, required: true
   attr :icon, :string, default: nil
@@ -898,6 +1042,12 @@ defmodule FluencyLabWeb.DrillComponents do
   defp kind_class, do: @kind
   defp muted_class, do: @muted
   defp primary_class, do: "btn btn-primary min-h-14 w-full text-body font-semibold"
+
+  # O botão grande de gravar (DS, RecordButton): no alcance do polegar, sem a cor de erro ao gravar.
+  defp record_class do
+    "flex size-record items-center justify-center rounded-full bg-primary text-primary-content disabled:opacity-60"
+  end
+
   defp link_class, do: "text-secondary underline decoration-dotted underline-offset-[3px]"
 
   defp notice_class,

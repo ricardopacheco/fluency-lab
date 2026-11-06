@@ -8,10 +8,10 @@ defmodule FluencyLab.Speech do
     * `FluencyLab.Speech.Fake`, em `lib_dev/`, só em desenvolvimento e nos testes: transforma o texto
       digitado nas duas transcrições, e `a|b` simula a divergência (docs/08);
     * `FluencyLab.Speech.HTTP`, o cliente do serviço de transcrição, pelo contrato
-      `data/contracts/speech/v1.json` (docs/07, item 62). Nesta fatia, nenhum ambiente o usa: a troca vem
-      na fatia 2a, com o botão de gravar;
-    * `FluencyLab.Speech.NotConfigured`, na release: toda chamada devolve `{:error, :not_configured}`, e o
-      drill não julga.
+      `data/contracts/speech/v1.json` (docs/07, item 62). Entra com `SPEECH_URL`, no desenvolvimento e na
+      release (`config/runtime.exs`), e com ele o drill grava;
+    * `FluencyLab.Speech.NotConfigured`, na release sem `SPEECH_URL`: toda chamada devolve
+      `{:error, :not_configured}`, e o drill não julga.
 
   ## Erros de `transcribe/1`
 

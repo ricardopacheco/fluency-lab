@@ -1,7 +1,6 @@
 defmodule FluencyLab.Speech.NotConfigured do
   @moduledoc """
-  A implementação da release, enquanto o `Speech` real não entra (fatia 2a; docs/07, item 62): nada é
-  transcrito, e o drill não julga. Quem chama `FluencyLab.Drills.submit/3` recebe
+  A implementação da release sem `SPEECH_URL` (docs/07, item 62): nada é transcrito, e o drill não julga. Quem chama `FluencyLab.Drills.submit/3` recebe
   `{:error, {:speech, :not_configured}}`.
   """
 

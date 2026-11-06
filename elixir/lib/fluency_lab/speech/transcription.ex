@@ -11,8 +11,9 @@ defmodule FluencyLab.Speech.Transcription do
     * `speech_code_sha256` e `config_sha256`: o hash do código e o da configuração do motor;
     * `timing_ms`: `%{decode, queue, display, proof, total}`, o tempo de cada etapa no serviço.
 
-  O que vem só do serviço fica `nil` no texto digitado do `Speech.Fake`. Nesta fatia, o `Drills` grava só
-  os textos, a origem e os modelos; o resto entra na gravação na fatia 2a (docs/07, item 62).
+  O que vem só do serviço fica `nil` no texto digitado do `Speech.Fake`. A tentativa grava tudo, menos
+  `timing_ms`: a origem, os textos, as palavras, os dois modelos com os hashes do motor e o
+  `samples_sha256` (`FluencyLab.Attempts.record_attempt/2`; docs/07, item 62).
 
   As transcrições são a fala do usuário. Só `origin` aparece num `inspect`.
   """

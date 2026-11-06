@@ -12,7 +12,7 @@ defmodule FluencyLab.DrillsTest do
   import Mox
 
   alias FluencyLab.Attempts
-  alias FluencyLab.Attempts.Attempt
+  alias FluencyLab.Attempts.{Attempt, SpeechModel}
   alias FluencyLab.Content
   alias FluencyLab.Content.Card
   alias FluencyLab.Drills
@@ -21,6 +21,7 @@ defmodule FluencyLab.DrillsTest do
   alias FluencyLab.Settings
   alias FluencyLab.Speech
   alias FluencyLab.Speech.{Transcript, Transcription}
+  alias FluencyLab.Storage
 
   @pack "2026.01.01-1"
   @cue "T01-001"
@@ -241,7 +242,8 @@ defmodule FluencyLab.DrillsTest do
       assert attempt.content_load_id == Content.current_load().id
       assert attempt.item_version_id == Content.get_item(@cue).current_version_id
       assert attempt.speech_origin == :fake
-      assert attempt.speech_model == "fake"
+      assert Repo.get!(SpeechModel, attempt.display_model_id).name == "fake"
+      assert attempt.proof_model_id == attempt.display_model_id
       assert attempt.practiced_on == @day
     end
 
@@ -668,22 +670,37 @@ defmodule FluencyLab.DrillsTest do
     end
 
     test "o modelo e a origem do Speech ficam na tentativa" do
-      speech_says(:local)
+      speech_says(:fake)
       start!() |> submit!("right")
 
-      assert [%Attempt{speech_origin: :local, speech_model: "local-model"}] = attempts()
+      assert [%Attempt{speech_origin: :fake} = attempt] = attempts()
+      assert %SpeechModel{name: "fake-model"} = Repo.get!(SpeechModel, attempt.display_model_id)
+      assert attempt.proof_model_id == attempt.display_model_id
     end
 
-    test "com dois modelos, a tentativa guarda os dois, até a fatia 2a" do
-      speech_says(:local, "ctc")
+    test "com dois modelos, a tentativa aponta os dois" do
+      speech_says(:fake, "ctc")
       start!() |> submit!("right")
 
-      assert [%Attempt{speech_model: "local-model+ctc"}] = attempts()
+      assert [%Attempt{} = attempt] = attempts()
+      assert Repo.get!(SpeechModel, attempt.display_model_id).name == "fake-model"
+      assert Repo.get!(SpeechModel, attempt.proof_model_id).name == "ctc"
+    end
+
+    test "uma transcrição de voz sem a gravação não é gravada: nada grava, e a sessão não anda" do
+      expect(Speech.Mock, :transcribe, fn {:typed, text} -> {:ok, voiced(text)} end)
+      session = start!()
+
+      assert {:error, {:record, {:invalid, [:recording]}}} = submit(session, "right")
+      assert attempts() == []
     end
 
     test "o banco recusa a mistura: nada grava, e a sessão não anda" do
-      speech_says(:local)
-      start!(@frame) |> submit!("right")
+      assert {:ok, _} =
+               Attempts.record_attempt(
+                 attempt_attrs(@frame, :certo, loaded_pack(), speech_origin: :local),
+                 now: @noon
+               )
 
       speech_says(:fake)
       session = start!()
@@ -692,6 +709,129 @@ defmodule FluencyLab.DrillsTest do
       assert message =~ "outra origem"
       assert attempts() == []
       assert summary(@cue, @day).hint_shown == 0
+    end
+  end
+
+  describe "a voz: a tentativa e o áudio entram juntos, ou nenhum (docs/08, \"A voz na tentativa\")" do
+    setup do
+      previous = Application.fetch_env!(:fluency_lab, Speech)
+      on_exit(fn -> Application.put_env(:fluency_lab, Speech, previous) end)
+      Application.put_env(:fluency_lab, Speech, impl: Speech.Mock)
+      stub_judge()
+
+      # O áudio de toda tentativa aqui vira a transcrição `said`, do serviço, com a duração dele.
+      %{audio: FluencyLab.RecordingsFixtures.audio("drills")}
+    end
+
+    defp heard(said) do
+      expect(Speech.Mock, :transcribe, fn {:audio, %FluencyLab.Audio{} = audio} ->
+        {:ok, voiced(said, nil, duration_ms: audio.duration_ms)}
+      end)
+    end
+
+    defp speak(session, audio, opts \\ []) do
+      Drills.submit(session, {:audio, audio}, Keyword.put_new(opts, :now, @noon))
+    end
+
+    test "o FLAC sobe para a chave da tentativa, dentro da transação, antes do commit", %{
+      audio: audio
+    } do
+      heard("right")
+      test = self()
+
+      expect(Storage.Mock, :put, fn key, flac ->
+        assert Repo.in_transaction?()
+        assert flac == audio.flac
+        send(test, {:put, key})
+        :ok
+      end)
+
+      assert {:ok, %Session{state: :correct} = next} = speak(start!(), audio)
+
+      assert [%Attempt{} = attempt] = attempts()
+      assert next.attempt_id == attempt.id
+      assert attempt.audio_sha256 == audio.sha256
+      assert attempt.audio_duration_ms == 1500
+      assert_received {:put, key}
+      assert key == "attempts/2026-11/#{@cue}/#{attempt.id}.flac"
+    end
+
+    test "o S3 recusa: nada fica, nada se apaga, e a sessão não anda", %{audio: audio} do
+      heard("wrong")
+      expect(Storage.Mock, :put, fn _key, _flac -> {:error, {:status, 400}} end)
+      deny(Storage.Mock, :delete, 1)
+      session = start!()
+
+      assert speak(session, audio) == {:error, {:record, {:storage, {:status, 400}}}}
+      assert attempts() == []
+      assert summary(@cue, @day).hint_shown == 0
+
+      # Repetir com a mesma sessão funciona.
+      heard("wrong")
+      expect(Storage.Mock, :put, fn _key, _flac -> :ok end)
+      assert {:ok, %Session{state: :hint}} = speak(session, audio)
+    end
+
+    test "o tempo esgotado no envio: desfaz e apaga a chave pelo apagar protegido", %{
+      audio: audio
+    } do
+      heard("right")
+      test = self()
+
+      expect(Storage.Mock, :put, fn key, _flac ->
+        send(test, {:put, key})
+        {:error, {:unavailable, :timeout}}
+      end)
+
+      expect(Storage.Mock, :delete, fn key ->
+        # Já desfeita, a tentativa não reclama a chave.
+        assert attempts() == []
+        send(test, {:delete, key})
+        :ok
+      end)
+
+      assert speak(start!(), audio) == {:error, {:record, {:storage, {:unavailable, :timeout}}}}
+      assert_received {:put, key}
+      assert_received {:delete, ^key}
+      assert attempts() == []
+    end
+
+    test "uma falha depois de um envio bom, como o commit, não apaga o objeto: fica para a subida",
+         %{
+           audio: audio
+         } do
+      heard("right")
+      expect(Storage.Mock, :put, fn _key, _flac -> Repo.rollback(:commit_failed) end)
+      deny(Storage.Mock, :delete, 1)
+
+      assert speak(start!(), audio) == {:error, {:record, :commit_failed}}
+      assert attempts() == []
+    end
+
+    test "a sessão desatualizada ou outro pacote não chegam ao S3", %{audio: audio} do
+      session = start!()
+
+      # Outra aba grava o mesmo item: é o único envio que chega ao S3.
+      heard("wrong")
+      expect(Storage.Mock, :put, 1, fn _key, _flac -> :ok end)
+      assert {:ok, _} = speak(start!(), audio)
+
+      heard("right")
+      assert speak(session, audio) == {:error, {:stale_session, :item_changed}}
+
+      stub(Judge.Mock, :judge, fn _item, _answer, _pack ->
+        {:ok, verdict(:certo, "2020.01.01-1")}
+      end)
+
+      heard("right")
+      assert {:error, {:pack_changed, _}} = speak(start!(@frame), audio)
+    end
+
+    test "o texto digitado não tem gravação: nada vai ao S3" do
+      deny(Storage.Mock, :put, 2)
+      expect(Speech.Mock, :transcribe, fn {:typed, text} -> {:ok, typed(text)} end)
+
+      assert {:ok, _} = submit(start!(), "right")
     end
   end
 

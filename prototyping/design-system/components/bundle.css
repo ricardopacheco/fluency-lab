@@ -67,6 +67,10 @@ details summary{cursor:pointer;font-size:14px;color:var(--color-base-muted)}
 .fl-progress{display:flex;align-items:center;justify-content:flex-end;gap:var(--space-2);font-size:14px;line-height:20px;color:var(--color-base-muted);font-variant-numeric:tabular-nums}
 .fl-progress__bar{flex:0 1 200px;height:6px;border-radius:3px;background:var(--color-base-300);overflow:hidden}
 .fl-progress__bar i{display:block;height:100%;background:var(--color-primary)}
+.fl-progress+.fl-progress{margin-top:var(--space-3)}
+.fl-progress__bar--send{flex:1 1 auto}
+.fl-progress__bar--wait i{width:100%;opacity:.5}
+@media (prefers-reduced-motion:no-preference){.fl-progress__bar--wait i{width:40%;opacity:1;animation:fl-wait 1.2s ease-in-out infinite}@keyframes fl-wait{from{transform:translateX(-100%)}to{transform:translateX(250%)}}}
 .fl-actions{display:flex;flex-wrap:wrap;gap:var(--space-2);width:100%}
 .fl-actions>*{flex:1 1 96px}
 .fl-pair{display:flex;flex-wrap:wrap;gap:var(--space-2)}

@@ -3,7 +3,10 @@ defmodule FluencyLab.SchemaTest do
   use FluencyLab.DataCase, async: false
 
   @tables ~w(content_loads content_items content_item_versions content_rules content_cards
-             settings_versions attempts attempt_support_events item_discards)
+             settings_versions attempts attempt_support_events item_discards speech_models)
+
+  # O que o banco sabe da gravação, que fica em arquivo (FluencyLab.Recordings).
+  @audio_columns ~w(audio_sha256 audio_samples_sha256 audio_duration_ms)
 
   test "toda tabela é STRICT" do
     %{rows: rows} =
@@ -16,13 +19,15 @@ defmodule FluencyLab.SchemaTest do
     end
   end
 
-  test "o conteúdo é só texto: nenhuma coluna guarda bytes, nem áudio" do
+  test "o conteúdo é só texto: nenhuma coluna guarda bytes, e do áudio só o hash e a duração" do
     for table <- @tables do
       %{rows: rows} = Repo.query!("SELECT name, type FROM pragma_table_info('#{table}')")
 
       for [name, type] <- rows do
         assert type in ["INTEGER", "TEXT"], "#{table}.#{name} é #{type}"
-        refute name =~ "audio", "#{table}.#{name}"
+
+        if name =~ "audio",
+          do: assert({table, name in @audio_columns} == {"attempts", true}, "#{table}.#{name}")
       end
     end
   end

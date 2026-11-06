@@ -13,16 +13,23 @@ services:
       # O dia de estudo vira à meia-noite neste fuso, seja qual for o do contêiner.
       APP_TIMEZONE: ${APP_TIMEZONE:-America/Sao_Paulo}
       JUDGE_URL: http://judge:8000
+      # O S3 local, o serviço s3 abaixo, com as mesmas chaves dele.
+      S3_URL: http://s3:7070
+      S3_ACCESS_KEY_ID: ${S3_ACCESS_KEY_ID:?defina em .env; veja .env.example}
+      S3_SECRET_ACCESS_KEY: ${S3_SECRET_ACCESS_KEY:?defina em .env; veja .env.example}
       CONTENT_PACK: /packs/current
     depends_on:
       # Só a ordem de subida: o app fica de pé mesmo com o Judge em 503, e avisa depois.
       judge:
         condition: service_started
+      s3:
+        condition: service_started
     ports:
       # Só nesta máquina: a porta nunca fica aberta à rede.
       - "127.0.0.1:4000:4000"
     volumes:
-      - ./storage:/storage
+      # Só o banco: o áudio chega pelo S3, e o S3 nunca vê o banco (docs/05, "Dados e backup").
+      - ./storage/db:/storage/db
       # Só os pacotes, sem escrita: a carga lê daqui (docs/03, "Regras da carga").
       - ./tmp/packs:/packs:ro
     healthcheck:
@@ -49,4 +56,29 @@ services:
     volumes:
       # Só os pacotes, sem escrita. Sem ./storage: o Judge nunca enxerga áudio nem o banco (Regra 1).
       - ./tmp/packs:/packs:ro
+    restart: unless-stopped
+
+  s3:
+    # O S3 local, o VersityGW (docs/05, "Dados e backup"). A versão casa com o mise.toml, e o digest é o do
+    # índice das arquiteturas da v1.10.0.
+    image: versity/versitygw:v1.10.0@sha256:89cad13cc981986ee284cbafea4613f9533ce6fd5f37a2c96c4c4fb8adb3a316
+    # A imagem não tem usuário próprio e rodaria como root. Roda como o dono de ./storage: no Docker rootless,
+    # o APP_USER=0 do .env, que ali é o seu usuário; no Docker normal, o APP_UID.
+    user: ${APP_USER:-${APP_UID:-1000}}
+    # --fsync: só confirma o envio com o arquivo no disco, como o banco. --nometa: a pasta guarda só os
+    # arquivos, sem metadados em atributos do disco; o Content-MD5 continua conferido no envio.
+    command: ["--port", ":7070", "--health", "/health", "--quiet", "posix", "--fsync", "--nometa", "/data"]
+    environment:
+      ROOT_ACCESS_KEY_ID: ${S3_ACCESS_KEY_ID:?defina em .env; veja .env.example}
+      ROOT_SECRET_ACCESS_KEY: ${S3_SECRET_ACCESS_KEY:?defina em .env; veja .env.example}
+    # Sem ports: só o app chega a ele, pela rede do Compose.
+    volumes:
+      # Só os objetos, cada um um arquivo comum. Sem o banco.
+      - ./storage/s3:/data
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:7070/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
     restart: unless-stopped

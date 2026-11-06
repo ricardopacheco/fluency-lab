@@ -1,7 +1,7 @@
 defmodule FluencyLab.Speech.HTTPTest do
   @moduledoc """
   O que o contrato não mostra em exemplo: a origem falsa, a regra das palavras, a resposta torta, a rede fora,
-  sem retentativa, o tempo de espera e o `Audio`.
+  sem retentativa e o tempo de espera. O `Audio` tem o teste dele, `test/fluency_lab/audio_test.exs`.
   """
   # A permissão da origem falsa é global.
   use ExUnit.Case, async: false
@@ -292,35 +292,6 @@ defmodule FluencyLab.Speech.HTTPTest do
       assert HTTP.transcribe_timeout(0) == 3_000
       assert HTTP.transcribe_timeout(7_000) == 6_500
       assert HTTP.transcribe_timeout(60_000) == 33_000
-    end
-  end
-
-  describe "o Audio" do
-    test "a duração sai do STREAMINFO, arredondada para baixo, como no serviço" do
-      for {name, duration} <- [
-            {"silence-1500ms.flac", 1_500},
-            {"sine-440hz-500ms.flac", 500},
-            {"silence-60000ms.flac", 60_000},
-            {"silence-60001ms.flac", 60_001},
-            {"silence-500ms-44100hz.flac", 500}
-          ] do
-        assert {:ok, %Audio{duration_ms: ^duration}} =
-                 name |> SpeechContract.fixture() |> Audio.from_flac()
-      end
-    end
-
-    test "sem o número de amostras, ou sem FLAC, não há duração" do
-      assert Audio.from_flac(SpeechContract.fixture("silence-1500ms-no-length.flac")) ==
-               {:error, :invalid_audio}
-
-      assert Audio.from_flac("RIFF$WAVEfmt ") == {:error, :invalid_audio}
-      assert Audio.from_flac("") == {:error, :invalid_audio}
-    end
-
-    test "o FLAC fica fora do inspect" do
-      audio = SpeechContract.audio!()
-
-      assert inspect(audio) == "#FluencyLab.Audio<duration_ms: 1500, ...>"
     end
   end
 end

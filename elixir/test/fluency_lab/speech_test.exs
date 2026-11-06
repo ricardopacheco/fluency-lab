@@ -84,7 +84,7 @@ defmodule FluencyLab.SpeechTest do
       assert {:error, :not_configured} = NotConfigured.health()
     end
 
-    test "cada ambiente recebe a sua implementação, e o cliente HTTP ainda não entra (fatia 2a)" do
+    test "sem SPEECH_URL, cada ambiente recebe a sua implementação, e o cliente HTTP não entra" do
       impl = fn env ->
         Config.Reader.read!(@config, env: env)[:fluency_lab][Speech][:impl]
       end

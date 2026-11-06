@@ -1,6 +1,6 @@
 # 10 — Andamento (onde paramos)
 
-**Atualizado em:** 2026-11-03.
+**Atualizado em:** 2026-11-06.
 
 Ao retomar, comece por aqui. Ao encerrar uma sessão, atualize este arquivo. Aqui ficam só o estado e o próximo passo. As decisões ficam em [07](07-pontos-em-aberto.md); o histórico, nos commits e nos arquivos de verificação (`verification-*.md`).
 
@@ -44,19 +44,39 @@ Ao retomar, comece por aqui. Ao encerrar uma sessão, atualize este arquivo. Aqu
    **A segunda entrega é a voz no drill** (item 62), na branch `feat/voz-no-drill`, para entrar como `v0.10.0`. O desenho foi aprovado em 2026-11-03 e está no item 62. A `v0.9.0` já está na `main`, com o README em Overview e Setup.
    - **As fatias:**
      1. ~~o contrato do serviço de transcrição, o serviço falso e o `Speech` real, mais as marcas `too_long` e `not_speech`~~: **feita** em 2026-11-03;
-     2. (2a) o botão de gravar, o envio e as gravações em FLAC; (2b) a tela do roteiro em `/benchmark`. **É a próxima.** Na 2a, a tela passa a tratar o `input_mode` `:audio`; o `speech_model` da tentativa, hoje o nome dos dois modelos, dá lugar à tabela de modelos; e convém olhar o cartão de uma fala de 60 s, que mostra o texto inteiro;
+     2. ~~(2a) o botão de gravar, o envio e as gravações em FLAC, no S3 local~~: **feita** em 2026-11-06, com o teste no Chrome pendente (abaixo); (2b) a tela do roteiro em `/benchmark`, **a próxima**. Convém olhar o cartão de uma fala de 60 s, que mostra o texto inteiro;
      3. o serviço de transcrição com os modelos candidatos, no Docker, e o HTTPS;
      4. a gravação das 119 frases, no celular, e a escolha dos modelos em par;
      5. a integração e o tempo de resposta.
 
      As fatias 1 e 2 são feitas aqui, e as 3 a 5 no Dell, com o Claude Code de lá.
+   - **A fatia 2a** (2026-11-06) foi conferida pelo Claude e revisada pelo agente de banco, e as decisões estão no item 62 e no [08](08-construcao-do-app.md#a-voz-na-tentativa) ("A voz na tentativa" e "A gravação no drill").
+     - **O que ela tem:**
+       - a migração `20261103200000_speech_models_and_recordings`, com a tabela `speech_models`, as palavras das duas transcrições e os dados da gravação na tentativa;
+       - o gravador no navegador (`assets/js/recorder.js` e `flac.js`), com a libflac.js 5.6.0 em `assets/vendor/libflacjs/`, a barra de progresso e o id que não muda numa reconexão;
+       - a conferência completa do FLAC no `Audio`;
+       - o `Storage` (o S3 pelo próprio Req) e o `Recordings` (a chave, o envio na transação da tentativa, a criação do bucket e a limpeza da sobra na subida);
+       - o VersityGW 1.10.0 no `mise.toml` e no `docker-compose.yml`, com os volumes `./storage/db` e `./storage/s3`, e o `.env` em três partes, com valores padrão, carregado pelo `mise.toml`.
+     - **Os testes:** 929 no `mix test` (98 excluídos) e 1.028 com `:integration`, também sem as `S3_*` no ambiente; 740 no Python, também com a voz e os limites do Judge no ambiente. Compilação sem avisos em dev, test e prod.
+     - **Pendente, com o usuário:**
+       - **o teste no Chrome do PC,** em 127.0.0.1, pelos comandos do README, "Desenvolvimento", passo 5:
+         - antes: recriar o `.env` (`cp .env.example .env`, descomentando o `APP_USER=0`) e parar o app do Docker (`docker compose stop app`), que ocupa a porta 4000. O Judge do Docker continua servindo na 8001;
+         - o pedido do microfone;
+         - gravar, ouvir, descartar e enviar, com a barra de progresso;
+         - a contagem a partir de 50 s e a parada sozinha em 60 s.
+
+         O serviço roteirizado recusa o áudio do navegador por falta do roteiro, então o FLAC gravado de verdade só passa pela transcrição no Dell, na fatia 3. O que o teste achar vira outro commit na branch;
+       - **o Docker com o compose novo:** os contêineres de hoje subiram com o compose antigo, que monta `./storage` inteiro. Antes do `up`, `docker compose down` e mover `storage/fluency_lab.db*` para `storage/db/` (README, "Se o Docker já rodou com o banco em `storage/fluency_lab.db`"). Depois, conferir o `docker compose config` (o `user` do serviço `s3` tem um valor padrão dentro de outro) e o `s3` como *healthy* no `docker compose ps`.
+   - **Na fatia 2b,** começar pelo desenho com os agentes, como na 2a:
+     - o item 62 diz que as 119 gravações do roteiro ficam "em arquivos com um manifesto, fora do banco", e agora o áudio vai para o S3: decidir onde elas ficam;
+     - o `data/golden-set/RECORDING.md` ainda pede `GS-001.wav`, e passa a pedir FLAC, pelo `render.py`.
    - **Antes da fatia 3:**
      - o usuário cria o remoto privado, clona o projeto no Dell e o configura, seguindo o "Setup" do README;
      - o usuário confere no Pi-hole os nomes do DNS local do Dell e dos aparelhos, para o HTTPS.
-   - **Na fatia 2b:** o `RECORDING.md` ainda pede `GS-001.wav`, e passa a pedir FLAC, pelo `render.py`.
    - **No backup:**
      - o doc 05 pede os dados em JSON ou CSV, mas o `.tar.zst` leva o arquivo SQLite. Decidir quando o backup vier;
-     - as gravações em FLAC somam uns 5 a 6 GB por ano, por estimativa dos agentes, e o zstd quase não as comprime.
+     - as gravações em FLAC somam uns 5 a 6 GB por ano, por estimativa dos agentes, e o zstd quase não as comprime;
+     - o banco e o bucket são copiados e restaurados juntos (item 62). O usuário lembra que o S3 local exporta o bucket, e no VersityGW os objetos já são arquivos comuns, que uma cópia da pasta também leva (usuário, 2026-11-06).
    - **Ao retomar:**
      - cada fatia passa por um agente especializado, é conferida pelo Claude e apresentada ao usuário, e só tem commit depois da aprovação dele;
      - no PC de desenvolvimento, o Docker não está disponível para o Claude, então só o usuário roda o `docker compose up --build`, fora do ai-jail. O Docker dele é rootless, e o `.env` dele já tem `APP_USER=0`;
@@ -92,6 +112,7 @@ Ao retomar, comece por aqui. Ao encerrar uma sessão, atualize este arquivo. Aqu
    - fala conectada (item 60), conteúdo avançado, na branch `content/fala-conectada`, depois do início da construção do app;
    - no dicionário: expressões comuns e *phrasal verbs*, com texto, áudio e exemplos, e uma forma de trazer conteúdo de redes sociais, com cuidado com a licença e a qualidade, porque ele não vem revisado (item 55);
    - lembretes extras, adiados pelo usuário em 2026-10-27;
+   - um aviso ao abrir a tela do drill quando o S3 não responde, como o do `Judge`, com uma mensagem nova (usuário, 2026-11-06);
    - **na Fase 3:** desenhar a fala longa, como uma resposta de entrevista, nos módulos de monólogo e de conversa. O drill vai até 60 s, e o limite de duração do serviço de transcrição já é configurável (usuário, 2026-11-03);
    - ao integrar o LLM (Fase 4): uma tarefa para os ajustes e a calibração (prompt, configuração, personas, nível) e para decidir se entram ferramentas (item 12);
    - dicas de ouro na conversa (item 48, Fase 4);

@@ -13,6 +13,9 @@ from pathlib import Path
 import pytest
 
 os.environ.pop("FLUENCY_DATA", None)   # antes de importar fluency.paths
+# O mise carrega o .env em todo comando (mise.toml): os limites do Judge que ele tiver não valem nos testes.
+for _name in [name for name in os.environ if name.startswith("JUDGE_")]:
+    del os.environ[_name]
 
 ROOT = Path(__file__).resolve().parents[2]
 LESSON = "data/content/packs/week-01"

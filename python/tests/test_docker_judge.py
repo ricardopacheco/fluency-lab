@@ -89,6 +89,7 @@ def test_entra_no_contexto(path):
     "python/fluency/services/speech.py", "python/fluency/speech/__init__.py", "python/fluency/speech/engines/scripted.py",
     "data/contracts/speech/v1.json", "data/contracts/speech/fixtures/silence-1500ms.flac",
     "data/content/packs/week-01/items.jsonl", "data/contracts/judge/v1.json", "storage/gravacao.wav", "storage/fluency_lab.db",
+    "storage/db/fluency_lab.db", "storage/s3/fluency-lab/attempts/2026-11/W01-001/1.flac",
     "tmp/packs/current/manifest.json", ".env", "docs/03-requisitos-do-app.md", "prototyping/x", "elixir/deps/x", "README.md",
 ])
 def test_fica_fora_do_contexto(path):
@@ -125,6 +126,11 @@ def test_imagens_com_versao_fixa_e_uv_igual_ao_mise():
     uv = re.search(r'uv = "([^"]+)"', (ROOT / "mise.toml").read_text(encoding="utf-8")).group(1)
     assert f"ARG UV_IMAGE=ghcr.io/astral-sh/uv:{uv}\n" in DOCKERFILE
     assert re.search(r"ARG PYTHON_IMAGE=python:3\.14\.\d+-slim-trixie\n", DOCKERFILE)
+
+
+def test_versitygw_igual_no_mise_e_no_compose():
+    version = re.search(r'"github:versity/versitygw" = "([^"]+)"', (ROOT / "mise.toml").read_text(encoding="utf-8")).group(1)
+    assert f"image: versity/versitygw:v{version}@sha256:" in COMPOSE
 
 
 def test_estagios_do_judge():

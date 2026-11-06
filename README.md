@@ -40,7 +40,8 @@ fluency-lab/
 ├── CLAUDE.md        acordo de trabalho com o Claude e regras do projeto
 ├── Dockerfile e docker-compose.yml   os serviços, um alvo por serviço
 ├── .env.example     modelo do .env, que guarda os segredos fora do git
-└── bin/mise-local e mise.toml        versões fixas do uv, do Erlang e do Elixir, instaladas em tmp/
+└── bin/mise-local e mise.toml        versões fixas do uv, do Erlang, do Elixir e do VersityGW, instaladas em
+                                      tmp/, e o .env carregado em todo comando
 ```
 
 Os formatos dos dados estão no [`data/README.md`](data/README.md), e o uso do app, no [`elixir/README.md`](elixir/README.md).
@@ -87,25 +88,28 @@ Todos os comandos rodam da raiz do repositório.
    git clone <repositório privado> fluency-lab
    cd fluency-lab
    ```
-2. **Criar o `.env`:**
+2. **Criar o `.env`:** os valores padrão já funcionam. Confira o `APP_TIMEZONE` e, no Docker rootless, descomente o `APP_USER`, como o arquivo explica. Para trocar um valor depois, edite o `.env` e rode `docker compose up -d`.
    ```bash
    cp .env.example .env
-   openssl rand -base64 64 | tr -d '\n'   # cole o resultado em SECRET_KEY_BASE
    ```
-   Confira o `APP_TIMEZONE` e, no Docker rootless, o `APP_USER`, como o arquivo explica.
-3. **Gerar o pacote de conteúdo** em `tmp/packs/`. Ele é recusado se a árvore do git não estiver limpa, se algo não estiver revisado ou se o julgamento mudou sem atualizar o retrato.
+3. **Criar as pastas dos dados:** o banco fica em `storage/db`, e o áudio, no S3 local, em `storage/s3`, com cada gravação num arquivo comum. Criadas por você, elas são suas; no Docker normal, o Docker as criaria como root, e o app e o S3 não gravariam nelas.
+   ```bash
+   mkdir -p storage/db storage/s3
+   ```
+4. **Gerar o pacote de conteúdo** em `tmp/packs/`. Ele é recusado se a árvore do git não estiver limpa, se algo não estiver revisado ou se o julgamento mudou sem atualizar o retrato.
    ```bash
    PYTHONPATH=python python3 -B -m fluency.content.make_pack
    ```
-4. **Subir e carregar o pacote no banco:**
+5. **Subir e carregar o pacote no banco:**
    ```bash
    docker compose up --build -d
    docker compose exec app bin/fluency_lab eval "FluencyLab.Release.load_content()"
    ```
-5. **Conferir:**
+6. **Conferir:**
    ```bash
    curl http://127.0.0.1:8001/v1/health   # o Judge, com a versão do pacote
    curl http://127.0.0.1:4000/health      # o app
+   docker compose ps                      # o s3 aparece como healthy; ele não tem porta fora do Compose
    ```
 
 **Por enquanto:**
@@ -121,6 +125,14 @@ docker compose exec app bin/fluency_lab eval "FluencyLab.Release.load_content()"
 ```
 A carga avisa se o Judge estiver noutro pacote, e nada é julgado até os dois baterem. Para o Judge ler um pacote novo sem reiniciar, use `curl -X POST http://127.0.0.1:8001/v1/reload`.
 
+**Se o Docker já rodou com o banco em `storage/fluency_lab.db`:** o app agora monta só `storage/db`. Antes de subir, pare tudo e mova o banco com o `-wal` e o `-shm`, se existirem:
+```bash
+docker compose down
+mkdir -p storage/db storage/s3
+mv storage/fluency_lab.db* storage/db/
+```
+Mover é melhor que recarregar o pacote num banco novo: nada do histórico se perde, nem as cargas nem as versões do `Settings`, e o app aplica as migrações novas ao subir. O `-wal` pode guardar commits que ainda não estão no `.db`, por isso os arquivos vão juntos e com o app parado.
+
 ### Desenvolvimento
 
 **Precisa de:**
@@ -130,13 +142,15 @@ A carga avisa se o Judge estiver noutro pacote, e nada é julgado até os dois b
 | git | recente | Versionar |
 | mise | recente, em qualquer pasta do `PATH` | Instala as versões fixas do `mise.toml` em `tmp/mise`, por `bin/mise-local` |
 | Python | 3.14, do sistema (`/usr/bin` ou `/usr/local/bin`) | Scripts de conteúdo e dados, só com a biblioteca padrão. O uv usa este Python. |
-| uv, Erlang e Elixir | 0.13.6, 29.1.2 e 1.20.5-otp-29, fixos no `mise.toml` | Testes e serviços Python; o app na máquina |
+| uv, Erlang, Elixir e VersityGW | 0.13.6, 29.1.2, 1.20.5-otp-29 e 1.10.0, fixos no `mise.toml` | Testes e serviços Python; o app na máquina; o S3 local da voz |
 | Docker | recente | Os serviços em contêiner |
 | Disco | 1,5 GB (downloads básicos); uns 30 GB com tudo | `tmp/downloads/` |
 
-1. **Instalar as ferramentas:**
+1. **Instalar as ferramentas e criar o `.env`,** que o `mise.toml` carrega em todo comando do `bin/mise-local`. Os valores padrão já funcionam:
    ```bash
    bin/mise-local install
+   cp .env.example .env
+   mkdir -p storage/s3
    export PYTHONPATH=python
    ```
 2. **Conferir os dados commitados** (sem download):
@@ -157,26 +171,29 @@ A carga avisa se o Judge estiver noutro pacote, e nada é julgado até os dois b
    python3 -B -m fluency.content.validate_contractions
    python3 -B -m fluency.content.eval_linters            # com --scan 3000000, uns 4 min
    ```
-5. **Gerar o pacote, subir o Judge e o app:**
+5. **Gerar o pacote e subir os serviços e o app,** cada um num terminal, a partir do segundo comando:
    ```bash
    bin/mise-local exec -- sh -c 'PYTHONPATH=python python3 -B -m fluency.content.make_pack'
    bin/mise-local exec -- sh -c 'cd python && uv run --extra judge uvicorn fluency.services.judge:app --host 127.0.0.1 --port 8001'
-   # em outro terminal:
+   bin/mise-local exec -- sh -c 'cd python && SPEECH_ENGINE=scripted uv run --extra speech uvicorn fluency.services.speech:app --host 127.0.0.1 --port 8002'
+   bin/mise-local exec -- versitygw --port 127.0.0.1:8003 --health /health --quiet posix --fsync --nometa storage/s3
    bin/mise-local exec -- sh -c 'cd elixir && mix setup && mix content.load && mix phx.server'
    ```
-   - **O drill** fica em `http://127.0.0.1:4000/drill`. Na máquina, a resposta é digitada, e o teste no navegador está no [README do app](elixir/README.md#a-tela-do-drill).
-   - **O banco** fica em `storage/fluency_lab_dev.db`, ou onde `DATABASE_PATH` mandar.
+   - **O drill** fica em `http://127.0.0.1:4000/drill`, e o teste no navegador está no [README do app](elixir/README.md#a-tela-do-drill).
+   - **A voz é o padrão na máquina,** pelo `SPEECH_URL` e o `S3_URL` do `.env`. O banco é `storage/fluency_lab_dev_voice.db`, e o áudio vai ao VersityGW na 8003, com os dados em `storage/s3` e as chaves do `.env`, que o `mise.toml` repassa com os nomes que ele lê. O bucket é criado pelo app ao subir, e as opções do VersityGW são as do `docker-compose.yml` ([05](docs/05-arquitetura.md#dados-e-backup)). A transcrição de teste, na 8002, recusa o áudio do navegador por falta do roteiro: o FLAC gravado de verdade só passa pela transcrição com os modelos, no Dell.
+   - **Para a resposta digitada,** comente o `SPEECH_URL` e o `S3_URL` no `.env`. O banco volta a ser `storage/fluency_lab_dev.db`, e a transcrição e o VersityGW não são precisos. Um `DATABASE_PATH` troca o banco nos dois casos.
    - **O dia de estudo** vira à meia-noite em `APP_TIMEZONE`, e o padrão é `America/Sao_Paulo`.
    - **Os limites do pedido ao Judge** mudam com `JUDGE_ANSWER_MAX_CHARS`, `JUDGE_WORD_MAX_CHARS` e `JUDGE_ITEM_ID_MAX_CHARS` ([`data/README.md`](data/README.md)).
 6. **Rodar os testes:**
    ```bash
    bin/mise-local exec -- sh -c 'cd python && uv run --extra judge --extra speech pytest'
    bin/mise-local exec -- sh -c 'cd elixir && mix test'                       # sem nada externo
-   bin/mise-local exec -- sh -c 'cd elixir && mix test --include integration' # com os dois serviços de pé
+   bin/mise-local exec -- sh -c 'cd elixir && mix test --include integration' # com os três serviços de pé
    ```
-   - **O `:integration` precisa** do Judge na 8001 e do serviço de transcrição com o motor roteirizado na 8002:
+   - **O `:integration` precisa** do Judge na 8001 e da transcrição de teste na 8002, como no passo 5, e do VersityGW de testes na 8004, com os dados em `tmp/elixir-test/s3` e as chaves fixas de `elixir/config/test.exs`, que só existem nele:
      ```bash
-     bin/mise-local exec -- sh -c 'cd python && SPEECH_ENGINE=scripted uv run --extra speech uvicorn fluency.services.speech:app --host 127.0.0.1 --port 8002'
+     mkdir -p tmp/elixir-test/s3
+     bin/mise-local exec -- sh -c 'ROOT_ACCESS_KEY_ID=fluency-lab-test ROOT_SECRET_ACCESS_KEY=fluency-lab-test-secret exec versitygw --port 127.0.0.1:8004 --quiet posix --fsync --nometa tmp/elixir-test/s3'
      ```
    - **A recarga do Judge** só é testada se o pacote `current` for o que ele já carregou.
 
