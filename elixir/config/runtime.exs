@@ -21,15 +21,15 @@ if System.get_env("PHX_SERVER") do
 end
 
 config :fluency_lab, FluencyLabWeb.Endpoint,
-  http: [port: String.to_integer(System.get_env("PORT", "4000"))]
+  http: [port: String.to_integer(System.get_env("PORT", "5000"))]
 
 # O serviço de julgamento. O padrão é a porta que o docker-compose.yml publica nesta máquina.
 config :fluency_lab, FluencyLab.Judge.HTTP,
-  base_url: System.get_env("JUDGE_URL", "http://127.0.0.1:8001")
+  base_url: System.get_env("JUDGE_URL", "http://127.0.0.1:5001")
 
 # O serviço de transcrição. O padrão é a porta do serviço roteirizado nesta máquina (docs/07, item 62).
 config :fluency_lab, FluencyLab.Speech.HTTP,
-  base_url: System.get_env("SPEECH_URL", "http://127.0.0.1:8002")
+  base_url: System.get_env("SPEECH_URL", "http://127.0.0.1:5002")
 
 # A voz entra quando a transcrição está configurada: com SPEECH_URL, o drill grava; sem ele, fica o padrão
 # do ambiente, a resposta digitada no desenvolvimento e nada na release (docs/07, item 62). No
@@ -130,7 +130,7 @@ if config_env() == :prod do
     System.get_env("LISTEN_IP", "127.0.0.1") |> String.to_charlist() |> :inet.parse_address()
 
   config :fluency_lab, FluencyLabWeb.Endpoint,
-    url: [host: host, port: String.to_integer(System.get_env("PORT", "4000")), scheme: "http"],
+    url: [host: host, port: String.to_integer(System.get_env("PORT", "5000")), scheme: "http"],
     http: [ip: listen_ip],
     secret_key_base: secret_key_base
 

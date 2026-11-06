@@ -60,7 +60,7 @@ Ao retomar, comece por aqui. Ao encerrar uma sessão, atualize este arquivo. Aqu
      - **Os testes:** 929 no `mix test` (98 excluídos) e 1.028 com `:integration`, também sem as `S3_*` no ambiente; 740 no Python, também com a voz e os limites do Judge no ambiente. Compilação sem avisos em dev, test e prod.
      - **Pendente, com o usuário:**
        - **o teste no Chrome do PC,** em 127.0.0.1, pelos comandos do README, "Desenvolvimento", passo 5:
-         - antes: recriar o `.env` (`cp .env.example .env`, descomentando o `APP_USER=0`) e parar o app do Docker (`docker compose stop app`), que ocupa a porta 4000. O Judge do Docker continua servindo na 8001;
+         - antes: recriar o `.env` (`cp .env.example .env`, descomentando o `APP_USER=0`) e subir tudo com `bin/mise-local exec -- overmind start`. Os contêineres de hoje, do compose antigo, ficam na 4000 e na 8001 e não conflitam; com o compose novo, o app e o Judge do Docker ocupam a 5000 e a 5001, e aí é parar o app do Docker e usar `overmind start -l speech,s3,app`;
          - o pedido do microfone;
          - gravar, ouvir, descartar e enviar, com a barra de progresso;
          - a contagem a partir de 50 s e a parada sozinha em 60 s.
@@ -140,12 +140,13 @@ python3 -m fluency.reminders.make_ics               # gera o .ics dos lembretes
 python3 -B -m fluency.judge.snapshot --check        # compara o julgamento com o retrato (--write grava de novo)
 bin/mise-local exec -- sh -c 'PYTHONPATH=python python3 -B -m fluency.content.make_pack'   # gera o pacote em tmp/packs/; pede árvore limpa
 bin/mise-local exec -- sh -c 'cd python && uv run --extra judge --extra speech pytest'   # testes do Python
-bin/mise-local exec -- sh -c 'cd python && SPEECH_ENGINE=scripted uv run --extra speech uvicorn fluency.services.speech:app --host 127.0.0.1 --port 8002'   # transcrição com o motor roteirizado
-bin/mise-local exec -- sh -c 'cd python && uv run --extra judge uvicorn fluency.services.judge:app --host 127.0.0.1 --port 8001'   # Judge na máquina; lê tmp/packs/current ou JUDGE_PACK, e os limites em JUDGE_*_MAX_CHARS
-bin/mise-local exec -- sh -c 'cd elixir && mix test'        # testes do Elixir (--include integration, com o Judge na 8001 e a transcrição na 8002)
-bin/mise-local exec -- sh -c 'cd elixir && mix setup && mix phx.server'   # app na máquina, em http://127.0.0.1:4000
+bin/mise-local exec -- sh -c 'cd python && SPEECH_ENGINE=scripted uv run --extra speech uvicorn fluency.services.speech:app --host 127.0.0.1 --port 5002'   # transcrição com o motor roteirizado
+bin/mise-local exec -- sh -c 'cd python && uv run --extra judge uvicorn fluency.services.judge:app --host 127.0.0.1 --port 5001'   # Judge na máquina; lê tmp/packs/current ou JUDGE_PACK, e os limites em JUDGE_*_MAX_CHARS
+bin/mise-local exec -- sh -c 'cd elixir && mix test'        # testes do Elixir (--include integration, com o Judge na 5001, a transcrição na 5002 e o VersityGW de testes na 5004)
+bin/mise-local exec -- sh -c 'cd elixir && mix setup && mix content.load'   # o banco da máquina e o pacote nele, na primeira vez e a cada pacote
+bin/mise-local exec -- overmind start                # o Procfile fora do Docker: Judge 5001, transcrição 5002, VersityGW 5003 e app 5000 (-l escolhe quais)
 bin/mise-local exec -- sh -c 'cd elixir && mix content.load'   # carrega o pacote no banco (CONTENT_PACK ou tmp/packs/current); DATABASE_PATH troca o banco
 docker compose up --build                           # app e Judge no Docker; pede o .env (veja o .env.example) e, para o Judge, o pacote
 docker compose exec app bin/fluency_lab eval "FluencyLab.Release.load_content()"   # carrega o pacote no banco, no Docker
-curl -X POST http://127.0.0.1:8001/v1/reload        # o Judge lê o pacote current de novo, sem reiniciar
+curl -X POST http://127.0.0.1:5001/v1/reload        # o Judge lê o pacote current de novo, sem reiniciar
 ```

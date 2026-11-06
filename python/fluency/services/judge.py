@@ -4,7 +4,7 @@ Fica fora de fluency/judge/ porque a camada HTTP não muda resultado e não entr
 está em data/contracts/judge/v1.json. Só recebe texto, nunca áudio (regra 1), não lê storage/ e não grava as
 respostas em log.
 
-Uso, de python/: JUDGE_PACK=<pasta> uv run --extra judge uvicorn fluency.services.judge:app --host 127.0.0.1 --port 8001
+Uso, de python/: JUDGE_PACK=<pasta> uv run --extra judge uvicorn fluency.services.judge:app --host 127.0.0.1 --port 5001
 Sem JUDGE_PACK, usa tmp/packs/current. Os limites do pedido mudam com JUDGE_ANSWER_MAX_CHARS, JUDGE_WORD_MAX_CHARS e
 JUDGE_ITEM_ID_MAX_CHARS (padrões em Limits); com um valor inválido, o serviço não sobe.
 """

@@ -495,7 +495,7 @@ O que o serviço de transcrição (`python/fluency/services/speech.py`) recebe e
 | `body_max_bytes` | 2.105.536 | Não se configura: `max_duration_ms × 34 + 65.536`. No pior caso, o FLAC guarda as amostras cruas, 32 bytes por ms a 16 kHz e 16 bits; mais 1/16 para os cabeçalhos dos quadros (o que cobre quadros de até 160 amostras; a libFLAC usa 1.152 ou mais) e 64 KiB para os metadados. É conferido antes de ler o corpo. |
 
 - **Para mudar o limite:** `SPEECH_MAX_DURATION_MS` no ambiente do serviço, antes do `uvicorn`. Sem a variável, ou com ela vazia, vale o padrão. Um valor que não seja um inteiro maior que zero impede a subida, e a mensagem diz a variável e o padrão. Ao subir, o serviço registra no log os limites em uso.
-- **Para rodar na máquina**, de `python/`: `SPEECH_ENGINE=scripted uv run --extra speech uvicorn fluency.services.speech:app --host 127.0.0.1 --port 8002`. Sem `SPEECH_ENGINE`, o serviço não sobe.
+- **Para rodar na máquina**, de `python/`: `SPEECH_ENGINE=scripted uv run --extra speech uvicorn fluency.services.speech:app --host 127.0.0.1 --port 5002`. Sem `SPEECH_ENGINE`, o serviço não sobe.
 
 **As fixtures** (`contracts/speech/fixtures/`) são só silêncio e senoide, nunca voz (regra 1). Saem de `python/tests/flac_writer.py`, um codificador FLAC mínimo só com a biblioteca padrão, então os bytes não dependem de biblioteca nenhuma e o decodificador do serviço é conferido contra um codificador independente. Um teste compara cada arquivo com o gerador, byte a byte. Para gravar de novo, de `python/`: `uv run python tests/flac_writer.py` (com `--check`, só confere).
 

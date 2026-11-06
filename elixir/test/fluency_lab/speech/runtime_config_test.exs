@@ -17,13 +17,13 @@ defmodule FluencyLab.Speech.RuntimeConfigTest do
   test "sem SPEECH_URL, a porta do serviço roteirizado nesta máquina" do
     System.delete_env("SPEECH_URL")
 
-    assert base_url() == "http://127.0.0.1:8002"
+    assert base_url() == "http://127.0.0.1:5002"
   end
 
   test "com SPEECH_URL, o valor dele" do
-    System.put_env("SPEECH_URL", "http://speech:8000")
+    System.put_env("SPEECH_URL", "http://speech:5002")
 
-    assert base_url() == "http://speech:8000"
+    assert base_url() == "http://speech:5002"
   end
 
   defp base_url do

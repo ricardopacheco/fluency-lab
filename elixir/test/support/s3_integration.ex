@@ -1,13 +1,13 @@
 defmodule FluencyLab.S3Integration do
   @moduledoc """
   O que os testes de `:integration` do S3 repetem: o cliente de verdade no lugar do Mox, contra o VersityGW de
-  testes, com o endereço e as chaves fixas de `config/test.exs` (`127.0.0.1:8004`), e um bucket só do teste,
+  testes, com o endereço e as chaves fixas de `config/test.exs` (`127.0.0.1:5004`), e um bucket só do teste,
   criado no `setup` e esvaziado e apagado no fim, porque o sandbox reaproveita os números das tentativas.
 
   O VersityGW de testes sobe da raiz do repositório, com as mesmas chaves:
 
       mkdir -p tmp/elixir-test/s3
-      bin/mise-local exec -- sh -c 'ROOT_ACCESS_KEY_ID=fluency-lab-test ROOT_SECRET_ACCESS_KEY=fluency-lab-test-secret exec versitygw --port 127.0.0.1:8004 --quiet posix --fsync --nometa tmp/elixir-test/s3'
+      bin/mise-local exec -- sh -c 'ROOT_ACCESS_KEY_ID=fluency-lab-test ROOT_SECRET_ACCESS_KEY=fluency-lab-test-secret exec versitygw --port 127.0.0.1:5004 --quiet posix --fsync --nometa tmp/elixir-test/s3'
   """
 
   import ExUnit.Assertions
@@ -23,7 +23,7 @@ defmodule FluencyLab.S3Integration do
     Application.put_env(:fluency_lab, Storage, impl: S3, bucket: bucket)
 
     assert S3.create_bucket() == :ok,
-           "o VersityGW de testes não respondeu em 127.0.0.1:8004 (veja FluencyLab.S3Integration)"
+           "o VersityGW de testes não respondeu em 127.0.0.1:5004 (veja FluencyLab.S3Integration)"
 
     on_exit(fn ->
       Application.put_env(:fluency_lab, Storage, impl: S3, bucket: bucket)

@@ -34,14 +34,14 @@ ENV PYTHONPATH=/srv/python \
     PYTHONDONTWRITEBYTECODE=1 \
     JUDGE_PACK=/packs/current
 
-EXPOSE 8000
+EXPOSE 5001
 
 # Dá 503 sem pacote válido, e o urlopen falha com isso. Sem curl, para a imagem não ganhar um pacote só para isto.
 HEALTHCHECK --interval=30s --timeout=5s --start-period=20s --retries=3 \
-    CMD ["/srv/python/.venv/bin/python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/v1/health', timeout=3)"]
+    CMD ["/srv/python/.venv/bin/python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:5001/v1/health', timeout=3)"]
 
 # 0.0.0.0 abre a porta dentro do contêiner; quem a limita a 127.0.0.1 é o docker-compose.yml.
-CMD ["/srv/python/.venv/bin/uvicorn", "fluency.services.judge:app", "--host", "0.0.0.0", "--port", "8000"]
+CMD ["/srv/python/.venv/bin/uvicorn", "fluency.services.judge:app", "--host", "0.0.0.0", "--port", "5001"]
 
 # App: fica por último, para continuar sendo o alvo padrão de um docker build sem --target.
 FROM ${ELIXIR_IMAGE} AS app-build
@@ -92,11 +92,11 @@ USER app
 # O pacote vem do volume, como no Judge (JUDGE_PACK).
 ENV LANG=C.UTF-8 \
     PHX_SERVER=true \
-    PORT=4000 \
+    PORT=5000 \
     LISTEN_IP=0.0.0.0 \
     DATABASE_PATH=/storage/db/fluency_lab.db \
     CONTENT_PACK=/packs/current
 
-EXPOSE 4000
+EXPOSE 5000
 
 CMD ["bin/fluency_lab", "start"]

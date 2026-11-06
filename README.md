@@ -39,9 +39,10 @@ fluency-lab/
 ├── .claude/agents/  agentes especializados: Elixir/Erlang, Python e banco de dados
 ├── CLAUDE.md        acordo de trabalho com o Claude e regras do projeto
 ├── Dockerfile e docker-compose.yml   os serviços, um alvo por serviço
-├── .env.example     modelo do .env, que guarda os segredos fora do git
-└── bin/mise-local e mise.toml        versões fixas do uv, do Erlang, do Elixir e do VersityGW, instaladas em
-                                      tmp/, e o .env carregado em todo comando
+├── .env.example     modelo do .env, com valores padrão que já funcionam
+├── Procfile         os serviços e o app fora do Docker, pelo overmind
+└── bin/mise-local e mise.toml        versões fixas do uv, do Erlang, do Elixir, do VersityGW e do overmind,
+                                      instaladas em tmp/, e o .env carregado em todo comando
 ```
 
 Os formatos dos dados estão no [`data/README.md`](data/README.md), e o uso do app, no [`elixir/README.md`](elixir/README.md).
@@ -107,8 +108,8 @@ Todos os comandos rodam da raiz do repositório.
    ```
 6. **Conferir:**
    ```bash
-   curl http://127.0.0.1:8001/v1/health   # o Judge, com a versão do pacote
-   curl http://127.0.0.1:4000/health      # o app
+   curl http://127.0.0.1:5001/v1/health   # o Judge, com a versão do pacote
+   curl http://127.0.0.1:5000/health      # o app
    docker compose ps                      # o s3 aparece como healthy; ele não tem porta fora do Compose
    ```
 
@@ -123,7 +124,7 @@ PYTHONPATH=python python3 -B -m fluency.content.make_pack   # se o conteúdo ou 
 docker compose up --build -d
 docker compose exec app bin/fluency_lab eval "FluencyLab.Release.load_content()"
 ```
-A carga avisa se o Judge estiver noutro pacote, e nada é julgado até os dois baterem. Para o Judge ler um pacote novo sem reiniciar, use `curl -X POST http://127.0.0.1:8001/v1/reload`.
+A carga avisa se o Judge estiver noutro pacote, e nada é julgado até os dois baterem. Para o Judge ler um pacote novo sem reiniciar, use `curl -X POST http://127.0.0.1:5001/v1/reload`.
 
 **Se o Docker já rodou com o banco em `storage/fluency_lab.db`:** o app agora monta só `storage/db`. Antes de subir, pare tudo e mova o banco com o `-wal` e o `-shm`, se existirem:
 ```bash
@@ -142,7 +143,8 @@ Mover é melhor que recarregar o pacote num banco novo: nada do histórico se pe
 | git | recente | Versionar |
 | mise | recente, em qualquer pasta do `PATH` | Instala as versões fixas do `mise.toml` em `tmp/mise`, por `bin/mise-local` |
 | Python | 3.14, do sistema (`/usr/bin` ou `/usr/local/bin`) | Scripts de conteúdo e dados, só com a biblioteca padrão. O uv usa este Python. |
-| uv, Erlang, Elixir e VersityGW | 0.13.6, 29.1.2, 1.20.5-otp-29 e 1.10.0, fixos no `mise.toml` | Testes e serviços Python; o app na máquina; o S3 local da voz |
+| uv, Erlang, Elixir, VersityGW e overmind | 0.13.6, 29.1.2, 1.20.5-otp-29, 1.10.0 e 2.5.1, fixos no `mise.toml` | Testes e serviços Python; o app na máquina; o S3 local da voz; o `Procfile` fora do Docker |
+| tmux | recente, do sistema | O overmind roda cada processo do `Procfile` numa janela dele |
 | Docker | recente | Os serviços em contêiner |
 | Disco | 1,5 GB (downloads básicos); uns 30 GB com tudo | `tmp/downloads/` |
 
@@ -171,17 +173,17 @@ Mover é melhor que recarregar o pacote num banco novo: nada do histórico se pe
    python3 -B -m fluency.content.validate_contractions
    python3 -B -m fluency.content.eval_linters            # com --scan 3000000, uns 4 min
    ```
-5. **Gerar o pacote e subir os serviços e o app,** cada um num terminal, a partir do segundo comando:
+5. **Gerar o pacote, preparar o banco e subir tudo.** O `make_pack` roda quando o conteúdo ou o julgamento mudam, e o `mix setup` e o `mix content.load`, na primeira vez e a cada pacote novo. O resto fica no `Procfile`, que o overmind sobe fora do Docker, com o Judge na 5001, a transcrição de teste na 5002, o VersityGW na 5003 e o app na 5000:
    ```bash
    bin/mise-local exec -- sh -c 'PYTHONPATH=python python3 -B -m fluency.content.make_pack'
-   bin/mise-local exec -- sh -c 'cd python && uv run --extra judge uvicorn fluency.services.judge:app --host 127.0.0.1 --port 8001'
-   bin/mise-local exec -- sh -c 'cd python && SPEECH_ENGINE=scripted uv run --extra speech uvicorn fluency.services.speech:app --host 127.0.0.1 --port 8002'
-   bin/mise-local exec -- versitygw --port 127.0.0.1:8003 --health /health --quiet posix --fsync --nometa storage/s3
-   bin/mise-local exec -- sh -c 'cd elixir && mix setup && mix content.load && mix phx.server'
+   bin/mise-local exec -- sh -c 'cd elixir && mix setup && mix content.load'
+   bin/mise-local exec -- overmind start
    ```
-   - **O drill** fica em `http://127.0.0.1:4000/drill`, e o teste no navegador está no [README do app](elixir/README.md#a-tela-do-drill).
-   - **A voz é o padrão na máquina,** pelo `SPEECH_URL` e o `S3_URL` do `.env`. O banco é `storage/fluency_lab_dev_voice.db`, e o áudio vai ao VersityGW na 8003, com os dados em `storage/s3` e as chaves do `.env`, que o `mise.toml` repassa com os nomes que ele lê. O bucket é criado pelo app ao subir, e as opções do VersityGW são as do `docker-compose.yml` ([05](docs/05-arquitetura.md#dados-e-backup)). A transcrição de teste, na 8002, recusa o áudio do navegador por falta do roteiro: o FLAC gravado de verdade só passa pela transcrição com os modelos, no Dell.
-   - **Para a resposta digitada,** comente o `SPEECH_URL` e o `S3_URL` no `.env`. O banco volta a ser `storage/fluency_lab_dev.db`, e a transcrição e o VersityGW não são precisos. Um `DATABASE_PATH` troca o banco nos dois casos.
+   - **O overmind** pede o tmux da máquina. `overmind connect app` mostra um processo, `overmind restart app` o reinicia, e Ctrl+C para tudo.
+   - **Com o Docker de pé,** o Judge dele já ocupa a 5001: suba sem o da máquina, com `overmind start -l speech,s3,app`.
+   - **O drill** fica em `http://127.0.0.1:5000/drill`, e o teste no navegador está no [README do app](elixir/README.md#a-tela-do-drill).
+   - **A voz é o padrão na máquina,** pelo `SPEECH_URL` e o `S3_URL` do `.env`. O banco é `storage/fluency_lab_dev_voice.db`, e o áudio vai ao VersityGW na 5003, com os dados em `storage/s3` e as chaves do `.env`, que o `mise.toml` repassa com os nomes que ele lê. O bucket é criado pelo app ao subir, e as opções do VersityGW são as do `docker-compose.yml` ([05](docs/05-arquitetura.md#dados-e-backup)). A transcrição de teste, na 5002, recusa o áudio do navegador por falta do roteiro: o FLAC gravado de verdade só passa pela transcrição com os modelos, no Dell.
+   - **Para a resposta digitada,** comente o `SPEECH_URL` e o `S3_URL` no `.env`. O banco volta a ser `storage/fluency_lab_dev.db`, e a transcrição e o VersityGW não são precisos: `overmind start -l judge,app`. Um `DATABASE_PATH` troca o banco nos dois casos.
    - **O dia de estudo** vira à meia-noite em `APP_TIMEZONE`, e o padrão é `America/Sao_Paulo`.
    - **Os limites do pedido ao Judge** mudam com `JUDGE_ANSWER_MAX_CHARS`, `JUDGE_WORD_MAX_CHARS` e `JUDGE_ITEM_ID_MAX_CHARS` ([`data/README.md`](data/README.md)).
 6. **Rodar os testes:**
@@ -190,10 +192,10 @@ Mover é melhor que recarregar o pacote num banco novo: nada do histórico se pe
    bin/mise-local exec -- sh -c 'cd elixir && mix test'                       # sem nada externo
    bin/mise-local exec -- sh -c 'cd elixir && mix test --include integration' # com os três serviços de pé
    ```
-   - **O `:integration` precisa** do Judge na 8001 e da transcrição de teste na 8002, como no passo 5, e do VersityGW de testes na 8004, com os dados em `tmp/elixir-test/s3` e as chaves fixas de `elixir/config/test.exs`, que só existem nele:
+   - **O `:integration` precisa** do Judge na 5001 e da transcrição de teste na 5002, como no passo 5, e do VersityGW de testes na 5004, com os dados em `tmp/elixir-test/s3` e as chaves fixas de `elixir/config/test.exs`, que só existem nele:
      ```bash
      mkdir -p tmp/elixir-test/s3
-     bin/mise-local exec -- sh -c 'ROOT_ACCESS_KEY_ID=fluency-lab-test ROOT_SECRET_ACCESS_KEY=fluency-lab-test-secret exec versitygw --port 127.0.0.1:8004 --quiet posix --fsync --nometa tmp/elixir-test/s3'
+     bin/mise-local exec -- sh -c 'ROOT_ACCESS_KEY_ID=fluency-lab-test ROOT_SECRET_ACCESS_KEY=fluency-lab-test-secret exec versitygw --port 127.0.0.1:5004 --quiet posix --fsync --nometa tmp/elixir-test/s3'
      ```
    - **A recarga do Judge** só é testada se o pacote `current` for o que ele já carregou.
 

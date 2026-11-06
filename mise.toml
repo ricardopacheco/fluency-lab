@@ -5,6 +5,8 @@ erlang = "29.1.2"
 elixir = "1.20.5-otp-29"
 # O S3 local do desenvolvimento com voz e dos testes. Casa com a imagem do serviço s3, no docker-compose.yml.
 "github:versity/versitygw" = "1.10.0"
+# Sobe os processos do Procfile, fora do Docker. Pede o tmux da máquina.
+"github:DarthSim/overmind" = "2.5.1"
 
 [env]
 # O .env da raiz, o mesmo do docker-compose.yml, em todo comando do bin/mise-local (.env.example). Sem ele, o
@@ -13,6 +15,8 @@ _.file = ".env"
 # As chaves do S3 com os nomes que o VersityGW da máquina lê; sem o .env, ficam vazias.
 ROOT_ACCESS_KEY_ID = "{{ env.S3_ACCESS_KEY_ID | default(value='') }}"
 ROOT_SECRET_ACCESS_KEY = "{{ env.S3_SECRET_ACCESS_KEY | default(value='') }}"
+# O overmind não dá uma porta a cada processo: as portas são as do Procfile.
+OVERMIND_NO_PORT = "1"
 # O uv guarda o cache dentro do projeto e usa o Python 3.14 da máquina, sem baixar outro.
 UV_CACHE_DIR = "{{config_root}}/tmp/uv-cache"
 UV_PYTHON_DOWNLOADS = "never"

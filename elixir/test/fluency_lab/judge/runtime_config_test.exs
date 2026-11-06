@@ -15,13 +15,13 @@ defmodule FluencyLab.Judge.RuntimeConfigTest do
   test "sem JUDGE_URL, a porta que o docker-compose.yml publica nesta máquina" do
     System.delete_env("JUDGE_URL")
 
-    assert base_url() == "http://127.0.0.1:8001"
+    assert base_url() == "http://127.0.0.1:5001"
   end
 
   test "com JUDGE_URL, o valor dele" do
-    System.put_env("JUDGE_URL", "http://judge:8000")
+    System.put_env("JUDGE_URL", "http://judge:5001")
 
-    assert base_url() == "http://judge:8000"
+    assert base_url() == "http://judge:5001"
   end
 
   defp base_url do

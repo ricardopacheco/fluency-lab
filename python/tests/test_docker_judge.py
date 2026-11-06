@@ -165,7 +165,7 @@ def test_os_dois_alvos_dizem_onde_esta_o_pacote():
 def test_servico_judge_no_compose():
     block = judge_block()
     assert "target: judge" in block
-    assert '- "127.0.0.1:8001:8000"' in block
+    assert '- "127.0.0.1:5001:5001"' in block
     assert "- ./tmp/packs:/packs:ro" in block
     assert "JUDGE_PACK: /packs/current" in block
     assert "./storage" not in block.replace("Sem ./storage", "")

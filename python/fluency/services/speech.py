@@ -4,7 +4,7 @@ Só leva o corpo ao fluency.speech, que confere, decodifica e chama o motor. Por
 speech_code_sha256. O contrato está em data/contracts/speech/v1.json. Recebe só o áudio, sem o item nem a resposta
 esperada; não lê nem grava arquivo; e não põe áudio nem texto em log, erro ou traceback (regra 1).
 
-Uso, de python/: SPEECH_ENGINE=scripted uv run --extra speech uvicorn fluency.services.speech:app --host 127.0.0.1 --port 8002
+Uso, de python/: SPEECH_ENGINE=scripted uv run --extra speech uvicorn fluency.services.speech:app --host 127.0.0.1 --port 5002
 SPEECH_ENGINE escolhe o motor (hoje só há o scripted, o falso, que lê o texto do cabeçalho X-Fake-Transcript).
 SPEECH_MAX_DURATION_MS muda o limite de duração (padrão em Limits), e o do corpo sai dele. Sem motor, ou com um valor
 inválido, o serviço não sobe.

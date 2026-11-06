@@ -6,7 +6,7 @@ O `AGENTS.md` veio do gerador do Phoenix (`mix phx.new`) e traz as convenções 
 
 ## Judge
 
-`FluencyLab.Judge` fala com o serviço de julgamento, pelo contrato [`data/contracts/judge/v1.json`](../data/contracts/judge/v1.json). O endereço vem de `JUDGE_URL`, e o padrão é `http://127.0.0.1:8001`. Nos testes, a implementação é o `FluencyLab.Judge.Mock` (Mox), e `FluencyLab.JudgeContract` traz o que cada exemplo do contrato deve devolver.
+`FluencyLab.Judge` fala com o serviço de julgamento, pelo contrato [`data/contracts/judge/v1.json`](../data/contracts/judge/v1.json). O endereço vem de `JUDGE_URL`, e o padrão é `http://127.0.0.1:5001`. Nos testes, a implementação é o `FluencyLab.Judge.Mock` (Mox), e `FluencyLab.JudgeContract` traz o que cada exemplo do contrato deve devolver.
 
 | Função | Sucesso | Erros |
 |---|---|---|
@@ -165,12 +165,12 @@ Attempts.record_attempt(%{
   - sem bucket e sem tentativa com áudio, o app o cria (o 409 conta como criado); com tentativas, não cria, e o erro vai para o log;
   - lista `attempts/` página a página e apaga a sobra pelo `forget/1`. Uma chave fora do padrão só é contada, e com mais de 10 sobras nenhuma sai;
   - enquanto o S3 não responde, cada passo tenta de novo a cada 1 s, num total de 30 s. Esgotado o tempo, ou numa falha, o erro vai para o log, e a subida continua.
-- **Nos testes de unidade,** o `Storage.Mock`. Os de `:integration` (`test/fluency_lab/storage/s3_integration_test.exs` e `test/fluency_lab/recordings/integration_test.exs`) usam o VersityGW de testes, em `127.0.0.1:8004`, com o endereço e as chaves fixas de `config/test.exs` (`fluency-lab-test` e `fluency-lab-test-secret`), e um bucket por teste (`FluencyLab.S3Integration`), porque o sandbox reaproveita os números das tentativas. Os testes não leem `S3_URL` nem as credenciais do ambiente.
+- **Nos testes de unidade,** o `Storage.Mock`. Os de `:integration` (`test/fluency_lab/storage/s3_integration_test.exs` e `test/fluency_lab/recordings/integration_test.exs`) usam o VersityGW de testes, em `127.0.0.1:5004`, com o endereço e as chaves fixas de `config/test.exs` (`fluency-lab-test` e `fluency-lab-test-secret`), e um bucket por teste (`FluencyLab.S3Integration`), porque o sandbox reaproveita os números das tentativas. Os testes não leem `S3_URL` nem as credenciais do ambiente.
 
 ```bash
-# Da raiz do repositório: o VersityGW de testes, na porta 8004, com as chaves fixas de config/test.exs.
+# Da raiz do repositório: o VersityGW de testes, na porta 5004, com as chaves fixas de config/test.exs.
 mkdir -p tmp/elixir-test/s3
-bin/mise-local exec -- sh -c 'ROOT_ACCESS_KEY_ID=fluency-lab-test ROOT_SECRET_ACCESS_KEY=fluency-lab-test-secret exec versitygw --port 127.0.0.1:8004 --quiet posix --fsync --nometa tmp/elixir-test/s3'
+bin/mise-local exec -- sh -c 'ROOT_ACCESS_KEY_ID=fluency-lab-test ROOT_SECRET_ACCESS_KEY=fluency-lab-test-secret exec versitygw --port 127.0.0.1:5004 --quiet posix --fsync --nometa tmp/elixir-test/s3'
 ```
 
 ## Speech
@@ -209,7 +209,7 @@ bin/mise-local exec -- sh -c 'ROOT_ACCESS_KEY_ID=fluency-lab-test ROOT_SECRET_AC
 - **O que o cliente confere na resposta:** a regra das palavras do contrato (em ordem, sem sobreposição, entre 0 e a duração, e `text` igual às palavras juntadas por um espaço) e a duração, que precisa ser a do áudio enviado. Campo novo é compatível e fica de fora.
 - **A origem falsa:** o cliente recusa `origin: "fake"`, na transcrição e na saúde, sem `fake_allowed?()`. Assim, uma release apontada para o serviço falso nunca grava tentativa. O `Attempts` confere a mesma permissão.
 - **Sem retentativa**, nem no `GET`, e sem redirecionamento, como o `Judge`.
-- **O endereço** vem de `SPEECH_URL`, e o padrão é `http://127.0.0.1:8002`, a porta do serviço roteirizado nesta máquina.
+- **O endereço** vem de `SPEECH_URL`, e o padrão é `http://127.0.0.1:5002`, a porta do serviço roteirizado nesta máquina.
 
 **A fala do usuário não vai para log, erro nem `inspect`.** O `%Audio{}` mostra só a duração; o `%Transcription{}`, só a origem; o `%Transcript{}`, só `time_step_ms`, porque o nome do modelo é texto livre do serviço; e o `%Word{}`, só os tempos. O cliente não usa o `Logger` nem levanta exceção com o áudio ou o texto. O `test/fluency_lab/speech/privacy_test.exs` confere com um serviço que devolve a fala em todos os campos.
 
@@ -223,11 +223,11 @@ bin/mise-local exec -- sh -c 'ROOT_ACCESS_KEY_ID=fluency-lab-test ROOT_SECRET_AC
 
 **Os testes:** `FluencyLab.SpeechContract`, em `test/support/`, traz o que cada exemplo do contrato deve devolver, e as fixtures do contrato (`data/contracts/speech/fixtures/`), todas sintéticas, silêncio ou senoide, nunca voz. Os exemplos passam pelo cliente com um `plug` e pela fachada com o `Speech.Mock` (Mox), e um teste compara os `fields` do contrato com os structs. Os de `:integration` rodam os exemplos do estado `ready` contra o serviço roteirizado, em `SPEECH_URL`; os de carregando, indisponível e falhando ficam no `plug`. O texto de cada transcrição vai no cabeçalho `X-Fake-Transcript`, que o cliente nunca manda sozinho: os testes o passam nas opções do `Req`, com `SpeechContract.fake_header(display, proof)`, que é `%{display: d, proof: p} |> Jason.encode!() |> Base.url_encode64(padding: false)`.
 
-O `mix test --include integration` roda os do `Judge` e os da transcrição juntos, então pede os dois serviços de pé: o `Judge` na 8001, com o pacote do disco, e o roteirizado na 8002.
+O `mix test --include integration` roda os do `Judge` e os da transcrição juntos, então pede os dois serviços de pé: o `Judge` na 5001, com o pacote do disco, e o roteirizado na 5002.
 
 ```bash
-# Da raiz do repositório: o serviço roteirizado, na porta 8002.
-bin/mise-local exec -- sh -c 'cd python && SPEECH_ENGINE=scripted uv run --extra speech uvicorn fluency.services.speech:app --host 127.0.0.1 --port 8002'
+# Da raiz do repositório: o serviço roteirizado, na porta 5002.
+bin/mise-local exec -- sh -c 'cd python && SPEECH_ENGINE=scripted uv run --extra speech uvicorn fluency.services.speech:app --host 127.0.0.1 --port 5002'
 ```
 
 ## Drills
@@ -308,11 +308,11 @@ Todas aceitam `now:`, um instante em UTC, para os testes.
 - **"É a mesma frase":** uma regra só, em `FluencyLab.Drills.Phrase`, para não repetir a forma que o usuário disse, para comparar a fala com a resposta e para o riscado: a caixa e a pontuação não contam, o apóstrofo curvo vale o reto, e o hífen vale espaço (`well-known` é `well known`). No riscado, uma palavra com hífen que muda em parte é riscada ou trocada inteira.
 - **A sessão desatualizada:** `{:pack_changed, _}` e `{:stale_session, _}` mostram um aviso breve e passam ao próximo item, sem gravar.
 
-**Para testar na máquina:** com o `.env` copiado do `.env.example`, a voz é o padrão. O `SPEECH_URL` e o `S3_URL` dele ligam o `Speech.HTTP` e o S3, o drill grava num banco à parte (`storage/fluency_lab_dev_voice.db`), e o áudio vai ao VersityGW desta máquina, na 8003. Os comandos, com o Judge, a transcrição de teste e o VersityGW, estão no [README da raiz](../README.md#desenvolvimento), passo 5. A transcrição de teste recusa o áudio do navegador por falta do roteiro, então o FLAC gravado de verdade só passa pela transcrição com os modelos, no Dell.
+**Para testar na máquina:** com o `.env` copiado do `.env.example`, a voz é o padrão. O `SPEECH_URL` e o `S3_URL` dele ligam o `Speech.HTTP` e o S3, o drill grava num banco à parte (`storage/fluency_lab_dev_voice.db`), e o áudio vai ao VersityGW desta máquina, na 5003. Os comandos, com o Judge, a transcrição de teste e o VersityGW, estão no [README da raiz](../README.md#desenvolvimento), passo 5. A transcrição de teste recusa o áudio do navegador por falta do roteiro, então o FLAC gravado de verdade só passa pela transcrição com os modelos, no Dell.
 
 **Com a resposta digitada,** comentando as duas variáveis no `.env`, o `Speech` é o falso, e só o Judge precisa estar de pé. `a|b` faz as duas transcrições divergirem, e um campo vazio é não reconhecido. As tentativas ficam só no banco de desenvolvimento, em `storage/fluency_lab_dev.db`, e nunca se misturam às de voz.
 
-Abra `http://127.0.0.1:4000/drill`.
+Abra `http://127.0.0.1:5000/drill`.
 
 **A fala fora dos logs:** o campo `answer` está em `filter_parameters` (`config/config.exs`), e `FluencyLabWeb.LogPrivacy` tira a fala do relatório de crash de um LiveView, depois de montado ou no `mount` conectado, cuja última mensagem é a do join. A fala da dica reaberta só é desenhada com o LiveView conectado, como o campo: a primeira resposta, em HTML puro, não passa pelo tradutor. Os testes estão em `test/fluency_lab_web/live/drill_privacy_test.exs`. Um novo evento que carregue a fala precisa de um parâmetro com `answer` no nome ou de uma linha nova no filtro.
 

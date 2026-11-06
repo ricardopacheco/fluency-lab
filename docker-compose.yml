@@ -12,9 +12,9 @@ services:
       PHX_HOST: ${PHX_HOST:-127.0.0.1}
       # O dia de estudo vira à meia-noite neste fuso, seja qual for o do contêiner.
       APP_TIMEZONE: ${APP_TIMEZONE:-America/Sao_Paulo}
-      JUDGE_URL: http://judge:8000
+      JUDGE_URL: http://judge:5001
       # O S3 local, o serviço s3 abaixo, com as mesmas chaves dele.
-      S3_URL: http://s3:7070
+      S3_URL: http://s3:5003
       S3_ACCESS_KEY_ID: ${S3_ACCESS_KEY_ID:?defina em .env; veja .env.example}
       S3_SECRET_ACCESS_KEY: ${S3_SECRET_ACCESS_KEY:?defina em .env; veja .env.example}
       CONTENT_PACK: /packs/current
@@ -26,14 +26,14 @@ services:
         condition: service_started
     ports:
       # Só nesta máquina: a porta nunca fica aberta à rede.
-      - "127.0.0.1:4000:4000"
+      - "127.0.0.1:5000:5000"
     volumes:
       # Só o banco: o áudio chega pelo S3, e o S3 nunca vê o banco (docs/05, "Dados e backup").
       - ./storage/db:/storage/db
       # Só os pacotes, sem escrita: a carga lê daqui (docs/03, "Regras da carga").
       - ./tmp/packs:/packs:ro
     healthcheck:
-      test: ["CMD", "curl", "--fail", "--silent", "--show-error", "http://127.0.0.1:4000/health"]
+      test: ["CMD", "curl", "--fail", "--silent", "--show-error", "http://127.0.0.1:5000/health"]
       interval: 30s
       timeout: 5s
       retries: 3
@@ -52,7 +52,7 @@ services:
       JUDGE_ITEM_ID_MAX_CHARS: ${JUDGE_ITEM_ID_MAX_CHARS:-}
     ports:
       # Só nesta máquina: o app na máquina e os testes :integration usam esta porta.
-      - "127.0.0.1:8001:8000"
+      - "127.0.0.1:5001:5001"
     volumes:
       # Só os pacotes, sem escrita. Sem ./storage: o Judge nunca enxerga áudio nem o banco (Regra 1).
       - ./tmp/packs:/packs:ro
@@ -67,7 +67,7 @@ services:
     user: ${APP_USER:-${APP_UID:-1000}}
     # --fsync: só confirma o envio com o arquivo no disco, como o banco. --nometa: a pasta guarda só os
     # arquivos, sem metadados em atributos do disco; o Content-MD5 continua conferido no envio.
-    command: ["--port", ":7070", "--health", "/health", "--quiet", "posix", "--fsync", "--nometa", "/data"]
+    command: ["--port", ":5003", "--health", "/health", "--quiet", "posix", "--fsync", "--nometa", "/data"]
     environment:
       ROOT_ACCESS_KEY_ID: ${S3_ACCESS_KEY_ID:?defina em .env; veja .env.example}
       ROOT_SECRET_ACCESS_KEY: ${S3_SECRET_ACCESS_KEY:?defina em .env; veja .env.example}
@@ -76,7 +76,7 @@ services:
       # Só os objetos, cada um um arquivo comum. Sem o banco.
       - ./storage/s3:/data
     healthcheck:
-      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:7070/health"]
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:5003/health"]
       interval: 30s
       timeout: 5s
       retries: 3

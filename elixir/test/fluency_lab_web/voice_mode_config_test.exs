@@ -22,7 +22,7 @@ defmodule FluencyLabWeb.VoiceModeConfigTest do
   }
 
   @s3_env %{
-    "S3_URL" => "http://s3:7070",
+    "S3_URL" => "http://s3:5003",
     "S3_ACCESS_KEY_ID" => "chave",
     "S3_SECRET_ACCESS_KEY" => "segredo-do-s3"
   }
@@ -63,7 +63,7 @@ defmodule FluencyLabWeb.VoiceModeConfigTest do
   end
 
   test "com SPEECH_URL, o desenvolvimento e a release gravam" do
-    System.put_env("SPEECH_URL", "http://127.0.0.1:8002")
+    System.put_env("SPEECH_URL", "http://127.0.0.1:5002")
     System.put_env(@s3_env)
 
     assert speech(:dev) == Speech.HTTP
@@ -81,14 +81,14 @@ defmodule FluencyLabWeb.VoiceModeConfigTest do
     end
 
     test "com a voz, o endereço e as credenciais vêm só das três variáveis" do
-      System.put_env("SPEECH_URL", "http://speech:8000")
+      System.put_env("SPEECH_URL", "http://speech:5002")
       System.put_env(@s3_env)
 
       for env <- [:dev, :prod] do
         assert storage(env) == Storage.S3
 
         assert s3(env) == [
-                 url: "http://s3:7070",
+                 url: "http://s3:5003",
                  access_key_id: "chave",
                  secret_access_key: "segredo-do-s3"
                ]
@@ -96,7 +96,7 @@ defmodule FluencyLabWeb.VoiceModeConfigTest do
     end
 
     test "com a voz, faltando uma das três, a subida falha, no desenvolvimento e na release" do
-      System.put_env("SPEECH_URL", "http://speech:8000")
+      System.put_env("SPEECH_URL", "http://speech:5002")
 
       for env <- [:dev, :prod], missing <- Map.keys(@s3_env), value <- [nil, ""] do
         System.put_env(@s3_env)
@@ -111,17 +111,17 @@ defmodule FluencyLabWeb.VoiceModeConfigTest do
     end
 
     test "nos testes, o Mox, e o cliente aponta só o VersityGW de testes, sem ler as variáveis" do
-      System.put_env("SPEECH_URL", "http://127.0.0.1:8002")
+      System.put_env("SPEECH_URL", "http://127.0.0.1:5002")
       System.put_env(@s3_env)
 
       assert storage(:test) == Storage.Mock
-      assert s3(:test)[:url] == "http://127.0.0.1:8004"
+      assert s3(:test)[:url] == "http://127.0.0.1:5004"
       assert s3(:test)[:access_key_id] == "fluency-lab-test"
     end
   end
 
   test "nos testes, SPEECH_URL só aponta o serviço dos testes de :integration" do
-    System.put_env("SPEECH_URL", "http://127.0.0.1:8002")
+    System.put_env("SPEECH_URL", "http://127.0.0.1:5002")
 
     assert speech(:test) == Speech.Fake
   end
@@ -136,7 +136,7 @@ defmodule FluencyLabWeb.VoiceModeConfigTest do
   test "no desenvolvimento, a voz usa outro banco, e DATABASE_PATH vence os dois" do
     assert Path.basename(dev_database()) == "fluency_lab_dev.db"
 
-    System.put_env("SPEECH_URL", "http://127.0.0.1:8002")
+    System.put_env("SPEECH_URL", "http://127.0.0.1:5002")
     System.put_env(@s3_env)
     assert Path.basename(dev_database()) == "fluency_lab_dev_voice.db"
 

@@ -1,7 +1,7 @@
 defmodule FluencyLab.Speech.IntegrationTest do
   @moduledoc """
   Os pedidos do contrato contra o serviço de transcrição roteirizado (`SPEECH_ENGINE=scripted`), em
-  `SPEECH_URL`; por padrão, `http://127.0.0.1:8002`. Ele fica sempre pronto, então só rodam os exemplos do
+  `SPEECH_URL`; por padrão, `http://127.0.0.1:5002`. Ele fica sempre pronto, então só rodam os exemplos do
   estado `ready`: os outros (carregando, indisponível e falhando) ficam nos testes com `plug`.
 
   O áudio é o das fixtures do contrato, todas sintéticas, e o texto vai no `X-Fake-Transcript`. O serviço
