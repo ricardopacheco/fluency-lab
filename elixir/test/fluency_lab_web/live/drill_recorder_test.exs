@@ -101,7 +101,7 @@ defmodule FluencyLabWeb.DrillRecorderTest do
         assert has_one?(doc, "[phx-hook=Recorder] [data-action=#{action}]"), action
       end
 
-      for error <- ~w(insecure denied no_device busy unsupported empty encode) do
+      for error <- ~w(insecure denied no_device busy unsupported empty silent encode) do
         assert has_one?(doc, "[phx-hook=Recorder] [data-error=#{error}][hidden]"), error
       end
 

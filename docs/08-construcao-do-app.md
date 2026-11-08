@@ -286,7 +286,19 @@ Decisões do usuário, 2026-11-06, sobre as propostas do agente de Elixir na fat
 - **"Guardado", e não "gravado", nas mensagens:** "nada foi gravado" seria ambíguo numa tela de gravação.
 - **Uma reconexão** não perde a gravação ainda não enviada: o id do gravador sai do item e da última tentativa dele que a sessão viu, e não do `form_key`, que volta a 0 quando o LiveView se reconecta. O id muda quando o banco tem outra tentativa do item ou quando o item muda.
 - **A barra de progresso** mostra o envio e, depois, corre sem número até o resultado, porque a parte demorada é a transcrição, e não o envio. O visual é o da barra de progresso do drill, e a variante entra no Design System, em `prototyping/`. Para o leitor de tela, ela diz "Checking your answer…" ("Conferindo a resposta…").
+- **A gravação só com zeros** não vai para a revisão: a tela diz que nenhum som foi captado e pede para conferir se o microfone não está no mudo. É o que entrega um microfone mudo no sistema, como no teste do PC, e sem o aviso a gravação muda seria guardada no benchmark e viraria "não reconhecida" no drill (usuário, 2026-11-08). Vale só o zero exato: um limite para "baixo demais" seria um palpite sem dados.
 - **O FLAC que não pôde ser preparado:** a mensagem pede para enviar de novo ou gravar outra vez, e não "tentar de novo", para não se confundir com o botão *Try again*, que descarta a gravação.
+
+### O roteiro do benchmark
+
+Decisões do usuário, 2026-11-08, sobre as propostas dos agentes na fatia 2b da voz ([07](07-pontos-em-aberto.md), itens 8 e 62). A tela `/benchmark` grava as 119 frases do [`RECORDING.md`](../data/golden-set/RECORDING.md), lidas exatamente como estão, inclusive com os erros, pelo mesmo gravador do drill. É uma prova para escolher os modelos de transcrição, e não estudo: nada vira tentativa nem conta.
+
+- **As frases chegam ao app por uma cópia,** `elixir/priv/benchmark.jsonl`, com o ID e o texto, gerada pelo `render.py` e lida ao compilar, porque o build do Docker só enxerga `elixir/`. Um teste sem tag confere a cópia com as frases de `stt_risk` do `items.jsonl`. O pacote de conteúdo continua sem o conjunto de referência ([`data/README.md`](../data/README.md)).
+- **O áudio fica no bucket do banco, no prefixo `benchmark/`,** com a chave `benchmark/<ID>/<sha256 do texto>.flac`: o sha256 em hexadecimal do texto em UTF-8, como está na cópia. A limpeza da subida só lista `attempts/`, e a criação do bucket só olha as tentativas, então as duas não veem esse prefixo. O backup leva tudo junto, porque o banco e o bucket são copiados juntos.
+- **Sem manifesto:** a chave diz a frase e o texto lido, e o FLAC traz a duração e o MD5 das amostras. Se o texto de uma frase mudar no `items.jsonl`, só ela volta a faltar, e o objeto antigo é ignorado; uma mudança só no gabarito (`errors`, `accepted`) não toca o áudio.
+- **Regravar sobrescreve.** Guardar a rodada antiga numa segunda rodada, meses depois, se decide se ela vier; os FLAC são arquivos comuns e podem ser copiados antes.
+- **O envio confere o cabeçalho do FLAC,** pelo `Audio.from_flac/1`, como no drill, e guarda, sem transcrição. O MD5 das amostras, que só o Python decodifica, é conferido pelo script do benchmark na fatia 4, que recusa o FLAC ruim para ser gravado de novo.
+- **A rodada que vale é a da produção,** gravada no celular, no Dell. No celular, o microfone pede HTTPS, e na produção o S3 só liga com o `SPEECH_URL`; os dois chegam na fatia 3.
 
 ### O fuso
 
@@ -324,7 +336,7 @@ Decidido pelo usuário em 2026-10-27 ([07](07-pontos-em-aberto.md), item 14).
   | `:requires_ai` | O `Speech` real e, na Fase 4, o `Tutor` | No Dell, com `mix test --include requires_ai` |
 
   As duas tags ficam excluídas por padrão em `test_helper.exs`. Assim nada fica esquecido como `:skip`: o teste existe e roda no lugar certo.
-- **Regressão dos modelos** (`:requires_ai`, no Dell): o benchmark de transcrição com as gravações do usuário (`score_stt.py`) roda de novo a cada troca de modelo de transcrição, e o conjunto de referência a cada troca de modelo ou de prompt do LLM. Os dois comparam as métricas com a última versão aprovada.
+- **Regressão dos modelos** (`:requires_ai`, no Dell): o benchmark de transcrição com as gravações do usuário ([acima](#o-roteiro-do-benchmark); `score_stt.py`) roda de novo a cada troca de modelo de transcrição, e o conjunto de referência a cada troca de modelo ou de prompt do LLM. Os dois comparam as métricas com a última versão aprovada.
 
 ### Configuração de regras de negócio
 

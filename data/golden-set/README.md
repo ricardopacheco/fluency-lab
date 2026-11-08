@@ -5,7 +5,7 @@ São **313 frases faladas** com gabarito: **143 com erro** e **170 corretas**. S
 ## Para que serve
 
 1. **Medir o corretor** (LLM local ou Claude): quantos erros ele pega e quantas vezes "corrige" o que estava certo.
-2. **Medir a transcrição:** se ela mantém os seus erros ou os corrige sem avisar. Para isso você grava o [RECORDING.md](RECORDING.md).
+2. **Medir a transcrição:** se ela mantém os seus erros ou os corrige sem avisar. Para isso você grava as frases do [RECORDING.md](RECORDING.md) na tela `/benchmark` do app.
 3. **Escolher modelos:** comparar candidatos com os mesmos números.
 
 ## Como foi desenhado
@@ -39,6 +39,7 @@ São **313 frases faladas** com gabarito: **143 com erro** e **170 corretas**. S
 | `inputs-batch-a.jsonl`, `inputs-batch-b.jsonl` | Entradas em dois lotes, sem os dois membros de um par no mesmo lote | Não (gerado) |
 | `prompts/correction-task.md` | Instruções da tarefa para os modelos | Não (gerado) |
 | `python/fluency/golden_set/` (fora desta pasta) | Validar, gerar e pontuar | — |
+| `elixir/priv/benchmark.jsonl` (fora desta pasta) | As frases do `RECORDING.md`, com o ID e o texto, para a tela `/benchmark` | Não (gerado) |
 | `results/` | Respostas e relatórios de cada avaliação | — |
 
 ## Formato de um item
@@ -106,7 +107,7 @@ Todas as proporções vêm com intervalo de confiança de 95% (Wilson). Com ~140
 
 ### Avaliar a transcrição
 
-1. Grave as frases do [RECORDING.md](RECORDING.md), um arquivo por frase.
+1. Grave as frases do [RECORDING.md](RECORDING.md) na tela `/benchmark` do app, que guarda cada uma em FLAC no S3 local, em `benchmark/<ID>/<sha256 do texto>.flac` ([docs/08](../../docs/08-construcao-do-app.md#o-roteiro-do-benchmark)).
 2. Transcreva com cada modelo e salve um JSONL com `{"id", "model", "transcript"}`.
 3. Pontue com `score_stt.py`.
 

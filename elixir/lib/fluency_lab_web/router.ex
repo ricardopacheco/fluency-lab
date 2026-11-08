@@ -22,6 +22,7 @@ defmodule FluencyLabWeb.Router do
 
     get "/", PageController, :home
     live "/drill", DrillLive
+    live "/benchmark", BenchmarkLive
   end
 
   # Other scopes may use custom stacks.

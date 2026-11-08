@@ -1,6 +1,6 @@
 # 10 — Andamento (onde paramos)
 
-**Atualizado em:** 2026-11-06.
+**Atualizado em:** 2026-11-08.
 
 Ao retomar, comece por aqui. Ao encerrar uma sessão, atualize este arquivo. Aqui ficam só o estado e o próximo passo. As decisões ficam em [07](07-pontos-em-aberto.md); o histórico, nos commits e nos arquivos de verificação (`verification-*.md`).
 
@@ -44,12 +44,12 @@ Ao retomar, comece por aqui. Ao encerrar uma sessão, atualize este arquivo. Aqu
    **A segunda entrega é a voz no drill** (item 62), na branch `feat/voz-no-drill`, para entrar como `v0.10.0`. O desenho foi aprovado em 2026-11-03 e está no item 62. A `v0.9.0` já está na `main`, com o README em Overview e Setup.
    - **As fatias:**
      1. ~~o contrato do serviço de transcrição, o serviço falso e o `Speech` real, mais as marcas `too_long` e `not_speech`~~: **feita** em 2026-11-03;
-     2. ~~(2a) o botão de gravar, o envio e as gravações em FLAC, no S3 local~~: **feita** em 2026-11-06, com o teste no Chrome pendente (abaixo); (2b) a tela do roteiro em `/benchmark`, **a próxima**. Convém olhar o cartão de uma fala de 60 s, que mostra o texto inteiro;
+     2. ~~(2a) o botão de gravar, o envio e as gravações em FLAC, no S3 local~~: **feita** em 2026-11-06, com o teste no Chrome pendente (abaixo); ~~(2b) a tela do roteiro em `/benchmark`~~: **feita** em 2026-11-08, com o teste no Chrome pendente (abaixo);
      3. o serviço de transcrição com os modelos candidatos, no Docker, e o HTTPS;
      4. a gravação das 119 frases, no celular, e a escolha dos modelos em par;
      5. a integração e o tempo de resposta.
 
-     As fatias 1 e 2 são feitas aqui, e as 3 a 5 no Dell, com o Claude Code de lá.
+     As fatias 1 e 2 são feitas aqui, e as 3 a 5 no Dell, com o Claude Code de lá. **A próxima é a fatia 3.**
    - **A fatia 2a** (2026-11-06) foi conferida pelo Claude e revisada pelo agente de banco, e as decisões estão no item 62 e no [08](08-construcao-do-app.md#a-voz-na-tentativa) ("A voz na tentativa" e "A gravação no drill").
      - **O que ela tem:**
        - a migração `20261103200000_speech_models_and_recordings`, com a tabela `speech_models`, as palavras das duas transcrições e os dados da gravação na tentativa;
@@ -60,23 +60,32 @@ Ao retomar, comece por aqui. Ao encerrar uma sessão, atualize este arquivo. Aqu
      - **Os testes:** 929 no `mix test` (98 excluídos) e 1.028 com `:integration`, também sem as `S3_*` no ambiente; 740 no Python, também com a voz e os limites do Judge no ambiente. Compilação sem avisos em dev, test e prod.
      - **Pendente, com o usuário:**
        - **o teste no Chrome do PC,** em 127.0.0.1, pelos comandos do README, "Desenvolvimento", passo 5:
-         - antes: recriar o `.env` (`cp .env.example .env`, descomentando o `APP_USER=0`) e subir tudo com `bin/mise-local exec -- overmind start`. Os contêineres de hoje, do compose antigo, ficam na 4000 e na 8001 e não conflitam; com o compose novo, o app e o Judge do Docker ocupam a 5000 e a 5001, e aí é parar o app do Docker e usar `overmind start -l speech,s3,app`;
-         - o pedido do microfone;
-         - gravar, ouvir, descartar e enviar, com a barra de progresso;
-         - a contagem a partir de 50 s e a parada sozinha em 60 s.
+         - antes: recriar o `.env` (`cp .env.example .env`, descomentando o `APP_USER=0`), criar o banco da voz (`mix setup` e `mix content.load`) e subir tudo com `bin/mise-local exec -- overmind start`. Os contêineres de hoje, do compose antigo, ficam na 4000 e na 8001 e não conflitam; com o compose novo, o app e o Judge do Docker ocupam a 5000 e a 5001, e aí é parar o app do Docker e usar `overmind start -l speech,s3,app`;
+         - **feito em 2026-11-08:** o pedido do microfone, gravar e ouvir, no drill e na `/benchmark`. O teste achou a gravação muda aceita sem aviso, com o microfone no mudo do sistema, e daí veio o aviso de gravação muda ([08](08-construcao-do-app.md#a-gravação-no-drill)). No PC, o microfone do Astro MixAmp engasga também em outros serviços; o do *Modern USB-C Speaker* grava bem;
+         - descartar e enviar, com a barra de progresso;
+         - a contagem a partir de 50 s e a parada sozinha em 60 s;
+         - o cartão de uma fala longa, na largura do celular, no modo digitado: colar mais de 1.000 caracteres e uma "palavra" de mais de 64. O agente de Elixir viu no código que a transcrição aparece inteira, sem limite, e que no `too_long` o aviso vem depois dela (2026-11-08). Se o texto empurrar o gravador para fora da tela ou a palavra estourar a largura, a correção é de CSS e vem como proposta.
 
          O serviço roteirizado recusa o áudio do navegador por falta do roteiro, então o FLAC gravado de verdade só passa pela transcrição no Dell, na fatia 3. O que o teste achar vira outro commit na branch;
        - **o Docker com o compose novo:** os contêineres de hoje subiram com o compose antigo, que monta `./storage` inteiro. Antes do `up`, `docker compose down` e mover `storage/fluency_lab.db*` para `storage/db/` (README, "Se o Docker já rodou com o banco em `storage/fluency_lab.db`"). Depois, conferir o `docker compose config` (o `user` do serviço `s3` tem um valor padrão dentro de outro) e o `s3` como *healthy* no `docker compose ps`.
-   - **Na fatia 2b,** começar pelo desenho com os agentes, como na 2a:
-     - o item 62 diz que as 119 gravações do roteiro ficam "em arquivos com um manifesto, fora do banco", e agora o áudio vai para o S3: decidir onde elas ficam;
-     - o `data/golden-set/RECORDING.md` ainda pede `GS-001.wav`, e passa a pedir FLAC, pelo `render.py`.
+   - **A fatia 2b** (2026-11-08) foi desenhada pelos três agentes, feita pelo de Elixir e conferida pelo Claude, e as decisões estão no item 62 e no [08](08-construcao-do-app.md#o-roteiro-do-benchmark).
+     - **O que ela tem:**
+       - o `FluencyLab.Benchmark` (as frases, as já gravadas e guardar) e a tela `FluencyLabWeb.BenchmarkLive`, em `/benchmark`;
+       - o upload e o gravador agora servem às duas telas: `FluencyLabWeb.AudioUpload` e `DrillComponents.audio_recorder/1`;
+       - a cópia `elixir/priv/benchmark.jsonl`, gerada pelo `render.py`, que também passou a pedir a gravação pela tela no `RECORDING.md`.
+     - **Os testes:** 951 no `mix test` (100 excluídos) e 1.051 com `:integration`; 740 no Python. Compilação sem avisos em dev, test e prod.
+     - **Pendente, com o usuário:** o resto do teste do `/benchmark` no Chrome do PC, junto do teste da 2a: enviar e ouvir o FLAC guardado no player da máquina, a marca *Recorded*, o progresso, *Previous* e *Next*, e um reload com uma gravação ainda não enviada. Pelo README do app, "A tela do benchmark", só o VersityGW e o app precisam estar de pé.
+   - **Na fatia 4, a decidir lá** (propostas dos agentes na 2b, 2026-11-08):
+     - como o Python lê as gravações do S3: sem o `boto3`, que tem o mesmo problema do ReqS3 (item 62), com um GET assinado só com a biblioteca padrão (umas 30 linhas, estimativa do agente de Python), ou pelos arquivos da pasta do VersityGW, que fogem do padrão só de envio de arquivos ([05](05-arquitetura.md#dados-e-backup));
+     - o script transcreve só a gravação cuja chave tem o hash do texto atual, confere o MD5 das amostras ao decodificar e lista para gravar de novo o que faltar ou falhar;
+     - o JSONL do `score_stt.py` ganha os hashes do modelo (`config_sha256` e `speech_code_sha256`, como na `speech_models`), o `samples_sha256` e o `text_sha256`, e o agrupamento passa a ser pelo modelo e pelos dois hashes, para duas configurações do mesmo modelo não se misturarem.
    - **Antes da fatia 3:**
      - o usuário cria o remoto privado, clona o projeto no Dell e o configura, seguindo o "Setup" do README;
      - o usuário confere no Pi-hole os nomes do DNS local do Dell e dos aparelhos, para o HTTPS.
    - **No backup:**
      - o doc 05 pede os dados em JSON ou CSV, mas o `.tar.zst` leva o arquivo SQLite. Decidir quando o backup vier;
      - as gravações em FLAC somam uns 5 a 6 GB por ano, por estimativa dos agentes, e o zstd quase não as comprime;
-     - o banco e o bucket são copiados e restaurados juntos (item 62). O usuário lembra que o S3 local exporta o bucket, e no VersityGW os objetos já são arquivos comuns, que uma cópia da pasta também leva (usuário, 2026-11-06).
+     - o banco e o bucket são copiados e restaurados juntos (item 62), e as gravações do benchmark vão no mesmo bucket, em `benchmark/`. O usuário lembra que o S3 local exporta o bucket, e no VersityGW os objetos já são arquivos comuns, que uma cópia da pasta também leva (usuário, 2026-11-06).
    - **Ao retomar:**
      - cada fatia passa por um agente especializado, é conferida pelo Claude e apresentada ao usuário, e só tem commit depois da aprovação dele;
      - no PC de desenvolvimento, o Docker não está disponível para o Claude, então só o usuário roda o `docker compose up --build`, fora do ai-jail. O Docker dele é rootless, e o `.env` dele já tem `APP_USER=0`;
@@ -84,7 +93,7 @@ Ao retomar, comece por aqui. Ao encerrar uma sessão, atualize este arquivo. Aqu
    - **Para testar o fluxo no navegador:** só com `mix phx.server`, porque a release do Docker não tem `Speech` e mostra um aviso. Os passos estão em `elixir/README.md`, "Para testar na máquina".
    - **Telas futuras do drill:** pedir o item por `next_session/1`, e não por `start/2`. Um `start` direto num item que já contou numa carga anterior do mesmo dia abre na pista, e a nova tentativa entraria na média.
    - **Com o detector de autocorreção:** de onde vem o lembrete breve (*work → works*), que hoje não tem dado.
-   - **Com o usuário:** revisar as demais mensagens fixas em português, traduzidas pela agente (`elixir/priv/gettext/pt/LC_MESSAGES/default.po`). As 5 que o botão PT mostra na dica, as 3 da sessão desatualizada e as 2 das marcas `too_long` e `not_speech` foram aprovadas em 2026-11-03. O `mix gettext.extract --merge` cria um `pt/errors.po` que não usamos e precisa ser apagado.
+   - **Com o usuário:** revisar as demais mensagens fixas em português, traduzidas pela agente (`elixir/priv/gettext/pt/LC_MESSAGES/default.po`). As 5 que o botão PT mostra na dica, as 3 da sessão desatualizada e as 2 das marcas `too_long` e `not_speech` foram aprovadas em 2026-11-03; as 8 da `/benchmark` e a da gravação muda, em 2026-11-08. O `mix gettext.extract --merge` cria um `pt/errors.po` que não usamos e precisa ser apagado.
    - **Pendências da revisão da fatia 9** (usuário, 2026-11-03):
      - **Na próxima mudança do julgamento,** porque mexem em arquivos que entram no `judge_code_sha256` e pedem pacote novo:
        - tirar o código morto: `SLOTS` e `CLOSED_SLOTS` de `frames.py`, e `normalize` de `lint.py`;

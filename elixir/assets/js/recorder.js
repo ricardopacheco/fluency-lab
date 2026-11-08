@@ -309,6 +309,8 @@ export const Recorder = {
     this.releaseMic()
 
     if (this.total === 0) return this.fail("empty")
+    // Só zeros é o que entrega um microfone no mudo do sistema: não vale ouvir nem enviar (docs/08).
+    if (this.chunks.every(chunk => chunk.every(sample => sample === 0))) return this.fail("silent")
 
     const template = this.el.querySelector("[data-recorded]").dataset.template
     this.text("[data-recorded]", template.replace("%{time}", clock((this.total * 1000) / SAMPLE_RATE)))

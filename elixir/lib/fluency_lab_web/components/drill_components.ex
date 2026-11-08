@@ -5,7 +5,8 @@ defmodule FluencyLabWeb.DrillComponents do
   `prototyping/esbocos/` e dos componentes de `prototyping/design-system/components/`.
 
   Nada aqui guarda estado nem grava: os eventos (`phx-click`, `phx-submit`) são de
-  `FluencyLabWeb.DrillLive`.
+  `FluencyLabWeb.DrillLive`. A gravação (`audio_recorder/1`), a barra de progresso e os avisos servem também à
+  tela do benchmark, `FluencyLabWeb.BenchmarkLive`.
   """
   use FluencyLabWeb, :html
 
@@ -800,12 +801,11 @@ defmodule FluencyLabWeb.DrillComponents do
 <% end %>'
   end
 
-  # Os avisos acima da gravação: o erro do último envio e, antes de gravar, o estado do Judge.
-
+  @doc "Os avisos acima da gravação: o erro do último envio e, antes de gravar, o estado do Judge."
   attr :error, :string, default: nil
   attr :judge_warning, :string, default: nil
 
-  defp notices(assigns) do
+  def notices(assigns) do
     ~H"""
     <div :if={@error} id="drill-error" role="alert" class={notice_class()}>
       <.icon name="hero-exclamation-triangle" class="size-5 flex-none" />
@@ -851,17 +851,82 @@ defmodule FluencyLabWeb.DrillComponents do
     """
   end
 
-  # A gravação (docs/03, "Gravação"; DS, RecordButton): um toque começa, outro termina, e depois Listen, Try
-  # again ou Send. Quem grava, mostra o estado e envia é o gancho `Recorder` (`assets/js/recorder.js`), pelo
-  # upload `:audio`. Os textos ficam todos aqui, e o gancho só mostra e esconde: `data-show` diz em que
-  # estados um elemento aparece, e `data-error`, qual erro do aparelho ele explica.
-  #
-  # O gancho tem `phx-update="ignore"`, então o servidor não mexe no que ele mostra. O id sai do item e da
-  # última tentativa dele (`Session.step_key/1`): uma reconexão mantém o gancho e a gravação ainda não enviada,
-  # e quando o drill anda, o id novo monta outro gancho do zero. O formulário do upload e a barra do envio
-  # ficam fora dele, porque o servidor os atualiza durante o envio.
-
   defp recorder(%{input_mode: :audio} = assigns) do
+    ~H"""
+    <.audio_recorder recording={@recording} />
+    """
+  end
+
+  defp recorder(assigns) do
+    ~H"""
+    <form
+      id={"answer-form-#{@form_key}"}
+      phx-submit="submit"
+      phx-auto-recover="ignore"
+      autocomplete="off"
+      class="flex flex-col gap-space-3 pb-space-5"
+    >
+      <label class="input min-h-14 w-full">
+        <span class="sr-only">{gettext("Your answer")}</span>
+        <input
+          id="answer-input"
+          type="text"
+          name="answer"
+          autocomplete="off"
+          autocapitalize="off"
+          spellcheck="false"
+          placeholder={gettext("Your answer")}
+          phx-mounted={JS.focus()}
+        />
+      </label>
+      <p class="text-caption text-base-muted">
+        {gettext("Typing exists only in development. a|b makes the two transcriptions differ.")}
+      </p>
+      <div class="flex flex-wrap gap-space-2">
+        <button
+          id="discard-button"
+          type="button"
+          phx-click="discard"
+          class="btn btn-outline min-h-14 flex-1 basis-24"
+        >
+          <.icon name="hero-trash" class="size-5" />{gettext("Try again")}
+        </button>
+        <button
+          id="send-button"
+          type="submit"
+          phx-disable-with={gettext("Sending…")}
+          class="btn btn-primary min-h-14 flex-1 basis-24"
+        >
+          <.icon name="hero-paper-airplane" class="size-5" />{gettext("Send")}
+        </button>
+      </div>
+    </form>
+    """
+  end
+
+  @doc """
+  A gravação (docs/03, "Gravação"; DS, RecordButton), no drill e no benchmark: um toque começa, outro termina,
+  e depois Listen, Try again ou Send. Quem grava, mostra o estado e envia é o gancho `Recorder`
+  (`assets/js/recorder.js`), pelo upload `:audio` (`FluencyLabWeb.AudioUpload`). Os textos ficam todos aqui, e
+  o gancho só mostra e esconde: `data-show` diz em que estados um elemento aparece, e `data-error`, qual erro
+  do aparelho ele explica.
+
+  O gancho tem `phx-update="ignore"`, então o servidor não mexe no que ele mostra. O id sai de `key`, que a
+  tela escolhe: o mesmo numa reconexão, que assim mantém o gancho e a gravação ainda não enviada, e outro
+  quando a tela anda, para montar outro gancho do zero. O formulário do upload e a barra do envio ficam fora
+  dele, porque o servidor os atualiza durante o envio.
+  """
+  attr :recording, :map,
+    required: true,
+    doc:
+      "`%{upload, limit_ms, countdown_ms, key, progress}`, de `FluencyLabWeb.AudioUpload.recording/3`: o " <>
+        "upload `:audio`, os limites, o id do gravador e o progresso do envio (`nil`, de 0 a 100 ou `:checking`)."
+
+  attr :progress_label, :string,
+    default: nil,
+    doc: "O nome da barra do envio para o leitor de tela. Sem ele, \"Checking your answer…\"."
+
+  def audio_recorder(assigns) do
     ~H"""
     <div class="flex flex-col gap-space-3 pb-space-5">
       <form id="audio-upload" phx-change="check_audio" phx-submit="check_audio" class="hidden">
@@ -953,56 +1018,9 @@ defmodule FluencyLabWeb.DrillComponents do
         class="progress progress-primary h-1.5 w-full"
         value={if @recording.progress != :checking, do: @recording.progress}
         max="100"
-        aria-label={gettext("Checking your answer…")}
+        aria-label={@progress_label || gettext("Checking your answer…")}
       />
     </div>
-    """
-  end
-
-  defp recorder(assigns) do
-    ~H"""
-    <form
-      id={"answer-form-#{@form_key}"}
-      phx-submit="submit"
-      phx-auto-recover="ignore"
-      autocomplete="off"
-      class="flex flex-col gap-space-3 pb-space-5"
-    >
-      <label class="input min-h-14 w-full">
-        <span class="sr-only">{gettext("Your answer")}</span>
-        <input
-          id="answer-input"
-          type="text"
-          name="answer"
-          autocomplete="off"
-          autocapitalize="off"
-          spellcheck="false"
-          placeholder={gettext("Your answer")}
-          phx-mounted={JS.focus()}
-        />
-      </label>
-      <p class="text-caption text-base-muted">
-        {gettext("Typing exists only in development. a|b makes the two transcriptions differ.")}
-      </p>
-      <div class="flex flex-wrap gap-space-2">
-        <button
-          id="discard-button"
-          type="button"
-          phx-click="discard"
-          class="btn btn-outline min-h-14 flex-1 basis-24"
-        >
-          <.icon name="hero-trash" class="size-5" />{gettext("Try again")}
-        </button>
-        <button
-          id="send-button"
-          type="submit"
-          phx-disable-with={gettext("Sending…")}
-          class="btn btn-primary min-h-14 flex-1 basis-24"
-        >
-          <.icon name="hero-paper-airplane" class="size-5" />{gettext("Send")}
-        </button>
-      </div>
-    </form>
     """
   end
 
@@ -1019,6 +1037,7 @@ defmodule FluencyLabWeb.DrillComponents do
       busy: gettext("The microphone couldn't start. Another app may be using it."),
       unsupported: gettext("This browser can't record here. Use an up-to-date Google Chrome."),
       empty: gettext("Nothing was recorded. Try again."),
+      silent: gettext("No sound was captured. Check that the microphone isn't muted."),
       encode: gettext("This recording couldn't be prepared. Send it again or record it again.")
     ]
   end

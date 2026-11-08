@@ -2,6 +2,8 @@
 
 - REVIEW.md: tabela para revisão humana, agrupada por tema.
 - RECORDING.md: roteiro de gravação para o teste de transcrição.
+- elixir/priv/benchmark.jsonl: as mesmas frases, só com o ID e o texto, para a tela /benchmark do app,
+  que as lê ao compilar, porque o build do Docker só enxerga elixir/ (docs/08).
 - inputs.jsonl: só as entradas, sem gabarito e em ordem embaralhada, para
   avaliar modelos às cegas, uma frase por vez.
 - inputs-batch-a.jsonl / inputs-batch-b.jsonl: as mesmas entradas em dois
@@ -15,8 +17,10 @@ Uso, da raiz do repositório: PYTHONPATH=python python3 -m fluency.golden_set.re
 import json
 import random
 
+from fluency import paths
 from fluency.golden_set.common import ROOT, load_items, load_taxonomy
 
+BENCHMARK_PATH = paths.ROOT / "elixir" / "priv" / "benchmark.jsonl"
 GENERATED = "Gerado por `python/fluency/golden_set/render.py`. Não edite à mão."
 INPUT_FIELDS = ("id", "text", "context", "intended_pt")
 SEED = 20261024
@@ -99,15 +103,24 @@ def render_review(items, taxonomy):
     return "\n".join(lines)
 
 
+def recording_items(items):
+    return [i for i in items if i.get("stt_risk")]
+
+
 def render_recording(items):
-    group = [i for i in items if i.get("stt_risk")]
+    group = recording_items(items)
     lines = ["# Roteiro de gravação (teste de transcrição)", "", GENERATED, "",
              "- Leia **exatamente** o que está escrito, inclusive os erros, com a sua pronúncia normal.",
-             "- Grave um arquivo por frase, com o ID como nome (ex.: `GS-001.wav`).",
+             "- Grave na tela `/benchmark` do app, que guarda cada frase em FLAC.",
              "- O objetivo é ver se a transcrição mantém o erro ou o \"corrige\" sem avisar.", "",
              f"Total: {len(group)} frases.", ""]
     lines += [f"- [ ] **{i['id']}**: {i['text']}" for i in group]
     return "\n".join(lines) + "\n"
+
+
+def render_benchmark(items):
+    return "".join(json.dumps({"id": i["id"], "text": i["text"]}, ensure_ascii=False) + "\n"
+                   for i in recording_items(items))
 
 
 def render_inputs(items):
@@ -142,6 +155,7 @@ def main():
     outputs = {
         ROOT / "REVIEW.md": render_review(items, taxonomy),
         ROOT / "RECORDING.md": render_recording(items),
+        BENCHMARK_PATH: render_benchmark(items),
         ROOT / "inputs.jsonl": render_inputs(items),
         ROOT / "inputs-batch-a.jsonl": render_inputs(batch_a),
         ROOT / "inputs-batch-b.jsonl": render_inputs(batch_b),
@@ -150,7 +164,7 @@ def main():
     for path, content in outputs.items():
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(content, encoding="utf-8")
-        print(f"gerado: {path.relative_to(ROOT)}")
+        print(f"gerado: {path.relative_to(paths.ROOT)}")
 
 
 if __name__ == "__main__":

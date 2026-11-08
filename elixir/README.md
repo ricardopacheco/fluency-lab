@@ -133,7 +133,7 @@ Attempts.record_attempt(%{
 
 ## Storage e Recordings
 
-`FluencyLab.Storage` fala com o S3 local, o VersityGW, e `FluencyLab.Recordings` decide o que vai para lá: as gravações das tentativas, em FLAC. O banco guarda só o hash, a duração e o hash das amostras ([docs/08](../docs/08-construcao-do-app.md#a-voz-na-tentativa)).
+`FluencyLab.Storage` fala com o S3 local, o VersityGW, e `FluencyLab.Recordings` decide o que vai para lá: as gravações das tentativas, em FLAC. As do roteiro do benchmark são do [`FluencyLab.Benchmark`](#benchmark). O banco guarda só o hash, a duração e o hash das amostras ([docs/08](../docs/08-construcao-do-app.md#a-voz-na-tentativa)).
 
 **O `Storage`** é um *behaviour*: `Storage.S3`, pelo próprio `Req` com `aws_sigv4`, que entra com a voz (`SPEECH_URL`); `Storage.NotConfigured`, sem ela, em que nada sai; e o `Storage.Mock` (Mox) nos testes.
 
@@ -165,13 +165,26 @@ Attempts.record_attempt(%{
   - sem bucket e sem tentativa com áudio, o app o cria (o 409 conta como criado); com tentativas, não cria, e o erro vai para o log;
   - lista `attempts/` página a página e apaga a sobra pelo `forget/1`. Uma chave fora do padrão só é contada, e com mais de 10 sobras nenhuma sai;
   - enquanto o S3 não responde, cada passo tenta de novo a cada 1 s, num total de 30 s. Esgotado o tempo, ou numa falha, o erro vai para o log, e a subida continua.
-- **Nos testes de unidade,** o `Storage.Mock`. Os de `:integration` (`test/fluency_lab/storage/s3_integration_test.exs` e `test/fluency_lab/recordings/integration_test.exs`) usam o VersityGW de testes, em `127.0.0.1:5004`, com o endereço e as chaves fixas de `config/test.exs` (`fluency-lab-test` e `fluency-lab-test-secret`), e um bucket por teste (`FluencyLab.S3Integration`), porque o sandbox reaproveita os números das tentativas. Os testes não leem `S3_URL` nem as credenciais do ambiente.
+- **Nos testes de unidade,** o `Storage.Mock`. Os de `:integration` (`test/fluency_lab/storage/s3_integration_test.exs`, `test/fluency_lab/recordings/integration_test.exs` e `test/fluency_lab/benchmark_integration_test.exs`) usam o VersityGW de testes, em `127.0.0.1:5004`, com o endereço e as chaves fixas de `config/test.exs` (`fluency-lab-test` e `fluency-lab-test-secret`), e um bucket por teste (`FluencyLab.S3Integration`), porque o sandbox reaproveita os números das tentativas. Os testes não leem `S3_URL` nem as credenciais do ambiente.
 
 ```bash
 # Da raiz do repositório: o VersityGW de testes, na porta 5004, com as chaves fixas de config/test.exs.
 mkdir -p tmp/elixir-test/s3
 bin/mise-local exec -- sh -c 'ROOT_ACCESS_KEY_ID=fluency-lab-test ROOT_SECRET_ACCESS_KEY=fluency-lab-test-secret exec versitygw --port 127.0.0.1:5004 --quiet posix --fsync --nometa tmp/elixir-test/s3'
 ```
+
+## Benchmark
+
+`FluencyLab.Benchmark` é o roteiro do benchmark de transcrição ([docs/07](../docs/07-pontos-em-aberto.md), itens 8 e 62): as 119 frases que o usuário grava no app, lidas exatamente como estão, inclusive com os erros. Não é treino: nada aqui cria tentativa nem conta para o estudo.
+
+| Função | Devolve |
+|---|---|
+| `sentences()` | As frases, na ordem do roteiro: `%{id, text, key}` |
+| `recorded()` | `{:ok, MapSet}` com os IDs já gravados no texto atual, ou o erro do `Storage` |
+| `save(frase, audio)` | `:ok` ou o erro do `Storage`. Regravar sobrescreve. |
+
+- **As frases** vêm de `priv/benchmark.jsonl`, que o `python/fluency/golden_set/render.py` gera das frases com `stt_risk` de `data/golden-set/items.jsonl`, porque o build do Docker só enxerga `elixir/`. São lidas ao compilar, e o `test/fluency_lab/benchmark_test.exs` falha se a cópia divergir da fonte.
+- **As gravações** ficam no bucket do banco, em `benchmark/<ID>/<sha256 do texto>.flac`, com o sha256 em hexadecimal minúsculo do texto em UTF-8, sem manifesto. Se o texto de uma frase muda, só ela volta a faltar, e o objeto do texto antigo é ignorado. A limpeza da subida só lista `attempts/` e nunca as toca.
 
 ## Speech
 
@@ -319,6 +332,20 @@ Abra `http://127.0.0.1:5000/drill`.
 **Os testes da tela** usam `FluencyLab.DrillsFixtures` (o veredito de cada texto digitado, em `scripted/2`, as tentativas e o apoio do item) e `FluencyLabWeb.DrillLiveHelpers` (abrir, responder, tocar no botão principal e ler um trecho), em `test/support/`.
 
 **As mensagens fixas** ficam em `priv/gettext`, em `en` e `pt`. Depois de mudar uma: `mix gettext.extract --merge`, e o `test/fluency_lab_web/gettext_test.exs` falha se faltar a tradução.
+
+## A tela do benchmark
+
+`FluencyLabWeb.BenchmarkLive`, em `/benchmark`: uma frase por vez de `FluencyLab.Benchmark`, gravada pelo mesmo gancho `Recorder` do drill. O gravador é o componente `DrillComponents.audio_recorder/1`, e o upload `:audio`, o de `FluencyLabWeb.AudioUpload`, com o mesmo teto e o mesmo validador nas duas telas.
+
+- **A frase fica na URL** (`/benchmark?id=GS-005`): reload e reconexão voltam a ela, e o id do gravador, `recorder-GS-005`, não muda, então a gravação ainda não enviada fica no aparelho. Sem id, ou com um desconhecido, a tela abre na primeira não gravada. *Previous* e *Next* seguem a ordem do roteiro.
+- **O envio:** o `Audio.from_flac/1` confere o cabeçalho, e o FLAC vai para a chave da frase, num `put` só, no processo da tela, sem transcrição e sem tentativa. Depois, a tela vai para a próxima não gravada, dando a volta, ou para o fim, com todas gravadas. Num erro, nada anda, e o `recorder:failed` devolve o gancho ao *Send*. O MD5 das amostras não é conferido aqui: quem decodifica o FLAC é o Python, na fatia 4.
+- **Trocar de frase no meio de um envio** cancela o upload, para a gravação de uma frase nunca ir para a chave de outra.
+- **Sem o S3** (sem a voz) ou com ele fora do ar ao abrir, um aviso fica no lugar do gravador.
+- **O *Try again*** manda só o evento `discard`, que aqui não faz nada.
+
+**Para testar na máquina:** com a voz, como no drill (o `.env` copiado do `.env.example` e o VersityGW na 5003, [acima](#a-tela-do-drill)), abra `http://127.0.0.1:5000/benchmark`. As gravações vão para o bucket `fluency-lab-dev-voice`, em `storage/s3`. A transcrição não é usada, então o Judge e o serviço de transcrição não precisam estar de pé.
+
+**Os testes** estão em `test/fluency_lab/benchmark_test.exs`, `test/fluency_lab_web/live/benchmark_live_test.exs` e, com `:integration`, `test/fluency_lab/benchmark_integration_test.exs`, contra o VersityGW de testes.
 
 ## Tema
 

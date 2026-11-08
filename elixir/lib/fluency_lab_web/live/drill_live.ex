@@ -18,7 +18,8 @@ defmodule FluencyLabWeb.DrillLive do
 
   Com o `Speech` real (`input_mode` `:audio`), a resposta é a gravação (docs/07, item 62; docs/08, "A gravação
   no drill"). O gancho `Recorder` (`assets/js/recorder.js`) grava no aparelho e, só no *Send*, sobe o FLAC
-  pelo upload `:audio`, uma vez. O *Try again* manda só o evento `discard`, sem áudio.
+  pelo upload `:audio` (`FluencyLabWeb.AudioUpload`), uma vez. O *Try again* manda só o evento `discard`, sem
+  áudio.
 
     * **O envio:** quando o upload termina, `handle_progress/3` lê o arquivo, e `FluencyLab.Audio.from_flac/1`
       confere o cabeçalho. O `Drills.submit/3` roda num processo à parte, no `FluencyLab.TaskSupervisor`,
@@ -49,6 +50,7 @@ defmodule FluencyLabWeb.DrillLive do
   alias FluencyLab.Content
   alias FluencyLab.Drills
   alias FluencyLab.Drills.Session
+  alias FluencyLabWeb.AudioUpload
   alias FluencyLabWeb.DrillText
   alias FluencyLabWeb.LogPrivacy
 
@@ -56,10 +58,6 @@ defmodule FluencyLabWeb.DrillLive do
 
   # Quanto o aviso breve fica na tela (estimativa do agente; DS, Toast: "some sozinho").
   @toast_ms 4_000
-
-  # A contagem regressiva nos últimos 10 s da gravação (docs/03, "Gravação"; os 10 s são estimativa do
-  # Claude). O limite da gravação e o teto do upload ficam em `FluencyLab.Audio`.
-  @countdown_ms 10_000
 
   # Os estados que já mostraram a resposta: só neles a barra lateral tem mais do que o tema (docs/07, item 58).
   @rich_side [:correct, :answer, :not_understood, :not_recognized_again, :training]
@@ -86,24 +84,9 @@ defmodule FluencyLabWeb.DrillLive do
     {:ok, socket}
   end
 
-  # Só o FLAC, um de cada vez, e só no modo de áudio. O tipo é o que o gancho declara (`audio/flac`); quem
-  # confere o arquivo de verdade é `Audio.from_flac/1`. O `accept` do LiveView não serve aqui, porque o `mime`
-  # não conhece a extensão `.flac`.
-  defp allow_audio(socket, :audio) do
-    allow_upload(socket, :audio,
-      accept: :any,
-      validator: &flac_entry/1,
-      max_entries: 1,
-      max_file_size: Audio.max_flac_bytes(),
-      auto_upload: true,
-      progress: &handle_progress/3
-    )
-  end
-
+  # O upload da gravação, só no modo de áudio (`FluencyLabWeb.AudioUpload`).
+  defp allow_audio(socket, :audio), do: AudioUpload.allow(socket, &handle_progress/3)
   defp allow_audio(socket, _input_mode), do: socket
-
-  defp flac_entry(%{client_type: "audio/flac"}), do: :ok
-  defp flac_entry(_entry), do: {:error, :not_accepted}
 
   @impl true
   def render(assigns) do
@@ -213,27 +196,10 @@ defmodule FluencyLabWeb.DrillLive do
   end
 
   # O upload, os limites, o id e o progresso do gravador, só no modo de áudio, em que o upload existe.
-  defp recording(%{uploads: %{audio: upload}} = assigns) do
-    %{
-      upload: upload,
-      limit_ms: Audio.max_duration_ms(),
-      countdown_ms: @countdown_ms,
-      key: Session.step_key(assigns.session),
-      progress: progress(upload, assigns.checking)
-    }
-  end
+  defp recording(%{uploads: %{audio: upload}} = assigns),
+    do: AudioUpload.recording(upload, Session.step_key(assigns.session), assigns.checking)
 
   defp recording(_assigns), do: nil
-
-  # A barra: o upload em curso, com o valor; depois, sem número (`:checking`) até o resultado; sem envio, nada.
-  defp progress(_upload, true), do: :checking
-
-  defp progress(upload, false) do
-    case for(entry <- upload.entries, upload_errors(upload, entry) == [], do: entry.progress) do
-      [percent | _] -> percent
-      [] -> nil
-    end
-  end
 
   @impl true
   # O fim da fila ou a falta de pacote não têm sessão: um evento atrasado de outra tela não faz nada.
@@ -248,7 +214,10 @@ defmodule FluencyLabWeb.DrillLive do
   # O formulário do upload. O LiveView pede `phx-change` e `phx-submit`, mas o envio começa sozinho
   # (`auto_upload`) e termina em `handle_progress/3`. Aqui só sai o que o LiveView recusou antes de subir.
   def handle_event("check_audio", _params, socket) do
-    {:noreply, drop_refused_audio(socket)}
+    case AudioUpload.cancel_refused(socket) do
+      {:ok, socket} -> {:noreply, socket}
+      {:refused, socket} -> {:noreply, send_failed(socket, AudioUpload.refused_message())}
+    end
   end
 
   def handle_event("discard", _params, socket) do
@@ -336,7 +305,8 @@ defmodule FluencyLabWeb.DrillLive do
   defp handle_progress(:audio, entry, socket) do
     cond do
       upload_errors(socket.assigns.uploads.audio, entry) != [] ->
-        {:noreply, socket |> cancel_upload(:audio, entry.ref) |> send_failed(upload_message())}
+        {:noreply,
+         socket |> cancel_upload(:audio, entry.ref) |> send_failed(AudioUpload.refused_message())}
 
       entry.done? ->
         flac =
@@ -355,7 +325,7 @@ defmodule FluencyLabWeb.DrillLive do
   defp send_audio(socket, flac) do
     case Audio.from_flac(flac) do
       {:ok, audio} -> submit_recording(socket, audio)
-      {:error, {:invalid_audio, _reason}} -> send_failed(socket, invalid_audio_message())
+      {:error, {:invalid_audio, _reason}} -> send_failed(socket, AudioUpload.invalid_message())
     end
   end
 
@@ -387,22 +357,6 @@ defmodule FluencyLabWeb.DrillLive do
 
       {:error, {:record, :crashed}}
   end
-
-  # O que o LiveView recusou antes de subir (tipo, tamanho, mais de um arquivo): o envio sai, e o gancho volta
-  # ao Send, com a gravação no aparelho.
-  defp drop_refused_audio(%{assigns: %{uploads: %{audio: upload}}} = socket) do
-    refused = for entry <- upload.entries, upload_errors(upload, entry) != [], do: entry.ref
-
-    if refused == [] and upload_errors(upload) == [] do
-      socket
-    else
-      refused
-      |> Enum.reduce(socket, &cancel_upload(&2, :audio, &1))
-      |> send_failed(upload_message())
-    end
-  end
-
-  defp drop_refused_audio(socket), do: socket
 
   # O envio digitado, que só existe no desenvolvimento e não tem gravação: roda aqui mesmo.
   defp submit(socket, input),
@@ -632,14 +586,4 @@ defmodule FluencyLabWeb.DrillLive do
     do: gettext("This couldn't be saved. You can try again.")
 
   defp error_message(:unknown_attempt), do: gettext("This couldn't be saved. You can try again.")
-
-  # A gravação que chegou, mas não é um FLAC que o drill aceita: o gancho gera sempre um válido.
-  defp invalid_audio_message do
-    gettext("This recording isn't a valid audio file. Nothing was saved. Record it again.")
-  end
-
-  # O upload que o LiveView recusou ou que falhou no caminho.
-  defp upload_message do
-    gettext("This recording couldn't be sent. Nothing was saved. You can try again.")
-  end
 end

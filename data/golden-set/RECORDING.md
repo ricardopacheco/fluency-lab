@@ -3,7 +3,7 @@
 Gerado por `python/fluency/golden_set/render.py`. Não edite à mão.
 
 - Leia **exatamente** o que está escrito, inclusive os erros, com a sua pronúncia normal.
-- Grave um arquivo por frase, com o ID como nome (ex.: `GS-001.wav`).
+- Grave na tela `/benchmark` do app, que guarda cada frase em FLAC.
 - O objetivo é ver se a transcrição mantém o erro ou o "corrige" sem avisar.
 
 Total: 119 frases.
