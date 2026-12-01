@@ -1,8 +1,20 @@
 # 10 — Andamento (onde paramos)
 
-**Atualizado em:** 2026-11-08.
+**Atualizado em:** 2026-12-01.
 
 Ao retomar, comece por aqui. Ao encerrar uma sessão, atualize este arquivo. Aqui ficam só o estado e o próximo passo. As decisões ficam em [07](07-pontos-em-aberto.md); o histórico, nos commits e nos arquivos de verificação (`verification-*.md`).
+
+## Retomada numa máquina nova
+
+O PC de desenvolvimento vai ser formatado (usuário, 2026-12-01). Tudo o que o projeto precisa está no git; o resto é refeito pelo "Desenvolvimento" do [README](../README.md#desenvolvimento).
+
+- **Não foi guardado, por decisão do usuário (2026-12-01):** os downloads (`tmp/downloads/`, uns 30 GB), que são baixados de novo, e o `.ai-jail`.
+- **Refeito pelo setup:** o `.env`, a partir do `.env.example`; as ferramentas em `tmp/mise`; o pacote em `tmp/packs/`; e os bancos de desenvolvimento em `storage/`, que só tinham dados de teste.
+- **O remoto privado** foi criado pelo usuário em 2026-12-01, com a `main` e a `feat/voz-no-drill`. O Claude não o alcança, porque o `git` do `bin/mise-local` roda sem as chaves SSH do usuário: quem envia e baixa é o usuário.
+- **Ao retomar:**
+  1. clonar o repositório privado e ir para a branch do trabalho em aberto (`git switch feat/voz-no-drill`);
+  2. seguir o "Desenvolvimento" do README, do passo 1 ao 6;
+  3. seguir o [roteiro de testes](11-roteiro-de-testes.md), seção 1, e só depois escolher o que fazer da seção 2.
 
 ## Estado
 
@@ -58,29 +70,24 @@ Ao retomar, comece por aqui. Ao encerrar uma sessão, atualize este arquivo. Aqu
        - o `Storage` (o S3 pelo próprio Req) e o `Recordings` (a chave, o envio na transação da tentativa, a criação do bucket e a limpeza da sobra na subida);
        - o VersityGW 1.10.0 no `mise.toml` e no `docker-compose.yml`, com os volumes `./storage/db` e `./storage/s3`, e o `.env` em três partes, com valores padrão, carregado pelo `mise.toml`.
      - **Os testes:** 929 no `mix test` (98 excluídos) e 1.028 com `:integration`, também sem as `S3_*` no ambiente; 740 no Python, também com a voz e os limites do Judge no ambiente. Compilação sem avisos em dev, test e prod.
-     - **Pendente, com o usuário:**
-       - **o teste no Chrome do PC,** em 127.0.0.1, pelos comandos do README, "Desenvolvimento", passo 5:
-         - antes: recriar o `.env` (`cp .env.example .env`, descomentando o `APP_USER=0`), criar o banco da voz (`mix setup` e `mix content.load`) e subir tudo com `bin/mise-local exec -- overmind start`. Os contêineres de hoje, do compose antigo, ficam na 4000 e na 8001 e não conflitam; com o compose novo, o app e o Judge do Docker ocupam a 5000 e a 5001, e aí é parar o app do Docker e usar `overmind start -l speech,s3,app`;
-         - **feito em 2026-11-08:** o pedido do microfone, gravar e ouvir, no drill e na `/benchmark`. O teste achou a gravação muda aceita sem aviso, com o microfone no mudo do sistema, e daí veio o aviso de gravação muda ([08](08-construcao-do-app.md#a-gravação-no-drill)). No PC, o microfone do Astro MixAmp engasga também em outros serviços; o do *Modern USB-C Speaker* grava bem;
-         - descartar e enviar, com a barra de progresso;
-         - a contagem a partir de 50 s e a parada sozinha em 60 s;
-         - o cartão de uma fala longa, na largura do celular, no modo digitado: colar mais de 1.000 caracteres e uma "palavra" de mais de 64. O agente de Elixir viu no código que a transcrição aparece inteira, sem limite, e que no `too_long` o aviso vem depois dela (2026-11-08). Se o texto empurrar o gravador para fora da tela ou a palavra estourar a largura, a correção é de CSS e vem como proposta.
+     - **Pendente, com o usuário,** no [roteiro de testes](11-roteiro-de-testes.md):
+       - **o teste no Chrome do PC,** em 127.0.0.1 (blocos C e D). Em 2026-11-08 foram feitos o pedido do microfone, gravar e ouvir, e daí veio o aviso de gravação muda ([08](08-construcao-do-app.md#a-gravação-no-drill)). No PC, o microfone do Astro MixAmp engasga também em outros serviços; o do *Modern USB-C Speaker* grava bem. O agente de Elixir viu no código que a transcrição de uma fala longa aparece inteira, sem limite, e que no `too_long` o aviso vem depois dela (2026-11-08).
 
          O serviço roteirizado recusa o áudio do navegador por falta do roteiro, então o FLAC gravado de verdade só passa pela transcrição no Dell, na fatia 3. O que o teste achar vira outro commit na branch;
-       - **o Docker com o compose novo:** os contêineres de hoje subiram com o compose antigo, que monta `./storage` inteiro. Antes do `up`, `docker compose down` e mover `storage/fluency_lab.db*` para `storage/db/` (README, "Se o Docker já rodou com o banco em `storage/fluency_lab.db`"). Depois, conferir o `docker compose config` (o `user` do serviço `s3` tem um valor padrão dentro de outro) e o `s3` como *healthy* no `docker compose ps`.
+       - **o Docker com o compose novo** (bloco G).
    - **A fatia 2b** (2026-11-08) foi desenhada pelos três agentes, feita pelo de Elixir e conferida pelo Claude, e as decisões estão no item 62 e no [08](08-construcao-do-app.md#o-roteiro-do-benchmark).
      - **O que ela tem:**
        - o `FluencyLab.Benchmark` (as frases, as já gravadas e guardar) e a tela `FluencyLabWeb.BenchmarkLive`, em `/benchmark`;
        - o upload e o gravador agora servem às duas telas: `FluencyLabWeb.AudioUpload` e `DrillComponents.audio_recorder/1`;
        - a cópia `elixir/priv/benchmark.jsonl`, gerada pelo `render.py`, que também passou a pedir a gravação pela tela no `RECORDING.md`.
      - **Os testes:** 951 no `mix test` (100 excluídos) e 1.051 com `:integration`; 740 no Python. Compilação sem avisos em dev, test e prod.
-     - **Pendente, com o usuário:** o resto do teste do `/benchmark` no Chrome do PC, junto do teste da 2a: enviar e ouvir o FLAC guardado no player da máquina, a marca *Recorded*, o progresso, *Previous* e *Next*, e um reload com uma gravação ainda não enviada. Pelo README do app, "A tela do benchmark", só o VersityGW e o app precisam estar de pé.
+     - **Pendente, com o usuário:** o resto do teste do `/benchmark` no Chrome do PC, junto do teste da 2a ([roteiro de testes](11-roteiro-de-testes.md), bloco E).
    - **Na fatia 4, a decidir lá** (propostas dos agentes na 2b, 2026-11-08):
      - como o Python lê as gravações do S3: sem o `boto3`, que tem o mesmo problema do ReqS3 (item 62), com um GET assinado só com a biblioteca padrão (umas 30 linhas, estimativa do agente de Python), ou pelos arquivos da pasta do VersityGW, que fogem do padrão só de envio de arquivos ([05](05-arquitetura.md#dados-e-backup));
      - o script transcreve só a gravação cuja chave tem o hash do texto atual, confere o MD5 das amostras ao decodificar e lista para gravar de novo o que faltar ou falhar;
      - o JSONL do `score_stt.py` ganha os hashes do modelo (`config_sha256` e `speech_code_sha256`, como na `speech_models`), o `samples_sha256` e o `text_sha256`, e o agrupamento passa a ser pelo modelo e pelos dois hashes, para duas configurações do mesmo modelo não se misturarem.
    - **Antes da fatia 3:**
-     - o usuário cria o remoto privado, clona o projeto no Dell e o configura, seguindo o "Setup" do README;
+     - o usuário clona o projeto no Dell, do remoto privado, criado em 2026-12-01, e o configura, seguindo o "Setup" do README;
      - o usuário confere no Pi-hole os nomes do DNS local do Dell e dos aparelhos, para o HTTPS.
    - **No backup:**
      - o doc 05 pede os dados em JSON ou CSV, mas o `.tar.zst` leva o arquivo SQLite. Decidir quando o backup vier;
@@ -138,15 +145,15 @@ Sempre da raiz do repositório:
 
 ```bash
 export PYTHONPATH=python
-python3 -m fluency.pipeline.catalog status          # o que está marcado e o que já foi baixado
-python3 -m fluency.pipeline.catalog fetch           # baixa o que está marcado (retoma); não rode dois ao mesmo tempo
-python3 -m fluency.pipeline.catalog select --only <fonte> --latest N
-python3 -B -m fluency.content.build_week01          # monta a lição 1
-python3 -B -m fluency.content.eval_frames --battery data/content/packs/week-01/frame-battery-blind-2.jsonl   # moldes (--all lista as não reconhecidas)
-python3 -B -m fluency.content.validate_contractions # valida as fichas de contrações e gera o REVIEW.md
-python3 -B -m fluency.content.eval_linters --scan 3000000 --report data/content/linters/EVAL.md   # regras fixas (uns 4 min)
-python3 -m fluency.reminders.make_ics               # gera o .ics dos lembretes
-python3 -B -m fluency.judge.snapshot --check        # compara o julgamento com o retrato (--write grava de novo)
+bin/mise-local exec -- python3 -m fluency.pipeline.catalog status          # o que está marcado e o que já foi baixado
+bin/mise-local exec -- python3 -m fluency.pipeline.catalog fetch           # baixa o que está marcado (retoma); não rode dois ao mesmo tempo
+bin/mise-local exec -- python3 -m fluency.pipeline.catalog select --only <fonte> --latest N
+bin/mise-local exec -- python3 -B -m fluency.content.build_week01          # monta a lição 1
+bin/mise-local exec -- python3 -B -m fluency.content.eval_frames --battery data/content/packs/week-01/frame-battery-blind-2.jsonl   # moldes (--all lista as não reconhecidas)
+bin/mise-local exec -- python3 -B -m fluency.content.validate_contractions # valida as fichas de contrações e gera o REVIEW.md
+bin/mise-local exec -- python3 -B -m fluency.content.eval_linters --scan 3000000 --report data/content/linters/EVAL.md   # regras fixas (uns 4 min)
+bin/mise-local exec -- python3 -m fluency.reminders.make_ics               # gera o .ics dos lembretes
+bin/mise-local exec -- python3 -B -m fluency.judge.snapshot --check        # compara o julgamento com o retrato (--write grava de novo)
 bin/mise-local exec -- sh -c 'PYTHONPATH=python python3 -B -m fluency.content.make_pack'   # gera o pacote em tmp/packs/; pede árvore limpa
 bin/mise-local exec -- sh -c 'cd python && uv run --extra judge --extra speech pytest'   # testes do Python
 bin/mise-local exec -- sh -c 'cd python && SPEECH_ENGINE=scripted uv run --extra speech uvicorn fluency.services.speech:app --host 127.0.0.1 --port 5002'   # transcrição com o motor roteirizado

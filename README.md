@@ -61,6 +61,7 @@ Os formatos dos dados estão no [`data/README.md`](data/README.md), e o uso do a
 | [08 – Construção do app](docs/08-construcao-do-app.md) | Stack, estrutura, frontend, backend e testes |
 | [09 – Revisão crítica](docs/09-revisao-critica-2026-10-24.md) | Revisão independente das premissas (2026-10-24), guardada na íntegra |
 | [10 – Andamento](docs/10-andamento.md) | Onde paramos e o próximo passo (comece por aqui ao retomar) |
+| [11 – Roteiro de testes](docs/11-roteiro-de-testes.md) | O teste à mão do que já existe, com status, e o que dá para fazer sem o Dell |
 | [Conjunto de referência](data/golden-set/README.md) | 313 frases com gabarito para medir corretor e transcrição |
 
 A base são três pesquisas de outubro de 2026: métodos de estudo com evidência, viabilidade da voz local no hardware disponível e fontes de conteúdo gratuitas. As referências estão em cada documento.
@@ -157,21 +158,21 @@ Mover é melhor que recarregar o pacote num banco novo: nada do histórico se pe
    ```
 2. **Conferir os dados commitados** (sem download):
    ```bash
-   python3 -B -m fluency.golden_set.validate
-   python3 -B -m fluency.judge.frames
-   python3 -B -m fluency.content.eval_frames --battery data/content/packs/week-01/frame-battery-blind-2.jsonl
+   bin/mise-local exec -- python3 -B -m fluency.golden_set.validate
+   bin/mise-local exec -- python3 -B -m fluency.judge.frames
+   bin/mise-local exec -- python3 -B -m fluency.content.eval_frames --battery data/content/packs/week-01/frame-battery-blind-2.jsonl
    ```
 3. **Baixar os dados básicos** (1,5 GB), necessários para montar a lição e validar as fichas:
    ```bash
-   python3 -m fluency.pipeline.fetch --tier 1
+   bin/mise-local exec -- python3 -m fluency.pipeline.fetch --tier 1
    ```
    As outras tiers e os podcasts estão em [06](docs/06-fontes-de-conteudo.md) e no [`data/README.md`](data/README.md).
 4. **Montar e validar o material.** Os arquivos gerados devem sair idênticos aos commitados, com o `git status` limpo.
    ```bash
-   python3 -B -m fluency.content.build_week01
-   python3 -B -m fluency.content.validate_rules
-   python3 -B -m fluency.content.validate_contractions
-   python3 -B -m fluency.content.eval_linters            # com --scan 3000000, uns 4 min
+   bin/mise-local exec -- python3 -B -m fluency.content.build_week01
+   bin/mise-local exec -- python3 -B -m fluency.content.validate_rules
+   bin/mise-local exec -- python3 -B -m fluency.content.validate_contractions
+   bin/mise-local exec -- python3 -B -m fluency.content.eval_linters            # com --scan 3000000, uns 4 min
    ```
 5. **Gerar o pacote, preparar o banco e subir tudo.** O `make_pack` roda quando o conteúdo ou o julgamento mudam, e o `mix setup` e o `mix content.load`, na primeira vez e a cada pacote novo. O resto fica no `Procfile`, que o overmind sobe fora do Docker, com o Judge na 5001, a transcrição de teste na 5002, o VersityGW na 5003 e o app na 5000:
    ```bash
