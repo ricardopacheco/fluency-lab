@@ -14,6 +14,8 @@ O teste à mão do que já existe (seção 1) e o que dá para fazer sem o Dell 
 
 ## Seção 1: testar o que já existe
 
+**Primeiro, na máquina nova:** a tarefa prioritária do [10](10-andamento.md#retomada-numa-máquina-nova), sobre o manifesto depois do download refeito. Ela vem antes do A3, porque o `make_pack` recusa a árvore suja.
+
 ### A. Preparação da máquina (README, "Desenvolvimento")
 
 | # | Como fazer | Esperado | Status | Obs |

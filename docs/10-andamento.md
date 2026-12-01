@@ -13,8 +13,21 @@ O PC de desenvolvimento vai ser formatado (usuário, 2026-12-01). Tudo o que o p
 - **O remoto privado** foi criado pelo usuário em 2026-12-01, com a `main` e a `feat/voz-no-drill`. O Claude não o alcança, porque o `git` do `bin/mise-local` roda sem as chaves SSH do usuário: quem envia e baixa é o usuário.
 - **Ao retomar:**
   1. clonar o repositório privado e ir para a branch do trabalho em aberto (`git switch feat/voz-no-drill`);
-  2. seguir o "Desenvolvimento" do README, do passo 1 ao 6;
-  3. seguir o [roteiro de testes](11-roteiro-de-testes.md), seção 1, e só depois escolher o que fazer da seção 2.
+  2. seguir o "Desenvolvimento" do README, do passo 1 ao 4;
+  3. **fazer a tarefa prioritária abaixo,** antes do passo 5;
+  4. seguir o README, passos 5 e 6, e depois o [roteiro de testes](11-roteiro-de-testes.md), seção 1. Só então escolher o que fazer da seção 2.
+- **Tarefa prioritária: o manifesto depois do download refeito** (usuário, 2026-12-01). Ela vem antes de tudo o mais, porque o `make_pack` do passo 5 recusa a árvore suja.
+  - **O que a prova do clone limpo achou** (2026-12-01, num clone em `/tmp/claude-1000`, com os passos 1 a 6 do README, sem o `overmind start` e sem o Docker):
+    - tudo passou, com os comandos de Python por `bin/mise-local exec --`. O `python3` direto falhava no clone, porque o do mise global não confia no `mise.toml` de uma pasta nova; por isso o README, este arquivo e o roteiro passaram a usar o `bin/mise-local`;
+    - depois do download básico, o `data/pipeline/manifest.lock.json` fica modificado: o `fetched_at` de todas as fontes, e o `sha256` e o `size` de quatro arquivos que mudaram na origem desde 2026-10-25. Três são exportações do Tatoeba (`eng_sentences`, `por_sentences` e `links`); o quarto não foi identificado com certeza;
+    - a lição, as regras e as fichas saíram idênticas às commitadas, mesmo com o Tatoeba novo;
+    - a varredura completa do Tatoeba não foi rodada.
+  - **O que conferir na máquina nova, em par:**
+    1. depois do passo 3, ver com `git diff --stat` e `git diff data/pipeline/manifest.lock.json` o que mudou, e identificar os arquivos com `sha256` novo;
+    2. depois do passo 4, confirmar que só o manifesto aparece no `git status`;
+    3. rodar a varredura completa, `bin/mise-local exec -- python3 -B -m fluency.content.eval_linters --scan 3000000 --report data/content/linters/EVAL.md`, e comparar o `EVAL.md` com o commitado, que tem 0 falso positivo no conjunto de referência e 0 disparo indevido no Tatoeba;
+    4. com o resultado, decidir se o manifesto novo e o `EVAL.md` entram num commit. As versões antigas dos arquivos não foram guardadas, então não há como voltar a elas;
+    5. decidir se a pendência do pipeline (comparar o `sha256` ao baixar de novo, mais abaixo) é feita agora.
 
 ## Estado
 
