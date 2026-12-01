@@ -14,7 +14,7 @@ O teste à mão do que já existe (seção 1) e o que dá para fazer sem o Dell 
 
 ## Seção 1: testar o que já existe
 
-**Primeiro, na máquina nova:** a tarefa prioritária do [10](10-andamento.md#retomada-numa-máquina-nova), sobre o manifesto depois do download refeito. Ela vem antes do A3, porque o `make_pack` recusa a árvore suja.
+**Primeiro, na máquina nova:** a tarefa prioritária do [10](10-andamento.md#retomada-numa-máquina-nova), sobre o manifesto depois do download refeito. Ela vem antes do A3, porque o `make_pack` recusa a árvore suja se o download trouxer conteúdo novo.
 
 ### A. Preparação da máquina (README, "Desenvolvimento")
 
@@ -41,7 +41,7 @@ Antes: `export PYTHONPATH=python`. Os passos B4 a B7 precisam dos downloads bás
 | B6 | `bin/mise-local exec -- python3 -B -m fluency.content.validate_contractions` | Sem erro, `git status` limpo | ⬜ | |
 | B7 | `bin/mise-local exec -- python3 -B -m fluency.content.eval_linters` (com `--scan 3000000`, uns 4 min) | 0 falso positivo no conjunto de referência, `git status` limpo | ⬜ | |
 | B8 | `bin/mise-local exec -- python3 -B -m fluency.judge.snapshot --check` | O julgamento bate com o retrato | ⬜ | |
-| B9 | `bin/mise-local exec -- sh -c 'cd python && uv run --extra judge --extra speech pytest'` | 740 passam (doc 10) | ✅ 2026-12-01 | Rodado pelo Claude, antes da formatação |
+| B9 | `bin/mise-local exec -- sh -c 'cd python && uv run --extra judge --extra speech pytest'` | 741 passam (doc 10) | ✅ 2026-12-01 | Rodado pelo Claude, antes da formatação |
 | B10 | `bin/mise-local exec -- sh -c 'cd elixir && mix test'` | 951 passam, 100 excluídos (doc 10) | ✅ 2026-12-01 | Rodado pelo Claude, antes da formatação |
 | B11 | Com A5 de pé e o VersityGW de testes na 5004 (README, passo 6): `mix test --include integration` | 1.051 passam (doc 10) | ⬜ | |
 | B12 | `bin/mise-local exec -- python3 -m fluency.reminders.make_ics` | Gera `data/reminders/fluency-lab.ics` igual ao commitado | ⬜ | |
@@ -170,7 +170,7 @@ São propostas minhas, tiradas do doc 10. Nada começa sem o seu OK, e a ordem �
 | P6 | Repetição espaçada (SM-2) e a tela Hoje | Não | A maior das quatro. A tela Hoje já tem esboço aprovado, e o `/` deixa de ser a página do Phoenix |
 | P7 | Backup e restauração | Não para escrever; a prova real é no Dell | Antes, decidir se o backup leva o SQLite ou JSON/CSV, como pede o doc 05 |
 | P8 | Revisão diária | Não | Hoje é um comando rodado à mão (doc 04); o caminho ainda está por rever |
-| P9 | Pipeline: conferir o sha256 ao baixar de novo, e o checksum da transcrição e o `fetched_at` no manifesto | Não | Pendências técnicas da reorganização |
+| P9 | Pipeline: o checksum da transcrição e o `fetched_at` do episódio no manifesto | Não | Pendências técnicas da reorganização. A comparação do sha256 ao baixar de novo foi feita em 2026-12-01 |
 
 ### Fica para o Dell
 

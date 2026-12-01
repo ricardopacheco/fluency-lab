@@ -16,18 +16,22 @@ O PC de desenvolvimento vai ser formatado (usuário, 2026-12-01). Tudo o que o p
   2. seguir o "Desenvolvimento" do README, do passo 1 ao 4;
   3. **fazer a tarefa prioritária abaixo,** antes do passo 5;
   4. seguir o README, passos 5 e 6, e depois o [roteiro de testes](11-roteiro-de-testes.md), seção 1. Só então escolher o que fazer da seção 2.
-- **Tarefa prioritária: o manifesto depois do download refeito** (usuário, 2026-12-01). Ela vem antes de tudo o mais, porque o `make_pack` do passo 5 recusa a árvore suja.
-  - **O que a prova do clone limpo achou** (2026-12-01, num clone em `/tmp/claude-1000`, com os passos 1 a 6 do README, sem o `overmind start` e sem o Docker):
+- **Tarefa prioritária: o manifesto depois do download refeito** (usuário, 2026-12-01). Ela vem antes do passo 5, porque o `make_pack` recusa a árvore suja.
+  - **O que foi conferido em 2026-12-01,** num clone limpo em `/tmp/claude-1000`, com os passos 1 a 6 do README, sem o `overmind start` e sem o Docker:
     - tudo passou, com os comandos de Python por `bin/mise-local exec --`. O `python3` direto falhava no clone, porque o do mise global não confia no `mise.toml` de uma pasta nova; por isso o README, este arquivo e o roteiro passaram a usar o `bin/mise-local`;
-    - depois do download básico, o `data/pipeline/manifest.lock.json` fica modificado: o `fetched_at` de todas as fontes, e o `sha256` e o `size` de quatro arquivos que mudaram na origem desde 2026-10-25. Três são exportações do Tatoeba (`eng_sentences`, `por_sentences` e `links`); o quarto não foi identificado com certeza;
-    - a lição, as regras e as fichas saíram idênticas às commitadas, mesmo com o Tatoeba novo;
-    - a varredura completa do Tatoeba não foi rodada.
-  - **O que conferir na máquina nova, em par:**
-    1. depois do passo 3, ver com `git diff --stat` e `git diff data/pipeline/manifest.lock.json` o que mudou, e identificar os arquivos com `sha256` novo;
-    2. depois do passo 4, confirmar que só o manifesto aparece no `git status`;
-    3. rodar a varredura completa, `bin/mise-local exec -- python3 -B -m fluency.content.eval_linters --scan 3000000 --report data/content/linters/EVAL.md`, e comparar o `EVAL.md` com o commitado, que tem 0 falso positivo no conjunto de referência e 0 disparo indevido no Tatoeba;
-    4. com o resultado, decidir se o manifesto novo e o `EVAL.md` entram num commit. As versões antigas dos arquivos não foram guardadas, então não há como voltar a elas;
-    5. decidir se a pendência do pipeline (comparar o `sha256` ao baixar de novo, mais abaixo) é feita agora.
+    - o download básico trouxe quatro arquivos com `sha256` novo, todos do Tatoeba (`eng_sentences`, `por_sentences`, `links` e `sentences_with_audio`). No inglês, são 2.536 frases novas, 7 removidas e 45 com o texto alterado; no português, 651, 3 e 4;
+    - com o Tatoeba novo, a lição, as regras e as fichas saíram idênticas às commitadas, e o conjunto de referência ficou igual;
+    - a varredura completa passou de 2.039.572 para 2.042.101 frases, com 3 disparos a mais: dois erros de verdade na `LN-A-AN` (*a orbiting*, *an moron*) e um disparo numa frase certa na `LN-3S-MISSING` (*What does he/she like to do?*), em que a barra esconde o *does*;
+    - o manifesto e o `EVAL.md` novos **não** foram commitados: a máquina nova baixa uma exportação ainda mais recente, e o commit é feito uma vez, lá.
+  - **O que foi corrigido no pipeline em 2026-12-01,** pelo agente de Python, com as regras no [`data/README.md`](../data/README.md) (`manifest.lock.json`):
+    - o manifesto só muda quando o que foi baixado muda, e a mudança sai como `AVISO` no log. Antes, todo download regravava o `fetched_at`, e a árvore ficava suja mesmo sem nada novo;
+    - o `catalog fetch` baixa de novo o episódio que está no manifesto mas não está no disco. Antes, num clone limpo, ele respondia "0 para baixar" em todas as fontes;
+    - conferido sem baixar os podcasts: o teste `test_pipeline_lock.py`, o `catalog fetch --dry-run` no clone limpo, que lista 975 episódios (os 961 do manifesto e os 14 da BBC que falham), e duas fontes pequenas baixadas de novo sem mudar o manifesto. O `catalog fetch` de verdade e o `AVISO` num download real ficam para a máquina nova.
+  - **O que fazer na máquina nova, em par:**
+    1. depois do passo 3 do README, ver os `AVISO` do log e o `git diff data/pipeline/manifest.lock.json`. O esperado é só o Tatoeba, e talvez uma fonte `git` com commit novo;
+    2. seguir a decisão do `data/README.md`: baixar de novo o que mudou, rodar o passo 4 e a varredura completa (`bin/mise-local exec -- python3 -B -m fluency.content.eval_linters --scan 3000000 --report data/content/linters/EVAL.md`), olhar os disparos novos e fazer o commit do manifesto e do `EVAL.md`;
+    3. baixar os podcasts com `bin/mise-local exec -- python3 -m fluency.pipeline.catalog fetch` (uns 28 GB) e ver os `AVISO`. Um mp3 pode vir diferente se a fonte insere propaganda na hora do download (dedução do agente de Python, sem medição); se forem muitos, decidir em par antes do commit;
+    4. decidir sobre a frase "0 disparo indevido no Tatoeba", no "Estado" abaixo. O `EVAL.md` chama cada disparo de candidato a falso positivo e traz frases certas entre os exemplos da `LN-3S-MISSING`, e o critério do "0" não foi achado nos docs (ponto levantado pelo Claude, 2026-12-01).
 
 ## Estado
 
@@ -125,7 +129,7 @@ O PC de desenvolvimento vai ser formatado (usuário, 2026-12-01). Tudo o que o p
    - **Tarefa separada:** trocar o `httpx` pelo `httpx2` nos testes do Python, por causa do aviso de obsoleto do Starlette.
 
    Pendências técnicas levantadas na reorganização:
-   - conferir o sha256 ao baixar de novo (hoje o pipeline grava o novo sem comparar);
+   - ~~conferir o sha256 ao baixar de novo~~: **feito** em 2026-12-01 ([`data/README.md`](../data/README.md), `manifest.lock.json`);
    - no manifesto, a transcrição do episódio não tem checksum, e a entrada do episódio não tem `fetched_at`;
    - a revisão diária fica, por enquanto, como no doc 04: um comando rodado à mão. Rever o melhor caminho ao implementar (usuário, 2026-10-30);
    - ao finalizar o app, o usuário revê se o mise continua por `bin/mise-local`, com tudo em `tmp/mise`, ou passa a rodar normalmente (usuário, 2026-10-31).
