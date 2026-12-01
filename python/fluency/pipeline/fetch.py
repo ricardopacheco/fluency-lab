@@ -48,6 +48,18 @@ def save_lock(lock):
     LOCK_PATH.write_text(json.dumps(lock, indent=2, ensure_ascii=False, sort_keys=True) + "\n", encoding="utf-8")
 
 
+def update_lock(lock, key, entry):
+    """Grava a entrada no manifesto. Igual à registrada, fora a data, a antiga fica; diferente, avisa."""
+    old = lock.get(key)
+    if old:
+        changed = sorted(k for k in old.keys() | entry.keys() if k != "fetched_at" and old.get(k) != entry.get(k))
+        if not changed:
+            return
+        log(f"  AVISO: {key} mudou: " + ", ".join(f"{k} {old.get(k)} -> {entry.get(k)}" for k in changed))
+    lock[key] = entry
+    save_lock(lock)
+
+
 def download(url, target, retries=3):
     """Baixa url em target, continuando de target.part se ele existir."""
     partial = target.with_name(target.name + ".part")
@@ -91,10 +103,9 @@ def fetch_http(source, lock):
                 log(f"  {e}; tentando o próximo espelho")
         else:
             raise RuntimeError(f"nenhum espelho funcionou para {path}")
-        lock[key] = {"source": source["id"], "url": url, "license": source["license"],
-                     "size": target.stat().st_size, "sha256": sha256(target),
-                     "fetched_at": datetime.now(timezone.utc).isoformat(timespec="seconds")}
-        save_lock(lock)
+        update_lock(lock, key, {"source": source["id"], "url": url, "license": source["license"],
+                                "size": target.stat().st_size, "sha256": sha256(target),
+                                "fetched_at": datetime.now(timezone.utc).isoformat(timespec="seconds")})
 
 
 def fetch_git(source, lock):
@@ -107,10 +118,9 @@ def fetch_git(source, lock):
         target.parent.mkdir(parents=True, exist_ok=True)
         subprocess.run(["git", "clone", "--depth", "1", "--quiet", source["url"], str(target)], check=True)
     commit = subprocess.run(["git", "-C", str(target), "rev-parse", "HEAD"], capture_output=True, text=True, check=True).stdout.strip()
-    lock[str(target.relative_to(DOWNLOADS))] = {"source": source["id"], "url": source["url"], "license": source["license"],
-                                           "commit": commit,
-                                           "fetched_at": datetime.now(timezone.utc).isoformat(timespec="seconds")}
-    save_lock(lock)
+    update_lock(lock, str(target.relative_to(DOWNLOADS)), {"source": source["id"], "url": source["url"], "license": source["license"],
+                                                           "commit": commit,
+                                                           "fetched_at": datetime.now(timezone.utc).isoformat(timespec="seconds")})
 
 
 def main():

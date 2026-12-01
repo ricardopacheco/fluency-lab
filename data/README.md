@@ -346,9 +346,18 @@ As fontes de áudio com transcrição, baixadas em partes pelo `fluency.pipeline
 
 O registro de tudo o que foi baixado, para conferir os arquivos ou baixar tudo de novo. É gravado pelo `fetch` e pelo `catalog fetch`. Cada chave é um caminho relativo a `tmp/downloads/`.
 
+**O manifesto só muda quando o que foi baixado muda:**
+- **Download igual ao registrado:** a entrada fica como está, com o `fetched_at` antigo. Depois de baixar tudo numa máquina nova, um `git diff` vazio mostra que cada arquivo chegou inteiro e idêntico.
+- **Download diferente:** o comando avisa no log (`AVISO: <chave> mudou: ...`) e grava a entrada nova. A árvore do git fica suja, e o `make_pack` recusa até a decisão.
+- **A decisão, em par** (usuário, 2026-12-01):
+  1. baixar o arquivo de novo. Se o `sha256` se repete, é conteúdo novo; se muda outra vez, era um download corrompido;
+  2. se é conteúdo novo, rodar as validações: o passo 4 do "Desenvolvimento" do [README](../README.md#desenvolvimento) e a varredura completa do Tatoeba (`eval_linters --scan 3000000 --report data/content/linters/EVAL.md`);
+  3. com as validações passando, fazer o commit do manifesto, junto do `EVAL.md` quando ele mudar.
+- **O que muda sozinho na origem:** as exportações do Tatoeba, que têm sempre o mesmo endereço, e as fontes `git`, baixadas no commit mais recente.
+
 | Entrada | Chave | Campos |
 |---|---|---|
-| Arquivo (`http`) | `tier<N>/<fonte>/<arquivo>` | `source`, `url` (o endereço usado, que pode ser um espelho), `license`, `size` (bytes), `sha256` e `fetched_at` (UTC) |
+| Arquivo (`http`) | `tier<N>/<fonte>/<arquivo>` | `source`, `url` (o endereço usado, que pode ser um espelho), `license`, `size` (bytes), `sha256` e `fetched_at` (UTC, de quando este conteúdo foi baixado pela primeira vez) |
 | Repositório (`git`) | `tier<N>/<fonte>` | `source`, `url`, `license`, `commit` e `fetched_at` |
 | Episódio | `feeds/<fonte>/<item>/audio.mp3` | `source`, `url`, `license`, `size`, `sha256` e `transcript` (o endereço da transcrição usada) |
 
@@ -372,7 +381,7 @@ Cada linha do `.jsonl`:
 | `selected` | sim | A marcação, copiada do `.md` |
 | `note` | não | O motivo de uma falha no download (`falhou: …`) |
 
-Cada linha do `.md`: ``- [x] `id` data · título · tamanho · com/sem transcrição``, com a nota quando há e ✅ quando o episódio já está no manifesto.
+Cada linha do `.md`: ``- [x] `id` data · título · tamanho · com/sem transcrição``, com a nota quando há e ✅ quando o episódio já está no manifesto. O ✅ não olha o disco: numa máquina nova, o `catalog fetch` baixa de novo o episódio marcado que está no manifesto mas sem o `audio.mp3` em `tmp/downloads/`, e o `catalog fetch --dry-run` mostra quantos faltam.
 
 ### `candidates-2026-10-25.md`
 

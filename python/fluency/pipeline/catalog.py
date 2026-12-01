@@ -5,7 +5,7 @@ Uso:
   PYTHONPATH=python python3 -m fluency.pipeline.catalog status             # quantos marcados, tamanho, quantos já baixados
   PYTHONPATH=python python3 -m fluency.pipeline.catalog select --only bbc_6min --all          # marca todos
   PYTHONPATH=python python3 -m fluency.pipeline.catalog select --only gotime --latest 10      # marca os 10 mais recentes com transcrição
-  PYTHONPATH=python python3 -m fluency.pipeline.catalog fetch [--dry-run]  # baixa o que está marcado e ainda não foi baixado
+  PYTHONPATH=python python3 -m fluency.pipeline.catalog fetch [--dry-run]  # baixa o que está marcado e ainda não está no disco
 
 Cada fonte tem data/pipeline/catalog/<id>.md: marque "- [x]" no que quer baixar.
 Os dados ficam em data/pipeline/catalog/<id>.jsonl; o .md é a vista editável e manda
@@ -28,7 +28,7 @@ from email.utils import parsedate_to_datetime
 from functools import lru_cache
 
 from fluency.paths import DOWNLOADS, PIPELINE
-from fluency.pipeline.fetch import USER_AGENT, download, load_lock, log, save_lock, sha256
+from fluency.pipeline.fetch import USER_AGENT, download, load_lock, log, sha256, update_lock
 
 FEEDS = PIPELINE / "feeds.json"
 CATALOG = PIPELINE / "catalog"
@@ -372,8 +372,7 @@ def fetch_one(feed, r, folder):
 def record(key, entry):
     """Relê o manifesto antes de gravar: outro fetch pode estar rodando ao mesmo tempo."""
     lock = load_lock()
-    lock[key] = entry
-    save_lock(lock)
+    update_lock(lock, key, entry)
     return lock
 
 
@@ -382,7 +381,8 @@ def cmd_fetch(feeds, lock, dry_run):
     for feed in feeds:
         rows = rows_with_marks(feed["id"])
         done = downloaded_ids(feed["id"], lock)
-        todo = [r for r in rows if r["selected"] and r["id"] not in done]
+        # No manifesto mas sem o áudio no disco (máquina nova): baixa de novo.
+        todo = [r for r in rows if r["selected"] and not (r["id"] in done and (FEED_DATA / feed["id"] / r["id"] / "audio.mp3").exists())]
         log(f"{feed['id']}: {len(todo)} para baixar")
         for n, r in enumerate(todo, 1):
             if dry_run:
